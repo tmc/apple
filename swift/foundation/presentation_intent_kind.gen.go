@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PresentationIntentKindType provides static members and constructors for Swift Foundation.PresentationIntent.Kind.
+// PresentationIntentKindType exposes static Swift Foundation.PresentationIntent.Kind members on a specific [Library].
 type PresentationIntentKindType struct {
 	lib *Library
 }
@@ -46,18 +46,18 @@ func (t PresentationIntentKindType) AdoptSwiftValue(owned *swiftgo.Value) (*Pres
 //
 // # Enumeration Cases
 //
-// - PresentationIntent.Kind.blockQuote
-// - PresentationIntent.Kind.codeBlock(languageHint:)
-// - PresentationIntent.Kind.header(level:)
-// - PresentationIntent.Kind.listItem(ordinal:)
-// - PresentationIntent.Kind.orderedList
-// - PresentationIntent.Kind.paragraph
-// - PresentationIntent.Kind.table(columns:)
-// - PresentationIntent.Kind.tableCell(columnIndex:)
-// - PresentationIntent.Kind.tableHeaderRow
-// - PresentationIntent.Kind.tableRow(rowIndex:)
-// - PresentationIntent.Kind.thematicBreak
-// - PresentationIntent.Kind.unorderedList
+//   - PresentationIntent.Kind.blockQuote
+//   - PresentationIntent.Kind.codeBlock(languageHint:)
+//   - PresentationIntent.Kind.header(level:)
+//   - PresentationIntent.Kind.listItem(ordinal:)
+//   - PresentationIntent.Kind.orderedList
+//   - PresentationIntent.Kind.paragraph
+//   - PresentationIntent.Kind.table(columns:)
+//   - PresentationIntent.Kind.tableCell(columnIndex:)
+//   - PresentationIntent.Kind.tableHeaderRow
+//   - PresentationIntent.Kind.tableRow(rowIndex:)
+//   - PresentationIntent.Kind.thematicBreak
+//   - PresentationIntent.Kind.unorderedList
 //
 // Introduced in macOS 12.0.
 //
@@ -915,6 +915,8 @@ func (t PresentationIntentKindType) Equal(lhs *PresentationIntentKind, rhs *Pres
 }
 
 // PresentationIntentKindEqual calls Swift PresentationIntent.Kind.==(a:b:).
+//
+// Prefer [PresentationIntentKind.Equal] when comparing an existing value.
 func PresentationIntentKindEqual(lhs *PresentationIntentKind, rhs *PresentationIntentKind) (bool, error) {
 	return Default().PresentationIntentKind().Equal(lhs, rhs)
 }

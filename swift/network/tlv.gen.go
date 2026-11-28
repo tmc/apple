@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLVType provides static members and constructors for Swift Network.TLV.
+// TLVType exposes static Swift Network.TLV members on a specific [Library].
 type TLVType struct {
 	lib *Library
 }
@@ -53,10 +53,10 @@ func (t TLVType) AdoptSwiftValue(owned *swiftgo.Value) (*TLV, error) {
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:)
-// - init(type:length:_:)
-// - init(type:length:_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(type:length:_:)
+//   - init(type:length:_:)
 //
 // Introduced in macOS 26.0.
 //

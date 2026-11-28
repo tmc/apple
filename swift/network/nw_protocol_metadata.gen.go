@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolMetadataType provides static members and constructors for Swift Network.NWProtocolMetadata.
+// NWProtocolMetadataType exposes static Swift Network.NWProtocolMetadata members on a specific [Library].
 type NWProtocolMetadataType struct {
 	lib *Library
 }

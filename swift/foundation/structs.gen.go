@@ -40,21 +40,21 @@ type CGVector struct {
 //
 // # Managing Points
 //
-// - NSEqualPoints(_:_:)
-// - NSMakePoint(_:_:)
-// - NSPointFromString(_:)
-// - NSStringFromPoint(_:)
-// - NSPointFromCGPoint(_:)
-// - NSPointToCGPoint(_:)
+//   - NSEqualPoints(_:_:)
+//   - NSMakePoint(_:_:)
+//   - NSPointFromString(_:)
+//   - NSStringFromPoint(_:)
+//   - NSPointFromCGPoint(_:)
+//   - NSPointToCGPoint(_:)
 //
 // # Zero Constant
 //
-// - NSZeroPoint
+//   - NSZeroPoint
 //
 // # Related Types
 //
-// - NSPointArray
-// - NSPointPointer
+//   - NSPointArray
+//   - NSPointPointer
 //
 // Introduced in macOS 10.0.
 //
@@ -76,21 +76,21 @@ type NSPoint struct {
 //
 // # Managing Sizes
 //
-// - NSEqualSizes(_:_:)
-// - NSMakeSize(_:_:)
-// - NSSizeFromString(_:)
-// - NSStringFromSize(_:)
-// - NSSizeFromCGSize(_:)
-// - NSSizeToCGSize(_:)
+//   - NSEqualSizes(_:_:)
+//   - NSMakeSize(_:_:)
+//   - NSSizeFromString(_:)
+//   - NSStringFromSize(_:)
+//   - NSSizeFromCGSize(_:)
+//   - NSSizeToCGSize(_:)
 //
 // # Zero Constant
 //
-// - NSZeroSize
+//   - NSZeroSize
 //
 // # Related Types
 //
-// - NSSizeArray
-// - NSSizePointer
+//   - NSSizeArray
+//   - NSSizePointer
 //
 // Introduced in macOS 10.0.
 //

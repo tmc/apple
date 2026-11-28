@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DispatchQueueType provides static members and constructors for Swift Dispatch.DispatchQueue.
+// DispatchQueueType exposes static Swift Dispatch.DispatchQueue members on a specific [Library].
 type DispatchQueueType struct {
 	lib *Library
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationSchemaType provides static members and constructors for Swift FoundationModels.GenerationSchema.
+// GenerationSchemaType exposes static Swift FoundationModels.GenerationSchema members on a specific [Library].
 type GenerationSchemaType struct {
 	lib *Library
 }
@@ -50,19 +50,19 @@ func (t GenerationSchemaType) AdoptSwiftValue(owned *swiftgo.Value) (*Generation
 //
 // # Creating a generation schema
 //
-// - init(root:dependencies:)
-// - init(type:description:anyOf:)
-// - init(type:description:properties:)
-// - init(type:description:representNilExplicitlyInGeneratedContent:properties:)
-// - GenerationSchema.Property
+//   - init(root:dependencies:)
+//   - init(type:description:anyOf:)
+//   - init(type:description:properties:)
+//   - init(type:description:representNilExplicitlyInGeneratedContent:properties:)
+//   - GenerationSchema.Property
 //
 // # Accessing the name
 //
-// - name
+//   - name
 //
 // # Errors
 //
-// - GenerationSchema.SchemaError
+//   - GenerationSchema.SchemaError
 //
 // Introduced in macOS 26.0.
 //
@@ -137,8 +137,12 @@ var planGenerationSchemaTypeNewRoot = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - root — The root schema.
-// - dependencies — An array of dynamic schemas.
+//   - root: The root schema.
+//   - dependencies: An array of dynamic schemas.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -211,7 +215,6 @@ func (t GenerationSchemaType) NewRoot(root *DynamicGenerationSchema, dependencie
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -229,8 +232,12 @@ func (t GenerationSchemaType) NewRoot(root *DynamicGenerationSchema, dependencie
 //
 // # Swift parameters
 //
-// - root — The root schema.
-// - dependencies — An array of dynamic schemas.
+//   - root: The root schema.
+//   - dependencies: An array of dynamic schemas.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -279,7 +286,6 @@ func (t GenerationSchemaType) NewFrom(decoder Decoder) (*GenerationSchema, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLLogContainerIteratorType provides static members and constructors for Swift Metal.MTLLogContainer.Iterator.
+// MTLLogContainerIteratorType exposes static Swift Metal.MTLLogContainer.Iterator members on a specific [Library].
 type MTLLogContainerIteratorType struct {
 	lib *Library
 }

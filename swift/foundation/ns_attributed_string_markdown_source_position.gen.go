@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSAttributedStringMarkdownSourcePositionType provides static members and constructors for Swift Foundation.__NSAttributedStringMarkdownSourcePosition.
+// NSAttributedStringMarkdownSourcePositionType exposes static Swift Foundation.__NSAttributedStringMarkdownSourcePosition members on a specific [Library].
 type NSAttributedStringMarkdownSourcePositionType struct {
 	lib *Library
 }

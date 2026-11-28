@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.
+// SystemLanguageModelType exposes static Swift FoundationModels.SystemLanguageModel members on a specific [Library].
 type SystemLanguageModelType struct {
 	lib *Library
 }
@@ -51,42 +51,42 @@ func (t SystemLanguageModelType) AdoptSwiftValue(owned *swiftgo.Value) (*SystemL
 //
 // Verify the model availability before you use the model. Model availability depends on device factors like:
 //
-// - The device must support Apple Intelligence.
+//   - The device must support Apple Intelligence.
 //
-// - Apple Intelligence must be turned on in Settings.
+//   - Apple Intelligence must be turned on in Settings.
 //
 // Use SystemLanguageModel.Availability to change what your app shows to people based on the availability condition:
 //
 // # Loading the model with a use case
 //
-// - init(useCase:guardrails:)
-// - SystemLanguageModel.UseCase
-// - SystemLanguageModel.Guardrails
+//   - init(useCase:guardrails:)
+//   - SystemLanguageModel.UseCase
+//   - SystemLanguageModel.Guardrails
 //
 // # Loading the model with an adapter
 //
-// - Loading and using a custom adapter with Foundation Models
-// - com.apple.developer.foundation-model-adapter
-// - init(adapter:guardrails:)
-// - SystemLanguageModel.Adapter
+//   - Loading and using a custom adapter with Foundation Models
+//   - com.apple.developer.foundation-model-adapter
+//   - init(adapter:guardrails:)
+//   - SystemLanguageModel.Adapter
 //
 // # Checking model availability
 //
-// - isAvailable
-// - availability
-// - SystemLanguageModel.Availability
+//   - isAvailable
+//   - availability
+//   - SystemLanguageModel.Availability
 //
 // # Retrieving the supported languages
 //
-// - supportedLanguages
+//   - supportedLanguages
 //
 // # Determining whether the model supports a locale
 //
-// - supportsLocale(_:)
+//   - supportsLocale(_:)
 //
 // # Getting the default model
 //
-// - default
+//   - default
 //
 // Introduced in macOS 26.0.
 //
@@ -320,7 +320,6 @@ func (t SystemLanguageModelType) swiftgenCallNewUseCase(useCase *SystemLanguageM
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -411,7 +410,6 @@ func (t SystemLanguageModelType) swiftgenCallNewAdapter(adapter *SystemLanguageM
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

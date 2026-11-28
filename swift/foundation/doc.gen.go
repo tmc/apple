@@ -12,83 +12,83 @@
 //
 // # Fundamentals
 //
-// - Numbers, Data, and Basic Values
-// - Strings and Text
-// - Collections
-// - Dates and Times
-// - Units and Measurement
-// - Data Formatting
-// - Filters and Sorting
+//   - Numbers, Data, and Basic Values
+//   - Strings and Text
+//   - Collections
+//   - Dates and Times
+//   - Units and Measurement
+//   - Data Formatting
+//   - Filters and Sorting
 //
 // # App Support
 //
-// - Task Management
-// - Resources
-// - Notifications
-// - App Extension Support
-// - Errors and Exceptions
-// - Scripting Support
+//   - Task Management
+//   - Resources
+//   - Notifications
+//   - App Extension Support
+//   - Errors and Exceptions
+//   - Scripting Support
 //
 // # Files and Data Persistence
 //
-// - File System
-// - Archives and Serialization
-// - Settings
-// - Spotlight
-// - iCloud
-// - Optimizing Your App’s Data for iCloud Backup
+//   - File System
+//   - Archives and Serialization
+//   - Settings
+//   - Spotlight
+//   - iCloud
+//   - Optimizing Your App’s Data for iCloud Backup
 //
 // # Networking
 //
-// - URL Loading System
-// - Bonjour
+//   - URL Loading System
+//   - Bonjour
 //
 // # Low-Level Utilities
 //
-// - XPC
-// - Object Runtime
-// - Processes and Threads
-// - Streams, Sockets, and Ports
+//   - XPC
+//   - Object Runtime
+//   - Processes and Threads
+//   - Streams, Sockets, and Ports
 //
 // # Reference
 //
-// - Foundation Enumerations
-// - Foundation Data Types
+//   - Foundation Enumerations
+//   - Foundation Data Types
 //
 // # Articles
 //
-// - allocWithZone:
-// - init
-// - initWithCoefficient:constant
-// - intersectSet:
-// - isEqual:
-// - minusSet:
-// - NSJavaBundleCleanup
-// - NSJavaBundleSetup
-// - NSJavaClassesForBundle
-// - NSJavaClassesFromPath
-// - NSJavaDidCreateVirtualMachineNotification
-// - NSJavaDidSetupVirtualMachineNotification
-// - NSJavaNeedsToLoadClasses
-// - NSJavaNeedsVirtualMachine
-// - NSJavaObjectNamedInPath
-// - NSJavaProvidesClasses
-// - NSJavaSetup
-// - NSJavaSetupVirtualMachine
-// - NSJavaWillCreateVirtualMachineNotification
-// - NSJavaWillSetupVirtualMachineNotification
-// - NSLocaleSensitivePredicateOption
-// - NSMaxXEdge
-// - NSMaxYEdge
-// - NSMinXEdge
-// - NSMinYEdge
-// - objCType
-// - setURI:
-// - unionSet:
+//   - allocWithZone:
+//   - init
+//   - initWithCoefficient:constant
+//   - intersectSet:
+//   - isEqual:
+//   - minusSet:
+//   - NSJavaBundleCleanup
+//   - NSJavaBundleSetup
+//   - NSJavaClassesForBundle
+//   - NSJavaClassesFromPath
+//   - NSJavaDidCreateVirtualMachineNotification
+//   - NSJavaDidSetupVirtualMachineNotification
+//   - NSJavaNeedsToLoadClasses
+//   - NSJavaNeedsVirtualMachine
+//   - NSJavaObjectNamedInPath
+//   - NSJavaProvidesClasses
+//   - NSJavaSetup
+//   - NSJavaSetupVirtualMachine
+//   - NSJavaWillCreateVirtualMachineNotification
+//   - NSJavaWillSetupVirtualMachineNotification
+//   - NSLocaleSensitivePredicateOption
+//   - NSMaxXEdge
+//   - NSMaxYEdge
+//   - NSMinXEdge
+//   - NSMinYEdge
+//   - objCType
+//   - setURI:
+//   - unionSet:
 //
 // # Structures
 //
-// - DiscontiguousAttributedSubstring
+//   - DiscontiguousAttributedSubstring
 //
 // Introduced in macOS 10.0.
 //

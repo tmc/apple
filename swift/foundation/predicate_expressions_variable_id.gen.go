@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsVariableIDType provides static members and constructors for Swift Foundation.PredicateExpressions.VariableID.
+// PredicateExpressionsVariableIDType exposes static Swift Foundation.PredicateExpressions.VariableID members on a specific [Library].
 type PredicateExpressionsVariableIDType struct {
 	lib *Library
 }
@@ -128,6 +128,8 @@ func (t PredicateExpressionsVariableIDType) Equal(lhs *PredicateExpressionsVaria
 }
 
 // PredicateExpressionsVariableIDEqual calls Swift PredicateExpressions.VariableID.==(a:b:).
+//
+// Prefer [PredicateExpressionsVariableID.Equal] when comparing an existing value.
 func PredicateExpressionsVariableIDEqual(lhs *PredicateExpressionsVariableID, rhs *PredicateExpressionsVariableID) (bool, error) {
 	return Default().PredicateExpressionsVariableID().Equal(lhs, rhs)
 }

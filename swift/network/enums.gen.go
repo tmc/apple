@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IPv6AddressScopeType provides static members and constructors for Swift Network.IPv6Address.Scope.
+// IPv6AddressScopeType exposes static Swift Network.IPv6Address.Scope members on a specific [Library].
 type IPv6AddressScopeType struct {
 	lib *Library
 }
@@ -29,11 +29,11 @@ func (l *Library) IPv6AddressScope() IPv6AddressScopeType {
 //
 // # Scope Values
 //
-// - IPv6Address.Scope.nodeLocal
-// - IPv6Address.Scope.linkLocal
-// - IPv6Address.Scope.siteLocal
-// - IPv6Address.Scope.organizationLocal
-// - IPv6Address.Scope.global
+//   - IPv6Address.Scope.nodeLocal
+//   - IPv6Address.Scope.linkLocal
+//   - IPv6Address.Scope.siteLocal
+//   - IPv6Address.Scope.organizationLocal
+//   - IPv6Address.Scope.global
 //
 // Introduced in macOS 10.14.
 //
@@ -121,7 +121,7 @@ func (l *Library) enumTagIPv6AddressScope(e IPv6AddressScope) (uint32, error) {
 	}
 }
 
-// NWConnectionEstablishmentReportResolutionDNSProtocolType provides static members and constructors for Swift Network.NWConnection.EstablishmentReport.Resolution.DNSProtocol.
+// NWConnectionEstablishmentReportResolutionDNSProtocolType exposes static Swift Network.NWConnection.EstablishmentReport.Resolution.DNSProtocol members on a specific [Library].
 type NWConnectionEstablishmentReportResolutionDNSProtocolType struct {
 	lib *Library
 }
@@ -137,11 +137,11 @@ func (l *Library) NWConnectionEstablishmentReportResolutionDNSProtocol() NWConne
 //
 // # Resolution Transports
 //
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol.unknown
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol.udp
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol.tcp
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol.tls
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol.https
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol.unknown
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol.udp
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol.tcp
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol.tls
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol.https
 //
 // Introduced in macOS 11.0.
 //
@@ -229,7 +229,7 @@ func (l *Library) enumTagNWConnectionEstablishmentReportResolutionDNSProtocol(e 
 	}
 }
 
-// NWConnectionEstablishmentReportResolutionSourceType provides static members and constructors for Swift Network.NWConnection.EstablishmentReport.Resolution.Source.
+// NWConnectionEstablishmentReportResolutionSourceType exposes static Swift Network.NWConnection.EstablishmentReport.Resolution.Source members on a specific [Library].
 type NWConnectionEstablishmentReportResolutionSourceType struct {
 	lib *Library
 }
@@ -245,9 +245,9 @@ func (l *Library) NWConnectionEstablishmentReportResolutionSource() NWConnection
 //
 // # Resolution Sources
 //
-// - NWConnection.EstablishmentReport.Resolution.Source.query
-// - NWConnection.EstablishmentReport.Resolution.Source.cache
-// - NWConnection.EstablishmentReport.Resolution.Source.expiredCache
+//   - NWConnection.EstablishmentReport.Resolution.Source.query
+//   - NWConnection.EstablishmentReport.Resolution.Source.cache
+//   - NWConnection.EstablishmentReport.Resolution.Source.expiredCache
 //
 // Introduced in macOS 10.15.
 //
@@ -311,7 +311,7 @@ func (l *Library) enumTagNWConnectionEstablishmentReportResolutionSource(e NWCon
 	}
 }
 
-// NWConnectionSendCompletionType provides static members and constructors for Swift Network.NWConnection.SendCompletion.
+// NWConnectionSendCompletionType exposes static Swift Network.NWConnection.SendCompletion members on a specific [Library].
 type NWConnectionSendCompletionType struct {
 	lib *Library
 }
@@ -327,8 +327,8 @@ func (l *Library) NWConnectionSendCompletion() NWConnectionSendCompletionType {
 //
 // # Completions
 //
-// - NWConnection.SendCompletion.contentProcessed(_:)
-// - NWConnection.SendCompletion.idempotent
+//   - NWConnection.SendCompletion.contentProcessed(_:)
+//   - NWConnection.SendCompletion.idempotent
 //
 // Introduced in macOS 10.14.
 //
@@ -368,7 +368,7 @@ func (l *Library) enumTagNWConnectionSendCompletion(e NWConnectionSendCompletion
 	}
 }
 
-// NWInterfaceInterfaceTypeType provides static members and constructors for Swift Network.NWInterface.InterfaceType.
+// NWInterfaceInterfaceTypeType exposes static Swift Network.NWInterface.InterfaceType members on a specific [Library].
 type NWInterfaceInterfaceTypeType struct {
 	lib *Library
 }
@@ -384,11 +384,11 @@ func (l *Library) NWInterfaceInterfaceType() NWInterfaceInterfaceTypeType {
 //
 // # Interface Types
 //
-// - NWInterface.InterfaceType.wifi
-// - NWInterface.InterfaceType.cellular
-// - NWInterface.InterfaceType.wiredEthernet
-// - NWInterface.InterfaceType.loopback
-// - NWInterface.InterfaceType.other
+//   - NWInterface.InterfaceType.wifi
+//   - NWInterface.InterfaceType.cellular
+//   - NWInterface.InterfaceType.wiredEthernet
+//   - NWInterface.InterfaceType.loopback
+//   - NWInterface.InterfaceType.other
 //
 // Introduced in macOS 10.14.
 //
@@ -476,7 +476,7 @@ func (l *Library) enumTagNWInterfaceInterfaceType(e NWInterfaceInterfaceType) (u
 	}
 }
 
-// NWInterfaceRadioTypeCellularNewRadio5GVariantType provides static members and constructors for Swift Network.NWInterface.RadioType.Cellular.NewRadio5GVariant.
+// NWInterfaceRadioTypeCellularNewRadio5GVariantType exposes static Swift Network.NWInterface.RadioType.Cellular.NewRadio5GVariant members on a specific [Library].
 type NWInterfaceRadioTypeCellularNewRadio5GVariantType struct {
 	lib *Library
 }
@@ -490,8 +490,8 @@ func (l *Library) NWInterfaceRadioTypeCellularNewRadio5GVariant() NWInterfaceRad
 //
 // # Enumeration Cases
 //
-// - NWInterface.RadioType.Cellular.NewRadio5GVariant.mmWave
-// - NWInterface.RadioType.Cellular.NewRadio5GVariant.sub6GHz
+//   - NWInterface.RadioType.Cellular.NewRadio5GVariant.mmWave
+//   - NWInterface.RadioType.Cellular.NewRadio5GVariant.sub6GHz
 //
 // Introduced in macOS 12.0.
 //
@@ -539,7 +539,7 @@ func (l *Library) enumTagNWInterfaceRadioTypeCellularNewRadio5GVariant(e NWInter
 	}
 }
 
-// NWInterfaceRadioTypeWiFiType provides static members and constructors for Swift Network.NWInterface.RadioType.WiFi.
+// NWInterfaceRadioTypeWiFiType exposes static Swift Network.NWInterface.RadioType.WiFi members on a specific [Library].
 type NWInterfaceRadioTypeWiFiType struct {
 	lib *Library
 }
@@ -553,12 +553,12 @@ func (l *Library) NWInterfaceRadioTypeWiFi() NWInterfaceRadioTypeWiFiType {
 //
 // # Enumeration Cases
 //
-// - NWInterface.RadioType.WiFi.a
-// - NWInterface.RadioType.WiFi.ac
-// - NWInterface.RadioType.WiFi.ax
-// - NWInterface.RadioType.WiFi.b
-// - NWInterface.RadioType.WiFi.g
-// - NWInterface.RadioType.WiFi.n
+//   - NWInterface.RadioType.WiFi.a
+//   - NWInterface.RadioType.WiFi.ac
+//   - NWInterface.RadioType.WiFi.ax
+//   - NWInterface.RadioType.WiFi.b
+//   - NWInterface.RadioType.WiFi.g
+//   - NWInterface.RadioType.WiFi.n
 //
 // Introduced in macOS 12.0.
 //
@@ -646,7 +646,7 @@ func (l *Library) enumTagNWInterfaceRadioTypeWiFi(e NWInterfaceRadioTypeWiFi) (u
 	}
 }
 
-// NWParametersAttributionType provides static members and constructors for Swift Network.NWParameters.Attribution.
+// NWParametersAttributionType exposes static Swift Network.NWParameters.Attribution members on a specific [Library].
 type NWParametersAttributionType struct {
 	lib *Library
 }
@@ -660,8 +660,8 @@ func (l *Library) NWParametersAttribution() NWParametersAttributionType {
 //
 // # Enumeration Cases
 //
-// - NWParameters.Attribution.developer
-// - NWParameters.Attribution.user
+//   - NWParameters.Attribution.developer
+//   - NWParameters.Attribution.user
 //
 // Introduced in macOS 12.0.
 //
@@ -709,7 +709,7 @@ func (l *Library) enumTagNWParametersAttribution(e NWParametersAttribution) (uin
 	}
 }
 
-// NWParametersMultipathServiceTypeType provides static members and constructors for Swift Network.NWParameters.MultipathServiceType.
+// NWParametersMultipathServiceTypeType exposes static Swift Network.NWParameters.MultipathServiceType members on a specific [Library].
 type NWParametersMultipathServiceTypeType struct {
 	lib *Library
 }
@@ -725,10 +725,10 @@ func (l *Library) NWParametersMultipathServiceType() NWParametersMultipathServic
 //
 // # Multipath Service Types
 //
-// - NWParameters.MultipathServiceType.disabled
-// - NWParameters.MultipathServiceType.handover
-// - NWParameters.MultipathServiceType.interactive
-// - NWParameters.MultipathServiceType.aggregate
+//   - NWParameters.MultipathServiceType.disabled
+//   - NWParameters.MultipathServiceType.handover
+//   - NWParameters.MultipathServiceType.interactive
+//   - NWParameters.MultipathServiceType.aggregate
 //
 // Introduced in macOS 10.14.
 //
@@ -804,7 +804,7 @@ func (l *Library) enumTagNWParametersMultipathServiceType(e NWParametersMultipat
 	}
 }
 
-// NWParametersServiceClassType provides static members and constructors for Swift Network.NWParameters.ServiceClass.
+// NWParametersServiceClassType exposes static Swift Network.NWParameters.ServiceClass members on a specific [Library].
 type NWParametersServiceClassType struct {
 	lib *Library
 }
@@ -824,12 +824,12 @@ func (l *Library) NWParametersServiceClass() NWParametersServiceClassType {
 //
 // # Service Classes
 //
-// - NWParameters.ServiceClass.bestEffort
-// - NWParameters.ServiceClass.background
-// - NWParameters.ServiceClass.interactiveVideo
-// - NWParameters.ServiceClass.interactiveVoice
-// - NWParameters.ServiceClass.responsiveData
-// - NWParameters.ServiceClass.signaling
+//   - NWParameters.ServiceClass.bestEffort
+//   - NWParameters.ServiceClass.background
+//   - NWParameters.ServiceClass.interactiveVideo
+//   - NWParameters.ServiceClass.interactiveVoice
+//   - NWParameters.ServiceClass.responsiveData
+//   - NWParameters.ServiceClass.signaling
 //
 // Introduced in macOS 10.14.
 //
@@ -937,7 +937,7 @@ func (l *Library) enumTagNWParametersServiceClass(e NWParametersServiceClass) (u
 	}
 }
 
-// NWPathStatusType provides static members and constructors for Swift Network.NWPath.Status.
+// NWPathStatusType exposes static Swift Network.NWPath.Status members on a specific [Library].
 type NWPathStatusType struct {
 	lib *Library
 }
@@ -953,9 +953,9 @@ func (l *Library) NWPathStatus() NWPathStatusType {
 //
 // # Status Values
 //
-// - NWPath.Status.unsatisfied
-// - NWPath.Status.satisfied
-// - NWPath.Status.requiresConnection
+//   - NWPath.Status.unsatisfied
+//   - NWPath.Status.satisfied
+//   - NWPath.Status.requiresConnection
 //
 // Introduced in macOS 10.14.
 //
@@ -1019,7 +1019,7 @@ func (l *Library) enumTagNWPathStatus(e NWPathStatus) (uint32, error) {
 	}
 }
 
-// NWPathUnsatisfiedReasonType provides static members and constructors for Swift Network.NWPath.UnsatisfiedReason.
+// NWPathUnsatisfiedReasonType exposes static Swift Network.NWPath.UnsatisfiedReason members on a specific [Library].
 type NWPathUnsatisfiedReasonType struct {
 	lib *Library
 }
@@ -1033,11 +1033,11 @@ func (l *Library) NWPathUnsatisfiedReason() NWPathUnsatisfiedReasonType {
 //
 // # Enumeration Cases
 //
-// - NWPath.UnsatisfiedReason.cellularDenied
-// - NWPath.UnsatisfiedReason.localNetworkDenied
-// - NWPath.UnsatisfiedReason.notAvailable
-// - NWPath.UnsatisfiedReason.vpnInactive
-// - NWPath.UnsatisfiedReason.wifiDenied
+//   - NWPath.UnsatisfiedReason.cellularDenied
+//   - NWPath.UnsatisfiedReason.localNetworkDenied
+//   - NWPath.UnsatisfiedReason.notAvailable
+//   - NWPath.UnsatisfiedReason.vpnInactive
+//   - NWPath.UnsatisfiedReason.wifiDenied
 //
 // Introduced in macOS 11.0.
 //
@@ -1115,7 +1115,7 @@ func (l *Library) enumTagNWPathUnsatisfiedReason(e NWPathUnsatisfiedReason) (uin
 	}
 }
 
-// NWProtocolFramerStartResultType provides static members and constructors for Swift Network.NWProtocolFramer.StartResult.
+// NWProtocolFramerStartResultType exposes static Swift Network.NWProtocolFramer.StartResult members on a specific [Library].
 type NWProtocolFramerStartResultType struct {
 	lib *Library
 }
@@ -1131,8 +1131,8 @@ func (l *Library) NWProtocolFramerStartResult() NWProtocolFramerStartResultType 
 //
 // # Start Results
 //
-// - NWProtocolFramer.StartResult.ready
-// - NWProtocolFramer.StartResult.willMarkReady
+//   - NWProtocolFramer.StartResult.ready
+//   - NWProtocolFramer.StartResult.willMarkReady
 //
 // Introduced in macOS 10.15.
 //
@@ -1184,7 +1184,7 @@ func (l *Library) enumTagNWProtocolFramerStartResult(e NWProtocolFramerStartResu
 	}
 }
 
-// NWProtocolIPECNType provides static members and constructors for Swift Network.NWProtocolIP.ECN.
+// NWProtocolIPECNType exposes static Swift Network.NWProtocolIP.ECN members on a specific [Library].
 type NWProtocolIPECNType struct {
 	lib *Library
 }
@@ -1200,10 +1200,10 @@ func (l *Library) NWProtocolIPECN() NWProtocolIPECNType {
 //
 // # ECN Flags
 //
-// - NWProtocolIP.ECN.nonECT
-// - NWProtocolIP.ECN.ect0
-// - NWProtocolIP.ECN.ect1
-// - NWProtocolIP.ECN.ce
+//   - NWProtocolIP.ECN.nonECT
+//   - NWProtocolIP.ECN.ect0
+//   - NWProtocolIP.ECN.ect1
+//   - NWProtocolIP.ECN.ce
 //
 // Introduced in macOS 10.14.
 //
@@ -1279,7 +1279,7 @@ func (l *Library) enumTagNWProtocolIPECN(e NWProtocolIPECN) (uint32, error) {
 	}
 }
 
-// NWProtocolIPOptionsAddressPreferenceType provides static members and constructors for Swift Network.NWProtocolIP.Options.AddressPreference.
+// NWProtocolIPOptionsAddressPreferenceType exposes static Swift Network.NWProtocolIP.Options.AddressPreference members on a specific [Library].
 type NWProtocolIPOptionsAddressPreferenceType struct {
 	lib *Library
 }
@@ -1293,9 +1293,9 @@ func (l *Library) NWProtocolIPOptionsAddressPreference() NWProtocolIPOptionsAddr
 //
 // # Enumeration Cases
 //
-// - NWProtocolIP.Options.AddressPreference.default
-// - NWProtocolIP.Options.AddressPreference.stable
-// - NWProtocolIP.Options.AddressPreference.temporary
+//   - NWProtocolIP.Options.AddressPreference.default
+//   - NWProtocolIP.Options.AddressPreference.stable
+//   - NWProtocolIP.Options.AddressPreference.temporary
 //
 // Introduced in macOS 11.0.
 //
@@ -1353,7 +1353,7 @@ func (l *Library) enumTagNWProtocolIPOptionsAddressPreference(e NWProtocolIPOpti
 	}
 }
 
-// NWProtocolIPOptionsVersionType provides static members and constructors for Swift Network.NWProtocolIP.Options.Version.
+// NWProtocolIPOptionsVersionType exposes static Swift Network.NWProtocolIP.Options.Version members on a specific [Library].
 type NWProtocolIPOptionsVersionType struct {
 	lib *Library
 }
@@ -1369,9 +1369,9 @@ func (l *Library) NWProtocolIPOptionsVersion() NWProtocolIPOptionsVersionType {
 //
 // # Versions
 //
-// - NWProtocolIP.Options.Version.any
-// - NWProtocolIP.Options.Version.v4
-// - NWProtocolIP.Options.Version.v6
+//   - NWProtocolIP.Options.Version.any
+//   - NWProtocolIP.Options.Version.v4
+//   - NWProtocolIP.Options.Version.v6
 //
 // Introduced in macOS 10.14.
 //
@@ -1435,7 +1435,7 @@ func (l *Library) enumTagNWProtocolIPOptionsVersion(e NWProtocolIPOptionsVersion
 	}
 }
 
-// NWProtocolQUICOptionsDirectionType provides static members and constructors for Swift Network.NWProtocolQUIC.Options.Direction.
+// NWProtocolQUICOptionsDirectionType exposes static Swift Network.NWProtocolQUIC.Options.Direction members on a specific [Library].
 type NWProtocolQUICOptionsDirectionType struct {
 	lib *Library
 }
@@ -1451,8 +1451,8 @@ func (l *Library) NWProtocolQUICOptionsDirection() NWProtocolQUICOptionsDirectio
 //
 // # Direction Values
 //
-// - NWProtocolQUIC.Options.Direction.bidirectional
-// - NWProtocolQUIC.Options.Direction.unidirectional
+//   - NWProtocolQUIC.Options.Direction.bidirectional
+//   - NWProtocolQUIC.Options.Direction.unidirectional
 //
 // Introduced in macOS 12.0.
 //
@@ -1504,7 +1504,7 @@ func (l *Library) enumTagNWProtocolQUICOptionsDirection(e NWProtocolQUICOptionsD
 	}
 }
 
-// NWProtocolWebSocketCloseCodeDefinedType provides static members and constructors for Swift Network.NWProtocolWebSocket.CloseCode.Defined.
+// NWProtocolWebSocketCloseCodeDefinedType exposes static Swift Network.NWProtocolWebSocket.CloseCode.Defined members on a specific [Library].
 type NWProtocolWebSocketCloseCodeDefinedType struct {
 	lib *Library
 }
@@ -1520,18 +1520,18 @@ func (l *Library) NWProtocolWebSocketCloseCodeDefined() NWProtocolWebSocketClose
 //
 // # Defined Close Codes
 //
-// - NWProtocolWebSocket.CloseCode.Defined.normalClosure
-// - NWProtocolWebSocket.CloseCode.Defined.goingAway
-// - NWProtocolWebSocket.CloseCode.Defined.protocolError
-// - NWProtocolWebSocket.CloseCode.Defined.unsupportedData
-// - NWProtocolWebSocket.CloseCode.Defined.noStatusReceived
-// - NWProtocolWebSocket.CloseCode.Defined.abnormalClosure
-// - NWProtocolWebSocket.CloseCode.Defined.invalidFramePayloadData
-// - NWProtocolWebSocket.CloseCode.Defined.policyViolation
-// - NWProtocolWebSocket.CloseCode.Defined.messageTooBig
-// - NWProtocolWebSocket.CloseCode.Defined.mandatoryExtension
-// - NWProtocolWebSocket.CloseCode.Defined.internalServerError
-// - NWProtocolWebSocket.CloseCode.Defined.tlsHandshake
+//   - NWProtocolWebSocket.CloseCode.Defined.normalClosure
+//   - NWProtocolWebSocket.CloseCode.Defined.goingAway
+//   - NWProtocolWebSocket.CloseCode.Defined.protocolError
+//   - NWProtocolWebSocket.CloseCode.Defined.unsupportedData
+//   - NWProtocolWebSocket.CloseCode.Defined.noStatusReceived
+//   - NWProtocolWebSocket.CloseCode.Defined.abnormalClosure
+//   - NWProtocolWebSocket.CloseCode.Defined.invalidFramePayloadData
+//   - NWProtocolWebSocket.CloseCode.Defined.policyViolation
+//   - NWProtocolWebSocket.CloseCode.Defined.messageTooBig
+//   - NWProtocolWebSocket.CloseCode.Defined.mandatoryExtension
+//   - NWProtocolWebSocket.CloseCode.Defined.internalServerError
+//   - NWProtocolWebSocket.CloseCode.Defined.tlsHandshake
 //
 // Introduced in macOS 10.15.
 //
@@ -1703,7 +1703,7 @@ func (l *Library) enumTagNWProtocolWebSocketCloseCodeDefined(e NWProtocolWebSock
 	}
 }
 
-// NWProtocolWebSocketOpcodeType provides static members and constructors for Swift Network.NWProtocolWebSocket.Opcode.
+// NWProtocolWebSocketOpcodeType exposes static Swift Network.NWProtocolWebSocket.Opcode members on a specific [Library].
 type NWProtocolWebSocketOpcodeType struct {
 	lib *Library
 }
@@ -1719,15 +1719,15 @@ func (l *Library) NWProtocolWebSocketOpcode() NWProtocolWebSocketOpcodeType {
 //
 // # Data Types
 //
-// - NWProtocolWebSocket.Opcode.binary
-// - NWProtocolWebSocket.Opcode.text
-// - NWProtocolWebSocket.Opcode.cont
+//   - NWProtocolWebSocket.Opcode.binary
+//   - NWProtocolWebSocket.Opcode.text
+//   - NWProtocolWebSocket.Opcode.cont
 //
 // # Control Types
 //
-// - NWProtocolWebSocket.Opcode.ping
-// - NWProtocolWebSocket.Opcode.pong
-// - NWProtocolWebSocket.Opcode.close
+//   - NWProtocolWebSocket.Opcode.ping
+//   - NWProtocolWebSocket.Opcode.pong
+//   - NWProtocolWebSocket.Opcode.close
 //
 // Introduced in macOS 10.15.
 //
@@ -1829,7 +1829,7 @@ func (l *Library) enumTagNWProtocolWebSocketOpcode(e NWProtocolWebSocketOpcode) 
 	}
 }
 
-// NWProtocolWebSocketResponseStatusType provides static members and constructors for Swift Network.NWProtocolWebSocket.Response.Status.
+// NWProtocolWebSocketResponseStatusType exposes static Swift Network.NWProtocolWebSocket.Response.Status members on a specific [Library].
 type NWProtocolWebSocketResponseStatusType struct {
 	lib *Library
 }
@@ -1845,8 +1845,8 @@ func (l *Library) NWProtocolWebSocketResponseStatus() NWProtocolWebSocketRespons
 //
 // # Handshake Status Values
 //
-// - NWProtocolWebSocket.Response.Status.accept
-// - NWProtocolWebSocket.Response.Status.reject
+//   - NWProtocolWebSocket.Response.Status.accept
+//   - NWProtocolWebSocket.Response.Status.reject
 //
 // Introduced in macOS 10.15.
 //
@@ -1898,7 +1898,7 @@ func (l *Library) enumTagNWProtocolWebSocketResponseStatus(e NWProtocolWebSocket
 	}
 }
 
-// NWProtocolWebSocketVersionType provides static members and constructors for Swift Network.NWProtocolWebSocket.Version.
+// NWProtocolWebSocketVersionType exposes static Swift Network.NWProtocolWebSocket.Version members on a specific [Library].
 type NWProtocolWebSocketVersionType struct {
 	lib *Library
 }
@@ -1914,7 +1914,7 @@ func (l *Library) NWProtocolWebSocketVersion() NWProtocolWebSocketVersionType {
 //
 // # Versions
 //
-// - NWProtocolWebSocket.Version.version13
+//   - NWProtocolWebSocket.Version.version13
 //
 // Introduced in macOS 10.15.
 //

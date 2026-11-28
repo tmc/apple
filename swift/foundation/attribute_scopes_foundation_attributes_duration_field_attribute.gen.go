@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesDurationFieldAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute.
+// AttributeScopesFoundationAttributesDurationFieldAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesDurationFieldAttributeType struct {
 	lib *Library
 }
@@ -42,7 +42,7 @@ func (t AttributeScopesFoundationAttributesDurationFieldAttributeType) AdoptSwif
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field
 //
 // Introduced in macOS 13.0.
 //

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileHandleAsyncBytesType provides static members and constructors for Swift Foundation.FileHandle.AsyncBytes.
+// FileHandleAsyncBytesType exposes static Swift Foundation.FileHandle.AsyncBytes members on a specific [Library].
 type FileHandleAsyncBytesType struct {
 	lib *Library
 }
@@ -46,13 +46,13 @@ func (t FileHandleAsyncBytesType) AdoptSwiftValue(owned *swiftgo.Value) (*FileHa
 //
 // # Adapting Textual Sequences
 //
-// - AsyncCharacterSequence
-// - AsyncUnicodeScalarSequence
-// - AsyncLineSequence
+//   - AsyncCharacterSequence
+//   - AsyncUnicodeScalarSequence
+//   - AsyncLineSequence
 //
 // # Structures
 //
-// - FileHandle.AsyncBytes.Iterator
+//   - FileHandle.AsyncBytes.Iterator
 //
 // Introduced in macOS 12.0.
 //

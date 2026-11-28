@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWParametersPrivacyContextResolverConfigurationType provides static members and constructors for Swift Network.NWParameters.PrivacyContext.ResolverConfiguration.
+// NWParametersPrivacyContextResolverConfigurationType exposes static Swift Network.NWParameters.PrivacyContext.ResolverConfiguration members on a specific [Library].
 type NWParametersPrivacyContextResolverConfigurationType struct {
 	lib *Library
 }
@@ -44,8 +44,8 @@ func (t NWParametersPrivacyContextResolverConfigurationType) AdoptSwiftValue(own
 //
 // # Resolver Types
 //
-// - NWParameters.PrivacyContext.ResolverConfiguration.https(_:serverAddresses:)
-// - NWParameters.PrivacyContext.ResolverConfiguration.tls(_:serverAddresses:)
+//   - NWParameters.PrivacyContext.ResolverConfiguration.https(_:serverAddresses:)
+//   - NWParameters.PrivacyContext.ResolverConfiguration.tls(_:serverAddresses:)
 //
 // Introduced in macOS 11.0.
 //

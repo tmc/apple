@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLSessionDataTaskPublisherType provides static members and constructors for Swift Foundation.URLSession.DataTaskPublisher.
+// URLSessionDataTaskPublisherType exposes static Swift Foundation.URLSession.DataTaskPublisher members on a specific [Library].
 type URLSessionDataTaskPublisherType struct {
 	lib *Library
 }
@@ -44,12 +44,12 @@ func (t URLSessionDataTaskPublisherType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Creating a data task publisher
 //
-// - init(request:session:)
+//   - init(request:session:)
 //
 // # Inspecting data task properties
 //
-// - request
-// - session
+//   - request
+//   - session
 //
 // Introduced in macOS 10.15.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateAnchoredRelativeFormatStyleType provides static members and constructors for Swift Foundation.Date.AnchoredRelativeFormatStyle.
+// DateAnchoredRelativeFormatStyleType exposes static Swift Foundation.Date.AnchoredRelativeFormatStyle members on a specific [Library].
 type DateAnchoredRelativeFormatStyleType struct {
 	lib *Library
 }
@@ -51,24 +51,24 @@ func (t DateAnchoredRelativeFormatStyleType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Initializers
 //
-// - init(anchor:allowedFields:presentation:unitsStyle:locale:calendar:capitalizationContext:)
-// - init(anchor:presentation:unitsStyle:locale:calendar:capitalizationContext:)
+//   - init(anchor:allowedFields:presentation:unitsStyle:locale:calendar:capitalizationContext:)
+//   - init(anchor:presentation:unitsStyle:locale:calendar:capitalizationContext:)
 //
 // # Instance Properties
 //
-// - allowedFields
-// - anchor
-// - calendar
-// - capitalizationContext
-// - locale
-// - presentation
-// - unitsStyle
+//   - allowedFields
+//   - anchor
+//   - calendar
+//   - capitalizationContext
+//   - locale
+//   - presentation
+//   - unitsStyle
 //
 // # Type Aliases
 //
-// - Date.AnchoredRelativeFormatStyle.Field
-// - Date.AnchoredRelativeFormatStyle.Presentation
-// - Date.AnchoredRelativeFormatStyle.UnitsStyle
+//   - Date.AnchoredRelativeFormatStyle.Field
+//   - Date.AnchoredRelativeFormatStyle.Presentation
+//   - Date.AnchoredRelativeFormatStyle.UnitsStyle
 //
 // Introduced in macOS 15.0.
 //
@@ -394,7 +394,7 @@ var planDateAnchoredRelativeFormatStyleTypeNewAnchorPresentationUnitsStyleLocale
 //
 // # Swift parameters
 //
-// - anchor — The date the formatted output is referring to.
+//   - anchor: The date the formatted output is referring to.
 //
 // Introduced in macOS 15.0.
 //
@@ -420,7 +420,7 @@ func (t DateAnchoredRelativeFormatStyleType) NewAnchorPresentationUnitsStyleLoca
 //
 // # Swift parameters
 //
-// - anchor — The date the formatted output is referring to.
+//   - anchor: The date the formatted output is referring to.
 //
 // Introduced in macOS 15.0.
 //
@@ -523,6 +523,8 @@ func (t DateAnchoredRelativeFormatStyleType) Equal(lhs *DateAnchoredRelativeForm
 }
 
 // DateAnchoredRelativeFormatStyleEqual calls Swift Date.AnchoredRelativeFormatStyle.==(a:b:).
+//
+// Prefer [DateAnchoredRelativeFormatStyle.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DateAnchoredRelativeFormatStyleEqual(lhs *DateAnchoredRelativeFormatStyle, rhs *DateAnchoredRelativeFormatStyle) (bool, error) {
 	return Default().DateAnchoredRelativeFormatStyle().Equal(lhs, rhs)

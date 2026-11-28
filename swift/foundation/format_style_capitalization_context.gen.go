@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FormatStyleCapitalizationContextType provides static members and constructors for Swift Foundation.FormatStyleCapitalizationContext.
+// FormatStyleCapitalizationContextType exposes static Swift Foundation.FormatStyleCapitalizationContext members on a specific [Library].
 type FormatStyleCapitalizationContextType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t FormatStyleCapitalizationContextType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Customizing Style Behavior
 //
-// - unknown
-// - standalone
-// - listItem
-// - beginningOfSentence
-// - middleOfSentence
+//   - unknown
+//   - standalone
+//   - listItem
+//   - beginningOfSentence
+//   - middleOfSentence
 //
 // Introduced in macOS 12.0.
 //
@@ -291,6 +291,8 @@ func (t FormatStyleCapitalizationContextType) Equal(lhs *FormatStyleCapitalizati
 }
 
 // FormatStyleCapitalizationContextEqual calls Swift FormatStyleCapitalizationContext.==(a:b:).
+//
+// Prefer [FormatStyleCapitalizationContext.Equal] when comparing an existing value.
 func FormatStyleCapitalizationContextEqual(lhs *FormatStyleCapitalizationContext, rhs *FormatStyleCapitalizationContext) (bool, error) {
 	return Default().FormatStyleCapitalizationContext().Equal(lhs, rhs)
 }

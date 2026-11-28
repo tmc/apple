@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GeneratedContentKindType provides static members and constructors for Swift FoundationModels.GeneratedContent.Kind.
+// GeneratedContentKindType exposes static Swift FoundationModels.GeneratedContent.Kind members on a specific [Library].
 type GeneratedContentKindType struct {
 	lib *Library
 }
@@ -50,12 +50,12 @@ func (t GeneratedContentKindType) AdoptSwiftValue(owned *swiftgo.Value) (*Genera
 //
 // # Getting the kind of content
 //
-// - GeneratedContent.Kind.array(_:)
-// - GeneratedContent.Kind.bool(_:)
-// - GeneratedContent.Kind.null
-// - GeneratedContent.Kind.number(_:)
-// - GeneratedContent.Kind.string(_:)
-// - GeneratedContent.Kind.structure(properties:orderedKeys:)
+//   - GeneratedContent.Kind.array(_:)
+//   - GeneratedContent.Kind.bool(_:)
+//   - GeneratedContent.Kind.null
+//   - GeneratedContent.Kind.number(_:)
+//   - GeneratedContent.Kind.string(_:)
+//   - GeneratedContent.Kind.structure(properties:orderedKeys:)
 //
 // Introduced in macOS 26.0.
 //
@@ -320,7 +320,7 @@ func (l *Library) tagGeneratedContentKindNumber() (uint32, error) {
 //
 // # Swift parameters
 //
-// - value — The numeric value as a Double.
+//   - value: The numeric value as a Double.
 //
 // Introduced in macOS 26.0.
 //
@@ -439,6 +439,8 @@ func (t GeneratedContentKindType) Equal(lhs *GeneratedContentKind, rhs *Generate
 }
 
 // GeneratedContentKindEqual calls Swift GeneratedContent.Kind.==(a:b:).
+//
+// Prefer [GeneratedContentKind.Equal] when comparing an existing value.
 func GeneratedContentKindEqual(lhs *GeneratedContentKind, rhs *GeneratedContentKind) (bool, error) {
 	return Default().GeneratedContentKind().Equal(lhs, rhs)
 }

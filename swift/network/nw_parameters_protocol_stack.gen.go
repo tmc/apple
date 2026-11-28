@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWParametersProtocolStackType provides static members and constructors for Swift Network.NWParameters.ProtocolStack.
+// NWParametersProtocolStackType exposes static Swift Network.NWParameters.ProtocolStack members on a specific [Library].
 type NWParametersProtocolStackType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t NWParametersProtocolStackType) AdoptSwiftValue(owned *swiftgo.Value) (*N
 //
 // # Adding Application Protocols
 //
-// - applicationProtocols
+//   - applicationProtocols
 //
 // # Configuring Lower Protocols
 //
-// - transportProtocol
-// - internetProtocol
+//   - transportProtocol
+//   - internetProtocol
 //
 // Introduced in macOS 10.14.
 //
@@ -168,7 +168,6 @@ func (v *NWParametersProtocolStack) SetApplicationProtocols(newValue []*NWProtoc
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -288,7 +287,6 @@ func (v *NWParametersProtocolStack) SetTransportProtocol(newValue *NWProtocolOpt
 		return
 	}
 	called = true
-	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
 	if err != nil {
@@ -351,7 +349,6 @@ func (v *NWParametersProtocolStack) SetInternetProtocol(newValue *NWProtocolOpti
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolVerbatimHourHourCycleType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle.
+// DateFormatStyleSymbolVerbatimHourHourCycleType exposes static Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle members on a specific [Library].
 type DateFormatStyleSymbolVerbatimHourHourCycleType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t DateFormatStyleSymbolVerbatimHourHourCycleType) AdoptSwiftValue(owned *s
 //
 // # Modifying a Verbatim Hour HourCycle
 //
-// - oneBased
-// - zeroBased
+//   - oneBased
+//   - zeroBased
 //
 // # Comparing Verbatim Hour Clock HourCycles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -205,6 +205,8 @@ func (t DateFormatStyleSymbolVerbatimHourHourCycleType) Equal(lhs *DateFormatSty
 }
 
 // DateFormatStyleSymbolVerbatimHourHourCycleEqual calls Swift Date.FormatStyle.Symbol.VerbatimHour.HourCycle.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolVerbatimHourHourCycle.Equal] when comparing an existing value.
 func DateFormatStyleSymbolVerbatimHourHourCycleEqual(lhs *DateFormatStyleSymbolVerbatimHourHourCycle, rhs *DateFormatStyleSymbolVerbatimHourHourCycle) (bool, error) {
 	return Default().DateFormatStyleSymbolVerbatimHourHourCycle().Equal(lhs, rhs)
 }

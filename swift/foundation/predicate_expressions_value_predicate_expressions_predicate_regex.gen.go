@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsValuePredicateExpressionsPredicateRegexType provides static members and constructors for Swift Foundation.PredicateExpressions.Value<Foundation.PredicateExpressions.PredicateRegex>.
+// PredicateExpressionsValuePredicateExpressionsPredicateRegexType exposes static Swift Foundation.PredicateExpressions.Value<Foundation.PredicateExpressions.PredicateRegex> members on a specific [Library].
 type PredicateExpressionsValuePredicateExpressionsPredicateRegexType struct {
 	lib *Library
 }
@@ -62,11 +62,11 @@ func (t PredicateExpressionsValuePredicateExpressionsPredicateRegexType) AdoptSw
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - value
+//   - value
 //
 // Introduced in macOS 14.0.
 //

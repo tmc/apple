@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributeScopesFoundationAttributesLinkAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LinkAttribute.
+// AttributeScopesFoundationAttributesLinkAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LinkAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesLinkAttributeType struct {
 	lib *Library
 }
@@ -111,7 +111,6 @@ func (t AttributeScopesFoundationAttributesLinkAttributeType) SetName(newValue s
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(0, 0, args)
 	if err != nil {

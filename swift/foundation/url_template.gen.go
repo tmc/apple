@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLTemplateType provides static members and constructors for Swift Foundation.URL.Template.
+// URLTemplateType exposes static Swift Foundation.URL.Template members on a specific [Library].
 type URLTemplateType struct {
 	lib *Library
 }
@@ -66,12 +66,12 @@ func (t URLTemplateType) AdoptSwiftValue(owned *swiftgo.Value) (*URLTemplate, er
 //
 // # Structures
 //
-// - URL.Template.Value
-// - URL.Template.VariableName
+//   - URL.Template.Value
+//   - URL.Template.VariableName
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -161,6 +161,8 @@ func (t URLTemplateType) Equal(lhs *URLTemplate, rhs *URLTemplate) (bool, error)
 }
 
 // URLTemplateEqual calls Swift URL.Template.==(a:b:).
+//
+// Prefer [URLTemplate.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func URLTemplateEqual(lhs *URLTemplate, rhs *URLTemplate) (bool, error) {
 	return Default().URLTemplate().Equal(lhs, rhs)
@@ -291,7 +293,6 @@ func (t URLTemplateType) New(template string) (*URLTemplate, error) {
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

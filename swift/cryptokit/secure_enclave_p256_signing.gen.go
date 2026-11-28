@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveP256SigningType provides static members and constructors for Swift CryptoKit.SecureEnclave.P256.Signing.
+// SecureEnclaveP256SigningType exposes static Swift CryptoKit.SecureEnclave.P256.Signing members on a specific [Library].
 type SecureEnclaveP256SigningType struct {
 	lib *Library
 }

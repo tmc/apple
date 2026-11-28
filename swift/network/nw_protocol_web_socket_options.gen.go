@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWProtocolWebSocketOptionsType provides static members and constructors for Swift Network.NWProtocolWebSocket.Options.
+// NWProtocolWebSocketOptionsType exposes static Swift Network.NWProtocolWebSocket.Options members on a specific [Library].
 type NWProtocolWebSocketOptionsType struct {
 	lib *Library
 }
@@ -50,21 +50,21 @@ func (t NWProtocolWebSocketOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Configuring WebSocket Options
 //
-// - init(_:)
-// - NWProtocolWebSocket.Version
-// - autoReplyPing
-// - maximumMessageSize
+//   - init(_:)
+//   - NWProtocolWebSocket.Version
+//   - autoReplyPing
+//   - maximumMessageSize
 //
 // # Configuring Client Handshakes
 //
-// - setAdditionalHeaders(_:)
-// - setSubprotocols(_:)
-// - skipHandshake
+//   - setAdditionalHeaders(_:)
+//   - setSubprotocols(_:)
+//   - skipHandshake
 //
 // # Handling Server Handshakes
 //
-// - setClientRequestHandler(_:handler:)
-// - NWProtocolWebSocket.Response
+//   - setClientRequestHandler(_:handler:)
+//   - NWProtocolWebSocket.Response
 //
 // Introduced in macOS 10.15.
 //
@@ -366,7 +366,6 @@ func (t NWProtocolWebSocketOptionsType) swiftgenCallNew(version NWProtocolWebSoc
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

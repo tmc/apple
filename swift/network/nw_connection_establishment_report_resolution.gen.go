@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionEstablishmentReportResolutionType provides static members and constructors for Swift Network.NWConnection.EstablishmentReport.Resolution.
+// NWConnectionEstablishmentReportResolutionType exposes static Swift Network.NWConnection.EstablishmentReport.Resolution members on a specific [Library].
 type NWConnectionEstablishmentReportResolutionType struct {
 	lib *Library
 }
@@ -46,17 +46,17 @@ func (t NWConnectionEstablishmentReportResolutionType) AdoptSwiftValue(owned *sw
 //
 // # Measuring Performance
 //
-// - duration
-// - source
-// - NWConnection.EstablishmentReport.Resolution.Source
-// - dnsProtocol
-// - NWConnection.EstablishmentReport.Resolution.DNSProtocol
+//   - duration
+//   - source
+//   - NWConnection.EstablishmentReport.Resolution.Source
+//   - dnsProtocol
+//   - NWConnection.EstablishmentReport.Resolution.DNSProtocol
 //
 // # Examining Resolved Endpoints
 //
-// - successfulEndpoint
-// - preferredEndpoint
-// - endpointCount
+//   - successfulEndpoint
+//   - preferredEndpoint
+//   - endpointCount
 //
 // Introduced in macOS 10.15.
 //

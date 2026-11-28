@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLBlitOptionType provides static members and constructors for Swift Metal.MTLBlitOption.
+// MTLBlitOptionType exposes static Swift Metal.MTLBlitOption members on a specific [Library].
 type MTLBlitOptionType struct {
 	lib *Library
 }
@@ -43,16 +43,16 @@ func (t MTLBlitOptionType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLBlitOption
 //
 // # Depth and stencil buffer options
 //
-// - depthFromDepthStencil
-// - stencilFromDepthStencil
+//   - depthFromDepthStencil
+//   - stencilFromDepthStencil
 //
 // # Texture compression options
 //
-// - rowLinearPVRTC
+//   - rowLinearPVRTC
 //
 // # Swift support
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.11.
 //

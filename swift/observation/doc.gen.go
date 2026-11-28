@@ -12,11 +12,11 @@
 //
 // The Observation frameworks provides the following capabilities:
 //
-// - Marking a type as observable
+//   - Marking a type as observable
 //
-// - Tracking changes within an instance of an observable type
+//   - Tracking changes within an instance of an observable type
 //
-// - Observing and utilizing those changes elsewhere, such as in an app’s user interface
+//   - Observing and utilizing those changes elsewhere, such as in an app’s user interface
 //
 // To declare a type as observable, attach the Observable() macro to the type declaration. This macro declares and implements conformance to the Observable protocol to the type at compile time.
 //
@@ -24,27 +24,27 @@
 //
 // # Observable conformance
 //
-// - Observable()
-// - Observable
+//   - Observable()
+//   - Observable
 //
 // # Change tracking
 //
-// - withObservationTracking(_:onChange:)
-// - ObservationRegistrar
+//   - withObservationTracking(_:onChange:)
+//   - ObservationRegistrar
 //
 // # Observation in SwiftUI
 //
-// - Managing model data in your app
-// - Migrating from the Observable Object protocol to the Observable macro
+//   - Managing model data in your app
+//   - Migrating from the Observable Object protocol to the Observable macro
 //
 // # Structures
 //
-// - Observations
+//   - Observations
 //
 // # Macros
 //
-// - ObservationIgnored()
-// - ObservationTracked()
+//   - ObservationIgnored()
+//   - ObservationTracked()
 //
 // See https://developer.apple.com/documentation/observation for the Swift documentation.
 package observation

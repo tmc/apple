@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeContainerBuilderType provides static members and constructors for Swift Foundation.AttributeContainer.Builder.
+// AttributeContainerBuilderType exposes static Swift Foundation.AttributeContainer.Builder members on a specific [Library].
 type AttributeContainerBuilderType struct {
 	lib *Library
 }
@@ -69,7 +69,7 @@ func (t AttributeContainerBuilderType) SwiftType(typeArgs ...swiftruntime.Type) 
 //
 // # Calling Builder Functions
 //
-// - callAsFunction(_:)
+//   - callAsFunction(_:)
 //
 // Introduced in macOS 12.0.
 //

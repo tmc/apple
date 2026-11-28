@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationSchemaSchemaErrorType provides static members and constructors for Swift FoundationModels.GenerationSchema.SchemaError.
+// GenerationSchemaSchemaErrorType exposes static Swift FoundationModels.GenerationSchema.SchemaError members on a specific [Library].
 type GenerationSchemaSchemaErrorType struct {
 	lib *Library
 }
@@ -44,23 +44,23 @@ func (t GenerationSchemaSchemaErrorType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Getting schema errors
 //
-// - GenerationSchema.SchemaError.duplicateProperty(schema:property:context:)
-// - GenerationSchema.SchemaError.duplicateType(schema:type:context:)
-// - GenerationSchema.SchemaError.emptyTypeChoices(schema:context:)
-// - GenerationSchema.SchemaError.undefinedReferences(schema:references:context:)
-// - GenerationSchema.SchemaError.Context
+//   - GenerationSchema.SchemaError.duplicateProperty(schema:property:context:)
+//   - GenerationSchema.SchemaError.duplicateType(schema:type:context:)
+//   - GenerationSchema.SchemaError.emptyTypeChoices(schema:context:)
+//   - GenerationSchema.SchemaError.undefinedReferences(schema:references:context:)
+//   - GenerationSchema.SchemaError.Context
 //
 // # Getting the error description
 //
-// - errorDescription
+//   - errorDescription
 //
 // # Getting the recovery suggestion
 //
-// - recoverySuggestion
+//   - recoverySuggestion
 //
 // # Default Implementations
 //
-// - LocalizedError Implementations
+//   - LocalizedError Implementations
 //
 // Introduced in macOS 26.0.
 //

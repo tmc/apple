@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolUDPMetadataType provides static members and constructors for Swift Network.NWProtocolUDP.Metadata.
+// NWProtocolUDPMetadataType exposes static Swift Network.NWProtocolUDP.Metadata members on a specific [Library].
 type NWProtocolUDPMetadataType struct {
 	lib *Library
 }
@@ -47,7 +47,7 @@ func (t NWProtocolUDPMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPro
 //
 // # Creating UDP Messages
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 10.14.
 //

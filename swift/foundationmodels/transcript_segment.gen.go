@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TranscriptSegmentType provides static members and constructors for Swift FoundationModels.Transcript.Segment.
+// TranscriptSegmentType exposes static Swift FoundationModels.Transcript.Segment members on a specific [Library].
 type TranscriptSegmentType struct {
 	lib *Library
 }
@@ -48,10 +48,10 @@ func (t TranscriptSegmentType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcrip
 //
 // # Segment cases
 //
-// - Transcript.Segment.text(_:)
-// - Transcript.Segment.attachment(_:)
-// - Transcript.Segment.structure(_:)
-// - Transcript.Segment.custom(_:)
+//   - Transcript.Segment.text(_:)
+//   - Transcript.Segment.attachment(_:)
+//   - Transcript.Segment.structure(_:)
+//   - Transcript.Segment.custom(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -423,6 +423,8 @@ func (t TranscriptSegmentType) Equal(lhs *TranscriptSegment, rhs *TranscriptSegm
 }
 
 // TranscriptSegmentEqual calls Swift Transcript.Segment.==(a:b:).
+//
+// Prefer [TranscriptSegment.Equal] when comparing an existing value.
 func TranscriptSegmentEqual(lhs *TranscriptSegment, rhs *TranscriptSegment) (bool, error) {
 	return Default().TranscriptSegment().Equal(lhs, rhs)
 }

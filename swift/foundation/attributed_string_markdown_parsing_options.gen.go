@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributedStringMarkdownParsingOptionsType provides static members and constructors for Swift Foundation.AttributedString.MarkdownParsingOptions.
+// AttributedStringMarkdownParsingOptionsType exposes static Swift Foundation.AttributedString.MarkdownParsingOptions members on a specific [Library].
 type AttributedStringMarkdownParsingOptionsType struct {
 	lib *Library
 }
@@ -49,18 +49,18 @@ func (t AttributedStringMarkdownParsingOptionsType) AdoptSwiftValue(owned *swift
 //
 // # Creating Markdown Parsing Options
 //
-// - init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:)
-// - init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:appliesSourcePositionAttributes:)
+//   - init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:)
+//   - init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:appliesSourcePositionAttributes:)
 //
 // # Accessing Options
 //
-// - allowsExtendedAttributes
-// - appliesSourcePositionAttributes
-// - failurePolicy
-// - AttributedString.MarkdownParsingOptions.FailurePolicy
-// - interpretedSyntax
-// - AttributedString.MarkdownParsingOptions.InterpretedSyntax
-// - languageCode
+//   - allowsExtendedAttributes
+//   - appliesSourcePositionAttributes
+//   - failurePolicy
+//   - AttributedString.MarkdownParsingOptions.FailurePolicy
+//   - interpretedSyntax
+//   - AttributedString.MarkdownParsingOptions.InterpretedSyntax
+//   - languageCode
 //
 // Introduced in macOS 12.0.
 //
@@ -227,10 +227,10 @@ var planAttributedStringMarkdownParsingOptionsTypeNewAllowsExtendedAttributesInt
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
 //
 // Introduced in macOS 12.0.
 //
@@ -293,7 +293,6 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -309,10 +308,10 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
 //
 // Introduced in macOS 12.0.
 //
@@ -321,23 +320,16 @@ func NewAttributedStringMarkdownParsingOptionsAllowsExtendedAttributesInterprete
 	return Default().AttributedStringMarkdownParsingOptions().NewAllowsExtendedAttributesInterpretedSyntaxFailurePolicyLanguageCode(allowsExtendedAttributes, interpretedSyntax, failurePolicy, languageCode)
 }
 
-// AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:) with trailing default
-var planAttributedStringMarkdownParsingOptionsTypeNewAllowsExtendedAttributesInterpretedSyntaxFailurePolicy = swiftcall.Plan{
-	Symbol: "$s10Foundation16AttributedStringV22MarkdownParsingOptionsV24allowsExtendedAttributes17interpretedSyntax13failurePolicy12languageCodeAESb_AE011InterpretedK0OAE07FailureM0OSSSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewAllowsExtendedAttributesInterpretedSyntaxFailurePolicy calls Swift AttributedString.MarkdownParsingOptions.init(allowsExtendedAttributes:interpretedSyntax:failurePolicy:languageCode:) with trailing default.
 //
 // Creates a Markdown parsing options instance with the specified values.
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
 //
 // Introduced in macOS 12.0.
 //
@@ -350,7 +342,7 @@ func (t AttributedStringMarkdownParsingOptionsType) NewAllowsExtendedAttributesI
 
 func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtendedAttributesInterpretedSyntaxFailurePolicy(allowsExtendedAttributes bool, interpretedSyntax *AttributedStringMarkdownParsingOptionsInterpretedSyntax, failurePolicy *AttributedStringMarkdownParsingOptionsFailurePolicy) (*AttributedStringMarkdownParsingOptions, error) {
 	var _swiftDefault3 *string = nil
-	bp, err := t.lib.bind(planAttributedStringMarkdownParsingOptionsTypeNewAllowsExtendedAttributesInterpretedSyntaxFailurePolicy)
+	bp, err := t.lib.bind(planAttributedStringMarkdownParsingOptionsTypeNewAllowsExtendedAttributesInterpretedSyntaxFailurePolicyLanguageCode)
 	if err != nil {
 		return nil, err
 	}
@@ -401,7 +393,6 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -417,10 +408,10 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
 //
 // Introduced in macOS 12.0.
 //
@@ -442,11 +433,11 @@ var planAttributedStringMarkdownParsingOptionsTypeNewAllowsExtendedAttributesInt
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
-// - appliesSourcePositionAttributes — A Boolean value that indicates whether parsing applies attributes that indicate the position of attribute text in the original Markdown string. If this value is true, the resulting string may contain attributes of type AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
+//   - appliesSourcePositionAttributes: A Boolean value that indicates whether parsing applies attributes that indicate the position of attribute text in the original Markdown string. If this value is true, the resulting string may contain attributes of type AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.
 //
 // Introduced in macOS 13.0.
 //
@@ -510,7 +501,6 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -526,11 +516,11 @@ func (t AttributedStringMarkdownParsingOptionsType) swiftgenCallNewAllowsExtende
 //
 // # Swift parameters
 //
-// - allowsExtendedAttributes — A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
-// - interpretedSyntax — The syntax for intepreting a Markdown string.
-// - failurePolicy — The policy for handling a parsing failure.
-// - languageCode — The BCP-47 language code for this document.
-// - appliesSourcePositionAttributes — A Boolean value that indicates whether parsing applies attributes that indicate the position of attribute text in the original Markdown string. If this value is true, the resulting string may contain attributes of type AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.
+//   - allowsExtendedAttributes: A Boolean value that indicates whether parsing allows extensions to Markdown that specify extended attributes.
+//   - interpretedSyntax: The syntax for intepreting a Markdown string.
+//   - failurePolicy: The policy for handling a parsing failure.
+//   - languageCode: The BCP-47 language code for this document.
+//   - appliesSourcePositionAttributes: A Boolean value that indicates whether parsing applies attributes that indicate the position of attribute text in the original Markdown string. If this value is true, the resulting string may contain attributes of type AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.
 //
 // Introduced in macOS 13.0.
 //

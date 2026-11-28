@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// JSONEncoderOutputFormattingType provides static members and constructors for Swift Foundation.JSONEncoder.OutputFormatting.
+// JSONEncoderOutputFormattingType exposes static Swift Foundation.JSONEncoder.OutputFormatting members on a specific [Library].
 type JSONEncoderOutputFormattingType struct {
 	lib *Library
 }
@@ -44,15 +44,15 @@ func (t JSONEncoderOutputFormattingType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Formatting Output
 //
-// - prettyPrinted
-// - sortedKeys
-// - withoutEscapingSlashes
+//   - prettyPrinted
+//   - sortedKeys
+//   - withoutEscapingSlashes
 //
 // # Creating Options
 //
-// - init(rawValue:)
-// - rawValue
-// - init()
+//   - init(rawValue:)
+//   - rawValue
+//   - init()
 //
 // Introduced in macOS 10.10.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDataSearchOptionsType provides static members and constructors for Swift Foundation.NSData.SearchOptions.
+// NSDataSearchOptionsType exposes static Swift Foundation.NSData.SearchOptions members on a specific [Library].
 type NSDataSearchOptionsType struct {
 	lib *Library
 }
@@ -45,12 +45,12 @@ func (t NSDataSearchOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSDataS
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - backwards
-// - anchored
+//   - backwards
+//   - anchored
 //
 // Introduced in macOS 10.6.
 //

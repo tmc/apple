@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkConnectionQUICType provides static members and constructors for Swift Network.NetworkConnection<Network.QUIC>.
+// NetworkConnectionQUICType exposes static Swift Network.NetworkConnection<Network.QUIC> members on a specific [Library].
 type NetworkConnectionQUICType struct {
 	lib *Library
 }
@@ -79,43 +79,43 @@ func (t NetworkConnectionQUICType) AdoptSwiftValue(owned *swiftgo.Value) (*Netwo
 //
 // # Initializers
 //
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
 //
 // # Instance Properties
 //
-// - applicationError
-// - currentPath
-// - datagrams
-// - keepalive
-// - localEndpoint
-// - negotiatedALPN
-// - remoteEndpoint
-// - remoteIdleTimeout
-// - remoteMaxStreamsBidirectional
-// - remoteMaxStreamsUnidirectional
-// - securityProtocolMetadata
-// - usableDatagramFrameSize
-// - wifiAware
+//   - applicationError
+//   - currentPath
+//   - datagrams
+//   - keepalive
+//   - localEndpoint
+//   - negotiatedALPN
+//   - remoteEndpoint
+//   - remoteIdleTimeout
+//   - remoteMaxStreamsBidirectional
+//   - remoteMaxStreamsUnidirectional
+//   - securityProtocolMetadata
+//   - usableDatagramFrameSize
+//   - wifiAware
 //
 // # Instance Methods
 //
-// - inboundStreams(_:)
-// - inboundStreams(prepending:_:)
-// - onBetterPathUpdate(_:)
-// - onPathUpdate(_:)
-// - onStateUpdate(_:)
-// - onViabilityUpdate(_:)
-// - openStream(directionality:)
-// - openStream(directionality:_:)
-// - start()
-// - tryNextEndpoint()
+//   - inboundStreams(_:)
+//   - inboundStreams(prepending:_:)
+//   - onBetterPathUpdate(_:)
+//   - onPathUpdate(_:)
+//   - onStateUpdate(_:)
+//   - onViabilityUpdate(_:)
+//   - openStream(directionality:)
+//   - openStream(directionality:_:)
+//   - start()
+//   - tryNextEndpoint()
 //
 // Introduced in macOS 26.0.
 //
@@ -264,7 +264,6 @@ func (v *NetworkConnectionQUIC) SetApplicationError(newValue *NWProtocolQUICAppl
 	if err != nil {
 		return err
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -455,7 +454,6 @@ func (v *NetworkConnectionQUIC) SetKeepalive(newValue *NWProtocolQUICMetadataKee
 	if err != nil {
 		return err
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UserDefaultsSizeLimitExceededMessageType provides static members and constructors for Swift Foundation.UserDefaults.SizeLimitExceededMessage.
+// UserDefaultsSizeLimitExceededMessageType exposes static Swift Foundation.UserDefaults.SizeLimitExceededMessage members on a specific [Library].
 type UserDefaultsSizeLimitExceededMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t UserDefaultsSizeLimitExceededMessageType) AdoptSwiftValue(owned *swiftgo
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

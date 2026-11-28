@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObjectiveCNSObjectKeyValueObservingPublisherType provides static members and constructors for Swift ObjectiveC.NSObject.KeyValueObservingPublisher.
+// ObjectiveCNSObjectKeyValueObservingPublisherType exposes static Swift ObjectiveC.NSObject.KeyValueObservingPublisher members on a specific [Library].
 type ObjectiveCNSObjectKeyValueObservingPublisherType struct {
 	lib *Library
 }

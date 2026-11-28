@@ -17,7 +17,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TimeZoneType provides static members and constructors for Swift Foundation.TimeZone.
+// TimeZoneType exposes static Swift Foundation.TimeZone members on a specific [Library].
 type TimeZoneType struct {
 	lib *Library
 }
@@ -59,53 +59,53 @@ func (t TimeZoneType) AdoptSwiftValue(owned *swiftgo.Value) (*TimeZone, error) {
 //
 // # Getting the Current Time Zone
 //
-// - autoupdatingCurrent
-// - current
+//   - autoupdatingCurrent
+//   - current
 //
 // # Creating a Time Zone
 //
-// - init(secondsFromGMT:)
-// - knownTimeZoneIdentifiers
-// - abbreviationDictionary
+//   - init(secondsFromGMT:)
+//   - knownTimeZoneIdentifiers
+//   - abbreviationDictionary
 //
 // # Getting Time Zone Information
 //
-// - identifier
-// - abbreviation(for:)
-// - secondsFromGMT(for:)
-// - timeZoneDataVersion
+//   - identifier
+//   - abbreviation(for:)
+//   - secondsFromGMT(for:)
+//   - timeZoneDataVersion
 //
 // # Working with Daylight Savings
 //
-// - isDaylightSavingTime(for:)
-// - daylightSavingTimeOffset(for:)
-// - nextDaylightSavingTimeTransition
-// - nextDaylightSavingTimeTransition(after:)
+//   - isDaylightSavingTime(for:)
+//   - daylightSavingTimeOffset(for:)
+//   - nextDaylightSavingTimeTransition
+//   - nextDaylightSavingTimeTransition(after:)
 //
 // # Describing Time Zones
 //
-// - localizedName(for:locale:)
+//   - localizedName(for:locale:)
 //
 // # Working with notification messages
 //
-// - TimeZone.SystemTimeZoneDidChangeMessage
+//   - TimeZone.SystemTimeZoneDidChangeMessage
 //
 // # Using Reference Types
 //
-// - NSTimeZone
+//   - NSTimeZone
 //
 // # Initializers
 //
-// - init(abbreviation:)
-// - init(identifier:)
+//   - init(abbreviation:)
+//   - init(identifier:)
 //
 // # Type Aliases
 //
-// - TimeZone.NameStyle
+//   - TimeZone.NameStyle
 //
 // # Type Properties
 //
-// - gmt
+//   - gmt
 //
 // Introduced in macOS 10.10.
 //
@@ -317,7 +317,7 @@ var planTimeZoneTypeNewSecondsFromGMT = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - seconds — The number of seconds from GMT.
+//   - seconds: The number of seconds from GMT.
 //
 // # Return value
 //
@@ -359,7 +359,7 @@ func (t TimeZoneType) NewSecondsFromGMT(seconds int) (*TimeZone, error) {
 //
 // # Swift parameters
 //
-// - seconds — The number of seconds from GMT.
+//   - seconds: The number of seconds from GMT.
 //
 // # Return value
 //
@@ -387,7 +387,7 @@ var planTimeZoneTypeNewAbbreviation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - abbreviation — The abbreviation for the time zone.
+//   - abbreviation: The abbreviation for the time zone.
 //
 // # Return value
 //
@@ -434,7 +434,7 @@ func (t TimeZoneType) NewAbbreviation(abbreviation string) (*TimeZone, error) {
 //
 // # Swift parameters
 //
-// - abbreviation — The abbreviation for the time zone.
+//   - abbreviation: The abbreviation for the time zone.
 //
 // # Return value
 //
@@ -557,7 +557,7 @@ var planTimeZoneSecondsFromGMT = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to use for the calculation. The default value is the current date.
+//   - date: The date to use for the calculation. The default value is the current date.
 //
 // Introduced in macOS 10.10.
 //
@@ -588,7 +588,7 @@ var planTimeZoneAbbreviation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to use for the calculation. The default value is the current date.
+//   - date: The date to use for the calculation. The default value is the current date.
 //
 // Introduced in macOS 10.10.
 //
@@ -619,7 +619,7 @@ var planTimeZoneIsDaylightSavingTime = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to use for the calculation. The default value is the current date.
+//   - date: The date to use for the calculation. The default value is the current date.
 //
 // Introduced in macOS 10.10.
 //
@@ -648,7 +648,7 @@ var planTimeZoneDaylightSavingTimeOffset = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to use for the calculation. The default value is the current date.
+//   - date: The date to use for the calculation. The default value is the current date.
 //
 // Introduced in macOS 10.10.
 //
@@ -677,7 +677,7 @@ var planTimeZoneNextDaylightSavingTimeTransitionAfter = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — A date.
+//   - date: A date.
 //
 // # Return value
 //
@@ -756,7 +756,6 @@ func (t TimeZoneType) SetAbbreviationDictionary(newValue map[string]string) erro
 	args := []swiftcall.Arg{
 		swiftcall.Int(dictArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(0, 0, args)
 	if err != nil {
@@ -966,6 +965,8 @@ func (t TimeZoneType) Equal(lhs *TimeZone, rhs *TimeZone) (bool, error) {
 }
 
 // TimeZoneEqual calls Swift TimeZone.==(lhs:rhs:).
+//
+// Prefer [TimeZone.Equal] when comparing an existing value.
 func TimeZoneEqual(lhs *TimeZone, rhs *TimeZone) (bool, error) {
 	return Default().TimeZone().Equal(lhs, rhs)
 }

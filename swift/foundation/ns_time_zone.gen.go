@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSTimeZoneType provides static members and constructors for Swift Foundation.NSTimeZone.
+// NSTimeZoneType exposes static Swift Foundation.NSTimeZone members on a specific [Library].
 type NSTimeZoneType struct {
 	lib *Library
 }
@@ -59,56 +59,56 @@ func (t NSTimeZoneType) AdoptSwiftValue(owned *swiftgo.Value) (*NSTimeZone, erro
 //
 // # Working with System Time Zones
 //
-// - local
-// - system
-// - resetSystemTimeZone()
-// - default
+//   - local
+//   - system
+//   - resetSystemTimeZone()
+//   - default
 //
 // # Creating Time Zones
 //
-// - init(name:)
-// - init(name:data:)
-// - init(abbreviation:)
-// - init(forSecondsFromGMT:)
-// - knownTimeZoneNames
-// - abbreviationDictionary
+//   - init(name:)
+//   - init(name:data:)
+//   - init(abbreviation:)
+//   - init(forSecondsFromGMT:)
+//   - knownTimeZoneNames
+//   - abbreviationDictionary
 //
 // # Getting Time Zone Information
 //
-// - name
-// - abbreviation
-// - abbreviation(for:)
-// - secondsFromGMT
-// - secondsFromGMT(for:)
-// - data
-// - timeZoneDataVersion
-// - NSTimeZone.NameStyle
+//   - name
+//   - abbreviation
+//   - abbreviation(for:)
+//   - secondsFromGMT
+//   - secondsFromGMT(for:)
+//   - data
+//   - timeZoneDataVersion
+//   - NSTimeZone.NameStyle
 //
 // # Working with Daylight Savings
 //
-// - isDaylightSavingTime
-// - isDaylightSavingTime(for:)
-// - daylightSavingTimeOffset
-// - daylightSavingTimeOffset(for:)
-// - nextDaylightSavingTimeTransition
-// - nextDaylightSavingTimeTransition(after:)
+//   - isDaylightSavingTime
+//   - isDaylightSavingTime(for:)
+//   - daylightSavingTimeOffset
+//   - daylightSavingTimeOffset(for:)
+//   - nextDaylightSavingTimeTransition
+//   - nextDaylightSavingTimeTransition(after:)
 //
 // # Comparing Time Zones
 //
-// - isEqual(to:)
+//   - isEqual(to:)
 //
 // # Describing Time Zones
 //
-// - localizedName(_:locale:)
-// - description
+//   - localizedName(_:locale:)
+//   - description
 //
 // # Recognizing Notifications
 //
-// - NSSystemTimeZoneDidChange
+//   - NSSystemTimeZoneDidChange
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.0.
 //

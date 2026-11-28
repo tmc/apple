@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PropertyListDecoderType provides static members and constructors for Swift Foundation.PropertyListDecoder.
+// PropertyListDecoderType exposes static Swift Foundation.PropertyListDecoder members on a specific [Library].
 type PropertyListDecoderType struct {
 	lib *Library
 }
@@ -47,24 +47,24 @@ func (t PropertyListDecoderType) AdoptSwiftValue(owned *swiftgo.Value) (*Propert
 //
 // # Decoding
 //
-// - init()
-// - decode(_:from:)
+//   - init()
+//   - decode(_:from:)
 //
 // # Customizing Decoding
 //
-// - decode(_:from:format:)
-// - userInfo
+//   - decode(_:from:format:)
+//   - userInfo
 //
 // # Instance Methods
 //
-// - decode(_:from:configuration:)
-// - decode(_:from:configuration:)
-// - decode(_:from:format:configuration:)
-// - decode(_:from:format:configuration:)
+//   - decode(_:from:configuration:)
+//   - decode(_:from:configuration:)
+//   - decode(_:from:format:configuration:)
+//   - decode(_:from:format:configuration:)
 //
 // # Type Aliases
 //
-// - PropertyListDecoder.PropertyListFormat
+//   - PropertyListDecoder.PropertyListFormat
 //
 // Introduced in macOS 10.10.
 //

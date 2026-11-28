@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleCurrencyConfigurationSignDisplayStrategyType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Currency.Configuration.SignDisplayStrategy.
+// DecimalFormatStyleCurrencyConfigurationSignDisplayStrategyType exposes static Swift Foundation.Decimal.FormatStyle.Currency.Configuration.SignDisplayStrategy members on a specific [Library].
 type DecimalFormatStyleCurrencyConfigurationSignDisplayStrategyType struct {
 	lib *Library
 }
@@ -43,11 +43,11 @@ func (t DecimalFormatStyleCurrencyConfigurationSignDisplayStrategyType) AdoptSwi
 //
 // # Specifying sign display strategy
 //
-// - never
-// - automatic
-// - accounting
-// - accountingAlways(showZero:)
-// - always(showZero:)
+//   - never
+//   - automatic
+//   - accounting
+//   - accountingAlways(showZero:)
+//   - always(showZero:)
 //
 // Introduced in macOS 12.0.
 //

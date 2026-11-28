@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLPixelFormatType provides static members and constructors for Swift Metal.MTLPixelFormat.
+// MTLPixelFormatType exposes static Swift Metal.MTLPixelFormat members on a specific [Library].
 type MTLPixelFormatType struct {
 	lib *Library
 }
@@ -59,195 +59,195 @@ func (t MTLPixelFormatType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLPixelForm
 //
 // # Ordinary 8-bit pixel formats
 //
-// - MTLPixelFormat.a8Unorm
-// - MTLPixelFormat.r8Unorm
-// - MTLPixelFormat.r8Unorm_srgb
-// - MTLPixelFormat.r8Snorm
-// - MTLPixelFormat.r8Uint
-// - MTLPixelFormat.r8Sint
+//   - MTLPixelFormat.a8Unorm
+//   - MTLPixelFormat.r8Unorm
+//   - MTLPixelFormat.r8Unorm_srgb
+//   - MTLPixelFormat.r8Snorm
+//   - MTLPixelFormat.r8Uint
+//   - MTLPixelFormat.r8Sint
 //
 // # Ordinary 16-bit pixel formats
 //
-// - MTLPixelFormat.r16Unorm
-// - MTLPixelFormat.r16Snorm
-// - MTLPixelFormat.r16Uint
-// - MTLPixelFormat.r16Sint
-// - MTLPixelFormat.r16Float
-// - MTLPixelFormat.rg8Unorm
-// - MTLPixelFormat.rg8Unorm_srgb
-// - MTLPixelFormat.rg8Snorm
-// - MTLPixelFormat.rg8Uint
-// - MTLPixelFormat.rg8Sint
+//   - MTLPixelFormat.r16Unorm
+//   - MTLPixelFormat.r16Snorm
+//   - MTLPixelFormat.r16Uint
+//   - MTLPixelFormat.r16Sint
+//   - MTLPixelFormat.r16Float
+//   - MTLPixelFormat.rg8Unorm
+//   - MTLPixelFormat.rg8Unorm_srgb
+//   - MTLPixelFormat.rg8Snorm
+//   - MTLPixelFormat.rg8Uint
+//   - MTLPixelFormat.rg8Sint
 //
 // # Packed 16-bit pixel formats
 //
-// - MTLPixelFormat.b5g6r5Unorm
-// - MTLPixelFormat.a1bgr5Unorm
-// - MTLPixelFormat.abgr4Unorm
-// - MTLPixelFormat.bgr5A1Unorm
+//   - MTLPixelFormat.b5g6r5Unorm
+//   - MTLPixelFormat.a1bgr5Unorm
+//   - MTLPixelFormat.abgr4Unorm
+//   - MTLPixelFormat.bgr5A1Unorm
 //
 // # Ordinary 32-bit pixel formats
 //
-// - MTLPixelFormat.r32Uint
-// - MTLPixelFormat.r32Sint
-// - MTLPixelFormat.r32Float
-// - MTLPixelFormat.rg16Unorm
-// - MTLPixelFormat.rg16Snorm
-// - MTLPixelFormat.rg16Uint
-// - MTLPixelFormat.rg16Sint
-// - MTLPixelFormat.rg16Float
-// - MTLPixelFormat.rgba8Unorm
-// - MTLPixelFormat.rgba8Unorm_srgb
-// - MTLPixelFormat.rgba8Snorm
-// - MTLPixelFormat.rgba8Uint
-// - MTLPixelFormat.rgba8Sint
-// - MTLPixelFormat.bgra8Unorm
-// - MTLPixelFormat.bgra8Unorm_srgb
+//   - MTLPixelFormat.r32Uint
+//   - MTLPixelFormat.r32Sint
+//   - MTLPixelFormat.r32Float
+//   - MTLPixelFormat.rg16Unorm
+//   - MTLPixelFormat.rg16Snorm
+//   - MTLPixelFormat.rg16Uint
+//   - MTLPixelFormat.rg16Sint
+//   - MTLPixelFormat.rg16Float
+//   - MTLPixelFormat.rgba8Unorm
+//   - MTLPixelFormat.rgba8Unorm_srgb
+//   - MTLPixelFormat.rgba8Snorm
+//   - MTLPixelFormat.rgba8Uint
+//   - MTLPixelFormat.rgba8Sint
+//   - MTLPixelFormat.bgra8Unorm
+//   - MTLPixelFormat.bgra8Unorm_srgb
 //
 // # Packed 32-bit pixel formats
 //
-// - MTLPixelFormat.bgr10a2Unorm
-// - MTLPixelFormat.rgb10a2Unorm
-// - MTLPixelFormat.rgb10a2Uint
-// - MTLPixelFormat.rg11b10Float
-// - MTLPixelFormat.rgb9e5Float
+//   - MTLPixelFormat.bgr10a2Unorm
+//   - MTLPixelFormat.rgb10a2Unorm
+//   - MTLPixelFormat.rgb10a2Uint
+//   - MTLPixelFormat.rg11b10Float
+//   - MTLPixelFormat.rgb9e5Float
 //
 // # Ordinary 64-bit pixel formats
 //
-// - MTLPixelFormat.rg32Uint
-// - MTLPixelFormat.rg32Sint
-// - MTLPixelFormat.rg32Float
-// - MTLPixelFormat.rgba16Unorm
-// - MTLPixelFormat.rgba16Snorm
-// - MTLPixelFormat.rgba16Uint
-// - MTLPixelFormat.rgba16Sint
-// - MTLPixelFormat.rgba16Float
+//   - MTLPixelFormat.rg32Uint
+//   - MTLPixelFormat.rg32Sint
+//   - MTLPixelFormat.rg32Float
+//   - MTLPixelFormat.rgba16Unorm
+//   - MTLPixelFormat.rgba16Snorm
+//   - MTLPixelFormat.rgba16Uint
+//   - MTLPixelFormat.rgba16Sint
+//   - MTLPixelFormat.rgba16Float
 //
 // # Ordinary 128-bit pixel formats
 //
-// - MTLPixelFormat.rgba32Uint
-// - MTLPixelFormat.rgba32Sint
-// - MTLPixelFormat.rgba32Float
+//   - MTLPixelFormat.rgba32Uint
+//   - MTLPixelFormat.rgba32Sint
+//   - MTLPixelFormat.rgba32Float
 //
 // # Compressed PVRTC pixel formats
 //
-// - MTLPixelFormat.pvrtc_rgb_2bpp
-// - MTLPixelFormat.pvrtc_rgb_2bpp_srgb
-// - MTLPixelFormat.pvrtc_rgb_4bpp
-// - MTLPixelFormat.pvrtc_rgb_4bpp_srgb
-// - MTLPixelFormat.pvrtc_rgba_2bpp
-// - MTLPixelFormat.pvrtc_rgba_2bpp_srgb
-// - MTLPixelFormat.pvrtc_rgba_4bpp
-// - MTLPixelFormat.pvrtc_rgba_4bpp_srgb
+//   - MTLPixelFormat.pvrtc_rgb_2bpp
+//   - MTLPixelFormat.pvrtc_rgb_2bpp_srgb
+//   - MTLPixelFormat.pvrtc_rgb_4bpp
+//   - MTLPixelFormat.pvrtc_rgb_4bpp_srgb
+//   - MTLPixelFormat.pvrtc_rgba_2bpp
+//   - MTLPixelFormat.pvrtc_rgba_2bpp_srgb
+//   - MTLPixelFormat.pvrtc_rgba_4bpp
+//   - MTLPixelFormat.pvrtc_rgba_4bpp_srgb
 //
 // # Compressed EAC/ETC pixel formats
 //
-// - MTLPixelFormat.eac_r11Unorm
-// - MTLPixelFormat.eac_r11Snorm
-// - MTLPixelFormat.eac_rg11Unorm
-// - MTLPixelFormat.eac_rg11Snorm
-// - MTLPixelFormat.eac_rgba8
-// - MTLPixelFormat.eac_rgba8_srgb
-// - MTLPixelFormat.etc2_rgb8
-// - MTLPixelFormat.etc2_rgb8_srgb
-// - MTLPixelFormat.etc2_rgb8a1
-// - MTLPixelFormat.etc2_rgb8a1_srgb
+//   - MTLPixelFormat.eac_r11Unorm
+//   - MTLPixelFormat.eac_r11Snorm
+//   - MTLPixelFormat.eac_rg11Unorm
+//   - MTLPixelFormat.eac_rg11Snorm
+//   - MTLPixelFormat.eac_rgba8
+//   - MTLPixelFormat.eac_rgba8_srgb
+//   - MTLPixelFormat.etc2_rgb8
+//   - MTLPixelFormat.etc2_rgb8_srgb
+//   - MTLPixelFormat.etc2_rgb8a1
+//   - MTLPixelFormat.etc2_rgb8a1_srgb
 //
 // # Compressed ASTC pixel formats
 //
-// - MTLPixelFormat.astc_4x4_srgb
-// - MTLPixelFormat.astc_5x4_srgb
-// - MTLPixelFormat.astc_5x5_srgb
-// - MTLPixelFormat.astc_6x5_srgb
-// - MTLPixelFormat.astc_6x6_srgb
-// - MTLPixelFormat.astc_8x5_srgb
-// - MTLPixelFormat.astc_8x6_srgb
-// - MTLPixelFormat.astc_8x8_srgb
-// - MTLPixelFormat.astc_10x5_srgb
-// - MTLPixelFormat.astc_10x6_srgb
-// - MTLPixelFormat.astc_10x8_srgb
-// - MTLPixelFormat.astc_10x10_srgb
-// - MTLPixelFormat.astc_12x10_srgb
-// - MTLPixelFormat.astc_12x12_srgb
-// - MTLPixelFormat.astc_4x4_ldr
-// - MTLPixelFormat.astc_5x4_ldr
-// - MTLPixelFormat.astc_5x5_ldr
-// - MTLPixelFormat.astc_6x5_ldr
-// - MTLPixelFormat.astc_6x6_ldr
-// - MTLPixelFormat.astc_8x5_ldr
-// - MTLPixelFormat.astc_8x6_ldr
-// - MTLPixelFormat.astc_8x8_ldr
-// - MTLPixelFormat.astc_10x5_ldr
-// - MTLPixelFormat.astc_10x6_ldr
-// - MTLPixelFormat.astc_10x8_ldr
-// - MTLPixelFormat.astc_10x10_ldr
-// - MTLPixelFormat.astc_12x10_ldr
-// - MTLPixelFormat.astc_12x12_ldr
-// - MTLPixelFormat.astc_4x4_hdr
-// - MTLPixelFormat.astc_5x4_hdr
-// - MTLPixelFormat.astc_5x5_hdr
-// - MTLPixelFormat.astc_6x5_hdr
-// - MTLPixelFormat.astc_6x6_hdr
-// - MTLPixelFormat.astc_8x5_hdr
-// - MTLPixelFormat.astc_8x6_hdr
-// - MTLPixelFormat.astc_8x8_hdr
-// - MTLPixelFormat.astc_10x5_hdr
-// - MTLPixelFormat.astc_10x6_hdr
-// - MTLPixelFormat.astc_10x8_hdr
-// - MTLPixelFormat.astc_10x10_hdr
-// - MTLPixelFormat.astc_12x10_hdr
-// - MTLPixelFormat.astc_12x12_hdr
+//   - MTLPixelFormat.astc_4x4_srgb
+//   - MTLPixelFormat.astc_5x4_srgb
+//   - MTLPixelFormat.astc_5x5_srgb
+//   - MTLPixelFormat.astc_6x5_srgb
+//   - MTLPixelFormat.astc_6x6_srgb
+//   - MTLPixelFormat.astc_8x5_srgb
+//   - MTLPixelFormat.astc_8x6_srgb
+//   - MTLPixelFormat.astc_8x8_srgb
+//   - MTLPixelFormat.astc_10x5_srgb
+//   - MTLPixelFormat.astc_10x6_srgb
+//   - MTLPixelFormat.astc_10x8_srgb
+//   - MTLPixelFormat.astc_10x10_srgb
+//   - MTLPixelFormat.astc_12x10_srgb
+//   - MTLPixelFormat.astc_12x12_srgb
+//   - MTLPixelFormat.astc_4x4_ldr
+//   - MTLPixelFormat.astc_5x4_ldr
+//   - MTLPixelFormat.astc_5x5_ldr
+//   - MTLPixelFormat.astc_6x5_ldr
+//   - MTLPixelFormat.astc_6x6_ldr
+//   - MTLPixelFormat.astc_8x5_ldr
+//   - MTLPixelFormat.astc_8x6_ldr
+//   - MTLPixelFormat.astc_8x8_ldr
+//   - MTLPixelFormat.astc_10x5_ldr
+//   - MTLPixelFormat.astc_10x6_ldr
+//   - MTLPixelFormat.astc_10x8_ldr
+//   - MTLPixelFormat.astc_10x10_ldr
+//   - MTLPixelFormat.astc_12x10_ldr
+//   - MTLPixelFormat.astc_12x12_ldr
+//   - MTLPixelFormat.astc_4x4_hdr
+//   - MTLPixelFormat.astc_5x4_hdr
+//   - MTLPixelFormat.astc_5x5_hdr
+//   - MTLPixelFormat.astc_6x5_hdr
+//   - MTLPixelFormat.astc_6x6_hdr
+//   - MTLPixelFormat.astc_8x5_hdr
+//   - MTLPixelFormat.astc_8x6_hdr
+//   - MTLPixelFormat.astc_8x8_hdr
+//   - MTLPixelFormat.astc_10x5_hdr
+//   - MTLPixelFormat.astc_10x6_hdr
+//   - MTLPixelFormat.astc_10x8_hdr
+//   - MTLPixelFormat.astc_10x10_hdr
+//   - MTLPixelFormat.astc_12x10_hdr
+//   - MTLPixelFormat.astc_12x12_hdr
 //
 // # Compressed BC pixel formats
 //
-// - MTLPixelFormat.bc1_rgba
-// - MTLPixelFormat.bc1_rgba_srgb
-// - MTLPixelFormat.bc2_rgba
-// - MTLPixelFormat.bc2_rgba_srgb
-// - MTLPixelFormat.bc3_rgba
-// - MTLPixelFormat.bc3_rgba_srgb
-// - MTLPixelFormat.bc4_rUnorm
-// - MTLPixelFormat.bc4_rSnorm
-// - MTLPixelFormat.bc5_rgUnorm
-// - MTLPixelFormat.bc5_rgSnorm
-// - MTLPixelFormat.bc6H_rgbFloat
-// - MTLPixelFormat.bc6H_rgbuFloat
-// - MTLPixelFormat.bc7_rgbaUnorm
-// - MTLPixelFormat.bc7_rgbaUnorm_srgb
+//   - MTLPixelFormat.bc1_rgba
+//   - MTLPixelFormat.bc1_rgba_srgb
+//   - MTLPixelFormat.bc2_rgba
+//   - MTLPixelFormat.bc2_rgba_srgb
+//   - MTLPixelFormat.bc3_rgba
+//   - MTLPixelFormat.bc3_rgba_srgb
+//   - MTLPixelFormat.bc4_rUnorm
+//   - MTLPixelFormat.bc4_rSnorm
+//   - MTLPixelFormat.bc5_rgUnorm
+//   - MTLPixelFormat.bc5_rgSnorm
+//   - MTLPixelFormat.bc6H_rgbFloat
+//   - MTLPixelFormat.bc6H_rgbuFloat
+//   - MTLPixelFormat.bc7_rgbaUnorm
+//   - MTLPixelFormat.bc7_rgbaUnorm_srgb
 //
 // # YUV pixel formats
 //
-// - MTLPixelFormat.gbgr422
-// - MTLPixelFormat.bgrg422
+//   - MTLPixelFormat.gbgr422
+//   - MTLPixelFormat.bgrg422
 //
 // # Depth and stencil pixel formats
 //
-// - MTLPixelFormat.depth16Unorm
-// - MTLPixelFormat.depth32Float
-// - MTLPixelFormat.stencil8
-// - MTLPixelFormat.depth24Unorm_stencil8
-// - MTLPixelFormat.depth32Float_stencil8
-// - MTLPixelFormat.x32_stencil8
-// - MTLPixelFormat.x24_stencil8
+//   - MTLPixelFormat.depth16Unorm
+//   - MTLPixelFormat.depth32Float
+//   - MTLPixelFormat.stencil8
+//   - MTLPixelFormat.depth24Unorm_stencil8
+//   - MTLPixelFormat.depth32Float_stencil8
+//   - MTLPixelFormat.x32_stencil8
+//   - MTLPixelFormat.x24_stencil8
 //
 // # Extended range and wide color pixel formats
 //
-// - MTLPixelFormat.bgra10_xr
-// - MTLPixelFormat.bgra10_xr_srgb
-// - MTLPixelFormat.bgr10_xr
-// - MTLPixelFormat.bgr10_xr_srgb
+//   - MTLPixelFormat.bgra10_xr
+//   - MTLPixelFormat.bgra10_xr_srgb
+//   - MTLPixelFormat.bgr10_xr
+//   - MTLPixelFormat.bgr10_xr_srgb
 //
 // # Sentinel values
 //
-// - MTLPixelFormat.invalid
+//   - MTLPixelFormat.invalid
 //
 // # Enumeration Cases
 //
-// - MTLPixelFormat.unspecialized
+//   - MTLPixelFormat.unspecialized
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.11.
 //

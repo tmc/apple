@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// WebSocketType provides static members and constructors for Swift Network.WebSocket.
+// WebSocketType exposes static Swift Network.WebSocket members on a specific [Library].
 type WebSocketType struct {
 	lib *Library
 }
@@ -54,16 +54,16 @@ func (t WebSocketType) AdoptSwiftValue(owned *swiftgo.Value) (*WebSocket, error)
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:)
+//   - init(_:)
+//   - init(_:)
 //
 // # Instance Methods
 //
-// - additionalHeaders(_:)
-// - autoReplyPing(_:)
-// - maximumMessageSize(_:)
-// - skipHandshake(_:)
-// - subprotocols(_:)
+//   - additionalHeaders(_:)
+//   - autoReplyPing(_:)
+//   - maximumMessageSize(_:)
+//   - skipHandshake(_:)
+//   - subprotocols(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -120,7 +120,7 @@ var planWebSocketTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - builder — The protocol stack below WebSocket.
+//   - builder: The protocol stack below WebSocket.
 //
 // See https://developer.apple.com/documentation/network/websocket/init%28_:%29-7xsae for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -177,7 +177,7 @@ func (t WebSocketType) New[BelowProtocol StreamProtocol](builder ValueBuilder[Be
 //
 // # Swift parameters
 //
-// - builder — The protocol stack below WebSocket.
+//   - builder: The protocol stack below WebSocket.
 //
 // See https://developer.apple.com/documentation/network/websocket/init%28_:%29-7xsae for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -199,7 +199,7 @@ var planWebSocketTypeNewClosure = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - builder — The protocol stack below WebSocket.
+//   - builder: The protocol stack below WebSocket.
 //
 // See https://developer.apple.com/documentation/network/websocket/init%28_:%29-5q53h for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -256,7 +256,7 @@ func (t WebSocketType) NewClosure[BelowProtocol MessageProtocol](builder ValueBu
 //
 // # Swift parameters
 //
-// - builder — The protocol stack below WebSocket.
+//   - builder: The protocol stack below WebSocket.
 //
 // See https://developer.apple.com/documentation/network/websocket/init%28_:%29-5q53h for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -279,7 +279,7 @@ var planWebSocketSubprotocols = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - subprotocols — An array of subprotocol strings.
+//   - subprotocols: An array of subprotocol strings.
 //
 // See https://developer.apple.com/documentation/network/websocket/subprotocols%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -351,7 +351,7 @@ var planWebSocketAutoReplyPing = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - reply — If true, ping messages will automatically be consumed by the connection instead of being delivered to the . Defaults to false.
+//   - reply: If true, ping messages will automatically be consumed by the connection instead of being delivered to the . Defaults to false.
 //
 // See https://developer.apple.com/documentation/network/websocket/autoreplyping%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -384,7 +384,7 @@ var planWebSocketSkipHandshake = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - skip — True to skip the handshake. Defaults to false.
+//   - skip: True to skip the handshake. Defaults to false.
 //
 // See https://developer.apple.com/documentation/network/websocket/skiphandshake%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -419,7 +419,7 @@ var planWebSocketMaximumMessageSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - size — The maximum message size.
+//   - size: The maximum message size.
 //
 // See https://developer.apple.com/documentation/network/websocket/maximummessagesize%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

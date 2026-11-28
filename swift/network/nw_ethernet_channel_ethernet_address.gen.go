@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWEthernetChannelEthernetAddressType provides static members and constructors for Swift Network.NWEthernetChannel.EthernetAddress.
+// NWEthernetChannelEthernetAddressType exposes static Swift Network.NWEthernetChannel.EthernetAddress members on a specific [Library].
 type NWEthernetChannelEthernetAddressType struct {
 	lib *Library
 }
@@ -49,12 +49,12 @@ func (t NWEthernetChannelEthernetAddressType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Creating Addresses
 //
-// - init(_:)
-// - init(_:)
+//   - init(_:)
+//   - init(_:)
 //
 // # Inspecting Addresses
 //
-// - rawValue
+//   - rawValue
 //
 // Introduced in macOS 10.15.
 //
@@ -137,7 +137,6 @@ func (t NWEthernetChannelEthernetAddressType) New(rawValue *Data) (*NWEthernetCh
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -198,7 +197,6 @@ func (t NWEthernetChannelEthernetAddressType) NewString(stringArg string) (*NWEt
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -303,6 +301,8 @@ func (t NWEthernetChannelEthernetAddressType) Equal(lhs *NWEthernetChannelEthern
 }
 
 // NWEthernetChannelEthernetAddressEqual calls Swift NWEthernetChannel.EthernetAddress.==(a:b:).
+//
+// Prefer [NWEthernetChannelEthernetAddress.Equal] when comparing an existing value.
 func NWEthernetChannelEthernetAddressEqual(lhs *NWEthernetChannelEthernetAddress, rhs *NWEthernetChannelEthernetAddress) (bool, error) {
 	return Default().NWEthernetChannelEthernetAddress().Equal(lhs, rhs)
 }

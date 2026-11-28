@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionPendingDataTransferReportType provides static members and constructors for Swift Network.NWConnection.PendingDataTransferReport.
+// NWConnectionPendingDataTransferReportType exposes static Swift Network.NWConnection.PendingDataTransferReport members on a specific [Library].
 type NWConnectionPendingDataTransferReportType struct {
 	lib *Library
 }
@@ -43,7 +43,7 @@ func (t NWConnectionPendingDataTransferReportType) AdoptSwiftValue(owned *swiftg
 //
 // # Collecting Reports
 //
-// - collect(queue:completion:)
+//   - collect(queue:completion:)
 //
 // Introduced in macOS 10.15.
 //

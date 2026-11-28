@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarRecurrenceRuleMonthType provides static members and constructors for Swift Foundation.Calendar.RecurrenceRule.Month.
+// CalendarRecurrenceRuleMonthType exposes static Swift Foundation.Calendar.RecurrenceRule.Month members on a specific [Library].
 type CalendarRecurrenceRuleMonthType struct {
 	lib *Library
 }
@@ -51,12 +51,12 @@ func (t CalendarRecurrenceRuleMonthType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Initializers
 //
-// - init(_:isLeap:)
+//   - init(_:isLeap:)
 //
 // # Instance Properties
 //
-// - index
-// - isLeap
+//   - index
+//   - isLeap
 //
 // Introduced in macOS 15.0.
 //
@@ -182,13 +182,6 @@ func NewCalendarRecurrenceRuleMonthIsLeap(index int, isLeap bool) (*CalendarRecu
 	return Default().CalendarRecurrenceRuleMonth().NewIsLeap(index, isLeap)
 }
 
-// Calendar.RecurrenceRule.Month.init(_:isLeap:) with defaults
-var planCalendarRecurrenceRuleMonthTypeNew = swiftcall.Plan{
-	Symbol: "$s10Foundation8CalendarV14RecurrenceRuleV5MonthV_6isLeapAGSi_SbtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 1, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift Calendar.RecurrenceRule.Month.init(_:isLeap:) with defaults.
 //
 // Introduced in macOS 15.0.
@@ -203,7 +196,7 @@ func (t CalendarRecurrenceRuleMonthType) New(index int) (*CalendarRecurrenceRule
 	if !swiftgo.MacOSAtLeast(15, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	res, err := t.lib.lib.CallIndirectValue(planCalendarRecurrenceRuleMonthTypeNew, "$s10Foundation8CalendarV14RecurrenceRuleV5MonthVMa", swiftgo.RawArg(swiftcall.Int(uintptr(index))), swiftgo.RawArg(swiftcall.Bool(_swiftDefault1)))
+	res, err := t.lib.lib.CallIndirectValue(planCalendarRecurrenceRuleMonthTypeNewIsLeap, "$s10Foundation8CalendarV14RecurrenceRuleV5MonthVMa", swiftgo.RawArg(swiftcall.Int(uintptr(index))), swiftgo.RawArg(swiftcall.Bool(_swiftDefault1)))
 	if err != nil {
 		return nil, err
 	}
@@ -296,6 +289,8 @@ func (t CalendarRecurrenceRuleMonthType) Equal(lhs *CalendarRecurrenceRuleMonth,
 }
 
 // CalendarRecurrenceRuleMonthEqual calls Swift Calendar.RecurrenceRule.Month.==(a:b:).
+//
+// Prefer [CalendarRecurrenceRuleMonth.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func CalendarRecurrenceRuleMonthEqual(lhs *CalendarRecurrenceRuleMonth, rhs *CalendarRecurrenceRuleMonth) (bool, error) {
 	return Default().CalendarRecurrenceRuleMonth().Equal(lhs, rhs)

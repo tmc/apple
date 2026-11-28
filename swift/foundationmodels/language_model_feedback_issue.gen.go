@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LanguageModelFeedbackIssueType provides static members and constructors for Swift FoundationModels.LanguageModelFeedback.Issue.
+// LanguageModelFeedbackIssueType exposes static Swift FoundationModels.LanguageModelFeedback.Issue members on a specific [Library].
 type LanguageModelFeedbackIssueType struct {
 	lib *Library
 }
@@ -47,8 +47,8 @@ func (t LanguageModelFeedbackIssueType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Creating an issue
 //
-// - init(category:explanation:)
-// - LanguageModelFeedback.Issue.Category
+//   - init(category:explanation:)
+//   - LanguageModelFeedback.Issue.Category
 //
 // Introduced in macOS 26.0.
 //
@@ -104,8 +104,8 @@ var planLanguageModelFeedbackIssueTypeNewCategoryExplanation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - category — A category for this issue.
-// - explanation — An optional explanation of this issue.
+//   - category: A category for this issue.
+//   - explanation: An optional explanation of this issue.
 //
 // Introduced in macOS 26.0.
 //
@@ -167,7 +167,6 @@ func (t LanguageModelFeedbackIssueType) swiftgenCallNewCategoryExplanation(categ
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -183,8 +182,8 @@ func (t LanguageModelFeedbackIssueType) swiftgenCallNewCategoryExplanation(categ
 //
 // # Swift parameters
 //
-// - category — A category for this issue.
-// - explanation — An optional explanation of this issue.
+//   - category: A category for this issue.
+//   - explanation: An optional explanation of this issue.
 //
 // Introduced in macOS 26.0.
 //
@@ -193,21 +192,14 @@ func NewLanguageModelFeedbackIssueCategoryExplanation(category LanguageModelFeed
 	return Default().LanguageModelFeedbackIssue().NewCategoryExplanation(category, explanation)
 }
 
-// LanguageModelFeedback.Issue.init(category:explanation:) with defaults
-var planLanguageModelFeedbackIssueTypeNewCategory = swiftcall.Plan{
-	Symbol: "$s16FoundationModels21LanguageModelFeedbackV5IssueV8category11explanationA2E8CategoryO_SSSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewCategory calls Swift LanguageModelFeedback.Issue.init(category:explanation:) with defaults.
 //
 // # Creates a new issue
 //
 // # Swift parameters
 //
-// - category — A category for this issue.
-// - explanation — An optional explanation of this issue.
+//   - category: A category for this issue.
+//   - explanation: An optional explanation of this issue.
 //
 // Introduced in macOS 26.0.
 //
@@ -220,7 +212,7 @@ func (t LanguageModelFeedbackIssueType) NewCategory(category LanguageModelFeedba
 
 func (t LanguageModelFeedbackIssueType) swiftgenCallNewCategory(category LanguageModelFeedbackIssueCategory) (*LanguageModelFeedbackIssue, error) {
 	var _swiftDefault1 *string = nil
-	bp, err := t.lib.bind(planLanguageModelFeedbackIssueTypeNewCategory)
+	bp, err := t.lib.bind(planLanguageModelFeedbackIssueTypeNewCategoryExplanation)
 	if err != nil {
 		return nil, err
 	}
@@ -270,7 +262,6 @@ func (t LanguageModelFeedbackIssueType) swiftgenCallNewCategory(category Languag
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -286,8 +277,8 @@ func (t LanguageModelFeedbackIssueType) swiftgenCallNewCategory(category Languag
 //
 // # Swift parameters
 //
-// - category — A category for this issue.
-// - explanation — An optional explanation of this issue.
+//   - category: A category for this issue.
+//   - explanation: An optional explanation of this issue.
 //
 // Introduced in macOS 26.0.
 //

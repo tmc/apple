@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSExtensionContextDidBecomeActiveMessageType provides static members and constructors for Swift Foundation.NSExtensionContext.DidBecomeActiveMessage.
+// NSExtensionContextDidBecomeActiveMessageType exposes static Swift Foundation.NSExtensionContext.DidBecomeActiveMessage members on a specific [Library].
 type NSExtensionContextDidBecomeActiveMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t NSExtensionContextDidBecomeActiveMessageType) AdoptSwiftValue(owned *swi
 //
 // # Creating a message for a host app becoming active
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

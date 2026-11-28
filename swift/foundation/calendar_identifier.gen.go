@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarIdentifierType provides static members and constructors for Swift Foundation.Calendar.Identifier.
+// CalendarIdentifierType exposes static Swift Foundation.Calendar.Identifier members on a specific [Library].
 type CalendarIdentifierType struct {
 	lib *Library
 }
@@ -48,36 +48,36 @@ func (t CalendarIdentifierType) AdoptSwiftValue(owned *swiftgo.Value) (*Calendar
 //
 // # Identifiers
 //
-// - Calendar.Identifier.buddhist
-// - Calendar.Identifier.chinese
-// - Calendar.Identifier.coptic
-// - Calendar.Identifier.ethiopicAmeteAlem
-// - Calendar.Identifier.ethiopicAmeteMihret
-// - Calendar.Identifier.gregorian
-// - Calendar.Identifier.hebrew
-// - Calendar.Identifier.indian
-// - Calendar.Identifier.islamic
-// - Calendar.Identifier.islamicCivil
-// - Calendar.Identifier.islamicTabular
-// - Calendar.Identifier.islamicUmmAlQura
-// - Calendar.Identifier.iso8601
-// - Calendar.Identifier.japanese
-// - Calendar.Identifier.persian
-// - Calendar.Identifier.republicOfChina
+//   - Calendar.Identifier.buddhist
+//   - Calendar.Identifier.chinese
+//   - Calendar.Identifier.coptic
+//   - Calendar.Identifier.ethiopicAmeteAlem
+//   - Calendar.Identifier.ethiopicAmeteMihret
+//   - Calendar.Identifier.gregorian
+//   - Calendar.Identifier.hebrew
+//   - Calendar.Identifier.indian
+//   - Calendar.Identifier.islamic
+//   - Calendar.Identifier.islamicCivil
+//   - Calendar.Identifier.islamicTabular
+//   - Calendar.Identifier.islamicUmmAlQura
+//   - Calendar.Identifier.iso8601
+//   - Calendar.Identifier.japanese
+//   - Calendar.Identifier.persian
+//   - Calendar.Identifier.republicOfChina
 //
 // # Enumeration Cases
 //
-// - Calendar.Identifier.bangla
-// - Calendar.Identifier.dangi
-// - Calendar.Identifier.gujarati
-// - Calendar.Identifier.kannada
-// - Calendar.Identifier.malayalam
-// - Calendar.Identifier.marathi
-// - Calendar.Identifier.odia
-// - Calendar.Identifier.tamil
-// - Calendar.Identifier.telugu
-// - Calendar.Identifier.vietnamese
-// - Calendar.Identifier.vikram
+//   - Calendar.Identifier.bangla
+//   - Calendar.Identifier.dangi
+//   - Calendar.Identifier.gujarati
+//   - Calendar.Identifier.kannada
+//   - Calendar.Identifier.malayalam
+//   - Calendar.Identifier.marathi
+//   - Calendar.Identifier.odia
+//   - Calendar.Identifier.tamil
+//   - Calendar.Identifier.telugu
+//   - Calendar.Identifier.vietnamese
+//   - Calendar.Identifier.vikram
 //
 // Introduced in macOS 10.10.
 //
@@ -180,6 +180,8 @@ func (t CalendarIdentifierType) Equal(lhs *CalendarIdentifier, rhs *CalendarIden
 }
 
 // CalendarIdentifierEqual calls Swift Calendar.Identifier.==(a:b:).
+//
+// Prefer [CalendarIdentifier.Equal] when comparing an existing value.
 func CalendarIdentifierEqual(lhs *CalendarIdentifier, rhs *CalendarIdentifier) (bool, error) {
 	return Default().CalendarIdentifier().Equal(lhs, rhs)
 }

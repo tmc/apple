@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringAttributeInvalidationConditionType provides static members and constructors for Swift Foundation.AttributedString.AttributeInvalidationCondition.
+// AttributedStringAttributeInvalidationConditionType exposes static Swift Foundation.AttributedString.AttributeInvalidationCondition members on a specific [Library].
 type AttributedStringAttributeInvalidationConditionType struct {
 	lib *Library
 }
@@ -46,12 +46,12 @@ func (t AttributedStringAttributeInvalidationConditionType) AdoptSwiftValue(owne
 //
 // # Type Properties
 //
-// - textChanged
+//   - textChanged
 //
 // # Type Methods
 //
-// - attributeChanged(_:)
-// - attributeChanged(_:)
+//   - attributeChanged(_:)
+//   - attributeChanged(_:)
 //
 // Introduced in macOS 13.0.
 //
@@ -166,6 +166,8 @@ func (t AttributedStringAttributeInvalidationConditionType) Equal(lhs *Attribute
 }
 
 // AttributedStringAttributeInvalidationConditionEqual calls Swift AttributedString.AttributeInvalidationCondition.==(a:b:).
+//
+// Prefer [AttributedStringAttributeInvalidationCondition.Equal] when comparing an existing value.
 func AttributedStringAttributeInvalidationConditionEqual(lhs *AttributedStringAttributeInvalidationCondition, rhs *AttributedStringAttributeInvalidationCondition) (bool, error) {
 	return Default().AttributedStringAttributeInvalidationCondition().Equal(lhs, rhs)
 }

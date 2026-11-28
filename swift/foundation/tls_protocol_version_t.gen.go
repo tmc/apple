@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLSProtocolVersionTType provides static members and constructors for Swift Security.tls_protocol_version_t.
+// TLSProtocolVersionTType exposes static Swift Security.tls_protocol_version_t members on a specific [Library].
 type TLSProtocolVersionTType struct {
 	lib *Library
 }

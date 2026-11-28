@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ProcessDidTerminateMessageType provides static members and constructors for Swift Foundation.Process.DidTerminateMessage.
+// ProcessDidTerminateMessageType exposes static Swift Foundation.Process.DidTerminateMessage members on a specific [Library].
 type ProcessDidTerminateMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t ProcessDidTerminateMessageType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

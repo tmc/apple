@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileManagerUbiquityIdentityDidChangeMessageType provides static members and constructors for Swift Foundation.FileManager.UbiquityIdentityDidChangeMessage.
+// FileManagerUbiquityIdentityDidChangeMessageType exposes static Swift Foundation.FileManager.UbiquityIdentityDidChangeMessage members on a specific [Library].
 type FileManagerUbiquityIdentityDidChangeMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t FileManagerUbiquityIdentityDidChangeMessageType) AdoptSwiftValue(owned *
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

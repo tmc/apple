@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SwiftStringEncodingType provides static members and constructors for Swift Swift.String.Encoding.
+// SwiftStringEncodingType exposes static Swift Swift.String.Encoding members on a specific [Library].
 type SwiftStringEncodingType struct {
 	lib *Library
 }
@@ -635,6 +635,8 @@ func (t SwiftStringEncodingType) Equal(lhs *SwiftStringEncoding, rhs *SwiftStrin
 }
 
 // SwiftStringEncodingEqual calls Swift Swift.String.Encoding.==(lhs:rhs:).
+//
+// Prefer [SwiftStringEncoding.Equal] when comparing an existing value.
 func SwiftStringEncodingEqual(lhs *SwiftStringEncoding, rhs *SwiftStringEncoding) (bool, error) {
 	return Default().SwiftStringEncoding().Equal(lhs, rhs)
 }

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HPKESenderType provides static members and constructors for Swift CryptoKit.HPKE.Sender.
+// HPKESenderType exposes static Swift CryptoKit.HPKE.Sender members on a specific [Library].
 type HPKESenderType struct {
 	lib *Library
 }
@@ -221,7 +221,6 @@ func (t HPKESenderType) NewRecipientKeyCiphersuiteInfo[PK HPKEDiffieHellmanPubli
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -312,7 +311,6 @@ func (t HPKESenderType) NewRecipientKeyCiphersuiteInfoGenericParamHPKECiphersuit
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -425,7 +423,6 @@ func (t HPKESenderType) NewRecipientKeyCiphersuiteInfoPresharedKey[PK HPKEDiffie
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA384DigestType provides static members and constructors for Swift CryptoKit.SHA384Digest.
+// SHA384DigestType exposes static Swift CryptoKit.SHA384Digest members on a specific [Library].
 type SHA384DigestType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t SHA384DigestType) AdoptSwiftValue(owned *swiftgo.Value) (*SHA384Digest, 
 //
 // # Inspecting the digest length
 //
-// - byteCount
+//   - byteCount
 //
 // # Describing a digest
 //
-// - description
+//   - description
 //
 // # Hashing a digest
 //
-// - hash(into:)
+//   - hash(into:)
 //
 // Introduced in macOS 10.15.
 //
@@ -170,7 +170,7 @@ var planSHA384DigestHash = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - hasher — The hash function to use when combining the components of the digest.
+//   - hasher: The hash function to use when combining the components of the digest.
 //
 // Introduced in macOS 10.15.
 //

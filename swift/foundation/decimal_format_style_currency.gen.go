@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DecimalFormatStyleCurrencyType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Currency.
+// DecimalFormatStyleCurrencyType exposes static Swift Foundation.Decimal.FormatStyle.Currency members on a specific [Library].
 type DecimalFormatStyleCurrencyType struct {
 	lib *Library
 }
@@ -49,33 +49,33 @@ func (t DecimalFormatStyleCurrencyType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Creating a decimal currency style
 //
-// - init(code:locale:)
+//   - init(code:locale:)
 //
 // # Customizing style behavior
 //
-// - decimalSeparator(strategy:)
-// - grouping(_:)
-// - precision(_:)
-// - presentation(_:)
-// - rounded(rule:increment:)
-// - scale(_:)
-// - sign(strategy:)
-// - Decimal.FormatStyle.Currency.Configuration
-// - CurrencyFormatStyleConfiguration
+//   - decimalSeparator(strategy:)
+//   - grouping(_:)
+//   - precision(_:)
+//   - presentation(_:)
+//   - rounded(rule:increment:)
+//   - scale(_:)
+//   - sign(strategy:)
+//   - Decimal.FormatStyle.Currency.Configuration
+//   - CurrencyFormatStyleConfiguration
 //
 // # Creating attributed strings
 //
-// - attributed
-// - Decimal.FormatStyle.Attributed
+//   - attributed
+//   - Decimal.FormatStyle.Attributed
 //
 // # Accessing style properties
 //
-// - currencyCode
-// - locale
+//   - currencyCode
+//   - locale
 //
 // # Instance Methods
 //
-// - notation(_:)
+//   - notation(_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -176,8 +176,8 @@ var planDecimalFormatStyleCurrencyTypeNewCodeLocale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - code — The currency code to use, such as EUR or JPY.
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - code: The currency code to use, such as EUR or JPY.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -224,7 +224,6 @@ func (t DecimalFormatStyleCurrencyType) swiftgenCallNewCodeLocale(code string, l
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -240,8 +239,8 @@ func (t DecimalFormatStyleCurrencyType) swiftgenCallNewCodeLocale(code string, l
 //
 // # Swift parameters
 //
-// - code — The currency code to use, such as EUR or JPY.
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - code: The currency code to use, such as EUR or JPY.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -285,7 +284,7 @@ var planDecimalFormatStyleCurrencyGrouping = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - group — The grouping to apply to the format style.
+//   - group: The grouping to apply to the format style.
 //
 // # Return value
 //
@@ -319,7 +318,7 @@ var planDecimalFormatStyleCurrencyPrecision = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - p — The precision to apply to the format style.
+//   - p: The precision to apply to the format style.
 //
 // # Return value
 //
@@ -351,7 +350,7 @@ var planDecimalFormatStyleCurrencySign = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The sign display strategy to apply to the format style.
+//   - strategy: The sign display strategy to apply to the format style.
 //
 // # Return value
 //
@@ -383,7 +382,7 @@ var planDecimalFormatStyleCurrencyDecimalSeparator = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The decimal separator display strategy to apply to the format style.
+//   - strategy: The decimal separator display strategy to apply to the format style.
 //
 // # Return value
 //
@@ -415,8 +414,8 @@ var planDecimalFormatStyleCurrencyRounded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -458,21 +457,14 @@ func (v *DecimalFormatStyleCurrency) Rounded(rule *DecimalFormatStyleCurrencyCon
 	return &DecimalFormatStyleCurrency{lib: v.lib, val: retVal}
 }
 
-// Decimal.FormatStyle.Currency.rounded(rule:increment:) with trailing default
-var planDecimalFormatStyleCurrencyRoundedDefault = swiftcall.Plan{
-	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV7rounded4rule9incrementAGs25FloatingPointRoundingRuleO_SiSgtF", Self: swiftcall.SelfPointer, IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RoundedDefault calls Swift method Decimal.FormatStyle.Currency.rounded(rule:increment:) with trailing default.
 //
 // Modifies the format style to use the specified rounding rule and increment.
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -486,7 +478,7 @@ func (v *DecimalFormatStyleCurrency) RoundedDefault(rule *DecimalFormatStyleCurr
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planDecimalFormatStyleCurrencyRoundedDefault)
+	bp, err := v.lib.bind(planDecimalFormatStyleCurrencyRounded)
 	if err != nil {
 		return nil
 	}
@@ -528,7 +520,7 @@ var planDecimalFormatStyleCurrencyScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - multiplicand — The multiplicand to apply to the format style.
+//   - multiplicand: The multiplicand to apply to the format style.
 //
 // # Return value
 //
@@ -560,7 +552,7 @@ var planDecimalFormatStyleCurrencyPresentation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - p — A currency presentation value, such as isoCode or fullName.
+//   - p: A currency presentation value, such as isoCode or fullName.
 //
 // # Return value
 //
@@ -640,6 +632,8 @@ func (t DecimalFormatStyleCurrencyType) Equal(lhs *DecimalFormatStyleCurrency, r
 }
 
 // DecimalFormatStyleCurrencyEqual calls Swift Decimal.FormatStyle.Currency.==(a:b:).
+//
+// Prefer [DecimalFormatStyleCurrency.Equal] when comparing an existing value.
 func DecimalFormatStyleCurrencyEqual(lhs *DecimalFormatStyleCurrency, rhs *DecimalFormatStyleCurrency) (bool, error) {
 	return Default().DecimalFormatStyleCurrency().Equal(lhs, rhs)
 }
@@ -730,7 +724,7 @@ var planDecimalFormatStyleCurrencyTypeCurrencyCode = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - code — The currency code to use, such as EUR or JPY. See ISO-4217 for a list of valid codes.
+//   - code: The currency code to use, such as EUR or JPY. See ISO-4217 for a list of valid codes.
 //
 // # Return value
 //
@@ -773,7 +767,7 @@ func (t DecimalFormatStyleCurrencyType) CurrencyCode(code string) (*DecimalForma
 //
 // # Swift parameters
 //
-// - code — The currency code to use, such as EUR or JPY. See ISO-4217 for a list of valid codes.
+//   - code: The currency code to use, such as EUR or JPY. See ISO-4217 for a list of valid codes.
 //
 // # Return value
 //

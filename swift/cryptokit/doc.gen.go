@@ -10,106 +10,106 @@
 //
 // Use Apple CryptoKit to perform common cryptographic operations:
 //
-// - Compute and compare cryptographically secure digests.
+//   - Compute and compare cryptographically secure digests.
 //
-// - Use public-key cryptography to create and evaluate digital signatures, and to perform key exchange. In addition to working with keys stored in memory, you can also use private keys stored in and managed by the Secure Enclave.
+//   - Use public-key cryptography to create and evaluate digital signatures, and to perform key exchange. In addition to working with keys stored in memory, you can also use private keys stored in and managed by the Secure Enclave.
 //
-// - Generate symmetric keys, and use them in operations like message authentication and encryption.
+//   - Generate symmetric keys, and use them in operations like message authentication and encryption.
 //
 // Prefer CryptoKit over lower-level interfaces. CryptoKit frees your app from managing raw pointers, and automatically handles tasks that make your app more secure, like overwriting sensitive data during memory deallocation.
 //
 // # Essentials
 //
-// - Complying with Encryption Export Regulations
-// - Performing Common Cryptographic Operations
-// - Storing CryptoKit Keys in the Keychain
-// - Enhancing your app’s privacy and security with quantum-secure workflows
+//   - Complying with Encryption Export Regulations
+//   - Performing Common Cryptographic Operations
+//   - Storing CryptoKit Keys in the Keychain
+//   - Enhancing your app’s privacy and security with quantum-secure workflows
 //
 // # Cryptographically secure hashes
 //
-// - HashFunction
-// - SHA512
-// - SHA384
-// - SHA256
+//   - HashFunction
+//   - SHA512
+//   - SHA384
+//   - SHA256
 //
 // # Message authentication codes
 //
-// - HMAC
-// - SymmetricKey
-// - SymmetricKeySize
+//   - HMAC
+//   - SymmetricKey
+//   - SymmetricKeySize
 //
 // # Ciphers
 //
-// - AES
-// - ChaChaPoly
+//   - AES
+//   - ChaChaPoly
 //
 // # Public key cryptography
 //
-// - Curve25519
-// - P521
-// - P384
-// - P256
-// - SharedSecret
-// - SecureEnclave
-// - HPKE
+//   - Curve25519
+//   - P521
+//   - P384
+//   - P256
+//   - SharedSecret
+//   - SecureEnclave
+//   - HPKE
 //
 // # Key derivation functions
 //
-// - HKDF
+//   - HKDF
 //
 // # Key encapsulation mechanisms (KEM)
 //
-// - KEM
-// - MLKEM768
-// - MLKEM1024
-// - XWingMLKEM768X25519
+//   - KEM
+//   - MLKEM768
+//   - MLKEM1024
+//   - XWingMLKEM768X25519
 //
 // # KEM keys
 //
-// - KEMPrivateKey
-// - KEMPublicKey
+//   - KEMPrivateKey
+//   - KEMPublicKey
 //
 // # Errors
 //
-// - CryptoKitError
-// - CryptoKitASN1Error
+//   - CryptoKitError
+//   - CryptoKitASN1Error
 //
 // # Legacy algorithms
 //
-// - Insecure
+//   - Insecure
 //
 // # Protocols
 //
-// - DiffieHellmanKeyAgreement
-// - HPKEDiffieHellmanPrivateKey
-// - HPKEDiffieHellmanPrivateKeyGeneration
-// - HPKEDiffieHellmanPublicKey
-// - HPKEKEMPrivateKey
-// - HPKEKEMPrivateKeyGeneration
-// - HPKEKEMPublicKey
-// - HPKEPublicKeySerialization
+//   - DiffieHellmanKeyAgreement
+//   - HPKEDiffieHellmanPrivateKey
+//   - HPKEDiffieHellmanPrivateKeyGeneration
+//   - HPKEDiffieHellmanPublicKey
+//   - HPKEKEMPrivateKey
+//   - HPKEKEMPrivateKeyGeneration
+//   - HPKEKEMPublicKey
+//   - HPKEPublicKeySerialization
 //
 // # Structures
 //
-// - CorecryptoCurveType
-// - SHA3_256
-// - SHA3_256Digest
-// - SHA3_384
-// - SHA3_384Digest
-// - SHA3_512
-// - SHA3_512Digest
+//   - CorecryptoCurveType
+//   - SHA3_256
+//   - SHA3_256Digest
+//   - SHA3_384
+//   - SHA3_384Digest
+//   - SHA3_512
+//   - SHA3_512Digest
 //
 // # Type Aliases
 //
-// - CryptoKitMetaError
-// - SHA2_256
-// - SHA2_384
-// - SHA2_512
+//   - CryptoKitMetaError
+//   - SHA2_256
+//   - SHA2_384
+//   - SHA2_512
 //
 // # Enumerations
 //
-// - MLDSA65
-// - MLDSA87
+//   - MLDSA65
+//   - MLDSA87
 //
 // Introduced in macOS 10.15.
 //

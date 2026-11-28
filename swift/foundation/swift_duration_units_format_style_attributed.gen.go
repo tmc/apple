@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SwiftDurationUnitsFormatStyleAttributedType provides static members and constructors for Swift Swift.Duration.UnitsFormatStyle.Attributed.
+// SwiftDurationUnitsFormatStyleAttributedType exposes static Swift Swift.Duration.UnitsFormatStyle.Attributed members on a specific [Library].
 type SwiftDurationUnitsFormatStyleAttributedType struct {
 	lib *Library
 }
@@ -160,6 +160,8 @@ func (t SwiftDurationUnitsFormatStyleAttributedType) Equal(lhs *SwiftDurationUni
 }
 
 // SwiftDurationUnitsFormatStyleAttributedEqual calls Swift Swift.Duration.UnitsFormatStyle.Attributed.==(a:b:).
+//
+// Prefer [SwiftDurationUnitsFormatStyleAttributed.Equal] when comparing an existing value.
 func SwiftDurationUnitsFormatStyleAttributedEqual(lhs *SwiftDurationUnitsFormatStyleAttributed, rhs *SwiftDurationUnitsFormatStyleAttributed) (bool, error) {
 	return Default().SwiftDurationUnitsFormatStyleAttributed().Equal(lhs, rhs)
 }

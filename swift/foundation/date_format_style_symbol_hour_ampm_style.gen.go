@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolHourAMPMStyleType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Hour.AMPMStyle.
+// DateFormatStyleSymbolHourAMPMStyleType exposes static Swift Foundation.Date.FormatStyle.Symbol.Hour.AMPMStyle members on a specific [Library].
 type DateFormatStyleSymbolHourAMPMStyleType struct {
 	lib *Library
 }
@@ -50,14 +50,14 @@ func (t DateFormatStyleSymbolHourAMPMStyleType) AdoptSwiftValue(owned *swiftgo.V
 //
 // # Creating AMPM Styles
 //
-// - abbreviated
-// - narrow
-// - omitted
-// - wide
+//   - abbreviated
+//   - narrow
+//   - omitted
+//   - wide
 //
 // # Comparing AMPM Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -291,6 +291,8 @@ func (t DateFormatStyleSymbolHourAMPMStyleType) Equal(lhs *DateFormatStyleSymbol
 }
 
 // DateFormatStyleSymbolHourAMPMStyleEqual calls Swift Date.FormatStyle.Symbol.Hour.AMPMStyle.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolHourAMPMStyle.Equal] when comparing an existing value.
 func DateFormatStyleSymbolHourAMPMStyleEqual(lhs *DateFormatStyleSymbolHourAMPMStyle, rhs *DateFormatStyleSymbolHourAMPMStyle) (bool, error) {
 	return Default().DateFormatStyleSymbolHourAMPMStyle().Equal(lhs, rhs)
 }

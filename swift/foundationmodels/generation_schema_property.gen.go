@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationSchemaPropertyType provides static members and constructors for Swift FoundationModels.GenerationSchema.Property.
+// GenerationSchemaPropertyType exposes static Swift FoundationModels.GenerationSchema.Property members on a specific [Library].
 type GenerationSchemaPropertyType struct {
 	lib *Library
 }
@@ -43,7 +43,7 @@ func (t GenerationSchemaPropertyType) AdoptSwiftValue(owned *swiftgo.Value) (*Ge
 //
 // # Creating a property
 //
-// - init(name:description:type:guides:)
+//   - init(name:description:type:guides:)
 //
 // Introduced in macOS 26.0.
 //

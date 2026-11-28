@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DefaultProtocolStorageType provides static members and constructors for Swift Network.DefaultProtocolStorage.
+// DefaultProtocolStorageType exposes static Swift Network.DefaultProtocolStorage members on a specific [Library].
 type DefaultProtocolStorageType struct {
 	lib *Library
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeSymbolType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.
+// AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeSymbolType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol members on a specific [Library].
 type AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeSymbolType struct {
 	lib *Library
 }
@@ -44,11 +44,11 @@ func (t AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttribute
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.currency
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.decimalSeparator
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.groupingSeparator
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.percent
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.sign
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.currency
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.decimalSeparator
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.groupingSeparator
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.percent
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol.sign
 //
 // Introduced in macOS 12.0.
 //

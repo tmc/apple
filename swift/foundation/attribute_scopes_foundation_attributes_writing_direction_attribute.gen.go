@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesWritingDirectionAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.WritingDirectionAttribute.
+// AttributeScopesFoundationAttributesWritingDirectionAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.WritingDirectionAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesWritingDirectionAttributeType struct {
 	lib *Library
 }

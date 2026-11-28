@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ChaChaPolyNonceType provides static members and constructors for Swift CryptoKit.ChaChaPoly.Nonce.
+// ChaChaPolyNonceType exposes static Swift CryptoKit.ChaChaPoly.Nonce members on a specific [Library].
 type ChaChaPolyNonceType struct {
 	lib *Library
 }
@@ -150,7 +150,6 @@ func (t ChaChaPolyNonceType) NewData[D DataProtocol](data D) (*ChaChaPolyNonce, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

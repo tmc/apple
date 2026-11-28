@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionResponseStringType provides static members and constructors for Swift FoundationModels.LanguageModelSession.Response<Swift.String>.
+// LanguageModelSessionResponseStringType exposes static Swift FoundationModels.LanguageModelSession.Response<Swift.String> members on a specific [Library].
 type LanguageModelSessionResponseStringType struct {
 	lib *Library
 }
@@ -70,16 +70,16 @@ func (t LanguageModelSessionResponseStringType) AdoptSwiftValue(owned *swiftgo.V
 //
 // # Getting the response content
 //
-// - content
-// - rawContent
+//   - content
+//   - rawContent
 //
 // # Inspecting the usage tokens
 //
-// - usage
+//   - usage
 //
 // # Getting the transcript entries
 //
-// - transcriptEntries
+//   - transcriptEntries
 //
 // Introduced in macOS 26.0.
 //

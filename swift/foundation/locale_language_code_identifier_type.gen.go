@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LocaleLanguageCodeIdentifierTypeType provides static members and constructors for Swift Foundation.Locale.LanguageCode.IdentifierType.
+// LocaleLanguageCodeIdentifierTypeType exposes static Swift Foundation.Locale.LanguageCode.IdentifierType members on a specific [Library].
 type LocaleLanguageCodeIdentifierTypeType struct {
 	lib *Library
 }
@@ -48,8 +48,8 @@ func (t LocaleLanguageCodeIdentifierTypeType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Enumeration Cases
 //
-// - Locale.LanguageCode.IdentifierType.alpha2
-// - Locale.LanguageCode.IdentifierType.alpha3
+//   - Locale.LanguageCode.IdentifierType.alpha2
+//   - Locale.LanguageCode.IdentifierType.alpha3
 //
 // Introduced in macOS 13.0.
 //
@@ -135,6 +135,8 @@ func (t LocaleLanguageCodeIdentifierTypeType) Equal(lhs *LocaleLanguageCodeIdent
 }
 
 // LocaleLanguageCodeIdentifierTypeEqual calls Swift Locale.LanguageCode.IdentifierType.==(a:b:).
+//
+// Prefer [LocaleLanguageCodeIdentifierType.Equal] when comparing an existing value.
 func LocaleLanguageCodeIdentifierTypeEqual(lhs *LocaleLanguageCodeIdentifierType, rhs *LocaleLanguageCodeIdentifierType) (bool, error) {
 	return Default().LocaleLanguageCodeIdentifierType().Equal(lhs, rhs)
 }

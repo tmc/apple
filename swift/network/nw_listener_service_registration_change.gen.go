@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWListenerServiceRegistrationChangeType provides static members and constructors for Swift Network.NWListener.ServiceRegistrationChange.
+// NWListenerServiceRegistrationChangeType exposes static Swift Network.NWListener.ServiceRegistrationChange members on a specific [Library].
 type NWListenerServiceRegistrationChangeType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t NWListenerServiceRegistrationChangeType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Changes
 //
-// - NWListener.ServiceRegistrationChange.add(_:)
-// - NWListener.ServiceRegistrationChange.remove(_:)
+//   - NWListener.ServiceRegistrationChange.add(_:)
+//   - NWListener.ServiceRegistrationChange.remove(_:)
 //
 // Introduced in macOS 10.14.
 //

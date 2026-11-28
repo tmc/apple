@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLFormatStyleComponentDisplayOptionType provides static members and constructors for Swift Foundation.URL.FormatStyle.ComponentDisplayOption.
+// URLFormatStyleComponentDisplayOptionType exposes static Swift Foundation.URL.FormatStyle.ComponentDisplayOption members on a specific [Library].
 type URLFormatStyleComponentDisplayOptionType struct {
 	lib *Library
 }
@@ -49,12 +49,12 @@ func (t URLFormatStyleComponentDisplayOptionType) AdoptSwiftValue(owned *swiftgo
 //
 // # Display options
 //
-// - always
-// - never
-// - omitIfHTTPFamily
-// - displayWhen(_:matches:)
-// - omitWhen(_:matches:)
-// - URL.FormatStyle.Component
+//   - always
+//   - never
+//   - omitIfHTTPFamily
+//   - displayWhen(_:matches:)
+//   - omitWhen(_:matches:)
+//   - URL.FormatStyle.Component
 //
 // Introduced in macOS 13.0.
 //
@@ -193,8 +193,8 @@ var planURLFormatStyleComponentDisplayOptionTypeDisplayWhen = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the query might match against known values for the path.
-// - requirements — A set of string values to match against. Matching any member of the set allows the format style to display the component.
+//   - component: A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the query might match against known values for the path.
+//   - requirements: A set of string values to match against. Matching any member of the set allows the format style to display the component.
 //
 // # Return value
 //
@@ -255,8 +255,8 @@ func (t URLFormatStyleComponentDisplayOptionType) DisplayWhen(component URLForma
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the query might match against known values for the path.
-// - requirements — A set of string values to match against. Matching any member of the set allows the format style to display the component.
+//   - component: A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the query might match against known values for the path.
+//   - requirements: A set of string values to match against. Matching any member of the set allows the format style to display the component.
 //
 // # Return value
 //
@@ -282,8 +282,8 @@ var planURLFormatStyleComponentDisplayOptionTypeOmitWhen = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the password might match against known values for the user.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - component: A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the password might match against known values for the user.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -344,8 +344,8 @@ func (t URLFormatStyleComponentDisplayOptionType) OmitWhen(component URLFormatSt
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the password might match against known values for the user.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - component: A component to compare. This may or may not be the component the strategy modifies. For example, a display option for the password might match against known values for the user.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -434,6 +434,8 @@ func (t URLFormatStyleComponentDisplayOptionType) Equal(lhs *URLFormatStyleCompo
 }
 
 // URLFormatStyleComponentDisplayOptionEqual calls Swift URL.FormatStyle.ComponentDisplayOption.==(a:b:).
+//
+// Prefer [URLFormatStyleComponentDisplayOption.Equal] when comparing an existing value.
 func URLFormatStyleComponentDisplayOptionEqual(lhs *URLFormatStyleComponentDisplayOption, rhs *URLFormatStyleComponentDisplayOption) (bool, error) {
 	return Default().URLFormatStyleComponentDisplayOption().Equal(lhs, rhs)
 }

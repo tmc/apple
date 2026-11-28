@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleCurrencyType provides static members and constructors for Swift Foundation.Locale.Currency.
+// LocaleCurrencyType exposes static Swift Foundation.Locale.Currency members on a specific [Library].
 type LocaleCurrencyType struct {
 	lib *Library
 }
@@ -49,17 +49,17 @@ func (t LocaleCurrencyType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleCurren
 //
 // # Creating a currency instance
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining currency properties
 //
-// - identifier
-// - isISOCurrency
+//   - identifier
+//   - isISOCurrency
 //
 // # Using common currencies
 //
-// - isoCurrencies
-// - unknown
+//   - isoCurrencies
+//   - unknown
 //
 // Introduced in macOS 13.0.
 //
@@ -140,7 +140,6 @@ func (t LocaleCurrencyType) swiftgenCallNewStringLiteral(value string) (*LocaleC
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -189,7 +188,6 @@ func (v *LocaleCurrency) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -250,7 +248,7 @@ var planLocaleCurrencyTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The currency’s BCP 47 identifier, like usd for US dollars, or jpy for Japanese yen.
+//   - identifier: The currency’s BCP 47 identifier, like usd for US dollars, or jpy for Japanese yen.
 //
 // Introduced in macOS 13.0.
 //
@@ -285,7 +283,6 @@ func (t LocaleCurrencyType) swiftgenCallNew(identifier string) (*LocaleCurrency,
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -301,7 +298,7 @@ func (t LocaleCurrencyType) swiftgenCallNew(identifier string) (*LocaleCurrency,
 //
 // # Swift parameters
 //
-// - identifier — The currency’s BCP 47 identifier, like usd for US dollars, or jpy for Japanese yen.
+//   - identifier: The currency’s BCP 47 identifier, like usd for US dollars, or jpy for Japanese yen.
 //
 // Introduced in macOS 13.0.
 //
@@ -407,6 +404,8 @@ func (t LocaleCurrencyType) Equal(lhs *LocaleCurrency, rhs *LocaleCurrency) (boo
 }
 
 // LocaleCurrencyEqual calls Swift Locale.Currency.==(lhs:rhs:).
+//
+// Prefer [LocaleCurrency.Equal] when comparing an existing value.
 func LocaleCurrencyEqual(lhs *LocaleCurrency, rhs *LocaleCurrency) (bool, error) {
 	return Default().LocaleCurrency().Equal(lhs, rhs)
 }

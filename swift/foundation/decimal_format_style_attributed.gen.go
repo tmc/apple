@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleAttributedType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Attributed.
+// DecimalFormatStyleAttributedType exposes static Swift Foundation.Decimal.FormatStyle.Attributed members on a specific [Library].
 type DecimalFormatStyleAttributedType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t DecimalFormatStyleAttributedType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Formatting a decimal value
 //
-// - format(_:)
+//   - format(_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -160,6 +160,8 @@ func (t DecimalFormatStyleAttributedType) Equal(lhs *DecimalFormatStyleAttribute
 }
 
 // DecimalFormatStyleAttributedEqual calls Swift Decimal.FormatStyle.Attributed.==(a:b:).
+//
+// Prefer [DecimalFormatStyleAttributed.Equal] when comparing an existing value.
 func DecimalFormatStyleAttributedEqual(lhs *DecimalFormatStyleAttributed, rhs *DecimalFormatStyleAttributed) (bool, error) {
 	return Default().DecimalFormatStyleAttributed().Equal(lhs, rhs)
 }

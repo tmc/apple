@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateSystemClockDidChangeMessageType provides static members and constructors for Swift Foundation.Date.SystemClockDidChangeMessage.
+// DateSystemClockDidChangeMessageType exposes static Swift Foundation.Date.SystemClockDidChangeMessage members on a specific [Library].
 type DateSystemClockDidChangeMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t DateSystemClockDidChangeMessageType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Creating a message for a system clock change
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

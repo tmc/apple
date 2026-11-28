@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// XWingMLKEM768X25519Type provides static members and constructors for Swift CryptoKit.XWingMLKEM768X25519.
+// XWingMLKEM768X25519Type exposes static Swift CryptoKit.XWingMLKEM768X25519 members on a specific [Library].
 type XWingMLKEM768X25519Type struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t XWingMLKEM768X25519Type) AdoptSwiftValue(owned *swiftgo.Value) (*XWingML
 //
 // # Keys
 //
-// - XWingMLKEM768X25519.PrivateKey
-// - XWingMLKEM768X25519.PublicKey
+//   - XWingMLKEM768X25519.PrivateKey
+//   - XWingMLKEM768X25519.PublicKey
 //
 // Introduced in macOS 26.0.
 //

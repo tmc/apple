@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PlaygroundQuickLookType provides static members and constructors for Swift Swift.PlaygroundQuickLook.
+// PlaygroundQuickLookType exposes static Swift Swift.PlaygroundQuickLook members on a specific [Library].
 type PlaygroundQuickLookType struct {
 	lib *Library
 }

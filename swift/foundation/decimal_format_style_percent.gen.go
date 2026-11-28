@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.
+// DecimalFormatStylePercentType exposes static Swift Foundation.Decimal.FormatStyle.Percent members on a specific [Library].
 type DecimalFormatStylePercentType struct {
 	lib *Library
 }
@@ -48,28 +48,28 @@ func (t DecimalFormatStylePercentType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Creating a decimal percent format style
 //
-// - init(locale:)
+//   - init(locale:)
 //
 // # Customizing style behavior
 //
-// - decimalSeparator(strategy:)
-// - grouping(_:)
-// - notation(_:)
-// - precision(_:)
-// - rounded(rule:increment:)
-// - scale(_:)
-// - sign(strategy:)
-// - Decimal.FormatStyle.Percent.Configuration
-// - NumberFormatStyleConfiguration
+//   - decimalSeparator(strategy:)
+//   - grouping(_:)
+//   - notation(_:)
+//   - precision(_:)
+//   - rounded(rule:increment:)
+//   - scale(_:)
+//   - sign(strategy:)
+//   - Decimal.FormatStyle.Percent.Configuration
+//   - NumberFormatStyleConfiguration
 //
 // # Creating attributed strings
 //
-// - attributed
-// - Decimal.FormatStyle.Attributed
+//   - attributed
+//   - Decimal.FormatStyle.Attributed
 //
 // # Accessing style properties
 //
-// - locale
+//   - locale
 //
 // Introduced in macOS 12.0.
 //
@@ -147,7 +147,7 @@ var planDecimalFormatStylePercentTypeNewLocale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -199,7 +199,7 @@ func (t DecimalFormatStylePercentType) swiftgenCallNewLocale(locale *Locale) (*D
 //
 // # Swift parameters
 //
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -243,7 +243,7 @@ var planDecimalFormatStylePercentGrouping = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - group — The grouping to apply to the format style.
+//   - group: The grouping to apply to the format style.
 //
 // # Return value
 //
@@ -277,7 +277,7 @@ var planDecimalFormatStylePercentPrecision = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - p — The precision to apply to the format style.
+//   - p: The precision to apply to the format style.
 //
 // # Return value
 //
@@ -309,7 +309,7 @@ var planDecimalFormatStylePercentSign = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The sign display strategy to apply to the format style.
+//   - strategy: The sign display strategy to apply to the format style.
 //
 // # Return value
 //
@@ -341,7 +341,7 @@ var planDecimalFormatStylePercentDecimalSeparator = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The decimal separator display strategy to apply to the format style.
+//   - strategy: The decimal separator display strategy to apply to the format style.
 //
 // # Return value
 //
@@ -373,8 +373,8 @@ var planDecimalFormatStylePercentRounded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -416,21 +416,14 @@ func (v *DecimalFormatStylePercent) Rounded(rule *DecimalFormatStylePercentConfi
 	return &DecimalFormatStylePercent{lib: v.lib, val: retVal}
 }
 
-// Decimal.FormatStyle.Percent.rounded(rule:increment:) with trailing default
-var planDecimalFormatStylePercentRoundedDefault = swiftcall.Plan{
-	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV7rounded4rule9incrementAGs25FloatingPointRoundingRuleO_SiSgtF", Self: swiftcall.SelfPointer, IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RoundedDefault calls Swift method Decimal.FormatStyle.Percent.rounded(rule:increment:) with trailing default.
 //
 // Modifies the format style to use the specified rounding rule and increment.
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -444,7 +437,7 @@ func (v *DecimalFormatStylePercent) RoundedDefault(rule *DecimalFormatStylePerce
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planDecimalFormatStylePercentRoundedDefault)
+	bp, err := v.lib.bind(planDecimalFormatStylePercentRounded)
 	if err != nil {
 		return nil
 	}
@@ -486,7 +479,7 @@ var planDecimalFormatStylePercentScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - multiplicand — The multiplicand to apply to the format style.
+//   - multiplicand: The multiplicand to apply to the format style.
 //
 // # Return value
 //
@@ -518,7 +511,7 @@ var planDecimalFormatStylePercentNotation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - notation — The notation to apply to the format style.
+//   - notation: The notation to apply to the format style.
 //
 // # Return value
 //
@@ -598,6 +591,8 @@ func (t DecimalFormatStylePercentType) Equal(lhs *DecimalFormatStylePercent, rhs
 }
 
 // DecimalFormatStylePercentEqual calls Swift Decimal.FormatStyle.Percent.==(a:b:).
+//
+// Prefer [DecimalFormatStylePercent.Equal] when comparing an existing value.
 func DecimalFormatStylePercentEqual(lhs *DecimalFormatStylePercent, rhs *DecimalFormatStylePercent) (bool, error) {
 	return Default().DecimalFormatStylePercent().Equal(lhs, rhs)
 }

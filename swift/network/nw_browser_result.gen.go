@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserResultType provides static members and constructors for Swift Network.NWBrowser.Result.
+// NWBrowserResultType exposes static Swift Network.NWBrowser.Result members on a specific [Library].
 type NWBrowserResultType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t NWBrowserResultType) AdoptSwiftValue(owned *swiftgo.Value) (*NWBrowserRe
 //
 // # Evaluating Browser Results
 //
-// - endpoint
-// - interfaces
-// - metadata
-// - NWBrowser.Result.Metadata
-// - NWTXTRecord
+//   - endpoint
+//   - interfaces
+//   - metadata
+//   - NWBrowser.Result.Metadata
+//   - NWTXTRecord
 //
 // # Comparing Results
 //
-// - NWBrowser.Result.Change
+//   - NWBrowser.Result.Change
 //
 // Introduced in macOS 10.15.
 //
@@ -284,6 +284,8 @@ func (t NWBrowserResultType) Equal(lhs *NWBrowserResult, rhs *NWBrowserResult) (
 }
 
 // NWBrowserResultEqual calls Swift NWBrowser.Result.==(lhs:rhs:).
+//
+// Prefer [NWBrowserResult.Equal] when comparing an existing value.
 func NWBrowserResultEqual(lhs *NWBrowserResult, rhs *NWBrowserResult) (bool, error) {
 	return Default().NWBrowserResult().Equal(lhs, rhs)
 }

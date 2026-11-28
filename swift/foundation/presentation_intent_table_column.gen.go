@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PresentationIntentTableColumnType provides static members and constructors for Swift Foundation.PresentationIntent.TableColumn.
+// PresentationIntentTableColumnType exposes static Swift Foundation.PresentationIntent.TableColumn members on a specific [Library].
 type PresentationIntentTableColumnType struct {
 	lib *Library
 }
@@ -46,15 +46,15 @@ func (t PresentationIntentTableColumnType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Initializers
 //
-// - init(alignment:)
+//   - init(alignment:)
 //
 // # Instance Properties
 //
-// - alignment
+//   - alignment
 //
 // # Enumerations
 //
-// - PresentationIntent.TableColumn.Alignment
+//   - PresentationIntent.TableColumn.Alignment
 //
 // Introduced in macOS 12.0.
 //
@@ -144,7 +144,6 @@ func (v *PresentationIntentTableColumn) SetAlignment(newValue PresentationIntent
 		swiftcall.Int(uintptr(enumValue0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -207,7 +206,6 @@ func (t PresentationIntentTableColumnType) swiftgenCallNewAlignment(alignment Pr
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -269,6 +267,8 @@ func (t PresentationIntentTableColumnType) Equal(lhs *PresentationIntentTableCol
 }
 
 // PresentationIntentTableColumnEqual calls Swift PresentationIntent.TableColumn.==(a:b:).
+//
+// Prefer [PresentationIntentTableColumn.Equal] when comparing an existing value.
 func PresentationIntentTableColumnEqual(lhs *PresentationIntentTableColumn, rhs *PresentationIntentTableColumn) (bool, error) {
 	return Default().PresentationIntentTableColumn().Equal(lhs, rhs)
 }

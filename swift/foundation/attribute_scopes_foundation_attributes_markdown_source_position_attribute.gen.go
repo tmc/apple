@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesMarkdownSourcePositionAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute.
+// AttributeScopesFoundationAttributesMarkdownSourcePositionAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesMarkdownSourcePositionAttributeType struct {
 	lib *Library
 }
@@ -44,7 +44,7 @@ func (t AttributeScopesFoundationAttributesMarkdownSourcePositionAttributeType) 
 //
 // # Supporting Types
 //
-// - AttributedString.MarkdownSourcePosition
+//   - AttributedString.MarkdownSourcePosition
 //
 // Introduced in macOS 13.0.
 //

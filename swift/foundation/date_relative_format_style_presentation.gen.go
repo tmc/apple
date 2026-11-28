@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateRelativeFormatStylePresentationType provides static members and constructors for Swift Foundation.Date.RelativeFormatStyle.Presentation.
+// DateRelativeFormatStylePresentationType exposes static Swift Foundation.Date.RelativeFormatStyle.Presentation members on a specific [Library].
 type DateRelativeFormatStylePresentationType struct {
 	lib *Library
 }
@@ -50,12 +50,12 @@ func (t DateRelativeFormatStylePresentationType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Modifying Relative Date Style Presentations
 //
-// - named
-// - numeric
+//   - named
+//   - numeric
 //
 // # Comparing Relative Date Style Presentations
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -211,6 +211,8 @@ func (t DateRelativeFormatStylePresentationType) Equal(lhs *DateRelativeFormatSt
 }
 
 // DateRelativeFormatStylePresentationEqual calls Swift Date.RelativeFormatStyle.Presentation.==(a:b:).
+//
+// Prefer [DateRelativeFormatStylePresentation.Equal] when comparing an existing value.
 func DateRelativeFormatStylePresentationEqual(lhs *DateRelativeFormatStylePresentation, rhs *DateRelativeFormatStylePresentation) (bool, error) {
 	return Default().DateRelativeFormatStylePresentation().Equal(lhs, rhs)
 }

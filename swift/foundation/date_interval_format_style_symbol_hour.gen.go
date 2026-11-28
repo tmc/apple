@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalFormatStyleSymbolHourType provides static members and constructors for Swift Foundation.Date.IntervalFormatStyle.Symbol.Hour.
+// DateIntervalFormatStyleSymbolHourType exposes static Swift Foundation.Date.IntervalFormatStyle.Symbol.Hour members on a specific [Library].
 type DateIntervalFormatStyleSymbolHourType struct {
 	lib *Library
 }
@@ -51,24 +51,24 @@ func (t DateIntervalFormatStyleSymbolHourType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Modifying an Hour
 //
-// - defaultDigitsNoAMPM
-// - twoDigitsNoAMPM
-// - conversationalDefaultDigits(amPM:)
-// - conversationalTwoDigits(amPM:)
-// - defaultDigits(amPM:)
-// - twoDigits(amPM:)
+//   - defaultDigitsNoAMPM
+//   - twoDigitsNoAMPM
+//   - conversationalDefaultDigits(amPM:)
+//   - conversationalTwoDigits(amPM:)
+//   - defaultDigits(amPM:)
+//   - twoDigits(amPM:)
 //
 // # Supporting Structures
 //
-// - Date.FormatStyle.Symbol.Hour.AMPMStyle
+//   - Date.FormatStyle.Symbol.Hour.AMPMStyle
 //
 // # Comparing an Hour
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //

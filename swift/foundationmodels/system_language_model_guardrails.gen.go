@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelGuardrailsType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Guardrails.
+// SystemLanguageModelGuardrailsType exposes static Swift FoundationModels.SystemLanguageModel.Guardrails members on a specific [Library].
 type SystemLanguageModelGuardrailsType struct {
 	lib *Library
 }
@@ -44,12 +44,12 @@ func (t SystemLanguageModelGuardrailsType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Getting the guardrail types
 //
-// - default
-// - permissiveContentTransformations
+//   - default
+//   - permissiveContentTransformations
 //
 // # Handling guardrail errors
 //
-// - LanguageModelError.guardrailViolation(_:)
+//   - LanguageModelError.guardrailViolation(_:)
 //
 // Introduced in macOS 26.0.
 //

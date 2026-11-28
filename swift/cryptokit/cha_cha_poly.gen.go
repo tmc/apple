@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ChaChaPolyType provides static members and constructors for Swift CryptoKit.ChaChaPoly.
+// ChaChaPolyType exposes static Swift CryptoKit.ChaChaPoly members on a specific [Library].
 type ChaChaPolyType struct {
 	lib *Library
 }

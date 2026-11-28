@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDataBase64DecodingOptionsType provides static members and constructors for Swift Foundation.NSData.Base64DecodingOptions.
+// NSDataBase64DecodingOptionsType exposes static Swift Foundation.NSData.Base64DecodingOptions members on a specific [Library].
 type NSDataBase64DecodingOptionsType struct {
 	lib *Library
 }
@@ -43,11 +43,11 @@ func (t NSDataBase64DecodingOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - ignoreUnknownCharacters
+//   - ignoreUnknownCharacters
 //
 // Introduced in macOS 10.9.
 //

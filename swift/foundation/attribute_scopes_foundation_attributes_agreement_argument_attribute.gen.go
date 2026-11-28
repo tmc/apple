@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesAgreementArgumentAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.AgreementArgumentAttribute.
+// AttributeScopesFoundationAttributesAgreementArgumentAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.AgreementArgumentAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesAgreementArgumentAttributeType struct {
 	lib *Library
 }
@@ -54,15 +54,15 @@ func (t AttributeScopesFoundationAttributesAgreementArgumentAttributeType) Adopt
 //
 // The following steps ensure proper gender agreement in the translation:
 //
-// - Create a type containing all the words you need for translation. For example, create an Order structure containing two localizable string properties for item and size.
+//   - Create a type containing all the words you need for translation. For example, create an Order structure containing two localizable string properties for item and size.
 //
-// - Add the necessary translations for the food items and the sizes into the Spanish localization file.
+//   - Add the necessary translations for the food items and the sizes into the Spanish localization file.
 //
-// - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with placeholder variables representing the words to inflect ( and ).
+//   - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with placeholder variables representing the words to inflect ( and ).
 //
-// - In the Spanish localization file, add %@ placeholders for the words you want to substitute as part of the translation. Make the Spanish words for the size and the item grammatically agree using the inflect attribute with a value of true. Then make the masculine Spanish word for  () agree with the feminine word for  () by wrapping  in an agreeWithArgument attribute, pointing to the second replacement in the sentence (). Note how the placeholder attributes for , %1@ and %2@, reverse order in the code example below when translating from English to Spanish.
+//   - In the Spanish localization file, add %@ placeholders for the words you want to substitute as part of the translation. Make the Spanish words for the size and the item grammatically agree using the inflect attribute with a value of true. Then make the masculine Spanish word for  () agree with the feminine word for  () by wrapping  in an agreeWithArgument attribute, pointing to the second replacement in the sentence (). Note how the placeholder attributes for , %1@ and %2@, reverse order in the code example below when translating from English to Spanish.
 //
-// - Inflect the entire sentence by passing the LocalizedStringResource instance into a new instance of AttributedString.
+//   - Inflect the entire sentence by passing the LocalizedStringResource instance into a new instance of AttributedString.
 //
 // Introduced in macOS 14.0.
 //

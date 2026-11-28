@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWParametersPrivacyContextType provides static members and constructors for Swift Network.NWParameters.PrivacyContext.
+// NWParametersPrivacyContextType exposes static Swift Network.NWParameters.PrivacyContext members on a specific [Library].
 type NWParametersPrivacyContextType struct {
 	lib *Library
 }
@@ -50,20 +50,20 @@ func (t NWParametersPrivacyContextType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Configuring Custom Privacy Settings
 //
-// - init(description:)
-// - default
-// - disableLogging()
-// - flushCache()
+//   - init(description:)
+//   - default
+//   - disableLogging()
+//   - flushCache()
 //
 // # Requiring Encrypted DNS
 //
-// - requireEncryptedNameResolution(_:fallbackResolver:)
-// - NWParameters.PrivacyContext.ResolverConfiguration
+//   - requireEncryptedNameResolution(_:fallbackResolver:)
+//   - NWParameters.PrivacyContext.ResolverConfiguration
 //
 // # Configuring Proxies
 //
-// - proxyConfigurations
-// - ProxyConfiguration
+//   - proxyConfigurations
+//   - ProxyConfiguration
 //
 // Introduced in macOS 11.0.
 //
@@ -249,7 +249,6 @@ func (t NWParametersPrivacyContextType) swiftgenCallNewDescription(description s
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -354,8 +353,8 @@ var planNWParametersPrivacyContextRequireEncryptedNameResolution = swiftcall.Pla
 //
 // # Swift parameters
 //
-// - requireEncryption — A Boolean that indicates whether your connections prohibits unencrypted name resolution.
-// - fallbackResolver — An encrypted DNS resolver configuration that your connections use if the system doesn’t have a preferred encrypted resolver.
+//   - requireEncryption: A Boolean that indicates whether your connections prohibits unencrypted name resolution.
+//   - fallbackResolver: An encrypted DNS resolver configuration that your connections use if the system doesn’t have a preferred encrypted resolver.
 //
 // Introduced in macOS 11.0.
 //
@@ -470,7 +469,6 @@ func (v *NWParametersPrivacyContext) SetProxyConfigurations(newValue []*ProxyCon
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionEstablishmentReportHandshakeType provides static members and constructors for Swift Network.NWConnection.EstablishmentReport.Handshake.
+// NWConnectionEstablishmentReportHandshakeType exposes static Swift Network.NWConnection.EstablishmentReport.Handshake members on a specific [Library].
 type NWConnectionEstablishmentReportHandshakeType struct {
 	lib *Library
 }
@@ -46,12 +46,12 @@ func (t NWConnectionEstablishmentReportHandshakeType) AdoptSwiftValue(owned *swi
 //
 // # Measuring Performance
 //
-// - handshakeDuration
-// - handshakeRTT
+//   - handshakeDuration
+//   - handshakeRTT
 //
 // # Identifying Protocols
 //
-// - definition
+//   - definition
 //
 // Introduced in macOS 10.15.
 //

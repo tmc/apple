@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationCenterObservationTokenType provides static members and constructors for Swift Foundation.NotificationCenter.ObservationToken.
+// NotificationCenterObservationTokenType exposes static Swift Foundation.NotificationCenter.ObservationToken members on a specific [Library].
 type NotificationCenterObservationTokenType struct {
 	lib *Library
 }
@@ -141,6 +141,8 @@ func (t NotificationCenterObservationTokenType) Equal(lhs *NotificationCenterObs
 }
 
 // NotificationCenterObservationTokenEqual calls Swift NotificationCenter.ObservationToken.==(a:b:).
+//
+// Prefer [NotificationCenterObservationToken.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func NotificationCenterObservationTokenEqual(lhs *NotificationCenterObservationToken, rhs *NotificationCenterObservationToken) (bool, error) {
 	return Default().NotificationCenterObservationToken().Equal(lhs, rhs)

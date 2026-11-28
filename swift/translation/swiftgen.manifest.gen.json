@@ -1,0 +1,18 @@
+[
+  "attribute_dynamic_lookup.gen.go",
+  "attribute_scopes.gen.go",
+  "doc.gen.go",
+  "hasher.gen.go",
+  "helpers.gen.go",
+  "language_availability.gen.go",
+  "language_availability_status.gen.go",
+  "library.gen.go",
+  "locale_language.gen.go",
+  "translation_error.gen.go",
+  "translation_session.gen.go",
+  "translation_session_batch_response.gen.go",
+  "translation_session_batch_response_async_iterator.gen.go",
+  "translation_session_configuration.gen.go",
+  "translation_session_request.gen.go",
+  "translation_session_response.gen.go"
+]

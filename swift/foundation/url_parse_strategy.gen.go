@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLParseStrategyType provides static members and constructors for Swift Foundation.URL.ParseStrategy.
+// URLParseStrategyType exposes static Swift Foundation.URL.ParseStrategy members on a specific [Library].
 type URLParseStrategyType struct {
 	lib *Library
 }
@@ -53,20 +53,20 @@ func (t URLParseStrategyType) AdoptSwiftValue(owned *swiftgo.Value) (*URLParseSt
 //
 // # Creating a URL parse strategy
 //
-// - init(scheme:user:password:host:port:path:query:fragment:)
-// - URL.ParseStrategy.ComponentParseStrategy
+//   - init(scheme:user:password:host:port:path:query:fragment:)
+//   - URL.ParseStrategy.ComponentParseStrategy
 //
 // # Customizing strategy behavior
 //
-// - scheme(_:)
-// - user(_:)
-// - password(_:)
-// - host(_:)
-// - port(_:)
-// - path(_:)
-// - query(_:)
-// - fragment(_:)
-// - URL.ParseStrategy.ComponentParseStrategy
+//   - scheme(_:)
+//   - user(_:)
+//   - password(_:)
+//   - host(_:)
+//   - port(_:)
+//   - path(_:)
+//   - query(_:)
+//   - fragment(_:)
+//   - URL.ParseStrategy.ComponentParseStrategy
 //
 // Introduced in macOS 13.0.
 //
@@ -152,6 +152,8 @@ func (t URLParseStrategyType) Equal(lhs *URLParseStrategy, rhs *URLParseStrategy
 }
 
 // URLParseStrategyEqual calls Swift URL.ParseStrategy.==(a:b:).
+//
+// Prefer [URLParseStrategy.Equal] when comparing an existing value.
 func URLParseStrategyEqual(lhs *URLParseStrategy, rhs *URLParseStrategy) (bool, error) {
 	return Default().URLParseStrategy().Equal(lhs, rhs)
 }

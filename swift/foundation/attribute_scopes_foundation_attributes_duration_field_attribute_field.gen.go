@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesDurationFieldAttributeFieldType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.
+// AttributeScopesFoundationAttributesDurationFieldAttributeFieldType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field members on a specific [Library].
 type AttributeScopesFoundationAttributesDurationFieldAttributeFieldType struct {
 	lib *Library
 }
@@ -44,14 +44,14 @@ func (t AttributeScopesFoundationAttributesDurationFieldAttributeFieldType) Adop
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.days
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.hours
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.microseconds
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.milliseconds
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.minutes
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.nanoseconds
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.seconds
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.weeks
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.days
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.hours
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.microseconds
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.milliseconds
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.minutes
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.nanoseconds
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.seconds
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field.weeks
 //
 // Introduced in macOS 13.0.
 //

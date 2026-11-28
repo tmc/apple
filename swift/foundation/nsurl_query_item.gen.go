@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLQueryItemType provides static members and constructors for Swift Foundation.NSURLQueryItem.
+// NSURLQueryItemType exposes static Swift Foundation.NSURLQueryItem members on a specific [Library].
 type NSURLQueryItemType struct {
 	lib *Library
 }
@@ -49,16 +49,16 @@ func (t NSURLQueryItemType) AdoptSwiftValue(owned *swiftgo.Value) (*NSURLQueryIt
 //
 // # Creating a Query Item
 //
-// - init(name:value:)
+//   - init(name:value:)
 //
 // # Reading a Query Item’s Name and Value
 //
-// - name
-// - value
+//   - name
+//   - value
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.10.
 //

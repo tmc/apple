@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.
+// NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyType exposes static Swift Foundation.NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy members on a specific [Library].
 type NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyType struct {
 	lib *Library
 }
@@ -48,8 +48,8 @@ func (t NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyType) Adopt
 //
 // # Decimal separator display strategies
 //
-// - always
-// - automatic
+//   - always
+//   - automatic
 //
 // Introduced in macOS 12.0.
 //
@@ -218,6 +218,8 @@ func (t NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyType) Equal
 }
 
 // NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyEqual calls Swift NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy.==(a:b:).
+//
+// Prefer [NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy.Equal] when comparing an existing value.
 func NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategyEqual(lhs *NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy, rhs *NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy) (bool, error) {
 	return Default().NumberFormatStyleConfigurationDecimalSeparatorDisplayStrategy().Equal(lhs, rhs)
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSLocaleType provides static members and constructors for Swift Foundation.NSLocale.
+// NSLocaleType exposes static Swift Foundation.NSLocale members on a specific [Library].
 type NSLocaleType struct {
 	lib *Library
 }
@@ -59,87 +59,87 @@ func (t NSLocaleType) AdoptSwiftValue(owned *swiftgo.Value) (*NSLocale, error) {
 //
 // # Initializing a Locale
 //
-// - init(localeIdentifier:)
-// - init(coder:)
+//   - init(localeIdentifier:)
+//   - init(coder:)
 //
 // # Getting the User’s Locale
 //
-// - autoupdatingCurrent
-// - current
-// - currentLocaleDidChangeNotification
-// - system
+//   - autoupdatingCurrent
+//   - current
+//   - currentLocaleDidChangeNotification
+//   - system
 //
 // # Getting Known Identifiers and Codes
 //
-// - availableLocaleIdentifiers
-// - isoCountryCodes
-// - isoLanguageCodes
-// - isoCurrencyCodes
-// - commonISOCurrencyCodes
+//   - availableLocaleIdentifiers
+//   - isoCountryCodes
+//   - isoLanguageCodes
+//   - isoCurrencyCodes
+//   - commonISOCurrencyCodes
 //
 // # Converting Between Identifiers
 //
-// - canonicalLocaleIdentifier(from:)
-// - components(fromLocaleIdentifier:)
-// - localeIdentifier(fromComponents:)
-// - canonicalLanguageIdentifier(from:)
-// - localeIdentifier(fromWindowsLocaleCode:)
-// - windowsLocaleCode(fromLocaleIdentifier:)
+//   - canonicalLocaleIdentifier(from:)
+//   - components(fromLocaleIdentifier:)
+//   - localeIdentifier(fromComponents:)
+//   - canonicalLanguageIdentifier(from:)
+//   - localeIdentifier(fromWindowsLocaleCode:)
+//   - windowsLocaleCode(fromLocaleIdentifier:)
 //
 // # Getting Information About a Locale
 //
-// - localeIdentifier
-// - countryCode
-// - languageCode
-// - scriptCode
-// - variantCode
-// - exemplarCharacterSet
-// - collationIdentifier
-// - collatorIdentifier
-// - usesMetricSystem
-// - decimalSeparator
-// - groupingSeparator
-// - currencyCode
-// - currencySymbol
-// - calendarIdentifier
-// - quotationBeginDelimiter
-// - quotationEndDelimiter
-// - alternateQuotationBeginDelimiter
-// - alternateQuotationEndDelimiter
+//   - localeIdentifier
+//   - countryCode
+//   - languageCode
+//   - scriptCode
+//   - variantCode
+//   - exemplarCharacterSet
+//   - collationIdentifier
+//   - collatorIdentifier
+//   - usesMetricSystem
+//   - decimalSeparator
+//   - groupingSeparator
+//   - currencyCode
+//   - currencySymbol
+//   - calendarIdentifier
+//   - quotationBeginDelimiter
+//   - quotationEndDelimiter
+//   - alternateQuotationBeginDelimiter
+//   - alternateQuotationEndDelimiter
 //
 // # Getting Display Information About a Locale
 //
-// - localizedString(forLocaleIdentifier:)
-// - localizedString(forCountryCode:)
-// - localizedString(forLanguageCode:)
-// - localizedString(forScriptCode:)
-// - localizedString(forVariantCode:)
-// - localizedString(forCollationIdentifier:)
-// - localizedString(forCollatorIdentifier:)
-// - localizedString(forCurrencyCode:)
-// - localizedString(forCalendarIdentifier:)
-// - Locale Calendar Identifiers
+//   - localizedString(forLocaleIdentifier:)
+//   - localizedString(forCountryCode:)
+//   - localizedString(forLanguageCode:)
+//   - localizedString(forScriptCode:)
+//   - localizedString(forVariantCode:)
+//   - localizedString(forCollationIdentifier:)
+//   - localizedString(forCollatorIdentifier:)
+//   - localizedString(forCurrencyCode:)
+//   - localizedString(forCalendarIdentifier:)
+//   - Locale Calendar Identifiers
 //
 // # Accessing Locale Information by Key
 //
-// - object(forKey:)
-// - displayName(forKey:value:)
-// - NSLocale.Key
+//   - object(forKey:)
+//   - displayName(forKey:value:)
+//   - NSLocale.Key
 //
 // # Getting the User’s Preferred Languages
 //
-// - preferredLanguages
+//   - preferredLanguages
 //
 // # Getting Line and Character Direction for a Language
 //
-// - characterDirection(forLanguage:)
-// - lineDirection(forLanguage:)
-// - NSLocale.LanguageDirection
+//   - characterDirection(forLanguage:)
+//   - lineDirection(forLanguage:)
+//   - NSLocale.LanguageDirection
 //
 // # Instance Properties
 //
-// - languageIdentifier
-// - regionCode
+//   - languageIdentifier
+//   - regionCode
 //
 // Introduced in macOS 10.0.
 //

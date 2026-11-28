@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateHTTPFormatStyleType provides static members and constructors for Swift Foundation.Date.HTTPFormatStyle.
+// DateHTTPFormatStyleType exposes static Swift Foundation.Date.HTTPFormatStyle members on a specific [Library].
 type DateHTTPFormatStyleType struct {
 	lib *Library
 }
@@ -52,7 +52,7 @@ func (t DateHTTPFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*DateHTT
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //
@@ -256,6 +256,8 @@ func (t DateHTTPFormatStyleType) Equal(lhs *DateHTTPFormatStyle, rhs *DateHTTPFo
 }
 
 // DateHTTPFormatStyleEqual calls Swift Date.HTTPFormatStyle.==(a:b:).
+//
+// Prefer [DateHTTPFormatStyle.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DateHTTPFormatStyleEqual(lhs *DateHTTPFormatStyle, rhs *DateHTTPFormatStyle) (bool, error) {
 	return Default().DateHTTPFormatStyle().Equal(lhs, rhs)

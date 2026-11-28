@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObservationRegistrarType provides static members and constructors for Swift Observation.ObservationRegistrar.
+// ObservationRegistrarType exposes static Swift Observation.ObservationRegistrar members on a specific [Library].
 type ObservationRegistrarType struct {
 	lib *Library
 }
@@ -50,17 +50,17 @@ func (t ObservationRegistrarType) AdoptSwiftValue(owned *swiftgo.Value) (*Observ
 //
 // # Creating an observation registrar
 //
-// - init()
+//   - init()
 //
 // # Receiving change notifications
 //
-// - willSet(_:keyPath:)
-// - didSet(_:keyPath:)
+//   - willSet(_:keyPath:)
+//   - didSet(_:keyPath:)
 //
 // # Identifying transactional access
 //
-// - access(_:keyPath:)
-// - withMutation(of:keyPath:_:)
+//   - access(_:keyPath:)
+//   - withMutation(of:keyPath:_:)
 //
 // Introduced in macOS 14.0.
 //
@@ -181,7 +181,6 @@ func (t ObservationRegistrarType) NewFrom(decoder Decoder) (*ObservationRegistra
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -277,6 +276,8 @@ func (t ObservationRegistrarType) Equal(lhs *ObservationRegistrar, rhs *Observat
 }
 
 // ObservationRegistrarEqual calls Swift ObservationRegistrar.==(lhs:rhs:).
+//
+// Prefer [ObservationRegistrar.Equal] when comparing an existing value.
 func ObservationRegistrarEqual(lhs *ObservationRegistrar, rhs *ObservationRegistrar) (bool, error) {
 	return Default().ObservationRegistrar().Equal(lhs, rhs)
 }

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// UUIDType provides static members and constructors for Swift Foundation.UUID.
+// UUIDType exposes static Swift Foundation.UUID members on a specific [Library].
 type UUIDType struct {
 	lib *Library
 }
@@ -49,22 +49,22 @@ func (t UUIDType) AdoptSwiftValue(owned *swiftgo.Value) (*UUID, error) {
 //
 // # Creating UUIDs
 //
-// - init()
-// - init(uuid:)
-// - init(uuidString:)
+//   - init()
+//   - init(uuid:)
+//   - init(uuidString:)
 //
 // # Getting UUID Values
 //
-// - uuid
-// - uuidString
+//   - uuid
+//   - uuidString
 //
 // # Using Reference Types
 //
-// - NSUUID
+//   - NSUUID
 //
 // # Type Methods
 //
-// - random(using:)
+//   - random(using:)
 //
 // Introduced in macOS 10.8.
 //
@@ -155,7 +155,7 @@ var planUUIDTypeNewUUIDString = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — The string representation of a UUID, such as E621E1F8-C36C-495A-93FC-0C247A3E6E5F.
+//   - string: The string representation of a UUID, such as E621E1F8-C36C-495A-93FC-0C247A3E6E5F.
 //
 // Introduced in macOS 10.8.
 //
@@ -198,7 +198,7 @@ func (t UUIDType) NewUUIDString(stringArg string) (*UUID, error) {
 //
 // # Swift parameters
 //
-// - string — The string representation of a UUID, such as E621E1F8-C36C-495A-93FC-0C247A3E6E5F.
+//   - string: The string representation of a UUID, such as E621E1F8-C36C-495A-93FC-0C247A3E6E5F.
 //
 // Introduced in macOS 10.8.
 //
@@ -361,6 +361,8 @@ func (t UUIDType) Equal(lhs *UUID, rhs *UUID) (bool, error) {
 }
 
 // UUIDEqual calls Swift UUID.==(lhs:rhs:).
+//
+// Prefer [UUID.Equal] when comparing an existing value.
 func UUIDEqual(lhs *UUID, rhs *UUID) (bool, error) {
 	return Default().UUID().Equal(lhs, rhs)
 }

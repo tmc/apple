@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerInstanceType provides static members and constructors for Swift Network.NWProtocolFramer.Instance.
+// NWProtocolFramerInstanceType exposes static Swift Network.NWProtocolFramer.Instance members on a specific [Library].
 type NWProtocolFramerInstanceType struct {
 	lib *Library
 }
@@ -50,43 +50,43 @@ func (t NWProtocolFramerInstanceType) AdoptSwiftValue(owned *swiftgo.Value) (*NW
 //
 // # Writing Output
 //
-// - parseOutput(minimumIncompleteLength:maximumLength:parse:)
-// - writeOutput(data:)
-// - writeOutputNoCopy(length:)
-// - passThroughOutput()
+//   - parseOutput(minimumIncompleteLength:maximumLength:parse:)
+//   - writeOutput(data:)
+//   - writeOutputNoCopy(length:)
+//   - passThroughOutput()
 //
 // # Delivering Input
 //
-// - parseInput(minimumIncompleteLength:maximumLength:parse:)
-// - deliverInput(data:message:isComplete:)
-// - deliverInputNoCopy(length:message:isComplete:)
-// - passThroughInput()
+//   - parseInput(minimumIncompleteLength:maximumLength:parse:)
+//   - deliverInput(data:message:isComplete:)
+//   - deliverInputNoCopy(length:message:isComplete:)
+//   - passThroughInput()
 //
 // # Managing Instance Lifetime
 //
-// - markReady()
-// - markFailed(error:)
-// - prependApplicationProtocol(options:)
+//   - markReady()
+//   - markFailed(error:)
+//   - prependApplicationProtocol(options:)
 //
 // # Inspecting Instance Properties
 //
-// - remote
-// - local
-// - parameters
+//   - remote
+//   - local
+//   - parameters
 //
 // # Handling Asynchronous Events
 //
-// - async(execute:)
-// - scheduleWakeup(wakeupTime:)
-// - NWProtocolFramer.Instance.WakeupTime
+//   - async(execute:)
+//   - scheduleWakeup(wakeupTime:)
+//   - NWProtocolFramer.Instance.WakeupTime
 //
 // # Instance Properties
 //
-// - options
+//   - options
 //
 // # Instance Methods
 //
-// - writeOutput(data:)
+//   - writeOutput(data:)
 //
 // Introduced in macOS 10.15.
 //
@@ -454,6 +454,10 @@ var planNWProtocolFramerInstanceWriteOutputNoCopy = swiftcall.Plan{
 //
 // Sends a specific number of bytes from a message while inside your output handler.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.15.
 //
 // See https://developer.apple.com/documentation/network/nwprotocolframer/instance/writeoutputnocopy%28length:%29 for the Swift documentation.
@@ -599,7 +603,6 @@ func (v *NWProtocolFramerInstance) Async(execute func()) {
 		return
 	}
 	called = true
-	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
 	if err != nil {
@@ -740,6 +743,10 @@ var planNWProtocolFramerInstancePrependApplicationProtocol = swiftcall.Plan{
 // PrependApplicationProtocol calls Swift method NWProtocolFramer.Instance.prependApplicationProtocol(options:).
 //
 // Dynamically adds another protocol that will run above your protocol after your protocol calls markReady().
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.15.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolStandaloneQuarterType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.StandaloneQuarter.
+// DateFormatStyleSymbolStandaloneQuarterType exposes static Swift Foundation.Date.FormatStyle.Symbol.StandaloneQuarter members on a specific [Library].
 type DateFormatStyleSymbolStandaloneQuarterType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t DateFormatStyleSymbolStandaloneQuarterType) AdoptSwiftValue(owned *swift
 //
 // # Modifying a Standalone Quarter
 //
-// - abbreviated
-// - narrow
-// - oneDigit
-// - twoDigits
-// - wide
+//   - abbreviated
+//   - narrow
+//   - oneDigit
+//   - twoDigits
+//   - wide
 //
 // # Comparing Standalone Quarters
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -142,6 +142,8 @@ func (t DateFormatStyleSymbolStandaloneQuarterType) Equal(lhs *DateFormatStyleSy
 }
 
 // DateFormatStyleSymbolStandaloneQuarterEqual calls Swift Date.FormatStyle.Symbol.StandaloneQuarter.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolStandaloneQuarter.Equal] when comparing an existing value.
 func DateFormatStyleSymbolStandaloneQuarterEqual(lhs *DateFormatStyleSymbolStandaloneQuarter, rhs *DateFormatStyleSymbolStandaloneQuarter) (bool, error) {
 	return Default().DateFormatStyleSymbolStandaloneQuarter().Equal(lhs, rhs)
 }

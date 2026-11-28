@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalFormatStyleSymbolTimeZoneType provides static members and constructors for Swift Foundation.Date.IntervalFormatStyle.Symbol.TimeZone.
+// DateIntervalFormatStyleSymbolTimeZoneType exposes static Swift Foundation.Date.IntervalFormatStyle.Symbol.TimeZone members on a specific [Library].
 type DateIntervalFormatStyleSymbolTimeZoneType struct {
 	lib *Library
 }
@@ -51,25 +51,25 @@ func (t DateIntervalFormatStyleSymbolTimeZoneType) AdoptSwiftValue(owned *swiftg
 //
 // # Modifying a Time Zone
 //
-// - specificName(_:)
-// - genericName(_:)
-// - iso8601(_:)
-// - localizedGMT(_:)
-// - identifier(_:)
-// - exemplarLocation
-// - genericLocation
+//   - specificName(_:)
+//   - genericName(_:)
+//   - iso8601(_:)
+//   - localizedGMT(_:)
+//   - identifier(_:)
+//   - exemplarLocation
+//   - genericLocation
 //
 // # Comparing Time Zones
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Enumerations
 //
-// - Date.FormatStyle.Symbol.TimeZone.Width
+//   - Date.FormatStyle.Symbol.TimeZone.Width
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //

@@ -20,7 +20,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LanguageModelSessionType provides static members and constructors for Swift FoundationModels.LanguageModelSession.
+// LanguageModelSessionType exposes static Swift FoundationModels.LanguageModelSession members on a specific [Library].
 type LanguageModelSessionType struct {
 	lib *Library
 }
@@ -58,25 +58,25 @@ func (t LanguageModelSessionType) AdoptSwiftValue(owned *swiftgo.Value) (*Langua
 //
 // When you perform a task that needs a larger context size, split the task into smaller steps and run each of them in a new LanguageModelSession. For example, to generate a summary for a long article on device:
 //
-// - Separate the article into smaller sections.
+//   - Separate the article into smaller sections.
 //
-// - Summarize each section with a new session instance.
+//   - Summarize each section with a new session instance.
 //
-// - Combine the sections.
+//   - Combine the sections.
 //
-// - Repeat the steps until you get a summary with the size you want, and consider adding the summary to the prompt so it conveys the contextual information.
+//   - Repeat the steps until you get a summary with the size you want, and consider adding the summary to the prompt so it conveys the contextual information.
 //
 // Use Instruments to analyze token consumption while your app is running and to look for opportunities to improve performance, like with prewarm(promptPrefix:). To profile your app with Instruments:
 //
-// - Open your Xcode project and choose Product > Profile to launch Instruments.
+//   - Open your Xcode project and choose Product > Profile to launch Instruments.
 //
-// - Select the Blank template, then click Choose.
+//   - Select the Blank template, then click Choose.
 //
-// - In Instruments, click “+ Instrument” to open the instruments library.
+//   - In Instruments, click “+ Instrument” to open the instruments library.
 //
-// - Choose the Foundation Models instrument from the list.
+//   - Choose the Foundation Models instrument from the list.
 //
-// - Choose File > Record Trace. This launches your app and starts a recording session to observe token usage from your app’s model interactions.
+//   - Choose File > Record Trace. This launches your app and starts a recording session to observe token usage from your app’s model interactions.
 //
 // Because some generation tasks can be resource intensive, consider profiling your app with other instruments — like Activity Monitor and Power Profiler — to identify where your app might be using more system resources than expected.
 //
@@ -84,60 +84,60 @@ func (t LanguageModelSessionType) AdoptSwiftValue(owned *swiftgo.Value) (*Langua
 //
 // # Creating a session
 //
-// - init(model:tools:instructions:)
-// - SystemLanguageModel
-// - Tool
-// - Instructions
+//   - init(model:tools:instructions:)
+//   - SystemLanguageModel
+//   - Tool
+//   - Instructions
 //
 // # Creating a session from a transcript
 //
-// - init(model:tools:transcript:)
-// - Transcript
+//   - init(model:tools:transcript:)
+//   - Transcript
 //
 // # Preloading the model
 //
-// - prewarm(promptPrefix:)
+//   - prewarm(promptPrefix:)
 //
 // # Inspecting session properties
 //
-// - isResponding
-// - transcript
+//   - isResponding
+//   - transcript
 //
 // # Generating a request
 //
-// - respond(options:prompt:)
-// - respond(generating:includeSchemaInPrompt:options:prompt:)
-// - respond(schema:includeSchemaInPrompt:options:prompt:)
-// - respond(to:options:)
-// - respond(to:generating:includeSchemaInPrompt:options:)
-// - respond(to:schema:includeSchemaInPrompt:options:)
-// - Prompt
-// - LanguageModelSession.Response
-// - GenerationOptions
+//   - respond(options:prompt:)
+//   - respond(generating:includeSchemaInPrompt:options:prompt:)
+//   - respond(schema:includeSchemaInPrompt:options:prompt:)
+//   - respond(to:options:)
+//   - respond(to:generating:includeSchemaInPrompt:options:)
+//   - respond(to:schema:includeSchemaInPrompt:options:)
+//   - Prompt
+//   - LanguageModelSession.Response
+//   - GenerationOptions
 //
 // # Streaming a response
 //
-// - streamResponse(to:options:)
-// - streamResponse(to:generating:includeSchemaInPrompt:options:)
-// - streamResponse(to:schema:includeSchemaInPrompt:options:)
-// - streamResponse(options:prompt:)
-// - streamResponse(generating:includeSchemaInPrompt:options:prompt:)
-// - streamResponse(schema:includeSchemaInPrompt:options:prompt:)
-// - LanguageModelSession.ResponseStream
-// - GeneratedContent
-// - ConvertibleFromGeneratedContent
-// - ConvertibleToGeneratedContent
+//   - streamResponse(to:options:)
+//   - streamResponse(to:generating:includeSchemaInPrompt:options:)
+//   - streamResponse(to:schema:includeSchemaInPrompt:options:)
+//   - streamResponse(options:prompt:)
+//   - streamResponse(generating:includeSchemaInPrompt:options:prompt:)
+//   - streamResponse(schema:includeSchemaInPrompt:options:prompt:)
+//   - LanguageModelSession.ResponseStream
+//   - GeneratedContent
+//   - ConvertibleFromGeneratedContent
+//   - ConvertibleToGeneratedContent
 //
 // # Generating feedback
 //
-// - logFeedbackAttachment(sentiment:issues:desiredOutput:)
-// - logFeedbackAttachment(sentiment:issues:desiredResponseContent:)
-// - logFeedbackAttachment(sentiment:issues:desiredResponseText:)
+//   - logFeedbackAttachment(sentiment:issues:desiredOutput:)
+//   - logFeedbackAttachment(sentiment:issues:desiredResponseContent:)
+//   - logFeedbackAttachment(sentiment:issues:desiredResponseText:)
 //
 // # Getting the error types
 //
-// - LanguageModelSession.GenerationError
-// - LanguageModelSession.ToolCallError
+//   - LanguageModelSession.GenerationError
+//   - LanguageModelSession.ToolCallError
 //
 // Introduced in macOS 26.0.
 //
@@ -264,11 +264,11 @@ var planLanguageModelSessionTypeNewModelToolsInstructions = swiftcall.Plan{
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -380,11 +380,11 @@ func (t LanguageModelSessionType) swiftgenCallNewModelToolsInstructions(model *S
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -406,11 +406,11 @@ var planLanguageModelSessionTypeNewModelToolsInstructionsSystemLanguageModelExis
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -533,11 +533,11 @@ func (t LanguageModelSessionType) swiftgenCallNewModelToolsInstructionsSystemLan
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -546,24 +546,17 @@ func NewLanguageModelSessionModelToolsInstructionsSystemLanguageModelExistential
 	return Default().LanguageModelSession().NewModelToolsInstructionsSystemLanguageModelExistentialArrayInstructions(model, tools, instructions)
 }
 
-// LanguageModelSession.init(model:tools:instructions:) with trailing default
-var planLanguageModelSessionTypeNewModelTools = swiftcall.Plan{
-	Symbol: "$s16FoundationModels20LanguageModelSessionC5model5tools12instructionsAcA06SystemcD0C_SayAA4Tool_pGAA12InstructionsVSgtcfC", Self: swiftcall.SelfMetatype,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // NewModelTools calls Swift LanguageModelSession.init(model:tools:instructions:) with trailing default.
 //
 // Start a new session in blank slate state with instructions.
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -575,7 +568,7 @@ func (t LanguageModelSessionType) NewModelTools(model *SystemLanguageModel, tool
 }
 
 func (t LanguageModelSessionType) swiftgenCallNewModelTools(model *SystemLanguageModel, tools []Tool) (*LanguageModelSession, error) {
-	bp, err := t.lib.bind(planLanguageModelSessionTypeNewModelTools)
+	bp, err := t.lib.bind(planLanguageModelSessionTypeNewModelToolsInstructionsSystemLanguageModelExistentialArrayInstructions)
 	if err != nil {
 		return nil, err
 	}
@@ -641,7 +634,7 @@ func (t LanguageModelSessionType) swiftgenCallNewModelTools(model *SystemLanguag
 	}()
 	defer runtime.KeepAlive(optarg2)
 	args := []swiftcall.Arg{
-		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planLanguageModelSessionTypeNewModelTools.Args[0]),
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planLanguageModelSessionTypeNewModelToolsInstructionsSystemLanguageModelExistentialArrayInstructions.Args[0]),
 		swiftcall.Int(exArray1.Word()),
 		swiftcall.Int(uintptr(optarg2.Pointer())),
 	}
@@ -679,11 +672,11 @@ func (t LanguageModelSessionType) swiftgenCallNewModelTools(model *SystemLanguag
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
-// - instructions: Instructions that control the model’s behavior.
+//   - instructions: Instructions that control the model’s behavior.
 //
 // Introduced in macOS 26.0.
 //
@@ -705,11 +698,11 @@ var planLanguageModelSessionTypeNewModelToolsTranscript = swiftcall.Plan{
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - transcript: A transcript to resume from.
+//   - transcript: A transcript to resume from.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
 // Introduced in macOS 26.0.
 //
@@ -820,11 +813,11 @@ func (t LanguageModelSessionType) swiftgenCallNewModelToolsTranscript(model *Sys
 //
 // - Parameters
 //
-// - model: The language model to use for this session.
+//   - model: The language model to use for this session.
 //
-// - transcript: A transcript to resume from.
+//   - transcript: A transcript to resume from.
 //
-// - tools: Tools to make available to the model for this session.
+//   - tools: Tools to make available to the model for this session.
 //
 // Introduced in macOS 26.0.
 //
@@ -893,12 +886,6 @@ func (v *LanguageModelSession) Prewarm(promptPrefix *Prompt) {
 	}
 }
 
-// LanguageModelSession.prewarm(promptPrefix:) with defaults
-var planLanguageModelSessionPrewarmDefault = swiftcall.Plan{
-	Symbol: "$s16FoundationModels20LanguageModelSessionC7prewarm12promptPrefixyAA6PromptVSg_tF", Self: swiftcall.SelfPointer,
-	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
-}
-
 // PrewarmDefault calls Swift method LanguageModelSession.prewarm(promptPrefix:) with defaults.
 //
 // Loads the resources required for this session into memory, and optionally caches a prefix of your prompt to reduce request latency.
@@ -918,7 +905,7 @@ func (v *LanguageModelSession) PrewarmDefault() {
 	if v == nil || v.val == nil {
 		return
 	}
-	bp, err := v.lib.bind(planLanguageModelSessionPrewarmDefault)
+	bp, err := v.lib.bind(planLanguageModelSessionPrewarm)
 	if err != nil {
 		return
 	}
@@ -1325,10 +1312,10 @@ var planLanguageModelSessionStreamResponseToSchemaIncludeSchemaInPromptOptions =
 //
 // # Swift parameters
 //
-// - prompt — A prompt for the model to respond to.
-// - schema — A schema to guide the output with.
-// - includeSchemaInPrompt — Inject the schema into the prompt to bias the model.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
+//   - prompt: A prompt for the model to respond to.
+//   - schema: A schema to guide the output with.
+//   - includeSchemaInPrompt: Inject the schema into the prompt to bias the model.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
 //
 // # Return value
 //
@@ -1425,10 +1412,10 @@ var planLanguageModelSessionStreamResponseToSchemaIncludeSchemaInPromptOptionsSt
 //
 // # Swift parameters
 //
-// - prompt — A prompt for the model to respond to.
-// - schema — A schema to guide the output with.
-// - includeSchemaInPrompt — Inject the schema into the prompt to bias the model.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
+//   - prompt: A prompt for the model to respond to.
+//   - schema: A schema to guide the output with.
+//   - includeSchemaInPrompt: Inject the schema into the prompt to bias the model.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
 //
 // # Return value
 //
@@ -1523,8 +1510,8 @@ var planLanguageModelSessionStreamResponseToOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - prompt — A specific prompt for the model to respond to.
-// - options — GenerationOptions that control how tokens are sampled from the distribution the model produces.
+//   - prompt: A specific prompt for the model to respond to.
+//   - options: GenerationOptions that control how tokens are sampled from the distribution the model produces.
 //
 // # Return value
 //
@@ -1612,8 +1599,8 @@ var planLanguageModelSessionStreamResponseToOptionsStringGenerationOptions = swi
 //
 // # Swift parameters
 //
-// - prompt — A specific prompt for the model to respond to.
-// - options — GenerationOptions that control how tokens are sampled from the distribution the model produces.
+//   - prompt: A specific prompt for the model to respond to.
+//   - options: GenerationOptions that control how tokens are sampled from the distribution the model produces.
 //
 // # Return value
 //
@@ -1709,9 +1696,9 @@ var planLanguageModelSessionLogFeedbackAttachment = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - sentiment — A LanguageModelFeedback.Sentiment rating about the model’s output (positive, negative, or neutral).
-// - issues — An array of specific LanguageModelFeedback.Issue you identify with the model’s response.
-// - desiredOutput — A Transcript entry showing the output you expect.
+//   - sentiment: A LanguageModelFeedback.Sentiment rating about the model’s output (positive, negative, or neutral).
+//   - issues: An array of specific LanguageModelFeedback.Issue you identify with the model’s response.
+//   - desiredOutput: A Transcript entry showing the output you expect.
 //
 // # Return value
 //
@@ -1850,13 +1837,6 @@ func (v *LanguageModelSession) LogFeedbackAttachment(sentiment *LanguageModelFee
 	return swiftgenExternalResult
 }
 
-// LanguageModelSession.logFeedbackAttachment(sentiment:issues:desiredOutput:) with trailing default
-var planLanguageModelSessionLogFeedbackAttachmentDefault = swiftcall.Plan{
-	Symbol: "$s16FoundationModels20LanguageModelSessionC21logFeedbackAttachment9sentiment6issues13desiredOutput0A04DataVAA0cdG0V9SentimentOSg_SayAL5IssueVGAA10TranscriptV5EntryOSgtF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // LogFeedbackAttachmentDefault calls Swift method LanguageModelSession.logFeedbackAttachment(sentiment:issues:desiredOutput:) with trailing default.
 //
 // Logs and serializes data that includes session information that you attach when reporting feedback to Apple.
@@ -1873,9 +1853,9 @@ var planLanguageModelSessionLogFeedbackAttachmentDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - sentiment — A LanguageModelFeedback.Sentiment rating about the model’s output (positive, negative, or neutral).
-// - issues — An array of specific LanguageModelFeedback.Issue you identify with the model’s response.
-// - desiredOutput — A Transcript entry showing the output you expect.
+//   - sentiment: A LanguageModelFeedback.Sentiment rating about the model’s output (positive, negative, or neutral).
+//   - issues: An array of specific LanguageModelFeedback.Issue you identify with the model’s response.
+//   - desiredOutput: A Transcript entry showing the output you expect.
 //
 // # Return value
 //
@@ -1888,7 +1868,7 @@ func (v *LanguageModelSession) LogFeedbackAttachmentDefault(sentiment *LanguageM
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planLanguageModelSessionLogFeedbackAttachmentDefault)
+	bp, err := v.lib.bind(planLanguageModelSessionLogFeedbackAttachment)
 	if err != nil {
 		return nil
 	}

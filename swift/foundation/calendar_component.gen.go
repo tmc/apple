@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarComponentType provides static members and constructors for Swift Foundation.Calendar.Component.
+// CalendarComponentType exposes static Swift Foundation.Calendar.Component members on a specific [Library].
 type CalendarComponentType struct {
 	lib *Library
 }
@@ -52,37 +52,37 @@ func (t CalendarComponentType) AdoptSwiftValue(owned *swiftgo.Value) (*CalendarC
 //
 // # Specifying Years and Months
 //
-// - Calendar.Component.era
-// - Calendar.Component.year
-// - Calendar.Component.yearForWeekOfYear
-// - Calendar.Component.quarter
-// - Calendar.Component.month
+//   - Calendar.Component.era
+//   - Calendar.Component.year
+//   - Calendar.Component.yearForWeekOfYear
+//   - Calendar.Component.quarter
+//   - Calendar.Component.month
 //
 // # Specifying Weeks and Days
 //
-// - Calendar.Component.weekOfYear
-// - Calendar.Component.weekOfMonth
-// - Calendar.Component.weekday
-// - Calendar.Component.weekdayOrdinal
-// - Calendar.Component.day
+//   - Calendar.Component.weekOfYear
+//   - Calendar.Component.weekOfMonth
+//   - Calendar.Component.weekday
+//   - Calendar.Component.weekdayOrdinal
+//   - Calendar.Component.day
 //
 // # Specifying Hours, Minutes, and Seconds
 //
-// - Calendar.Component.hour
-// - Calendar.Component.minute
-// - Calendar.Component.second
-// - Calendar.Component.nanosecond
+//   - Calendar.Component.hour
+//   - Calendar.Component.minute
+//   - Calendar.Component.second
+//   - Calendar.Component.nanosecond
 //
 // # Specifying Calendars and Time Zones
 //
-// - Calendar.Component.calendar
-// - Calendar.Component.timeZone
+//   - Calendar.Component.calendar
+//   - Calendar.Component.timeZone
 //
 // # Enumeration Cases
 //
-// - Calendar.Component.dayOfYear
-// - Calendar.Component.isLeapMonth
-// - Calendar.Component.isRepeatedDay
+//   - Calendar.Component.dayOfYear
+//   - Calendar.Component.isLeapMonth
+//   - Calendar.Component.isRepeatedDay
 //
 // Introduced in macOS 10.10.
 //
@@ -168,6 +168,8 @@ func (t CalendarComponentType) Equal(lhs *CalendarComponent, rhs *CalendarCompon
 }
 
 // CalendarComponentEqual calls Swift Calendar.Component.==(a:b:).
+//
+// Prefer [CalendarComponent.Equal] when comparing an existing value.
 func CalendarComponentEqual(lhs *CalendarComponent, rhs *CalendarComponent) (bool, error) {
 	return Default().CalendarComponent().Equal(lhs, rhs)
 }

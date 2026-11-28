@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLSessionAsyncBytesType provides static members and constructors for Swift Foundation.URLSession.AsyncBytes.
+// URLSessionAsyncBytesType exposes static Swift Foundation.URLSession.AsyncBytes members on a specific [Library].
 type URLSessionAsyncBytesType struct {
 	lib *Library
 }
@@ -44,17 +44,17 @@ func (t URLSessionAsyncBytesType) AdoptSwiftValue(owned *swiftgo.Value) (*URLSes
 //
 // # Adapting textual sequences
 //
-// - AsyncCharacterSequence
-// - AsyncUnicodeScalarSequence
-// - AsyncLineSequence
+//   - AsyncCharacterSequence
+//   - AsyncUnicodeScalarSequence
+//   - AsyncLineSequence
 //
 // # Accessing the URL session task
 //
-// - task
+//   - task
 //
 // # Structures
 //
-// - URLSession.AsyncBytes.Iterator
+//   - URLSession.AsyncBytes.Iterator
 //
 // Introduced in macOS 12.0.
 //

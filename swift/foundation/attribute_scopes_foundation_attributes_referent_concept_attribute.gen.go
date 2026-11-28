@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesReferentConceptAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.ReferentConceptAttribute.
+// AttributeScopesFoundationAttributesReferentConceptAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.ReferentConceptAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesReferentConceptAttributeType struct {
 	lib *Library
 }

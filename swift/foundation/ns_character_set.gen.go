@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSCharacterSetType provides static members and constructors for Swift Foundation.NSCharacterSet.
+// NSCharacterSetType exposes static Swift Foundation.NSCharacterSet members on a specific [Library].
 type NSCharacterSetType struct {
 	lib *Library
 }
@@ -55,58 +55,58 @@ func (t NSCharacterSetType) AdoptSwiftValue(owned *swiftgo.Value) (*NSCharacterS
 //
 // # Getting Standard Character Sets
 //
-// - alphanumerics
-// - capitalizedLetters
-// - controlCharacters
-// - decimalDigits
-// - decomposables
-// - illegalCharacters
-// - letters
-// - lowercaseLetters
-// - newlines
-// - nonBaseCharacters
-// - punctuationCharacters
-// - symbols
-// - uppercaseLetters
-// - whitespacesAndNewlines
-// - whitespaces
+//   - alphanumerics
+//   - capitalizedLetters
+//   - controlCharacters
+//   - decimalDigits
+//   - decomposables
+//   - illegalCharacters
+//   - letters
+//   - lowercaseLetters
+//   - newlines
+//   - nonBaseCharacters
+//   - punctuationCharacters
+//   - symbols
+//   - uppercaseLetters
+//   - whitespacesAndNewlines
+//   - whitespaces
 //
 // # Getting Character Sets for URL Encoding
 //
-// - urlFragmentAllowed
-// - urlHostAllowed
-// - urlPasswordAllowed
-// - urlPathAllowed
-// - urlQueryAllowed
-// - urlUserAllowed
+//   - urlFragmentAllowed
+//   - urlHostAllowed
+//   - urlPasswordAllowed
+//   - urlPathAllowed
+//   - urlQueryAllowed
+//   - urlUserAllowed
 //
 // # Creating a Custom Character Set
 //
-// - init(coder:)
-// - init(charactersIn:)
-// - init(range:)
-// - NSOpenStepUnicodeReservedBase
+//   - init(coder:)
+//   - init(charactersIn:)
+//   - init(range:)
+//   - NSOpenStepUnicodeReservedBase
 //
 // # Creating and Managing Character Sets as Bitmap Representations
 //
-// - init(bitmapRepresentation:)
-// - init(contentsOfFile:)
-// - bitmapRepresentation
+//   - init(bitmapRepresentation:)
+//   - init(contentsOfFile:)
+//   - bitmapRepresentation
 //
 // # Inverting a Character Set
 //
-// - inverted
+//   - inverted
 //
 // # Testing Set Membership
 //
-// - characterIsMember(_:)
-// - hasMemberInPlane(_:)
-// - isSuperset(of:)
-// - longCharacterIsMember(_:)
+//   - characterIsMember(_:)
+//   - hasMemberInPlane(_:)
+//   - isSuperset(of:)
+//   - longCharacterIsMember(_:)
 //
 // # Initializers
 //
-// - init(charactersInString:)
+//   - init(charactersInString:)
 //
 // Introduced in macOS 10.0.
 //

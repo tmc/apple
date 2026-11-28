@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationIDType provides static members and constructors for Swift FoundationModels.GenerationID.
+// GenerationIDType exposes static Swift FoundationModels.GenerationID members on a specific [Library].
 type GenerationIDType struct {
 	lib *Library
 }
@@ -50,7 +50,7 @@ func (t GenerationIDType) AdoptSwiftValue(owned *swiftgo.Value) (*GenerationID, 
 //
 // # Creating an identifier
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //
@@ -169,6 +169,8 @@ func (t GenerationIDType) Equal(lhs *GenerationID, rhs *GenerationID) (bool, err
 }
 
 // GenerationIDEqual calls Swift GenerationID.==(a:b:).
+//
+// Prefer [GenerationID.Equal] when comparing an existing value.
 func GenerationIDEqual(lhs *GenerationID, rhs *GenerationID) (bool, error) {
 	return Default().GenerationID().Equal(lhs, rhs)
 }

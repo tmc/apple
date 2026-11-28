@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveMLKEM1024Type provides static members and constructors for Swift CryptoKit.SecureEnclave.MLKEM1024.
+// SecureEnclaveMLKEM1024Type exposes static Swift CryptoKit.SecureEnclave.MLKEM1024 members on a specific [Library].
 type SecureEnclaveMLKEM1024Type struct {
 	lib *Library
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocalizedStringResourceType provides static members and constructors for Swift Foundation.LocalizedStringResource.
+// LocalizedStringResourceType exposes static Swift Foundation.LocalizedStringResource members on a specific [Library].
 type LocalizedStringResourceType struct {
 	lib *Library
 }
@@ -50,9 +50,9 @@ func (t LocalizedStringResourceType) AdoptSwiftValue(owned *swiftgo.Value) (*Loc
 //
 // When you create a localized string or a localized attributed string with an initializer that takes String.LocalizationValue, those initializers lookup the localized string immediately. If you want to perform the lookup at a later time, use this LocalizedStringResource type to refer to the localizable strings. Then, when you need to perform localization, create a String or AttributedString from an initializer that takes a LocalizedStringResource parameter, such as:
 //
-// - String: init(localized:) or init(localized:options:).
+//   - String: init(localized:) or init(localized:options:).
 //
-// - AttributedString: init(localized:), init(localized:including:), or init(localized:including:).
+//   - AttributedString: init(localized:), init(localized:including:), or init(localized:including:).
 //
 // This approach allows you to provide localizable strings to an entirely separate process, which may use a different locale. For example, consider an app with a data model type called UserAction that uses LocalizedStringResource rather than strings for its title and description properties.
 //
@@ -64,19 +64,19 @@ func (t LocalizedStringResourceType) AdoptSwiftValue(owned *swiftgo.Value) (*Loc
 //
 // # Accessing resource properties
 //
-// - key
-// - defaultValue
-// - table
-// - bundle
-// - LocalizedStringResource.BundleDescription
-// - locale
+//   - key
+//   - defaultValue
+//   - table
+//   - bundle
+//   - LocalizedStringResource.BundleDescription
+//   - locale
 //
 // # Initializers
 //
-// - init(_:defaultValue:table:locale:bundle:comment:)
-// - init(_:defaultValue:table:locale:bundle:comment:)
-// - init(_:table:locale:bundle:comment:)
-// - init(_:table:locale:bundle:comment:)
+//   - init(_:defaultValue:table:locale:bundle:comment:)
+//   - init(_:defaultValue:table:locale:bundle:comment:)
+//   - init(_:table:locale:bundle:comment:)
+//   - init(_:table:locale:bundle:comment:)
 //
 // Introduced in macOS 13.0.
 //
@@ -287,7 +287,6 @@ func (t LocalizedStringResourceType) swiftgenCallNewStringLiteral(value string) 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -359,6 +358,8 @@ func (t LocalizedStringResourceType) Equal(lhs *LocalizedStringResource, rhs *Lo
 }
 
 // LocalizedStringResourceEqual calls Swift LocalizedStringResource.==(lhs:rhs:).
+//
+// Prefer [LocalizedStringResource.Equal] when comparing an existing value.
 func LocalizedStringResourceEqual(lhs *LocalizedStringResource, rhs *LocalizedStringResource) (bool, error) {
 	return Default().LocalizedStringResource().Equal(lhs, rhs)
 }

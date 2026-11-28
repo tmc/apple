@@ -10,13 +10,13 @@
 //
 // The Metal framework gives your app direct access to a device’s graphics processing unit (GPU). With Metal, apps can leverage a GPU to quickly render complex scenes and run computational tasks in parallel. For example, apps in these categories use Metal to maximize their performance:
 //
-// - Games that render sophisticated 2D or 3D environments
+//   - Games that render sophisticated 2D or 3D environments
 //
-// - Video processing apps, like Final Cut Pro
+//   - Video processing apps, like Final Cut Pro
 //
-// - Scientific research apps that analyze and process large datasets
+//   - Scientific research apps that analyze and process large datasets
 //
-// - Fully immersive visionOS apps
+//   - Fully immersive visionOS apps
 //
 // Metal works hand-in-hand with other frameworks that supplement its capability. For example, MetalFX upscales your renderings in less time than rendering them natively, and MetalKit simplifies the tasks that display your Metal content onscreen. The Metal Performance Shaders framework provides a large library of optimized compute and rendering shaders that take advantage of each GPU’s unique hardware. In visionOS, create fully immersive stereoscopic content with the help of the Compositor Services framework.
 //
@@ -24,83 +24,83 @@
 //
 // # Essentials
 //
-// - Understanding the Metal 4 core API
-// - Drawing a triangle with Metal 4
-// - Performing calculations on a GPU
-// - Using Metal to draw a view’s contents
+//   - Understanding the Metal 4 core API
+//   - Drawing a triangle with Metal 4
+//   - Performing calculations on a GPU
+//   - Using Metal to draw a view’s contents
 //
 // # Samples
 //
-// - Metal sample code library
+//   - Metal sample code library
 //
 // # GPU devices
 //
-// - GPU devices and work submission
+//   - GPU devices and work submission
 //
 // # Command encoders
 //
-// - Render passes
-// - Compute passes
-// - Machine learning passes
-// - Blit passes
-// - Indirect command encoding
-// - Ray tracing with acceleration structures
+//   - Render passes
+//   - Compute passes
+//   - Machine learning passes
+//   - Blit passes
+//   - Indirect command encoding
+//   - Ray tracing with acceleration structures
 //
 // # Resources
 //
-// - Resource fundamentals
-// - Buffers
-// - Textures
-// - Memory heaps
-// - Resource loading
-// - Resource synchronization
+//   - Resource fundamentals
+//   - Buffers
+//   - Textures
+//   - Memory heaps
+//   - Resource loading
+//   - Resource synchronization
 //
 // # Shader compilation and libraries
 //
-// - Using the Metal 4 compilation API
-// - Shader libraries
-// - Using function specialization to build pipeline variants
+//   - Using the Metal 4 compilation API
+//   - Shader libraries
+//   - Using function specialization to build pipeline variants
 //
 // # Presentation
 //
-// - Managing your game window for Metal in macOS
-// - Managing your Metal app window in iPadOS
-// - Adapting your game interface for smaller screens
-// - Onscreen presentation
-// - HDR content
+//   - Managing your game window for Metal in macOS
+//   - Managing your Metal app window in iPadOS
+//   - Adapting your game interface for smaller screens
+//   - Onscreen presentation
+//   - HDR content
 //
 // # Developer tools
 //
-// - Supporting Simulator in a Metal app
-// - Capturing Metal commands programmatically
-// - Logging shader debug messages
-// - Developing Metal apps that run in Simulator
-// - Improving your game’s graphics performance and settings
-// - Metal debugger
-// - Metal developer workflows
-// - GPU counters and counter sample buffers
-// - Metal debugging types
+//   - Supporting Simulator in a Metal app
+//   - Capturing Metal commands programmatically
+//   - Logging shader debug messages
+//   - Developing Metal apps that run in Simulator
+//   - Improving your game’s graphics performance and settings
+//   - Metal debugger
+//   - Metal developer workflows
+//   - GPU counters and counter sample buffers
+//   - Metal debugging types
 //
 // # Apple silicon
 //
-// - Porting your Metal code to Apple silicon
-// - Tailor your apps for Apple GPUs and tile-based deferred rendering
+//   - Porting your Metal code to Apple silicon
+//   - Tailor your apps for Apple GPUs and tile-based deferred rendering
 //
 // # Reference
 //
-// - Metal structures
-// - Metal enumerations
-// - Metal constants
-// - Metal data types
-// - Metal variables
+//   - Metal structures
+//   - Metal enumerations
+//   - Metal constants
+//   - Metal data types
+//   - Metal variables
 //
 // # Structures
 //
-// - MTLDeviceError
+//   - MTLDeviceError
 //
 // # Variables
 //
-// - MTLDeviceErrorDomain
+//   - MTLDeviceErrorDomain
 //
 // Introduced in macOS 10.11.
 //

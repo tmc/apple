@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementFormatStyleUnitWidthType provides static members and constructors for Swift Foundation.Measurement.FormatStyle.UnitWidth.
+// MeasurementFormatStyleUnitWidthType exposes static Swift Foundation.Measurement.FormatStyle.UnitWidth members on a specific [Library].
 type MeasurementFormatStyleUnitWidthType struct {
 	lib *Library
 }
@@ -25,9 +25,9 @@ func (l *Library) MeasurementFormatStyleUnitWidth() MeasurementFormatStyleUnitWi
 //
 // # Unit widths
 //
-// - wide
-// - abbreviated
-// - narrow
+//   - wide
+//   - abbreviated
+//   - narrow
 //
 // Introduced in macOS 12.0.
 //

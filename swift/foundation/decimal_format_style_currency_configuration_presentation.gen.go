@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleCurrencyConfigurationPresentationType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Currency.Configuration.Presentation.
+// DecimalFormatStyleCurrencyConfigurationPresentationType exposes static Swift Foundation.Decimal.FormatStyle.Currency.Configuration.Presentation members on a specific [Library].
 type DecimalFormatStyleCurrencyConfigurationPresentationType struct {
 	lib *Library
 }
@@ -43,10 +43,10 @@ func (t DecimalFormatStyleCurrencyConfigurationPresentationType) AdoptSwiftValue
 //
 // # Specifying presentation
 //
-// - fullName
-// - isoCode
-// - narrow
-// - standard
+//   - fullName
+//   - isoCode
+//   - narrow
+//   - standard
 //
 // Introduced in macOS 12.0.
 //

@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLRequestType provides static members and constructors for Swift Foundation.URLRequest.
+// URLRequestType exposes static Swift Foundation.URLRequest members on a specific [Library].
 type URLRequestType struct {
 	lib *Library
 }
@@ -58,65 +58,65 @@ func (t URLRequestType) AdoptSwiftValue(owned *swiftgo.Value) (*URLRequest, erro
 //
 // # Creating a request
 //
-// - init(url:cachePolicy:timeoutInterval:)
+//   - init(url:cachePolicy:timeoutInterval:)
 //
 // # Working with a cache policy
 //
-// - cachePolicy
-// - URLRequest.CachePolicy
-// - NSURLRequest.CachePolicy
+//   - cachePolicy
+//   - URLRequest.CachePolicy
+//   - NSURLRequest.CachePolicy
 //
 // # Accessing request components
 //
-// - httpMethod
-// - url
-// - httpBody
-// - httpBodyStream
-// - mainDocumentURL
+//   - httpMethod
+//   - url
+//   - httpBody
+//   - httpBodyStream
+//   - mainDocumentURL
 //
 // # Accessing header fields
 //
-// - allHTTPHeaderFields
-// - addValue(_:forHTTPHeaderField:)
-// - setValue(_:forHTTPHeaderField:)
-// - value(forHTTPHeaderField:)
+//   - allHTTPHeaderFields
+//   - addValue(_:forHTTPHeaderField:)
+//   - setValue(_:forHTTPHeaderField:)
+//   - value(forHTTPHeaderField:)
 //
 // # Controlling request behavior
 //
-// - timeoutInterval
-// - httpShouldHandleCookies
-// - httpShouldUsePipelining
-// - allowsCellularAccess
-// - allowsPersistentDNS
-// - assumesHTTP3Capable
-// - cookiePartitionIdentifier
-// - requiresDNSSECValidation
+//   - timeoutInterval
+//   - httpShouldHandleCookies
+//   - httpShouldUsePipelining
+//   - allowsCellularAccess
+//   - allowsPersistentDNS
+//   - assumesHTTP3Capable
+//   - cookiePartitionIdentifier
+//   - requiresDNSSECValidation
 //
 // # Supporting limited modes
 //
-// - allowsConstrainedNetworkAccess
-// - allowsExpensiveNetworkAccess
+//   - allowsConstrainedNetworkAccess
+//   - allowsExpensiveNetworkAccess
 //
 // # Accessing the service type
 //
-// - networkServiceType
-// - URLRequest.NetworkServiceType
-// - NSURLRequest.NetworkServiceType
+//   - networkServiceType
+//   - URLRequest.NetworkServiceType
+//   - NSURLRequest.NetworkServiceType
 //
 // # Indicating the source of the request
 //
-// - attribution
-// - URLRequest.Attribution
+//   - attribution
+//   - URLRequest.Attribution
 //
 // # Using reference types
 //
-// - NSURLRequest
-// - NSMutableURLRequest
-// - MutableURLRequest
+//   - NSURLRequest
+//   - NSMutableURLRequest
+//   - MutableURLRequest
 //
 // # Instance Properties
 //
-// - allowsUltraConstrainedNetworkAccess
+//   - allowsUltraConstrainedNetworkAccess
 //
 // Introduced in macOS 10.10.
 //
@@ -172,9 +172,9 @@ var planURLRequestTypeNewURLCachePolicyTimeoutInterval = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -197,9 +197,9 @@ func (t URLRequestType) NewURLCachePolicyTimeoutInterval(url *URL, cachePolicy *
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -208,22 +208,15 @@ func NewURLRequestURLCachePolicyTimeoutInterval(url *URL, cachePolicy *NSURLRequ
 	return Default().URLRequest().NewURLCachePolicyTimeoutInterval(url, cachePolicy, timeoutInterval)
 }
 
-// URLRequest.init(url:cachePolicy:timeoutInterval:) with defaults
-var planURLRequestTypeNewURL = swiftcall.Plan{
-	Symbol: "$s10Foundation10URLRequestV3url11cachePolicy15timeoutIntervalAcA3URLV_So017NSURLRequestCacheE0VSdtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindFloat, Width: 8, Align: 8, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewURL calls Swift URLRequest.init(url:cachePolicy:timeoutInterval:) with defaults.
 //
 // Creates and initializes a URL request with the given URL, cache policy, and timeout interval.
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -234,7 +227,7 @@ func (t URLRequestType) NewURL(url *URL) *URLRequest {
 	if err := t.lib.ready(); err != nil {
 		return nil
 	}
-	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURL, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.RawArg(swiftcall.Int(uintptr(_swiftDefault1))), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
+	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.RawArg(swiftcall.Int(uintptr(_swiftDefault1))), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
 	if err != nil {
 		t.lib.recordError(err)
 		return nil
@@ -248,9 +241,9 @@ func (t URLRequestType) NewURL(url *URL) *URLRequest {
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -259,22 +252,15 @@ func NewURLRequestURL(url *URL) *URLRequest {
 	return Default().URLRequest().NewURL(url)
 }
 
-// URLRequest.init(url:cachePolicy:timeoutInterval:) with trailing default
-var planURLRequestTypeNewURLCachePolicy = swiftcall.Plan{
-	Symbol: "$s10Foundation10URLRequestV3url11cachePolicy15timeoutIntervalAcA3URLV_So017NSURLRequestCacheE0VSdtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindFloat, Width: 8, Align: 8, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewURLCachePolicy calls Swift URLRequest.init(url:cachePolicy:timeoutInterval:) with trailing default.
 //
 // Creates and initializes a URL request with the given URL, cache policy, and timeout interval.
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -284,7 +270,7 @@ func (t URLRequestType) NewURLCachePolicy(url *URL, cachePolicy *NSURLRequestCac
 	if err := t.lib.ready(); err != nil {
 		return nil
 	}
-	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicy, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.ValDirect(cachePolicy.SwiftValue()), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
+	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.ValDirect(cachePolicy.SwiftValue()), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
 	if err != nil {
 		t.lib.recordError(err)
 		return nil
@@ -298,9 +284,9 @@ func (t URLRequestType) NewURLCachePolicy(url *URL, cachePolicy *NSURLRequestCac
 //
 // # Swift parameters
 //
-// - url — The URL for the request.
-// - cachePolicy — The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
-// - timeoutInterval — The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
+//   - url: The URL for the request.
+//   - cachePolicy: The cache policy for the request. The default is NSURLRequest.CachePolicy.useProtocolCachePolicy.
+//   - timeoutInterval: The timeout interval for the request. The default is 60.0. See the commentary for the timeoutInterval for more information on timeout intervals.
 //
 // Introduced in macOS 10.10.
 //
@@ -357,7 +343,6 @@ func (v *URLRequest) SetURL(newValue *URL) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -540,7 +525,6 @@ func (v *URLRequest) SetMainDocumentURL(newValue *URL) {
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -596,9 +580,9 @@ var planURLRequestSetNetworkServiceType = swiftcall.Plan{
 //
 // There are two steps to enable Cellular Network Slicing:
 //
-// - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
+//   - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
 //
-// - At the time of network flow creation, set this to the appropriate NSURLRequest.NetworkServiceType for your application type.
+//   - At the time of network flow creation, set this to the appropriate NSURLRequest.NetworkServiceType for your application type.
 //
 // Introduced in macOS 10.10.
 //
@@ -619,9 +603,9 @@ var planURLRequestNetworkServiceType = swiftcall.Plan{Symbol: "$s10Foundation10U
 //
 // There are two steps to enable Cellular Network Slicing:
 //
-// - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
+//   - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
 //
-// - At the time of network flow creation, set this to the appropriate NSURLRequest.NetworkServiceType for your application type.
+//   - At the time of network flow creation, set this to the appropriate NSURLRequest.NetworkServiceType for your application type.
 //
 // Introduced in macOS 10.10.
 //
@@ -1006,7 +990,6 @@ func (v *URLRequest) SetHTTPMethod(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1053,7 +1036,7 @@ var planURLRequestValue = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - field — The header field name to use for the lookup (case-insensitive).
+//   - field: The header field name to use for the lookup (case-insensitive).
 //
 // # Return value
 //
@@ -1100,8 +1083,8 @@ var planURLRequestSetValue = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The new value for the header field. Any existing value for the field is replaced by the new value.
-// - field — The name of the header field to set. In keeping with the HTTP RFC, HTTP header field names are case insensitive.
+//   - value: The new value for the header field. Any existing value for the field is replaced by the new value.
+//   - field: The name of the header field to set. In keeping with the HTTP RFC, HTTP header field names are case insensitive.
 //
 // Introduced in macOS 10.10.
 //
@@ -1153,8 +1136,8 @@ var planURLRequestAddValue = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The value for the header field.
-// - field — The name of the header field. In keeping with the HTTP RFC, HTTP header field names are case insensitive.
+//   - value: The value for the header field.
+//   - field: The name of the header field. In keeping with the HTTP RFC, HTTP header field names are case insensitive.
 //
 // Introduced in macOS 10.10.
 //
@@ -1292,7 +1275,6 @@ func (v *URLRequest) SetHTTPBodyStream(newValue *InputStream) {
 		swiftcall.Int(*(*uintptr)(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1410,7 +1392,6 @@ func (v *URLRequest) SetCookiePartitionIdentifier(newValue *string) error {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1582,6 +1563,8 @@ func (t URLRequestType) Equal(lhs *URLRequest, rhs *URLRequest) (bool, error) {
 }
 
 // URLRequestEqual calls Swift URLRequest.==(lhs:rhs:).
+//
+// Prefer [URLRequest.Equal] when comparing an existing value.
 func URLRequestEqual(lhs *URLRequest, rhs *URLRequest) (bool, error) {
 	return Default().URLRequest().Equal(lhs, rhs)
 }

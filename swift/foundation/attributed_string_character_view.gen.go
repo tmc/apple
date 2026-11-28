@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringCharacterViewType provides static members and constructors for Swift Foundation.AttributedString.CharacterView.
+// AttributedStringCharacterViewType exposes static Swift Foundation.AttributedString.CharacterView members on a specific [Library].
 type AttributedStringCharacterViewType struct {
 	lib *Library
 }

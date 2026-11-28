@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWPathMonitorIteratorType provides static members and constructors for Swift Network.NWPathMonitor.Iterator.
+// NWPathMonitorIteratorType exposes static Swift Network.NWPathMonitor.Iterator members on a specific [Library].
 type NWPathMonitorIteratorType struct {
 	lib *Library
 }

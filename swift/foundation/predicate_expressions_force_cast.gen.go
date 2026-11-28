@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsForceCastType provides static members and constructors for Swift Foundation.PredicateExpressions.ForceCast.
+// PredicateExpressionsForceCastType exposes static Swift Foundation.PredicateExpressions.ForceCast members on a specific [Library].
 type PredicateExpressionsForceCastType struct {
 	lib *Library
 }
@@ -64,11 +64,11 @@ func (t PredicateExpressionsForceCastType) SwiftType(typeArgs ...swiftruntime.Ty
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - input
+//   - input
 //
 // Introduced in macOS 14.0.
 //

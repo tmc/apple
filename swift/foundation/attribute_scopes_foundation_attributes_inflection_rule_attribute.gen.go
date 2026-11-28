@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesInflectionRuleAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.InflectionRuleAttribute.
+// AttributeScopesFoundationAttributesInflectionRuleAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.InflectionRuleAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesInflectionRuleAttributeType struct {
 	lib *Library
 }

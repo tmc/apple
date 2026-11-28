@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SortDescriptorType provides static members and constructors for Swift Foundation.SortDescriptor.
+// SortDescriptorType exposes static Swift Foundation.SortDescriptor members on a specific [Library].
 type SortDescriptorType struct {
 	lib *Library
 }
@@ -59,59 +59,59 @@ func (t SortDescriptorType) SwiftType(typeArgs ...swiftruntime.Type) (swiftrunti
 //
 // # Creating Sort Descriptors
 //
-// - init(_:comparing:)
+//   - init(_:comparing:)
 //
 // # Inspecting Sort Descriptors
 //
-// - order
+//   - order
 //
 // # Initializers
 //
-// - init(_:comparator:)
-// - init(_:comparator:)
-// - init(_:comparator:)
-// - init(_:comparator:)
-// - init(_:comparator:order:)
-// - init(_:comparator:order:)
-// - init(_:comparator:order:)
-// - init(_:comparator:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
-// - init(_:order:)
+//   - init(_:comparator:)
+//   - init(_:comparator:)
+//   - init(_:comparator:)
+//   - init(_:comparator:)
+//   - init(_:comparator:order:)
+//   - init(_:comparator:order:)
+//   - init(_:comparator:order:)
+//   - init(_:comparator:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
+//   - init(_:order:)
 //
 // # Instance Properties
 //
-// - keyPath
-// - stringComparator
+//   - keyPath
+//   - stringComparator
 //
 // Introduced in macOS 12.0.
 //

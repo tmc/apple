@@ -14,142 +14,142 @@
 //
 // # Essentials
 //
-// - NWEndpoint
-// - NWParameters
+//   - NWEndpoint
+//   - NWParameters
 //
 // # Connections and Listeners
 //
-// - NWConnection
-// - NWListener
-// - NWBrowser
-// - NWConnectionGroup
-// - NWEthernetChannel
+//   - NWConnection
+//   - NWListener
+//   - NWBrowser
+//   - NWConnectionGroup
+//   - NWEthernetChannel
 //
 // # Network Protocols
 //
-// - Building a custom peer-to-peer protocol
-// - Connecting iPadOS and visionOS apps over the local network
-// - NWProtocolTCP
-// - NWProtocolTLS
-// - NWProtocolQUIC
-// - NWProtocolUDP
-// - NWProtocolIP
-// - NWProtocolWebSocket
-// - NWProtocolFramer
+//   - Building a custom peer-to-peer protocol
+//   - Connecting iPadOS and visionOS apps over the local network
+//   - NWProtocolTCP
+//   - NWProtocolTLS
+//   - NWProtocolQUIC
+//   - NWProtocolUDP
+//   - NWProtocolIP
+//   - NWProtocolWebSocket
+//   - NWProtocolFramer
 //
 // # Network Security and Privacy
 //
-// - Security Options
-// - Privacy Management
-// - Creating an Identity for Local Network TLS
+//   - Security Options
+//   - Privacy Management
+//   - Creating an Identity for Local Network TLS
 //
 // # Paths and Interfaces
 //
-// - NWPath
-// - NWPathMonitor
-// - NWInterface
+//   - NWPath
+//   - NWPathMonitor
+//   - NWInterface
 //
 // # Errors
 //
-// - NWError
+//   - NWError
 //
 // # Network Debugging
 //
-// - Choosing a Network Debugging Tool
-// - Debugging HTTP Server-Side Errors
-// - Debugging HTTPS Problems with CFNetwork Diagnostic Logging
-// - Recording a Packet Trace
-// - Taking Advantage of Third-Party Network Debugging Tools
-// - Testing and Debugging L4S in Your App
+//   - Choosing a Network Debugging Tool
+//   - Debugging HTTP Server-Side Errors
+//   - Debugging HTTPS Problems with CFNetwork Diagnostic Logging
+//   - Recording a Packet Trace
+//   - Taking Advantage of Third-Party Network Debugging Tools
+//   - Testing and Debugging L4S in Your App
 //
 // # C-Language Symbols
 //
-// - C-Language Symbols
+//   - C-Language Symbols
 //
 // # Structures
 //
-// - nw_interface_radio_type_t
-// - nw_multipath_version_t
-// - nw_path_unsatisfied_reason_t
-// - nw_quic_stream_type_t
-// - Bonjour
-// - BonjourListenerProvider
-// - Coder
-// - DefaultProtocolStorage
-// - Framer
-// - IP
-// - NWParametersBuilder
-// - NWTXTRecord
-// - NetworkJSONCoder
-// - NetworkPropertyListCoder
-// - ProtocolMetadataBuilder
-// - ProtocolStackBuilder
-// - ProxyConfiguration
-// - QUIC
-// - QUICDatagram
-// - QUICStream
-// - TCP
-// - TLS
-// - TLV
-// - TXTRecordDecoder
-// - UDP
-// - UnexpectedEndpointType
-// - WebSocket
-// - nw_link_quality_t
+//   - nw_interface_radio_type_t
+//   - nw_multipath_version_t
+//   - nw_path_unsatisfied_reason_t
+//   - nw_quic_stream_type_t
+//   - Bonjour
+//   - BonjourListenerProvider
+//   - Coder
+//   - DefaultProtocolStorage
+//   - Framer
+//   - IP
+//   - NWParametersBuilder
+//   - NWTXTRecord
+//   - NetworkJSONCoder
+//   - NetworkPropertyListCoder
+//   - ProtocolMetadataBuilder
+//   - ProtocolStackBuilder
+//   - ProxyConfiguration
+//   - QUIC
+//   - QUICDatagram
+//   - QUICStream
+//   - TCP
+//   - TLS
+//   - TLV
+//   - TXTRecordDecoder
+//   - UDP
+//   - UnexpectedEndpointType
+//   - WebSocket
+//   - nw_link_quality_t
 //
 // # Classes
 //
-// - NWMultiplexGroup
-// - NetworkBrowser
-// - NetworkChannel
-// - NetworkConnection
-// - NetworkListener
+//   - NWMultiplexGroup
+//   - NetworkBrowser
+//   - NetworkChannel
+//   - NetworkConnection
+//   - NetworkListener
 //
 // # Reference
 //
-// - Network Constants
-// - Network Functions
-// - Network Data Types
+//   - Network Constants
+//   - Network Functions
+//   - Network Data Types
 //
 // # Protocols
 //
-// - BrowserProvider
-// - Connectable
-// - ConnectionStorage
-// - DatagramProtocol
-// - FramerProtocol
-// - ListenerProvider
-// - MessageProtocol
-// - MultiplexProtocol
-// - NWParametersProvider
-// - NetworkCoder
-// - NetworkDecoder
-// - NetworkEncoder
-// - NetworkFixedWidthInteger
-// - NetworkMetadataProtocol
-// - NetworkProtocolOptions
-// - OneToOneProtocol
-// - StreamProtocol
+//   - BrowserProvider
+//   - Connectable
+//   - ConnectionStorage
+//   - DatagramProtocol
+//   - FramerProtocol
+//   - ListenerProvider
+//   - MessageProtocol
+//   - MultiplexProtocol
+//   - NWParametersProvider
+//   - NetworkCoder
+//   - NetworkDecoder
+//   - NetworkEncoder
+//   - NetworkFixedWidthInteger
+//   - NetworkMetadataProtocol
+//   - NetworkProtocolOptions
+//   - OneToOneProtocol
+//   - StreamProtocol
 //
 // # Variables
 //
-// - kNWErrorDomainWiFiAware
-// - nw_error_domain_wifi_aware
-// - nw_link_quality_good
-// - nw_link_quality_minimal
-// - nw_link_quality_moderate
-// - nw_link_quality_unknown
+//   - kNWErrorDomainWiFiAware
+//   - nw_error_domain_wifi_aware
+//   - nw_link_quality_good
+//   - nw_link_quality_minimal
+//   - nw_link_quality_moderate
+//   - nw_link_quality_unknown
 //
 // # Functions
 //
-// - nw_parameters_get_allow_ultra_constrained(_:)
-// - nw_parameters_set_allow_ultra_constrained(_:_:)
-// - nw_path_get_link_quality(_:)
-// - nw_path_is_ultra_constrained(_:)
-// - withNetworkConnection(to:using:_:)
-// - withNetworkConnection(to:using:_:)
-// - withNetworkConnection(to:using:_:)
-// - withNetworkConnection(to:using:_:)
+//   - nw_parameters_get_allow_ultra_constrained(_:)
+//   - nw_parameters_set_allow_ultra_constrained(_:_:)
+//   - nw_path_get_link_quality(_:)
+//   - nw_path_is_ultra_constrained(_:)
+//   - withNetworkConnection(to:using:_:)
+//   - withNetworkConnection(to:using:_:)
+//   - withNetworkConnection(to:using:_:)
+//   - withNetworkConnection(to:using:_:)
 //
 // Introduced in macOS 10.14.
 //

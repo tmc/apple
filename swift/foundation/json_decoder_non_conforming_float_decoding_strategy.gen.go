@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// JSONDecoderNonConformingFloatDecodingStrategyType provides static members and constructors for Swift Foundation.JSONDecoder.NonConformingFloatDecodingStrategy.
+// JSONDecoderNonConformingFloatDecodingStrategyType exposes static Swift Foundation.JSONDecoder.NonConformingFloatDecodingStrategy members on a specific [Library].
 type JSONDecoderNonConformingFloatDecodingStrategyType struct {
 	lib *Library
 }
@@ -45,8 +45,8 @@ func (t JSONDecoderNonConformingFloatDecodingStrategyType) AdoptSwiftValue(owned
 //
 // # Exceptional Values
 //
-// - JSONDecoder.NonConformingFloatDecodingStrategy.convertFromString(positiveInfinity:negativeInfinity:nan:)
-// - JSONDecoder.NonConformingFloatDecodingStrategy.throw
+//   - JSONDecoder.NonConformingFloatDecodingStrategy.convertFromString(positiveInfinity:negativeInfinity:nan:)
+//   - JSONDecoder.NonConformingFloatDecodingStrategy.throw
 //
 // Introduced in macOS 10.10.
 //

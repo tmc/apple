@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UndoManagerWillUndoChangeMessageType provides static members and constructors for Swift Foundation.UndoManager.WillUndoChangeMessage.
+// UndoManagerWillUndoChangeMessageType exposes static Swift Foundation.UndoManager.WillUndoChangeMessage members on a specific [Library].
 type UndoManagerWillUndoChangeMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t UndoManagerWillUndoChangeMessageType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

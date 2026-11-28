@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptToolCallType provides static members and constructors for Swift FoundationModels.Transcript.ToolCall.
+// TranscriptToolCallType exposes static Swift FoundationModels.Transcript.ToolCall members on a specific [Library].
 type TranscriptToolCallType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t TranscriptToolCallType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcri
 //
 // # Creating a tool call
 //
-// - init(id:toolName:arguments:)
-// - init(id:metadata:toolName:arguments:)
+//   - init(id:toolName:arguments:)
+//   - init(id:metadata:toolName:arguments:)
 //
 // # Inspecting a tool call
 //
-// - arguments
-// - toolName
-// - metadata
+//   - arguments
+//   - toolName
+//   - metadata
 //
 // Introduced in macOS 26.0.
 //
@@ -127,7 +127,6 @@ func (v *TranscriptToolCall) SetID(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -185,7 +184,6 @@ func (v *TranscriptToolCall) SetToolName(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -308,7 +306,6 @@ func (t TranscriptToolCallType) swiftgenCallNewIDToolNameArguments(id string, to
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -370,6 +367,8 @@ func (t TranscriptToolCallType) Equal(lhs *TranscriptToolCall, rhs *TranscriptTo
 }
 
 // TranscriptToolCallEqual calls Swift Transcript.ToolCall.==(a:b:).
+//
+// Prefer [TranscriptToolCall.Equal] when comparing an existing value.
 func TranscriptToolCallEqual(lhs *TranscriptToolCall, rhs *TranscriptToolCall) (bool, error) {
 	return Default().TranscriptToolCall().Equal(lhs, rhs)
 }

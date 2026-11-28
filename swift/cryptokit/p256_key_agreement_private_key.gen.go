@@ -5,6 +5,7 @@
 package cryptokit
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// P256KeyAgreementPrivateKeyType provides static members and constructors for Swift CryptoKit.P256.KeyAgreement.PrivateKey.
+// P256KeyAgreementPrivateKeyType exposes static Swift CryptoKit.P256.KeyAgreement.PrivateKey members on a specific [Library].
 type P256KeyAgreementPrivateKeyType struct {
 	lib *Library
 }
@@ -49,32 +50,32 @@ func (t P256KeyAgreementPrivateKeyType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Creating a private key
 //
-// - init(rawRepresentation:)
-// - init(compactRepresentable:)
-// - init(derRepresentation:)
-// - init(pemRepresentation:)
-// - init(x963Representation:)
+//   - init(rawRepresentation:)
+//   - init(compactRepresentable:)
+//   - init(derRepresentation:)
+//   - init(pemRepresentation:)
+//   - init(x963Representation:)
 //
 // # Representing the key
 //
-// - rawRepresentation
-// - derRepresentation
-// - pemRepresentation
-// - x963Representation
+//   - rawRepresentation
+//   - derRepresentation
+//   - pemRepresentation
+//   - x963Representation
 //
 // # Finding the public key
 //
-// - publicKey
+//   - publicKey
 //
 // # Creating a shared secret
 //
-// - sharedSecretFromKeyAgreement(with:)
-// - SharedSecret
+//   - sharedSecretFromKeyAgreement(with:)
+//   - SharedSecret
 //
 // # Default Implementations
 //
-// - DiffieHellmanKeyAgreement Implementations
-// - HPKEDiffieHellmanPrivateKeyGeneration Implementations
+//   - DiffieHellmanKeyAgreement Implementations
+//   - HPKEDiffieHellmanPrivateKeyGeneration Implementations
 //
 // Introduced in macOS 10.15.
 //
@@ -212,7 +213,6 @@ func (t P256KeyAgreementPrivateKeyType) NewX963Representation[Bytes ContiguousBy
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -276,7 +276,6 @@ func (t P256KeyAgreementPrivateKeyType) NewRawRepresentation[Bytes ContiguousByt
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -323,7 +322,6 @@ func (t P256KeyAgreementPrivateKeyType) NewPemRepresentation(pemRepresentation s
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -336,6 +334,90 @@ func (t P256KeyAgreementPrivateKeyType) NewPemRepresentation(pemRepresentation s
 // NewP256KeyAgreementPrivateKeyPemRepresentation calls Swift P256.KeyAgreement.PrivateKey.init(pemRepresentation:).
 func NewP256KeyAgreementPrivateKeyPemRepresentation(pemRepresentation string) (*P256KeyAgreementPrivateKey, error) {
 	return Default().P256KeyAgreementPrivateKey().NewPemRepresentation(pemRepresentation)
+}
+
+// P256.KeyAgreement.PrivateKey.init(derRepresentation:)
+var planP256KeyAgreementPrivateKeyTypeNewDerRepresentation = swiftcall.Plan{
+	Symbol: "$s9CryptoKit4P256O12KeyAgreementO07PrivateD0V17derRepresentationAGx_tKcSkRzs5UInt8V7ElementRtzlufC", IndirectResult: true, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewDerRepresentation calls Swift P256.KeyAgreement.PrivateKey.init(derRepresentation:).
+func (t P256KeyAgreementPrivateKeyType) NewDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P256KeyAgreementPrivateKey, error) {
+	bp, err := t.lib.bind(planP256KeyAgreementPrivateKeyTypeNewDerRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := derRepresentation.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(derRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$ss5UInt8VN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.UInt8")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSkMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s9CryptoKit4P256O12KeyAgreementO07PrivateD0VMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &P256KeyAgreementPrivateKey{lib: t.lib, val: retVal}, nil
+}
+
+// NewP256KeyAgreementPrivateKeyDerRepresentation calls Swift P256.KeyAgreement.PrivateKey.init(derRepresentation:).
+func NewP256KeyAgreementPrivateKeyDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P256KeyAgreementPrivateKey, error) {
+	return Default().P256KeyAgreementPrivateKey().NewDerRepresentation[Bytes](derRepresentation)
 }
 
 // P256.KeyAgreement.PrivateKey.publicKey

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWEndpointPortType provides static members and constructors for Swift Network.NWEndpoint.Port.
+// NWEndpointPortType exposes static Swift Network.NWEndpoint.Port members on a specific [Library].
 type NWEndpointPortType struct {
 	lib *Library
 }
@@ -47,19 +47,19 @@ func (t NWEndpointPortType) AdoptSwiftValue(owned *swiftgo.Value) (*NWEndpointPo
 //
 // # Creating Ports
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Setting Well-Known Ports
 //
-// - any
-// - ssh
-// - smtp
-// - http
-// - pop
-// - imap
-// - https
-// - imaps
-// - socks
+//   - any
+//   - ssh
+//   - smtp
+//   - http
+//   - pop
+//   - imap
+//   - https
+//   - imaps
+//   - socks
 //
 // Introduced in macOS 10.14.
 //
@@ -453,7 +453,6 @@ func (t NWEndpointPortType) New(service string) (*NWEndpointPort, error) {
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

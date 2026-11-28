@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionResponseStreamStringType provides static members and constructors for Swift FoundationModels.LanguageModelSession.ResponseStream<Swift.String>.
+// LanguageModelSessionResponseStreamStringType exposes static Swift FoundationModels.LanguageModelSession.ResponseStream<Swift.String> members on a specific [Library].
 type LanguageModelSessionResponseStreamStringType struct {
 	lib *Library
 }
@@ -70,11 +70,11 @@ func (t LanguageModelSessionResponseStreamStringType) AdoptSwiftValue(owned *swi
 //
 // # Collecting the response stream
 //
-// - collect()
+//   - collect()
 //
 // # Getting a snapshot of a partial response
 //
-// - LanguageModelSession.ResponseStream.Snapshot
+//   - LanguageModelSession.ResponseStream.Snapshot
 //
 // Introduced in macOS 26.0.
 //

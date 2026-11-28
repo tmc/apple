@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDataReadingOptionsType provides static members and constructors for Swift Foundation.NSData.ReadingOptions.
+// NSDataReadingOptionsType exposes static Swift Foundation.NSData.ReadingOptions members on a specific [Library].
 type NSDataReadingOptionsType struct {
 	lib *Library
 }
@@ -43,19 +43,19 @@ func (t NSDataReadingOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSData
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - mappedIfSafe
-// - uncached
-// - alwaysMapped
+//   - mappedIfSafe
+//   - uncached
+//   - alwaysMapped
 //
 // # Legacy Constants
 //
-// - dataReadingMapped
-// - mappedRead
-// - uncachedRead
+//   - dataReadingMapped
+//   - mappedRead
+//   - uncachedRead
 //
 // Introduced in macOS 10.0.
 //

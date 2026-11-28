@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleScriptType provides static members and constructors for Swift Foundation.Locale.Script.
+// LocaleScriptType exposes static Swift Foundation.Locale.Script members on a specific [Library].
 type LocaleScriptType struct {
 	lib *Library
 }
@@ -49,59 +49,59 @@ func (t LocaleScriptType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleScript, 
 //
 // # Creating a script
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining script properties
 //
-// - identifier
+//   - identifier
 //
 // # Using defined scripts
 //
-// - unknown
+//   - unknown
 //
 // # Instance Properties
 //
-// - isISOScript
+//   - isISOScript
 //
 // # Type Properties
 //
-// - adlam
-// - arabic
-// - arabicNastaliq
-// - armenian
-// - bangla
-// - cherokee
-// - cyrillic
-// - devanagari
-// - ethiopic
-// - georgian
-// - greek
-// - gujarati
-// - gurmukhi
-// - hanSimplified
-// - hanTraditional
-// - hanifiRohingya
-// - hebrew
-// - hiragana
-// - japanese
-// - kannada
-// - katakana
-// - khmer
-// - korean
-// - lao
-// - latin
-// - malayalam
-// - meiteiMayek
-// - myanmar
-// - odia
-// - olChiki
-// - sinhala
-// - syriac
-// - tamil
-// - telugu
-// - thaana
-// - thai
-// - tibetan
+//   - adlam
+//   - arabic
+//   - arabicNastaliq
+//   - armenian
+//   - bangla
+//   - cherokee
+//   - cyrillic
+//   - devanagari
+//   - ethiopic
+//   - georgian
+//   - greek
+//   - gujarati
+//   - gurmukhi
+//   - hanSimplified
+//   - hanTraditional
+//   - hanifiRohingya
+//   - hebrew
+//   - hiragana
+//   - japanese
+//   - kannada
+//   - katakana
+//   - khmer
+//   - korean
+//   - lao
+//   - latin
+//   - malayalam
+//   - meiteiMayek
+//   - myanmar
+//   - odia
+//   - olChiki
+//   - sinhala
+//   - syriac
+//   - tamil
+//   - telugu
+//   - thaana
+//   - thai
+//   - tibetan
 //
 // Introduced in macOS 13.0.
 //
@@ -182,7 +182,6 @@ func (t LocaleScriptType) swiftgenCallNewStringLiteral(value string) (*LocaleScr
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -229,7 +228,6 @@ func (v *LocaleScript) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -288,7 +286,7 @@ var planLocaleScriptTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A BCP 47 script subtag identifier, such as Arab, Cyrl, or Latn. This value is case-insensitive.
+//   - identifier: A BCP 47 script subtag identifier, such as Arab, Cyrl, or Latn. This value is case-insensitive.
 //
 // Introduced in macOS 13.0.
 //
@@ -323,7 +321,6 @@ func (t LocaleScriptType) swiftgenCallNew(identifier string) (*LocaleScript, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -339,7 +336,7 @@ func (t LocaleScriptType) swiftgenCallNew(identifier string) (*LocaleScript, err
 //
 // # Swift parameters
 //
-// - identifier — A BCP 47 script subtag identifier, such as Arab, Cyrl, or Latn. This value is case-insensitive.
+//   - identifier: A BCP 47 script subtag identifier, such as Arab, Cyrl, or Latn. This value is case-insensitive.
 //
 // Introduced in macOS 13.0.
 //
@@ -478,6 +475,8 @@ func (t LocaleScriptType) Equal(lhs *LocaleScript, rhs *LocaleScript) (bool, err
 }
 
 // LocaleScriptEqual calls Swift Locale.Script.==(lhs:rhs:).
+//
+// Prefer [LocaleScript.Equal] when comparing an existing value.
 func LocaleScriptEqual(lhs *LocaleScript, rhs *LocaleScript) (bool, error) {
 	return Default().LocaleScript().Equal(lhs, rhs)
 }
@@ -497,13 +496,6 @@ func (v *LocaleScript) HashValue() (int, error) {
 	return int(res.R1), nil
 }
 
-// Locale.Script.adlam
-var planLocaleScriptTypeAdlamDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AdlamDefault reads Swift property Locale.Script.adlam.
 //
 // Introduced in macOS 13.0.
@@ -517,7 +509,7 @@ func (t LocaleScriptType) AdlamDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallAdlamDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Adlm"
-	bp, err := t.lib.bind(planLocaleScriptTypeAdlamDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -539,7 +531,6 @@ func (t LocaleScriptType) swiftgenCallAdlamDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -559,13 +550,6 @@ func LocaleScriptAdlamDefault() *LocaleScript {
 	return Default().LocaleScript().AdlamDefault()
 }
 
-// Locale.Script.arabic
-var planLocaleScriptTypeArabicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArabicDefault reads Swift property Locale.Script.arabic.
 //
 // Introduced in macOS 13.0.
@@ -579,7 +563,7 @@ func (t LocaleScriptType) ArabicDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallArabicDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Arab"
-	bp, err := t.lib.bind(planLocaleScriptTypeArabicDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -601,7 +585,6 @@ func (t LocaleScriptType) swiftgenCallArabicDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -621,13 +604,6 @@ func LocaleScriptArabicDefault() *LocaleScript {
 	return Default().LocaleScript().ArabicDefault()
 }
 
-// Locale.Script.arabicNastaliq
-var planLocaleScriptTypeArabicNastaliqDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArabicNastaliqDefault reads Swift property Locale.Script.arabicNastaliq.
 //
 // Introduced in macOS 13.0.
@@ -641,7 +617,7 @@ func (t LocaleScriptType) ArabicNastaliqDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallArabicNastaliqDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Aran"
-	bp, err := t.lib.bind(planLocaleScriptTypeArabicNastaliqDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -663,7 +639,6 @@ func (t LocaleScriptType) swiftgenCallArabicNastaliqDefault() (*LocaleScript, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -683,13 +658,6 @@ func LocaleScriptArabicNastaliqDefault() *LocaleScript {
 	return Default().LocaleScript().ArabicNastaliqDefault()
 }
 
-// Locale.Script.armenian
-var planLocaleScriptTypeArmenianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArmenianDefault reads Swift property Locale.Script.armenian.
 //
 // Introduced in macOS 13.0.
@@ -703,7 +671,7 @@ func (t LocaleScriptType) ArmenianDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallArmenianDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Armn"
-	bp, err := t.lib.bind(planLocaleScriptTypeArmenianDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -725,7 +693,6 @@ func (t LocaleScriptType) swiftgenCallArmenianDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -745,13 +712,6 @@ func LocaleScriptArmenianDefault() *LocaleScript {
 	return Default().LocaleScript().ArmenianDefault()
 }
 
-// Locale.Script.bangla
-var planLocaleScriptTypeBanglaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BanglaDefault reads Swift property Locale.Script.bangla.
 //
 // Introduced in macOS 13.0.
@@ -765,7 +725,7 @@ func (t LocaleScriptType) BanglaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallBanglaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Beng"
-	bp, err := t.lib.bind(planLocaleScriptTypeBanglaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -787,7 +747,6 @@ func (t LocaleScriptType) swiftgenCallBanglaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -807,13 +766,6 @@ func LocaleScriptBanglaDefault() *LocaleScript {
 	return Default().LocaleScript().BanglaDefault()
 }
 
-// Locale.Script.cherokee
-var planLocaleScriptTypeCherokeeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CherokeeDefault reads Swift property Locale.Script.cherokee.
 //
 // Introduced in macOS 13.0.
@@ -827,7 +779,7 @@ func (t LocaleScriptType) CherokeeDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallCherokeeDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Cher"
-	bp, err := t.lib.bind(planLocaleScriptTypeCherokeeDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -849,7 +801,6 @@ func (t LocaleScriptType) swiftgenCallCherokeeDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -869,13 +820,6 @@ func LocaleScriptCherokeeDefault() *LocaleScript {
 	return Default().LocaleScript().CherokeeDefault()
 }
 
-// Locale.Script.cyrillic
-var planLocaleScriptTypeCyrillicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CyrillicDefault reads Swift property Locale.Script.cyrillic.
 //
 // Introduced in macOS 13.0.
@@ -889,7 +833,7 @@ func (t LocaleScriptType) CyrillicDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallCyrillicDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Cyrl"
-	bp, err := t.lib.bind(planLocaleScriptTypeCyrillicDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -911,7 +855,6 @@ func (t LocaleScriptType) swiftgenCallCyrillicDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -931,13 +874,6 @@ func LocaleScriptCyrillicDefault() *LocaleScript {
 	return Default().LocaleScript().CyrillicDefault()
 }
 
-// Locale.Script.devanagari
-var planLocaleScriptTypeDevanagariDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DevanagariDefault reads Swift property Locale.Script.devanagari.
 //
 // Introduced in macOS 13.0.
@@ -951,7 +887,7 @@ func (t LocaleScriptType) DevanagariDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallDevanagariDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Deva"
-	bp, err := t.lib.bind(planLocaleScriptTypeDevanagariDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -973,7 +909,6 @@ func (t LocaleScriptType) swiftgenCallDevanagariDefault() (*LocaleScript, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -993,13 +928,6 @@ func LocaleScriptDevanagariDefault() *LocaleScript {
 	return Default().LocaleScript().DevanagariDefault()
 }
 
-// Locale.Script.ethiopic
-var planLocaleScriptTypeEthiopicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EthiopicDefault reads Swift property Locale.Script.ethiopic.
 //
 // Introduced in macOS 13.0.
@@ -1013,7 +941,7 @@ func (t LocaleScriptType) EthiopicDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallEthiopicDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Ethi"
-	bp, err := t.lib.bind(planLocaleScriptTypeEthiopicDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1035,7 +963,6 @@ func (t LocaleScriptType) swiftgenCallEthiopicDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1055,13 +982,6 @@ func LocaleScriptEthiopicDefault() *LocaleScript {
 	return Default().LocaleScript().EthiopicDefault()
 }
 
-// Locale.Script.georgian
-var planLocaleScriptTypeGeorgianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GeorgianDefault reads Swift property Locale.Script.georgian.
 //
 // Introduced in macOS 13.0.
@@ -1075,7 +995,7 @@ func (t LocaleScriptType) GeorgianDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallGeorgianDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Geor"
-	bp, err := t.lib.bind(planLocaleScriptTypeGeorgianDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1097,7 +1017,6 @@ func (t LocaleScriptType) swiftgenCallGeorgianDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1117,13 +1036,6 @@ func LocaleScriptGeorgianDefault() *LocaleScript {
 	return Default().LocaleScript().GeorgianDefault()
 }
 
-// Locale.Script.greek
-var planLocaleScriptTypeGreekDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GreekDefault reads Swift property Locale.Script.greek.
 //
 // Introduced in macOS 13.0.
@@ -1137,7 +1049,7 @@ func (t LocaleScriptType) GreekDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallGreekDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Grek"
-	bp, err := t.lib.bind(planLocaleScriptTypeGreekDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1159,7 +1071,6 @@ func (t LocaleScriptType) swiftgenCallGreekDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1179,13 +1090,6 @@ func LocaleScriptGreekDefault() *LocaleScript {
 	return Default().LocaleScript().GreekDefault()
 }
 
-// Locale.Script.gujarati
-var planLocaleScriptTypeGujaratiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GujaratiDefault reads Swift property Locale.Script.gujarati.
 //
 // Introduced in macOS 13.0.
@@ -1199,7 +1103,7 @@ func (t LocaleScriptType) GujaratiDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallGujaratiDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Gujr"
-	bp, err := t.lib.bind(planLocaleScriptTypeGujaratiDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1221,7 +1125,6 @@ func (t LocaleScriptType) swiftgenCallGujaratiDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1241,13 +1144,6 @@ func LocaleScriptGujaratiDefault() *LocaleScript {
 	return Default().LocaleScript().GujaratiDefault()
 }
 
-// Locale.Script.gurmukhi
-var planLocaleScriptTypeGurmukhiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GurmukhiDefault reads Swift property Locale.Script.gurmukhi.
 //
 // Introduced in macOS 13.0.
@@ -1261,7 +1157,7 @@ func (t LocaleScriptType) GurmukhiDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallGurmukhiDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Guru"
-	bp, err := t.lib.bind(planLocaleScriptTypeGurmukhiDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1283,7 +1179,6 @@ func (t LocaleScriptType) swiftgenCallGurmukhiDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1303,13 +1198,6 @@ func LocaleScriptGurmukhiDefault() *LocaleScript {
 	return Default().LocaleScript().GurmukhiDefault()
 }
 
-// Locale.Script.hanifiRohingya
-var planLocaleScriptTypeHanifiRohingyaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HanifiRohingyaDefault reads Swift property Locale.Script.hanifiRohingya.
 //
 // Introduced in macOS 13.0.
@@ -1323,7 +1211,7 @@ func (t LocaleScriptType) HanifiRohingyaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallHanifiRohingyaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Rohg"
-	bp, err := t.lib.bind(planLocaleScriptTypeHanifiRohingyaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1345,7 +1233,6 @@ func (t LocaleScriptType) swiftgenCallHanifiRohingyaDefault() (*LocaleScript, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1365,13 +1252,6 @@ func LocaleScriptHanifiRohingyaDefault() *LocaleScript {
 	return Default().LocaleScript().HanifiRohingyaDefault()
 }
 
-// Locale.Script.hanSimplified
-var planLocaleScriptTypeHanSimplifiedDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HanSimplifiedDefault reads Swift property Locale.Script.hanSimplified.
 //
 // Introduced in macOS 13.0.
@@ -1385,7 +1265,7 @@ func (t LocaleScriptType) HanSimplifiedDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallHanSimplifiedDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Hans"
-	bp, err := t.lib.bind(planLocaleScriptTypeHanSimplifiedDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1407,7 +1287,6 @@ func (t LocaleScriptType) swiftgenCallHanSimplifiedDefault() (*LocaleScript, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1427,13 +1306,6 @@ func LocaleScriptHanSimplifiedDefault() *LocaleScript {
 	return Default().LocaleScript().HanSimplifiedDefault()
 }
 
-// Locale.Script.hanTraditional
-var planLocaleScriptTypeHanTraditionalDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HanTraditionalDefault reads Swift property Locale.Script.hanTraditional.
 //
 // Introduced in macOS 13.0.
@@ -1447,7 +1319,7 @@ func (t LocaleScriptType) HanTraditionalDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallHanTraditionalDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Hant"
-	bp, err := t.lib.bind(planLocaleScriptTypeHanTraditionalDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1469,7 +1341,6 @@ func (t LocaleScriptType) swiftgenCallHanTraditionalDefault() (*LocaleScript, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1489,13 +1360,6 @@ func LocaleScriptHanTraditionalDefault() *LocaleScript {
 	return Default().LocaleScript().HanTraditionalDefault()
 }
 
-// Locale.Script.hebrew
-var planLocaleScriptTypeHebrewDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HebrewDefault reads Swift property Locale.Script.hebrew.
 //
 // Introduced in macOS 13.0.
@@ -1509,7 +1373,7 @@ func (t LocaleScriptType) HebrewDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallHebrewDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Hebr"
-	bp, err := t.lib.bind(planLocaleScriptTypeHebrewDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1531,7 +1395,6 @@ func (t LocaleScriptType) swiftgenCallHebrewDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1551,13 +1414,6 @@ func LocaleScriptHebrewDefault() *LocaleScript {
 	return Default().LocaleScript().HebrewDefault()
 }
 
-// Locale.Script.hiragana
-var planLocaleScriptTypeHiraganaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HiraganaDefault reads Swift property Locale.Script.hiragana.
 //
 // Introduced in macOS 13.0.
@@ -1571,7 +1427,7 @@ func (t LocaleScriptType) HiraganaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallHiraganaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Hira"
-	bp, err := t.lib.bind(planLocaleScriptTypeHiraganaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1593,7 +1449,6 @@ func (t LocaleScriptType) swiftgenCallHiraganaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1613,13 +1468,6 @@ func LocaleScriptHiraganaDefault() *LocaleScript {
 	return Default().LocaleScript().HiraganaDefault()
 }
 
-// Locale.Script.japanese
-var planLocaleScriptTypeJapaneseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JapaneseDefault reads Swift property Locale.Script.japanese.
 //
 // Introduced in macOS 13.0.
@@ -1633,7 +1481,7 @@ func (t LocaleScriptType) JapaneseDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallJapaneseDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Jpan"
-	bp, err := t.lib.bind(planLocaleScriptTypeJapaneseDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1655,7 +1503,6 @@ func (t LocaleScriptType) swiftgenCallJapaneseDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1675,13 +1522,6 @@ func LocaleScriptJapaneseDefault() *LocaleScript {
 	return Default().LocaleScript().JapaneseDefault()
 }
 
-// Locale.Script.kannada
-var planLocaleScriptTypeKannadaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KannadaDefault reads Swift property Locale.Script.kannada.
 //
 // Introduced in macOS 13.0.
@@ -1695,7 +1535,7 @@ func (t LocaleScriptType) KannadaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallKannadaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Knda"
-	bp, err := t.lib.bind(planLocaleScriptTypeKannadaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1717,7 +1557,6 @@ func (t LocaleScriptType) swiftgenCallKannadaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1737,13 +1576,6 @@ func LocaleScriptKannadaDefault() *LocaleScript {
 	return Default().LocaleScript().KannadaDefault()
 }
 
-// Locale.Script.katakana
-var planLocaleScriptTypeKatakanaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KatakanaDefault reads Swift property Locale.Script.katakana.
 //
 // Introduced in macOS 13.0.
@@ -1757,7 +1589,7 @@ func (t LocaleScriptType) KatakanaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallKatakanaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Kana"
-	bp, err := t.lib.bind(planLocaleScriptTypeKatakanaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1779,7 +1611,6 @@ func (t LocaleScriptType) swiftgenCallKatakanaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1799,13 +1630,6 @@ func LocaleScriptKatakanaDefault() *LocaleScript {
 	return Default().LocaleScript().KatakanaDefault()
 }
 
-// Locale.Script.khmer
-var planLocaleScriptTypeKhmerDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KhmerDefault reads Swift property Locale.Script.khmer.
 //
 // Introduced in macOS 13.0.
@@ -1819,7 +1643,7 @@ func (t LocaleScriptType) KhmerDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallKhmerDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Khmr"
-	bp, err := t.lib.bind(planLocaleScriptTypeKhmerDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1841,7 +1665,6 @@ func (t LocaleScriptType) swiftgenCallKhmerDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1861,13 +1684,6 @@ func LocaleScriptKhmerDefault() *LocaleScript {
 	return Default().LocaleScript().KhmerDefault()
 }
 
-// Locale.Script.korean
-var planLocaleScriptTypeKoreanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KoreanDefault reads Swift property Locale.Script.korean.
 //
 // Introduced in macOS 13.0.
@@ -1881,7 +1697,7 @@ func (t LocaleScriptType) KoreanDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallKoreanDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Kore"
-	bp, err := t.lib.bind(planLocaleScriptTypeKoreanDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1903,7 +1719,6 @@ func (t LocaleScriptType) swiftgenCallKoreanDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1923,13 +1738,6 @@ func LocaleScriptKoreanDefault() *LocaleScript {
 	return Default().LocaleScript().KoreanDefault()
 }
 
-// Locale.Script.lao
-var planLocaleScriptTypeLaoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LaoDefault reads Swift property Locale.Script.lao.
 //
 // Introduced in macOS 13.0.
@@ -1943,7 +1751,7 @@ func (t LocaleScriptType) LaoDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallLaoDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Laoo"
-	bp, err := t.lib.bind(planLocaleScriptTypeLaoDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1965,7 +1773,6 @@ func (t LocaleScriptType) swiftgenCallLaoDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1985,13 +1792,6 @@ func LocaleScriptLaoDefault() *LocaleScript {
 	return Default().LocaleScript().LaoDefault()
 }
 
-// Locale.Script.latin
-var planLocaleScriptTypeLatinDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LatinDefault reads Swift property Locale.Script.latin.
 //
 // Introduced in macOS 13.0.
@@ -2005,7 +1805,7 @@ func (t LocaleScriptType) LatinDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallLatinDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Latn"
-	bp, err := t.lib.bind(planLocaleScriptTypeLatinDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2027,7 +1827,6 @@ func (t LocaleScriptType) swiftgenCallLatinDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2047,13 +1846,6 @@ func LocaleScriptLatinDefault() *LocaleScript {
 	return Default().LocaleScript().LatinDefault()
 }
 
-// Locale.Script.malayalam
-var planLocaleScriptTypeMalayalamDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalayalamDefault reads Swift property Locale.Script.malayalam.
 //
 // Introduced in macOS 13.0.
@@ -2067,7 +1859,7 @@ func (t LocaleScriptType) MalayalamDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallMalayalamDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Mlym"
-	bp, err := t.lib.bind(planLocaleScriptTypeMalayalamDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2089,7 +1881,6 @@ func (t LocaleScriptType) swiftgenCallMalayalamDefault() (*LocaleScript, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2109,13 +1900,6 @@ func LocaleScriptMalayalamDefault() *LocaleScript {
 	return Default().LocaleScript().MalayalamDefault()
 }
 
-// Locale.Script.meiteiMayek
-var planLocaleScriptTypeMeiteiMayekDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MeiteiMayekDefault reads Swift property Locale.Script.meiteiMayek.
 //
 // Introduced in macOS 13.0.
@@ -2129,7 +1913,7 @@ func (t LocaleScriptType) MeiteiMayekDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallMeiteiMayekDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Mtei"
-	bp, err := t.lib.bind(planLocaleScriptTypeMeiteiMayekDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2151,7 +1935,6 @@ func (t LocaleScriptType) swiftgenCallMeiteiMayekDefault() (*LocaleScript, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2171,13 +1954,6 @@ func LocaleScriptMeiteiMayekDefault() *LocaleScript {
 	return Default().LocaleScript().MeiteiMayekDefault()
 }
 
-// Locale.Script.myanmar
-var planLocaleScriptTypeMyanmarDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MyanmarDefault reads Swift property Locale.Script.myanmar.
 //
 // Introduced in macOS 13.0.
@@ -2191,7 +1967,7 @@ func (t LocaleScriptType) MyanmarDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallMyanmarDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Mymr"
-	bp, err := t.lib.bind(planLocaleScriptTypeMyanmarDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2213,7 +1989,6 @@ func (t LocaleScriptType) swiftgenCallMyanmarDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2233,13 +2008,6 @@ func LocaleScriptMyanmarDefault() *LocaleScript {
 	return Default().LocaleScript().MyanmarDefault()
 }
 
-// Locale.Script.odia
-var planLocaleScriptTypeOdiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // OdiaDefault reads Swift property Locale.Script.odia.
 //
 // Introduced in macOS 13.0.
@@ -2253,7 +2021,7 @@ func (t LocaleScriptType) OdiaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallOdiaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Orya"
-	bp, err := t.lib.bind(planLocaleScriptTypeOdiaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2275,7 +2043,6 @@ func (t LocaleScriptType) swiftgenCallOdiaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2295,13 +2062,6 @@ func LocaleScriptOdiaDefault() *LocaleScript {
 	return Default().LocaleScript().OdiaDefault()
 }
 
-// Locale.Script.olChiki
-var planLocaleScriptTypeOlChikiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // OlChikiDefault reads Swift property Locale.Script.olChiki.
 //
 // Introduced in macOS 13.0.
@@ -2315,7 +2075,7 @@ func (t LocaleScriptType) OlChikiDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallOlChikiDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Olck"
-	bp, err := t.lib.bind(planLocaleScriptTypeOlChikiDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2337,7 +2097,6 @@ func (t LocaleScriptType) swiftgenCallOlChikiDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2357,13 +2116,6 @@ func LocaleScriptOlChikiDefault() *LocaleScript {
 	return Default().LocaleScript().OlChikiDefault()
 }
 
-// Locale.Script.sinhala
-var planLocaleScriptTypeSinhalaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SinhalaDefault reads Swift property Locale.Script.sinhala.
 //
 // Introduced in macOS 13.0.
@@ -2377,7 +2129,7 @@ func (t LocaleScriptType) SinhalaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallSinhalaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Sinh"
-	bp, err := t.lib.bind(planLocaleScriptTypeSinhalaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2399,7 +2151,6 @@ func (t LocaleScriptType) swiftgenCallSinhalaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2419,13 +2170,6 @@ func LocaleScriptSinhalaDefault() *LocaleScript {
 	return Default().LocaleScript().SinhalaDefault()
 }
 
-// Locale.Script.syriac
-var planLocaleScriptTypeSyriacDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SyriacDefault reads Swift property Locale.Script.syriac.
 //
 // Introduced in macOS 13.0.
@@ -2439,7 +2183,7 @@ func (t LocaleScriptType) SyriacDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallSyriacDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Syrc"
-	bp, err := t.lib.bind(planLocaleScriptTypeSyriacDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2461,7 +2205,6 @@ func (t LocaleScriptType) swiftgenCallSyriacDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2481,13 +2224,6 @@ func LocaleScriptSyriacDefault() *LocaleScript {
 	return Default().LocaleScript().SyriacDefault()
 }
 
-// Locale.Script.tamil
-var planLocaleScriptTypeTamilDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TamilDefault reads Swift property Locale.Script.tamil.
 //
 // Introduced in macOS 13.0.
@@ -2501,7 +2237,7 @@ func (t LocaleScriptType) TamilDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallTamilDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Taml"
-	bp, err := t.lib.bind(planLocaleScriptTypeTamilDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2523,7 +2259,6 @@ func (t LocaleScriptType) swiftgenCallTamilDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2543,13 +2278,6 @@ func LocaleScriptTamilDefault() *LocaleScript {
 	return Default().LocaleScript().TamilDefault()
 }
 
-// Locale.Script.telugu
-var planLocaleScriptTypeTeluguDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TeluguDefault reads Swift property Locale.Script.telugu.
 //
 // Introduced in macOS 13.0.
@@ -2563,7 +2291,7 @@ func (t LocaleScriptType) TeluguDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallTeluguDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Telu"
-	bp, err := t.lib.bind(planLocaleScriptTypeTeluguDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2585,7 +2313,6 @@ func (t LocaleScriptType) swiftgenCallTeluguDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2605,13 +2332,6 @@ func LocaleScriptTeluguDefault() *LocaleScript {
 	return Default().LocaleScript().TeluguDefault()
 }
 
-// Locale.Script.thaana
-var planLocaleScriptTypeThaanaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ThaanaDefault reads Swift property Locale.Script.thaana.
 //
 // Introduced in macOS 13.0.
@@ -2625,7 +2345,7 @@ func (t LocaleScriptType) ThaanaDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallThaanaDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Thaa"
-	bp, err := t.lib.bind(planLocaleScriptTypeThaanaDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2647,7 +2367,6 @@ func (t LocaleScriptType) swiftgenCallThaanaDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2667,13 +2386,6 @@ func LocaleScriptThaanaDefault() *LocaleScript {
 	return Default().LocaleScript().ThaanaDefault()
 }
 
-// Locale.Script.thai
-var planLocaleScriptTypeThaiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ThaiDefault reads Swift property Locale.Script.thai.
 //
 // Introduced in macOS 13.0.
@@ -2687,7 +2399,7 @@ func (t LocaleScriptType) ThaiDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallThaiDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Thai"
-	bp, err := t.lib.bind(planLocaleScriptTypeThaiDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2709,7 +2421,6 @@ func (t LocaleScriptType) swiftgenCallThaiDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2729,13 +2440,6 @@ func LocaleScriptThaiDefault() *LocaleScript {
 	return Default().LocaleScript().ThaiDefault()
 }
 
-// Locale.Script.tibetan
-var planLocaleScriptTypeTibetanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6ScriptV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TibetanDefault reads Swift property Locale.Script.tibetan.
 //
 // Introduced in macOS 13.0.
@@ -2749,7 +2453,7 @@ func (t LocaleScriptType) TibetanDefault() *LocaleScript {
 
 func (t LocaleScriptType) swiftgenCallTibetanDefault() (*LocaleScript, error) {
 	var _swiftDefault0 string = "Tibt"
-	bp, err := t.lib.bind(planLocaleScriptTypeTibetanDefault)
+	bp, err := t.lib.bind(planLocaleScriptTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2771,7 +2475,6 @@ func (t LocaleScriptType) swiftgenCallTibetanDefault() (*LocaleScript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

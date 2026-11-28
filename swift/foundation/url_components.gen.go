@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLComponentsType provides static members and constructors for Swift Foundation.URLComponents.
+// URLComponentsType exposes static Swift Foundation.URLComponents members on a specific [Library].
 type URLComponentsType struct {
 	lib *Library
 }
@@ -51,55 +51,55 @@ func (t URLComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*URLComponents
 //
 // # Creating URL components
 //
-// - init()
-// - init(string:)
-// - init(string:encodingInvalidCharacters:)
-// - init(url:resolvingAgainstBaseURL:)
+//   - init()
+//   - init(string:)
+//   - init(string:encodingInvalidCharacters:)
+//   - init(url:resolvingAgainstBaseURL:)
 //
 // # Getting the URL
 //
-// - url
-// - url(relativeTo:)
-// - string
+//   - url
+//   - url(relativeTo:)
+//   - string
 //
 // # Accessing components in native format
 //
-// - fragment
-// - host
-// - encodedHost
-// - password
-// - path
-// - port
-// - query
-// - queryItems
-// - scheme
-// - user
+//   - fragment
+//   - host
+//   - encodedHost
+//   - password
+//   - path
+//   - port
+//   - query
+//   - queryItems
+//   - scheme
+//   - user
 //
 // # Accessing components in URL-encoded format
 //
-// - percentEncodedFragment
-// - percentEncodedHost
-// - percentEncodedPassword
-// - percentEncodedPath
-// - percentEncodedQuery
-// - percentEncodedQueryItems
-// - URLQueryItem
-// - percentEncodedUser
+//   - percentEncodedFragment
+//   - percentEncodedHost
+//   - percentEncodedPassword
+//   - percentEncodedPath
+//   - percentEncodedQuery
+//   - percentEncodedQueryItems
+//   - URLQueryItem
+//   - percentEncodedUser
 //
 // # Locating components in the URL string representation
 //
-// - rangeOfFragment
-// - rangeOfHost
-// - rangeOfPassword
-// - rangeOfPath
-// - rangeOfPort
-// - rangeOfQuery
-// - rangeOfScheme
-// - rangeOfUser
+//   - rangeOfFragment
+//   - rangeOfHost
+//   - rangeOfPassword
+//   - rangeOfPath
+//   - rangeOfPort
+//   - rangeOfQuery
+//   - rangeOfScheme
+//   - rangeOfUser
 //
 // # Using reference types
 //
-// - NSURLComponents
+//   - NSURLComponents
 //
 // Introduced in macOS 10.10.
 //
@@ -188,8 +188,8 @@ var planURLComponentsTypeNewURL = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - url — The URL string to parse.
-// - resolve — Controls whether the initializer resolves the URL against its base URL before parsing. If url is a relative URL, setting resolve to true creates components using the absoluteURL property.
+//   - url: The URL string to parse.
+//   - resolve: Controls whether the initializer resolves the URL against its base URL before parsing. If url is a relative URL, setting resolve to true creates components using the absoluteURL property.
 //
 // Introduced in macOS 10.10.
 //
@@ -231,8 +231,8 @@ func (t URLComponentsType) NewURL(url *URL, resolve bool) (*URLComponents, error
 //
 // # Swift parameters
 //
-// - url — The URL string to parse.
-// - resolve — Controls whether the initializer resolves the URL against its base URL before parsing. If url is a relative URL, setting resolve to true creates components using the absoluteURL property.
+//   - url: The URL string to parse.
+//   - resolve: Controls whether the initializer resolves the URL against its base URL before parsing. If url is a relative URL, setting resolve to true creates components using the absoluteURL property.
 //
 // Introduced in macOS 10.10.
 //
@@ -256,7 +256,7 @@ var planURLComponentsTypeNewString = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — A URL location.
+//   - string: A URL location.
 //
 // Introduced in macOS 10.10.
 //
@@ -299,7 +299,7 @@ func (t URLComponentsType) NewString(stringArg string) (*URLComponents, error) {
 //
 // # Swift parameters
 //
-// - string — A URL location.
+//   - string: A URL location.
 //
 // Introduced in macOS 10.10.
 //
@@ -323,8 +323,8 @@ var planURLComponentsTypeNewStringEncodingInvalidCharacters = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — The URL string to parse.
-// - encodingInvalidCharacters — A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
+//   - string: The URL string to parse.
+//   - encodingInvalidCharacters: A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
 //
 // Introduced in macOS 14.0.
 //
@@ -368,8 +368,8 @@ func (t URLComponentsType) NewStringEncodingInvalidCharacters(stringArg string, 
 //
 // # Swift parameters
 //
-// - string — The URL string to parse.
-// - encodingInvalidCharacters — A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
+//   - string: The URL string to parse.
+//   - encodingInvalidCharacters: A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
 //
 // Introduced in macOS 14.0.
 //
@@ -539,7 +539,6 @@ func (v *URLComponents) SetScheme(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -612,7 +611,6 @@ func (v *URLComponents) SetUser(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -689,7 +687,6 @@ func (v *URLComponents) SetPassword(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -762,7 +759,6 @@ func (v *URLComponents) SetHost(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -899,7 +895,6 @@ func (v *URLComponents) SetPath(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -970,7 +965,6 @@ func (v *URLComponents) SetQuery(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1043,7 +1037,6 @@ func (v *URLComponents) SetFragment(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1115,7 +1108,6 @@ func (v *URLComponents) SetPercentEncodedUser(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1186,7 +1178,6 @@ func (v *URLComponents) SetPercentEncodedPassword(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1261,7 +1252,6 @@ func (v *URLComponents) SetPercentEncodedHost(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1335,7 +1325,6 @@ func (v *URLComponents) SetEncodedHost(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1403,7 +1392,6 @@ func (v *URLComponents) SetPercentEncodedPath(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1476,7 +1464,6 @@ func (v *URLComponents) SetPercentEncodedQuery(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1547,7 +1534,6 @@ func (v *URLComponents) SetPercentEncodedFragment(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1677,6 +1663,8 @@ func (t URLComponentsType) Equal(lhs *URLComponents, rhs *URLComponents) (bool, 
 }
 
 // URLComponentsEqual calls Swift URLComponents.==(lhs:rhs:).
+//
+// Prefer [URLComponents.Equal] when comparing an existing value.
 func URLComponentsEqual(lhs *URLComponents, rhs *URLComponents) (bool, error) {
 	return Default().URLComponents().Equal(lhs, rhs)
 }

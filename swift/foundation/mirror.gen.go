@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MirrorType provides static members and constructors for Swift Swift.Mirror.
+// MirrorType exposes static Swift Swift.Mirror members on a specific [Library].
 type MirrorType struct {
 	lib *Library
 }

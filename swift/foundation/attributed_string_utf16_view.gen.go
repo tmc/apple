@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringUTF16ViewType provides static members and constructors for Swift Foundation.AttributedString.UTF16View.
+// AttributedStringUTF16ViewType exposes static Swift Foundation.AttributedString.UTF16View members on a specific [Library].
 type AttributedStringUTF16ViewType struct {
 	lib *Library
 }
@@ -50,7 +50,7 @@ func (t AttributedStringUTF16ViewType) AdoptSwiftValue(owned *swiftgo.Value) (*A
 //
 // # Type Aliases
 //
-// - AttributedString.UTF16View.Subsequence
+//   - AttributedString.UTF16View.Subsequence
 //
 // Introduced in macOS 26.0.
 //

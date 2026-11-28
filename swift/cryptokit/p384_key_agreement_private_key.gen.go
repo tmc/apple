@@ -5,6 +5,7 @@
 package cryptokit
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// P384KeyAgreementPrivateKeyType provides static members and constructors for Swift CryptoKit.P384.KeyAgreement.PrivateKey.
+// P384KeyAgreementPrivateKeyType exposes static Swift CryptoKit.P384.KeyAgreement.PrivateKey members on a specific [Library].
 type P384KeyAgreementPrivateKeyType struct {
 	lib *Library
 }
@@ -177,7 +178,6 @@ func (t P384KeyAgreementPrivateKeyType) NewX963Representation[Bytes ContiguousBy
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -241,7 +241,6 @@ func (t P384KeyAgreementPrivateKeyType) NewRawRepresentation[Bytes ContiguousByt
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -288,7 +287,6 @@ func (t P384KeyAgreementPrivateKeyType) NewPemRepresentation(pemRepresentation s
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -301,6 +299,90 @@ func (t P384KeyAgreementPrivateKeyType) NewPemRepresentation(pemRepresentation s
 // NewP384KeyAgreementPrivateKeyPemRepresentation calls Swift P384.KeyAgreement.PrivateKey.init(pemRepresentation:).
 func NewP384KeyAgreementPrivateKeyPemRepresentation(pemRepresentation string) (*P384KeyAgreementPrivateKey, error) {
 	return Default().P384KeyAgreementPrivateKey().NewPemRepresentation(pemRepresentation)
+}
+
+// P384.KeyAgreement.PrivateKey.init(derRepresentation:)
+var planP384KeyAgreementPrivateKeyTypeNewDerRepresentation = swiftcall.Plan{
+	Symbol: "$s9CryptoKit4P384O12KeyAgreementO07PrivateD0V17derRepresentationAGx_tKcSkRzs5UInt8V7ElementRtzlufC", IndirectResult: true, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewDerRepresentation calls Swift P384.KeyAgreement.PrivateKey.init(derRepresentation:).
+func (t P384KeyAgreementPrivateKeyType) NewDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P384KeyAgreementPrivateKey, error) {
+	bp, err := t.lib.bind(planP384KeyAgreementPrivateKeyTypeNewDerRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := derRepresentation.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(derRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$ss5UInt8VN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.UInt8")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSkMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s9CryptoKit4P384O12KeyAgreementO07PrivateD0VMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &P384KeyAgreementPrivateKey{lib: t.lib, val: retVal}, nil
+}
+
+// NewP384KeyAgreementPrivateKeyDerRepresentation calls Swift P384.KeyAgreement.PrivateKey.init(derRepresentation:).
+func NewP384KeyAgreementPrivateKeyDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P384KeyAgreementPrivateKey, error) {
+	return Default().P384KeyAgreementPrivateKey().NewDerRepresentation[Bytes](derRepresentation)
 }
 
 // P384.KeyAgreement.PrivateKey.publicKey

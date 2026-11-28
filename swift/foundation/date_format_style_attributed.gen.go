@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleAttributedType provides static members and constructors for Swift Foundation.Date.FormatStyle.Attributed.
+// DateFormatStyleAttributedType exposes static Swift Foundation.Date.FormatStyle.Attributed members on a specific [Library].
 type DateFormatStyleAttributedType struct {
 	lib *Library
 }
@@ -53,24 +53,24 @@ func (t DateFormatStyleAttributedType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Instance Methods
 //
-// - day(_:)
-// - dayOfYear(_:)
-// - era(_:)
-// - hour(_:)
-// - minute(_:)
-// - month(_:)
-// - quarter(_:)
-// - second(_:)
-// - secondFraction(_:)
-// - timeZone(_:)
-// - week(_:)
-// - weekday(_:)
-// - year(_:)
+//   - day(_:)
+//   - dayOfYear(_:)
+//   - era(_:)
+//   - hour(_:)
+//   - minute(_:)
+//   - month(_:)
+//   - quarter(_:)
+//   - second(_:)
+//   - secondFraction(_:)
+//   - timeZone(_:)
+//   - week(_:)
+//   - weekday(_:)
+//   - year(_:)
 //
 // # Subscripts
 //
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 15.0.
 //
@@ -206,6 +206,8 @@ func (t DateFormatStyleAttributedType) Equal(lhs *DateFormatStyleAttributed, rhs
 }
 
 // DateFormatStyleAttributedEqual calls Swift Date.FormatStyle.Attributed.==(a:b:).
+//
+// Prefer [DateFormatStyleAttributed.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DateFormatStyleAttributedEqual(lhs *DateFormatStyleAttributed, rhs *DateFormatStyleAttributed) (bool, error) {
 	return Default().DateFormatStyleAttributed().Equal(lhs, rhs)
@@ -301,7 +303,7 @@ var planDateFormatStyleAttributedEra = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -334,7 +336,7 @@ var planDateFormatStyleAttributedYear = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -367,7 +369,7 @@ var planDateFormatStyleAttributedQuarter = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -400,7 +402,7 @@ var planDateFormatStyleAttributedMonth = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -433,7 +435,7 @@ var planDateFormatStyleAttributedWeek = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -466,7 +468,7 @@ var planDateFormatStyleAttributedDay = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -499,7 +501,7 @@ var planDateFormatStyleAttributedDayOfYear = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -532,7 +534,7 @@ var planDateFormatStyleAttributedWeekday = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -565,7 +567,7 @@ var planDateFormatStyleAttributedHour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -598,7 +600,7 @@ var planDateFormatStyleAttributedMinute = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -631,7 +633,7 @@ var planDateFormatStyleAttributedSecond = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -664,7 +666,7 @@ var planDateFormatStyleAttributedSecondFraction = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //
@@ -697,7 +699,7 @@ var planDateFormatStyleAttributedTimeZone = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — Set the symbol representation or pass nil to remove it.
+//   - format: Set the symbol representation or pass nil to remove it.
 //
 // Introduced in macOS 15.0.
 //

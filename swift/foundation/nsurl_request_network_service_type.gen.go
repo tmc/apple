@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLRequestNetworkServiceTypeType provides static members and constructors for Swift Foundation.NSURLRequest.NetworkServiceType.
+// NSURLRequestNetworkServiceTypeType exposes static Swift Foundation.NSURLRequest.NetworkServiceType members on a specific [Library].
 type NSURLRequestNetworkServiceTypeType struct {
 	lib *Library
 }

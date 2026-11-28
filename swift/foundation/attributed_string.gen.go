@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributedStringType provides static members and constructors for Swift Foundation.AttributedString.
+// AttributedStringType exposes static Swift Foundation.AttributedString members on a specific [Library].
 type AttributedStringType struct {
 	lib *Library
 }
@@ -80,180 +80,180 @@ func (t AttributedStringType) AdoptSwiftValue(owned *swiftgo.Value) (*Attributed
 //
 // # Creating an Attributed String
 //
-// - init()
-// - init(_:)
-// - init(_:attributes:)
-// - init(_:attributes:)
-// - init(_:attributes:)
-// - AttributeContainer
+//   - init()
+//   - init(_:)
+//   - init(_:attributes:)
+//   - init(_:attributes:)
+//   - init(_:attributes:)
+//   - AttributeContainer
 //
 // # Creating a Localized Attributed String
 //
-// - init(localized:options:table:bundle:locale:comment:)
-// - init(localized:options:table:bundle:locale:comment:including:)
-// - init(localized:options:table:bundle:locale:comment:including:)
-// - String.LocalizationValue
-// - AttributedString.FormattingOptions
-// - init(localized:)
-// - init(localized:including:)
-// - init(localized:including:)
-// - LocalizedStringResource
+//   - init(localized:options:table:bundle:locale:comment:)
+//   - init(localized:options:table:bundle:locale:comment:including:)
+//   - init(localized:options:table:bundle:locale:comment:including:)
+//   - String.LocalizationValue
+//   - AttributedString.FormattingOptions
+//   - init(localized:)
+//   - init(localized:including:)
+//   - init(localized:including:)
+//   - LocalizedStringResource
 //
 // # Creating a Localized Attributed String with a Default Value
 //
-// - init(localized:defaultValue:options:table:bundle:locale:comment:)
-// - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
-// - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
 //
 // # Creating an Attributed String from Markdown
 //
-// - Instantiating Attributed Strings with Markdown Syntax
+//   - Instantiating Attributed Strings with Markdown Syntax
 //
 // # Creating an Attributed String from a Reference Type
 //
-// - init(_:including:)
-// - init(_:including:)
-// - init(_:)
+//   - init(_:including:)
+//   - init(_:including:)
+//   - init(_:)
 //
 // # Creating a Duplicate Attributed String
 //
-// - init(_:including:)
-// - init(_:including:)
+//   - init(_:including:)
+//   - init(_:including:)
 //
 // # Applying and Modifying Attributes
 //
-// - AttributedString.AttributeMergePolicy
-// - AttributedStringAttributeMutation
+//   - AttributedString.AttributeMergePolicy
+//   - AttributedStringAttributeMutation
 //
 // # Using Defined Attributes
 //
-// - AttributeScopes
-// - AttributeDynamicLookup
-// - ScopedAttributeContainer
+//   - AttributeScopes
+//   - AttributeDynamicLookup
+//   - ScopedAttributeContainer
 //
 // # Accessing Indices
 //
-// - Accessing Indicies Within an Attributed String
+//   - Accessing Indicies Within an Attributed String
 //
 // # Accessing Views into the Attributed String
 //
-// - AttributedString.CharacterView
-// - AttributedString.UnicodeScalarView
-// - AttributedString.Runs
+//   - AttributedString.CharacterView
+//   - AttributedString.UnicodeScalarView
+//   - AttributedString.Runs
 //
 // # Modifying an Attributed String
 //
-// - insert(_:at:)
-// - AttributedString.Index
-// - removeSubrange(_:)
-// - replaceSubrange(_:with:)
+//   - insert(_:at:)
+//   - AttributedString.Index
+//   - removeSubrange(_:)
+//   - replaceSubrange(_:with:)
 //
 // # Transforming Attributes
 //
-// - transformingAttributes(_:_:)
-// - transformingAttributes(_:_:)
-// - transformingAttributes(_:_:_:)
-// - transformingAttributes(_:_:_:)
-// - transformingAttributes(_:_:_:_:)
-// - transformingAttributes(_:_:_:_:)
-// - transformingAttributes(_:_:_:_:_:)
-// - transformingAttributes(_:_:_:_:_:)
-// - transformingAttributes(_:_:_:_:_:_:)
-// - transformingAttributes(_:_:_:_:_:_:)
-// - AttributedString.SingleAttributeTransformer
+//   - transformingAttributes(_:_:)
+//   - transformingAttributes(_:_:)
+//   - transformingAttributes(_:_:_:)
+//   - transformingAttributes(_:_:_:)
+//   - transformingAttributes(_:_:_:_:)
+//   - transformingAttributes(_:_:_:_:)
+//   - transformingAttributes(_:_:_:_:_:)
+//   - transformingAttributes(_:_:_:_:_:)
+//   - transformingAttributes(_:_:_:_:_:_:)
+//   - transformingAttributes(_:_:_:_:_:_:)
+//   - AttributedString.SingleAttributeTransformer
 //
 // # Accessing Whole-String Attributes
 //
-// - AttributeDynamicLookup
-// - ScopedAttributeContainer
+//   - AttributeDynamicLookup
+//   - ScopedAttributeContainer
 //
 // # Combining Attributed Strings
 //
-// - append(_:)
-// - +(_:_:)
-// - +(_:_:)
-// - +=(_:_:)
-// - +=(_:_:)
+//   - append(_:)
+//   - +(_:_:)
+//   - +(_:_:)
+//   - +=(_:_:)
+//   - +=(_:_:)
 //
 // # Performing Automatic Grammar Agreement
 //
-// - inflected()
+//   - inflected()
 //
 // # Performing String Interpolation
 //
-// - AttributedString.InterpolationOptions
+//   - AttributedString.InterpolationOptions
 //
 // # Encoding and Decoding
 //
-// - AttributeScopeCodableConfiguration
-// - Encoding and Decoding Attributed String Keys
+//   - AttributeScopeCodableConfiguration
+//   - Encoding and Decoding Attributed String Keys
 //
 // # Supporting types
 //
-// - DiscontiguousAttributedSubstring
+//   - DiscontiguousAttributedSubstring
 //
 // # Structures
 //
-// - AttributedString.AdaptiveImageGlyph
-// - AttributedString.AttributeInvalidationCondition
-// - AttributedString.LineHeight
-// - AttributedString.LocalizationOptions
-// - AttributedString.MarkdownSourcePosition
-// - AttributedString.UTF16View
-// - AttributedString.UTF8View
+//   - AttributedString.AdaptiveImageGlyph
+//   - AttributedString.AttributeInvalidationCondition
+//   - AttributedString.LineHeight
+//   - AttributedString.LocalizationOptions
+//   - AttributedString.MarkdownSourcePosition
+//   - AttributedString.UTF16View
+//   - AttributedString.UTF8View
 //
 // # Initializers
 //
-// - init(_:)
-// - init(localized:defaultValue:options:table:bundle:locale:comment:)
-// - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
-// - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
-// - init(localized:options:)
-// - init(localized:options:including:)
-// - init(localized:options:including:)
-// - init(localized:options:table:bundle:locale:comment:)
-// - init(localized:options:table:bundle:locale:comment:including:)
-// - init(localized:options:table:bundle:locale:comment:including:)
-// - init(transferable:in:)
+//   - init(_:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
+//   - init(localized:defaultValue:options:table:bundle:locale:comment:including:)
+//   - init(localized:options:)
+//   - init(localized:options:including:)
+//   - init(localized:options:including:)
+//   - init(localized:options:table:bundle:locale:comment:)
+//   - init(localized:options:table:bundle:locale:comment:including:)
+//   - init(localized:options:table:bundle:locale:comment:including:)
+//   - init(transferable:in:)
 //
 // # Instance Methods
 //
-// - inflected(locale:userTermOfAddress:inflectionConcepts:)
-// - rangeOfAudioTimeRangeAttributes(intersecting:)
-// - removeSubranges(_:)
-// - replaceSelection(_:with:)
-// - replaceSelection(_:withCharacters:)
-// - transform(updating:body:)
-// - transform(updating:body:)
-// - transform(updating:body:)
-// - transform(updating:body:)
-// - transform(updating:body:)
-// - transformAttributes(in:body:)
+//   - inflected(locale:userTermOfAddress:inflectionConcepts:)
+//   - rangeOfAudioTimeRangeAttributes(intersecting:)
+//   - removeSubranges(_:)
+//   - replaceSelection(_:with:)
+//   - replaceSelection(_:withCharacters:)
+//   - transform(updating:body:)
+//   - transform(updating:body:)
+//   - transform(updating:body:)
+//   - transform(updating:body:)
+//   - transform(updating:body:)
+//   - transformAttributes(in:body:)
 //
 // # Subscripts
 //
-// - subscript(_:)
-// - subscript(_:)
+//   - subscript(_:)
+//   - subscript(_:)
 //
 // # Type Aliases
 //
-// - AttributedString.Specification
-// - AttributedString.UnwrappedType
-// - AttributedString.ValueType
+//   - AttributedString.Specification
+//   - AttributedString.UnwrappedType
+//   - AttributedString.ValueType
 //
 // # Type Properties
 //
-// - defaultResolverSpecification
+//   - defaultResolverSpecification
 //
 // # Enumerations
 //
-// - AttributedString.AttributeRunBoundaries
-// - AttributedString.TextAlignment
-// - AttributedString.WritingDirection
+//   - AttributedString.AttributeRunBoundaries
+//   - AttributedString.TextAlignment
+//   - AttributedString.WritingDirection
 //
 // # Default Implementations
 //
-// - AttributedStringProtocol Implementations
+//   - AttributedStringProtocol Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -342,8 +342,8 @@ var planAttributedStringTypeNewAttributes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — A string to add attributes to.
-// - attributes — Attributes to apply to string.
+//   - string: A string to add attributes to.
+//   - attributes: Attributes to apply to string.
 //
 // Introduced in macOS 12.0.
 //
@@ -390,7 +390,6 @@ func (t AttributedStringType) swiftgenCallNewAttributes(stringArg string, attrib
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -406,14 +405,132 @@ func (t AttributedStringType) swiftgenCallNewAttributes(stringArg string, attrib
 //
 // # Swift parameters
 //
-// - string — A string to add attributes to.
-// - attributes — Attributes to apply to string.
+//   - string: A string to add attributes to.
+//   - attributes: Attributes to apply to string.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28_:attributes:%29-2a45h for the Swift documentation.
 func NewAttributedStringAttributes(stringArg string, attributes *AttributeContainer) *AttributedString {
 	return Default().AttributedString().NewAttributes(stringArg, attributes)
+}
+
+// AttributedString.init(_:attributes:)
+var planAttributedStringTypeNewAttributesGenericParamAttributeContainer = swiftcall.Plan{
+	Symbol: "$s10Foundation16AttributedStringV_10attributesACx_AA18AttributeContainerVtcSTRzSJ7ElementRtzlufC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewAttributesGenericParamAttributeContainer calls Swift AttributedString.init(_:attributes:).
+//
+// Creates an attributed string from a character sequence and an attribute container.
+//
+// # Swift parameters
+//
+//   - elements: A character sequence that provides the textual content for the attributed string.
+//   - attributes: Attributes to apply to the textual content.
+//
+// Introduced in macOS 12.0.
+//
+// See https://developer.apple.com/documentation/foundation/attributedstring/init%28_:attributes:%29-8l0iq for the Swift documentation.
+func (t AttributedStringType) NewAttributesGenericParamAttributeContainer[S Sequence](elements S, attributes *AttributeContainer) (*AttributedString, error) {
+	bp, err := t.lib.bind(planAttributedStringTypeNewAttributesGenericParamAttributeContainer)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := elements.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	vcopy1, vptr1, err := t.lib.valClone(attributes.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy1.Close()
+		} else {
+			vcopy1.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+		swiftcall.Int(uintptr(vptr1)),
+	}
+	genMeta0, err := validSwiftType(elements)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$sSJN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.Character")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSTMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation16AttributedStringVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &AttributedString{lib: t.lib, val: retVal}, nil
+}
+
+// NewAttributedStringAttributesGenericParamAttributeContainer calls Swift AttributedString.init(_:attributes:).
+//
+// Creates an attributed string from a character sequence and an attribute container.
+//
+// # Swift parameters
+//
+//   - elements: A character sequence that provides the textual content for the attributed string.
+//   - attributes: Attributes to apply to the textual content.
+//
+// Introduced in macOS 12.0.
+//
+// See https://developer.apple.com/documentation/foundation/attributedstring/init%28_:attributes:%29-8l0iq for the Swift documentation.
+func NewAttributedStringAttributesGenericParamAttributeContainer[S Sequence](elements S, attributes *AttributeContainer) (*AttributedString, error) {
+	return Default().AttributedString().NewAttributesGenericParamAttributeContainer[S](elements, attributes)
 }
 
 // AttributedString.init(_:)
@@ -429,7 +546,7 @@ var planAttributedStringTypeNewAttributedSubstring = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - substring — An attributed substring to create the new attributed string from.
+//   - substring: An attributed substring to create the new attributed string from.
 //
 // Introduced in macOS 12.0.
 //
@@ -481,7 +598,7 @@ func (t AttributedStringType) swiftgenCallNewAttributedSubstring(substring *Attr
 //
 // # Swift parameters
 //
-// - substring — An attributed substring to create the new attributed string from.
+//   - substring: An attributed substring to create the new attributed string from.
 //
 // Introduced in macOS 12.0.
 //
@@ -533,6 +650,8 @@ func (t AttributedStringType) Equal(lhs *AttributedString, rhs *AttributedString
 }
 
 // AttributedStringEqual calls Swift AttributedString.==(lhs:rhs:).
+//
+// Prefer [AttributedString.Equal] when comparing an existing value.
 func AttributedStringEqual(lhs *AttributedString, rhs *AttributedString) (bool, error) {
 	return Default().AttributedString().Equal(lhs, rhs)
 }
@@ -574,7 +693,6 @@ func (t AttributedStringType) swiftgenCallNewStringLiteral(value string) (*Attri
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -721,7 +839,7 @@ var planAttributedStringAppend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - s — The string to append.
+//   - s: The string to append.
 //
 // Introduced in macOS 12.0.
 //
@@ -771,8 +889,8 @@ var planAttributedStringInsert = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - s — The string to insert.
-// - index — The index that indicates where to insert the string.
+//   - s: The string to insert.
+//   - index: The index that indicates where to insert the string.
 //
 // Introduced in macOS 12.0.
 //
@@ -829,8 +947,8 @@ var planAttributedStringTypeAddLhsRhs = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - lhs — An attributed string or substring to concatenate.
-// - rhs — Another attributed string or substring to concatenate.
+//   - lhs: An attributed string or substring to concatenate.
+//   - rhs: Another attributed string or substring to concatenate.
 //
 // # Return value
 //
@@ -884,8 +1002,8 @@ func (t AttributedStringType) AddLhsRhs[T AttributedStringProtocol](lhs *Attribu
 //
 // # Swift parameters
 //
-// - lhs — An attributed string or substring to concatenate.
-// - rhs — Another attributed string or substring to concatenate.
+//   - lhs: An attributed string or substring to concatenate.
+//   - rhs: Another attributed string or substring to concatenate.
 //
 // # Return value
 //
@@ -911,8 +1029,8 @@ var planAttributedStringTypeAddLhsRhsAttributedStringAttributedString = swiftcal
 //
 // # Swift parameters
 //
-// - lhs — An attributed string to concatenate.
-// - rhs — Another attributed string to concatenate.
+//   - lhs: An attributed string to concatenate.
+//   - rhs: Another attributed string to concatenate.
 //
 // # Return value
 //
@@ -938,8 +1056,8 @@ func (t AttributedStringType) AddLhsRhsAttributedStringAttributedString(lhs *Att
 //
 // # Swift parameters
 //
-// - lhs — An attributed string to concatenate.
-// - rhs — Another attributed string to concatenate.
+//   - lhs: An attributed string to concatenate.
+//   - rhs: Another attributed string to concatenate.
 //
 // # Return value
 //
@@ -1217,7 +1335,7 @@ var planAttributedStringTypeNewNSAttributedString = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - nsStr — The NSAttributedString to convert.
+//   - nsStr: The NSAttributedString to convert.
 //
 // Introduced in macOS 12.0.
 //
@@ -1271,7 +1389,7 @@ func (t AttributedStringType) swiftgenCallNewNSAttributedString(nsStr *NSAttribu
 //
 // # Swift parameters
 //
-// - nsStr — The NSAttributedString to convert.
+//   - nsStr: The NSAttributedString to convert.
 //
 // Introduced in macOS 12.0.
 //
@@ -1293,7 +1411,7 @@ var planAttributedStringTypeNewDiscontiguousAttributedSubstring = swiftcall.Plan
 //
 // # Swift parameters
 //
-// - substring — A discontiguous attributed substring to create the new attributed string from.
+//   - substring: A discontiguous attributed substring to create the new attributed string from.
 //
 // Introduced in macOS 26.0.
 //
@@ -1343,7 +1461,7 @@ func (t AttributedStringType) NewDiscontiguousAttributedSubstring(substring *Dis
 //
 // # Swift parameters
 //
-// - substring — A discontiguous attributed substring to create the new attributed string from.
+//   - substring: A discontiguous attributed substring to create the new attributed string from.
 //
 // Introduced in macOS 26.0.
 //
@@ -1370,7 +1488,7 @@ var planAttributedStringTypeNewLocalized = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - resource — A LocalizedStringResource that provides the localization key, table, bundle, and locale.
+//   - resource: A LocalizedStringResource that provides the localization key, table, bundle, and locale.
 //
 // Introduced in macOS 13.0.
 //
@@ -1426,7 +1544,7 @@ func (t AttributedStringType) swiftgenCallNewLocalized(resource *LocalizedString
 //
 // # Swift parameters
 //
-// - resource — A LocalizedStringResource that provides the localization key, table, bundle, and locale.
+//   - resource: A LocalizedStringResource that provides the localization key, table, bundle, and locale.
 //
 // Introduced in macOS 13.0.
 //
@@ -1483,9 +1601,13 @@ var planAttributedStringTypeNewMarkdownOptionsBaseURL = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - markdown — The string that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The string that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1550,7 +1672,6 @@ func (t AttributedStringType) NewMarkdownOptionsBaseURL(markdown string, options
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1568,22 +1689,19 @@ func (t AttributedStringType) NewMarkdownOptionsBaseURL(markdown string, options
 //
 // # Swift parameters
 //
-// - markdown — The string that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The string that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28markdown:options:baseurl:%29-52n3u for the Swift documentation.
 func NewAttributedStringMarkdownOptionsBaseURL(markdown string, options *AttributedStringMarkdownParsingOptions, baseURL *URL) (*AttributedString, error) {
 	return Default().AttributedString().NewMarkdownOptionsBaseURL(markdown, options, baseURL)
-}
-
-// AttributedString.init(markdown:options:baseURL:) with trailing default
-var planAttributedStringTypeNewMarkdownOptions = swiftcall.Plan{
-	Symbol: "$s10Foundation16AttributedStringV8markdown7options7baseURLACSS_AC22MarkdownParsingOptionsVAA0G0VSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewMarkdownOptions calls Swift AttributedString.init(markdown:options:baseURL:) with trailing default.
@@ -1594,15 +1712,19 @@ var planAttributedStringTypeNewMarkdownOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - markdown — The string that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The string that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28markdown:options:baseurl:%29-52n3u for the Swift documentation.
 func (t AttributedStringType) NewMarkdownOptions(markdown string, options *AttributedStringMarkdownParsingOptions) (*AttributedString, error) {
-	bp, err := t.lib.bind(planAttributedStringTypeNewMarkdownOptions)
+	bp, err := t.lib.bind(planAttributedStringTypeNewMarkdownOptionsBaseURL)
 	if err != nil {
 		return nil, err
 	}
@@ -1654,7 +1776,6 @@ func (t AttributedStringType) NewMarkdownOptions(markdown string, options *Attri
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1672,9 +1793,13 @@ func (t AttributedStringType) NewMarkdownOptions(markdown string, options *Attri
 //
 // # Swift parameters
 //
-// - markdown — The string that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The string that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1698,9 +1823,13 @@ var planAttributedStringTypeNewMarkdownOptionsBaseURLDataAttributedStringMarkdow
 //
 // # Swift parameters
 //
-// - markdown — The Data instance that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The Data instance that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1767,7 +1896,6 @@ func (t AttributedStringType) NewMarkdownOptionsBaseURLDataAttributedStringMarkd
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1785,22 +1913,19 @@ func (t AttributedStringType) NewMarkdownOptionsBaseURLDataAttributedStringMarkd
 //
 // # Swift parameters
 //
-// - markdown — The Data instance that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The Data instance that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28markdown:options:baseurl:%29-2sg1o for the Swift documentation.
 func NewAttributedStringMarkdownOptionsBaseURLDataAttributedStringMarkdownParsingOptionsURL(markdown *Data, options *AttributedStringMarkdownParsingOptions, baseURL *URL) (*AttributedString, error) {
 	return Default().AttributedString().NewMarkdownOptionsBaseURLDataAttributedStringMarkdownParsingOptionsURL(markdown, options, baseURL)
-}
-
-// AttributedString.init(markdown:options:baseURL:) with trailing default
-var planAttributedStringTypeNewMarkdownOptionsDataAttributedStringMarkdownParsingOptionsURL = swiftcall.Plan{
-	Symbol: "$s10Foundation16AttributedStringV8markdown7options7baseURLAcA4DataV_AC22MarkdownParsingOptionsVAA0G0VSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewMarkdownOptionsDataAttributedStringMarkdownParsingOptionsURL calls Swift AttributedString.init(markdown:options:baseURL:) with trailing default.
@@ -1811,15 +1936,19 @@ var planAttributedStringTypeNewMarkdownOptionsDataAttributedStringMarkdownParsin
 //
 // # Swift parameters
 //
-// - markdown — The Data instance that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The Data instance that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28markdown:options:baseurl:%29-2sg1o for the Swift documentation.
 func (t AttributedStringType) NewMarkdownOptionsDataAttributedStringMarkdownParsingOptionsURL(markdown *Data, options *AttributedStringMarkdownParsingOptions) (*AttributedString, error) {
-	bp, err := t.lib.bind(planAttributedStringTypeNewMarkdownOptionsDataAttributedStringMarkdownParsingOptionsURL)
+	bp, err := t.lib.bind(planAttributedStringTypeNewMarkdownOptionsBaseURLDataAttributedStringMarkdownParsingOptionsURL)
 	if err != nil {
 		return nil, err
 	}
@@ -1863,7 +1992,7 @@ func (t AttributedStringType) NewMarkdownOptionsDataAttributedStringMarkdownPars
 	}()
 	defer runtime.KeepAlive(optarg2)
 	args := []swiftcall.Arg{
-		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planAttributedStringTypeNewMarkdownOptionsDataAttributedStringMarkdownParsingOptionsURL.Args[0]),
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planAttributedStringTypeNewMarkdownOptionsBaseURLDataAttributedStringMarkdownParsingOptionsURL.Args[0]),
 		swiftcall.Int(uintptr(vptr1)),
 		swiftcall.Int(uintptr(optarg2.Pointer())),
 	}
@@ -1872,7 +2001,6 @@ func (t AttributedStringType) NewMarkdownOptionsDataAttributedStringMarkdownPars
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1891,9 +2019,13 @@ func (t AttributedStringType) NewMarkdownOptionsDataAttributedStringMarkdownPars
 //
 // # Swift parameters
 //
-// - markdown — The Data instance that contains the Markdown formatting.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - markdown: The Data instance that contains the Markdown formatting.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1917,9 +2049,13 @@ var planAttributedStringTypeNewContentsOfOptionsBaseURL = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - url — The URL to load Markdown-formatted data from.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - url: The URL to load Markdown-formatted data from.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1986,7 +2122,6 @@ func (t AttributedStringType) NewContentsOfOptionsBaseURL(url *URL, options *Att
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -2004,22 +2139,19 @@ func (t AttributedStringType) NewContentsOfOptionsBaseURL(url *URL, options *Att
 //
 // # Swift parameters
 //
-// - url — The URL to load Markdown-formatted data from.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - url: The URL to load Markdown-formatted data from.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28contentsof:options:baseurl:%29 for the Swift documentation.
 func NewAttributedStringContentsOfOptionsBaseURL(url *URL, options *AttributedStringMarkdownParsingOptions, baseURL *URL) (*AttributedString, error) {
 	return Default().AttributedString().NewContentsOfOptionsBaseURL(url, options, baseURL)
-}
-
-// AttributedString.init(contentsOf:options:baseURL:) with trailing default
-var planAttributedStringTypeNewContentsOfOptions = swiftcall.Plan{
-	Symbol: "$s10Foundation16AttributedStringV10contentsOf7options7baseURLAcA0H0V_AC22MarkdownParsingOptionsVAHSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewContentsOfOptions calls Swift AttributedString.init(contentsOf:options:baseURL:) with trailing default.
@@ -2030,15 +2162,19 @@ var planAttributedStringTypeNewContentsOfOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - url — The URL to load Markdown-formatted data from.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - url: The URL to load Markdown-formatted data from.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/init%28contentsof:options:baseurl:%29 for the Swift documentation.
 func (t AttributedStringType) NewContentsOfOptions(url *URL, options *AttributedStringMarkdownParsingOptions) (*AttributedString, error) {
-	bp, err := t.lib.bind(planAttributedStringTypeNewContentsOfOptions)
+	bp, err := t.lib.bind(planAttributedStringTypeNewContentsOfOptionsBaseURL)
 	if err != nil {
 		return nil, err
 	}
@@ -2092,7 +2228,6 @@ func (t AttributedStringType) NewContentsOfOptions(url *URL, options *Attributed
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -2110,9 +2245,13 @@ func (t AttributedStringType) NewContentsOfOptions(url *URL, options *Attributed
 //
 // # Swift parameters
 //
-// - url — The URL to load Markdown-formatted data from.
-// - options — Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
-// - baseURL — The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//   - url: The URL to load Markdown-formatted data from.
+//   - options: Options that affect how the initializer interprets formatting in the Markdown string. This parameter defaults to no options.
+//   - baseURL: The base URL to use when resolving Markdown URLs. The initializer treats URLs as being relative to this URL. If this value is nil, the initializer doesn’t resolve URLs. The default is nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -2158,15 +2297,15 @@ var planAttributedStringInflectedLocale = swiftcall.Plan{
 //
 // Arguments that were previously formatted in the string must be annotated with the following attributes:
 //
-// - replacementIndex, set to the index of the format specifier.
+//   - replacementIndex, set to the index of the format specifier.
 //
-// - localizedNumericArgument, if the argument was numeric, must also be set to the original value of the argument. If not all arguments are properly annotated, the agreeWithArgument and inflect attributes may not work properly and behavior is undefined.
+//   - localizedNumericArgument, if the argument was numeric, must also be set to the original value of the argument. If not all arguments are properly annotated, the agreeWithArgument and inflect attributes may not work properly and behavior is undefined.
 //
 // # Swift parameters
 //
-// - locale — The locale used for formatting the string. It also specifies the language used for automatic grammar agreement, unless overridden with the languageIdentifier attribute.
-// - userTermOfAddress — The user’s preferred term of address, if the user has set one. A value of nil indicates no preference, in which case the inflection alternative will be used for strings that address the the user. Default value is .currentUser.
-// - inflectionConcepts — A list of objects providing additional hints for automatic grammar agreement, such as terms of address for people who are mentioned, or phrases with which the string has to grammatically agree.
+//   - locale: The locale used for formatting the string. It also specifies the language used for automatic grammar agreement, unless overridden with the languageIdentifier attribute.
+//   - userTermOfAddress: The user’s preferred term of address, if the user has set one. A value of nil indicates no preference, in which case the inflection alternative will be used for strings that address the the user. Default value is .currentUser.
+//   - inflectionConcepts: A list of objects providing additional hints for automatic grammar agreement, such as terms of address for people who are mentioned, or phrases with which the string has to grammatically agree.
 //
 // See https://developer.apple.com/documentation/foundation/attributedstring/inflected%28locale:usertermofaddress:inflectionconcepts:%29 for the Swift documentation.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

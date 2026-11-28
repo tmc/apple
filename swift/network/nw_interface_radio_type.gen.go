@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWInterfaceRadioTypeType provides static members and constructors for Swift Network.NWInterface.RadioType.
+// NWInterfaceRadioTypeType exposes static Swift Network.NWInterface.RadioType members on a specific [Library].
 type NWInterfaceRadioTypeType struct {
 	lib *Library
 }
@@ -44,13 +44,13 @@ func (t NWInterfaceRadioTypeType) AdoptSwiftValue(owned *swiftgo.Value) (*NWInte
 //
 // # Enumeration Cases
 //
-// - NWInterface.RadioType.cell(_:)
-// - NWInterface.RadioType.wifi(_:)
+//   - NWInterface.RadioType.cell(_:)
+//   - NWInterface.RadioType.wifi(_:)
 //
 // # Enumerations
 //
-// - NWInterface.RadioType.Cellular
-// - NWInterface.RadioType.WiFi
+//   - NWInterface.RadioType.Cellular
+//   - NWInterface.RadioType.WiFi
 //
 // Introduced in macOS 12.0.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// SystemLanguageModelAdapterAssetErrorContextType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Adapter.AssetError.Context.
+// SystemLanguageModelAdapterAssetErrorContextType exposes static Swift FoundationModels.SystemLanguageModel.Adapter.AssetError.Context members on a specific [Library].
 type SystemLanguageModelAdapterAssetErrorContextType struct {
 	lib *Library
 }
@@ -138,7 +138,6 @@ func (t SystemLanguageModelAdapterAssetErrorContextType) swiftgenCallNewDebugDes
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

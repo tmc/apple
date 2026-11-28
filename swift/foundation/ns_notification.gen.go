@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSNotificationType provides static members and constructors for Swift Foundation.NSNotification.
+// NSNotificationType exposes static Swift Foundation.NSNotification members on a specific [Library].
 type NSNotificationType struct {
 	lib *Library
 }
@@ -57,16 +57,16 @@ func (t NSNotificationType) AdoptSwiftValue(owned *swiftgo.Value) (*NSNotificati
 //
 // # Creating Notifications
 //
-// - init(coder:)
-// - init(name:object:)
-// - init(name:object:userInfo:)
-// - NSNotification.Name
+//   - init(coder:)
+//   - init(name:object:)
+//   - init(name:object:userInfo:)
+//   - NSNotification.Name
 //
 // # Getting Notification Information
 //
-// - name
-// - object
-// - userInfo
+//   - name
+//   - object
+//   - userInfo
 //
 // Introduced in macOS 10.0.
 //

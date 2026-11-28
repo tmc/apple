@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObservationsType provides static members and constructors for Swift Foundation.Observations.
+// ObservationsType exposes static Swift Foundation.Observations members on a specific [Library].
 type ObservationsType struct {
 	lib *Library
 }

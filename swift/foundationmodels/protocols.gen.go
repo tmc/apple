@@ -24,36 +24,36 @@ type SwiftValue interface {
 //
 // For every Generable type in a request, the framework converts its type and format information to a JSON schema and provides it to the model. This contributes to the available context window size. If the LanguageModelSession exceeds the available context size, it throws LanguageModelError.contextSizeExceeded(_:). To reduce the size of your generable type:
 //
-// - Reduce the complexity of your Generable type by evaluating whether properties are necessary to complete the task.
+//   - Reduce the complexity of your Generable type by evaluating whether properties are necessary to complete the task.
 //
-// - Give your properties short and clear names.
+//   - Give your properties short and clear names.
 //
-// - Use Guide(description:) on properties only when it improves response quality.
+//   - Use Guide(description:) on properties only when it improves response quality.
 //
-// - Add a Guide(description:_:) with maximumCount(_:) to reduce token usage.
+//   - Add a Guide(description:_:) with maximumCount(_:) to reduce token usage.
 //
 // If the Generable type includes properties with clear names the model may have all it needs to generate your type, eliminating the need of Guide(description:). For more information on managing the context window size, see Managing the context window.
 //
 // # Creating a Generable type
 //
-// - Generable(description:)
-// - Generable(description:representNilExplicitlyInGeneratedContent:)
-// - Generable(name:description:representNilExplicitlyInGeneratedContent:)
+//   - Generable(description:)
+//   - Generable(description:representNilExplicitlyInGeneratedContent:)
+//   - Generable(name:description:representNilExplicitlyInGeneratedContent:)
 //
 // # Creating a guide
 //
-// - Guide(description:)
-// - Guide(description:_:)
-// - GenerationGuide
+//   - Guide(description:)
+//   - Guide(description:_:)
+//   - GenerationGuide
 //
 // # Getting the schema
 //
-// - generationSchema
+//   - generationSchema
 //
 // # Converting to partially generated
 //
-// - asPartiallyGenerated()
-// - PartiallyGenerated
+//   - asPartiallyGenerated()
+//   - PartiallyGenerated
 //
 // Introduced in macOS 26.0.
 //
@@ -74,7 +74,7 @@ func (l *Library) GenerableProtocol() (swiftruntime.Protocol, error) {
 //
 // # Creating a Convertible object
 //
-// - init(_:)
+//   - init(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -95,7 +95,7 @@ func (l *Library) ConvertibleFromGeneratedContentProtocol() (swiftruntime.Protoc
 //
 // # Getting the generated content
 //
-// - generatedContent
+//   - generatedContent
 //
 // Introduced in macOS 26.0.
 //
@@ -116,7 +116,7 @@ func (l *Library) ConvertibleToGeneratedContentProtocol() (swiftruntime.Protocol
 //
 // # Getting the representation
 //
-// - instructionsRepresentation
+//   - instructionsRepresentation
 //
 // Introduced in macOS 26.0.
 //
@@ -143,7 +143,7 @@ func (l *Library) InstructionsRepresentableProtocol() (swiftruntime.Protocol, er
 //
 // # Getting the representation
 //
-// - promptRepresentation
+//   - promptRepresentation
 //
 // Introduced in macOS 26.0.
 //
@@ -174,28 +174,28 @@ func (l *Library) PromptRepresentableProtocol() (swiftruntime.Protocol, error) {
 //
 // To efficiently use tool calling:
 //
-// - Reduce Guide(description:) descriptions to a short phrase each.
+//   - Reduce Guide(description:) descriptions to a short phrase each.
 //
-// - Limit the number of tools you use to three to five.
+//   - Limit the number of tools you use to three to five.
 //
-// - Include a tool only when its necessary for the task you want to perform.
+//   - Include a tool only when its necessary for the task you want to perform.
 //
-// - Run an essential tool before calling the model and integrate the tool’s output in the prompt directly.
+//   - Run an essential tool before calling the model and integrate the tool’s output in the prompt directly.
 //
 // If your session exceeds the available context size, it throws LanguageModelSession.GenerationError.exceededContextWindowSize(_:). When you encounter the context window limit, consider breaking up tool calls across new LanguageModelSession instances. For more information on managing the context window size, see TN3193: Managing the on-device foundation model’s context window.
 //
 // # Invoking a tool
 //
-// - call(arguments:)
-// - Arguments
-// - Output
+//   - call(arguments:)
+//   - Arguments
+//   - Output
 //
 // # Getting the tool properties
 //
-// - description
-// - includesSchemaInInstructions
-// - name
-// - parameters
+//   - description
+//   - includesSchemaInInstructions
+//   - name
+//   - parameters
 //
 // Introduced in macOS 26.0.
 //

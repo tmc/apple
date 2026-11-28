@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeDynamicLookupType provides static members and constructors for Swift Foundation.AttributeDynamicLookup.
+// AttributeDynamicLookupType exposes static Swift Foundation.AttributeDynamicLookup members on a specific [Library].
 type AttributeDynamicLookupType struct {
 	lib *Library
 }
@@ -47,22 +47,22 @@ func (t AttributeDynamicLookupType) AdoptSwiftValue(owned *swiftgo.Value) (*Attr
 //
 // # Accessing Key Values
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // # Accessing Framework Attribute Scopes
 //
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // # Subscripts
 //
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 12.0.
 //

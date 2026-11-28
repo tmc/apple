@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSIndexSetType provides static members and constructors for Swift Foundation.NSIndexSet.
+// NSIndexSetType exposes static Swift Foundation.NSIndexSet members on a specific [Library].
 type NSIndexSetType struct {
 	lib *Library
 }
@@ -59,62 +59,62 @@ func (t NSIndexSetType) AdoptSwiftValue(owned *swiftgo.Value) (*NSIndexSet, erro
 //
 // # Creating Index Sets
 //
-// - init(index:)
-// - init(indexesIn:)
-// - init(indexSet:)
+//   - init(index:)
+//   - init(indexesIn:)
+//   - init(indexSet:)
 //
 // # Querying Index Sets
 //
-// - contains(_:)
-// - contains(_:)
-// - contains(in:)
-// - intersects(in:)
-// - count
-// - countOfIndexes(in:)
-// - index(passingTest:)
-// - indexes(passingTest:)
-// - index(options:passingTest:)
-// - indexes(options:passingTest:)
-// - index(in:options:passingTest:)
-// - indexes(in:options:passingTest:)
+//   - contains(_:)
+//   - contains(_:)
+//   - contains(in:)
+//   - intersects(in:)
+//   - count
+//   - countOfIndexes(in:)
+//   - index(passingTest:)
+//   - indexes(passingTest:)
+//   - index(options:passingTest:)
+//   - indexes(options:passingTest:)
+//   - index(in:options:passingTest:)
+//   - indexes(in:options:passingTest:)
 //
 // # Enumerating Index Set Content
 //
-// - enumerateRanges(in:options:using:)
-// - enumerateRanges(_:)
-// - enumerateRanges(options:using:)
+//   - enumerateRanges(in:options:using:)
+//   - enumerateRanges(_:)
+//   - enumerateRanges(options:using:)
 //
 // # Comparing Index Sets
 //
-// - isEqual(to:)
+//   - isEqual(to:)
 //
 // # Getting Indexes
 //
-// - firstIndex
-// - lastIndex
-// - indexLessThanIndex(_:)
-// - indexLessThanOrEqual(to:)
-// - indexGreaterThanOrEqual(to:)
-// - indexGreaterThanIndex(_:)
-// - getIndexes(_:maxCount:inIndexRange:)
+//   - firstIndex
+//   - lastIndex
+//   - indexLessThanIndex(_:)
+//   - indexLessThanOrEqual(to:)
+//   - indexGreaterThanOrEqual(to:)
+//   - indexGreaterThanIndex(_:)
+//   - getIndexes(_:maxCount:inIndexRange:)
 //
 // # Enumerating Indexes
 //
-// - enumerate(_:)
-// - enumerate(options:using:)
-// - enumerate(in:options:using:)
-// - makeIterator()
-// - NSIndexSetIterator
+//   - enumerate(_:)
+//   - enumerate(options:using:)
+//   - enumerate(in:options:using:)
+//   - makeIterator()
+//   - NSIndexSetIterator
 //
 // # Initializers
 //
-// - init(coder:)
-// - init(indexesInRange:)
-// - init(indexesInRange:)
+//   - init(coder:)
+//   - init(indexesInRange:)
+//   - init(indexesInRange:)
 //
 // # Default Implementations
 //
-// - Sequence Implementations
+//   - Sequence Implementations
 //
 // Introduced in macOS 10.0.
 //

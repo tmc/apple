@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsTypeCheckType provides static members and constructors for Swift Foundation.PredicateExpressions.TypeCheck.
+// PredicateExpressionsTypeCheckType exposes static Swift Foundation.PredicateExpressions.TypeCheck members on a specific [Library].
 type PredicateExpressionsTypeCheckType struct {
 	lib *Library
 }
@@ -65,11 +65,11 @@ func (t PredicateExpressionsTypeCheckType) SwiftType(typeArgs ...swiftruntime.Ty
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - input
+//   - input
 //
 // Introduced in macOS 14.0.
 //

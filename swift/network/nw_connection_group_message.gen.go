@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionGroupMessageType provides static members and constructors for Swift Network.NWConnectionGroup.Message.
+// NWConnectionGroupMessageType exposes static Swift Network.NWConnectionGroup.Message members on a specific [Library].
 type NWConnectionGroupMessageType struct {
 	lib *Library
 }
@@ -48,27 +48,27 @@ func (t NWConnectionGroupMessageType) AdoptSwiftValue(owned *swiftgo.Value) (*NW
 //
 // # Inspecting Received Messages
 //
-// - remoteEndpoint
-// - localEndpoint
-// - path
+//   - remoteEndpoint
+//   - localEndpoint
+//   - path
 //
 // # Replying to Received Messages
 //
-// - reply(content:message:)
-// - extractConnection()
+//   - reply(content:message:)
+//   - extractConnection()
 //
 // # Sending Messages
 //
-// - default
-// - init(identifier:expiration:priority:isFinal:antecedent:metadata:)
+//   - default
+//   - init(identifier:expiration:priority:isFinal:antecedent:metadata:)
 //
 // # Initializers
 //
-// - init(nw:)
+//   - init(nw:)
 //
 // # Instance Methods
 //
-// - metadata(definition:)
+//   - metadata(definition:)
 //
 // Introduced in macOS 11.0.
 //

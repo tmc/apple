@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarRecurrenceRuleEndType provides static members and constructors for Swift Foundation.Calendar.RecurrenceRule.End.
+// CalendarRecurrenceRuleEndType exposes static Swift Foundation.Calendar.RecurrenceRule.End members on a specific [Library].
 type CalendarRecurrenceRuleEndType struct {
 	lib *Library
 }
@@ -51,17 +51,17 @@ func (t CalendarRecurrenceRuleEndType) AdoptSwiftValue(owned *swiftgo.Value) (*C
 //
 // # Instance Properties
 //
-// - date
-// - occurrences
+//   - date
+//   - occurrences
 //
 // # Type Properties
 //
-// - never
+//   - never
 //
 // # Type Methods
 //
-// - afterDate(_:)
-// - afterOccurrences(_:)
+//   - afterDate(_:)
+//   - afterOccurrences(_:)
 //
 // Introduced in macOS 15.0.
 //
@@ -117,7 +117,7 @@ var planCalendarRecurrenceRuleEndTypeAfterOccurrences = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - count — How many times to repeat the event, including the first occurrence. count must be greater than 0
+//   - count: How many times to repeat the event, including the first occurrence. count must be greater than 0
 //
 // Introduced in macOS 15.0.
 //
@@ -143,7 +143,7 @@ func (t CalendarRecurrenceRuleEndType) AfterOccurrences(count int) (*CalendarRec
 //
 // # Swift parameters
 //
-// - count — How many times to repeat the event, including the first occurrence. count must be greater than 0
+//   - count: How many times to repeat the event, including the first occurrence. count must be greater than 0
 //
 // Introduced in macOS 15.0.
 //
@@ -166,7 +166,7 @@ var planCalendarRecurrenceRuleEndTypeAfterDate = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date on which the event may last occur. No further occurrences will be found after that
+//   - date: The date on which the event may last occur. No further occurrences will be found after that
 //
 // Introduced in macOS 15.0.
 //
@@ -192,7 +192,7 @@ func (t CalendarRecurrenceRuleEndType) AfterDate(date *Date) (*CalendarRecurrenc
 //
 // # Swift parameters
 //
-// - date — The date on which the event may last occur. No further occurrences will be found after that
+//   - date: The date on which the event may last occur. No further occurrences will be found after that
 //
 // Introduced in macOS 15.0.
 //
@@ -353,6 +353,8 @@ func (t CalendarRecurrenceRuleEndType) Equal(lhs *CalendarRecurrenceRuleEnd, rhs
 }
 
 // CalendarRecurrenceRuleEndEqual calls Swift Calendar.RecurrenceRule.End.==(a:b:).
+//
+// Prefer [CalendarRecurrenceRuleEnd.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func CalendarRecurrenceRuleEndEqual(lhs *CalendarRecurrenceRuleEnd, rhs *CalendarRecurrenceRuleEnd) (bool, error) {
 	return Default().CalendarRecurrenceRuleEnd().Equal(lhs, rhs)

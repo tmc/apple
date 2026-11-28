@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// Curve25519KeyAgreementPrivateKeyType provides static members and constructors for Swift CryptoKit.Curve25519.KeyAgreement.PrivateKey.
+// Curve25519KeyAgreementPrivateKeyType exposes static Swift CryptoKit.Curve25519.KeyAgreement.PrivateKey members on a specific [Library].
 type Curve25519KeyAgreementPrivateKeyType struct {
 	lib *Library
 }
@@ -164,7 +164,6 @@ func (t Curve25519KeyAgreementPrivateKeyType) NewRawRepresentation[D ContiguousB
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

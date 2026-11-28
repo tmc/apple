@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolUDPType provides static members and constructors for Swift Network.NWProtocolUDP.
+// NWProtocolUDPType exposes static Swift Network.NWProtocolUDP members on a specific [Library].
 type NWProtocolUDPType struct {
 	lib *Library
 }
@@ -47,12 +47,12 @@ func (t NWProtocolUDPType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocolUDP
 //
 // # Creating UDP Connections
 //
-// - NWProtocolUDP.Options
-// - definition
+//   - NWProtocolUDP.Options
+//   - definition
 //
 // # Sending UDP Messages
 //
-// - NWProtocolUDP.Metadata
+//   - NWProtocolUDP.Metadata
 //
 // Introduced in macOS 10.14.
 //

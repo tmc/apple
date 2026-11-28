@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLFormatStyleHostDisplayOptionType provides static members and constructors for Swift Foundation.URL.FormatStyle.HostDisplayOption.
+// URLFormatStyleHostDisplayOptionType exposes static Swift Foundation.URL.FormatStyle.HostDisplayOption members on a specific [Library].
 type URLFormatStyleHostDisplayOptionType struct {
 	lib *Library
 }
@@ -49,14 +49,14 @@ func (t URLFormatStyleHostDisplayOptionType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Display options
 //
-// - always
-// - never
-// - omitIfHTTPFamily
-// - displayWhen(_:matches:)
-// - omitWhen(_:matches:)
-// - omitSpecificSubdomains(_:includeMultiLevelSubdomains:)
-// - omitSpecificSubdomains(_:includeMultiLevelSubdomains:when:matches:)
-// - URL.FormatStyle.Component
+//   - always
+//   - never
+//   - omitIfHTTPFamily
+//   - displayWhen(_:matches:)
+//   - omitWhen(_:matches:)
+//   - omitSpecificSubdomains(_:includeMultiLevelSubdomains:)
+//   - omitSpecificSubdomains(_:includeMultiLevelSubdomains:when:matches:)
+//   - URL.FormatStyle.Component
 //
 // Introduced in macOS 13.0.
 //
@@ -195,8 +195,8 @@ var planURLFormatStyleHostDisplayOptionTypeDisplayWhen = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set allows the format style to display the component.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set allows the format style to display the component.
 //
 // # Return value
 //
@@ -257,8 +257,8 @@ func (t URLFormatStyleHostDisplayOptionType) DisplayWhen(component URLFormatStyl
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set allows the format style to display the component.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set allows the format style to display the component.
 //
 // # Return value
 //
@@ -284,8 +284,8 @@ var planURLFormatStyleHostDisplayOptionTypeOmitWhen = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -346,8 +346,8 @@ func (t URLFormatStyleHostDisplayOptionType) OmitWhen(component URLFormatStyleCo
 //
 // # Swift parameters
 //
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -406,8 +406,8 @@ var planURLFormatStyleHostDisplayOptionTypeOmitSpecificSubdomainsIncludeMultiLev
 //
 // # Swift parameters
 //
-// - subdomainsToOmit — A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
-// - omitMultiLevelSubdomains — A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
+//   - subdomainsToOmit: A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
+//   - omitMultiLevelSubdomains: A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
 //
 // # Return value
 //
@@ -451,8 +451,8 @@ func (t URLFormatStyleHostDisplayOptionType) OmitSpecificSubdomainsIncludeMultiL
 //
 // # Swift parameters
 //
-// - subdomainsToOmit — A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
-// - omitMultiLevelSubdomains — A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
+//   - subdomainsToOmit: A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
+//   - omitMultiLevelSubdomains: A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
 //
 // # Return value
 //
@@ -478,10 +478,10 @@ var planURLFormatStyleHostDisplayOptionTypeOmitSpecificSubdomainsIncludeMultiLev
 //
 // # Swift parameters
 //
-// - subdomainsToOmit — A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
-// - omitMultiLevelSubdomains — A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - subdomainsToOmit: A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
+//   - omitMultiLevelSubdomains: A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -553,10 +553,10 @@ func (t URLFormatStyleHostDisplayOptionType) OmitSpecificSubdomainsIncludeMultiL
 //
 // # Swift parameters
 //
-// - subdomainsToOmit — A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
-// - omitMultiLevelSubdomains — A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
-// - component — A component to compare. This may or may not be the host component itself.
-// - requirements — A set of string values to match against. Matching any member of the set informs the format style to omit the component.
+//   - subdomainsToOmit: A set of subdomains to omit, such as [”www”, “mobile”, “m”]. Matching any member of this set omits the host from the formatted output.
+//   - omitMultiLevelSubdomains: A Boolean value to manage display of multi-level subdomains. If true, format style omits additional subdomains if there are more than two in addition to the top-level domain (TLD). For example, when this value is true, api.code.developer.example.com becomes developer.example.com, because the TLD is “com”. By comparison, api.code.developer.example.com.cn has a TLD of “com.cn”, so it becomes developer.example.com.cn.
+//   - component: A component to compare. This may or may not be the host component itself.
+//   - requirements: A set of string values to match against. Matching any member of the set informs the format style to omit the component.
 //
 // # Return value
 //
@@ -612,6 +612,8 @@ func (t URLFormatStyleHostDisplayOptionType) Equal(lhs *URLFormatStyleHostDispla
 }
 
 // URLFormatStyleHostDisplayOptionEqual calls Swift URL.FormatStyle.HostDisplayOption.==(a:b:).
+//
+// Prefer [URLFormatStyleHostDisplayOption.Equal] when comparing an existing value.
 func URLFormatStyleHostDisplayOptionEqual(lhs *URLFormatStyleHostDisplayOption, rhs *URLFormatStyleHostDisplayOption) (bool, error) {
 	return Default().URLFormatStyleHostDisplayOption().Equal(lhs, rhs)
 }

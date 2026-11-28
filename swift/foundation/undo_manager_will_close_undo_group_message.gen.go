@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UndoManagerWillCloseUndoGroupMessageType provides static members and constructors for Swift Foundation.UndoManager.WillCloseUndoGroupMessage.
+// UndoManagerWillCloseUndoGroupMessageType exposes static Swift Foundation.UndoManager.WillCloseUndoGroupMessage members on a specific [Library].
 type UndoManagerWillCloseUndoGroupMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t UndoManagerWillCloseUndoGroupMessageType) AdoptSwiftValue(owned *swiftgo
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleType provides static members and constructors for Swift Foundation.Locale.
+// LocaleType exposes static Swift Foundation.Locale members on a specific [Library].
 type LocaleType struct {
 	lib *Library
 }
@@ -66,143 +66,143 @@ func (t LocaleType) AdoptSwiftValue(owned *swiftgo.Value) (*Locale, error) {
 //
 // # Creating a locale by identifier
 //
-// - init(identifier:)
+//   - init(identifier:)
 //
 // # Creating a locale by components
 //
-// - init(components:)
-// - Locale.Components
-// - init(languageCode:script:languageRegion:)
-// - init(languageComponents:)
-// - Locale.Language.Components
+//   - init(components:)
+//   - Locale.Components
+//   - init(languageCode:script:languageRegion:)
+//   - init(languageComponents:)
+//   - Locale.Language.Components
 //
 // # Getting the user’s locale
 //
-// - autoupdatingCurrent
-// - current
+//   - autoupdatingCurrent
+//   - current
 //
 // # Getting known identifiers and codes
 //
-// - availableIdentifiers
-// - isoRegionCodes
-// - isoLanguageCodes
-// - isoCurrencyCodes
-// - commonISOCurrencyCodes
+//   - availableIdentifiers
+//   - isoRegionCodes
+//   - isoLanguageCodes
+//   - isoCurrencyCodes
+//   - commonISOCurrencyCodes
 //
 // # Converting between identifiers
 //
-// - canonicalIdentifier(from:)
-// - components(fromIdentifier:)
-// - identifier(fromComponents:)
-// - identifier(_:from:)
-// - Locale.IdentifierType
-// - canonicalLanguageIdentifier(from:)
-// - identifier(fromWindowsLocaleCode:)
-// - windowsLocaleCode(fromIdentifier:)
+//   - canonicalIdentifier(from:)
+//   - components(fromIdentifier:)
+//   - identifier(fromComponents:)
+//   - identifier(_:from:)
+//   - Locale.IdentifierType
+//   - canonicalLanguageIdentifier(from:)
+//   - identifier(fromWindowsLocaleCode:)
+//   - windowsLocaleCode(fromIdentifier:)
 //
 // # Getting locale components
 //
-// - Locale.Components
+//   - Locale.Components
 //
 // # Getting language components
 //
-// - language
-// - Locale.Language
+//   - language
+//   - Locale.Language
 //
 // # Getting date and time components
 //
-// - firstDayOfWeek
-// - Locale.Weekday
-// - hourCycle
-// - Locale.HourCycle
-// - timeZone
+//   - firstDayOfWeek
+//   - Locale.Weekday
+//   - hourCycle
+//   - Locale.HourCycle
+//   - timeZone
 //
 // # Getting measurement and counting components
 //
-// - currency
-// - Locale.Currency
-// - measurementSystem
-// - Locale.MeasurementSystem
-// - numberingSystem
-// - availableNumberingSystems
-// - Locale.NumberingSystem
+//   - currency
+//   - Locale.Currency
+//   - measurementSystem
+//   - Locale.MeasurementSystem
+//   - numberingSystem
+//   - availableNumberingSystems
+//   - Locale.NumberingSystem
 //
 // # Getting region components
 //
-// - region
-// - Locale.Region
-// - subdivision
-// - Locale.Subdivision
-// - variant
-// - Locale.Variant
+//   - region
+//   - Locale.Region
+//   - subdivision
+//   - Locale.Subdivision
+//   - variant
+//   - Locale.Variant
 //
 // # Getting ordering components
 //
-// - collation
-// - Locale.Collation
+//   - collation
+//   - Locale.Collation
 //
 // # Getting information about a locale
 //
-// - identifier
-// - identifier(_:)
-// - Locale.IdentifierType
-// - calendar
-// - regionCode
-// - languageCode
-// - scriptCode
-// - variantCode
-// - exemplarCharacterSet
-// - collationIdentifier
-// - collatorIdentifier
-// - usesMetricSystem
-// - decimalSeparator
-// - groupingSeparator
-// - currencyCode
-// - currencySymbol
-// - quotationBeginDelimiter
-// - quotationEndDelimiter
-// - alternateQuotationBeginDelimiter
-// - alternateQuotationEndDelimiter
+//   - identifier
+//   - identifier(_:)
+//   - Locale.IdentifierType
+//   - calendar
+//   - regionCode
+//   - languageCode
+//   - scriptCode
+//   - variantCode
+//   - exemplarCharacterSet
+//   - collationIdentifier
+//   - collatorIdentifier
+//   - usesMetricSystem
+//   - decimalSeparator
+//   - groupingSeparator
+//   - currencyCode
+//   - currencySymbol
+//   - quotationBeginDelimiter
+//   - quotationEndDelimiter
+//   - alternateQuotationBeginDelimiter
+//   - alternateQuotationEndDelimiter
 //
 // # Getting display information about a locale
 //
-// - localizedString(for:)
-// - localizedString(forCollationIdentifier:)
-// - localizedString(forCollatorIdentifier:)
-// - localizedString(forCurrencyCode:)
-// - localizedString(forIdentifier:)
-// - localizedString(forLanguageCode:)
-// - localizedString(forRegionCode:)
-// - localizedString(forScriptCode:)
-// - localizedString(forVariantCode:)
+//   - localizedString(for:)
+//   - localizedString(forCollationIdentifier:)
+//   - localizedString(forCollatorIdentifier:)
+//   - localizedString(forCurrencyCode:)
+//   - localizedString(forIdentifier:)
+//   - localizedString(forLanguageCode:)
+//   - localizedString(forRegionCode:)
+//   - localizedString(forScriptCode:)
+//   - localizedString(forVariantCode:)
 //
 // # Getting the user’s preferred languages
 //
-// - preferredLanguages
+//   - preferredLanguages
 //
 // # Getting line and character direction for a language
 //
-// - characterDirection(forLanguage:)
-// - lineDirection(forLanguage:)
-// - Locale.LanguageDirection
-// - NSLocale.LanguageDirection
+//   - characterDirection(forLanguage:)
+//   - lineDirection(forLanguage:)
+//   - Locale.LanguageDirection
+//   - NSLocale.LanguageDirection
 //
 // # Working with notification messages
 //
-// - Locale.CurrentLocaleDidChangeMessage
+//   - Locale.CurrentLocaleDidChangeMessage
 //
 // # Using reference types
 //
-// - NSLocale
+//   - NSLocale
 //
 // # Structures
 //
-// - Locale.LanguageCode
-// - Locale.Script
+//   - Locale.LanguageCode
+//   - Locale.Script
 //
 // # Type Properties
 //
-// - preferredLocales
+//   - preferredLocales
 //
 // Introduced in macOS 10.10.
 //
@@ -254,11 +254,11 @@ var planLocaleTypeAutoupdatingCurrent = swiftcall.Plan{Symbol: "$s10Foundation6L
 //
 // This value represents the locale currently used by the app, based on the following:
 //
-// - The current system locale.
+//   - The current system locale.
 //
-// - Any app-specific locale choice made in the Settings app.
+//   - Any app-specific locale choice made in the Settings app.
 //
-// - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
+//   - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
 //
 // Use this property when you want a locale that always reflects the latest configuration settings. When the person using the app changes settings, reading properties from a locale instance obtained from this property provides the latest values. If you need to rely on a locale that does not change, use the locale given by the current property instead.
 //
@@ -289,11 +289,11 @@ func (t LocaleType) AutoupdatingCurrent() *Locale {
 //
 // This value represents the locale currently used by the app, based on the following:
 //
-// - The current system locale.
+//   - The current system locale.
 //
-// - Any app-specific locale choice made in the Settings app.
+//   - Any app-specific locale choice made in the Settings app.
 //
-// - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
+//   - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
 //
 // Use this property when you want a locale that always reflects the latest configuration settings. When the person using the app changes settings, reading properties from a locale instance obtained from this property provides the latest values. If you need to rely on a locale that does not change, use the locale given by the current property instead.
 //
@@ -319,11 +319,11 @@ var planLocaleTypeCurrent = swiftcall.Plan{Symbol: "$s10Foundation6LocaleV7curre
 //
 // This value represents the locale currently used by the app, based on the following:
 //
-// - The current system locale.
+//   - The current system locale.
 //
-// - Any app-specific locale choice made in the Settings app.
+//   - Any app-specific locale choice made in the Settings app.
 //
-// - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
+//   - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
 //
 // Use this property when you need to rely on a consistent locale. A locale instance obtained this way does not change even when the person using the device changes language or region settings. If you want a locale instance that always reflects the current configuration, use the one provided by the autoupdatingCurrent property instead.
 //
@@ -350,11 +350,11 @@ func (t LocaleType) Current() *Locale {
 //
 // This value represents the locale currently used by the app, based on the following:
 //
-// - The current system locale.
+//   - The current system locale.
 //
-// - Any app-specific locale choice made in the Settings app.
+//   - Any app-specific locale choice made in the Settings app.
 //
-// - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
+//   - The availability of the preferred locale in the app. For example, if the person using an app has set their device to use a Spanish-language locale, but the app only supports English, this value returns an English locale.
 //
 // Use this property when you need to rely on a consistent locale. A locale instance obtained this way does not change even when the person using the device changes language or region settings. If you want a locale instance that always reflects the current configuration, use the one provided by the autoupdatingCurrent property instead.
 //
@@ -380,7 +380,7 @@ var planLocaleTypeNewIdentifier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A BCP-47 language identifier such as en_US or en-u-nu-thai-ca-buddhist, or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
+//   - identifier: A BCP-47 language identifier such as en_US or en-u-nu-thai-ca-buddhist, or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
 //
 // Introduced in macOS 10.10.
 //
@@ -415,7 +415,6 @@ func (t LocaleType) swiftgenCallNewIdentifier(identifier string) (*Locale, error
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -431,7 +430,7 @@ func (t LocaleType) swiftgenCallNewIdentifier(identifier string) (*Locale, error
 //
 // # Swift parameters
 //
-// - identifier — A BCP-47 language identifier such as en_US or en-u-nu-thai-ca-buddhist, or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
+//   - identifier: A BCP-47 language identifier such as en_US or en-u-nu-thai-ca-buddhist, or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
 //
 // Introduced in macOS 10.10.
 //
@@ -457,7 +456,7 @@ var planLocaleTypeNewComponents = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - components — A Locale.Components instance that provides the components to create a customized locale.
+//   - components: A Locale.Components instance that provides the components to create a customized locale.
 //
 // Introduced in macOS 13.0.
 //
@@ -516,7 +515,7 @@ var planLocaleTypeNewLanguageComponents = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - languageComponents — A Locale.Language.Components instance that provides language components that identify a locale.
+//   - languageComponents: A Locale.Language.Components instance that provides language components that identify a locale.
 //
 // Introduced in macOS 13.0.
 //
@@ -575,9 +574,9 @@ var planLocaleTypeNewLanguageCodeScriptLanguageRegion = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -674,7 +673,6 @@ func (t LocaleType) swiftgenCallNewLanguageCodeScriptLanguageRegion(languageCode
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -690,9 +688,9 @@ func (t LocaleType) swiftgenCallNewLanguageCodeScriptLanguageRegion(languageCode
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -701,22 +699,15 @@ func NewLocaleLanguageCodeScriptLanguageRegion(languageCode *LocaleLanguageCode,
 	return Default().Locale().NewLanguageCodeScriptLanguageRegion(languageCode, script, languageRegion)
 }
 
-// Locale.init(languageCode:script:languageRegion:) with defaults
-var planLocaleTypeNew = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12languageCode6script0C6RegionA2C08LanguageD0VSg_AC6ScriptVSgAC0F0VSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift Locale.init(languageCode:script:languageRegion:) with defaults.
 //
 // Creates a locale with the specified language code, script, and region identifier.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -728,7 +719,7 @@ func (t LocaleType) New() *Locale {
 }
 
 func (t LocaleType) swiftgenCallNew() (*Locale, error) {
-	bp, err := t.lib.bind(planLocaleTypeNew)
+	bp, err := t.lib.bind(planLocaleTypeNewLanguageCodeScriptLanguageRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -792,7 +783,6 @@ func (t LocaleType) swiftgenCallNew() (*Locale, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -808,9 +798,9 @@ func (t LocaleType) swiftgenCallNew() (*Locale, error) {
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -819,22 +809,15 @@ func NewLocale() *Locale {
 	return Default().Locale().New()
 }
 
-// Locale.init(languageCode:script:languageRegion:) with trailing default
-var planLocaleTypeNewLanguageCodeScript = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12languageCode6script0C6RegionA2C08LanguageD0VSg_AC6ScriptVSgAC0F0VSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewLanguageCodeScript calls Swift Locale.init(languageCode:script:languageRegion:) with trailing default.
 //
 // Creates a locale with the specified language code, script, and region identifier.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -846,7 +829,7 @@ func (t LocaleType) NewLanguageCodeScript(languageCode *LocaleLanguageCode, scri
 }
 
 func (t LocaleType) swiftgenCallNewLanguageCodeScript(languageCode *LocaleLanguageCode, script *LocaleScript) (*Locale, error) {
-	bp, err := t.lib.bind(planLocaleTypeNewLanguageCodeScript)
+	bp, err := t.lib.bind(planLocaleTypeNewLanguageCodeScriptLanguageRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -924,7 +907,6 @@ func (t LocaleType) swiftgenCallNewLanguageCodeScript(languageCode *LocaleLangua
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -940,9 +922,9 @@ func (t LocaleType) swiftgenCallNewLanguageCodeScript(languageCode *LocaleLangua
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -1933,7 +1915,7 @@ var planLocaleIdentifierLocaleIdentifierType = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - type — The standard locale identifier format to use for the returned string.
+//   - type: The standard locale identifier format to use for the returned string.
 //
 // # Return value
 //
@@ -2513,6 +2495,8 @@ func (t LocaleType) Equal(lhs *Locale, rhs *Locale) (bool, error) {
 }
 
 // LocaleEqual calls Swift Locale.==(lhs:rhs:).
+//
+// Prefer [Locale.Equal] when comparing an existing value.
 func LocaleEqual(lhs *Locale, rhs *Locale) (bool, error) {
 	return Default().Locale().Equal(lhs, rhs)
 }
@@ -2677,8 +2661,8 @@ var planLocaleTypeIdentifierFrom = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - type — The identifier type used by string, such as Locale.IdentifierType.icu or Locale.IdentifierType.bcp47.
-// - string — An identifier string that complies with the standard indicated by type.
+//   - type: The identifier type used by string, such as Locale.IdentifierType.icu or Locale.IdentifierType.bcp47.
+//   - string: An identifier string that complies with the standard indicated by type.
 //
 // # Return value
 //
@@ -2731,8 +2715,8 @@ func (t LocaleType) IdentifierFrom(typeArg LocaleIdentifierType, stringArg strin
 //
 // # Swift parameters
 //
-// - type — The identifier type used by string, such as Locale.IdentifierType.icu or Locale.IdentifierType.bcp47.
-// - string — An identifier string that complies with the standard indicated by type.
+//   - type: The identifier type used by string, such as Locale.IdentifierType.icu or Locale.IdentifierType.bcp47.
+//   - string: An identifier string that complies with the standard indicated by type.
 //
 // # Return value
 //

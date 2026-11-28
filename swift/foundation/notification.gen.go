@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationType provides static members and constructors for Swift Foundation.Notification.
+// NotificationType exposes static Swift Foundation.Notification members on a specific [Library].
 type NotificationType struct {
 	lib *Library
 }
@@ -48,23 +48,23 @@ func (t NotificationType) AdoptSwiftValue(owned *swiftgo.Value) (*Notification, 
 //
 // # Creating a Notification
 //
-// - init(name:object:userInfo:)
-// - Notification.Name
-// - NSNotification.Name
+//   - init(name:object:userInfo:)
+//   - Notification.Name
+//   - NSNotification.Name
 //
 // # Getting Notification Information
 //
-// - name
-// - object
-// - userInfo
+//   - name
+//   - object
+//   - userInfo
 //
 // # Using Reference Types
 //
-// - NSNotification
+//   - NSNotification
 //
 // # Operators
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 10.10.
 //
@@ -250,6 +250,8 @@ func (t NotificationType) Equal(lhs *Notification, rhs *Notification) (bool, err
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/notification/==%28_:_:%29 for the Swift documentation.
+//
+// Prefer [Notification.Equal] when comparing an existing value.
 func NotificationEqual(lhs *Notification, rhs *Notification) (bool, error) {
 	return Default().Notification().Equal(lhs, rhs)
 }

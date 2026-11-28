@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWProtocolQUICOptionsType provides static members and constructors for Swift Network.NWProtocolQUIC.Options.
+// NWProtocolQUICOptionsType exposes static Swift Network.NWProtocolQUIC.Options members on a specific [Library].
 type NWProtocolQUICOptionsType struct {
 	lib *Library
 }
@@ -50,25 +50,25 @@ func (t NWProtocolQUICOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPro
 //
 // # Customizing Connection Options
 //
-// - init(alpn:)
-// - init()
-// - alpn
-// - idleTimeout
-// - initialMaxData
-// - initialMaxStreamDataBidirectionalLocal
-// - initialMaxStreamDataBidirectionalRemote
-// - initialMaxStreamDataUnidirectional
-// - initialMaxStreamsBidirectional
-// - initialMaxStreamsUnidirectional
-// - maxDatagramFrameSize
-// - maxUDPPayloadSize
-// - securityProtocolOptions
+//   - init(alpn:)
+//   - init()
+//   - alpn
+//   - idleTimeout
+//   - initialMaxData
+//   - initialMaxStreamDataBidirectionalLocal
+//   - initialMaxStreamDataBidirectionalRemote
+//   - initialMaxStreamDataUnidirectional
+//   - initialMaxStreamsBidirectional
+//   - initialMaxStreamsUnidirectional
+//   - maxDatagramFrameSize
+//   - maxUDPPayloadSize
+//   - securityProtocolOptions
 //
 // # Customizing Stream Options
 //
-// - direction
-// - NWProtocolQUIC.Options.Direction
-// - isDatagram
+//   - direction
+//   - NWProtocolQUIC.Options.Direction
+//   - isDatagram
 //
 // Introduced in macOS 12.0.
 //
@@ -183,7 +183,7 @@ var planNWProtocolQUICOptionsTypeNewAlpn = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - alpn — A set of supported Application-Layer Protocol Negotiation values.
+//   - alpn: A set of supported Application-Layer Protocol Negotiation values.
 //
 // Introduced in macOS 12.0.
 //
@@ -243,7 +243,6 @@ func (t NWProtocolQUICOptionsType) swiftgenCallNewAlpn(alpn []string) (*NWProtoc
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -269,7 +268,7 @@ func (t NWProtocolQUICOptionsType) swiftgenCallNewAlpn(alpn []string) (*NWProtoc
 //
 // # Swift parameters
 //
-// - alpn — A set of supported Application-Layer Protocol Negotiation values.
+//   - alpn: A set of supported Application-Layer Protocol Negotiation values.
 //
 // Introduced in macOS 12.0.
 //
@@ -338,7 +337,6 @@ func (v *NWProtocolQUICOptions) SetAlpn(newValue []string) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -438,7 +436,6 @@ func (v *NWProtocolQUICOptions) SetDirection(newValue NWProtocolQUICOptionsDirec
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

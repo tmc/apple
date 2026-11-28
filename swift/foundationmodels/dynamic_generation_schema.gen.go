@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DynamicGenerationSchemaType provides static members and constructors for Swift FoundationModels.DynamicGenerationSchema.
+// DynamicGenerationSchemaType exposes static Swift FoundationModels.DynamicGenerationSchema members on a specific [Library].
 type DynamicGenerationSchemaType struct {
 	lib *Library
 }
@@ -51,17 +51,17 @@ func (t DynamicGenerationSchemaType) AdoptSwiftValue(owned *swiftgo.Value) (*Dyn
 //
 // # Creating a dynamic schema
 //
-// - init(arrayOf:minimumElements:maximumElements:)
-// - init(name:description:anyOf:)
-// - init(name:description:properties:)
-// - init(name:description:representNilExplicitlyInGeneratedContent:properties:)
-// - init(referenceTo:)
-// - init(type:guides:)
-// - DynamicGenerationSchema.Property
+//   - init(arrayOf:minimumElements:maximumElements:)
+//   - init(name:description:anyOf:)
+//   - init(name:description:properties:)
+//   - init(name:description:representNilExplicitlyInGeneratedContent:properties:)
+//   - init(referenceTo:)
+//   - init(type:guides:)
+//   - DynamicGenerationSchema.Property
 //
 // # Creating a null schema
 //
-// - null
+//   - null
 //
 // Introduced in macOS 26.0.
 //
@@ -117,9 +117,9 @@ var planDynamicGenerationSchemaTypeNewNameDescriptionProperties = swiftcall.Plan
 //
 // # Swift parameters
 //
-// - name — A name this dynamic schema can be referenced by.
-// - description — A natural language description of this schema.
-// - properties — The properties to associated with this schema.
+//   - name: A name this dynamic schema can be referenced by.
+//   - description: A natural language description of this schema.
+//   - properties: The properties to associated with this schema.
 //
 // Introduced in macOS 26.0.
 //
@@ -209,7 +209,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionProperties(na
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -225,9 +224,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionProperties(na
 //
 // # Swift parameters
 //
-// - name — A name this dynamic schema can be referenced by.
-// - description — A natural language description of this schema.
-// - properties — The properties to associated with this schema.
+//   - name: A name this dynamic schema can be referenced by.
+//   - description: A natural language description of this schema.
+//   - properties: The properties to associated with this schema.
 //
 // Introduced in macOS 26.0.
 //
@@ -236,22 +235,15 @@ func NewDynamicGenerationSchemaNameDescriptionProperties(name string, descriptio
 	return Default().DynamicGenerationSchema().NewNameDescriptionProperties(name, description, properties)
 }
 
-// DynamicGenerationSchema.init(name:description:properties:) with defaults
-var planDynamicGenerationSchemaTypeNewNameProperties = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV4name11description10propertiesACSS_SSSgSayAC8PropertyVGtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNameProperties calls Swift DynamicGenerationSchema.init(name:description:properties:) with defaults.
 //
 // Creates an object schema.
 //
 // # Swift parameters
 //
-// - name — A name this dynamic schema can be referenced by.
-// - description — A natural language description of this schema.
-// - properties — The properties to associated with this schema.
+//   - name: A name this dynamic schema can be referenced by.
+//   - description: A natural language description of this schema.
+//   - properties: The properties to associated with this schema.
 //
 // Introduced in macOS 26.0.
 //
@@ -264,7 +256,7 @@ func (t DynamicGenerationSchemaType) NewNameProperties(name string, properties [
 
 func (t DynamicGenerationSchemaType) swiftgenCallNewNameProperties(name string, properties []*DynamicGenerationSchemaProperty) (*DynamicGenerationSchema, error) {
 	var _swiftDefault1 *string = nil
-	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameProperties)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameDescriptionProperties)
 	if err != nil {
 		return nil, err
 	}
@@ -342,7 +334,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameProperties(name string, 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -358,9 +349,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameProperties(name string, 
 //
 // # Swift parameters
 //
-// - name — A name this dynamic schema can be referenced by.
-// - description — A natural language description of this schema.
-// - properties — The properties to associated with this schema.
+//   - name: A name this dynamic schema can be referenced by.
+//   - description: A natural language description of this schema.
+//   - properties: The properties to associated with this schema.
 //
 // Introduced in macOS 26.0.
 //
@@ -382,9 +373,9 @@ var planDynamicGenerationSchemaTypeNewNameDescriptionAnyOf = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenecd by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenecd by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -474,7 +465,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionAnyOf(name st
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -490,9 +480,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionAnyOf(name st
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenecd by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenecd by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -501,22 +491,15 @@ func NewDynamicGenerationSchemaNameDescriptionAnyOf(name string, description *st
 	return Default().DynamicGenerationSchema().NewNameDescriptionAnyOf(name, description, choices)
 }
 
-// DynamicGenerationSchema.init(name:description:anyOf:) with defaults
-var planDynamicGenerationSchemaTypeNewNameAnyOf = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV4name11description5anyOfACSS_SSSgSayACGtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNameAnyOf calls Swift DynamicGenerationSchema.init(name:description:anyOf:) with defaults.
 //
 // Creates an any-of schema.
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenecd by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenecd by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -529,7 +512,7 @@ func (t DynamicGenerationSchemaType) NewNameAnyOf(name string, choices []*Dynami
 
 func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOf(name string, choices []*DynamicGenerationSchema) (*DynamicGenerationSchema, error) {
 	var _swiftDefault1 *string = nil
-	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameAnyOf)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameDescriptionAnyOf)
 	if err != nil {
 		return nil, err
 	}
@@ -607,7 +590,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOf(name string, choic
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -623,9 +605,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOf(name string, choic
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenecd by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenecd by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -647,9 +629,9 @@ var planDynamicGenerationSchemaTypeNewNameDescriptionAnyOfStringOptionalStringAr
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenced by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenced by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -729,7 +711,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionAnyOfStringOp
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -745,9 +726,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameDescriptionAnyOfStringOp
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenced by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenced by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -756,22 +737,15 @@ func NewDynamicGenerationSchemaNameDescriptionAnyOfStringOptionalStringArray(nam
 	return Default().DynamicGenerationSchema().NewNameDescriptionAnyOfStringOptionalStringArray(name, description, choices)
 }
 
-// DynamicGenerationSchema.init(name:description:anyOf:) with defaults
-var planDynamicGenerationSchemaTypeNewNameAnyOfStringOptionalStringArray = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV4name11description5anyOfACSS_SSSgSaySSGtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNameAnyOfStringOptionalStringArray calls Swift DynamicGenerationSchema.init(name:description:anyOf:) with defaults.
 //
 // Creates an enum schema.
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenced by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenced by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -784,7 +758,7 @@ func (t DynamicGenerationSchemaType) NewNameAnyOfStringOptionalStringArray(name 
 
 func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOfStringOptionalStringArray(name string, choices []string) (*DynamicGenerationSchema, error) {
 	var _swiftDefault1 *string = nil
-	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameAnyOfStringOptionalStringArray)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewNameDescriptionAnyOfStringOptionalStringArray)
 	if err != nil {
 		return nil, err
 	}
@@ -852,7 +826,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOfStringOptionalStrin
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -868,9 +841,9 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewNameAnyOfStringOptionalStrin
 //
 // # Swift parameters
 //
-// - name — A name this schema can be referenced by.
-// - description — A natural language description of this DynamicGenerationSchema.
-// - choices — An array of schemas this one will be a union of.
+//   - name: A name this schema can be referenced by.
+//   - description: A natural language description of this DynamicGenerationSchema.
+//   - choices: An array of schemas this one will be a union of.
 //
 // Introduced in macOS 26.0.
 //
@@ -937,7 +910,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewArrayOfMinimumElementsMaximu
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -958,13 +930,6 @@ func NewDynamicGenerationSchemaArrayOfMinimumElementsMaximumElements(itemSchema 
 	return Default().DynamicGenerationSchema().NewArrayOfMinimumElementsMaximumElements(itemSchema, minimumElements, maximumElements)
 }
 
-// DynamicGenerationSchema.init(arrayOf:minimumElements:maximumElements:) with defaults
-var planDynamicGenerationSchemaTypeNewArrayOf = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV7arrayOf15minimumElements07maximumI0A2C_SiSgAGtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewArrayOf calls Swift DynamicGenerationSchema.init(arrayOf:minimumElements:maximumElements:) with defaults.
 //
 // Creates an array schema.
@@ -981,7 +946,7 @@ func (t DynamicGenerationSchemaType) NewArrayOf(itemSchema *DynamicGenerationSch
 func (t DynamicGenerationSchemaType) swiftgenCallNewArrayOf(itemSchema *DynamicGenerationSchema) (*DynamicGenerationSchema, error) {
 	var _swiftDefault1 *int = nil
 	var _swiftDefault2 *int = nil
-	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewArrayOf)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewArrayOfMinimumElementsMaximumElements)
 	if err != nil {
 		return nil, err
 	}
@@ -1018,7 +983,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewArrayOf(itemSchema *DynamicG
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1039,13 +1003,6 @@ func NewDynamicGenerationSchemaArrayOf(itemSchema *DynamicGenerationSchema) *Dyn
 	return Default().DynamicGenerationSchema().NewArrayOf(itemSchema)
 }
 
-// DynamicGenerationSchema.init(arrayOf:minimumElements:maximumElements:) with trailing default
-var planDynamicGenerationSchemaTypeNewArrayOfMinimumElements = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV7arrayOf15minimumElements07maximumI0A2C_SiSgAGtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewArrayOfMinimumElements calls Swift DynamicGenerationSchema.init(arrayOf:minimumElements:maximumElements:) with trailing default.
 //
 // Creates an array schema.
@@ -1061,7 +1018,7 @@ func (t DynamicGenerationSchemaType) NewArrayOfMinimumElements(itemSchema *Dynam
 
 func (t DynamicGenerationSchemaType) swiftgenCallNewArrayOfMinimumElements(itemSchema *DynamicGenerationSchema, minimumElements *int) (*DynamicGenerationSchema, error) {
 	var _swiftDefault2 *int = nil
-	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewArrayOfMinimumElements)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaTypeNewArrayOfMinimumElementsMaximumElements)
 	if err != nil {
 		return nil, err
 	}
@@ -1098,7 +1055,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewArrayOfMinimumElements(itemS
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1132,7 +1088,7 @@ var planDynamicGenerationSchemaTypeNewReferenceTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name of the DynamicGenerationSchema this is a reference to.
+//   - name: The name of the DynamicGenerationSchema this is a reference to.
 //
 // Introduced in macOS 26.0.
 //
@@ -1167,7 +1123,6 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewReferenceTo(name string) (*D
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1183,7 +1138,7 @@ func (t DynamicGenerationSchemaType) swiftgenCallNewReferenceTo(name string) (*D
 //
 // # Swift parameters
 //
-// - name — The name of the DynamicGenerationSchema this is a reference to.
+//   - name: The name of the DynamicGenerationSchema this is a reference to.
 //
 // Introduced in macOS 26.0.
 //

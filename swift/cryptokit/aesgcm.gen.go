@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AESGCMType provides static members and constructors for Swift CryptoKit.AES.GCM.
+// AESGCMType exposes static Swift CryptoKit.AES.GCM members on a specific [Library].
 type AESGCMType struct {
 	lib *Library
 }

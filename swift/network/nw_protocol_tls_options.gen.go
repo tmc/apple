@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolTLSOptionsType provides static members and constructors for Swift Network.NWProtocolTLS.Options.
+// NWProtocolTLSOptionsType exposes static Swift Network.NWProtocolTLS.Options members on a specific [Library].
 type NWProtocolTLSOptionsType struct {
 	lib *Library
 }
@@ -47,8 +47,8 @@ func (t NWProtocolTLSOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProt
 //
 // # Customizing TLS Connections
 //
-// - init()
-// - securityProtocolOptions
+//   - init()
+//   - securityProtocolOptions
 //
 // Introduced in macOS 10.14.
 //

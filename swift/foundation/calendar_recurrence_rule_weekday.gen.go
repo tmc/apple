@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarRecurrenceRuleWeekdayType provides static members and constructors for Swift Foundation.Calendar.RecurrenceRule.Weekday.
+// CalendarRecurrenceRuleWeekdayType exposes static Swift Foundation.Calendar.RecurrenceRule.Weekday members on a specific [Library].
 type CalendarRecurrenceRuleWeekdayType struct {
 	lib *Library
 }
@@ -49,8 +49,8 @@ func (t CalendarRecurrenceRuleWeekdayType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Enumeration Cases
 //
-// - Calendar.RecurrenceRule.Weekday.every(_:)
-// - Calendar.RecurrenceRule.Weekday.nth(_:_:)
+//   - Calendar.RecurrenceRule.Weekday.every(_:)
+//   - Calendar.RecurrenceRule.Weekday.nth(_:_:)
 //
 // Introduced in macOS 15.0.
 //
@@ -140,6 +140,8 @@ func (t CalendarRecurrenceRuleWeekdayType) Equal(lhs *CalendarRecurrenceRuleWeek
 }
 
 // CalendarRecurrenceRuleWeekdayEqual calls Swift Calendar.RecurrenceRule.Weekday.==(a:b:).
+//
+// Prefer [CalendarRecurrenceRuleWeekday.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func CalendarRecurrenceRuleWeekdayEqual(lhs *CalendarRecurrenceRuleWeekday, rhs *CalendarRecurrenceRuleWeekday) (bool, error) {
 	return Default().CalendarRecurrenceRuleWeekday().Equal(lhs, rhs)

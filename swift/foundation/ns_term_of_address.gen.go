@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSTermOfAddressType provides static members and constructors for Swift Foundation.__NSTermOfAddress.
+// NSTermOfAddressType exposes static Swift Foundation.__NSTermOfAddress members on a specific [Library].
 type NSTermOfAddressType struct {
 	lib *Library
 }

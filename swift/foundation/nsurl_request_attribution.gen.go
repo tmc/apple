@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLRequestAttributionType provides static members and constructors for Swift Foundation.NSURLRequest.Attribution.
+// NSURLRequestAttributionType exposes static Swift Foundation.NSURLRequest.Attribution members on a specific [Library].
 type NSURLRequestAttributionType struct {
 	lib *Library
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSInflectionRuleType provides static members and constructors for Swift Foundation.__NSInflectionRule.
+// NSInflectionRuleType exposes static Swift Foundation.__NSInflectionRule members on a specific [Library].
 type NSInflectionRuleType struct {
 	lib *Library
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLSPeerAuthenticationType provides static members and constructors for Swift Network.TLS.PeerAuthentication.
+// TLSPeerAuthenticationType exposes static Swift Network.TLS.PeerAuthentication members on a specific [Library].
 type TLSPeerAuthenticationType struct {
 	lib *Library
 }
@@ -53,9 +53,9 @@ func (t TLSPeerAuthenticationType) AdoptSwiftValue(owned *swiftgo.Value) (*TLSPe
 //
 // # Enumeration Cases
 //
-// - TLS.PeerAuthentication.none
-// - TLS.PeerAuthentication.optional
-// - TLS.PeerAuthentication.required
+//   - TLS.PeerAuthentication.none
+//   - TLS.PeerAuthentication.optional
+//   - TLS.PeerAuthentication.required
 //
 // Introduced in macOS 26.0.
 //
@@ -145,6 +145,8 @@ func (t TLSPeerAuthenticationType) Equal(lhs *TLSPeerAuthentication, rhs *TLSPee
 }
 
 // TLSPeerAuthenticationEqual calls Swift TLS.PeerAuthentication.==(a:b:).
+//
+// Prefer [TLSPeerAuthentication.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func TLSPeerAuthenticationEqual(lhs *TLSPeerAuthentication, rhs *TLSPeerAuthentication) (bool, error) {
 	return Default().TLSPeerAuthentication().Equal(lhs, rhs)

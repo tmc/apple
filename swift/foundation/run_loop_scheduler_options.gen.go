@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// RunLoopSchedulerOptionsType provides static members and constructors for Swift Foundation.RunLoop.SchedulerOptions.
+// RunLoopSchedulerOptionsType exposes static Swift Foundation.RunLoop.SchedulerOptions members on a specific [Library].
 type RunLoopSchedulerOptionsType struct {
 	lib *Library
 }

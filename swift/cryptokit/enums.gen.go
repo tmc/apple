@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CryptoKitASN1ErrorType provides static members and constructors for Swift CryptoKit.CryptoKitASN1Error.
+// CryptoKitASN1ErrorType exposes static Swift CryptoKit.CryptoKitASN1Error members on a specific [Library].
 type CryptoKitASN1ErrorType struct {
 	lib *Library
 }
@@ -88,7 +88,7 @@ func (l *Library) enumTagCryptoKitASN1Error(e CryptoKitASN1Error) (uint32, error
 	}
 }
 
-// HPKEAEADType provides static members and constructors for Swift CryptoKit.HPKE.AEAD.
+// HPKEAEADType exposes static Swift CryptoKit.HPKE.AEAD members on a specific [Library].
 type HPKEAEADType struct {
 	lib *Library
 }
@@ -142,7 +142,7 @@ func (l *Library) enumTagHPKEAEAD(e HPKEAEAD) (uint32, error) {
 	}
 }
 
-// HPKEErrorsType provides static members and constructors for Swift CryptoKit.HPKE.Errors.
+// HPKEErrorsType exposes static Swift CryptoKit.HPKE.Errors members on a specific [Library].
 type HPKEErrorsType struct {
 	lib *Library
 }
@@ -219,7 +219,7 @@ func (l *Library) enumTagHPKEErrors(e HPKEErrors) (uint32, error) {
 	}
 }
 
-// HPKEKDFType provides static members and constructors for Swift CryptoKit.HPKE.KDF.
+// HPKEKDFType exposes static Swift CryptoKit.HPKE.KDF members on a specific [Library].
 type HPKEKDFType struct {
 	lib *Library
 }

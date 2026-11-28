@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICProtocolStorageType provides static members and constructors for Swift Network.QUIC.ProtocolStorage.
+// QUICProtocolStorageType exposes static Swift Network.QUIC.ProtocolStorage members on a specific [Library].
 type QUICProtocolStorageType struct {
 	lib *Library
 }

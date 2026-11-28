@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SharedSecretType provides static members and constructors for Swift CryptoKit.SharedSecret.
+// SharedSecretType exposes static Swift CryptoKit.SharedSecret members on a specific [Library].
 type SharedSecretType struct {
 	lib *Library
 }
@@ -53,12 +53,12 @@ func (t SharedSecretType) AdoptSwiftValue(owned *swiftgo.Value) (*SharedSecret, 
 //
 // # Deriving keys
 //
-// - hkdfDerivedSymmetricKey(using:salt:sharedInfo:outputByteCount:)
-// - x963DerivedSymmetricKey(using:sharedInfo:outputByteCount:)
+//   - hkdfDerivedSymmetricKey(using:salt:sharedInfo:outputByteCount:)
+//   - x963DerivedSymmetricKey(using:sharedInfo:outputByteCount:)
 //
 // # Comparing shared secrets
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -214,6 +214,8 @@ func (t SharedSecretType) Equal(lhs *SharedSecret, rhs *SharedSecret) (bool, err
 }
 
 // SharedSecretEqual calls Swift SharedSecret.==(lhs:rhs:).
+//
+// Prefer [SharedSecret.Equal] when comparing an existing value.
 func SharedSecretEqual(lhs *SharedSecret, rhs *SharedSecret) (bool, error) {
 	return Default().SharedSecret().Equal(lhs, rhs)
 }

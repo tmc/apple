@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolTCPMetadataType provides static members and constructors for Swift Network.NWProtocolTCP.Metadata.
+// NWProtocolTCPMetadataType exposes static Swift Network.NWProtocolTCP.Metadata members on a specific [Library].
 type NWProtocolTCPMetadataType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t NWProtocolTCPMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPro
 //
 // # Inspecting TCP State
 //
-// - availableSendBuffer
-// - availableReceiveBuffer
+//   - availableSendBuffer
+//   - availableReceiveBuffer
 //
 // Introduced in macOS 10.14.
 //

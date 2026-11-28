@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// GenerationSchemaSchemaErrorContextType provides static members and constructors for Swift FoundationModels.GenerationSchema.SchemaError.Context.
+// GenerationSchemaSchemaErrorContextType exposes static Swift FoundationModels.GenerationSchema.SchemaError.Context members on a specific [Library].
 type GenerationSchemaSchemaErrorContextType struct {
 	lib *Library
 }
@@ -138,7 +138,6 @@ func (t GenerationSchemaSchemaErrorContextType) swiftgenCallNewDebugDescription(
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerMessageType provides static members and constructors for Swift Network.NWProtocolFramer.Message.
+// NWProtocolFramerMessageType exposes static Swift Network.NWProtocolFramer.Message members on a specific [Library].
 type NWProtocolFramerMessageType struct {
 	lib *Library
 }
@@ -47,12 +47,12 @@ func (t NWProtocolFramerMessageType) AdoptSwiftValue(owned *swiftgo.Value) (*NWP
 //
 // # Creating Framer Messages
 //
-// - init(definition:)
-// - init(instance:)
+//   - init(definition:)
+//   - init(instance:)
 //
 // # Accessing Message Metadata
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -144,7 +144,6 @@ func (t NWProtocolFramerMessageType) swiftgenCallNewDefinition(definition *NWPro
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -223,7 +222,6 @@ func (t NWProtocolFramerMessageType) swiftgenCallNewInstance(instance *NWProtoco
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

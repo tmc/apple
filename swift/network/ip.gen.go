@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IPType provides static members and constructors for Swift Network.IP.
+// IPType exposes static Swift Network.IP members on a specific [Library].
 type IPType struct {
 	lib *Library
 }
@@ -51,17 +51,17 @@ func (t IPType) AdoptSwiftValue(owned *swiftgo.Value) (*IP, error) {
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Methods
 //
-// - fragmentationDisabled(_:)
-// - hopLimit(_:)
-// - localAddressPreference(_:)
-// - minimumMTU(_:)
-// - multicastLoopbackDisabled(_:)
-// - receiveTimeCalculated(_:)
-// - version(_:)
+//   - fragmentationDisabled(_:)
+//   - hopLimit(_:)
+//   - localAddressPreference(_:)
+//   - minimumMTU(_:)
+//   - multicastLoopbackDisabled(_:)
+//   - receiveTimeCalculated(_:)
+//   - version(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -148,7 +148,7 @@ var planIPVersion = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - version — The IP version, IPv4 or IPv6.
+//   - version: The IP version, IPv4 or IPv6.
 //
 // See https://developer.apple.com/documentation/network/ip/version%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -212,7 +212,7 @@ var planIPHopLimit = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - limit — The hop limit.
+//   - limit: The hop limit.
 //
 // See https://developer.apple.com/documentation/network/ip/hoplimit%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -245,7 +245,7 @@ var planIPMinimumMTU = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - useMinimumMTU — True to use the minimum MTU value, false otherwise.
+//   - useMinimumMTU: True to use the minimum MTU value, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/ip/minimummtu%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -278,7 +278,7 @@ var planIPFragmentationDisabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - dontFragment — True to disable fragmentation, false otherwise.
+//   - dontFragment: True to disable fragmentation, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/ip/fragmentationdisabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -309,7 +309,7 @@ var planIPReceiveTimeCalculated = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - calculateReceiveTime — True to calculate receive time, false otherwise.
+//   - calculateReceiveTime: True to calculate receive time, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/ip/receivetimecalculated%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -340,7 +340,7 @@ var planIPLocalAddressPreference = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - preference — The local address preference to use.
+//   - preference: The local address preference to use.
 //
 // See https://developer.apple.com/documentation/network/ip/localaddresspreference%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -406,7 +406,7 @@ var planIPMulticastLoopbackDisabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - disableMulticastLoopback — True to disable multicast loopback, false otherwise.
+//   - disableMulticastLoopback: True to disable multicast loopback, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/ip/multicastloopbackdisabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

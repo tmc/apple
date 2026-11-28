@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLQueryItemType provides static members and constructors for Swift Foundation.URLQueryItem.
+// URLQueryItemType exposes static Swift Foundation.URLQueryItem members on a specific [Library].
 type URLQueryItemType struct {
 	lib *Library
 }
@@ -49,16 +49,16 @@ func (t URLQueryItemType) AdoptSwiftValue(owned *swiftgo.Value) (*URLQueryItem, 
 //
 // # Creating Query Items
 //
-// - init(name:value:)
+//   - init(name:value:)
 //
 // # Accessing the Item’s Components
 //
-// - name
-// - value
+//   - name
+//   - value
 //
 // # Using Reference Types
 //
-// - NSURLQueryItem
+//   - NSURLQueryItem
 //
 // Introduced in macOS 10.10.
 //
@@ -136,7 +136,6 @@ func (v *URLQueryItem) SetName(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -204,7 +203,6 @@ func (v *URLQueryItem) SetValue(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -247,8 +245,8 @@ var planURLQueryItemTypeNewNameValue = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name for the query item.
-// - value — The value for the query item.
+//   - name: The name for the query item.
+//   - value: The value for the query item.
 //
 // Introduced in macOS 10.10.
 //
@@ -298,8 +296,8 @@ func (t URLQueryItemType) swiftgenCallNewNameValue(name string, value *string) (
 //
 // # Swift parameters
 //
-// - name — The name for the query item.
-// - value — The value for the query item.
+//   - name: The name for the query item.
+//   - value: The value for the query item.
 //
 // Introduced in macOS 10.10.
 //
@@ -405,6 +403,8 @@ func (t URLQueryItemType) Equal(lhs *URLQueryItem, rhs *URLQueryItem) (bool, err
 }
 
 // URLQueryItemEqual calls Swift URLQueryItem.==(lhs:rhs:).
+//
+// Prefer [URLQueryItem.Equal] when comparing an existing value.
 func URLQueryItemEqual(lhs *URLQueryItem, rhs *URLQueryItem) (bool, error) {
 	return Default().URLQueryItem().Equal(lhs, rhs)
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolIPOptionsType provides static members and constructors for Swift Network.NWProtocolIP.Options.
+// NWProtocolIPOptionsType exposes static Swift Network.NWProtocolIP.Options members on a specific [Library].
 type NWProtocolIPOptionsType struct {
 	lib *Library
 }
@@ -46,24 +46,24 @@ func (t NWProtocolIPOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProto
 //
 // # Selecting an IP Version
 //
-// - version
-// - NWProtocolIP.Options.Version
+//   - version
+//   - NWProtocolIP.Options.Version
 //
 // # Customizing IP Behavior
 //
-// - shouldCalculateReceiveTime
-// - hopLimit
-// - useMinimumMTU
-// - disableFragmentation
+//   - shouldCalculateReceiveTime
+//   - hopLimit
+//   - useMinimumMTU
+//   - disableFragmentation
 //
 // # Instance Properties
 //
-// - disableMulticastLoopback
-// - localAddressPreference
+//   - disableMulticastLoopback
+//   - localAddressPreference
 //
 // # Enumerations
 //
-// - NWProtocolIP.Options.AddressPreference
+//   - NWProtocolIP.Options.AddressPreference
 //
 // Introduced in macOS 10.14.
 //
@@ -152,7 +152,6 @@ func (v *NWProtocolIPOptions) SetVersion(newValue NWProtocolIPOptionsVersion) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -471,7 +470,6 @@ func (v *NWProtocolIPOptions) SetLocalAddressPreference(newValue NWProtocolIPOpt
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

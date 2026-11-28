@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PersonNameComponentsAttributedStyleType provides static members and constructors for Swift Foundation.PersonNameComponents.AttributedStyle.
+// PersonNameComponentsAttributedStyleType exposes static Swift Foundation.PersonNameComponents.AttributedStyle members on a specific [Library].
 type PersonNameComponentsAttributedStyleType struct {
 	lib *Library
 }
@@ -46,12 +46,12 @@ func (t PersonNameComponentsAttributedStyleType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Initializers
 //
-// - init(style:locale:)
+//   - init(style:locale:)
 //
 // # Instance Properties
 //
-// - locale
-// - style
+//   - locale
+//   - style
 //
 // Introduced in macOS 12.0.
 //
@@ -242,6 +242,8 @@ func (t PersonNameComponentsAttributedStyleType) Equal(lhs *PersonNameComponents
 }
 
 // PersonNameComponentsAttributedStyleEqual calls Swift PersonNameComponents.AttributedStyle.==(a:b:).
+//
+// Prefer [PersonNameComponentsAttributedStyle.Equal] when comparing an existing value.
 func PersonNameComponentsAttributedStyleEqual(lhs *PersonNameComponentsAttributedStyle, rhs *PersonNameComponentsAttributedStyle) (bool, error) {
 	return Default().PersonNameComponentsAttributedStyle().Equal(lhs, rhs)
 }

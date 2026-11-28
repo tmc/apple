@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// InflectionRuleType provides static members and constructors for Swift Foundation.InflectionRule.
+// InflectionRuleType exposes static Swift Foundation.InflectionRule members on a specific [Library].
 type InflectionRuleType struct {
 	lib *Library
 }
@@ -53,18 +53,18 @@ func (t InflectionRuleType) AdoptSwiftValue(owned *swiftgo.Value) (*InflectionRu
 //
 // # Creating an Inflection Rule from a Morphology
 //
-// - init(morphology:)
-// - Morphology
+//   - init(morphology:)
+//   - Morphology
 //
 // # Inflection Rule Behaviors
 //
-// - InflectionRule.automatic
-// - InflectionRule.explicit(_:)
+//   - InflectionRule.automatic
+//   - InflectionRule.explicit(_:)
 //
 // # Determining Availability
 //
-// - canInflect(language:)
-// - canInflectPreferredLocalization
+//   - canInflect(language:)
+//   - canInflectPreferredLocalization
 //
 // Introduced in macOS 12.0.
 //
@@ -229,7 +229,7 @@ func (l *Library) tagInflectionRuleExplicit() (uint32, error) {
 //
 // # Swift parameters
 //
-// - Morphology — The Morphology instance to use when applying this rule.
+//   - Morphology: The Morphology instance to use when applying this rule.
 //
 // Introduced in macOS 12.0.
 //
@@ -332,7 +332,7 @@ var planInflectionRuleTypeNewMorphology = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - morphology — The morphology this rule applies when inflecting.
+//   - morphology: The morphology this rule applies when inflecting.
 //
 // Introduced in macOS 12.0.
 //
@@ -384,7 +384,7 @@ func (t InflectionRuleType) swiftgenCallNewMorphology(morphology *Morphology) (*
 //
 // # Swift parameters
 //
-// - morphology — The morphology this rule applies when inflecting.
+//   - morphology: The morphology this rule applies when inflecting.
 //
 // Introduced in macOS 12.0.
 //
@@ -436,6 +436,8 @@ func (t InflectionRuleType) Equal(lhs *InflectionRule, rhs *InflectionRule) (boo
 }
 
 // InflectionRuleEqual calls Swift InflectionRule.==(a:b:).
+//
+// Prefer [InflectionRule.Equal] when comparing an existing value.
 func InflectionRuleEqual(lhs *InflectionRule, rhs *InflectionRule) (bool, error) {
 	return Default().InflectionRule().Equal(lhs, rhs)
 }
@@ -522,7 +524,7 @@ var planInflectionRuleTypeCanInflect = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — The language to apply inflection to, specified as a BCP 47 language code.
+//   - language: The language to apply inflection to, specified as a BCP 47 language code.
 //
 // # Return value
 //
@@ -557,7 +559,7 @@ func (t InflectionRuleType) CanInflect(language string) (bool, error) {
 //
 // # Swift parameters
 //
-// - language — The language to apply inflection to, specified as a BCP 47 language code.
+//   - language: The language to apply inflection to, specified as a BCP 47 language code.
 //
 // # Return value
 //

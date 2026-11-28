@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolSecondType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Second.
+// DateFormatStyleSymbolSecondType exposes static Swift Foundation.Date.FormatStyle.Symbol.Second members on a specific [Library].
 type DateFormatStyleSymbolSecondType struct {
 	lib *Library
 }
@@ -56,16 +56,16 @@ func (t DateFormatStyleSymbolSecondType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Modifying a Second
 //
-// - defaultDigits
-// - twoDigits
+//   - defaultDigits
+//   - twoDigits
 //
 // # Comparing Seconds
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -151,6 +151,8 @@ func (t DateFormatStyleSymbolSecondType) Equal(lhs *DateFormatStyleSymbolSecond,
 }
 
 // DateFormatStyleSymbolSecondEqual calls Swift Date.FormatStyle.Symbol.Second.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolSecond.Equal] when comparing an existing value.
 func DateFormatStyleSymbolSecondEqual(lhs *DateFormatStyleSymbolSecond, rhs *DateFormatStyleSymbolSecond) (bool, error) {
 	return Default().DateFormatStyleSymbolSecond().Equal(lhs, rhs)
 }

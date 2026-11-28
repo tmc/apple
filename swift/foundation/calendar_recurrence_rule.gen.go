@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarRecurrenceRuleType provides static members and constructors for Swift Foundation.Calendar.RecurrenceRule.
+// CalendarRecurrenceRuleType exposes static Swift Foundation.Calendar.RecurrenceRule members on a specific [Library].
 type CalendarRecurrenceRuleType struct {
 	lib *Library
 }
@@ -52,62 +52,62 @@ func (t CalendarRecurrenceRuleType) AdoptSwiftValue(owned *swiftgo.Value) (*Cale
 //
 // # Type Aliases
 //
-// - Calendar.RecurrenceRule.Specification
-// - Calendar.RecurrenceRule.UnwrappedType
-// - Calendar.RecurrenceRule.ValueType
+//   - Calendar.RecurrenceRule.Specification
+//   - Calendar.RecurrenceRule.UnwrappedType
+//   - Calendar.RecurrenceRule.ValueType
 //
 // # Initializers
 //
-// - init(calendar:frequency:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weeks:weekdays:hours:minutes:seconds:setPositions:)
+//   - init(calendar:frequency:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weeks:weekdays:hours:minutes:seconds:setPositions:)
 //
 // # Type Properties
 //
-// - defaultResolverSpecification
+//   - defaultResolverSpecification
 //
 // # Structures
 //
-// - Calendar.RecurrenceRule.End
-// - Calendar.RecurrenceRule.Month
+//   - Calendar.RecurrenceRule.End
+//   - Calendar.RecurrenceRule.Month
 //
 // # Instance Properties
 //
-// - calendar
-// - daysOfTheMonth
-// - daysOfTheYear
-// - end
-// - frequency
-// - hours
-// - interval
-// - matchingPolicy
-// - minutes
-// - months
-// - repeatedTimePolicy
-// - seconds
-// - setPositions
-// - weekdays
-// - weeks
+//   - calendar
+//   - daysOfTheMonth
+//   - daysOfTheYear
+//   - end
+//   - frequency
+//   - hours
+//   - interval
+//   - matchingPolicy
+//   - minutes
+//   - months
+//   - repeatedTimePolicy
+//   - seconds
+//   - setPositions
+//   - weekdays
+//   - weeks
 //
 // # Instance Methods
 //
-// - recurrences(of:in:)
-// - recurrences(of:in:)
-// - recurrences(of:in:)
-// - recurrences(of:in:)
-// - recurrences(of:in:)
+//   - recurrences(of:in:)
+//   - recurrences(of:in:)
+//   - recurrences(of:in:)
+//   - recurrences(of:in:)
+//   - recurrences(of:in:)
 //
 // # Type Methods
 //
-// - daily(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
-// - hourly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
-// - minutely(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
-// - monthly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
-// - weekly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:weekdays:hours:minutes:seconds:setPositions:)
-// - yearly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weeks:weekdays:hours:minutes:seconds:setPositions:)
+//   - daily(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
+//   - hourly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
+//   - minutely(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
+//   - monthly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheMonth:weekdays:hours:minutes:seconds:setPositions:)
+//   - weekly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:weekdays:hours:minutes:seconds:setPositions:)
+//   - yearly(calendar:interval:end:matchingPolicy:repeatedTimePolicy:months:daysOfTheYear:daysOfTheMonth:weeks:weekdays:hours:minutes:seconds:setPositions:)
 //
 // # Enumerations
 //
-// - Calendar.RecurrenceRule.Frequency
-// - Calendar.RecurrenceRule.Weekday
+//   - Calendar.RecurrenceRule.Frequency
+//   - Calendar.RecurrenceRule.Weekday
 //
 // Introduced in macOS 15.0.
 //
@@ -435,7 +435,7 @@ var planCalendarRecurrenceRuleDaysOfTheMonth = swiftcall.Plan{Symbol: "$s10Found
 //
 // - 1 signifies the first day of the month.
 //
-// - Negative values point to a day counted backwards from the last day of the month This field is unused when frequency is .weekly.
+//   - Negative values point to a day counted backwards from the last day of the month This field is unused when frequency is .weekly.
 //
 // Introduced in macOS 15.0.
 //
@@ -478,7 +478,7 @@ var planCalendarRecurrenceRuleDaysOfTheYear = swiftcall.Plan{Symbol: "$s10Founda
 //
 // - 1 signifies the first day of the year.
 //
-// - Negative values point to a day counted backwards from the last day of the year This field is unused when frequency is any of .daily, .weekly, or .monthly.
+//   - Negative values point to a day counted backwards from the last day of the year This field is unused when frequency is any of .daily, .weekly, or .monthly.
 //
 // Introduced in macOS 15.0.
 //
@@ -578,7 +578,7 @@ var planCalendarRecurrenceRuleWeeks = swiftcall.Plan{Symbol: "$s10Foundation8Cal
 //
 // - 1 is the first week of the year. calendar.minimumDaysInFirstWeek defines which week is considered first.
 //
-// - Negative values refer to weeks if counting backwards from the last week of the year. -1 is the last week of the year. This field is unused when frequency is other than .yearly.
+//   - Negative values refer to weeks if counting backwards from the last week of the year. -1 is the last week of the year. This field is unused when frequency is other than .yearly.
 //
 // Introduced in macOS 15.0.
 //
@@ -984,7 +984,6 @@ func (t CalendarRecurrenceRuleType) NewCalendarFrequencyIntervalEndMatchingPolic
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2606,6 +2605,8 @@ func (t CalendarRecurrenceRuleType) Equal(lhs *CalendarRecurrenceRule, rhs *Cale
 }
 
 // CalendarRecurrenceRuleEqual calls Swift Calendar.RecurrenceRule.==(a:b:).
+//
+// Prefer [CalendarRecurrenceRule.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func CalendarRecurrenceRuleEqual(lhs *CalendarRecurrenceRule, rhs *CalendarRecurrenceRule) (bool, error) {
 	return Default().CalendarRecurrenceRule().Equal(lhs, rhs)

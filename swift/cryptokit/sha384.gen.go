@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA384Type provides static members and constructors for Swift CryptoKit.SHA384.
+// SHA384Type exposes static Swift CryptoKit.SHA384 members on a specific [Library].
 type SHA384Type struct {
 	lib *Library
 }
@@ -51,19 +51,19 @@ func (t SHA384Type) AdoptSwiftValue(owned *swiftgo.Value) (*SHA384, error) {
 //
 // # Specifying the output type
 //
-// - SHA384.Digest
-// - SHA384Digest
+//   - SHA384.Digest
+//   - SHA384Digest
 //
 // # Computing a hash iteratively
 //
-// - init()
-// - update(bufferPointer:)
-// - finalize()
+//   - init()
+//   - update(bufferPointer:)
+//   - finalize()
 //
 // # Inspecting hash information
 //
-// - byteCount
-// - blockByteCount
+//   - byteCount
+//   - blockByteCount
 //
 // Introduced in macOS 10.15.
 //
@@ -229,7 +229,7 @@ var planSHA384Update = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bufferPointer — A pointer to the next block of data for the ongoing digest calculation.
+//   - bufferPointer: A pointer to the next block of data for the ongoing digest calculation.
 //
 // Introduced in macOS 10.15.
 //

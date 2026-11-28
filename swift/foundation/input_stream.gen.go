@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InputStreamType provides static members and constructors for Swift Foundation.InputStream.
+// InputStreamType exposes static Swift Foundation.InputStream members on a specific [Library].
 type InputStreamType struct {
 	lib *Library
 }
@@ -47,37 +47,37 @@ func (t InputStreamType) AdoptSwiftValue(owned *swiftgo.Value) (*InputStream, er
 //
 // To create a subclass of NSInputStream you may have to implement initializers for the type of stream data supported and suitably re-implement existing initializers. You must also provide complete implementations of the following methods:
 //
-// - read(_:maxLength:)
+//   - read(_:maxLength:)
 //
 // From the current read index, take up to the number of bytes specified in the second parameter from the stream and place them in the client-supplied buffer (first parameter). The buffer must be of the size specified by the second parameter. Return the actual number of bytes placed in the buffer; if there is nothing left in the stream, return 0. Reset the index into the stream for the next read operation.
 //
-// - getBuffer(_:length:)
+//   - getBuffer(_:length:)
 //
 // Return in 0(1) a pointer to the subclass-allocated buffer (first parameter). Return by reference in the second parameter the number of bytes actually put into the buffer. The buffer’s contents are valid only until the next stream operation. Return false if you cannot access data in the buffer; otherwise, return true. If this method is not appropriate for your type of stream, you may return false.
 //
-// - hasBytesAvailable
+//   - hasBytesAvailable
 //
 // Return true if there is more data to read in the stream, false if there is not. If you want to be semantically compatible with NSInputStream, return true if a read must be attempted to determine if bytes are available.
 //
 // # Creating Streams
 //
-// - init(data:)
-// - init(fileAtPath:)
-// - init(url:)
+//   - init(data:)
+//   - init(fileAtPath:)
+//   - init(url:)
 //
 // # Using Streams
 //
-// - read(_:maxLength:)
-// - getBuffer(_:length:)
-// - hasBytesAvailable
+//   - read(_:maxLength:)
+//   - getBuffer(_:length:)
+//   - hasBytesAvailable
 //
 // # Initializers
 //
-// - init(URL:)
+//   - init(URL:)
 //
 // # Default Implementations
 //
-// - NSInputStream Implementations
+//   - NSInputStream Implementations
 //
 // Introduced in macOS 10.0.
 //

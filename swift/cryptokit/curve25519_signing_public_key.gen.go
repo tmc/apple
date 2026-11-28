@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// Curve25519SigningPublicKeyType provides static members and constructors for Swift CryptoKit.Curve25519.Signing.PublicKey.
+// Curve25519SigningPublicKeyType exposes static Swift CryptoKit.Curve25519.Signing.PublicKey members on a specific [Library].
 type Curve25519SigningPublicKeyType struct {
 	lib *Library
 }
@@ -196,7 +196,6 @@ func (t Curve25519SigningPublicKeyType) NewRawRepresentation[D ContiguousBytes](
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

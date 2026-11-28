@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationOptionsSamplingModeType provides static members and constructors for Swift FoundationModels.GenerationOptions.SamplingMode.
+// GenerationOptionsSamplingModeType exposes static Swift FoundationModels.GenerationOptions.SamplingMode members on a specific [Library].
 type GenerationOptionsSamplingModeType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t GenerationOptionsSamplingModeType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Sampling modes
 //
-// - greedy
-// - random(probabilityThreshold:seed:)
-// - random(top:seed:)
+//   - greedy
+//   - random(probabilityThreshold:seed:)
+//   - random(top:seed:)
 //
 // # Getting the kind of sampling
 //
-// - kind
-// - GenerationOptions.SamplingMode.Kind
+//   - kind
+//   - GenerationOptions.SamplingMode.Kind
 //
 // Introduced in macOS 26.0.
 //
@@ -162,6 +162,8 @@ func (t GenerationOptionsSamplingModeType) Equal(lhs *GenerationOptionsSamplingM
 }
 
 // GenerationOptionsSamplingModeEqual calls Swift GenerationOptions.SamplingMode.==(a:b:).
+//
+// Prefer [GenerationOptionsSamplingMode.Equal] when comparing an existing value.
 func GenerationOptionsSamplingModeEqual(lhs *GenerationOptionsSamplingMode, rhs *GenerationOptionsSamplingMode) (bool, error) {
 	return Default().GenerationOptionsSamplingMode().Equal(lhs, rhs)
 }

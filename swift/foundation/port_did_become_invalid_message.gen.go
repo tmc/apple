@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PortDidBecomeInvalidMessageType provides static members and constructors for Swift Foundation.Port.DidBecomeInvalidMessage.
+// PortDidBecomeInvalidMessageType exposes static Swift Foundation.Port.DidBecomeInvalidMessage members on a specific [Library].
 type PortDidBecomeInvalidMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t PortDidBecomeInvalidMessageType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleRegionType provides static members and constructors for Swift Foundation.Locale.Region.
+// LocaleRegionType exposes static Swift Foundation.Locale.Region members on a specific [Library].
 type LocaleRegionType struct {
 	lib *Library
 }
@@ -49,298 +49,298 @@ func (t LocaleRegionType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleRegion, 
 //
 // # Creating a region
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining region properties
 //
-// - identifier
-// - containingRegion
-// - continent
-// - isISORegion
-// - subRegions
+//   - identifier
+//   - containingRegion
+//   - continent
+//   - isISORegion
+//   - subRegions
 //
 // # Using special-purpose regions
 //
-// - unknown
+//   - unknown
 //
 // # Getting a list of regions
 //
-// - isoRegions
+//   - isoRegions
 //
 // # Structures
 //
-// - Locale.Region.Category
+//   - Locale.Region.Category
 //
 // # Instance Properties
 //
-// - category
-// - subcontinent
+//   - category
+//   - subcontinent
 //
 // # Instance Methods
 //
-// - subRegions(ofCategory:)
+//   - subRegions(ofCategory:)
 //
 // # Type Properties
 //
-// - ålandIslands
-// - afghanistan
-// - albania
-// - algeria
-// - americanSamoa
-// - andorra
-// - angola
-// - anguilla
-// - antarctica
-// - antiguaBarbuda
-// - argentina
-// - armenia
-// - aruba
-// - ascensionIsland
-// - australia
-// - austria
-// - azerbaijan
-// - bahamas
-// - bahrain
-// - bangladesh
-// - barbados
-// - belarus
-// - belgium
-// - belize
-// - benin
-// - bermuda
-// - bhutan
-// - bolivia
-// - bosniaHerzegovina
-// - botswana
-// - bouvetIsland
-// - brazil
-// - britishVirginIslands
-// - brunei
-// - bulgaria
-// - burkinaFaso
-// - burundi
-// - côteDIvoire
-// - cambodia
-// - cameroon
-// - canada
-// - canaryIslands
-// - capeVerde
-// - caribbeanNetherlands
-// - caymanIslands
-// - centralAfricanRepublic
-// - ceutaMelilla
-// - chad
-// - chagosArchipelago
-// - chile
-// - chinaMainland
-// - christmasIsland
-// - clippertonIsland
-// - cocosIslands
-// - colombia
-// - comoros
-// - congoBrazzaville
-// - congoKinshasa
-// - cookIslands
-// - costaRica
-// - croatia
-// - cuba
-// - curaçao
-// - cyprus
-// - czechia
-// - denmark
-// - diegoGarcia
-// - djibouti
-// - dominica
-// - dominicanRepublic
-// - ecuador
-// - egypt
-// - elSalvador
-// - equatorialGuinea
-// - eritrea
-// - estonia
-// - eswatini
-// - ethiopia
-// - falklandIslands
-// - faroeIslands
-// - fiji
-// - finland
-// - france
-// - frenchGuiana
-// - frenchPolynesia
-// - frenchSouthernTerritories
-// - gabon
-// - gambia
-// - georgia
-// - germany
-// - ghana
-// - gibraltar
-// - greece
-// - greenland
-// - grenada
-// - guadeloupe
-// - guam
-// - guatemala
-// - guernsey
-// - guinea
-// - guineaBissau
-// - guyana
-// - haiti
-// - heardMcdonaldIslands
-// - honduras
-// - hongKong
-// - hungary
-// - iceland
-// - india
-// - indonesia
-// - iran
-// - iraq
-// - ireland
-// - isleOfMan
-// - israel
-// - italy
-// - jamaica
-// - japan
-// - jersey
-// - jordan
-// - kazakhstan
-// - kenya
-// - kiribati
-// - kosovo
-// - kuwait
-// - kyrgyzstan
-// - laos
-// - latinAmerica
-// - latvia
-// - lebanon
-// - lesotho
-// - liberia
-// - libya
-// - liechtenstein
-// - lithuania
-// - luxembourg
-// - macao
-// - madagascar
-// - malawi
-// - malaysia
-// - maldives
-// - mali
-// - malta
-// - marshallIslands
-// - martinique
-// - mauritania
-// - mauritius
-// - mayotte
-// - mexico
-// - micronesia
-// - moldova
-// - monaco
-// - mongolia
-// - montenegro
-// - montserrat
-// - morocco
-// - mozambique
-// - myanmar
-// - namibia
-// - nauru
-// - nepal
-// - netherlands
-// - newCaledonia
-// - newZealand
-// - nicaragua
-// - niger
-// - nigeria
-// - niue
-// - norfolkIsland
-// - northMacedonia
-// - northernMarianaIslands
-// - norway
-// - oman
-// - pakistan
-// - palau
-// - palestinianTerritories
-// - panama
-// - papuaNewGuinea
-// - paraguay
-// - peru
-// - philippines
-// - pitcairnIslands
-// - poland
-// - portugal
-// - puertoRico
-// - qatar
-// - réunion
-// - romania
-// - russia
-// - rwanda
-// - sãoToméPríncipe
-// - saintBarthélemy
-// - saintHelena
-// - saintKittsNevis
-// - saintLucia
-// - saintMartin
-// - saintPierreMiquelon
-// - saintVincentGrenadines
-// - samoa
-// - sanMarino
-// - saudiArabia
-// - senegal
-// - serbia
-// - seychelles
-// - sierraLeone
-// - singapore
-// - sintMaarten
-// - slovakia
-// - slovenia
-// - solomonIslands
-// - somalia
-// - southAfrica
-// - southGeorgiaSouthSandwichIslands
-// - southKorea
-// - southSudan
-// - spain
-// - sriLanka
-// - suriname
-// - svalbardJanMayen
-// - sweden
-// - switzerland
-// - taiwan
-// - tajikistan
-// - tanzania
-// - thailand
-// - timorLeste
-// - togo
-// - tokelau
-// - tonga
-// - trinidadTobago
-// - tristanDaCunha
-// - tunisia
-// - turkey
-// - turkmenistan
-// - turksCaicosIslands
-// - tuvalu
-// - uganda
-// - ukraine
-// - unitedArabEmirates
-// - unitedKingdom
-// - unitedStates
-// - unitedStatesOutlyingIslands
-// - unitedStatesVirginIslands
-// - uruguay
-// - uzbekistan
-// - vanuatu
-// - vaticanCity
-// - venezuela
-// - vietnam
-// - wallisFutuna
-// - westernSahara
-// - world
-// - yemen
-// - zambia
-// - zimbabwe
+//   - ålandIslands
+//   - afghanistan
+//   - albania
+//   - algeria
+//   - americanSamoa
+//   - andorra
+//   - angola
+//   - anguilla
+//   - antarctica
+//   - antiguaBarbuda
+//   - argentina
+//   - armenia
+//   - aruba
+//   - ascensionIsland
+//   - australia
+//   - austria
+//   - azerbaijan
+//   - bahamas
+//   - bahrain
+//   - bangladesh
+//   - barbados
+//   - belarus
+//   - belgium
+//   - belize
+//   - benin
+//   - bermuda
+//   - bhutan
+//   - bolivia
+//   - bosniaHerzegovina
+//   - botswana
+//   - bouvetIsland
+//   - brazil
+//   - britishVirginIslands
+//   - brunei
+//   - bulgaria
+//   - burkinaFaso
+//   - burundi
+//   - côteDIvoire
+//   - cambodia
+//   - cameroon
+//   - canada
+//   - canaryIslands
+//   - capeVerde
+//   - caribbeanNetherlands
+//   - caymanIslands
+//   - centralAfricanRepublic
+//   - ceutaMelilla
+//   - chad
+//   - chagosArchipelago
+//   - chile
+//   - chinaMainland
+//   - christmasIsland
+//   - clippertonIsland
+//   - cocosIslands
+//   - colombia
+//   - comoros
+//   - congoBrazzaville
+//   - congoKinshasa
+//   - cookIslands
+//   - costaRica
+//   - croatia
+//   - cuba
+//   - curaçao
+//   - cyprus
+//   - czechia
+//   - denmark
+//   - diegoGarcia
+//   - djibouti
+//   - dominica
+//   - dominicanRepublic
+//   - ecuador
+//   - egypt
+//   - elSalvador
+//   - equatorialGuinea
+//   - eritrea
+//   - estonia
+//   - eswatini
+//   - ethiopia
+//   - falklandIslands
+//   - faroeIslands
+//   - fiji
+//   - finland
+//   - france
+//   - frenchGuiana
+//   - frenchPolynesia
+//   - frenchSouthernTerritories
+//   - gabon
+//   - gambia
+//   - georgia
+//   - germany
+//   - ghana
+//   - gibraltar
+//   - greece
+//   - greenland
+//   - grenada
+//   - guadeloupe
+//   - guam
+//   - guatemala
+//   - guernsey
+//   - guinea
+//   - guineaBissau
+//   - guyana
+//   - haiti
+//   - heardMcdonaldIslands
+//   - honduras
+//   - hongKong
+//   - hungary
+//   - iceland
+//   - india
+//   - indonesia
+//   - iran
+//   - iraq
+//   - ireland
+//   - isleOfMan
+//   - israel
+//   - italy
+//   - jamaica
+//   - japan
+//   - jersey
+//   - jordan
+//   - kazakhstan
+//   - kenya
+//   - kiribati
+//   - kosovo
+//   - kuwait
+//   - kyrgyzstan
+//   - laos
+//   - latinAmerica
+//   - latvia
+//   - lebanon
+//   - lesotho
+//   - liberia
+//   - libya
+//   - liechtenstein
+//   - lithuania
+//   - luxembourg
+//   - macao
+//   - madagascar
+//   - malawi
+//   - malaysia
+//   - maldives
+//   - mali
+//   - malta
+//   - marshallIslands
+//   - martinique
+//   - mauritania
+//   - mauritius
+//   - mayotte
+//   - mexico
+//   - micronesia
+//   - moldova
+//   - monaco
+//   - mongolia
+//   - montenegro
+//   - montserrat
+//   - morocco
+//   - mozambique
+//   - myanmar
+//   - namibia
+//   - nauru
+//   - nepal
+//   - netherlands
+//   - newCaledonia
+//   - newZealand
+//   - nicaragua
+//   - niger
+//   - nigeria
+//   - niue
+//   - norfolkIsland
+//   - northMacedonia
+//   - northernMarianaIslands
+//   - norway
+//   - oman
+//   - pakistan
+//   - palau
+//   - palestinianTerritories
+//   - panama
+//   - papuaNewGuinea
+//   - paraguay
+//   - peru
+//   - philippines
+//   - pitcairnIslands
+//   - poland
+//   - portugal
+//   - puertoRico
+//   - qatar
+//   - réunion
+//   - romania
+//   - russia
+//   - rwanda
+//   - sãoToméPríncipe
+//   - saintBarthélemy
+//   - saintHelena
+//   - saintKittsNevis
+//   - saintLucia
+//   - saintMartin
+//   - saintPierreMiquelon
+//   - saintVincentGrenadines
+//   - samoa
+//   - sanMarino
+//   - saudiArabia
+//   - senegal
+//   - serbia
+//   - seychelles
+//   - sierraLeone
+//   - singapore
+//   - sintMaarten
+//   - slovakia
+//   - slovenia
+//   - solomonIslands
+//   - somalia
+//   - southAfrica
+//   - southGeorgiaSouthSandwichIslands
+//   - southKorea
+//   - southSudan
+//   - spain
+//   - sriLanka
+//   - suriname
+//   - svalbardJanMayen
+//   - sweden
+//   - switzerland
+//   - taiwan
+//   - tajikistan
+//   - tanzania
+//   - thailand
+//   - timorLeste
+//   - togo
+//   - tokelau
+//   - tonga
+//   - trinidadTobago
+//   - tristanDaCunha
+//   - tunisia
+//   - turkey
+//   - turkmenistan
+//   - turksCaicosIslands
+//   - tuvalu
+//   - uganda
+//   - ukraine
+//   - unitedArabEmirates
+//   - unitedKingdom
+//   - unitedStates
+//   - unitedStatesOutlyingIslands
+//   - unitedStatesVirginIslands
+//   - uruguay
+//   - uzbekistan
+//   - vanuatu
+//   - vaticanCity
+//   - venezuela
+//   - vietnam
+//   - wallisFutuna
+//   - westernSahara
+//   - world
+//   - yemen
+//   - zambia
+//   - zimbabwe
 //
 // # Type Methods
 //
-// - isoRegions(ofCategory:)
+//   - isoRegions(ofCategory:)
 //
 // Introduced in macOS 13.0.
 //
@@ -421,7 +421,6 @@ func (t LocaleRegionType) swiftgenCallNewStringLiteral(value string) (*LocaleReg
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -488,7 +487,6 @@ func (v *LocaleRegion) SetIdentifier(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -531,7 +529,7 @@ var planLocaleRegionTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A BCP 47 identifier, such as US for the United States. This parameter is case-insensitive.
+//   - identifier: A BCP 47 identifier, such as US for the United States. This parameter is case-insensitive.
 //
 // Introduced in macOS 13.0.
 //
@@ -566,7 +564,6 @@ func (t LocaleRegionType) swiftgenCallNew(identifier string) (*LocaleRegion, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -582,7 +579,7 @@ func (t LocaleRegionType) swiftgenCallNew(identifier string) (*LocaleRegion, err
 //
 // # Swift parameters
 //
-// - identifier — A BCP 47 identifier, such as US for the United States. This parameter is case-insensitive.
+//   - identifier: A BCP 47 identifier, such as US for the United States. This parameter is case-insensitive.
 //
 // Introduced in macOS 13.0.
 //
@@ -721,6 +718,8 @@ func (t LocaleRegionType) Equal(lhs *LocaleRegion, rhs *LocaleRegion) (bool, err
 }
 
 // LocaleRegionEqual calls Swift Locale.Region.==(lhs:rhs:).
+//
+// Prefer [LocaleRegion.Equal] when comparing an existing value.
 func LocaleRegionEqual(lhs *LocaleRegion, rhs *LocaleRegion) (bool, error) {
 	return Default().LocaleRegion().Equal(lhs, rhs)
 }
@@ -740,13 +739,6 @@ func (v *LocaleRegion) HashValue() (int, error) {
 	return int(res.R1), nil
 }
 
-// Locale.Region.afghanistan
-var planLocaleRegionTypeAfghanistanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AfghanistanDefault reads Swift property Locale.Region.afghanistan.
 func (t LocaleRegionType) AfghanistanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAfghanistanDefault()
@@ -756,7 +748,7 @@ func (t LocaleRegionType) AfghanistanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAfghanistanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AF"
-	bp, err := t.lib.bind(planLocaleRegionTypeAfghanistanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -778,7 +770,6 @@ func (t LocaleRegionType) swiftgenCallAfghanistanDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -794,13 +785,6 @@ func LocaleRegionAfghanistanDefault() *LocaleRegion {
 	return Default().LocaleRegion().AfghanistanDefault()
 }
 
-// Locale.Region.ålandIslands
-var planLocaleRegionTypeÅlandIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ÅlandIslandsDefault reads Swift property Locale.Region.ålandIslands.
 func (t LocaleRegionType) ÅlandIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallÅlandIslandsDefault()
@@ -810,7 +794,7 @@ func (t LocaleRegionType) ÅlandIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallÅlandIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AX"
-	bp, err := t.lib.bind(planLocaleRegionTypeÅlandIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -832,7 +816,6 @@ func (t LocaleRegionType) swiftgenCallÅlandIslandsDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -848,13 +831,6 @@ func LocaleRegionÅlandIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().ÅlandIslandsDefault()
 }
 
-// Locale.Region.albania
-var planLocaleRegionTypeAlbaniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AlbaniaDefault reads Swift property Locale.Region.albania.
 func (t LocaleRegionType) AlbaniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAlbaniaDefault()
@@ -864,7 +840,7 @@ func (t LocaleRegionType) AlbaniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAlbaniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AL"
-	bp, err := t.lib.bind(planLocaleRegionTypeAlbaniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -886,7 +862,6 @@ func (t LocaleRegionType) swiftgenCallAlbaniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -902,13 +877,6 @@ func LocaleRegionAlbaniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AlbaniaDefault()
 }
 
-// Locale.Region.algeria
-var planLocaleRegionTypeAlgeriaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AlgeriaDefault reads Swift property Locale.Region.algeria.
 func (t LocaleRegionType) AlgeriaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAlgeriaDefault()
@@ -918,7 +886,7 @@ func (t LocaleRegionType) AlgeriaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAlgeriaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeAlgeriaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -940,7 +908,6 @@ func (t LocaleRegionType) swiftgenCallAlgeriaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -956,13 +923,6 @@ func LocaleRegionAlgeriaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AlgeriaDefault()
 }
 
-// Locale.Region.americanSamoa
-var planLocaleRegionTypeAmericanSamoaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AmericanSamoaDefault reads Swift property Locale.Region.americanSamoa.
 func (t LocaleRegionType) AmericanSamoaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAmericanSamoaDefault()
@@ -972,7 +932,7 @@ func (t LocaleRegionType) AmericanSamoaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAmericanSamoaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AS"
-	bp, err := t.lib.bind(planLocaleRegionTypeAmericanSamoaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -994,7 +954,6 @@ func (t LocaleRegionType) swiftgenCallAmericanSamoaDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1010,13 +969,6 @@ func LocaleRegionAmericanSamoaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AmericanSamoaDefault()
 }
 
-// Locale.Region.andorra
-var planLocaleRegionTypeAndorraDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AndorraDefault reads Swift property Locale.Region.andorra.
 func (t LocaleRegionType) AndorraDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAndorraDefault()
@@ -1026,7 +978,7 @@ func (t LocaleRegionType) AndorraDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAndorraDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AD"
-	bp, err := t.lib.bind(planLocaleRegionTypeAndorraDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1048,7 +1000,6 @@ func (t LocaleRegionType) swiftgenCallAndorraDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1064,13 +1015,6 @@ func LocaleRegionAndorraDefault() *LocaleRegion {
 	return Default().LocaleRegion().AndorraDefault()
 }
 
-// Locale.Region.angola
-var planLocaleRegionTypeAngolaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AngolaDefault reads Swift property Locale.Region.angola.
 func (t LocaleRegionType) AngolaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAngolaDefault()
@@ -1080,7 +1024,7 @@ func (t LocaleRegionType) AngolaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAngolaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AO"
-	bp, err := t.lib.bind(planLocaleRegionTypeAngolaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1102,7 +1046,6 @@ func (t LocaleRegionType) swiftgenCallAngolaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1118,13 +1061,6 @@ func LocaleRegionAngolaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AngolaDefault()
 }
 
-// Locale.Region.anguilla
-var planLocaleRegionTypeAnguillaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AnguillaDefault reads Swift property Locale.Region.anguilla.
 func (t LocaleRegionType) AnguillaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAnguillaDefault()
@@ -1134,7 +1070,7 @@ func (t LocaleRegionType) AnguillaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAnguillaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AI"
-	bp, err := t.lib.bind(planLocaleRegionTypeAnguillaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1156,7 +1092,6 @@ func (t LocaleRegionType) swiftgenCallAnguillaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1172,13 +1107,6 @@ func LocaleRegionAnguillaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AnguillaDefault()
 }
 
-// Locale.Region.antarctica
-var planLocaleRegionTypeAntarcticaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AntarcticaDefault reads Swift property Locale.Region.antarctica.
 func (t LocaleRegionType) AntarcticaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAntarcticaDefault()
@@ -1188,7 +1116,7 @@ func (t LocaleRegionType) AntarcticaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAntarcticaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AQ"
-	bp, err := t.lib.bind(planLocaleRegionTypeAntarcticaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1210,7 +1138,6 @@ func (t LocaleRegionType) swiftgenCallAntarcticaDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1226,13 +1153,6 @@ func LocaleRegionAntarcticaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AntarcticaDefault()
 }
 
-// Locale.Region.antiguaBarbuda
-var planLocaleRegionTypeAntiguaBarbudaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AntiguaBarbudaDefault reads Swift property Locale.Region.antiguaBarbuda.
 func (t LocaleRegionType) AntiguaBarbudaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAntiguaBarbudaDefault()
@@ -1242,7 +1162,7 @@ func (t LocaleRegionType) AntiguaBarbudaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAntiguaBarbudaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AG"
-	bp, err := t.lib.bind(planLocaleRegionTypeAntiguaBarbudaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1264,7 +1184,6 @@ func (t LocaleRegionType) swiftgenCallAntiguaBarbudaDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1280,13 +1199,6 @@ func LocaleRegionAntiguaBarbudaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AntiguaBarbudaDefault()
 }
 
-// Locale.Region.argentina
-var planLocaleRegionTypeArgentinaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArgentinaDefault reads Swift property Locale.Region.argentina.
 func (t LocaleRegionType) ArgentinaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallArgentinaDefault()
@@ -1296,7 +1208,7 @@ func (t LocaleRegionType) ArgentinaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallArgentinaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AR"
-	bp, err := t.lib.bind(planLocaleRegionTypeArgentinaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1318,7 +1230,6 @@ func (t LocaleRegionType) swiftgenCallArgentinaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1334,13 +1245,6 @@ func LocaleRegionArgentinaDefault() *LocaleRegion {
 	return Default().LocaleRegion().ArgentinaDefault()
 }
 
-// Locale.Region.armenia
-var planLocaleRegionTypeArmeniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArmeniaDefault reads Swift property Locale.Region.armenia.
 func (t LocaleRegionType) ArmeniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallArmeniaDefault()
@@ -1350,7 +1254,7 @@ func (t LocaleRegionType) ArmeniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallArmeniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AM"
-	bp, err := t.lib.bind(planLocaleRegionTypeArmeniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1372,7 +1276,6 @@ func (t LocaleRegionType) swiftgenCallArmeniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1388,13 +1291,6 @@ func LocaleRegionArmeniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().ArmeniaDefault()
 }
 
-// Locale.Region.aruba
-var planLocaleRegionTypeArubaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArubaDefault reads Swift property Locale.Region.aruba.
 func (t LocaleRegionType) ArubaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallArubaDefault()
@@ -1404,7 +1300,7 @@ func (t LocaleRegionType) ArubaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallArubaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AW"
-	bp, err := t.lib.bind(planLocaleRegionTypeArubaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1426,7 +1322,6 @@ func (t LocaleRegionType) swiftgenCallArubaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1442,13 +1337,6 @@ func LocaleRegionArubaDefault() *LocaleRegion {
 	return Default().LocaleRegion().ArubaDefault()
 }
 
-// Locale.Region.ascensionIsland
-var planLocaleRegionTypeAscensionIslandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AscensionIslandDefault reads Swift property Locale.Region.ascensionIsland.
 func (t LocaleRegionType) AscensionIslandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAscensionIslandDefault()
@@ -1458,7 +1346,7 @@ func (t LocaleRegionType) AscensionIslandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAscensionIslandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AC"
-	bp, err := t.lib.bind(planLocaleRegionTypeAscensionIslandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1480,7 +1368,6 @@ func (t LocaleRegionType) swiftgenCallAscensionIslandDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1496,13 +1383,6 @@ func LocaleRegionAscensionIslandDefault() *LocaleRegion {
 	return Default().LocaleRegion().AscensionIslandDefault()
 }
 
-// Locale.Region.australia
-var planLocaleRegionTypeAustraliaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AustraliaDefault reads Swift property Locale.Region.australia.
 func (t LocaleRegionType) AustraliaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAustraliaDefault()
@@ -1512,7 +1392,7 @@ func (t LocaleRegionType) AustraliaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAustraliaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AU"
-	bp, err := t.lib.bind(planLocaleRegionTypeAustraliaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1534,7 +1414,6 @@ func (t LocaleRegionType) swiftgenCallAustraliaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1550,13 +1429,6 @@ func LocaleRegionAustraliaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AustraliaDefault()
 }
 
-// Locale.Region.austria
-var planLocaleRegionTypeAustriaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AustriaDefault reads Swift property Locale.Region.austria.
 func (t LocaleRegionType) AustriaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAustriaDefault()
@@ -1566,7 +1438,7 @@ func (t LocaleRegionType) AustriaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAustriaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AT"
-	bp, err := t.lib.bind(planLocaleRegionTypeAustriaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1588,7 +1460,6 @@ func (t LocaleRegionType) swiftgenCallAustriaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1604,13 +1475,6 @@ func LocaleRegionAustriaDefault() *LocaleRegion {
 	return Default().LocaleRegion().AustriaDefault()
 }
 
-// Locale.Region.azerbaijan
-var planLocaleRegionTypeAzerbaijanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AzerbaijanDefault reads Swift property Locale.Region.azerbaijan.
 func (t LocaleRegionType) AzerbaijanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAzerbaijanDefault()
@@ -1620,7 +1484,7 @@ func (t LocaleRegionType) AzerbaijanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallAzerbaijanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeAzerbaijanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1642,7 +1506,6 @@ func (t LocaleRegionType) swiftgenCallAzerbaijanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1658,13 +1521,6 @@ func LocaleRegionAzerbaijanDefault() *LocaleRegion {
 	return Default().LocaleRegion().AzerbaijanDefault()
 }
 
-// Locale.Region.bahamas
-var planLocaleRegionTypeBahamasDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BahamasDefault reads Swift property Locale.Region.bahamas.
 func (t LocaleRegionType) BahamasDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBahamasDefault()
@@ -1674,7 +1530,7 @@ func (t LocaleRegionType) BahamasDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBahamasDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BS"
-	bp, err := t.lib.bind(planLocaleRegionTypeBahamasDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1696,7 +1552,6 @@ func (t LocaleRegionType) swiftgenCallBahamasDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1712,13 +1567,6 @@ func LocaleRegionBahamasDefault() *LocaleRegion {
 	return Default().LocaleRegion().BahamasDefault()
 }
 
-// Locale.Region.bahrain
-var planLocaleRegionTypeBahrainDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BahrainDefault reads Swift property Locale.Region.bahrain.
 func (t LocaleRegionType) BahrainDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBahrainDefault()
@@ -1728,7 +1576,7 @@ func (t LocaleRegionType) BahrainDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBahrainDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BH"
-	bp, err := t.lib.bind(planLocaleRegionTypeBahrainDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1750,7 +1598,6 @@ func (t LocaleRegionType) swiftgenCallBahrainDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1766,13 +1613,6 @@ func LocaleRegionBahrainDefault() *LocaleRegion {
 	return Default().LocaleRegion().BahrainDefault()
 }
 
-// Locale.Region.bangladesh
-var planLocaleRegionTypeBangladeshDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BangladeshDefault reads Swift property Locale.Region.bangladesh.
 func (t LocaleRegionType) BangladeshDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBangladeshDefault()
@@ -1782,7 +1622,7 @@ func (t LocaleRegionType) BangladeshDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBangladeshDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BD"
-	bp, err := t.lib.bind(planLocaleRegionTypeBangladeshDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1804,7 +1644,6 @@ func (t LocaleRegionType) swiftgenCallBangladeshDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1820,13 +1659,6 @@ func LocaleRegionBangladeshDefault() *LocaleRegion {
 	return Default().LocaleRegion().BangladeshDefault()
 }
 
-// Locale.Region.barbados
-var planLocaleRegionTypeBarbadosDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BarbadosDefault reads Swift property Locale.Region.barbados.
 func (t LocaleRegionType) BarbadosDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBarbadosDefault()
@@ -1836,7 +1668,7 @@ func (t LocaleRegionType) BarbadosDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBarbadosDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BB"
-	bp, err := t.lib.bind(planLocaleRegionTypeBarbadosDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1858,7 +1690,6 @@ func (t LocaleRegionType) swiftgenCallBarbadosDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1874,13 +1705,6 @@ func LocaleRegionBarbadosDefault() *LocaleRegion {
 	return Default().LocaleRegion().BarbadosDefault()
 }
 
-// Locale.Region.belarus
-var planLocaleRegionTypeBelarusDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BelarusDefault reads Swift property Locale.Region.belarus.
 func (t LocaleRegionType) BelarusDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBelarusDefault()
@@ -1890,7 +1714,7 @@ func (t LocaleRegionType) BelarusDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBelarusDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BY"
-	bp, err := t.lib.bind(planLocaleRegionTypeBelarusDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1912,7 +1736,6 @@ func (t LocaleRegionType) swiftgenCallBelarusDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1928,13 +1751,6 @@ func LocaleRegionBelarusDefault() *LocaleRegion {
 	return Default().LocaleRegion().BelarusDefault()
 }
 
-// Locale.Region.belgium
-var planLocaleRegionTypeBelgiumDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BelgiumDefault reads Swift property Locale.Region.belgium.
 func (t LocaleRegionType) BelgiumDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBelgiumDefault()
@@ -1944,7 +1760,7 @@ func (t LocaleRegionType) BelgiumDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBelgiumDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BE"
-	bp, err := t.lib.bind(planLocaleRegionTypeBelgiumDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1966,7 +1782,6 @@ func (t LocaleRegionType) swiftgenCallBelgiumDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1982,13 +1797,6 @@ func LocaleRegionBelgiumDefault() *LocaleRegion {
 	return Default().LocaleRegion().BelgiumDefault()
 }
 
-// Locale.Region.belize
-var planLocaleRegionTypeBelizeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BelizeDefault reads Swift property Locale.Region.belize.
 func (t LocaleRegionType) BelizeDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBelizeDefault()
@@ -1998,7 +1806,7 @@ func (t LocaleRegionType) BelizeDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBelizeDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeBelizeDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2020,7 +1828,6 @@ func (t LocaleRegionType) swiftgenCallBelizeDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2036,13 +1843,6 @@ func LocaleRegionBelizeDefault() *LocaleRegion {
 	return Default().LocaleRegion().BelizeDefault()
 }
 
-// Locale.Region.benin
-var planLocaleRegionTypeBeninDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BeninDefault reads Swift property Locale.Region.benin.
 func (t LocaleRegionType) BeninDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBeninDefault()
@@ -2052,7 +1852,7 @@ func (t LocaleRegionType) BeninDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBeninDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BJ"
-	bp, err := t.lib.bind(planLocaleRegionTypeBeninDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2074,7 +1874,6 @@ func (t LocaleRegionType) swiftgenCallBeninDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2090,13 +1889,6 @@ func LocaleRegionBeninDefault() *LocaleRegion {
 	return Default().LocaleRegion().BeninDefault()
 }
 
-// Locale.Region.bermuda
-var planLocaleRegionTypeBermudaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BermudaDefault reads Swift property Locale.Region.bermuda.
 func (t LocaleRegionType) BermudaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBermudaDefault()
@@ -2106,7 +1898,7 @@ func (t LocaleRegionType) BermudaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBermudaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BM"
-	bp, err := t.lib.bind(planLocaleRegionTypeBermudaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2128,7 +1920,6 @@ func (t LocaleRegionType) swiftgenCallBermudaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2144,13 +1935,6 @@ func LocaleRegionBermudaDefault() *LocaleRegion {
 	return Default().LocaleRegion().BermudaDefault()
 }
 
-// Locale.Region.bhutan
-var planLocaleRegionTypeBhutanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BhutanDefault reads Swift property Locale.Region.bhutan.
 func (t LocaleRegionType) BhutanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBhutanDefault()
@@ -2160,7 +1944,7 @@ func (t LocaleRegionType) BhutanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBhutanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BT"
-	bp, err := t.lib.bind(planLocaleRegionTypeBhutanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2182,7 +1966,6 @@ func (t LocaleRegionType) swiftgenCallBhutanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2198,13 +1981,6 @@ func LocaleRegionBhutanDefault() *LocaleRegion {
 	return Default().LocaleRegion().BhutanDefault()
 }
 
-// Locale.Region.bolivia
-var planLocaleRegionTypeBoliviaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BoliviaDefault reads Swift property Locale.Region.bolivia.
 func (t LocaleRegionType) BoliviaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBoliviaDefault()
@@ -2214,7 +1990,7 @@ func (t LocaleRegionType) BoliviaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBoliviaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BO"
-	bp, err := t.lib.bind(planLocaleRegionTypeBoliviaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2236,7 +2012,6 @@ func (t LocaleRegionType) swiftgenCallBoliviaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2252,13 +2027,6 @@ func LocaleRegionBoliviaDefault() *LocaleRegion {
 	return Default().LocaleRegion().BoliviaDefault()
 }
 
-// Locale.Region.bosniaHerzegovina
-var planLocaleRegionTypeBosniaHerzegovinaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BosniaHerzegovinaDefault reads Swift property Locale.Region.bosniaHerzegovina.
 func (t LocaleRegionType) BosniaHerzegovinaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBosniaHerzegovinaDefault()
@@ -2268,7 +2036,7 @@ func (t LocaleRegionType) BosniaHerzegovinaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBosniaHerzegovinaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BA"
-	bp, err := t.lib.bind(planLocaleRegionTypeBosniaHerzegovinaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2290,7 +2058,6 @@ func (t LocaleRegionType) swiftgenCallBosniaHerzegovinaDefault() (*LocaleRegion,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2306,13 +2073,6 @@ func LocaleRegionBosniaHerzegovinaDefault() *LocaleRegion {
 	return Default().LocaleRegion().BosniaHerzegovinaDefault()
 }
 
-// Locale.Region.botswana
-var planLocaleRegionTypeBotswanaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BotswanaDefault reads Swift property Locale.Region.botswana.
 func (t LocaleRegionType) BotswanaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBotswanaDefault()
@@ -2322,7 +2082,7 @@ func (t LocaleRegionType) BotswanaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBotswanaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BW"
-	bp, err := t.lib.bind(planLocaleRegionTypeBotswanaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2344,7 +2104,6 @@ func (t LocaleRegionType) swiftgenCallBotswanaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2360,13 +2119,6 @@ func LocaleRegionBotswanaDefault() *LocaleRegion {
 	return Default().LocaleRegion().BotswanaDefault()
 }
 
-// Locale.Region.bouvetIsland
-var planLocaleRegionTypeBouvetIslandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BouvetIslandDefault reads Swift property Locale.Region.bouvetIsland.
 func (t LocaleRegionType) BouvetIslandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBouvetIslandDefault()
@@ -2376,7 +2128,7 @@ func (t LocaleRegionType) BouvetIslandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBouvetIslandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BV"
-	bp, err := t.lib.bind(planLocaleRegionTypeBouvetIslandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2398,7 +2150,6 @@ func (t LocaleRegionType) swiftgenCallBouvetIslandDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2414,13 +2165,6 @@ func LocaleRegionBouvetIslandDefault() *LocaleRegion {
 	return Default().LocaleRegion().BouvetIslandDefault()
 }
 
-// Locale.Region.brazil
-var planLocaleRegionTypeBrazilDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BrazilDefault reads Swift property Locale.Region.brazil.
 func (t LocaleRegionType) BrazilDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBrazilDefault()
@@ -2430,7 +2174,7 @@ func (t LocaleRegionType) BrazilDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBrazilDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BR"
-	bp, err := t.lib.bind(planLocaleRegionTypeBrazilDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2452,7 +2196,6 @@ func (t LocaleRegionType) swiftgenCallBrazilDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2468,13 +2211,6 @@ func LocaleRegionBrazilDefault() *LocaleRegion {
 	return Default().LocaleRegion().BrazilDefault()
 }
 
-// Locale.Region.britishVirginIslands
-var planLocaleRegionTypeBritishVirginIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BritishVirginIslandsDefault reads Swift property Locale.Region.britishVirginIslands.
 func (t LocaleRegionType) BritishVirginIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBritishVirginIslandsDefault()
@@ -2484,7 +2220,7 @@ func (t LocaleRegionType) BritishVirginIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBritishVirginIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VG"
-	bp, err := t.lib.bind(planLocaleRegionTypeBritishVirginIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2506,7 +2242,6 @@ func (t LocaleRegionType) swiftgenCallBritishVirginIslandsDefault() (*LocaleRegi
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2522,13 +2257,6 @@ func LocaleRegionBritishVirginIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().BritishVirginIslandsDefault()
 }
 
-// Locale.Region.brunei
-var planLocaleRegionTypeBruneiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BruneiDefault reads Swift property Locale.Region.brunei.
 func (t LocaleRegionType) BruneiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBruneiDefault()
@@ -2538,7 +2266,7 @@ func (t LocaleRegionType) BruneiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBruneiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BN"
-	bp, err := t.lib.bind(planLocaleRegionTypeBruneiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2560,7 +2288,6 @@ func (t LocaleRegionType) swiftgenCallBruneiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2576,13 +2303,6 @@ func LocaleRegionBruneiDefault() *LocaleRegion {
 	return Default().LocaleRegion().BruneiDefault()
 }
 
-// Locale.Region.bulgaria
-var planLocaleRegionTypeBulgariaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BulgariaDefault reads Swift property Locale.Region.bulgaria.
 func (t LocaleRegionType) BulgariaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBulgariaDefault()
@@ -2592,7 +2312,7 @@ func (t LocaleRegionType) BulgariaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBulgariaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BG"
-	bp, err := t.lib.bind(planLocaleRegionTypeBulgariaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2614,7 +2334,6 @@ func (t LocaleRegionType) swiftgenCallBulgariaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2630,13 +2349,6 @@ func LocaleRegionBulgariaDefault() *LocaleRegion {
 	return Default().LocaleRegion().BulgariaDefault()
 }
 
-// Locale.Region.burkinaFaso
-var planLocaleRegionTypeBurkinaFasoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BurkinaFasoDefault reads Swift property Locale.Region.burkinaFaso.
 func (t LocaleRegionType) BurkinaFasoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBurkinaFasoDefault()
@@ -2646,7 +2358,7 @@ func (t LocaleRegionType) BurkinaFasoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBurkinaFasoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BF"
-	bp, err := t.lib.bind(planLocaleRegionTypeBurkinaFasoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2668,7 +2380,6 @@ func (t LocaleRegionType) swiftgenCallBurkinaFasoDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2684,13 +2395,6 @@ func LocaleRegionBurkinaFasoDefault() *LocaleRegion {
 	return Default().LocaleRegion().BurkinaFasoDefault()
 }
 
-// Locale.Region.burundi
-var planLocaleRegionTypeBurundiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BurundiDefault reads Swift property Locale.Region.burundi.
 func (t LocaleRegionType) BurundiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBurundiDefault()
@@ -2700,7 +2404,7 @@ func (t LocaleRegionType) BurundiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallBurundiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BI"
-	bp, err := t.lib.bind(planLocaleRegionTypeBurundiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2722,7 +2426,6 @@ func (t LocaleRegionType) swiftgenCallBurundiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2738,13 +2441,6 @@ func LocaleRegionBurundiDefault() *LocaleRegion {
 	return Default().LocaleRegion().BurundiDefault()
 }
 
-// Locale.Region.cambodia
-var planLocaleRegionTypeCambodiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CambodiaDefault reads Swift property Locale.Region.cambodia.
 func (t LocaleRegionType) CambodiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCambodiaDefault()
@@ -2754,7 +2450,7 @@ func (t LocaleRegionType) CambodiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCambodiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KH"
-	bp, err := t.lib.bind(planLocaleRegionTypeCambodiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2776,7 +2472,6 @@ func (t LocaleRegionType) swiftgenCallCambodiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2792,13 +2487,6 @@ func LocaleRegionCambodiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CambodiaDefault()
 }
 
-// Locale.Region.cameroon
-var planLocaleRegionTypeCameroonDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CameroonDefault reads Swift property Locale.Region.cameroon.
 func (t LocaleRegionType) CameroonDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCameroonDefault()
@@ -2808,7 +2496,7 @@ func (t LocaleRegionType) CameroonDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCameroonDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CM"
-	bp, err := t.lib.bind(planLocaleRegionTypeCameroonDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2830,7 +2518,6 @@ func (t LocaleRegionType) swiftgenCallCameroonDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2846,13 +2533,6 @@ func LocaleRegionCameroonDefault() *LocaleRegion {
 	return Default().LocaleRegion().CameroonDefault()
 }
 
-// Locale.Region.canada
-var planLocaleRegionTypeCanadaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CanadaDefault reads Swift property Locale.Region.canada.
 func (t LocaleRegionType) CanadaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCanadaDefault()
@@ -2862,7 +2542,7 @@ func (t LocaleRegionType) CanadaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCanadaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CA"
-	bp, err := t.lib.bind(planLocaleRegionTypeCanadaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2884,7 +2564,6 @@ func (t LocaleRegionType) swiftgenCallCanadaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2900,13 +2579,6 @@ func LocaleRegionCanadaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CanadaDefault()
 }
 
-// Locale.Region.canaryIslands
-var planLocaleRegionTypeCanaryIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CanaryIslandsDefault reads Swift property Locale.Region.canaryIslands.
 func (t LocaleRegionType) CanaryIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCanaryIslandsDefault()
@@ -2916,7 +2588,7 @@ func (t LocaleRegionType) CanaryIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCanaryIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IC"
-	bp, err := t.lib.bind(planLocaleRegionTypeCanaryIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2938,7 +2610,6 @@ func (t LocaleRegionType) swiftgenCallCanaryIslandsDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2954,13 +2625,6 @@ func LocaleRegionCanaryIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().CanaryIslandsDefault()
 }
 
-// Locale.Region.capeVerde
-var planLocaleRegionTypeCapeVerdeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CapeVerdeDefault reads Swift property Locale.Region.capeVerde.
 func (t LocaleRegionType) CapeVerdeDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCapeVerdeDefault()
@@ -2970,7 +2634,7 @@ func (t LocaleRegionType) CapeVerdeDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCapeVerdeDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CV"
-	bp, err := t.lib.bind(planLocaleRegionTypeCapeVerdeDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2992,7 +2656,6 @@ func (t LocaleRegionType) swiftgenCallCapeVerdeDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3008,13 +2671,6 @@ func LocaleRegionCapeVerdeDefault() *LocaleRegion {
 	return Default().LocaleRegion().CapeVerdeDefault()
 }
 
-// Locale.Region.caribbeanNetherlands
-var planLocaleRegionTypeCaribbeanNetherlandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CaribbeanNetherlandsDefault reads Swift property Locale.Region.caribbeanNetherlands.
 func (t LocaleRegionType) CaribbeanNetherlandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCaribbeanNetherlandsDefault()
@@ -3024,7 +2680,7 @@ func (t LocaleRegionType) CaribbeanNetherlandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCaribbeanNetherlandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BQ"
-	bp, err := t.lib.bind(planLocaleRegionTypeCaribbeanNetherlandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3046,7 +2702,6 @@ func (t LocaleRegionType) swiftgenCallCaribbeanNetherlandsDefault() (*LocaleRegi
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3062,13 +2717,6 @@ func LocaleRegionCaribbeanNetherlandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().CaribbeanNetherlandsDefault()
 }
 
-// Locale.Region.caymanIslands
-var planLocaleRegionTypeCaymanIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CaymanIslandsDefault reads Swift property Locale.Region.caymanIslands.
 func (t LocaleRegionType) CaymanIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCaymanIslandsDefault()
@@ -3078,7 +2726,7 @@ func (t LocaleRegionType) CaymanIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCaymanIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KY"
-	bp, err := t.lib.bind(planLocaleRegionTypeCaymanIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3100,7 +2748,6 @@ func (t LocaleRegionType) swiftgenCallCaymanIslandsDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3116,13 +2763,6 @@ func LocaleRegionCaymanIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().CaymanIslandsDefault()
 }
 
-// Locale.Region.centralAfricanRepublic
-var planLocaleRegionTypeCentralAfricanRepublicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CentralAfricanRepublicDefault reads Swift property Locale.Region.centralAfricanRepublic.
 func (t LocaleRegionType) CentralAfricanRepublicDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCentralAfricanRepublicDefault()
@@ -3132,7 +2772,7 @@ func (t LocaleRegionType) CentralAfricanRepublicDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCentralAfricanRepublicDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CF"
-	bp, err := t.lib.bind(planLocaleRegionTypeCentralAfricanRepublicDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3154,7 +2794,6 @@ func (t LocaleRegionType) swiftgenCallCentralAfricanRepublicDefault() (*LocaleRe
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3170,13 +2809,6 @@ func LocaleRegionCentralAfricanRepublicDefault() *LocaleRegion {
 	return Default().LocaleRegion().CentralAfricanRepublicDefault()
 }
 
-// Locale.Region.ceutaMelilla
-var planLocaleRegionTypeCeutaMelillaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CeutaMelillaDefault reads Swift property Locale.Region.ceutaMelilla.
 func (t LocaleRegionType) CeutaMelillaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCeutaMelillaDefault()
@@ -3186,7 +2818,7 @@ func (t LocaleRegionType) CeutaMelillaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCeutaMelillaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "EA"
-	bp, err := t.lib.bind(planLocaleRegionTypeCeutaMelillaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3208,7 +2840,6 @@ func (t LocaleRegionType) swiftgenCallCeutaMelillaDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3224,13 +2855,6 @@ func LocaleRegionCeutaMelillaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CeutaMelillaDefault()
 }
 
-// Locale.Region.chad
-var planLocaleRegionTypeChadDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChadDefault reads Swift property Locale.Region.chad.
 func (t LocaleRegionType) ChadDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChadDefault()
@@ -3240,7 +2864,7 @@ func (t LocaleRegionType) ChadDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallChadDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TD"
-	bp, err := t.lib.bind(planLocaleRegionTypeChadDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3262,7 +2886,6 @@ func (t LocaleRegionType) swiftgenCallChadDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3278,13 +2901,6 @@ func LocaleRegionChadDefault() *LocaleRegion {
 	return Default().LocaleRegion().ChadDefault()
 }
 
-// Locale.Region.chagosArchipelago
-var planLocaleRegionTypeChagosArchipelagoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChagosArchipelagoDefault reads Swift property Locale.Region.chagosArchipelago.
 func (t LocaleRegionType) ChagosArchipelagoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChagosArchipelagoDefault()
@@ -3294,7 +2910,7 @@ func (t LocaleRegionType) ChagosArchipelagoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallChagosArchipelagoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IO"
-	bp, err := t.lib.bind(planLocaleRegionTypeChagosArchipelagoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3316,7 +2932,6 @@ func (t LocaleRegionType) swiftgenCallChagosArchipelagoDefault() (*LocaleRegion,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3332,13 +2947,6 @@ func LocaleRegionChagosArchipelagoDefault() *LocaleRegion {
 	return Default().LocaleRegion().ChagosArchipelagoDefault()
 }
 
-// Locale.Region.chile
-var planLocaleRegionTypeChileDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChileDefault reads Swift property Locale.Region.chile.
 func (t LocaleRegionType) ChileDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChileDefault()
@@ -3348,7 +2956,7 @@ func (t LocaleRegionType) ChileDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallChileDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CL"
-	bp, err := t.lib.bind(planLocaleRegionTypeChileDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3370,7 +2978,6 @@ func (t LocaleRegionType) swiftgenCallChileDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3386,13 +2993,6 @@ func LocaleRegionChileDefault() *LocaleRegion {
 	return Default().LocaleRegion().ChileDefault()
 }
 
-// Locale.Region.chinaMainland
-var planLocaleRegionTypeChinaMainlandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChinaMainlandDefault reads Swift property Locale.Region.chinaMainland.
 func (t LocaleRegionType) ChinaMainlandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChinaMainlandDefault()
@@ -3402,7 +3002,7 @@ func (t LocaleRegionType) ChinaMainlandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallChinaMainlandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CN"
-	bp, err := t.lib.bind(planLocaleRegionTypeChinaMainlandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3424,7 +3024,6 @@ func (t LocaleRegionType) swiftgenCallChinaMainlandDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3440,13 +3039,6 @@ func LocaleRegionChinaMainlandDefault() *LocaleRegion {
 	return Default().LocaleRegion().ChinaMainlandDefault()
 }
 
-// Locale.Region.christmasIsland
-var planLocaleRegionTypeChristmasIslandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChristmasIslandDefault reads Swift property Locale.Region.christmasIsland.
 func (t LocaleRegionType) ChristmasIslandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChristmasIslandDefault()
@@ -3456,7 +3048,7 @@ func (t LocaleRegionType) ChristmasIslandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallChristmasIslandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CX"
-	bp, err := t.lib.bind(planLocaleRegionTypeChristmasIslandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3478,7 +3070,6 @@ func (t LocaleRegionType) swiftgenCallChristmasIslandDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3494,13 +3085,6 @@ func LocaleRegionChristmasIslandDefault() *LocaleRegion {
 	return Default().LocaleRegion().ChristmasIslandDefault()
 }
 
-// Locale.Region.clippertonIsland
-var planLocaleRegionTypeClippertonIslandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ClippertonIslandDefault reads Swift property Locale.Region.clippertonIsland.
 func (t LocaleRegionType) ClippertonIslandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallClippertonIslandDefault()
@@ -3510,7 +3094,7 @@ func (t LocaleRegionType) ClippertonIslandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallClippertonIslandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CP"
-	bp, err := t.lib.bind(planLocaleRegionTypeClippertonIslandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3532,7 +3116,6 @@ func (t LocaleRegionType) swiftgenCallClippertonIslandDefault() (*LocaleRegion, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3548,13 +3131,6 @@ func LocaleRegionClippertonIslandDefault() *LocaleRegion {
 	return Default().LocaleRegion().ClippertonIslandDefault()
 }
 
-// Locale.Region.cocosIslands
-var planLocaleRegionTypeCocosIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CocosIslandsDefault reads Swift property Locale.Region.cocosIslands.
 func (t LocaleRegionType) CocosIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCocosIslandsDefault()
@@ -3564,7 +3140,7 @@ func (t LocaleRegionType) CocosIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCocosIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CC"
-	bp, err := t.lib.bind(planLocaleRegionTypeCocosIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3586,7 +3162,6 @@ func (t LocaleRegionType) swiftgenCallCocosIslandsDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3602,13 +3177,6 @@ func LocaleRegionCocosIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().CocosIslandsDefault()
 }
 
-// Locale.Region.colombia
-var planLocaleRegionTypeColombiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ColombiaDefault reads Swift property Locale.Region.colombia.
 func (t LocaleRegionType) ColombiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallColombiaDefault()
@@ -3618,7 +3186,7 @@ func (t LocaleRegionType) ColombiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallColombiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CO"
-	bp, err := t.lib.bind(planLocaleRegionTypeColombiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3640,7 +3208,6 @@ func (t LocaleRegionType) swiftgenCallColombiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3656,13 +3223,6 @@ func LocaleRegionColombiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().ColombiaDefault()
 }
 
-// Locale.Region.comoros
-var planLocaleRegionTypeComorosDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ComorosDefault reads Swift property Locale.Region.comoros.
 func (t LocaleRegionType) ComorosDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallComorosDefault()
@@ -3672,7 +3232,7 @@ func (t LocaleRegionType) ComorosDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallComorosDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KM"
-	bp, err := t.lib.bind(planLocaleRegionTypeComorosDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3694,7 +3254,6 @@ func (t LocaleRegionType) swiftgenCallComorosDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3710,13 +3269,6 @@ func LocaleRegionComorosDefault() *LocaleRegion {
 	return Default().LocaleRegion().ComorosDefault()
 }
 
-// Locale.Region.congoBrazzaville
-var planLocaleRegionTypeCongoBrazzavilleDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CongoBrazzavilleDefault reads Swift property Locale.Region.congoBrazzaville.
 func (t LocaleRegionType) CongoBrazzavilleDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCongoBrazzavilleDefault()
@@ -3726,7 +3278,7 @@ func (t LocaleRegionType) CongoBrazzavilleDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCongoBrazzavilleDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CG"
-	bp, err := t.lib.bind(planLocaleRegionTypeCongoBrazzavilleDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3748,7 +3300,6 @@ func (t LocaleRegionType) swiftgenCallCongoBrazzavilleDefault() (*LocaleRegion, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3764,13 +3315,6 @@ func LocaleRegionCongoBrazzavilleDefault() *LocaleRegion {
 	return Default().LocaleRegion().CongoBrazzavilleDefault()
 }
 
-// Locale.Region.congoKinshasa
-var planLocaleRegionTypeCongoKinshasaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CongoKinshasaDefault reads Swift property Locale.Region.congoKinshasa.
 func (t LocaleRegionType) CongoKinshasaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCongoKinshasaDefault()
@@ -3780,7 +3324,7 @@ func (t LocaleRegionType) CongoKinshasaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCongoKinshasaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CD"
-	bp, err := t.lib.bind(planLocaleRegionTypeCongoKinshasaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3802,7 +3346,6 @@ func (t LocaleRegionType) swiftgenCallCongoKinshasaDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3818,13 +3361,6 @@ func LocaleRegionCongoKinshasaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CongoKinshasaDefault()
 }
 
-// Locale.Region.cookIslands
-var planLocaleRegionTypeCookIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CookIslandsDefault reads Swift property Locale.Region.cookIslands.
 func (t LocaleRegionType) CookIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCookIslandsDefault()
@@ -3834,7 +3370,7 @@ func (t LocaleRegionType) CookIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCookIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CK"
-	bp, err := t.lib.bind(planLocaleRegionTypeCookIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3856,7 +3392,6 @@ func (t LocaleRegionType) swiftgenCallCookIslandsDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3872,13 +3407,6 @@ func LocaleRegionCookIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().CookIslandsDefault()
 }
 
-// Locale.Region.costaRica
-var planLocaleRegionTypeCostaRicaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CostaRicaDefault reads Swift property Locale.Region.costaRica.
 func (t LocaleRegionType) CostaRicaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCostaRicaDefault()
@@ -3888,7 +3416,7 @@ func (t LocaleRegionType) CostaRicaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCostaRicaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CR"
-	bp, err := t.lib.bind(planLocaleRegionTypeCostaRicaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3910,7 +3438,6 @@ func (t LocaleRegionType) swiftgenCallCostaRicaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3926,13 +3453,6 @@ func LocaleRegionCostaRicaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CostaRicaDefault()
 }
 
-// Locale.Region.côteDIvoire
-var planLocaleRegionTypeCôteDIvoireDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CôteDIvoireDefault reads Swift property Locale.Region.côteDIvoire.
 func (t LocaleRegionType) CôteDIvoireDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCôteDIvoireDefault()
@@ -3942,7 +3462,7 @@ func (t LocaleRegionType) CôteDIvoireDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCôteDIvoireDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CI"
-	bp, err := t.lib.bind(planLocaleRegionTypeCôteDIvoireDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3964,7 +3484,6 @@ func (t LocaleRegionType) swiftgenCallCôteDIvoireDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3980,13 +3499,6 @@ func LocaleRegionCôteDIvoireDefault() *LocaleRegion {
 	return Default().LocaleRegion().CôteDIvoireDefault()
 }
 
-// Locale.Region.croatia
-var planLocaleRegionTypeCroatiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CroatiaDefault reads Swift property Locale.Region.croatia.
 func (t LocaleRegionType) CroatiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCroatiaDefault()
@@ -3996,7 +3508,7 @@ func (t LocaleRegionType) CroatiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCroatiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HR"
-	bp, err := t.lib.bind(planLocaleRegionTypeCroatiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4018,7 +3530,6 @@ func (t LocaleRegionType) swiftgenCallCroatiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4034,13 +3545,6 @@ func LocaleRegionCroatiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CroatiaDefault()
 }
 
-// Locale.Region.cuba
-var planLocaleRegionTypeCubaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CubaDefault reads Swift property Locale.Region.cuba.
 func (t LocaleRegionType) CubaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCubaDefault()
@@ -4050,7 +3554,7 @@ func (t LocaleRegionType) CubaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCubaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CU"
-	bp, err := t.lib.bind(planLocaleRegionTypeCubaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4072,7 +3576,6 @@ func (t LocaleRegionType) swiftgenCallCubaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4088,13 +3591,6 @@ func LocaleRegionCubaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CubaDefault()
 }
 
-// Locale.Region.curaçao
-var planLocaleRegionTypeCuraçaoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CuraçaoDefault reads Swift property Locale.Region.curaçao.
 func (t LocaleRegionType) CuraçaoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCuraçaoDefault()
@@ -4104,7 +3600,7 @@ func (t LocaleRegionType) CuraçaoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCuraçaoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CW"
-	bp, err := t.lib.bind(planLocaleRegionTypeCuraçaoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4126,7 +3622,6 @@ func (t LocaleRegionType) swiftgenCallCuraçaoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4142,13 +3637,6 @@ func LocaleRegionCuraçaoDefault() *LocaleRegion {
 	return Default().LocaleRegion().CuraçaoDefault()
 }
 
-// Locale.Region.cyprus
-var planLocaleRegionTypeCyprusDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CyprusDefault reads Swift property Locale.Region.cyprus.
 func (t LocaleRegionType) CyprusDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCyprusDefault()
@@ -4158,7 +3646,7 @@ func (t LocaleRegionType) CyprusDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCyprusDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CY"
-	bp, err := t.lib.bind(planLocaleRegionTypeCyprusDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4180,7 +3668,6 @@ func (t LocaleRegionType) swiftgenCallCyprusDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4196,13 +3683,6 @@ func LocaleRegionCyprusDefault() *LocaleRegion {
 	return Default().LocaleRegion().CyprusDefault()
 }
 
-// Locale.Region.czechia
-var planLocaleRegionTypeCzechiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CzechiaDefault reads Swift property Locale.Region.czechia.
 func (t LocaleRegionType) CzechiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCzechiaDefault()
@@ -4212,7 +3692,7 @@ func (t LocaleRegionType) CzechiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallCzechiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeCzechiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4234,7 +3714,6 @@ func (t LocaleRegionType) swiftgenCallCzechiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4250,13 +3729,6 @@ func LocaleRegionCzechiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().CzechiaDefault()
 }
 
-// Locale.Region.denmark
-var planLocaleRegionTypeDenmarkDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DenmarkDefault reads Swift property Locale.Region.denmark.
 func (t LocaleRegionType) DenmarkDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDenmarkDefault()
@@ -4266,7 +3738,7 @@ func (t LocaleRegionType) DenmarkDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallDenmarkDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DK"
-	bp, err := t.lib.bind(planLocaleRegionTypeDenmarkDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4288,7 +3760,6 @@ func (t LocaleRegionType) swiftgenCallDenmarkDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4304,13 +3775,6 @@ func LocaleRegionDenmarkDefault() *LocaleRegion {
 	return Default().LocaleRegion().DenmarkDefault()
 }
 
-// Locale.Region.diegoGarcia
-var planLocaleRegionTypeDiegoGarciaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DiegoGarciaDefault reads Swift property Locale.Region.diegoGarcia.
 func (t LocaleRegionType) DiegoGarciaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDiegoGarciaDefault()
@@ -4320,7 +3784,7 @@ func (t LocaleRegionType) DiegoGarciaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallDiegoGarciaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DG"
-	bp, err := t.lib.bind(planLocaleRegionTypeDiegoGarciaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4342,7 +3806,6 @@ func (t LocaleRegionType) swiftgenCallDiegoGarciaDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4358,13 +3821,6 @@ func LocaleRegionDiegoGarciaDefault() *LocaleRegion {
 	return Default().LocaleRegion().DiegoGarciaDefault()
 }
 
-// Locale.Region.djibouti
-var planLocaleRegionTypeDjiboutiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DjiboutiDefault reads Swift property Locale.Region.djibouti.
 func (t LocaleRegionType) DjiboutiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDjiboutiDefault()
@@ -4374,7 +3830,7 @@ func (t LocaleRegionType) DjiboutiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallDjiboutiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DJ"
-	bp, err := t.lib.bind(planLocaleRegionTypeDjiboutiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4396,7 +3852,6 @@ func (t LocaleRegionType) swiftgenCallDjiboutiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4412,13 +3867,6 @@ func LocaleRegionDjiboutiDefault() *LocaleRegion {
 	return Default().LocaleRegion().DjiboutiDefault()
 }
 
-// Locale.Region.dominica
-var planLocaleRegionTypeDominicaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DominicaDefault reads Swift property Locale.Region.dominica.
 func (t LocaleRegionType) DominicaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDominicaDefault()
@@ -4428,7 +3876,7 @@ func (t LocaleRegionType) DominicaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallDominicaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DM"
-	bp, err := t.lib.bind(planLocaleRegionTypeDominicaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4450,7 +3898,6 @@ func (t LocaleRegionType) swiftgenCallDominicaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4466,13 +3913,6 @@ func LocaleRegionDominicaDefault() *LocaleRegion {
 	return Default().LocaleRegion().DominicaDefault()
 }
 
-// Locale.Region.dominicanRepublic
-var planLocaleRegionTypeDominicanRepublicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DominicanRepublicDefault reads Swift property Locale.Region.dominicanRepublic.
 func (t LocaleRegionType) DominicanRepublicDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDominicanRepublicDefault()
@@ -4482,7 +3922,7 @@ func (t LocaleRegionType) DominicanRepublicDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallDominicanRepublicDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DO"
-	bp, err := t.lib.bind(planLocaleRegionTypeDominicanRepublicDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4504,7 +3944,6 @@ func (t LocaleRegionType) swiftgenCallDominicanRepublicDefault() (*LocaleRegion,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4520,13 +3959,6 @@ func LocaleRegionDominicanRepublicDefault() *LocaleRegion {
 	return Default().LocaleRegion().DominicanRepublicDefault()
 }
 
-// Locale.Region.ecuador
-var planLocaleRegionTypeEcuadorDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EcuadorDefault reads Swift property Locale.Region.ecuador.
 func (t LocaleRegionType) EcuadorDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEcuadorDefault()
@@ -4536,7 +3968,7 @@ func (t LocaleRegionType) EcuadorDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEcuadorDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "EC"
-	bp, err := t.lib.bind(planLocaleRegionTypeEcuadorDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4558,7 +3990,6 @@ func (t LocaleRegionType) swiftgenCallEcuadorDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4574,13 +4005,6 @@ func LocaleRegionEcuadorDefault() *LocaleRegion {
 	return Default().LocaleRegion().EcuadorDefault()
 }
 
-// Locale.Region.egypt
-var planLocaleRegionTypeEgyptDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EgyptDefault reads Swift property Locale.Region.egypt.
 func (t LocaleRegionType) EgyptDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEgyptDefault()
@@ -4590,7 +4014,7 @@ func (t LocaleRegionType) EgyptDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEgyptDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "EG"
-	bp, err := t.lib.bind(planLocaleRegionTypeEgyptDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4612,7 +4036,6 @@ func (t LocaleRegionType) swiftgenCallEgyptDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4628,13 +4051,6 @@ func LocaleRegionEgyptDefault() *LocaleRegion {
 	return Default().LocaleRegion().EgyptDefault()
 }
 
-// Locale.Region.elSalvador
-var planLocaleRegionTypeElSalvadorDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ElSalvadorDefault reads Swift property Locale.Region.elSalvador.
 func (t LocaleRegionType) ElSalvadorDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallElSalvadorDefault()
@@ -4644,7 +4060,7 @@ func (t LocaleRegionType) ElSalvadorDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallElSalvadorDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SV"
-	bp, err := t.lib.bind(planLocaleRegionTypeElSalvadorDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4666,7 +4082,6 @@ func (t LocaleRegionType) swiftgenCallElSalvadorDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4682,13 +4097,6 @@ func LocaleRegionElSalvadorDefault() *LocaleRegion {
 	return Default().LocaleRegion().ElSalvadorDefault()
 }
 
-// Locale.Region.equatorialGuinea
-var planLocaleRegionTypeEquatorialGuineaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EquatorialGuineaDefault reads Swift property Locale.Region.equatorialGuinea.
 func (t LocaleRegionType) EquatorialGuineaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEquatorialGuineaDefault()
@@ -4698,7 +4106,7 @@ func (t LocaleRegionType) EquatorialGuineaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEquatorialGuineaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GQ"
-	bp, err := t.lib.bind(planLocaleRegionTypeEquatorialGuineaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4720,7 +4128,6 @@ func (t LocaleRegionType) swiftgenCallEquatorialGuineaDefault() (*LocaleRegion, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4736,13 +4143,6 @@ func LocaleRegionEquatorialGuineaDefault() *LocaleRegion {
 	return Default().LocaleRegion().EquatorialGuineaDefault()
 }
 
-// Locale.Region.eritrea
-var planLocaleRegionTypeEritreaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EritreaDefault reads Swift property Locale.Region.eritrea.
 func (t LocaleRegionType) EritreaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEritreaDefault()
@@ -4752,7 +4152,7 @@ func (t LocaleRegionType) EritreaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEritreaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ER"
-	bp, err := t.lib.bind(planLocaleRegionTypeEritreaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4774,7 +4174,6 @@ func (t LocaleRegionType) swiftgenCallEritreaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4790,13 +4189,6 @@ func LocaleRegionEritreaDefault() *LocaleRegion {
 	return Default().LocaleRegion().EritreaDefault()
 }
 
-// Locale.Region.estonia
-var planLocaleRegionTypeEstoniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EstoniaDefault reads Swift property Locale.Region.estonia.
 func (t LocaleRegionType) EstoniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEstoniaDefault()
@@ -4806,7 +4198,7 @@ func (t LocaleRegionType) EstoniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEstoniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "EE"
-	bp, err := t.lib.bind(planLocaleRegionTypeEstoniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4828,7 +4220,6 @@ func (t LocaleRegionType) swiftgenCallEstoniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4844,13 +4235,6 @@ func LocaleRegionEstoniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().EstoniaDefault()
 }
 
-// Locale.Region.eswatini
-var planLocaleRegionTypeEswatiniDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EswatiniDefault reads Swift property Locale.Region.eswatini.
 func (t LocaleRegionType) EswatiniDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEswatiniDefault()
@@ -4860,7 +4244,7 @@ func (t LocaleRegionType) EswatiniDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEswatiniDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeEswatiniDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4882,7 +4266,6 @@ func (t LocaleRegionType) swiftgenCallEswatiniDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4898,13 +4281,6 @@ func LocaleRegionEswatiniDefault() *LocaleRegion {
 	return Default().LocaleRegion().EswatiniDefault()
 }
 
-// Locale.Region.ethiopia
-var planLocaleRegionTypeEthiopiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EthiopiaDefault reads Swift property Locale.Region.ethiopia.
 func (t LocaleRegionType) EthiopiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEthiopiaDefault()
@@ -4914,7 +4290,7 @@ func (t LocaleRegionType) EthiopiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallEthiopiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ET"
-	bp, err := t.lib.bind(planLocaleRegionTypeEthiopiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4936,7 +4312,6 @@ func (t LocaleRegionType) swiftgenCallEthiopiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4952,13 +4327,6 @@ func LocaleRegionEthiopiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().EthiopiaDefault()
 }
 
-// Locale.Region.falklandIslands
-var planLocaleRegionTypeFalklandIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FalklandIslandsDefault reads Swift property Locale.Region.falklandIslands.
 func (t LocaleRegionType) FalklandIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFalklandIslandsDefault()
@@ -4968,7 +4336,7 @@ func (t LocaleRegionType) FalklandIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFalklandIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FK"
-	bp, err := t.lib.bind(planLocaleRegionTypeFalklandIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4990,7 +4358,6 @@ func (t LocaleRegionType) swiftgenCallFalklandIslandsDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5006,13 +4373,6 @@ func LocaleRegionFalklandIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().FalklandIslandsDefault()
 }
 
-// Locale.Region.faroeIslands
-var planLocaleRegionTypeFaroeIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FaroeIslandsDefault reads Swift property Locale.Region.faroeIslands.
 func (t LocaleRegionType) FaroeIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFaroeIslandsDefault()
@@ -5022,7 +4382,7 @@ func (t LocaleRegionType) FaroeIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFaroeIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FO"
-	bp, err := t.lib.bind(planLocaleRegionTypeFaroeIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5044,7 +4404,6 @@ func (t LocaleRegionType) swiftgenCallFaroeIslandsDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5060,13 +4419,6 @@ func LocaleRegionFaroeIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().FaroeIslandsDefault()
 }
 
-// Locale.Region.fiji
-var planLocaleRegionTypeFijiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FijiDefault reads Swift property Locale.Region.fiji.
 func (t LocaleRegionType) FijiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFijiDefault()
@@ -5076,7 +4428,7 @@ func (t LocaleRegionType) FijiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFijiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FJ"
-	bp, err := t.lib.bind(planLocaleRegionTypeFijiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5098,7 +4450,6 @@ func (t LocaleRegionType) swiftgenCallFijiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5114,13 +4465,6 @@ func LocaleRegionFijiDefault() *LocaleRegion {
 	return Default().LocaleRegion().FijiDefault()
 }
 
-// Locale.Region.finland
-var planLocaleRegionTypeFinlandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FinlandDefault reads Swift property Locale.Region.finland.
 func (t LocaleRegionType) FinlandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFinlandDefault()
@@ -5130,7 +4474,7 @@ func (t LocaleRegionType) FinlandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFinlandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FI"
-	bp, err := t.lib.bind(planLocaleRegionTypeFinlandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5152,7 +4496,6 @@ func (t LocaleRegionType) swiftgenCallFinlandDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5168,13 +4511,6 @@ func LocaleRegionFinlandDefault() *LocaleRegion {
 	return Default().LocaleRegion().FinlandDefault()
 }
 
-// Locale.Region.france
-var planLocaleRegionTypeFranceDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FranceDefault reads Swift property Locale.Region.france.
 func (t LocaleRegionType) FranceDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFranceDefault()
@@ -5184,7 +4520,7 @@ func (t LocaleRegionType) FranceDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFranceDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FR"
-	bp, err := t.lib.bind(planLocaleRegionTypeFranceDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5206,7 +4542,6 @@ func (t LocaleRegionType) swiftgenCallFranceDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5222,13 +4557,6 @@ func LocaleRegionFranceDefault() *LocaleRegion {
 	return Default().LocaleRegion().FranceDefault()
 }
 
-// Locale.Region.frenchGuiana
-var planLocaleRegionTypeFrenchGuianaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FrenchGuianaDefault reads Swift property Locale.Region.frenchGuiana.
 func (t LocaleRegionType) FrenchGuianaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFrenchGuianaDefault()
@@ -5238,7 +4566,7 @@ func (t LocaleRegionType) FrenchGuianaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFrenchGuianaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GF"
-	bp, err := t.lib.bind(planLocaleRegionTypeFrenchGuianaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5260,7 +4588,6 @@ func (t LocaleRegionType) swiftgenCallFrenchGuianaDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5276,13 +4603,6 @@ func LocaleRegionFrenchGuianaDefault() *LocaleRegion {
 	return Default().LocaleRegion().FrenchGuianaDefault()
 }
 
-// Locale.Region.frenchPolynesia
-var planLocaleRegionTypeFrenchPolynesiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FrenchPolynesiaDefault reads Swift property Locale.Region.frenchPolynesia.
 func (t LocaleRegionType) FrenchPolynesiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFrenchPolynesiaDefault()
@@ -5292,7 +4612,7 @@ func (t LocaleRegionType) FrenchPolynesiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFrenchPolynesiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PF"
-	bp, err := t.lib.bind(planLocaleRegionTypeFrenchPolynesiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5314,7 +4634,6 @@ func (t LocaleRegionType) swiftgenCallFrenchPolynesiaDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5330,13 +4649,6 @@ func LocaleRegionFrenchPolynesiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().FrenchPolynesiaDefault()
 }
 
-// Locale.Region.frenchSouthernTerritories
-var planLocaleRegionTypeFrenchSouthernTerritoriesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FrenchSouthernTerritoriesDefault reads Swift property Locale.Region.frenchSouthernTerritories.
 func (t LocaleRegionType) FrenchSouthernTerritoriesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFrenchSouthernTerritoriesDefault()
@@ -5346,7 +4658,7 @@ func (t LocaleRegionType) FrenchSouthernTerritoriesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallFrenchSouthernTerritoriesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TF"
-	bp, err := t.lib.bind(planLocaleRegionTypeFrenchSouthernTerritoriesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5368,7 +4680,6 @@ func (t LocaleRegionType) swiftgenCallFrenchSouthernTerritoriesDefault() (*Local
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5384,13 +4695,6 @@ func LocaleRegionFrenchSouthernTerritoriesDefault() *LocaleRegion {
 	return Default().LocaleRegion().FrenchSouthernTerritoriesDefault()
 }
 
-// Locale.Region.gabon
-var planLocaleRegionTypeGabonDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GabonDefault reads Swift property Locale.Region.gabon.
 func (t LocaleRegionType) GabonDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGabonDefault()
@@ -5400,7 +4704,7 @@ func (t LocaleRegionType) GabonDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGabonDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GA"
-	bp, err := t.lib.bind(planLocaleRegionTypeGabonDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5422,7 +4726,6 @@ func (t LocaleRegionType) swiftgenCallGabonDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5438,13 +4741,6 @@ func LocaleRegionGabonDefault() *LocaleRegion {
 	return Default().LocaleRegion().GabonDefault()
 }
 
-// Locale.Region.gambia
-var planLocaleRegionTypeGambiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GambiaDefault reads Swift property Locale.Region.gambia.
 func (t LocaleRegionType) GambiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGambiaDefault()
@@ -5454,7 +4750,7 @@ func (t LocaleRegionType) GambiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGambiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GM"
-	bp, err := t.lib.bind(planLocaleRegionTypeGambiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5476,7 +4772,6 @@ func (t LocaleRegionType) swiftgenCallGambiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5492,13 +4787,6 @@ func LocaleRegionGambiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GambiaDefault()
 }
 
-// Locale.Region.georgia
-var planLocaleRegionTypeGeorgiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GeorgiaDefault reads Swift property Locale.Region.georgia.
 func (t LocaleRegionType) GeorgiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGeorgiaDefault()
@@ -5508,7 +4796,7 @@ func (t LocaleRegionType) GeorgiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGeorgiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GE"
-	bp, err := t.lib.bind(planLocaleRegionTypeGeorgiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5530,7 +4818,6 @@ func (t LocaleRegionType) swiftgenCallGeorgiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5546,13 +4833,6 @@ func LocaleRegionGeorgiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GeorgiaDefault()
 }
 
-// Locale.Region.germany
-var planLocaleRegionTypeGermanyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GermanyDefault reads Swift property Locale.Region.germany.
 func (t LocaleRegionType) GermanyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGermanyDefault()
@@ -5562,7 +4842,7 @@ func (t LocaleRegionType) GermanyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGermanyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "DE"
-	bp, err := t.lib.bind(planLocaleRegionTypeGermanyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5584,7 +4864,6 @@ func (t LocaleRegionType) swiftgenCallGermanyDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5600,13 +4879,6 @@ func LocaleRegionGermanyDefault() *LocaleRegion {
 	return Default().LocaleRegion().GermanyDefault()
 }
 
-// Locale.Region.ghana
-var planLocaleRegionTypeGhanaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GhanaDefault reads Swift property Locale.Region.ghana.
 func (t LocaleRegionType) GhanaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGhanaDefault()
@@ -5616,7 +4888,7 @@ func (t LocaleRegionType) GhanaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGhanaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GH"
-	bp, err := t.lib.bind(planLocaleRegionTypeGhanaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5638,7 +4910,6 @@ func (t LocaleRegionType) swiftgenCallGhanaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5654,13 +4925,6 @@ func LocaleRegionGhanaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GhanaDefault()
 }
 
-// Locale.Region.gibraltar
-var planLocaleRegionTypeGibraltarDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GibraltarDefault reads Swift property Locale.Region.gibraltar.
 func (t LocaleRegionType) GibraltarDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGibraltarDefault()
@@ -5670,7 +4934,7 @@ func (t LocaleRegionType) GibraltarDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGibraltarDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GI"
-	bp, err := t.lib.bind(planLocaleRegionTypeGibraltarDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5692,7 +4956,6 @@ func (t LocaleRegionType) swiftgenCallGibraltarDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5708,13 +4971,6 @@ func LocaleRegionGibraltarDefault() *LocaleRegion {
 	return Default().LocaleRegion().GibraltarDefault()
 }
 
-// Locale.Region.greece
-var planLocaleRegionTypeGreeceDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GreeceDefault reads Swift property Locale.Region.greece.
 func (t LocaleRegionType) GreeceDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGreeceDefault()
@@ -5724,7 +4980,7 @@ func (t LocaleRegionType) GreeceDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGreeceDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GR"
-	bp, err := t.lib.bind(planLocaleRegionTypeGreeceDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5746,7 +5002,6 @@ func (t LocaleRegionType) swiftgenCallGreeceDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5762,13 +5017,6 @@ func LocaleRegionGreeceDefault() *LocaleRegion {
 	return Default().LocaleRegion().GreeceDefault()
 }
 
-// Locale.Region.greenland
-var planLocaleRegionTypeGreenlandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GreenlandDefault reads Swift property Locale.Region.greenland.
 func (t LocaleRegionType) GreenlandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGreenlandDefault()
@@ -5778,7 +5026,7 @@ func (t LocaleRegionType) GreenlandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGreenlandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GL"
-	bp, err := t.lib.bind(planLocaleRegionTypeGreenlandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5800,7 +5048,6 @@ func (t LocaleRegionType) swiftgenCallGreenlandDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5816,13 +5063,6 @@ func LocaleRegionGreenlandDefault() *LocaleRegion {
 	return Default().LocaleRegion().GreenlandDefault()
 }
 
-// Locale.Region.grenada
-var planLocaleRegionTypeGrenadaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GrenadaDefault reads Swift property Locale.Region.grenada.
 func (t LocaleRegionType) GrenadaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGrenadaDefault()
@@ -5832,7 +5072,7 @@ func (t LocaleRegionType) GrenadaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGrenadaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GD"
-	bp, err := t.lib.bind(planLocaleRegionTypeGrenadaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5854,7 +5094,6 @@ func (t LocaleRegionType) swiftgenCallGrenadaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5870,13 +5109,6 @@ func LocaleRegionGrenadaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GrenadaDefault()
 }
 
-// Locale.Region.guadeloupe
-var planLocaleRegionTypeGuadeloupeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuadeloupeDefault reads Swift property Locale.Region.guadeloupe.
 func (t LocaleRegionType) GuadeloupeDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuadeloupeDefault()
@@ -5886,7 +5118,7 @@ func (t LocaleRegionType) GuadeloupeDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuadeloupeDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GP"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuadeloupeDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5908,7 +5140,6 @@ func (t LocaleRegionType) swiftgenCallGuadeloupeDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5924,13 +5155,6 @@ func LocaleRegionGuadeloupeDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuadeloupeDefault()
 }
 
-// Locale.Region.guam
-var planLocaleRegionTypeGuamDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuamDefault reads Swift property Locale.Region.guam.
 func (t LocaleRegionType) GuamDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuamDefault()
@@ -5940,7 +5164,7 @@ func (t LocaleRegionType) GuamDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuamDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GU"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuamDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5962,7 +5186,6 @@ func (t LocaleRegionType) swiftgenCallGuamDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5978,13 +5201,6 @@ func LocaleRegionGuamDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuamDefault()
 }
 
-// Locale.Region.guatemala
-var planLocaleRegionTypeGuatemalaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuatemalaDefault reads Swift property Locale.Region.guatemala.
 func (t LocaleRegionType) GuatemalaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuatemalaDefault()
@@ -5994,7 +5210,7 @@ func (t LocaleRegionType) GuatemalaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuatemalaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GT"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuatemalaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6016,7 +5232,6 @@ func (t LocaleRegionType) swiftgenCallGuatemalaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6032,13 +5247,6 @@ func LocaleRegionGuatemalaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuatemalaDefault()
 }
 
-// Locale.Region.guernsey
-var planLocaleRegionTypeGuernseyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuernseyDefault reads Swift property Locale.Region.guernsey.
 func (t LocaleRegionType) GuernseyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuernseyDefault()
@@ -6048,7 +5256,7 @@ func (t LocaleRegionType) GuernseyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuernseyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GG"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuernseyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6070,7 +5278,6 @@ func (t LocaleRegionType) swiftgenCallGuernseyDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6086,13 +5293,6 @@ func LocaleRegionGuernseyDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuernseyDefault()
 }
 
-// Locale.Region.guinea
-var planLocaleRegionTypeGuineaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuineaDefault reads Swift property Locale.Region.guinea.
 func (t LocaleRegionType) GuineaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuineaDefault()
@@ -6102,7 +5302,7 @@ func (t LocaleRegionType) GuineaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuineaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GN"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuineaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6124,7 +5324,6 @@ func (t LocaleRegionType) swiftgenCallGuineaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6140,13 +5339,6 @@ func LocaleRegionGuineaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuineaDefault()
 }
 
-// Locale.Region.guineaBissau
-var planLocaleRegionTypeGuineaBissauDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuineaBissauDefault reads Swift property Locale.Region.guineaBissau.
 func (t LocaleRegionType) GuineaBissauDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuineaBissauDefault()
@@ -6156,7 +5348,7 @@ func (t LocaleRegionType) GuineaBissauDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuineaBissauDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GW"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuineaBissauDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6178,7 +5370,6 @@ func (t LocaleRegionType) swiftgenCallGuineaBissauDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6194,13 +5385,6 @@ func LocaleRegionGuineaBissauDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuineaBissauDefault()
 }
 
-// Locale.Region.guyana
-var planLocaleRegionTypeGuyanaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GuyanaDefault reads Swift property Locale.Region.guyana.
 func (t LocaleRegionType) GuyanaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGuyanaDefault()
@@ -6210,7 +5394,7 @@ func (t LocaleRegionType) GuyanaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallGuyanaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GY"
-	bp, err := t.lib.bind(planLocaleRegionTypeGuyanaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6232,7 +5416,6 @@ func (t LocaleRegionType) swiftgenCallGuyanaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6248,13 +5431,6 @@ func LocaleRegionGuyanaDefault() *LocaleRegion {
 	return Default().LocaleRegion().GuyanaDefault()
 }
 
-// Locale.Region.haiti
-var planLocaleRegionTypeHaitiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HaitiDefault reads Swift property Locale.Region.haiti.
 func (t LocaleRegionType) HaitiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHaitiDefault()
@@ -6264,7 +5440,7 @@ func (t LocaleRegionType) HaitiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallHaitiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HT"
-	bp, err := t.lib.bind(planLocaleRegionTypeHaitiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6286,7 +5462,6 @@ func (t LocaleRegionType) swiftgenCallHaitiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6302,13 +5477,6 @@ func LocaleRegionHaitiDefault() *LocaleRegion {
 	return Default().LocaleRegion().HaitiDefault()
 }
 
-// Locale.Region.heardMcdonaldIslands
-var planLocaleRegionTypeHeardMcdonaldIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HeardMcdonaldIslandsDefault reads Swift property Locale.Region.heardMcdonaldIslands.
 func (t LocaleRegionType) HeardMcdonaldIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHeardMcdonaldIslandsDefault()
@@ -6318,7 +5486,7 @@ func (t LocaleRegionType) HeardMcdonaldIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallHeardMcdonaldIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HM"
-	bp, err := t.lib.bind(planLocaleRegionTypeHeardMcdonaldIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6340,7 +5508,6 @@ func (t LocaleRegionType) swiftgenCallHeardMcdonaldIslandsDefault() (*LocaleRegi
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6356,13 +5523,6 @@ func LocaleRegionHeardMcdonaldIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().HeardMcdonaldIslandsDefault()
 }
 
-// Locale.Region.honduras
-var planLocaleRegionTypeHondurasDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HondurasDefault reads Swift property Locale.Region.honduras.
 func (t LocaleRegionType) HondurasDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHondurasDefault()
@@ -6372,7 +5532,7 @@ func (t LocaleRegionType) HondurasDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallHondurasDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HN"
-	bp, err := t.lib.bind(planLocaleRegionTypeHondurasDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6394,7 +5554,6 @@ func (t LocaleRegionType) swiftgenCallHondurasDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6410,13 +5569,6 @@ func LocaleRegionHondurasDefault() *LocaleRegion {
 	return Default().LocaleRegion().HondurasDefault()
 }
 
-// Locale.Region.hongKong
-var planLocaleRegionTypeHongKongDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HongKongDefault reads Swift property Locale.Region.hongKong.
 func (t LocaleRegionType) HongKongDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHongKongDefault()
@@ -6426,7 +5578,7 @@ func (t LocaleRegionType) HongKongDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallHongKongDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HK"
-	bp, err := t.lib.bind(planLocaleRegionTypeHongKongDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6448,7 +5600,6 @@ func (t LocaleRegionType) swiftgenCallHongKongDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6464,13 +5615,6 @@ func LocaleRegionHongKongDefault() *LocaleRegion {
 	return Default().LocaleRegion().HongKongDefault()
 }
 
-// Locale.Region.hungary
-var planLocaleRegionTypeHungaryDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HungaryDefault reads Swift property Locale.Region.hungary.
 func (t LocaleRegionType) HungaryDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHungaryDefault()
@@ -6480,7 +5624,7 @@ func (t LocaleRegionType) HungaryDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallHungaryDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "HU"
-	bp, err := t.lib.bind(planLocaleRegionTypeHungaryDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6502,7 +5646,6 @@ func (t LocaleRegionType) swiftgenCallHungaryDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6518,13 +5661,6 @@ func LocaleRegionHungaryDefault() *LocaleRegion {
 	return Default().LocaleRegion().HungaryDefault()
 }
 
-// Locale.Region.iceland
-var planLocaleRegionTypeIcelandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IcelandDefault reads Swift property Locale.Region.iceland.
 func (t LocaleRegionType) IcelandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIcelandDefault()
@@ -6534,7 +5670,7 @@ func (t LocaleRegionType) IcelandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIcelandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IS"
-	bp, err := t.lib.bind(planLocaleRegionTypeIcelandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6556,7 +5692,6 @@ func (t LocaleRegionType) swiftgenCallIcelandDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6572,13 +5707,6 @@ func LocaleRegionIcelandDefault() *LocaleRegion {
 	return Default().LocaleRegion().IcelandDefault()
 }
 
-// Locale.Region.india
-var planLocaleRegionTypeIndiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IndiaDefault reads Swift property Locale.Region.india.
 func (t LocaleRegionType) IndiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIndiaDefault()
@@ -6588,7 +5716,7 @@ func (t LocaleRegionType) IndiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIndiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IN"
-	bp, err := t.lib.bind(planLocaleRegionTypeIndiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6610,7 +5738,6 @@ func (t LocaleRegionType) swiftgenCallIndiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6626,13 +5753,6 @@ func LocaleRegionIndiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().IndiaDefault()
 }
 
-// Locale.Region.indonesia
-var planLocaleRegionTypeIndonesiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IndonesiaDefault reads Swift property Locale.Region.indonesia.
 func (t LocaleRegionType) IndonesiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIndonesiaDefault()
@@ -6642,7 +5762,7 @@ func (t LocaleRegionType) IndonesiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIndonesiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ID"
-	bp, err := t.lib.bind(planLocaleRegionTypeIndonesiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6664,7 +5784,6 @@ func (t LocaleRegionType) swiftgenCallIndonesiaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6680,13 +5799,6 @@ func LocaleRegionIndonesiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().IndonesiaDefault()
 }
 
-// Locale.Region.iran
-var planLocaleRegionTypeIranDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IranDefault reads Swift property Locale.Region.iran.
 func (t LocaleRegionType) IranDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIranDefault()
@@ -6696,7 +5808,7 @@ func (t LocaleRegionType) IranDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIranDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IR"
-	bp, err := t.lib.bind(planLocaleRegionTypeIranDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6718,7 +5830,6 @@ func (t LocaleRegionType) swiftgenCallIranDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6734,13 +5845,6 @@ func LocaleRegionIranDefault() *LocaleRegion {
 	return Default().LocaleRegion().IranDefault()
 }
 
-// Locale.Region.iraq
-var planLocaleRegionTypeIraqDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IraqDefault reads Swift property Locale.Region.iraq.
 func (t LocaleRegionType) IraqDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIraqDefault()
@@ -6750,7 +5854,7 @@ func (t LocaleRegionType) IraqDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIraqDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IQ"
-	bp, err := t.lib.bind(planLocaleRegionTypeIraqDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6772,7 +5876,6 @@ func (t LocaleRegionType) swiftgenCallIraqDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6788,13 +5891,6 @@ func LocaleRegionIraqDefault() *LocaleRegion {
 	return Default().LocaleRegion().IraqDefault()
 }
 
-// Locale.Region.ireland
-var planLocaleRegionTypeIrelandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IrelandDefault reads Swift property Locale.Region.ireland.
 func (t LocaleRegionType) IrelandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIrelandDefault()
@@ -6804,7 +5900,7 @@ func (t LocaleRegionType) IrelandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIrelandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IE"
-	bp, err := t.lib.bind(planLocaleRegionTypeIrelandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6826,7 +5922,6 @@ func (t LocaleRegionType) swiftgenCallIrelandDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6842,13 +5937,6 @@ func LocaleRegionIrelandDefault() *LocaleRegion {
 	return Default().LocaleRegion().IrelandDefault()
 }
 
-// Locale.Region.isleOfMan
-var planLocaleRegionTypeIsleOfManDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IsleOfManDefault reads Swift property Locale.Region.isleOfMan.
 func (t LocaleRegionType) IsleOfManDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIsleOfManDefault()
@@ -6858,7 +5946,7 @@ func (t LocaleRegionType) IsleOfManDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIsleOfManDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IM"
-	bp, err := t.lib.bind(planLocaleRegionTypeIsleOfManDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6880,7 +5968,6 @@ func (t LocaleRegionType) swiftgenCallIsleOfManDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6896,13 +5983,6 @@ func LocaleRegionIsleOfManDefault() *LocaleRegion {
 	return Default().LocaleRegion().IsleOfManDefault()
 }
 
-// Locale.Region.israel
-var planLocaleRegionTypeIsraelDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IsraelDefault reads Swift property Locale.Region.israel.
 func (t LocaleRegionType) IsraelDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIsraelDefault()
@@ -6912,7 +5992,7 @@ func (t LocaleRegionType) IsraelDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallIsraelDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IL"
-	bp, err := t.lib.bind(planLocaleRegionTypeIsraelDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6934,7 +6014,6 @@ func (t LocaleRegionType) swiftgenCallIsraelDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6950,13 +6029,6 @@ func LocaleRegionIsraelDefault() *LocaleRegion {
 	return Default().LocaleRegion().IsraelDefault()
 }
 
-// Locale.Region.italy
-var planLocaleRegionTypeItalyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ItalyDefault reads Swift property Locale.Region.italy.
 func (t LocaleRegionType) ItalyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallItalyDefault()
@@ -6966,7 +6038,7 @@ func (t LocaleRegionType) ItalyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallItalyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "IT"
-	bp, err := t.lib.bind(planLocaleRegionTypeItalyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6988,7 +6060,6 @@ func (t LocaleRegionType) swiftgenCallItalyDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7004,13 +6075,6 @@ func LocaleRegionItalyDefault() *LocaleRegion {
 	return Default().LocaleRegion().ItalyDefault()
 }
 
-// Locale.Region.jamaica
-var planLocaleRegionTypeJamaicaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JamaicaDefault reads Swift property Locale.Region.jamaica.
 func (t LocaleRegionType) JamaicaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallJamaicaDefault()
@@ -7020,7 +6084,7 @@ func (t LocaleRegionType) JamaicaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallJamaicaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "JM"
-	bp, err := t.lib.bind(planLocaleRegionTypeJamaicaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7042,7 +6106,6 @@ func (t LocaleRegionType) swiftgenCallJamaicaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7058,13 +6121,6 @@ func LocaleRegionJamaicaDefault() *LocaleRegion {
 	return Default().LocaleRegion().JamaicaDefault()
 }
 
-// Locale.Region.japan
-var planLocaleRegionTypeJapanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JapanDefault reads Swift property Locale.Region.japan.
 func (t LocaleRegionType) JapanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallJapanDefault()
@@ -7074,7 +6130,7 @@ func (t LocaleRegionType) JapanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallJapanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "JP"
-	bp, err := t.lib.bind(planLocaleRegionTypeJapanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7096,7 +6152,6 @@ func (t LocaleRegionType) swiftgenCallJapanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7112,13 +6167,6 @@ func LocaleRegionJapanDefault() *LocaleRegion {
 	return Default().LocaleRegion().JapanDefault()
 }
 
-// Locale.Region.jersey
-var planLocaleRegionTypeJerseyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JerseyDefault reads Swift property Locale.Region.jersey.
 func (t LocaleRegionType) JerseyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallJerseyDefault()
@@ -7128,7 +6176,7 @@ func (t LocaleRegionType) JerseyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallJerseyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "JE"
-	bp, err := t.lib.bind(planLocaleRegionTypeJerseyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7150,7 +6198,6 @@ func (t LocaleRegionType) swiftgenCallJerseyDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7166,13 +6213,6 @@ func LocaleRegionJerseyDefault() *LocaleRegion {
 	return Default().LocaleRegion().JerseyDefault()
 }
 
-// Locale.Region.jordan
-var planLocaleRegionTypeJordanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JordanDefault reads Swift property Locale.Region.jordan.
 func (t LocaleRegionType) JordanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallJordanDefault()
@@ -7182,7 +6222,7 @@ func (t LocaleRegionType) JordanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallJordanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "JO"
-	bp, err := t.lib.bind(planLocaleRegionTypeJordanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7204,7 +6244,6 @@ func (t LocaleRegionType) swiftgenCallJordanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7220,13 +6259,6 @@ func LocaleRegionJordanDefault() *LocaleRegion {
 	return Default().LocaleRegion().JordanDefault()
 }
 
-// Locale.Region.kazakhstan
-var planLocaleRegionTypeKazakhstanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KazakhstanDefault reads Swift property Locale.Region.kazakhstan.
 func (t LocaleRegionType) KazakhstanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKazakhstanDefault()
@@ -7236,7 +6268,7 @@ func (t LocaleRegionType) KazakhstanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKazakhstanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeKazakhstanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7258,7 +6290,6 @@ func (t LocaleRegionType) swiftgenCallKazakhstanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7274,13 +6305,6 @@ func LocaleRegionKazakhstanDefault() *LocaleRegion {
 	return Default().LocaleRegion().KazakhstanDefault()
 }
 
-// Locale.Region.kenya
-var planLocaleRegionTypeKenyaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KenyaDefault reads Swift property Locale.Region.kenya.
 func (t LocaleRegionType) KenyaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKenyaDefault()
@@ -7290,7 +6314,7 @@ func (t LocaleRegionType) KenyaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKenyaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KE"
-	bp, err := t.lib.bind(planLocaleRegionTypeKenyaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7312,7 +6336,6 @@ func (t LocaleRegionType) swiftgenCallKenyaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7328,13 +6351,6 @@ func LocaleRegionKenyaDefault() *LocaleRegion {
 	return Default().LocaleRegion().KenyaDefault()
 }
 
-// Locale.Region.kiribati
-var planLocaleRegionTypeKiribatiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KiribatiDefault reads Swift property Locale.Region.kiribati.
 func (t LocaleRegionType) KiribatiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKiribatiDefault()
@@ -7344,7 +6360,7 @@ func (t LocaleRegionType) KiribatiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKiribatiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KI"
-	bp, err := t.lib.bind(planLocaleRegionTypeKiribatiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7366,7 +6382,6 @@ func (t LocaleRegionType) swiftgenCallKiribatiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7382,13 +6397,6 @@ func LocaleRegionKiribatiDefault() *LocaleRegion {
 	return Default().LocaleRegion().KiribatiDefault()
 }
 
-// Locale.Region.kosovo
-var planLocaleRegionTypeKosovoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KosovoDefault reads Swift property Locale.Region.kosovo.
 func (t LocaleRegionType) KosovoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKosovoDefault()
@@ -7398,7 +6406,7 @@ func (t LocaleRegionType) KosovoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKosovoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "XK"
-	bp, err := t.lib.bind(planLocaleRegionTypeKosovoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7420,7 +6428,6 @@ func (t LocaleRegionType) swiftgenCallKosovoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7436,13 +6443,6 @@ func LocaleRegionKosovoDefault() *LocaleRegion {
 	return Default().LocaleRegion().KosovoDefault()
 }
 
-// Locale.Region.kuwait
-var planLocaleRegionTypeKuwaitDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KuwaitDefault reads Swift property Locale.Region.kuwait.
 func (t LocaleRegionType) KuwaitDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKuwaitDefault()
@@ -7452,7 +6452,7 @@ func (t LocaleRegionType) KuwaitDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKuwaitDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KW"
-	bp, err := t.lib.bind(planLocaleRegionTypeKuwaitDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7474,7 +6474,6 @@ func (t LocaleRegionType) swiftgenCallKuwaitDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7490,13 +6489,6 @@ func LocaleRegionKuwaitDefault() *LocaleRegion {
 	return Default().LocaleRegion().KuwaitDefault()
 }
 
-// Locale.Region.kyrgyzstan
-var planLocaleRegionTypeKyrgyzstanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KyrgyzstanDefault reads Swift property Locale.Region.kyrgyzstan.
 func (t LocaleRegionType) KyrgyzstanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKyrgyzstanDefault()
@@ -7506,7 +6498,7 @@ func (t LocaleRegionType) KyrgyzstanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallKyrgyzstanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KG"
-	bp, err := t.lib.bind(planLocaleRegionTypeKyrgyzstanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7528,7 +6520,6 @@ func (t LocaleRegionType) swiftgenCallKyrgyzstanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7544,13 +6535,6 @@ func LocaleRegionKyrgyzstanDefault() *LocaleRegion {
 	return Default().LocaleRegion().KyrgyzstanDefault()
 }
 
-// Locale.Region.laos
-var planLocaleRegionTypeLaosDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LaosDefault reads Swift property Locale.Region.laos.
 func (t LocaleRegionType) LaosDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLaosDefault()
@@ -7560,7 +6544,7 @@ func (t LocaleRegionType) LaosDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLaosDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LA"
-	bp, err := t.lib.bind(planLocaleRegionTypeLaosDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7582,7 +6566,6 @@ func (t LocaleRegionType) swiftgenCallLaosDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7598,13 +6581,6 @@ func LocaleRegionLaosDefault() *LocaleRegion {
 	return Default().LocaleRegion().LaosDefault()
 }
 
-// Locale.Region.latvia
-var planLocaleRegionTypeLatviaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LatviaDefault reads Swift property Locale.Region.latvia.
 func (t LocaleRegionType) LatviaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLatviaDefault()
@@ -7614,7 +6590,7 @@ func (t LocaleRegionType) LatviaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLatviaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LV"
-	bp, err := t.lib.bind(planLocaleRegionTypeLatviaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7636,7 +6612,6 @@ func (t LocaleRegionType) swiftgenCallLatviaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7652,13 +6627,6 @@ func LocaleRegionLatviaDefault() *LocaleRegion {
 	return Default().LocaleRegion().LatviaDefault()
 }
 
-// Locale.Region.lebanon
-var planLocaleRegionTypeLebanonDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LebanonDefault reads Swift property Locale.Region.lebanon.
 func (t LocaleRegionType) LebanonDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLebanonDefault()
@@ -7668,7 +6636,7 @@ func (t LocaleRegionType) LebanonDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLebanonDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LB"
-	bp, err := t.lib.bind(planLocaleRegionTypeLebanonDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7690,7 +6658,6 @@ func (t LocaleRegionType) swiftgenCallLebanonDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7706,13 +6673,6 @@ func LocaleRegionLebanonDefault() *LocaleRegion {
 	return Default().LocaleRegion().LebanonDefault()
 }
 
-// Locale.Region.lesotho
-var planLocaleRegionTypeLesothoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LesothoDefault reads Swift property Locale.Region.lesotho.
 func (t LocaleRegionType) LesothoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLesothoDefault()
@@ -7722,7 +6682,7 @@ func (t LocaleRegionType) LesothoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLesothoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LS"
-	bp, err := t.lib.bind(planLocaleRegionTypeLesothoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7744,7 +6704,6 @@ func (t LocaleRegionType) swiftgenCallLesothoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7760,13 +6719,6 @@ func LocaleRegionLesothoDefault() *LocaleRegion {
 	return Default().LocaleRegion().LesothoDefault()
 }
 
-// Locale.Region.liberia
-var planLocaleRegionTypeLiberiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LiberiaDefault reads Swift property Locale.Region.liberia.
 func (t LocaleRegionType) LiberiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLiberiaDefault()
@@ -7776,7 +6728,7 @@ func (t LocaleRegionType) LiberiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLiberiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LR"
-	bp, err := t.lib.bind(planLocaleRegionTypeLiberiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7798,7 +6750,6 @@ func (t LocaleRegionType) swiftgenCallLiberiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7814,13 +6765,6 @@ func LocaleRegionLiberiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().LiberiaDefault()
 }
 
-// Locale.Region.libya
-var planLocaleRegionTypeLibyaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LibyaDefault reads Swift property Locale.Region.libya.
 func (t LocaleRegionType) LibyaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLibyaDefault()
@@ -7830,7 +6774,7 @@ func (t LocaleRegionType) LibyaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLibyaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LY"
-	bp, err := t.lib.bind(planLocaleRegionTypeLibyaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7852,7 +6796,6 @@ func (t LocaleRegionType) swiftgenCallLibyaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7868,13 +6811,6 @@ func LocaleRegionLibyaDefault() *LocaleRegion {
 	return Default().LocaleRegion().LibyaDefault()
 }
 
-// Locale.Region.liechtenstein
-var planLocaleRegionTypeLiechtensteinDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LiechtensteinDefault reads Swift property Locale.Region.liechtenstein.
 func (t LocaleRegionType) LiechtensteinDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLiechtensteinDefault()
@@ -7884,7 +6820,7 @@ func (t LocaleRegionType) LiechtensteinDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLiechtensteinDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LI"
-	bp, err := t.lib.bind(planLocaleRegionTypeLiechtensteinDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7906,7 +6842,6 @@ func (t LocaleRegionType) swiftgenCallLiechtensteinDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7922,13 +6857,6 @@ func LocaleRegionLiechtensteinDefault() *LocaleRegion {
 	return Default().LocaleRegion().LiechtensteinDefault()
 }
 
-// Locale.Region.lithuania
-var planLocaleRegionTypeLithuaniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LithuaniaDefault reads Swift property Locale.Region.lithuania.
 func (t LocaleRegionType) LithuaniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLithuaniaDefault()
@@ -7938,7 +6866,7 @@ func (t LocaleRegionType) LithuaniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLithuaniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LT"
-	bp, err := t.lib.bind(planLocaleRegionTypeLithuaniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -7960,7 +6888,6 @@ func (t LocaleRegionType) swiftgenCallLithuaniaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -7976,13 +6903,6 @@ func LocaleRegionLithuaniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().LithuaniaDefault()
 }
 
-// Locale.Region.luxembourg
-var planLocaleRegionTypeLuxembourgDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LuxembourgDefault reads Swift property Locale.Region.luxembourg.
 func (t LocaleRegionType) LuxembourgDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLuxembourgDefault()
@@ -7992,7 +6912,7 @@ func (t LocaleRegionType) LuxembourgDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLuxembourgDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LU"
-	bp, err := t.lib.bind(planLocaleRegionTypeLuxembourgDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8014,7 +6934,6 @@ func (t LocaleRegionType) swiftgenCallLuxembourgDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8030,13 +6949,6 @@ func LocaleRegionLuxembourgDefault() *LocaleRegion {
 	return Default().LocaleRegion().LuxembourgDefault()
 }
 
-// Locale.Region.macao
-var planLocaleRegionTypeMacaoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MacaoDefault reads Swift property Locale.Region.macao.
 func (t LocaleRegionType) MacaoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMacaoDefault()
@@ -8046,7 +6958,7 @@ func (t LocaleRegionType) MacaoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMacaoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MO"
-	bp, err := t.lib.bind(planLocaleRegionTypeMacaoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8068,7 +6980,6 @@ func (t LocaleRegionType) swiftgenCallMacaoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8084,13 +6995,6 @@ func LocaleRegionMacaoDefault() *LocaleRegion {
 	return Default().LocaleRegion().MacaoDefault()
 }
 
-// Locale.Region.madagascar
-var planLocaleRegionTypeMadagascarDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MadagascarDefault reads Swift property Locale.Region.madagascar.
 func (t LocaleRegionType) MadagascarDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMadagascarDefault()
@@ -8100,7 +7004,7 @@ func (t LocaleRegionType) MadagascarDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMadagascarDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MG"
-	bp, err := t.lib.bind(planLocaleRegionTypeMadagascarDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8122,7 +7026,6 @@ func (t LocaleRegionType) swiftgenCallMadagascarDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8138,13 +7041,6 @@ func LocaleRegionMadagascarDefault() *LocaleRegion {
 	return Default().LocaleRegion().MadagascarDefault()
 }
 
-// Locale.Region.malawi
-var planLocaleRegionTypeMalawiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalawiDefault reads Swift property Locale.Region.malawi.
 func (t LocaleRegionType) MalawiDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMalawiDefault()
@@ -8154,7 +7050,7 @@ func (t LocaleRegionType) MalawiDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMalawiDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MW"
-	bp, err := t.lib.bind(planLocaleRegionTypeMalawiDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8176,7 +7072,6 @@ func (t LocaleRegionType) swiftgenCallMalawiDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8192,13 +7087,6 @@ func LocaleRegionMalawiDefault() *LocaleRegion {
 	return Default().LocaleRegion().MalawiDefault()
 }
 
-// Locale.Region.malaysia
-var planLocaleRegionTypeMalaysiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalaysiaDefault reads Swift property Locale.Region.malaysia.
 func (t LocaleRegionType) MalaysiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMalaysiaDefault()
@@ -8208,7 +7096,7 @@ func (t LocaleRegionType) MalaysiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMalaysiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MY"
-	bp, err := t.lib.bind(planLocaleRegionTypeMalaysiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8230,7 +7118,6 @@ func (t LocaleRegionType) swiftgenCallMalaysiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8246,13 +7133,6 @@ func LocaleRegionMalaysiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MalaysiaDefault()
 }
 
-// Locale.Region.maldives
-var planLocaleRegionTypeMaldivesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MaldivesDefault reads Swift property Locale.Region.maldives.
 func (t LocaleRegionType) MaldivesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMaldivesDefault()
@@ -8262,7 +7142,7 @@ func (t LocaleRegionType) MaldivesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMaldivesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MV"
-	bp, err := t.lib.bind(planLocaleRegionTypeMaldivesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8284,7 +7164,6 @@ func (t LocaleRegionType) swiftgenCallMaldivesDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8300,13 +7179,6 @@ func LocaleRegionMaldivesDefault() *LocaleRegion {
 	return Default().LocaleRegion().MaldivesDefault()
 }
 
-// Locale.Region.mali
-var planLocaleRegionTypeMaliDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MaliDefault reads Swift property Locale.Region.mali.
 func (t LocaleRegionType) MaliDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMaliDefault()
@@ -8316,7 +7188,7 @@ func (t LocaleRegionType) MaliDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMaliDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ML"
-	bp, err := t.lib.bind(planLocaleRegionTypeMaliDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8338,7 +7210,6 @@ func (t LocaleRegionType) swiftgenCallMaliDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8354,13 +7225,6 @@ func LocaleRegionMaliDefault() *LocaleRegion {
 	return Default().LocaleRegion().MaliDefault()
 }
 
-// Locale.Region.malta
-var planLocaleRegionTypeMaltaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MaltaDefault reads Swift property Locale.Region.malta.
 func (t LocaleRegionType) MaltaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMaltaDefault()
@@ -8370,7 +7234,7 @@ func (t LocaleRegionType) MaltaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMaltaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MT"
-	bp, err := t.lib.bind(planLocaleRegionTypeMaltaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8392,7 +7256,6 @@ func (t LocaleRegionType) swiftgenCallMaltaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8408,13 +7271,6 @@ func LocaleRegionMaltaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MaltaDefault()
 }
 
-// Locale.Region.marshallIslands
-var planLocaleRegionTypeMarshallIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MarshallIslandsDefault reads Swift property Locale.Region.marshallIslands.
 func (t LocaleRegionType) MarshallIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMarshallIslandsDefault()
@@ -8424,7 +7280,7 @@ func (t LocaleRegionType) MarshallIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMarshallIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MH"
-	bp, err := t.lib.bind(planLocaleRegionTypeMarshallIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8446,7 +7302,6 @@ func (t LocaleRegionType) swiftgenCallMarshallIslandsDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8462,13 +7317,6 @@ func LocaleRegionMarshallIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().MarshallIslandsDefault()
 }
 
-// Locale.Region.martinique
-var planLocaleRegionTypeMartiniqueDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MartiniqueDefault reads Swift property Locale.Region.martinique.
 func (t LocaleRegionType) MartiniqueDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMartiniqueDefault()
@@ -8478,7 +7326,7 @@ func (t LocaleRegionType) MartiniqueDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMartiniqueDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MQ"
-	bp, err := t.lib.bind(planLocaleRegionTypeMartiniqueDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8500,7 +7348,6 @@ func (t LocaleRegionType) swiftgenCallMartiniqueDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8516,13 +7363,6 @@ func LocaleRegionMartiniqueDefault() *LocaleRegion {
 	return Default().LocaleRegion().MartiniqueDefault()
 }
 
-// Locale.Region.mauritania
-var planLocaleRegionTypeMauritaniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MauritaniaDefault reads Swift property Locale.Region.mauritania.
 func (t LocaleRegionType) MauritaniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMauritaniaDefault()
@@ -8532,7 +7372,7 @@ func (t LocaleRegionType) MauritaniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMauritaniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MR"
-	bp, err := t.lib.bind(planLocaleRegionTypeMauritaniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8554,7 +7394,6 @@ func (t LocaleRegionType) swiftgenCallMauritaniaDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8570,13 +7409,6 @@ func LocaleRegionMauritaniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MauritaniaDefault()
 }
 
-// Locale.Region.mauritius
-var planLocaleRegionTypeMauritiusDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MauritiusDefault reads Swift property Locale.Region.mauritius.
 func (t LocaleRegionType) MauritiusDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMauritiusDefault()
@@ -8586,7 +7418,7 @@ func (t LocaleRegionType) MauritiusDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMauritiusDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MU"
-	bp, err := t.lib.bind(planLocaleRegionTypeMauritiusDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8608,7 +7440,6 @@ func (t LocaleRegionType) swiftgenCallMauritiusDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8624,13 +7455,6 @@ func LocaleRegionMauritiusDefault() *LocaleRegion {
 	return Default().LocaleRegion().MauritiusDefault()
 }
 
-// Locale.Region.mayotte
-var planLocaleRegionTypeMayotteDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MayotteDefault reads Swift property Locale.Region.mayotte.
 func (t LocaleRegionType) MayotteDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMayotteDefault()
@@ -8640,7 +7464,7 @@ func (t LocaleRegionType) MayotteDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMayotteDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "YT"
-	bp, err := t.lib.bind(planLocaleRegionTypeMayotteDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8662,7 +7486,6 @@ func (t LocaleRegionType) swiftgenCallMayotteDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8678,13 +7501,6 @@ func LocaleRegionMayotteDefault() *LocaleRegion {
 	return Default().LocaleRegion().MayotteDefault()
 }
 
-// Locale.Region.mexico
-var planLocaleRegionTypeMexicoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MexicoDefault reads Swift property Locale.Region.mexico.
 func (t LocaleRegionType) MexicoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMexicoDefault()
@@ -8694,7 +7510,7 @@ func (t LocaleRegionType) MexicoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMexicoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MX"
-	bp, err := t.lib.bind(planLocaleRegionTypeMexicoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8716,7 +7532,6 @@ func (t LocaleRegionType) swiftgenCallMexicoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8732,13 +7547,6 @@ func LocaleRegionMexicoDefault() *LocaleRegion {
 	return Default().LocaleRegion().MexicoDefault()
 }
 
-// Locale.Region.micronesia
-var planLocaleRegionTypeMicronesiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MicronesiaDefault reads Swift property Locale.Region.micronesia.
 func (t LocaleRegionType) MicronesiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMicronesiaDefault()
@@ -8748,7 +7556,7 @@ func (t LocaleRegionType) MicronesiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMicronesiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "FM"
-	bp, err := t.lib.bind(planLocaleRegionTypeMicronesiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8770,7 +7578,6 @@ func (t LocaleRegionType) swiftgenCallMicronesiaDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8786,13 +7593,6 @@ func LocaleRegionMicronesiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MicronesiaDefault()
 }
 
-// Locale.Region.moldova
-var planLocaleRegionTypeMoldovaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MoldovaDefault reads Swift property Locale.Region.moldova.
 func (t LocaleRegionType) MoldovaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMoldovaDefault()
@@ -8802,7 +7602,7 @@ func (t LocaleRegionType) MoldovaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMoldovaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MD"
-	bp, err := t.lib.bind(planLocaleRegionTypeMoldovaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8824,7 +7624,6 @@ func (t LocaleRegionType) swiftgenCallMoldovaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8840,13 +7639,6 @@ func LocaleRegionMoldovaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MoldovaDefault()
 }
 
-// Locale.Region.monaco
-var planLocaleRegionTypeMonacoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MonacoDefault reads Swift property Locale.Region.monaco.
 func (t LocaleRegionType) MonacoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMonacoDefault()
@@ -8856,7 +7648,7 @@ func (t LocaleRegionType) MonacoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMonacoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MC"
-	bp, err := t.lib.bind(planLocaleRegionTypeMonacoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8878,7 +7670,6 @@ func (t LocaleRegionType) swiftgenCallMonacoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8894,13 +7685,6 @@ func LocaleRegionMonacoDefault() *LocaleRegion {
 	return Default().LocaleRegion().MonacoDefault()
 }
 
-// Locale.Region.mongolia
-var planLocaleRegionTypeMongoliaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MongoliaDefault reads Swift property Locale.Region.mongolia.
 func (t LocaleRegionType) MongoliaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMongoliaDefault()
@@ -8910,7 +7694,7 @@ func (t LocaleRegionType) MongoliaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMongoliaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MN"
-	bp, err := t.lib.bind(planLocaleRegionTypeMongoliaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8932,7 +7716,6 @@ func (t LocaleRegionType) swiftgenCallMongoliaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -8948,13 +7731,6 @@ func LocaleRegionMongoliaDefault() *LocaleRegion {
 	return Default().LocaleRegion().MongoliaDefault()
 }
 
-// Locale.Region.montenegro
-var planLocaleRegionTypeMontenegroDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MontenegroDefault reads Swift property Locale.Region.montenegro.
 func (t LocaleRegionType) MontenegroDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMontenegroDefault()
@@ -8964,7 +7740,7 @@ func (t LocaleRegionType) MontenegroDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMontenegroDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ME"
-	bp, err := t.lib.bind(planLocaleRegionTypeMontenegroDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -8986,7 +7762,6 @@ func (t LocaleRegionType) swiftgenCallMontenegroDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9002,13 +7777,6 @@ func LocaleRegionMontenegroDefault() *LocaleRegion {
 	return Default().LocaleRegion().MontenegroDefault()
 }
 
-// Locale.Region.montserrat
-var planLocaleRegionTypeMontserratDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MontserratDefault reads Swift property Locale.Region.montserrat.
 func (t LocaleRegionType) MontserratDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMontserratDefault()
@@ -9018,7 +7786,7 @@ func (t LocaleRegionType) MontserratDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMontserratDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MS"
-	bp, err := t.lib.bind(planLocaleRegionTypeMontserratDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9040,7 +7808,6 @@ func (t LocaleRegionType) swiftgenCallMontserratDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9056,13 +7823,6 @@ func LocaleRegionMontserratDefault() *LocaleRegion {
 	return Default().LocaleRegion().MontserratDefault()
 }
 
-// Locale.Region.morocco
-var planLocaleRegionTypeMoroccoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MoroccoDefault reads Swift property Locale.Region.morocco.
 func (t LocaleRegionType) MoroccoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMoroccoDefault()
@@ -9072,7 +7832,7 @@ func (t LocaleRegionType) MoroccoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMoroccoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MA"
-	bp, err := t.lib.bind(planLocaleRegionTypeMoroccoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9094,7 +7854,6 @@ func (t LocaleRegionType) swiftgenCallMoroccoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9110,13 +7869,6 @@ func LocaleRegionMoroccoDefault() *LocaleRegion {
 	return Default().LocaleRegion().MoroccoDefault()
 }
 
-// Locale.Region.mozambique
-var planLocaleRegionTypeMozambiqueDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MozambiqueDefault reads Swift property Locale.Region.mozambique.
 func (t LocaleRegionType) MozambiqueDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMozambiqueDefault()
@@ -9126,7 +7878,7 @@ func (t LocaleRegionType) MozambiqueDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMozambiqueDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeMozambiqueDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9148,7 +7900,6 @@ func (t LocaleRegionType) swiftgenCallMozambiqueDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9164,13 +7915,6 @@ func LocaleRegionMozambiqueDefault() *LocaleRegion {
 	return Default().LocaleRegion().MozambiqueDefault()
 }
 
-// Locale.Region.myanmar
-var planLocaleRegionTypeMyanmarDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MyanmarDefault reads Swift property Locale.Region.myanmar.
 func (t LocaleRegionType) MyanmarDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMyanmarDefault()
@@ -9180,7 +7924,7 @@ func (t LocaleRegionType) MyanmarDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallMyanmarDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MM"
-	bp, err := t.lib.bind(planLocaleRegionTypeMyanmarDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9202,7 +7946,6 @@ func (t LocaleRegionType) swiftgenCallMyanmarDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9218,13 +7961,6 @@ func LocaleRegionMyanmarDefault() *LocaleRegion {
 	return Default().LocaleRegion().MyanmarDefault()
 }
 
-// Locale.Region.namibia
-var planLocaleRegionTypeNamibiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NamibiaDefault reads Swift property Locale.Region.namibia.
 func (t LocaleRegionType) NamibiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNamibiaDefault()
@@ -9234,7 +7970,7 @@ func (t LocaleRegionType) NamibiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNamibiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NA"
-	bp, err := t.lib.bind(planLocaleRegionTypeNamibiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9256,7 +7992,6 @@ func (t LocaleRegionType) swiftgenCallNamibiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9272,13 +8007,6 @@ func LocaleRegionNamibiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().NamibiaDefault()
 }
 
-// Locale.Region.nauru
-var planLocaleRegionTypeNauruDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NauruDefault reads Swift property Locale.Region.nauru.
 func (t LocaleRegionType) NauruDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNauruDefault()
@@ -9288,7 +8016,7 @@ func (t LocaleRegionType) NauruDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNauruDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NR"
-	bp, err := t.lib.bind(planLocaleRegionTypeNauruDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9310,7 +8038,6 @@ func (t LocaleRegionType) swiftgenCallNauruDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9326,13 +8053,6 @@ func LocaleRegionNauruDefault() *LocaleRegion {
 	return Default().LocaleRegion().NauruDefault()
 }
 
-// Locale.Region.nepal
-var planLocaleRegionTypeNepalDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NepalDefault reads Swift property Locale.Region.nepal.
 func (t LocaleRegionType) NepalDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNepalDefault()
@@ -9342,7 +8062,7 @@ func (t LocaleRegionType) NepalDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNepalDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NP"
-	bp, err := t.lib.bind(planLocaleRegionTypeNepalDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9364,7 +8084,6 @@ func (t LocaleRegionType) swiftgenCallNepalDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9380,13 +8099,6 @@ func LocaleRegionNepalDefault() *LocaleRegion {
 	return Default().LocaleRegion().NepalDefault()
 }
 
-// Locale.Region.netherlands
-var planLocaleRegionTypeNetherlandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NetherlandsDefault reads Swift property Locale.Region.netherlands.
 func (t LocaleRegionType) NetherlandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNetherlandsDefault()
@@ -9396,7 +8108,7 @@ func (t LocaleRegionType) NetherlandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNetherlandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NL"
-	bp, err := t.lib.bind(planLocaleRegionTypeNetherlandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9418,7 +8130,6 @@ func (t LocaleRegionType) swiftgenCallNetherlandsDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9434,13 +8145,6 @@ func LocaleRegionNetherlandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().NetherlandsDefault()
 }
 
-// Locale.Region.newCaledonia
-var planLocaleRegionTypeNewCaledoniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewCaledoniaDefault reads Swift property Locale.Region.newCaledonia.
 func (t LocaleRegionType) NewCaledoniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNewCaledoniaDefault()
@@ -9450,7 +8154,7 @@ func (t LocaleRegionType) NewCaledoniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNewCaledoniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NC"
-	bp, err := t.lib.bind(planLocaleRegionTypeNewCaledoniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9472,7 +8176,6 @@ func (t LocaleRegionType) swiftgenCallNewCaledoniaDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9488,13 +8191,6 @@ func NewLocaleRegionCaledoniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().NewCaledoniaDefault()
 }
 
-// Locale.Region.newZealand
-var planLocaleRegionTypeNewZealandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewZealandDefault reads Swift property Locale.Region.newZealand.
 func (t LocaleRegionType) NewZealandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNewZealandDefault()
@@ -9504,7 +8200,7 @@ func (t LocaleRegionType) NewZealandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNewZealandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeNewZealandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9526,7 +8222,6 @@ func (t LocaleRegionType) swiftgenCallNewZealandDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9542,13 +8237,6 @@ func NewLocaleRegionZealandDefault() *LocaleRegion {
 	return Default().LocaleRegion().NewZealandDefault()
 }
 
-// Locale.Region.nicaragua
-var planLocaleRegionTypeNicaraguaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NicaraguaDefault reads Swift property Locale.Region.nicaragua.
 func (t LocaleRegionType) NicaraguaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNicaraguaDefault()
@@ -9558,7 +8246,7 @@ func (t LocaleRegionType) NicaraguaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNicaraguaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NI"
-	bp, err := t.lib.bind(planLocaleRegionTypeNicaraguaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9580,7 +8268,6 @@ func (t LocaleRegionType) swiftgenCallNicaraguaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9596,13 +8283,6 @@ func LocaleRegionNicaraguaDefault() *LocaleRegion {
 	return Default().LocaleRegion().NicaraguaDefault()
 }
 
-// Locale.Region.niger
-var planLocaleRegionTypeNigerDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NigerDefault reads Swift property Locale.Region.niger.
 func (t LocaleRegionType) NigerDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNigerDefault()
@@ -9612,7 +8292,7 @@ func (t LocaleRegionType) NigerDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNigerDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NE"
-	bp, err := t.lib.bind(planLocaleRegionTypeNigerDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9634,7 +8314,6 @@ func (t LocaleRegionType) swiftgenCallNigerDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9650,13 +8329,6 @@ func LocaleRegionNigerDefault() *LocaleRegion {
 	return Default().LocaleRegion().NigerDefault()
 }
 
-// Locale.Region.nigeria
-var planLocaleRegionTypeNigeriaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NigeriaDefault reads Swift property Locale.Region.nigeria.
 func (t LocaleRegionType) NigeriaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNigeriaDefault()
@@ -9666,7 +8338,7 @@ func (t LocaleRegionType) NigeriaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNigeriaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NG"
-	bp, err := t.lib.bind(planLocaleRegionTypeNigeriaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9688,7 +8360,6 @@ func (t LocaleRegionType) swiftgenCallNigeriaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9704,13 +8375,6 @@ func LocaleRegionNigeriaDefault() *LocaleRegion {
 	return Default().LocaleRegion().NigeriaDefault()
 }
 
-// Locale.Region.niue
-var planLocaleRegionTypeNiueDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NiueDefault reads Swift property Locale.Region.niue.
 func (t LocaleRegionType) NiueDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNiueDefault()
@@ -9720,7 +8384,7 @@ func (t LocaleRegionType) NiueDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNiueDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NU"
-	bp, err := t.lib.bind(planLocaleRegionTypeNiueDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9742,7 +8406,6 @@ func (t LocaleRegionType) swiftgenCallNiueDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9758,13 +8421,6 @@ func LocaleRegionNiueDefault() *LocaleRegion {
 	return Default().LocaleRegion().NiueDefault()
 }
 
-// Locale.Region.norfolkIsland
-var planLocaleRegionTypeNorfolkIslandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorfolkIslandDefault reads Swift property Locale.Region.norfolkIsland.
 func (t LocaleRegionType) NorfolkIslandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorfolkIslandDefault()
@@ -9774,7 +8430,7 @@ func (t LocaleRegionType) NorfolkIslandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNorfolkIslandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NF"
-	bp, err := t.lib.bind(planLocaleRegionTypeNorfolkIslandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9796,7 +8452,6 @@ func (t LocaleRegionType) swiftgenCallNorfolkIslandDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9812,13 +8467,6 @@ func LocaleRegionNorfolkIslandDefault() *LocaleRegion {
 	return Default().LocaleRegion().NorfolkIslandDefault()
 }
 
-// Locale.Region.northernMarianaIslands
-var planLocaleRegionTypeNorthernMarianaIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorthernMarianaIslandsDefault reads Swift property Locale.Region.northernMarianaIslands.
 func (t LocaleRegionType) NorthernMarianaIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorthernMarianaIslandsDefault()
@@ -9828,7 +8476,7 @@ func (t LocaleRegionType) NorthernMarianaIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNorthernMarianaIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MP"
-	bp, err := t.lib.bind(planLocaleRegionTypeNorthernMarianaIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9850,7 +8498,6 @@ func (t LocaleRegionType) swiftgenCallNorthernMarianaIslandsDefault() (*LocaleRe
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9866,13 +8513,6 @@ func LocaleRegionNorthernMarianaIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().NorthernMarianaIslandsDefault()
 }
 
-// Locale.Region.northMacedonia
-var planLocaleRegionTypeNorthMacedoniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorthMacedoniaDefault reads Swift property Locale.Region.northMacedonia.
 func (t LocaleRegionType) NorthMacedoniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorthMacedoniaDefault()
@@ -9882,7 +8522,7 @@ func (t LocaleRegionType) NorthMacedoniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNorthMacedoniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MK"
-	bp, err := t.lib.bind(planLocaleRegionTypeNorthMacedoniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9904,7 +8544,6 @@ func (t LocaleRegionType) swiftgenCallNorthMacedoniaDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9920,13 +8559,6 @@ func LocaleRegionNorthMacedoniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().NorthMacedoniaDefault()
 }
 
-// Locale.Region.norway
-var planLocaleRegionTypeNorwayDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorwayDefault reads Swift property Locale.Region.norway.
 func (t LocaleRegionType) NorwayDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorwayDefault()
@@ -9936,7 +8568,7 @@ func (t LocaleRegionType) NorwayDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallNorwayDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "NO"
-	bp, err := t.lib.bind(planLocaleRegionTypeNorwayDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -9958,7 +8590,6 @@ func (t LocaleRegionType) swiftgenCallNorwayDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -9974,13 +8605,6 @@ func LocaleRegionNorwayDefault() *LocaleRegion {
 	return Default().LocaleRegion().NorwayDefault()
 }
 
-// Locale.Region.oman
-var planLocaleRegionTypeOmanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // OmanDefault reads Swift property Locale.Region.oman.
 func (t LocaleRegionType) OmanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallOmanDefault()
@@ -9990,7 +8614,7 @@ func (t LocaleRegionType) OmanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallOmanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "OM"
-	bp, err := t.lib.bind(planLocaleRegionTypeOmanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10012,7 +8636,6 @@ func (t LocaleRegionType) swiftgenCallOmanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10028,13 +8651,6 @@ func LocaleRegionOmanDefault() *LocaleRegion {
 	return Default().LocaleRegion().OmanDefault()
 }
 
-// Locale.Region.pakistan
-var planLocaleRegionTypePakistanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PakistanDefault reads Swift property Locale.Region.pakistan.
 func (t LocaleRegionType) PakistanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPakistanDefault()
@@ -10044,7 +8660,7 @@ func (t LocaleRegionType) PakistanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPakistanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PK"
-	bp, err := t.lib.bind(planLocaleRegionTypePakistanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10066,7 +8682,6 @@ func (t LocaleRegionType) swiftgenCallPakistanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10082,13 +8697,6 @@ func LocaleRegionPakistanDefault() *LocaleRegion {
 	return Default().LocaleRegion().PakistanDefault()
 }
 
-// Locale.Region.palau
-var planLocaleRegionTypePalauDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PalauDefault reads Swift property Locale.Region.palau.
 func (t LocaleRegionType) PalauDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPalauDefault()
@@ -10098,7 +8706,7 @@ func (t LocaleRegionType) PalauDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPalauDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PW"
-	bp, err := t.lib.bind(planLocaleRegionTypePalauDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10120,7 +8728,6 @@ func (t LocaleRegionType) swiftgenCallPalauDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10136,13 +8743,6 @@ func LocaleRegionPalauDefault() *LocaleRegion {
 	return Default().LocaleRegion().PalauDefault()
 }
 
-// Locale.Region.palestinianTerritories
-var planLocaleRegionTypePalestinianTerritoriesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PalestinianTerritoriesDefault reads Swift property Locale.Region.palestinianTerritories.
 func (t LocaleRegionType) PalestinianTerritoriesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPalestinianTerritoriesDefault()
@@ -10152,7 +8752,7 @@ func (t LocaleRegionType) PalestinianTerritoriesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPalestinianTerritoriesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PS"
-	bp, err := t.lib.bind(planLocaleRegionTypePalestinianTerritoriesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10174,7 +8774,6 @@ func (t LocaleRegionType) swiftgenCallPalestinianTerritoriesDefault() (*LocaleRe
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10190,13 +8789,6 @@ func LocaleRegionPalestinianTerritoriesDefault() *LocaleRegion {
 	return Default().LocaleRegion().PalestinianTerritoriesDefault()
 }
 
-// Locale.Region.panama
-var planLocaleRegionTypePanamaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PanamaDefault reads Swift property Locale.Region.panama.
 func (t LocaleRegionType) PanamaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPanamaDefault()
@@ -10206,7 +8798,7 @@ func (t LocaleRegionType) PanamaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPanamaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PA"
-	bp, err := t.lib.bind(planLocaleRegionTypePanamaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10228,7 +8820,6 @@ func (t LocaleRegionType) swiftgenCallPanamaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10244,13 +8835,6 @@ func LocaleRegionPanamaDefault() *LocaleRegion {
 	return Default().LocaleRegion().PanamaDefault()
 }
 
-// Locale.Region.papuaNewGuinea
-var planLocaleRegionTypePapuaNewGuineaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PapuaNewGuineaDefault reads Swift property Locale.Region.papuaNewGuinea.
 func (t LocaleRegionType) PapuaNewGuineaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPapuaNewGuineaDefault()
@@ -10260,7 +8844,7 @@ func (t LocaleRegionType) PapuaNewGuineaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPapuaNewGuineaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PG"
-	bp, err := t.lib.bind(planLocaleRegionTypePapuaNewGuineaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10282,7 +8866,6 @@ func (t LocaleRegionType) swiftgenCallPapuaNewGuineaDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10298,13 +8881,6 @@ func LocaleRegionPapuaNewGuineaDefault() *LocaleRegion {
 	return Default().LocaleRegion().PapuaNewGuineaDefault()
 }
 
-// Locale.Region.paraguay
-var planLocaleRegionTypeParaguayDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ParaguayDefault reads Swift property Locale.Region.paraguay.
 func (t LocaleRegionType) ParaguayDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallParaguayDefault()
@@ -10314,7 +8890,7 @@ func (t LocaleRegionType) ParaguayDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallParaguayDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PY"
-	bp, err := t.lib.bind(planLocaleRegionTypeParaguayDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10336,7 +8912,6 @@ func (t LocaleRegionType) swiftgenCallParaguayDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10352,13 +8927,6 @@ func LocaleRegionParaguayDefault() *LocaleRegion {
 	return Default().LocaleRegion().ParaguayDefault()
 }
 
-// Locale.Region.peru
-var planLocaleRegionTypePeruDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PeruDefault reads Swift property Locale.Region.peru.
 func (t LocaleRegionType) PeruDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPeruDefault()
@@ -10368,7 +8936,7 @@ func (t LocaleRegionType) PeruDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPeruDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PE"
-	bp, err := t.lib.bind(planLocaleRegionTypePeruDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10390,7 +8958,6 @@ func (t LocaleRegionType) swiftgenCallPeruDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10406,13 +8973,6 @@ func LocaleRegionPeruDefault() *LocaleRegion {
 	return Default().LocaleRegion().PeruDefault()
 }
 
-// Locale.Region.philippines
-var planLocaleRegionTypePhilippinesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PhilippinesDefault reads Swift property Locale.Region.philippines.
 func (t LocaleRegionType) PhilippinesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPhilippinesDefault()
@@ -10422,7 +8982,7 @@ func (t LocaleRegionType) PhilippinesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPhilippinesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PH"
-	bp, err := t.lib.bind(planLocaleRegionTypePhilippinesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10444,7 +9004,6 @@ func (t LocaleRegionType) swiftgenCallPhilippinesDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10460,13 +9019,6 @@ func LocaleRegionPhilippinesDefault() *LocaleRegion {
 	return Default().LocaleRegion().PhilippinesDefault()
 }
 
-// Locale.Region.pitcairnIslands
-var planLocaleRegionTypePitcairnIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PitcairnIslandsDefault reads Swift property Locale.Region.pitcairnIslands.
 func (t LocaleRegionType) PitcairnIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPitcairnIslandsDefault()
@@ -10476,7 +9028,7 @@ func (t LocaleRegionType) PitcairnIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPitcairnIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PN"
-	bp, err := t.lib.bind(planLocaleRegionTypePitcairnIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10498,7 +9050,6 @@ func (t LocaleRegionType) swiftgenCallPitcairnIslandsDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10514,13 +9065,6 @@ func LocaleRegionPitcairnIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().PitcairnIslandsDefault()
 }
 
-// Locale.Region.poland
-var planLocaleRegionTypePolandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PolandDefault reads Swift property Locale.Region.poland.
 func (t LocaleRegionType) PolandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPolandDefault()
@@ -10530,7 +9074,7 @@ func (t LocaleRegionType) PolandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPolandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PL"
-	bp, err := t.lib.bind(planLocaleRegionTypePolandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10552,7 +9096,6 @@ func (t LocaleRegionType) swiftgenCallPolandDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10568,13 +9111,6 @@ func LocaleRegionPolandDefault() *LocaleRegion {
 	return Default().LocaleRegion().PolandDefault()
 }
 
-// Locale.Region.portugal
-var planLocaleRegionTypePortugalDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PortugalDefault reads Swift property Locale.Region.portugal.
 func (t LocaleRegionType) PortugalDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPortugalDefault()
@@ -10584,7 +9120,7 @@ func (t LocaleRegionType) PortugalDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPortugalDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PT"
-	bp, err := t.lib.bind(planLocaleRegionTypePortugalDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10606,7 +9142,6 @@ func (t LocaleRegionType) swiftgenCallPortugalDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10622,13 +9157,6 @@ func LocaleRegionPortugalDefault() *LocaleRegion {
 	return Default().LocaleRegion().PortugalDefault()
 }
 
-// Locale.Region.puertoRico
-var planLocaleRegionTypePuertoRicoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PuertoRicoDefault reads Swift property Locale.Region.puertoRico.
 func (t LocaleRegionType) PuertoRicoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPuertoRicoDefault()
@@ -10638,7 +9166,7 @@ func (t LocaleRegionType) PuertoRicoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallPuertoRicoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PR"
-	bp, err := t.lib.bind(planLocaleRegionTypePuertoRicoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10660,7 +9188,6 @@ func (t LocaleRegionType) swiftgenCallPuertoRicoDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10676,13 +9203,6 @@ func LocaleRegionPuertoRicoDefault() *LocaleRegion {
 	return Default().LocaleRegion().PuertoRicoDefault()
 }
 
-// Locale.Region.qatar
-var planLocaleRegionTypeQatarDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // QatarDefault reads Swift property Locale.Region.qatar.
 func (t LocaleRegionType) QatarDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallQatarDefault()
@@ -10692,7 +9212,7 @@ func (t LocaleRegionType) QatarDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallQatarDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "QA"
-	bp, err := t.lib.bind(planLocaleRegionTypeQatarDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10714,7 +9234,6 @@ func (t LocaleRegionType) swiftgenCallQatarDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10730,13 +9249,6 @@ func LocaleRegionQatarDefault() *LocaleRegion {
 	return Default().LocaleRegion().QatarDefault()
 }
 
-// Locale.Region.réunion
-var planLocaleRegionTypeRéunionDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RéunionDefault reads Swift property Locale.Region.réunion.
 func (t LocaleRegionType) RéunionDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRéunionDefault()
@@ -10746,7 +9258,7 @@ func (t LocaleRegionType) RéunionDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallRéunionDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "RE"
-	bp, err := t.lib.bind(planLocaleRegionTypeRéunionDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10768,7 +9280,6 @@ func (t LocaleRegionType) swiftgenCallRéunionDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10784,13 +9295,6 @@ func LocaleRegionRéunionDefault() *LocaleRegion {
 	return Default().LocaleRegion().RéunionDefault()
 }
 
-// Locale.Region.romania
-var planLocaleRegionTypeRomaniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RomaniaDefault reads Swift property Locale.Region.romania.
 func (t LocaleRegionType) RomaniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRomaniaDefault()
@@ -10800,7 +9304,7 @@ func (t LocaleRegionType) RomaniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallRomaniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "RO"
-	bp, err := t.lib.bind(planLocaleRegionTypeRomaniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10822,7 +9326,6 @@ func (t LocaleRegionType) swiftgenCallRomaniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10838,13 +9341,6 @@ func LocaleRegionRomaniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().RomaniaDefault()
 }
 
-// Locale.Region.russia
-var planLocaleRegionTypeRussiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RussiaDefault reads Swift property Locale.Region.russia.
 func (t LocaleRegionType) RussiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRussiaDefault()
@@ -10854,7 +9350,7 @@ func (t LocaleRegionType) RussiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallRussiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "RU"
-	bp, err := t.lib.bind(planLocaleRegionTypeRussiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10876,7 +9372,6 @@ func (t LocaleRegionType) swiftgenCallRussiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10892,13 +9387,6 @@ func LocaleRegionRussiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().RussiaDefault()
 }
 
-// Locale.Region.rwanda
-var planLocaleRegionTypeRwandaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RwandaDefault reads Swift property Locale.Region.rwanda.
 func (t LocaleRegionType) RwandaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRwandaDefault()
@@ -10908,7 +9396,7 @@ func (t LocaleRegionType) RwandaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallRwandaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "RW"
-	bp, err := t.lib.bind(planLocaleRegionTypeRwandaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10930,7 +9418,6 @@ func (t LocaleRegionType) swiftgenCallRwandaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -10946,13 +9433,6 @@ func LocaleRegionRwandaDefault() *LocaleRegion {
 	return Default().LocaleRegion().RwandaDefault()
 }
 
-// Locale.Region.saintBarthélemy
-var planLocaleRegionTypeSaintBarthélemyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintBarthélemyDefault reads Swift property Locale.Region.saintBarthélemy.
 func (t LocaleRegionType) SaintBarthélemyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintBarthélemyDefault()
@@ -10962,7 +9442,7 @@ func (t LocaleRegionType) SaintBarthélemyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintBarthélemyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "BL"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintBarthélemyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -10984,7 +9464,6 @@ func (t LocaleRegionType) swiftgenCallSaintBarthélemyDefault() (*LocaleRegion, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11000,13 +9479,6 @@ func LocaleRegionSaintBarthélemyDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintBarthélemyDefault()
 }
 
-// Locale.Region.saintHelena
-var planLocaleRegionTypeSaintHelenaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintHelenaDefault reads Swift property Locale.Region.saintHelena.
 func (t LocaleRegionType) SaintHelenaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintHelenaDefault()
@@ -11016,7 +9488,7 @@ func (t LocaleRegionType) SaintHelenaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintHelenaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SH"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintHelenaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11038,7 +9510,6 @@ func (t LocaleRegionType) swiftgenCallSaintHelenaDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11054,13 +9525,6 @@ func LocaleRegionSaintHelenaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintHelenaDefault()
 }
 
-// Locale.Region.saintKittsNevis
-var planLocaleRegionTypeSaintKittsNevisDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintKittsNevisDefault reads Swift property Locale.Region.saintKittsNevis.
 func (t LocaleRegionType) SaintKittsNevisDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintKittsNevisDefault()
@@ -11070,7 +9534,7 @@ func (t LocaleRegionType) SaintKittsNevisDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintKittsNevisDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KN"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintKittsNevisDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11092,7 +9556,6 @@ func (t LocaleRegionType) swiftgenCallSaintKittsNevisDefault() (*LocaleRegion, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11108,13 +9571,6 @@ func LocaleRegionSaintKittsNevisDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintKittsNevisDefault()
 }
 
-// Locale.Region.saintLucia
-var planLocaleRegionTypeSaintLuciaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintLuciaDefault reads Swift property Locale.Region.saintLucia.
 func (t LocaleRegionType) SaintLuciaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintLuciaDefault()
@@ -11124,7 +9580,7 @@ func (t LocaleRegionType) SaintLuciaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintLuciaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LC"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintLuciaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11146,7 +9602,6 @@ func (t LocaleRegionType) swiftgenCallSaintLuciaDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11162,13 +9617,6 @@ func LocaleRegionSaintLuciaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintLuciaDefault()
 }
 
-// Locale.Region.saintMartin
-var planLocaleRegionTypeSaintMartinDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintMartinDefault reads Swift property Locale.Region.saintMartin.
 func (t LocaleRegionType) SaintMartinDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintMartinDefault()
@@ -11178,7 +9626,7 @@ func (t LocaleRegionType) SaintMartinDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintMartinDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "MF"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintMartinDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11200,7 +9648,6 @@ func (t LocaleRegionType) swiftgenCallSaintMartinDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11216,13 +9663,6 @@ func LocaleRegionSaintMartinDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintMartinDefault()
 }
 
-// Locale.Region.saintPierreMiquelon
-var planLocaleRegionTypeSaintPierreMiquelonDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintPierreMiquelonDefault reads Swift property Locale.Region.saintPierreMiquelon.
 func (t LocaleRegionType) SaintPierreMiquelonDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintPierreMiquelonDefault()
@@ -11232,7 +9672,7 @@ func (t LocaleRegionType) SaintPierreMiquelonDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintPierreMiquelonDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "PM"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintPierreMiquelonDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11254,7 +9694,6 @@ func (t LocaleRegionType) swiftgenCallSaintPierreMiquelonDefault() (*LocaleRegio
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11270,13 +9709,6 @@ func LocaleRegionSaintPierreMiquelonDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintPierreMiquelonDefault()
 }
 
-// Locale.Region.saintVincentGrenadines
-var planLocaleRegionTypeSaintVincentGrenadinesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaintVincentGrenadinesDefault reads Swift property Locale.Region.saintVincentGrenadines.
 func (t LocaleRegionType) SaintVincentGrenadinesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaintVincentGrenadinesDefault()
@@ -11286,7 +9718,7 @@ func (t LocaleRegionType) SaintVincentGrenadinesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaintVincentGrenadinesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VC"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaintVincentGrenadinesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11308,7 +9740,6 @@ func (t LocaleRegionType) swiftgenCallSaintVincentGrenadinesDefault() (*LocaleRe
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11324,13 +9755,6 @@ func LocaleRegionSaintVincentGrenadinesDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaintVincentGrenadinesDefault()
 }
 
-// Locale.Region.samoa
-var planLocaleRegionTypeSamoaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SamoaDefault reads Swift property Locale.Region.samoa.
 func (t LocaleRegionType) SamoaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSamoaDefault()
@@ -11340,7 +9764,7 @@ func (t LocaleRegionType) SamoaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSamoaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "WS"
-	bp, err := t.lib.bind(planLocaleRegionTypeSamoaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11362,7 +9786,6 @@ func (t LocaleRegionType) swiftgenCallSamoaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11378,13 +9801,6 @@ func LocaleRegionSamoaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SamoaDefault()
 }
 
-// Locale.Region.sanMarino
-var planLocaleRegionTypeSanMarinoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SanMarinoDefault reads Swift property Locale.Region.sanMarino.
 func (t LocaleRegionType) SanMarinoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSanMarinoDefault()
@@ -11394,7 +9810,7 @@ func (t LocaleRegionType) SanMarinoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSanMarinoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SM"
-	bp, err := t.lib.bind(planLocaleRegionTypeSanMarinoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11416,7 +9832,6 @@ func (t LocaleRegionType) swiftgenCallSanMarinoDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11432,13 +9847,6 @@ func LocaleRegionSanMarinoDefault() *LocaleRegion {
 	return Default().LocaleRegion().SanMarinoDefault()
 }
 
-// Locale.Region.sãoToméPríncipe
-var planLocaleRegionTypeSãoToméPríncipeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SãoToméPríncipeDefault reads Swift property Locale.Region.sãoToméPríncipe.
 func (t LocaleRegionType) SãoToméPríncipeDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSãoToméPríncipeDefault()
@@ -11448,7 +9856,7 @@ func (t LocaleRegionType) SãoToméPríncipeDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSãoToméPríncipeDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ST"
-	bp, err := t.lib.bind(planLocaleRegionTypeSãoToméPríncipeDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11470,7 +9878,6 @@ func (t LocaleRegionType) swiftgenCallSãoToméPríncipeDefault() (*LocaleRegion
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11486,13 +9893,6 @@ func LocaleRegionSãoToméPríncipeDefault() *LocaleRegion {
 	return Default().LocaleRegion().SãoToméPríncipeDefault()
 }
 
-// Locale.Region.saudiArabia
-var planLocaleRegionTypeSaudiArabiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SaudiArabiaDefault reads Swift property Locale.Region.saudiArabia.
 func (t LocaleRegionType) SaudiArabiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSaudiArabiaDefault()
@@ -11502,7 +9902,7 @@ func (t LocaleRegionType) SaudiArabiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSaudiArabiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SA"
-	bp, err := t.lib.bind(planLocaleRegionTypeSaudiArabiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11524,7 +9924,6 @@ func (t LocaleRegionType) swiftgenCallSaudiArabiaDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11540,13 +9939,6 @@ func LocaleRegionSaudiArabiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SaudiArabiaDefault()
 }
 
-// Locale.Region.senegal
-var planLocaleRegionTypeSenegalDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SenegalDefault reads Swift property Locale.Region.senegal.
 func (t LocaleRegionType) SenegalDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSenegalDefault()
@@ -11556,7 +9948,7 @@ func (t LocaleRegionType) SenegalDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSenegalDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SN"
-	bp, err := t.lib.bind(planLocaleRegionTypeSenegalDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11578,7 +9970,6 @@ func (t LocaleRegionType) swiftgenCallSenegalDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11594,13 +9985,6 @@ func LocaleRegionSenegalDefault() *LocaleRegion {
 	return Default().LocaleRegion().SenegalDefault()
 }
 
-// Locale.Region.serbia
-var planLocaleRegionTypeSerbiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SerbiaDefault reads Swift property Locale.Region.serbia.
 func (t LocaleRegionType) SerbiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSerbiaDefault()
@@ -11610,7 +9994,7 @@ func (t LocaleRegionType) SerbiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSerbiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "RS"
-	bp, err := t.lib.bind(planLocaleRegionTypeSerbiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11632,7 +10016,6 @@ func (t LocaleRegionType) swiftgenCallSerbiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11648,13 +10031,6 @@ func LocaleRegionSerbiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SerbiaDefault()
 }
 
-// Locale.Region.seychelles
-var planLocaleRegionTypeSeychellesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SeychellesDefault reads Swift property Locale.Region.seychelles.
 func (t LocaleRegionType) SeychellesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSeychellesDefault()
@@ -11664,7 +10040,7 @@ func (t LocaleRegionType) SeychellesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSeychellesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SC"
-	bp, err := t.lib.bind(planLocaleRegionTypeSeychellesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11686,7 +10062,6 @@ func (t LocaleRegionType) swiftgenCallSeychellesDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11702,13 +10077,6 @@ func LocaleRegionSeychellesDefault() *LocaleRegion {
 	return Default().LocaleRegion().SeychellesDefault()
 }
 
-// Locale.Region.sierraLeone
-var planLocaleRegionTypeSierraLeoneDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SierraLeoneDefault reads Swift property Locale.Region.sierraLeone.
 func (t LocaleRegionType) SierraLeoneDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSierraLeoneDefault()
@@ -11718,7 +10086,7 @@ func (t LocaleRegionType) SierraLeoneDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSierraLeoneDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SL"
-	bp, err := t.lib.bind(planLocaleRegionTypeSierraLeoneDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11740,7 +10108,6 @@ func (t LocaleRegionType) swiftgenCallSierraLeoneDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11756,13 +10123,6 @@ func LocaleRegionSierraLeoneDefault() *LocaleRegion {
 	return Default().LocaleRegion().SierraLeoneDefault()
 }
 
-// Locale.Region.singapore
-var planLocaleRegionTypeSingaporeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SingaporeDefault reads Swift property Locale.Region.singapore.
 func (t LocaleRegionType) SingaporeDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSingaporeDefault()
@@ -11772,7 +10132,7 @@ func (t LocaleRegionType) SingaporeDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSingaporeDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SG"
-	bp, err := t.lib.bind(planLocaleRegionTypeSingaporeDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11794,7 +10154,6 @@ func (t LocaleRegionType) swiftgenCallSingaporeDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11810,13 +10169,6 @@ func LocaleRegionSingaporeDefault() *LocaleRegion {
 	return Default().LocaleRegion().SingaporeDefault()
 }
 
-// Locale.Region.sintMaarten
-var planLocaleRegionTypeSintMaartenDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SintMaartenDefault reads Swift property Locale.Region.sintMaarten.
 func (t LocaleRegionType) SintMaartenDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSintMaartenDefault()
@@ -11826,7 +10178,7 @@ func (t LocaleRegionType) SintMaartenDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSintMaartenDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SX"
-	bp, err := t.lib.bind(planLocaleRegionTypeSintMaartenDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11848,7 +10200,6 @@ func (t LocaleRegionType) swiftgenCallSintMaartenDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11864,13 +10215,6 @@ func LocaleRegionSintMaartenDefault() *LocaleRegion {
 	return Default().LocaleRegion().SintMaartenDefault()
 }
 
-// Locale.Region.slovakia
-var planLocaleRegionTypeSlovakiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SlovakiaDefault reads Swift property Locale.Region.slovakia.
 func (t LocaleRegionType) SlovakiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSlovakiaDefault()
@@ -11880,7 +10224,7 @@ func (t LocaleRegionType) SlovakiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSlovakiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SK"
-	bp, err := t.lib.bind(planLocaleRegionTypeSlovakiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11902,7 +10246,6 @@ func (t LocaleRegionType) swiftgenCallSlovakiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11918,13 +10261,6 @@ func LocaleRegionSlovakiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SlovakiaDefault()
 }
 
-// Locale.Region.slovenia
-var planLocaleRegionTypeSloveniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SloveniaDefault reads Swift property Locale.Region.slovenia.
 func (t LocaleRegionType) SloveniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSloveniaDefault()
@@ -11934,7 +10270,7 @@ func (t LocaleRegionType) SloveniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSloveniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SI"
-	bp, err := t.lib.bind(planLocaleRegionTypeSloveniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -11956,7 +10292,6 @@ func (t LocaleRegionType) swiftgenCallSloveniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -11972,13 +10307,6 @@ func LocaleRegionSloveniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SloveniaDefault()
 }
 
-// Locale.Region.solomonIslands
-var planLocaleRegionTypeSolomonIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SolomonIslandsDefault reads Swift property Locale.Region.solomonIslands.
 func (t LocaleRegionType) SolomonIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSolomonIslandsDefault()
@@ -11988,7 +10316,7 @@ func (t LocaleRegionType) SolomonIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSolomonIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SB"
-	bp, err := t.lib.bind(planLocaleRegionTypeSolomonIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12010,7 +10338,6 @@ func (t LocaleRegionType) swiftgenCallSolomonIslandsDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12026,13 +10353,6 @@ func LocaleRegionSolomonIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().SolomonIslandsDefault()
 }
 
-// Locale.Region.somalia
-var planLocaleRegionTypeSomaliaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SomaliaDefault reads Swift property Locale.Region.somalia.
 func (t LocaleRegionType) SomaliaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSomaliaDefault()
@@ -12042,7 +10362,7 @@ func (t LocaleRegionType) SomaliaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSomaliaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SO"
-	bp, err := t.lib.bind(planLocaleRegionTypeSomaliaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12064,7 +10384,6 @@ func (t LocaleRegionType) swiftgenCallSomaliaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12080,13 +10399,6 @@ func LocaleRegionSomaliaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SomaliaDefault()
 }
 
-// Locale.Region.southAfrica
-var planLocaleRegionTypeSouthAfricaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SouthAfricaDefault reads Swift property Locale.Region.southAfrica.
 func (t LocaleRegionType) SouthAfricaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSouthAfricaDefault()
@@ -12096,7 +10408,7 @@ func (t LocaleRegionType) SouthAfricaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSouthAfricaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ZA"
-	bp, err := t.lib.bind(planLocaleRegionTypeSouthAfricaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12118,7 +10430,6 @@ func (t LocaleRegionType) swiftgenCallSouthAfricaDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12134,13 +10445,6 @@ func LocaleRegionSouthAfricaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SouthAfricaDefault()
 }
 
-// Locale.Region.southGeorgiaSouthSandwichIslands
-var planLocaleRegionTypeSouthGeorgiaSouthSandwichIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SouthGeorgiaSouthSandwichIslandsDefault reads Swift property Locale.Region.southGeorgiaSouthSandwichIslands.
 func (t LocaleRegionType) SouthGeorgiaSouthSandwichIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSouthGeorgiaSouthSandwichIslandsDefault()
@@ -12150,7 +10454,7 @@ func (t LocaleRegionType) SouthGeorgiaSouthSandwichIslandsDefault() *LocaleRegio
 
 func (t LocaleRegionType) swiftgenCallSouthGeorgiaSouthSandwichIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GS"
-	bp, err := t.lib.bind(planLocaleRegionTypeSouthGeorgiaSouthSandwichIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12172,7 +10476,6 @@ func (t LocaleRegionType) swiftgenCallSouthGeorgiaSouthSandwichIslandsDefault() 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12188,13 +10491,6 @@ func LocaleRegionSouthGeorgiaSouthSandwichIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().SouthGeorgiaSouthSandwichIslandsDefault()
 }
 
-// Locale.Region.southKorea
-var planLocaleRegionTypeSouthKoreaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SouthKoreaDefault reads Swift property Locale.Region.southKorea.
 func (t LocaleRegionType) SouthKoreaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSouthKoreaDefault()
@@ -12204,7 +10500,7 @@ func (t LocaleRegionType) SouthKoreaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSouthKoreaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "KR"
-	bp, err := t.lib.bind(planLocaleRegionTypeSouthKoreaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12226,7 +10522,6 @@ func (t LocaleRegionType) swiftgenCallSouthKoreaDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12242,13 +10537,6 @@ func LocaleRegionSouthKoreaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SouthKoreaDefault()
 }
 
-// Locale.Region.southSudan
-var planLocaleRegionTypeSouthSudanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SouthSudanDefault reads Swift property Locale.Region.southSudan.
 func (t LocaleRegionType) SouthSudanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSouthSudanDefault()
@@ -12258,7 +10546,7 @@ func (t LocaleRegionType) SouthSudanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSouthSudanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SS"
-	bp, err := t.lib.bind(planLocaleRegionTypeSouthSudanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12280,7 +10568,6 @@ func (t LocaleRegionType) swiftgenCallSouthSudanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12296,13 +10583,6 @@ func LocaleRegionSouthSudanDefault() *LocaleRegion {
 	return Default().LocaleRegion().SouthSudanDefault()
 }
 
-// Locale.Region.spain
-var planLocaleRegionTypeSpainDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SpainDefault reads Swift property Locale.Region.spain.
 func (t LocaleRegionType) SpainDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSpainDefault()
@@ -12312,7 +10592,7 @@ func (t LocaleRegionType) SpainDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSpainDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ES"
-	bp, err := t.lib.bind(planLocaleRegionTypeSpainDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12334,7 +10614,6 @@ func (t LocaleRegionType) swiftgenCallSpainDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12350,13 +10629,6 @@ func LocaleRegionSpainDefault() *LocaleRegion {
 	return Default().LocaleRegion().SpainDefault()
 }
 
-// Locale.Region.sriLanka
-var planLocaleRegionTypeSriLankaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SriLankaDefault reads Swift property Locale.Region.sriLanka.
 func (t LocaleRegionType) SriLankaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSriLankaDefault()
@@ -12366,7 +10638,7 @@ func (t LocaleRegionType) SriLankaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSriLankaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "LK"
-	bp, err := t.lib.bind(planLocaleRegionTypeSriLankaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12388,7 +10660,6 @@ func (t LocaleRegionType) swiftgenCallSriLankaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12404,13 +10675,6 @@ func LocaleRegionSriLankaDefault() *LocaleRegion {
 	return Default().LocaleRegion().SriLankaDefault()
 }
 
-// Locale.Region.suriname
-var planLocaleRegionTypeSurinameDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SurinameDefault reads Swift property Locale.Region.suriname.
 func (t LocaleRegionType) SurinameDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSurinameDefault()
@@ -12420,7 +10684,7 @@ func (t LocaleRegionType) SurinameDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSurinameDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SR"
-	bp, err := t.lib.bind(planLocaleRegionTypeSurinameDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12442,7 +10706,6 @@ func (t LocaleRegionType) swiftgenCallSurinameDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12458,13 +10721,6 @@ func LocaleRegionSurinameDefault() *LocaleRegion {
 	return Default().LocaleRegion().SurinameDefault()
 }
 
-// Locale.Region.svalbardJanMayen
-var planLocaleRegionTypeSvalbardJanMayenDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SvalbardJanMayenDefault reads Swift property Locale.Region.svalbardJanMayen.
 func (t LocaleRegionType) SvalbardJanMayenDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSvalbardJanMayenDefault()
@@ -12474,7 +10730,7 @@ func (t LocaleRegionType) SvalbardJanMayenDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSvalbardJanMayenDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SJ"
-	bp, err := t.lib.bind(planLocaleRegionTypeSvalbardJanMayenDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12496,7 +10752,6 @@ func (t LocaleRegionType) swiftgenCallSvalbardJanMayenDefault() (*LocaleRegion, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12512,13 +10767,6 @@ func LocaleRegionSvalbardJanMayenDefault() *LocaleRegion {
 	return Default().LocaleRegion().SvalbardJanMayenDefault()
 }
 
-// Locale.Region.sweden
-var planLocaleRegionTypeSwedenDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SwedenDefault reads Swift property Locale.Region.sweden.
 func (t LocaleRegionType) SwedenDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSwedenDefault()
@@ -12528,7 +10776,7 @@ func (t LocaleRegionType) SwedenDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSwedenDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "SE"
-	bp, err := t.lib.bind(planLocaleRegionTypeSwedenDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12550,7 +10798,6 @@ func (t LocaleRegionType) swiftgenCallSwedenDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12566,13 +10813,6 @@ func LocaleRegionSwedenDefault() *LocaleRegion {
 	return Default().LocaleRegion().SwedenDefault()
 }
 
-// Locale.Region.switzerland
-var planLocaleRegionTypeSwitzerlandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SwitzerlandDefault reads Swift property Locale.Region.switzerland.
 func (t LocaleRegionType) SwitzerlandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSwitzerlandDefault()
@@ -12582,7 +10822,7 @@ func (t LocaleRegionType) SwitzerlandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallSwitzerlandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "CH"
-	bp, err := t.lib.bind(planLocaleRegionTypeSwitzerlandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12604,7 +10844,6 @@ func (t LocaleRegionType) swiftgenCallSwitzerlandDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12620,13 +10859,6 @@ func LocaleRegionSwitzerlandDefault() *LocaleRegion {
 	return Default().LocaleRegion().SwitzerlandDefault()
 }
 
-// Locale.Region.taiwan
-var planLocaleRegionTypeTaiwanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TaiwanDefault reads Swift property Locale.Region.taiwan.
 func (t LocaleRegionType) TaiwanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTaiwanDefault()
@@ -12636,7 +10868,7 @@ func (t LocaleRegionType) TaiwanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTaiwanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TW"
-	bp, err := t.lib.bind(planLocaleRegionTypeTaiwanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12658,7 +10890,6 @@ func (t LocaleRegionType) swiftgenCallTaiwanDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12674,13 +10905,6 @@ func LocaleRegionTaiwanDefault() *LocaleRegion {
 	return Default().LocaleRegion().TaiwanDefault()
 }
 
-// Locale.Region.tajikistan
-var planLocaleRegionTypeTajikistanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TajikistanDefault reads Swift property Locale.Region.tajikistan.
 func (t LocaleRegionType) TajikistanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTajikistanDefault()
@@ -12690,7 +10914,7 @@ func (t LocaleRegionType) TajikistanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTajikistanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TJ"
-	bp, err := t.lib.bind(planLocaleRegionTypeTajikistanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12712,7 +10936,6 @@ func (t LocaleRegionType) swiftgenCallTajikistanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12728,13 +10951,6 @@ func LocaleRegionTajikistanDefault() *LocaleRegion {
 	return Default().LocaleRegion().TajikistanDefault()
 }
 
-// Locale.Region.tanzania
-var planLocaleRegionTypeTanzaniaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TanzaniaDefault reads Swift property Locale.Region.tanzania.
 func (t LocaleRegionType) TanzaniaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTanzaniaDefault()
@@ -12744,7 +10960,7 @@ func (t LocaleRegionType) TanzaniaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTanzaniaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeTanzaniaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12766,7 +10982,6 @@ func (t LocaleRegionType) swiftgenCallTanzaniaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12782,13 +10997,6 @@ func LocaleRegionTanzaniaDefault() *LocaleRegion {
 	return Default().LocaleRegion().TanzaniaDefault()
 }
 
-// Locale.Region.thailand
-var planLocaleRegionTypeThailandDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ThailandDefault reads Swift property Locale.Region.thailand.
 func (t LocaleRegionType) ThailandDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallThailandDefault()
@@ -12798,7 +11006,7 @@ func (t LocaleRegionType) ThailandDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallThailandDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TH"
-	bp, err := t.lib.bind(planLocaleRegionTypeThailandDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12820,7 +11028,6 @@ func (t LocaleRegionType) swiftgenCallThailandDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12836,13 +11043,6 @@ func LocaleRegionThailandDefault() *LocaleRegion {
 	return Default().LocaleRegion().ThailandDefault()
 }
 
-// Locale.Region.timorLeste
-var planLocaleRegionTypeTimorLesteDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TimorLesteDefault reads Swift property Locale.Region.timorLeste.
 func (t LocaleRegionType) TimorLesteDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTimorLesteDefault()
@@ -12852,7 +11052,7 @@ func (t LocaleRegionType) TimorLesteDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTimorLesteDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TL"
-	bp, err := t.lib.bind(planLocaleRegionTypeTimorLesteDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12874,7 +11074,6 @@ func (t LocaleRegionType) swiftgenCallTimorLesteDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12890,13 +11089,6 @@ func LocaleRegionTimorLesteDefault() *LocaleRegion {
 	return Default().LocaleRegion().TimorLesteDefault()
 }
 
-// Locale.Region.togo
-var planLocaleRegionTypeTogoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TogoDefault reads Swift property Locale.Region.togo.
 func (t LocaleRegionType) TogoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTogoDefault()
@@ -12906,7 +11098,7 @@ func (t LocaleRegionType) TogoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTogoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TG"
-	bp, err := t.lib.bind(planLocaleRegionTypeTogoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12928,7 +11120,6 @@ func (t LocaleRegionType) swiftgenCallTogoDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12944,13 +11135,6 @@ func LocaleRegionTogoDefault() *LocaleRegion {
 	return Default().LocaleRegion().TogoDefault()
 }
 
-// Locale.Region.tokelau
-var planLocaleRegionTypeTokelauDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TokelauDefault reads Swift property Locale.Region.tokelau.
 func (t LocaleRegionType) TokelauDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTokelauDefault()
@@ -12960,7 +11144,7 @@ func (t LocaleRegionType) TokelauDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTokelauDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TK"
-	bp, err := t.lib.bind(planLocaleRegionTypeTokelauDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -12982,7 +11166,6 @@ func (t LocaleRegionType) swiftgenCallTokelauDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -12998,13 +11181,6 @@ func LocaleRegionTokelauDefault() *LocaleRegion {
 	return Default().LocaleRegion().TokelauDefault()
 }
 
-// Locale.Region.tonga
-var planLocaleRegionTypeTongaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TongaDefault reads Swift property Locale.Region.tonga.
 func (t LocaleRegionType) TongaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTongaDefault()
@@ -13014,7 +11190,7 @@ func (t LocaleRegionType) TongaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTongaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TO"
-	bp, err := t.lib.bind(planLocaleRegionTypeTongaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13036,7 +11212,6 @@ func (t LocaleRegionType) swiftgenCallTongaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13052,13 +11227,6 @@ func LocaleRegionTongaDefault() *LocaleRegion {
 	return Default().LocaleRegion().TongaDefault()
 }
 
-// Locale.Region.trinidadTobago
-var planLocaleRegionTypeTrinidadTobagoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TrinidadTobagoDefault reads Swift property Locale.Region.trinidadTobago.
 func (t LocaleRegionType) TrinidadTobagoDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTrinidadTobagoDefault()
@@ -13068,7 +11236,7 @@ func (t LocaleRegionType) TrinidadTobagoDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTrinidadTobagoDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TT"
-	bp, err := t.lib.bind(planLocaleRegionTypeTrinidadTobagoDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13090,7 +11258,6 @@ func (t LocaleRegionType) swiftgenCallTrinidadTobagoDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13106,13 +11273,6 @@ func LocaleRegionTrinidadTobagoDefault() *LocaleRegion {
 	return Default().LocaleRegion().TrinidadTobagoDefault()
 }
 
-// Locale.Region.tristanDaCunha
-var planLocaleRegionTypeTristanDaCunhaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TristanDaCunhaDefault reads Swift property Locale.Region.tristanDaCunha.
 func (t LocaleRegionType) TristanDaCunhaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTristanDaCunhaDefault()
@@ -13122,7 +11282,7 @@ func (t LocaleRegionType) TristanDaCunhaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTristanDaCunhaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TA"
-	bp, err := t.lib.bind(planLocaleRegionTypeTristanDaCunhaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13144,7 +11304,6 @@ func (t LocaleRegionType) swiftgenCallTristanDaCunhaDefault() (*LocaleRegion, er
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13160,13 +11319,6 @@ func LocaleRegionTristanDaCunhaDefault() *LocaleRegion {
 	return Default().LocaleRegion().TristanDaCunhaDefault()
 }
 
-// Locale.Region.tunisia
-var planLocaleRegionTypeTunisiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TunisiaDefault reads Swift property Locale.Region.tunisia.
 func (t LocaleRegionType) TunisiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTunisiaDefault()
@@ -13176,7 +11328,7 @@ func (t LocaleRegionType) TunisiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTunisiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TN"
-	bp, err := t.lib.bind(planLocaleRegionTypeTunisiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13198,7 +11350,6 @@ func (t LocaleRegionType) swiftgenCallTunisiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13214,13 +11365,6 @@ func LocaleRegionTunisiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().TunisiaDefault()
 }
 
-// Locale.Region.turkey
-var planLocaleRegionTypeTurkeyDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TurkeyDefault reads Swift property Locale.Region.turkey.
 func (t LocaleRegionType) TurkeyDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTurkeyDefault()
@@ -13230,7 +11374,7 @@ func (t LocaleRegionType) TurkeyDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTurkeyDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TR"
-	bp, err := t.lib.bind(planLocaleRegionTypeTurkeyDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13252,7 +11396,6 @@ func (t LocaleRegionType) swiftgenCallTurkeyDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13268,13 +11411,6 @@ func LocaleRegionTurkeyDefault() *LocaleRegion {
 	return Default().LocaleRegion().TurkeyDefault()
 }
 
-// Locale.Region.turkmenistan
-var planLocaleRegionTypeTurkmenistanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TurkmenistanDefault reads Swift property Locale.Region.turkmenistan.
 func (t LocaleRegionType) TurkmenistanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTurkmenistanDefault()
@@ -13284,7 +11420,7 @@ func (t LocaleRegionType) TurkmenistanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTurkmenistanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TM"
-	bp, err := t.lib.bind(planLocaleRegionTypeTurkmenistanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13306,7 +11442,6 @@ func (t LocaleRegionType) swiftgenCallTurkmenistanDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13322,13 +11457,6 @@ func LocaleRegionTurkmenistanDefault() *LocaleRegion {
 	return Default().LocaleRegion().TurkmenistanDefault()
 }
 
-// Locale.Region.turksCaicosIslands
-var planLocaleRegionTypeTurksCaicosIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TurksCaicosIslandsDefault reads Swift property Locale.Region.turksCaicosIslands.
 func (t LocaleRegionType) TurksCaicosIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTurksCaicosIslandsDefault()
@@ -13338,7 +11466,7 @@ func (t LocaleRegionType) TurksCaicosIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTurksCaicosIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TC"
-	bp, err := t.lib.bind(planLocaleRegionTypeTurksCaicosIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13360,7 +11488,6 @@ func (t LocaleRegionType) swiftgenCallTurksCaicosIslandsDefault() (*LocaleRegion
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13376,13 +11503,6 @@ func LocaleRegionTurksCaicosIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().TurksCaicosIslandsDefault()
 }
 
-// Locale.Region.tuvalu
-var planLocaleRegionTypeTuvaluDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TuvaluDefault reads Swift property Locale.Region.tuvalu.
 func (t LocaleRegionType) TuvaluDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTuvaluDefault()
@@ -13392,7 +11512,7 @@ func (t LocaleRegionType) TuvaluDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallTuvaluDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "TV"
-	bp, err := t.lib.bind(planLocaleRegionTypeTuvaluDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13414,7 +11534,6 @@ func (t LocaleRegionType) swiftgenCallTuvaluDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13430,13 +11549,6 @@ func LocaleRegionTuvaluDefault() *LocaleRegion {
 	return Default().LocaleRegion().TuvaluDefault()
 }
 
-// Locale.Region.uganda
-var planLocaleRegionTypeUgandaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UgandaDefault reads Swift property Locale.Region.uganda.
 func (t LocaleRegionType) UgandaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUgandaDefault()
@@ -13446,7 +11558,7 @@ func (t LocaleRegionType) UgandaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUgandaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "UG"
-	bp, err := t.lib.bind(planLocaleRegionTypeUgandaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13468,7 +11580,6 @@ func (t LocaleRegionType) swiftgenCallUgandaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13484,13 +11595,6 @@ func LocaleRegionUgandaDefault() *LocaleRegion {
 	return Default().LocaleRegion().UgandaDefault()
 }
 
-// Locale.Region.ukraine
-var planLocaleRegionTypeUkraineDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UkraineDefault reads Swift property Locale.Region.ukraine.
 func (t LocaleRegionType) UkraineDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUkraineDefault()
@@ -13500,7 +11604,7 @@ func (t LocaleRegionType) UkraineDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUkraineDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "UA"
-	bp, err := t.lib.bind(planLocaleRegionTypeUkraineDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13522,7 +11626,6 @@ func (t LocaleRegionType) swiftgenCallUkraineDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13538,13 +11641,6 @@ func LocaleRegionUkraineDefault() *LocaleRegion {
 	return Default().LocaleRegion().UkraineDefault()
 }
 
-// Locale.Region.unitedArabEmirates
-var planLocaleRegionTypeUnitedArabEmiratesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UnitedArabEmiratesDefault reads Swift property Locale.Region.unitedArabEmirates.
 func (t LocaleRegionType) UnitedArabEmiratesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUnitedArabEmiratesDefault()
@@ -13554,7 +11650,7 @@ func (t LocaleRegionType) UnitedArabEmiratesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUnitedArabEmiratesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "AE"
-	bp, err := t.lib.bind(planLocaleRegionTypeUnitedArabEmiratesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13576,7 +11672,6 @@ func (t LocaleRegionType) swiftgenCallUnitedArabEmiratesDefault() (*LocaleRegion
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13592,13 +11687,6 @@ func LocaleRegionUnitedArabEmiratesDefault() *LocaleRegion {
 	return Default().LocaleRegion().UnitedArabEmiratesDefault()
 }
 
-// Locale.Region.unitedKingdom
-var planLocaleRegionTypeUnitedKingdomDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UnitedKingdomDefault reads Swift property Locale.Region.unitedKingdom.
 func (t LocaleRegionType) UnitedKingdomDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUnitedKingdomDefault()
@@ -13608,7 +11696,7 @@ func (t LocaleRegionType) UnitedKingdomDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUnitedKingdomDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "GB"
-	bp, err := t.lib.bind(planLocaleRegionTypeUnitedKingdomDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13630,7 +11718,6 @@ func (t LocaleRegionType) swiftgenCallUnitedKingdomDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13646,13 +11733,6 @@ func LocaleRegionUnitedKingdomDefault() *LocaleRegion {
 	return Default().LocaleRegion().UnitedKingdomDefault()
 }
 
-// Locale.Region.unitedStates
-var planLocaleRegionTypeUnitedStatesDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UnitedStatesDefault reads Swift property Locale.Region.unitedStates.
 func (t LocaleRegionType) UnitedStatesDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUnitedStatesDefault()
@@ -13662,7 +11742,7 @@ func (t LocaleRegionType) UnitedStatesDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUnitedStatesDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "US"
-	bp, err := t.lib.bind(planLocaleRegionTypeUnitedStatesDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13684,7 +11764,6 @@ func (t LocaleRegionType) swiftgenCallUnitedStatesDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13700,13 +11779,6 @@ func LocaleRegionUnitedStatesDefault() *LocaleRegion {
 	return Default().LocaleRegion().UnitedStatesDefault()
 }
 
-// Locale.Region.unitedStatesOutlyingIslands
-var planLocaleRegionTypeUnitedStatesOutlyingIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UnitedStatesOutlyingIslandsDefault reads Swift property Locale.Region.unitedStatesOutlyingIslands.
 func (t LocaleRegionType) UnitedStatesOutlyingIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUnitedStatesOutlyingIslandsDefault()
@@ -13716,7 +11788,7 @@ func (t LocaleRegionType) UnitedStatesOutlyingIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUnitedStatesOutlyingIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "UM"
-	bp, err := t.lib.bind(planLocaleRegionTypeUnitedStatesOutlyingIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13738,7 +11810,6 @@ func (t LocaleRegionType) swiftgenCallUnitedStatesOutlyingIslandsDefault() (*Loc
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13754,13 +11825,6 @@ func LocaleRegionUnitedStatesOutlyingIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().UnitedStatesOutlyingIslandsDefault()
 }
 
-// Locale.Region.unitedStatesVirginIslands
-var planLocaleRegionTypeUnitedStatesVirginIslandsDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UnitedStatesVirginIslandsDefault reads Swift property Locale.Region.unitedStatesVirginIslands.
 func (t LocaleRegionType) UnitedStatesVirginIslandsDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUnitedStatesVirginIslandsDefault()
@@ -13770,7 +11834,7 @@ func (t LocaleRegionType) UnitedStatesVirginIslandsDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUnitedStatesVirginIslandsDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VI"
-	bp, err := t.lib.bind(planLocaleRegionTypeUnitedStatesVirginIslandsDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13792,7 +11856,6 @@ func (t LocaleRegionType) swiftgenCallUnitedStatesVirginIslandsDefault() (*Local
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13808,13 +11871,6 @@ func LocaleRegionUnitedStatesVirginIslandsDefault() *LocaleRegion {
 	return Default().LocaleRegion().UnitedStatesVirginIslandsDefault()
 }
 
-// Locale.Region.uruguay
-var planLocaleRegionTypeUruguayDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UruguayDefault reads Swift property Locale.Region.uruguay.
 func (t LocaleRegionType) UruguayDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUruguayDefault()
@@ -13824,7 +11880,7 @@ func (t LocaleRegionType) UruguayDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUruguayDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "UY"
-	bp, err := t.lib.bind(planLocaleRegionTypeUruguayDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13846,7 +11902,6 @@ func (t LocaleRegionType) swiftgenCallUruguayDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13862,13 +11917,6 @@ func LocaleRegionUruguayDefault() *LocaleRegion {
 	return Default().LocaleRegion().UruguayDefault()
 }
 
-// Locale.Region.uzbekistan
-var planLocaleRegionTypeUzbekistanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UzbekistanDefault reads Swift property Locale.Region.uzbekistan.
 func (t LocaleRegionType) UzbekistanDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUzbekistanDefault()
@@ -13878,7 +11926,7 @@ func (t LocaleRegionType) UzbekistanDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallUzbekistanDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "UZ"
-	bp, err := t.lib.bind(planLocaleRegionTypeUzbekistanDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13900,7 +11948,6 @@ func (t LocaleRegionType) swiftgenCallUzbekistanDefault() (*LocaleRegion, error)
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13916,13 +11963,6 @@ func LocaleRegionUzbekistanDefault() *LocaleRegion {
 	return Default().LocaleRegion().UzbekistanDefault()
 }
 
-// Locale.Region.vanuatu
-var planLocaleRegionTypeVanuatuDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // VanuatuDefault reads Swift property Locale.Region.vanuatu.
 func (t LocaleRegionType) VanuatuDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallVanuatuDefault()
@@ -13932,7 +11972,7 @@ func (t LocaleRegionType) VanuatuDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallVanuatuDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VU"
-	bp, err := t.lib.bind(planLocaleRegionTypeVanuatuDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -13954,7 +11994,6 @@ func (t LocaleRegionType) swiftgenCallVanuatuDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -13970,13 +12009,6 @@ func LocaleRegionVanuatuDefault() *LocaleRegion {
 	return Default().LocaleRegion().VanuatuDefault()
 }
 
-// Locale.Region.vaticanCity
-var planLocaleRegionTypeVaticanCityDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // VaticanCityDefault reads Swift property Locale.Region.vaticanCity.
 func (t LocaleRegionType) VaticanCityDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallVaticanCityDefault()
@@ -13986,7 +12018,7 @@ func (t LocaleRegionType) VaticanCityDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallVaticanCityDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VA"
-	bp, err := t.lib.bind(planLocaleRegionTypeVaticanCityDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14008,7 +12040,6 @@ func (t LocaleRegionType) swiftgenCallVaticanCityDefault() (*LocaleRegion, error
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14024,13 +12055,6 @@ func LocaleRegionVaticanCityDefault() *LocaleRegion {
 	return Default().LocaleRegion().VaticanCityDefault()
 }
 
-// Locale.Region.venezuela
-var planLocaleRegionTypeVenezuelaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // VenezuelaDefault reads Swift property Locale.Region.venezuela.
 func (t LocaleRegionType) VenezuelaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallVenezuelaDefault()
@@ -14040,7 +12064,7 @@ func (t LocaleRegionType) VenezuelaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallVenezuelaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VE"
-	bp, err := t.lib.bind(planLocaleRegionTypeVenezuelaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14062,7 +12086,6 @@ func (t LocaleRegionType) swiftgenCallVenezuelaDefault() (*LocaleRegion, error) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14078,13 +12101,6 @@ func LocaleRegionVenezuelaDefault() *LocaleRegion {
 	return Default().LocaleRegion().VenezuelaDefault()
 }
 
-// Locale.Region.vietnam
-var planLocaleRegionTypeVietnamDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // VietnamDefault reads Swift property Locale.Region.vietnam.
 func (t LocaleRegionType) VietnamDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallVietnamDefault()
@@ -14094,7 +12110,7 @@ func (t LocaleRegionType) VietnamDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallVietnamDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "VN"
-	bp, err := t.lib.bind(planLocaleRegionTypeVietnamDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14116,7 +12132,6 @@ func (t LocaleRegionType) swiftgenCallVietnamDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14132,13 +12147,6 @@ func LocaleRegionVietnamDefault() *LocaleRegion {
 	return Default().LocaleRegion().VietnamDefault()
 }
 
-// Locale.Region.wallisFutuna
-var planLocaleRegionTypeWallisFutunaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // WallisFutunaDefault reads Swift property Locale.Region.wallisFutuna.
 func (t LocaleRegionType) WallisFutunaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallWallisFutunaDefault()
@@ -14148,7 +12156,7 @@ func (t LocaleRegionType) WallisFutunaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallWallisFutunaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "WF"
-	bp, err := t.lib.bind(planLocaleRegionTypeWallisFutunaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14170,7 +12178,6 @@ func (t LocaleRegionType) swiftgenCallWallisFutunaDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14186,13 +12193,6 @@ func LocaleRegionWallisFutunaDefault() *LocaleRegion {
 	return Default().LocaleRegion().WallisFutunaDefault()
 }
 
-// Locale.Region.westernSahara
-var planLocaleRegionTypeWesternSaharaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // WesternSaharaDefault reads Swift property Locale.Region.westernSahara.
 func (t LocaleRegionType) WesternSaharaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallWesternSaharaDefault()
@@ -14202,7 +12202,7 @@ func (t LocaleRegionType) WesternSaharaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallWesternSaharaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "EH"
-	bp, err := t.lib.bind(planLocaleRegionTypeWesternSaharaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14224,7 +12224,6 @@ func (t LocaleRegionType) swiftgenCallWesternSaharaDefault() (*LocaleRegion, err
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14240,13 +12239,6 @@ func LocaleRegionWesternSaharaDefault() *LocaleRegion {
 	return Default().LocaleRegion().WesternSaharaDefault()
 }
 
-// Locale.Region.yemen
-var planLocaleRegionTypeYemenDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // YemenDefault reads Swift property Locale.Region.yemen.
 func (t LocaleRegionType) YemenDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallYemenDefault()
@@ -14256,7 +12248,7 @@ func (t LocaleRegionType) YemenDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallYemenDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "YE"
-	bp, err := t.lib.bind(planLocaleRegionTypeYemenDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14278,7 +12270,6 @@ func (t LocaleRegionType) swiftgenCallYemenDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14294,13 +12285,6 @@ func LocaleRegionYemenDefault() *LocaleRegion {
 	return Default().LocaleRegion().YemenDefault()
 }
 
-// Locale.Region.zambia
-var planLocaleRegionTypeZambiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ZambiaDefault reads Swift property Locale.Region.zambia.
 func (t LocaleRegionType) ZambiaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallZambiaDefault()
@@ -14310,7 +12294,7 @@ func (t LocaleRegionType) ZambiaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallZambiaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ZM"
-	bp, err := t.lib.bind(planLocaleRegionTypeZambiaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14332,7 +12316,6 @@ func (t LocaleRegionType) swiftgenCallZambiaDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14348,13 +12331,6 @@ func LocaleRegionZambiaDefault() *LocaleRegion {
 	return Default().LocaleRegion().ZambiaDefault()
 }
 
-// Locale.Region.zimbabwe
-var planLocaleRegionTypeZimbabweDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ZimbabweDefault reads Swift property Locale.Region.zimbabwe.
 func (t LocaleRegionType) ZimbabweDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallZimbabweDefault()
@@ -14364,7 +12340,7 @@ func (t LocaleRegionType) ZimbabweDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallZimbabweDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "ZW"
-	bp, err := t.lib.bind(planLocaleRegionTypeZimbabweDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14386,7 +12362,6 @@ func (t LocaleRegionType) swiftgenCallZimbabweDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14402,13 +12377,6 @@ func LocaleRegionZimbabweDefault() *LocaleRegion {
 	return Default().LocaleRegion().ZimbabweDefault()
 }
 
-// Locale.Region.world
-var planLocaleRegionTypeWorldDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // WorldDefault reads Swift property Locale.Region.world.
 func (t LocaleRegionType) WorldDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallWorldDefault()
@@ -14418,7 +12386,7 @@ func (t LocaleRegionType) WorldDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallWorldDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "001"
-	bp, err := t.lib.bind(planLocaleRegionTypeWorldDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14440,7 +12408,6 @@ func (t LocaleRegionType) swiftgenCallWorldDefault() (*LocaleRegion, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -14456,13 +12423,6 @@ func LocaleRegionWorldDefault() *LocaleRegion {
 	return Default().LocaleRegion().WorldDefault()
 }
 
-// Locale.Region.latinAmerica
-var planLocaleRegionTypeLatinAmericaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV6RegionV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LatinAmericaDefault reads Swift property Locale.Region.latinAmerica.
 func (t LocaleRegionType) LatinAmericaDefault() *LocaleRegion {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLatinAmericaDefault()
@@ -14472,7 +12432,7 @@ func (t LocaleRegionType) LatinAmericaDefault() *LocaleRegion {
 
 func (t LocaleRegionType) swiftgenCallLatinAmericaDefault() (*LocaleRegion, error) {
 	var _swiftDefault0 string = "419"
-	bp, err := t.lib.bind(planLocaleRegionTypeLatinAmericaDefault)
+	bp, err := t.lib.bind(planLocaleRegionTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -14494,7 +12454,6 @@ func (t LocaleRegionType) swiftgenCallLatinAmericaDefault() (*LocaleRegion, erro
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

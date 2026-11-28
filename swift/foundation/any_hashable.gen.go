@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AnyHashableType provides static members and constructors for Swift Swift.AnyHashable.
+// AnyHashableType exposes static Swift Swift.AnyHashable members on a specific [Library].
 type AnyHashableType struct {
 	lib *Library
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeContainerType provides static members and constructors for Swift Foundation.AttributeContainer.
+// AttributeContainerType exposes static Swift Foundation.AttributeContainer members on a specific [Library].
 type AttributeContainerType struct {
 	lib *Library
 }
@@ -50,35 +50,35 @@ func (t AttributeContainerType) AdoptSwiftValue(owned *swiftgo.Value) (*Attribut
 //
 // # Creating an Attribute Container
 //
-// - init()
-// - init(_:including:)
-// - init(_:including:)
-// - init(_:)
+//   - init()
+//   - init(_:including:)
+//   - init(_:including:)
+//   - init(_:)
 //
 // # Accessing Attributes
 //
-// - subscript(_:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
-// - AttributedStringKey
-// - AttributeContainer.Builder
+//   - subscript(_:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - AttributedStringKey
+//   - AttributeContainer.Builder
 //
 // # Modifying Attributes
 //
-// - merge(_:mergePolicy:)
-// - merging(_:mergePolicy:)
-// - AttributedString.AttributeMergePolicy
+//   - merge(_:mergePolicy:)
+//   - merging(_:mergePolicy:)
+//   - AttributedString.AttributeMergePolicy
 //
 // # Interoperating with Objective-C Attributes
 //
-// - ObjectiveCConvertibleAttributedStringKey
+//   - ObjectiveCConvertibleAttributedStringKey
 //
 // # Instance Methods
 //
-// - filter(inheritedByAddedText:)
-// - filter(runBoundaries:)
+//   - filter(inheritedByAddedText:)
+//   - filter(runBoundaries:)
 //
 // Introduced in macOS 12.0.
 //
@@ -166,8 +166,8 @@ var planAttributeContainerMerge = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — The attribute container with the attributes to merge.
-// - mergePolicy — A policy to use when resolving conflicts between this string’s attributes and those in other.
+//   - other: The attribute container with the attributes to merge.
+//   - mergePolicy: A policy to use when resolving conflicts between this string’s attributes and those in other.
 //
 // Introduced in macOS 12.0.
 //
@@ -225,8 +225,8 @@ var planAttributeContainerMerging = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — The attribute container with the attributes to merge.
-// - mergePolicy — A policy to use when resolving conflicts between this string’s attributes and those in other.
+//   - other: The attribute container with the attributes to merge.
+//   - mergePolicy: A policy to use when resolving conflicts between this string’s attributes and those in other.
 //
 // # Return value
 //
@@ -323,6 +323,8 @@ func (t AttributeContainerType) Equal(lhs *AttributeContainer, rhs *AttributeCon
 }
 
 // AttributeContainerEqual calls Swift AttributeContainer.==(a:b:).
+//
+// Prefer [AttributeContainer.Equal] when comparing an existing value.
 func AttributeContainerEqual(lhs *AttributeContainer, rhs *AttributeContainer) (bool, error) {
 	return Default().AttributeContainer().Equal(lhs, rhs)
 }
@@ -426,7 +428,7 @@ var planAttributeContainerFilterInheritedByAddedText = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - inheritedByAddedText — An inheritedByAddedText value to filter. Attributes matching this value are included in the returned container.
+//   - inheritedByAddedText: An inheritedByAddedText value to filter. Attributes matching this value are included in the returned container.
 //
 // # Return value
 //
@@ -463,7 +465,7 @@ var planAttributeContainerFilterRunBoundaries = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - runBoundaries — The required runBoundaries value of the filtered attributes. If nil is provided, only attributes not bound to any specific boundary will be returned.
+//   - runBoundaries: The required runBoundaries value of the filtered attributes. If nil is provided, only attributes not bound to any specific boundary will be returned.
 //
 // # Return value
 //

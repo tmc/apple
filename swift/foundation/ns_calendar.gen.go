@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSCalendarType provides static members and constructors for Swift Foundation.NSCalendar.
+// NSCalendarType exposes static Swift Foundation.NSCalendar members on a specific [Library].
 type NSCalendarType struct {
 	lib *Library
 }
@@ -51,23 +51,23 @@ func (t NSCalendarType) AdoptSwiftValue(owned *swiftgo.Value) (*NSCalendar, erro
 //
 // Most locales use the most widely used civil calendar, called the  (gregorian), but there remain exceptions to this trend. For example:
 //
-// - In Saudi Arabia, some locales use primarily the Islamic Umm al-Qura calendar (islamicUmmAlQura).
+//   - In Saudi Arabia, some locales use primarily the Islamic Umm al-Qura calendar (islamicUmmAlQura).
 //
-// - In Ethiopia, some locales use primarily the Ethiopian calendar (ethiopicAmeteMihret or ethiopicAmeteAlem).
+//   - In Ethiopia, some locales use primarily the Ethiopian calendar (ethiopicAmeteMihret or ethiopicAmeteAlem).
 //
-// - In Iran and Afghanistan, some locales use primarily the Persian calendar (persian).
+//   - In Iran and Afghanistan, some locales use primarily the Persian calendar (persian).
 //
-// - In Thailand, some locales use primarily the Buddhist calendar (buddhist).
+//   - In Thailand, some locales use primarily the Buddhist calendar (buddhist).
 //
 // Other locales use another calendar alongside the Gregorian calendar. For example:
 //
-// - India also uses the Indian national calendar (indian).
+//   - India also uses the Indian national calendar (indian).
 //
-// - Israel also uses the Hebrew calendar (hebrew).
+//   - Israel also uses the Hebrew calendar (hebrew).
 //
-// - China mainland and other regions also use the Chinese calendar (chinese), primarily to calculate astronomical date and Chinese traditional holidays.
+//   - China mainland and other regions also use the Chinese calendar (chinese), primarily to calculate astronomical date and Chinese traditional holidays.
 //
-// - Japan also uses the Japanese calendar (japanese), primarily to add year names.
+//   - Japan also uses the Japanese calendar (japanese), primarily to add year names.
 //
 // Independent of any particular locale, certain calendars are used primarily to calculate dates for religious observances. Among these are the Buddhist (buddhist), Coptic (coptic), Hebrew (hebrew), and Islamic (islamic) calendars.
 //
@@ -87,115 +87,115 @@ func (t NSCalendarType) AdoptSwiftValue(owned *swiftgo.Value) (*NSCalendar, erro
 //
 // # Creating and Initializing Calendars
 //
-// - init(identifier:)
-// - init(calendarIdentifier:)
-// - NSCalendar.Identifier
+//   - init(identifier:)
+//   - init(calendarIdentifier:)
+//   - NSCalendar.Identifier
 //
 // # Getting the User’s Calendar
 //
-// - current
-// - autoupdatingCurrent
+//   - current
+//   - autoupdatingCurrent
 //
 // # Extracting Components
 //
-// - date(_:matchesComponents:)
-// - component(_:from:)
-// - components(_:from:)
-// - components(_:from:to:options:)
-// - components(_:from:to:options:)
-// - components(in:from:)
-// - getEra(_:year:month:day:from:)
-// - getEra(_:yearForWeekOfYear:weekOfYear:weekday:from:)
-// - getHour(_:minute:second:nanosecond:from:)
+//   - date(_:matchesComponents:)
+//   - component(_:from:)
+//   - components(_:from:)
+//   - components(_:from:to:options:)
+//   - components(_:from:to:options:)
+//   - components(in:from:)
+//   - getEra(_:year:month:day:from:)
+//   - getEra(_:yearForWeekOfYear:weekOfYear:weekday:from:)
+//   - getHour(_:minute:second:nanosecond:from:)
 //
 // # Getting Calendar Information
 //
-// - calendarIdentifier
-// - firstWeekday
-// - locale
-// - timeZone
-// - maximumRange(of:)
-// - minimumRange(of:)
-// - minimumDaysInFirstWeek
-// - ordinality(of:in:for:)
-// - range(of:in:for:)
-// - range(of:start:interval:for:)
-// - range(ofWeekendStart:interval:containing:)
-// - NSCalendar.Unit
+//   - calendarIdentifier
+//   - firstWeekday
+//   - locale
+//   - timeZone
+//   - maximumRange(of:)
+//   - minimumRange(of:)
+//   - minimumDaysInFirstWeek
+//   - ordinality(of:in:for:)
+//   - range(of:in:for:)
+//   - range(of:start:interval:for:)
+//   - range(ofWeekendStart:interval:containing:)
+//   - NSCalendar.Unit
 //
 // # Scanning Dates
 //
-// - startOfDay(for:)
-// - enumerateDates(startingAfter:matching:options:using:)
-// - nextDate(after:matching:options:)
-// - nextDate(after:matchingHour:minute:second:options:)
-// - nextDate(after:matching:value:options:)
-// - NSCalendar.Options
-// - NSWrapCalendarComponents
+//   - startOfDay(for:)
+//   - enumerateDates(startingAfter:matching:options:using:)
+//   - nextDate(after:matching:options:)
+//   - nextDate(after:matchingHour:minute:second:options:)
+//   - nextDate(after:matching:value:options:)
+//   - NSCalendar.Options
+//   - NSWrapCalendarComponents
 //
 // # Calculating Dates
 //
-// - date(from:)
-// - date(byAdding:to:options:)
-// - date(byAdding:value:to:options:)
-// - date(bySettingHour:minute:second:of:options:)
-// - date(bySettingUnit:value:of:options:)
-// - date(era:year:month:day:hour:minute:second:nanosecond:)
-// - date(era:yearForWeekOfYear:weekOfYear:weekday:hour:minute:second:nanosecond:)
-// - nextWeekendStart(_:interval:options:after:)
+//   - date(from:)
+//   - date(byAdding:to:options:)
+//   - date(byAdding:value:to:options:)
+//   - date(bySettingHour:minute:second:of:options:)
+//   - date(bySettingUnit:value:of:options:)
+//   - date(era:year:month:day:hour:minute:second:nanosecond:)
+//   - date(era:yearForWeekOfYear:weekOfYear:weekday:hour:minute:second:nanosecond:)
+//   - nextWeekendStart(_:interval:options:after:)
 //
 // # Comparing Dates
 //
-// - compare(_:to:toUnitGranularity:)
-// - isDate(_:equalTo:toUnitGranularity:)
-// - isDate(_:inSameDayAs:)
-// - isDateInToday(_:)
-// - isDateInTomorrow(_:)
-// - isDateInWeekend(_:)
-// - isDateInYesterday(_:)
+//   - compare(_:to:toUnitGranularity:)
+//   - isDate(_:equalTo:toUnitGranularity:)
+//   - isDate(_:inSameDayAs:)
+//   - isDateInToday(_:)
+//   - isDateInTomorrow(_:)
+//   - isDateInWeekend(_:)
+//   - isDateInYesterday(_:)
 //
 // # Getting AM and PM Symbols
 //
-// - amSymbol
-// - pmSymbol
+//   - amSymbol
+//   - pmSymbol
 //
 // # Getting Weekday Symbols
 //
-// - weekdaySymbols
-// - shortWeekdaySymbols
-// - veryShortWeekdaySymbols
-// - standaloneWeekdaySymbols
-// - shortStandaloneWeekdaySymbols
-// - veryShortStandaloneWeekdaySymbols
+//   - weekdaySymbols
+//   - shortWeekdaySymbols
+//   - veryShortWeekdaySymbols
+//   - standaloneWeekdaySymbols
+//   - shortStandaloneWeekdaySymbols
+//   - veryShortStandaloneWeekdaySymbols
 //
 // # Getting Month Symbols
 //
-// - monthSymbols
-// - shortMonthSymbols
-// - veryShortMonthSymbols
-// - standaloneMonthSymbols
-// - shortStandaloneMonthSymbols
-// - veryShortStandaloneMonthSymbols
+//   - monthSymbols
+//   - shortMonthSymbols
+//   - veryShortMonthSymbols
+//   - standaloneMonthSymbols
+//   - shortStandaloneMonthSymbols
+//   - veryShortStandaloneMonthSymbols
 //
 // # Getting Quarter Symbols
 //
-// - quarterSymbols
-// - shortQuarterSymbols
-// - standaloneQuarterSymbols
-// - shortStandaloneQuarterSymbols
+//   - quarterSymbols
+//   - shortQuarterSymbols
+//   - standaloneQuarterSymbols
+//   - shortStandaloneQuarterSymbols
 //
 // # Getting Era Symbols
 //
-// - eraSymbols
-// - longEraSymbols
+//   - eraSymbols
+//   - longEraSymbols
 //
 // # Recognizing Notifications
 //
-// - NSCalendarDayChanged
+//   - NSCalendarDayChanged
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.0.
 //

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedSubstringType provides static members and constructors for Swift Foundation.AttributedSubstring.
+// AttributedSubstringType exposes static Swift Foundation.AttributedSubstring members on a specific [Library].
 type AttributedSubstringType struct {
 	lib *Library
 }
@@ -52,34 +52,34 @@ func (t AttributedSubstringType) AdoptSwiftValue(owned *swiftgo.Value) (*Attribu
 //
 // # Creating Attributed Substrings
 //
-// - init()
+//   - init()
 //
 // # Applying and Modifying Attributes
 //
-// - AttributedString.AttributeMergePolicy
+//   - AttributedString.AttributeMergePolicy
 //
 // # Accessing Indices
 //
-// - Accessing Indicies Within an Attributed Substring
+//   - Accessing Indicies Within an Attributed Substring
 //
 // # Accessing Views into the Attributed Substring
 //
-// - AttributedString.CharacterView
-// - AttributedString.UnicodeScalarView
-// - AttributedString.Runs
+//   - AttributedString.CharacterView
+//   - AttributedString.UnicodeScalarView
+//   - AttributedString.Runs
 //
 // # Accessing the Underlying Attributed String
 //
-// - base
+//   - base
 //
 // # Accessing Whole-Substring Attributes
 //
-// - AttributeDynamicLookup
-// - ScopedAttributeContainer
+//   - AttributeDynamicLookup
+//   - ScopedAttributeContainer
 //
 // # Default Implementations
 //
-// - AttributedStringProtocol Implementations
+//   - AttributedStringProtocol Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -285,6 +285,8 @@ func (t AttributedSubstringType) Equal(lhs *AttributedSubstring, rhs *Attributed
 }
 
 // AttributedSubstringEqual calls Swift AttributedSubstring.==(lhs:rhs:).
+//
+// Prefer [AttributedSubstring.Equal] when comparing an existing value.
 func AttributedSubstringEqual(lhs *AttributedSubstring, rhs *AttributedSubstring) (bool, error) {
 	return Default().AttributedSubstring().Equal(lhs, rhs)
 }

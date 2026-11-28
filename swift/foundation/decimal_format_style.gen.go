@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.
+// DecimalFormatStyleType exposes static Swift Foundation.Decimal.FormatStyle members on a specific [Library].
 type DecimalFormatStyleType struct {
 	lib *Library
 }
@@ -66,45 +66,45 @@ func (t DecimalFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*DecimalF
 //
 // # Creating a decimal format style
 //
-// - init(locale:)
+//   - init(locale:)
 //
 // # Customizing style behavior
 //
-// - decimalSeparator(strategy:)
-// - grouping(_:)
-// - notation(_:)
-// - precision(_:)
-// - rounded(rule:increment:)
-// - scale(_:)
-// - sign(strategy:)
-// - Decimal.FormatStyle.Configuration
-// - NumberFormatStyleConfiguration
+//   - decimalSeparator(strategy:)
+//   - grouping(_:)
+//   - notation(_:)
+//   - precision(_:)
+//   - rounded(rule:increment:)
+//   - scale(_:)
+//   - sign(strategy:)
+//   - Decimal.FormatStyle.Configuration
+//   - NumberFormatStyleConfiguration
 //
 // # Accesssing style locale
 //
-// - locale
+//   - locale
 //
 // # Applying currency styles
 //
-// - Decimal.FormatStyle.Currency
+//   - Decimal.FormatStyle.Currency
 //
 // # Applying measurement styles
 //
-// - Measurement.FormatStyle
+//   - Measurement.FormatStyle
 //
 // # Creating attributed strings
 //
-// - attributed
-// - Decimal.FormatStyle.Attributed
+//   - attributed
+//   - Decimal.FormatStyle.Attributed
 //
 // # Parsing decimals
 //
-// - Decimal.ParseStrategy
+//   - Decimal.ParseStrategy
 //
 // # Supporting types
 //
-// - Decimal.FormatStyle.Currency
-// - Decimal.FormatStyle.Percent
+//   - Decimal.FormatStyle.Currency
+//   - Decimal.FormatStyle.Percent
 //
 // Introduced in macOS 12.0.
 //
@@ -186,7 +186,7 @@ var planDecimalFormatStyleTypeNewLocale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -242,7 +242,7 @@ func (t DecimalFormatStyleType) swiftgenCallNewLocale(locale *Locale) (*DecimalF
 //
 // # Swift parameters
 //
-// - locale — The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
+//   - locale: The locale to use when formatting or parsing decimal values. Defaults to autoupdatingCurrent.
 //
 // Introduced in macOS 12.0.
 //
@@ -292,7 +292,7 @@ var planDecimalFormatStyleGrouping = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - group — The grouping to apply to the format style.
+//   - group: The grouping to apply to the format style.
 //
 // # Return value
 //
@@ -328,7 +328,7 @@ var planDecimalFormatStylePrecision = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - p — The precision to apply to the format style.
+//   - p: The precision to apply to the format style.
 //
 // # Return value
 //
@@ -362,7 +362,7 @@ var planDecimalFormatStyleSign = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The sign display strategy to apply to the format style, such as automatic or never.
+//   - strategy: The sign display strategy to apply to the format style, such as automatic or never.
 //
 // # Return value
 //
@@ -396,7 +396,7 @@ var planDecimalFormatStyleDecimalSeparator = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — The decimal separator display strategy to apply to the format style.
+//   - strategy: The decimal separator display strategy to apply to the format style.
 //
 // # Return value
 //
@@ -430,8 +430,8 @@ var planDecimalFormatStyleRounded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -473,13 +473,6 @@ func (v *DecimalFormatStyle) Rounded(rule *DecimalFormatStyleConfigurationRoundi
 	return &DecimalFormatStyle{lib: v.lib, val: retVal}
 }
 
-// Decimal.FormatStyle.rounded(rule:increment:) with trailing default
-var planDecimalFormatStyleRoundedDefault = swiftcall.Plan{
-	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV7rounded4rule9incrementAEs25FloatingPointRoundingRuleO_SiSgtF", Self: swiftcall.SelfPointer, IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RoundedDefault calls Swift method Decimal.FormatStyle.rounded(rule:increment:) with trailing default.
 //
 // Modifies the format style to use the specified rounding rule and increment.
@@ -488,8 +481,8 @@ var planDecimalFormatStyleRoundedDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - rule — The rounding rule to apply to the format style.
-// - increment — A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
+//   - rule: The rounding rule to apply to the format style.
+//   - increment: A multiple by which the formatter rounds the fractional part. The formatter produces a value that is an even multiple of this increment. If this parameter is nil (the default), the formatter doesn’t apply an increment.
 //
 // # Return value
 //
@@ -503,7 +496,7 @@ func (v *DecimalFormatStyle) RoundedDefault(rule *DecimalFormatStyleConfiguratio
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planDecimalFormatStyleRoundedDefault)
+	bp, err := v.lib.bind(planDecimalFormatStyleRounded)
 	if err != nil {
 		return nil
 	}
@@ -547,7 +540,7 @@ var planDecimalFormatStyleScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - multiplicand — The multiplicand to apply to the format style.
+//   - multiplicand: The multiplicand to apply to the format style.
 //
 // # Return value
 //
@@ -581,7 +574,7 @@ var planDecimalFormatStyleNotation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - notation — The notation to apply to the format style.
+//   - notation: The notation to apply to the format style.
 //
 // # Return value
 //
@@ -661,6 +654,8 @@ func (t DecimalFormatStyleType) Equal(lhs *DecimalFormatStyle, rhs *DecimalForma
 }
 
 // DecimalFormatStyleEqual calls Swift Decimal.FormatStyle.==(a:b:).
+//
+// Prefer [DecimalFormatStyle.Equal] when comparing an existing value.
 func DecimalFormatStyleEqual(lhs *DecimalFormatStyle, rhs *DecimalFormatStyle) (bool, error) {
 	return Default().DecimalFormatStyle().Equal(lhs, rhs)
 }

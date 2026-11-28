@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FloatingPointFormatStyleType provides static members and constructors for Swift Foundation.FloatingPointFormatStyle.
+// FloatingPointFormatStyleType exposes static Swift Foundation.FloatingPointFormatStyle members on a specific [Library].
 type FloatingPointFormatStyleType struct {
 	lib *Library
 }
@@ -85,49 +85,49 @@ func (t FloatingPointFormatStyleType) SwiftType(typeArgs ...swiftruntime.Type) (
 //
 // # Creating a floating-point format style
 //
-// - init(locale:)
+//   - init(locale:)
 //
 // # Customizing style behavior
 //
-// - decimalSeparator(strategy:)
-// - grouping(_:)
-// - notation(_:)
-// - precision(_:)
-// - rounded(rule:increment:)
-// - scale(_:)
-// - sign(strategy:)
-// - FloatingPointFormatStyle.Configuration
-// - NumberFormatStyleConfiguration
+//   - decimalSeparator(strategy:)
+//   - grouping(_:)
+//   - notation(_:)
+//   - precision(_:)
+//   - rounded(rule:increment:)
+//   - scale(_:)
+//   - sign(strategy:)
+//   - FloatingPointFormatStyle.Configuration
+//   - NumberFormatStyleConfiguration
 //
 // # Accessing style locale
 //
-// - locale
+//   - locale
 //
 // # Applying currency styles
 //
-// - FloatingPointFormatStyle.Currency
+//   - FloatingPointFormatStyle.Currency
 //
 // # Applying measurement styles
 //
-// - Measurement.FormatStyle
+//   - Measurement.FormatStyle
 //
 // # Applying list styles
 //
-// - ListFormatStyle
+//   - ListFormatStyle
 //
 // # Creating attributed strings
 //
-// - attributed
-// - FloatingPointFormatStyle.Attributed
+//   - attributed
+//   - FloatingPointFormatStyle.Attributed
 //
 // # Parsing floating-point numbers
 //
-// - FloatingPointParseStrategy
+//   - FloatingPointParseStrategy
 //
 // # Supporting types
 //
-// - FloatingPointFormatStyle.Currency
-// - FloatingPointFormatStyle.Percent
+//   - FloatingPointFormatStyle.Currency
+//   - FloatingPointFormatStyle.Percent
 //
 // Introduced in macOS 12.0.
 //
@@ -216,7 +216,6 @@ func (v *FloatingPointFormatStyle[Value]) SetLocale(newValue *Locale) error {
 	hidden := make([]uintptr, 0, 1)
 	hidden = append(hidden, v.val.Type().Pointer())
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args, hidden...)
 	if err != nil {
 		return err
@@ -280,7 +279,7 @@ var planFloatingPointFormatStyleScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - multiplicand — The multiplicand to apply to the format style.
+//   - multiplicand: The multiplicand to apply to the format style.
 //
 // # Return value
 //

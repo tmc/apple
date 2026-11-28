@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P521SigningType provides static members and constructors for Swift CryptoKit.P521.Signing.
+// P521SigningType exposes static Swift CryptoKit.P521.Signing members on a specific [Library].
 type P521SigningType struct {
 	lib *Library
 }

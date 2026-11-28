@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICStreamDirectionalityType provides static members and constructors for Swift Network.QUICStream.Directionality.
+// QUICStreamDirectionalityType exposes static Swift Network.QUICStream.Directionality members on a specific [Library].
 type QUICStreamDirectionalityType struct {
 	lib *Library
 }
@@ -49,8 +49,8 @@ func (t QUICStreamDirectionalityType) AdoptSwiftValue(owned *swiftgo.Value) (*QU
 //
 // # Enumeration Cases
 //
-// - QUICStream.Directionality.bidirectional
-// - QUICStream.Directionality.unidirectional
+//   - QUICStream.Directionality.bidirectional
+//   - QUICStream.Directionality.unidirectional
 //
 // Introduced in macOS 26.0.
 //
@@ -140,6 +140,8 @@ func (t QUICStreamDirectionalityType) Equal(lhs *QUICStreamDirectionality, rhs *
 }
 
 // QUICStreamDirectionalityEqual calls Swift QUICStream.Directionality.==(a:b:).
+//
+// Prefer [QUICStreamDirectionality.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func QUICStreamDirectionalityEqual(lhs *QUICStreamDirectionality, rhs *QUICStreamDirectionality) (bool, error) {
 	return Default().QUICStreamDirectionality().Equal(lhs, rhs)

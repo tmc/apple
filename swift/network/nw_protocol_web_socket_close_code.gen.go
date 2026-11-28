@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolWebSocketCloseCodeType provides static members and constructors for Swift Network.NWProtocolWebSocket.CloseCode.
+// NWProtocolWebSocketCloseCodeType exposes static Swift Network.NWProtocolWebSocket.CloseCode members on a specific [Library].
 type NWProtocolWebSocketCloseCodeType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t NWProtocolWebSocketCloseCodeType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Close Code Types
 //
-// - init(rawValue:)
-// - NWProtocolWebSocket.CloseCode.protocolCode(_:)
-// - NWProtocolWebSocket.CloseCode.Defined
-// - NWProtocolWebSocket.CloseCode.applicationCode(_:)
-// - NWProtocolWebSocket.CloseCode.privateCode(_:)
+//   - init(rawValue:)
+//   - NWProtocolWebSocket.CloseCode.protocolCode(_:)
+//   - NWProtocolWebSocket.CloseCode.Defined
+//   - NWProtocolWebSocket.CloseCode.applicationCode(_:)
+//   - NWProtocolWebSocket.CloseCode.privateCode(_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -477,6 +477,10 @@ var planNWProtocolWebSocketCloseCodeTypeNewRawValue = swiftcall.Plan{
 //
 // Initializes a close code with a raw value.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.15.
 //
 // See https://developer.apple.com/documentation/network/nwprotocolwebsocket/closecode/init%28rawvalue:%29 for the Swift documentation.
@@ -502,6 +506,10 @@ func (t NWProtocolWebSocketCloseCodeType) NewRawValue(rawValue uint16) (*NWProto
 // NewNWProtocolWebSocketCloseCodeRawValue calls Swift NWProtocolWebSocket.CloseCode.init(rawValue:).
 //
 // Initializes a close code with a raw value.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.15.
 //
@@ -553,6 +561,8 @@ func (t NWProtocolWebSocketCloseCodeType) Equal(lhs *NWProtocolWebSocketCloseCod
 }
 
 // NWProtocolWebSocketCloseCodeEqual calls Swift NWProtocolWebSocket.CloseCode.==(a:b:).
+//
+// Prefer [NWProtocolWebSocketCloseCode.Equal] when comparing an existing value.
 func NWProtocolWebSocketCloseCodeEqual(lhs *NWProtocolWebSocketCloseCode, rhs *NWProtocolWebSocketCloseCode) (bool, error) {
 	return Default().NWProtocolWebSocketCloseCode().Equal(lhs, rhs)
 }

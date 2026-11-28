@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSPersonNameComponentsType provides static members and constructors for Swift Foundation.NSPersonNameComponents.
+// NSPersonNameComponentsType exposes static Swift Foundation.NSPersonNameComponents members on a specific [Library].
 type NSPersonNameComponentsType struct {
 	lib *Library
 }
@@ -57,19 +57,19 @@ func (t NSPersonNameComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSPe
 //
 // An NSPersonNameComponents object encodes the following components of a personal name, which are described in detail below.
 //
-// - Given Name (givenName)
+//   - Given Name (givenName)
 //
-// - Middle Name (middleName)
+//   - Middle Name (middleName)
 //
-// - Family Name (familyName)
+//   - Family Name (familyName)
 //
-// - Prefix (namePrefix)
+//   - Prefix (namePrefix)
 //
-// - Suffix (nameSuffix)
+//   - Suffix (nameSuffix)
 //
-// - Nickname (nickname)
+//   - Nickname (nickname)
 //
-// - Phonetic Representation (phoneticRepresentation)
+//   - Phonetic Representation (phoneticRepresentation)
 //
 // A given name is bestowed upon an individual to differentiate them from other members of a group that share a family name. In some locales, this is also known as a “first name” or “forename.”
 //
@@ -121,17 +121,17 @@ func (t NSPersonNameComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSPe
 //
 // # Accessing Person Name Components
 //
-// - namePrefix
-// - givenName
-// - middleName
-// - familyName
-// - nameSuffix
-// - nickname
-// - phoneticRepresentation
+//   - namePrefix
+//   - givenName
+//   - middleName
+//   - familyName
+//   - nameSuffix
+//   - nickname
+//   - phoneticRepresentation
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.11.
 //

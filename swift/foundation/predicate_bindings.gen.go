@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateBindingsType provides static members and constructors for Swift Foundation.PredicateBindings.
+// PredicateBindingsType exposes static Swift Foundation.PredicateBindings members on a specific [Library].
 type PredicateBindingsType struct {
 	lib *Library
 }
@@ -47,15 +47,15 @@ func (t PredicateBindingsType) AdoptSwiftValue(owned *swiftgo.Value) (*Predicate
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Methods
 //
-// - binding(_:to:)
+//   - binding(_:to:)
 //
 // # Subscripts
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // Introduced in macOS 14.0.
 //

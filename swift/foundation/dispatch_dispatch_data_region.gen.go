@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DispatchDispatchDataRegionType provides static members and constructors for Swift Dispatch.DispatchData.Region.
+// DispatchDispatchDataRegionType exposes static Swift Dispatch.DispatchData.Region members on a specific [Library].
 type DispatchDispatchDataRegionType struct {
 	lib *Library
 }

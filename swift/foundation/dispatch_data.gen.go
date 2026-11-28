@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DispatchDataType provides static members and constructors for Swift Dispatch.DispatchData.
+// DispatchDataType exposes static Swift Dispatch.DispatchData members on a specific [Library].
 type DispatchDataType struct {
 	lib *Library
 }

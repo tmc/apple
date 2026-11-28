@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InstructionsType provides static members and constructors for Swift FoundationModels.Instructions.
+// InstructionsType exposes static Swift FoundationModels.Instructions members on a specific [Library].
 type InstructionsType struct {
 	lib *Library
 }
@@ -52,21 +52,21 @@ func (t InstructionsType) AdoptSwiftValue(owned *swiftgo.Value) (*Instructions, 
 //
 // Instructions can consume a lot of tokens that contribute to the context window size. To reduce your instruction size:
 //
-// - Write shorter instructions to save tokens.
+//   - Write shorter instructions to save tokens.
 //
-// - Provide only the information necessary to perform the task.
+//   - Provide only the information necessary to perform the task.
 //
-// - Use concise and imperative language instead of indirect or jargon that the model might misinterpret.
+//   - Use concise and imperative language instead of indirect or jargon that the model might misinterpret.
 //
-// - Aim for one to three paragraphs instead of including a significant amount of background information, policy, or extra content.
+//   - Aim for one to three paragraphs instead of including a significant amount of background information, policy, or extra content.
 //
 // For more information on managing the context window size, see TN3193: Managing the on-device foundation model’s context window.
 //
 // # Creating instructions
 //
-// - init(_:)
-// - InstructionsBuilder
-// - InstructionsRepresentable
+//   - init(_:)
+//   - InstructionsBuilder
+//   - InstructionsRepresentable
 //
 // Introduced in macOS 26.0.
 //
@@ -163,7 +163,6 @@ func (t InstructionsType) New[T InstructionsRepresentable](content T) (*Instruct
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

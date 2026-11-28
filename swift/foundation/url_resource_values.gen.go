@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLResourceValuesType provides static members and constructors for Swift Foundation.URLResourceValues.
+// URLResourceValuesType exposes static Swift Foundation.URLResourceValues members on a specific [Library].
 type URLResourceValuesType struct {
 	lib *Library
 }
@@ -54,161 +54,161 @@ func (t URLResourceValuesType) AdoptSwiftValue(owned *swiftgo.Value) (*URLResour
 //
 // # Application values
 //
-// - applicationIsScriptable
-// - isApplication
+//   - applicationIsScriptable
+//   - isApplication
 //
 // # Directory values
 //
-// - isDirectory
-// - directoryEntryCount
+//   - isDirectory
+//   - directoryEntryCount
 //
 // # File values
 //
-// - documentIdentifier
-// - fileContentIdentifier
-// - fileAllocatedSize
-// - fileProtection
-// - fileResourceIdentifier
-// - fileResourceType
-// - fileSecurity
-// - fileSize
-// - isPurgeable
-// - isSparse
-// - mayHaveExtendedAttributes
-// - isExecutable
-// - isRegularFile
-// - mayShareFileContent
-// - totalFileAllocatedSize
-// - totalFileSize
-// - fileIdentifier
+//   - documentIdentifier
+//   - fileContentIdentifier
+//   - fileAllocatedSize
+//   - fileProtection
+//   - fileResourceIdentifier
+//   - fileResourceType
+//   - fileSecurity
+//   - fileSize
+//   - isPurgeable
+//   - isSparse
+//   - mayHaveExtendedAttributes
+//   - isExecutable
+//   - isRegularFile
+//   - mayShareFileContent
+//   - totalFileAllocatedSize
+//   - totalFileSize
+//   - fileIdentifier
 //
 // # Volume capacity values
 //
-// - volumeAvailableCapacity
-// - volumeAvailableCapacityForImportantUsage
-// - volumeAvailableCapacityForOpportunisticUsage
-// - volumeTotalCapacity
+//   - volumeAvailableCapacity
+//   - volumeAvailableCapacityForImportantUsage
+//   - volumeAvailableCapacityForOpportunisticUsage
+//   - volumeTotalCapacity
 //
 // # Volume status values
 //
-// - volumeIsAutomounted
-// - volumeIsBrowsable
-// - volumeIsEjectable
-// - volumeIsEncrypted
-// - volumeIsInternal
-// - volumeIsJournaling
-// - volumeIsLocal
-// - volumeIsReadOnly
-// - volumeIsRemovable
-// - volumeIsRootFileSystem
-// - volumeTypeName
-// - volumeSubtype
-// - volumeMountFromLocation
+//   - volumeIsAutomounted
+//   - volumeIsBrowsable
+//   - volumeIsEjectable
+//   - volumeIsEncrypted
+//   - volumeIsInternal
+//   - volumeIsJournaling
+//   - volumeIsLocal
+//   - volumeIsReadOnly
+//   - volumeIsRemovable
+//   - volumeIsRootFileSystem
+//   - volumeTypeName
+//   - volumeSubtype
+//   - volumeMountFromLocation
 //
 // # Volume support values
 //
-// - isMountTrigger
-// - isVolume
-// - volume
-// - volumeCreationDate
-// - volumeIdentifier
-// - volumeLocalizedFormatDescription
-// - volumeLocalizedName
-// - volumeMaximumFileSize
-// - volumeName
-// - volumeResourceCount
-// - volumeSupportsAccessPermissions
-// - volumeSupportsAdvisoryFileLocking
-// - volumeSupportsCasePreservedNames
-// - volumeSupportsCaseSensitiveNames
-// - volumeSupportsCompression
-// - volumeSupportsExclusiveRenaming
-// - volumeSupportsExtendedSecurity
-// - volumeSupportsFileCloning
-// - volumeSupportsHardLinks
-// - volumeSupportsImmutableFiles
-// - volumeSupportsJournaling
-// - volumeSupportsPersistentIDs
-// - volumeSupportsRenaming
-// - volumeSupportsRootDirectoryDates
-// - volumeSupportsSparseFiles
-// - volumeSupportsSwapRenaming
-// - volumeSupportsSymbolicLinks
-// - volumeSupportsVolumeSizes
-// - volumeSupportsZeroRuns
-// - volumeURLForRemounting
-// - volumeUUIDString
+//   - isMountTrigger
+//   - isVolume
+//   - volume
+//   - volumeCreationDate
+//   - volumeIdentifier
+//   - volumeLocalizedFormatDescription
+//   - volumeLocalizedName
+//   - volumeMaximumFileSize
+//   - volumeName
+//   - volumeResourceCount
+//   - volumeSupportsAccessPermissions
+//   - volumeSupportsAdvisoryFileLocking
+//   - volumeSupportsCasePreservedNames
+//   - volumeSupportsCaseSensitiveNames
+//   - volumeSupportsCompression
+//   - volumeSupportsExclusiveRenaming
+//   - volumeSupportsExtendedSecurity
+//   - volumeSupportsFileCloning
+//   - volumeSupportsHardLinks
+//   - volumeSupportsImmutableFiles
+//   - volumeSupportsJournaling
+//   - volumeSupportsPersistentIDs
+//   - volumeSupportsRenaming
+//   - volumeSupportsRootDirectoryDates
+//   - volumeSupportsSparseFiles
+//   - volumeSupportsSwapRenaming
+//   - volumeSupportsSymbolicLinks
+//   - volumeSupportsVolumeSizes
+//   - volumeSupportsZeroRuns
+//   - volumeURLForRemounting
+//   - volumeUUIDString
 //
 // # Ubiquitous values
 //
-// - isUbiquitousItem
-// - ubiquitousItemIsShared
-// - ubiquitousItemIsExcludedFromSync
-// - ubiquitousSharedItemCurrentUserPermissions
-// - ubiquitousSharedItemCurrentUserRole
-// - ubiquitousSharedItemMostRecentEditorNameComponents
-// - ubiquitousSharedItemOwnerNameComponents
-// - ubiquitousItemContainerDisplayName
-// - ubiquitousItemDownloadRequested
-// - ubiquitousItemDownloadingError
-// - ubiquitousItemDownloadingStatus
-// - ubiquitousItemHasUnresolvedConflicts
-// - ubiquitousItemIsDownloading
-// - ubiquitousItemIsUploaded
-// - ubiquitousItemIsUploading
-// - ubiquitousItemUploadingError
+//   - isUbiquitousItem
+//   - ubiquitousItemIsShared
+//   - ubiquitousItemIsExcludedFromSync
+//   - ubiquitousSharedItemCurrentUserPermissions
+//   - ubiquitousSharedItemCurrentUserRole
+//   - ubiquitousSharedItemMostRecentEditorNameComponents
+//   - ubiquitousSharedItemOwnerNameComponents
+//   - ubiquitousItemContainerDisplayName
+//   - ubiquitousItemDownloadRequested
+//   - ubiquitousItemDownloadingError
+//   - ubiquitousItemDownloadingStatus
+//   - ubiquitousItemHasUnresolvedConflicts
+//   - ubiquitousItemIsDownloading
+//   - ubiquitousItemIsUploaded
+//   - ubiquitousItemIsUploading
+//   - ubiquitousItemUploadingError
 //
 // # Thumbnail values
 //
-// - thumbnail
-// - thumbnailDictionary
-// - thumbnailDictionary
+//   - thumbnail
+//   - thumbnailDictionary
+//   - thumbnailDictionary
 //
 // # Universal resource values
 //
-// - addedToDirectoryDate
-// - allValues
-// - attributeModificationDate
-// - canonicalPath
-// - contentAccessDate
-// - contentModificationDate
-// - creationDate
-// - customIcon
-// - effectiveIcon
-// - generationIdentifier
-// - hasHiddenExtension
-// - isAliasFile
-// - isExcludedFromBackup
-// - isHidden
-// - isPackage
-// - isReadable
-// - isSymbolicLink
-// - isSystemImmutable
-// - isUserImmutable
-// - isWritable
-// - labelColor
-// - labelNumber
-// - linkCount
-// - localizedLabel
-// - localizedName
-// - localizedTypeDescription
-// - name
-// - parentDirectory
-// - path
-// - preferredIOBlockSize
-// - quarantineProperties
-// - tagNames
-// - typeIdentifier
-// - contentType
+//   - addedToDirectoryDate
+//   - allValues
+//   - attributeModificationDate
+//   - canonicalPath
+//   - contentAccessDate
+//   - contentModificationDate
+//   - creationDate
+//   - customIcon
+//   - effectiveIcon
+//   - generationIdentifier
+//   - hasHiddenExtension
+//   - isAliasFile
+//   - isExcludedFromBackup
+//   - isHidden
+//   - isPackage
+//   - isReadable
+//   - isSymbolicLink
+//   - isSystemImmutable
+//   - isUserImmutable
+//   - isWritable
+//   - labelColor
+//   - labelNumber
+//   - linkCount
+//   - localizedLabel
+//   - localizedName
+//   - localizedTypeDescription
+//   - name
+//   - parentDirectory
+//   - path
+//   - preferredIOBlockSize
+//   - quarantineProperties
+//   - tagNames
+//   - typeIdentifier
+//   - contentType
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Properties
 //
-// - ubiquitousItemIsSyncPaused
-// - ubiquitousItemSupportedSyncControls
+//   - ubiquitousItemIsSyncPaused
+//   - ubiquitousItemSupportedSyncControls
 //
 // Introduced in macOS 10.10.
 //
@@ -321,7 +321,6 @@ func (v *URLResourceValues) SetName(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -855,7 +854,6 @@ func (v *URLResourceValues) SetCreationDate(newValue *Date) {
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -946,7 +944,6 @@ func (v *URLResourceValues) SetContentAccessDate(newValue *Date) {
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -1036,7 +1033,6 @@ func (v *URLResourceValues) SetContentModificationDate(newValue *Date) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1500,7 +1496,6 @@ func (v *URLResourceValues) SetFileSecurity(newValue *NSFileSecurity) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(*(*uintptr)(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -2675,7 +2670,6 @@ func (v *URLResourceValues) SetVolumeName(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {

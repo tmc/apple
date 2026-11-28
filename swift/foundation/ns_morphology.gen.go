@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSMorphologyType provides static members and constructors for Swift Foundation.__NSMorphology.
+// NSMorphologyType exposes static Swift Foundation.__NSMorphology members on a specific [Library].
 type NSMorphologyType struct {
 	lib *Library
 }

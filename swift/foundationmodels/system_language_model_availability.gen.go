@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelAvailabilityType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Availability.
+// SystemLanguageModelAvailabilityType exposes static Swift FoundationModels.SystemLanguageModel.Availability members on a specific [Library].
 type SystemLanguageModelAvailabilityType struct {
 	lib *Library
 }
@@ -50,9 +50,9 @@ func (t SystemLanguageModelAvailabilityType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Checking for availability
 //
-// - SystemLanguageModel.Availability.available
-// - SystemLanguageModel.Availability.unavailable(_:)
-// - SystemLanguageModel.Availability.UnavailableReason
+//   - SystemLanguageModel.Availability.available
+//   - SystemLanguageModel.Availability.unavailable(_:)
+//   - SystemLanguageModel.Availability.UnavailableReason
 //
 // Introduced in macOS 26.0.
 //
@@ -334,6 +334,8 @@ func (t SystemLanguageModelAvailabilityType) Equal(lhs *SystemLanguageModelAvail
 }
 
 // SystemLanguageModelAvailabilityEqual calls Swift SystemLanguageModel.Availability.==(a:b:).
+//
+// Prefer [SystemLanguageModelAvailability.Equal] when comparing an existing value.
 func SystemLanguageModelAvailabilityEqual(lhs *SystemLanguageModelAvailability, rhs *SystemLanguageModelAvailability) (bool, error) {
 	return Default().SystemLanguageModelAvailability().Equal(lhs, rhs)
 }

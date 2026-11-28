@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HPKERecipientType provides static members and constructors for Swift CryptoKit.HPKE.Recipient.
+// HPKERecipientType exposes static Swift CryptoKit.HPKE.Recipient members on a specific [Library].
 type HPKERecipientType struct {
 	lib *Library
 }
@@ -213,7 +213,6 @@ func (t HPKERecipientType) NewPrivateKeyCiphersuiteInfoEncapsulatedKey[SK HPKEDi
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -316,7 +315,6 @@ func (t HPKERecipientType) NewPrivateKeyCiphersuiteInfoEncapsulatedKeyGenericPar
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

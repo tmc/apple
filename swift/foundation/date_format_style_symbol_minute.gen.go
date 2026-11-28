@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolMinuteType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Minute.
+// DateFormatStyleSymbolMinuteType exposes static Swift Foundation.Date.FormatStyle.Symbol.Minute members on a specific [Library].
 type DateFormatStyleSymbolMinuteType struct {
 	lib *Library
 }
@@ -56,16 +56,16 @@ func (t DateFormatStyleSymbolMinuteType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Modifying a Minute
 //
-// - defaultDigits
-// - twoDigits
+//   - defaultDigits
+//   - twoDigits
 //
 // # Comparing a Minute
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -151,6 +151,8 @@ func (t DateFormatStyleSymbolMinuteType) Equal(lhs *DateFormatStyleSymbolMinute,
 }
 
 // DateFormatStyleSymbolMinuteEqual calls Swift Date.FormatStyle.Symbol.Minute.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolMinute.Equal] when comparing an existing value.
 func DateFormatStyleSymbolMinuteEqual(lhs *DateFormatStyleSymbolMinute, rhs *DateFormatStyleSymbolMinute) (bool, error) {
 	return Default().DateFormatStyleSymbolMinute().Equal(lhs, rhs)
 }

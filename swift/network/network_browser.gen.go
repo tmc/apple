@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkBrowserType provides static members and constructors for Swift Network.NetworkBrowser.
+// NetworkBrowserType exposes static Swift Network.NetworkBrowser members on a specific [Library].
 type NetworkBrowserType struct {
 	lib *Library
 }
@@ -73,22 +73,22 @@ func (t NetworkBrowserType) SwiftType(typeArgs ...swiftruntime.Type) (swiftrunti
 //
 // # Initializers
 //
-// - init(for:using:)
+//   - init(for:using:)
 //
 // # Instance Methods
 //
-// - onStateUpdate(_:)
-// - run(_:)
-// - run(_:)
+//   - onStateUpdate(_:)
+//   - run(_:)
+//   - run(_:)
 //
 // # Type Aliases
 //
-// - NetworkBrowser.StateUpdateHandler
+//   - NetworkBrowser.StateUpdateHandler
 //
 // # Enumerations
 //
-// - NetworkBrowser.RunResult
-// - NetworkBrowser.State
+//   - NetworkBrowser.RunResult
+//   - NetworkBrowser.State
 //
 // Introduced in macOS 26.0.
 //
@@ -176,8 +176,8 @@ var planNetworkBrowserTypeNewForUsing = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - provider — A BrowserProvider that describes the kind of service to browse for, the browse descriptor, and parameter configuration.
-// - parameters — The parameters that will be used while browsing.
+//   - provider: A BrowserProvider that describes the kind of service to browse for, the browse descriptor, and parameter configuration.
+//   - parameters: The parameters that will be used while browsing.
 //
 // See https://developer.apple.com/documentation/network/networkbrowser/init%28for:using:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -253,7 +253,6 @@ func (t NetworkBrowserType) NewForUsing[Provider BrowserProvider](provider Provi
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -279,8 +278,8 @@ func (t NetworkBrowserType) NewForUsing[Provider BrowserProvider](provider Provi
 //
 // # Swift parameters
 //
-// - provider — A BrowserProvider that describes the kind of service to browse for, the browse descriptor, and parameter configuration.
-// - parameters — The parameters that will be used while browsing.
+//   - provider: A BrowserProvider that describes the kind of service to browse for, the browse descriptor, and parameter configuration.
+//   - parameters: The parameters that will be used while browsing.
 //
 // See https://developer.apple.com/documentation/network/networkbrowser/init%28for:using:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

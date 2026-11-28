@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptToolDefinitionType provides static members and constructors for Swift FoundationModels.Transcript.ToolDefinition.
+// TranscriptToolDefinitionType exposes static Swift FoundationModels.Transcript.ToolDefinition members on a specific [Library].
 type TranscriptToolDefinitionType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t TranscriptToolDefinitionType) AdoptSwiftValue(owned *swiftgo.Value) (*Tr
 //
 // # Creating a tool definition
 //
-// - init(name:description:parameters:)
-// - init(tool:)
+//   - init(name:description:parameters:)
+//   - init(tool:)
 //
 // # Inspecting a tool definition
 //
-// - description
-// - name
-// - parameters
+//   - description
+//   - name
+//   - parameters
 //
 // Introduced in macOS 26.0.
 //
@@ -133,7 +133,6 @@ func (v *TranscriptToolDefinition) SetName(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -191,7 +190,6 @@ func (v *TranscriptToolDefinition) SetDescription(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -280,7 +278,6 @@ func (t TranscriptToolDefinitionType) swiftgenCallNewName(name string, descripti
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -352,7 +349,6 @@ func (t TranscriptToolDefinitionType) NewTool[T Tool](tool T) (*TranscriptToolDe
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -414,6 +410,8 @@ func (t TranscriptToolDefinitionType) Equal(lhs *TranscriptToolDefinition, rhs *
 }
 
 // TranscriptToolDefinitionEqual calls Swift Transcript.ToolDefinition.==(lhs:rhs:).
+//
+// Prefer [TranscriptToolDefinition.Equal] when comparing an existing value.
 func TranscriptToolDefinitionEqual(lhs *TranscriptToolDefinition, rhs *TranscriptToolDefinition) (bool, error) {
 	return Default().TranscriptToolDefinition().Equal(lhs, rhs)
 }

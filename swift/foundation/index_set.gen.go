@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IndexSetType provides static members and constructors for Swift Foundation.IndexSet.
+// IndexSetType exposes static Swift Foundation.IndexSet members on a specific [Library].
 type IndexSetType struct {
 	lib *Library
 }
@@ -50,117 +50,117 @@ func (t IndexSetType) AdoptSwiftValue(owned *swiftgo.Value) (*IndexSet, error) {
 //
 // # Creating an Index Set
 //
-// - init()
-// - init(integer:)
-// - init(integersIn:)
+//   - init()
+//   - init(integer:)
+//   - init(integersIn:)
 //
 // # Counting Items in a Set
 //
-// - count(in:)
+//   - count(in:)
 //
 // # Accessing Elements
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // # Combining Index Sets
 //
-// - formIntersection(_:)
-// - formSymmetricDifference(_:)
-// - formUnion(_:)
-// - intersection(_:)
-// - symmetricDifference(_:)
-// - union(_:)
+//   - formIntersection(_:)
+//   - formSymmetricDifference(_:)
+//   - formUnion(_:)
+//   - intersection(_:)
+//   - symmetricDifference(_:)
+//   - union(_:)
 //
 // # Inserting Elements
 //
-// - insert(_:)
-// - insert(integersIn:)
-// - update(with:)
+//   - insert(_:)
+//   - insert(integersIn:)
+//   - update(with:)
 //
 // # Removing Elements
 //
-// - remove(_:)
-// - remove(integersIn:)
-// - remove(integersIn:)
-// - removeAll()
+//   - remove(_:)
+//   - remove(integersIn:)
+//   - remove(integersIn:)
+//   - removeAll()
 //
 // # Testing Set Membership
 //
-// - contains(_:)
-// - contains(integersIn:)
-// - contains(integersIn:)
-// - intersects(integersIn:)
+//   - contains(_:)
+//   - contains(integersIn:)
+//   - contains(integersIn:)
+//   - intersects(integersIn:)
 //
 // # Manipulating Indexes
 //
-// - startIndex
-// - endIndex
-// - index(after:)
-// - index(before:)
-// - formIndex(after:)
-// - formIndex(before:)
-// - indexRange(in:)
+//   - startIndex
+//   - endIndex
+//   - index(after:)
+//   - index(before:)
+//   - formIndex(after:)
+//   - formIndex(before:)
+//   - indexRange(in:)
 //
 // # Finding Elements
 //
-// - integerLessThanOrEqualTo(_:)
-// - integerGreaterThan(_:)
-// - integerGreaterThanOrEqualTo(_:)
-// - integerLessThan(_:)
+//   - integerLessThanOrEqualTo(_:)
+//   - integerGreaterThan(_:)
+//   - integerGreaterThanOrEqualTo(_:)
+//   - integerLessThan(_:)
 //
 // # Selecting Elements
 //
-// - filteredIndexSet(in:includeInteger:)
-// - filteredIndexSet(in:includeInteger:)
-// - filteredIndexSet(includeInteger:)
+//   - filteredIndexSet(in:includeInteger:)
+//   - filteredIndexSet(in:includeInteger:)
+//   - filteredIndexSet(includeInteger:)
 //
 // # Iterating Over Elements
 //
-// - makeIterator()
+//   - makeIterator()
 //
 // # Shifting Index Groups
 //
-// - shift(startingAt:by:)
+//   - shift(startingAt:by:)
 //
 // # Getting a Range-Based View
 //
-// - rangeView(of:)
-// - rangeView
-// - IndexSet.RangeView
+//   - rangeView(of:)
+//   - rangeView
+//   - IndexSet.RangeView
 //
 // # Using Reference Types
 //
-// - NSIndexSet
-// - NSMutableIndexSet
+//   - NSIndexSet
+//   - NSMutableIndexSet
 //
 // # Structures
 //
-// - IndexSet.Index
+//   - IndexSet.Index
 //
 // # Initializers
 //
-// - init(integersIn:)
-// - init(integersIn:)
+//   - init(integersIn:)
+//   - init(integersIn:)
 //
 // # Instance Properties
 //
-// - count
-// - first
-// - isEmpty
-// - last
+//   - count
+//   - first
+//   - isEmpty
+//   - last
 //
 // # Instance Methods
 //
-// - contains(integersIn:)
-// - count(in:)
-// - indexRange(in:)
-// - insert(integersIn:)
-// - intersects(integersIn:)
-// - rangeView(of:)
+//   - contains(integersIn:)
+//   - count(in:)
+//   - indexRange(in:)
+//   - insert(integersIn:)
+//   - intersects(integersIn:)
+//   - rangeView(of:)
 //
 // # Type Aliases
 //
-// - IndexSet.Element
+//   - IndexSet.Element
 //
 // Introduced in macOS 10.10.
 //
@@ -201,6 +201,102 @@ func (v *IndexSet) SwiftType() (swiftruntime.Type, error) {
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// IndexSet.init(integersIn:)
+var planIndexSetTypeNewIntegersIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV10integersInACx_tcSXRzSi5BoundRtzlufC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewIntegersIn calls Swift IndexSet.init(integersIn:).
+//
+// Initialize an IndexSet with a range of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-2zs95 for the Swift documentation.
+func (t IndexSetType) NewIntegersIn[R RangeExpression](rangeArg R) (*IndexSet, error) {
+	bp, err := t.lib.bind(planIndexSetTypeNewIntegersIn)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := rangeArg.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(rangeArg)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSXMp", "$sSXTL", "$s5BoundSXTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$sSiN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Bound must be Swift.Int")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSXMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation8IndexSetVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &IndexSet{lib: t.lib, val: retVal}, nil
+}
+
+// NewIndexSetIntegersIn calls Swift IndexSet.init(integersIn:).
+//
+// Initialize an IndexSet with a range of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-2zs95 for the Swift documentation.
+func NewIndexSetIntegersIn[R RangeExpression](rangeArg R) (*IndexSet, error) {
+	return Default().IndexSet().NewIntegersIn[R](rangeArg)
 }
 
 // IndexSet.init(integer:)
@@ -853,6 +949,8 @@ func (t IndexSetType) Equal(lhs *IndexSet, rhs *IndexSet) (bool, error) {
 }
 
 // IndexSetEqual calls Swift IndexSet.==(lhs:rhs:).
+//
+// Prefer [IndexSet.Equal] when comparing an existing value.
 func IndexSetEqual(lhs *IndexSet, rhs *IndexSet) (bool, error) {
 	return Default().IndexSet().Equal(lhs, rhs)
 }

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleMeasurementSystemType provides static members and constructors for Swift Foundation.Locale.MeasurementSystem.
+// LocaleMeasurementSystemType exposes static Swift Foundation.Locale.MeasurementSystem members on a specific [Library].
 type LocaleMeasurementSystemType struct {
 	lib *Library
 }
@@ -49,18 +49,18 @@ func (t LocaleMeasurementSystemType) AdoptSwiftValue(owned *swiftgo.Value) (*Loc
 //
 // # Creating a measurement system instance
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Inspecting measurement system properties
 //
-// - identifier
+//   - identifier
 //
 // # Using common measurement systems
 //
-// - measurementSystems
-// - metric
-// - uk
-// - us
+//   - measurementSystems
+//   - metric
+//   - uk
+//   - us
 //
 // Introduced in macOS 13.0.
 //
@@ -141,7 +141,6 @@ func (t LocaleMeasurementSystemType) swiftgenCallNewStringLiteral(value string) 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -190,7 +189,6 @@ func (v *LocaleMeasurementSystem) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -251,7 +249,7 @@ var planLocaleMeasurementSystemTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The measurement system’s BCP 47 identifier, like metric or ussystem.
+//   - identifier: The measurement system’s BCP 47 identifier, like metric or ussystem.
 //
 // Introduced in macOS 13.0.
 //
@@ -286,7 +284,6 @@ func (t LocaleMeasurementSystemType) swiftgenCallNew(identifier string) (*Locale
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -302,7 +299,7 @@ func (t LocaleMeasurementSystemType) swiftgenCallNew(identifier string) (*Locale
 //
 // # Swift parameters
 //
-// - identifier — The measurement system’s BCP 47 identifier, like metric or ussystem.
+//   - identifier: The measurement system’s BCP 47 identifier, like metric or ussystem.
 //
 // Introduced in macOS 13.0.
 //
@@ -569,6 +566,8 @@ func (t LocaleMeasurementSystemType) Equal(lhs *LocaleMeasurementSystem, rhs *Lo
 }
 
 // LocaleMeasurementSystemEqual calls Swift Locale.MeasurementSystem.==(lhs:rhs:).
+//
+// Prefer [LocaleMeasurementSystem.Equal] when comparing an existing value.
 func LocaleMeasurementSystemEqual(lhs *LocaleMeasurementSystem, rhs *LocaleMeasurementSystem) (bool, error) {
 	return Default().LocaleMeasurementSystem().Equal(lhs, rhs)
 }

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.
+// AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeType struct {
 	lib *Library
 }

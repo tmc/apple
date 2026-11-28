@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileHandleReadCompletionMessageType provides static members and constructors for Swift Foundation.FileHandle.ReadCompletionMessage.
+// FileHandleReadCompletionMessageType exposes static Swift Foundation.FileHandle.ReadCompletionMessage members on a specific [Library].
 type FileHandleReadCompletionMessageType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t FileHandleReadCompletionMessageType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Initializers
 //
-// - init(dataItem:)
+//   - init(dataItem:)
 //
 // # Instance Properties
 //
-// - dataItem
+//   - dataItem
 //
 // Introduced in macOS 26.0.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLTextureType2Type provides static members and constructors for Swift Metal.MTLTextureType.
+// MTLTextureType2Type exposes static Swift Metal.MTLTextureType members on a specific [Library].
 type MTLTextureType2Type struct {
 	lib *Library
 }
@@ -47,20 +47,20 @@ func (t MTLTextureType2Type) AdoptSwiftValue(owned *swiftgo.Value) (*MTLTextureT
 //
 // # Specifying the texture type
 //
-// - MTLTextureType.type1D
-// - MTLTextureType.type1DArray
-// - MTLTextureType.type2D
-// - MTLTextureType.type2DArray
-// - MTLTextureType.type2DMultisample
-// - MTLTextureType.typeCube
-// - MTLTextureType.typeCubeArray
-// - MTLTextureType.type3D
-// - MTLTextureType.type2DMultisampleArray
-// - MTLTextureType.typeTextureBuffer
+//   - MTLTextureType.type1D
+//   - MTLTextureType.type1DArray
+//   - MTLTextureType.type2D
+//   - MTLTextureType.type2DArray
+//   - MTLTextureType.type2DMultisample
+//   - MTLTextureType.typeCube
+//   - MTLTextureType.typeCubeArray
+//   - MTLTextureType.type3D
+//   - MTLTextureType.type2DMultisampleArray
+//   - MTLTextureType.typeTextureBuffer
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.11.
 //

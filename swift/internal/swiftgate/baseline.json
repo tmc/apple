@@ -2,8 +2,31 @@
   "version": 1,
   "packages": [
     {
+      "directory": "applearchive",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "AppleArchive",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "46eaf7351237a1ab51f38dd2ee15f1f7fd9baf4023fc1e810f32fac7ed6da16a",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 306,
+      "available": 306,
+      "counts": {
+        "generated": 165,
+        "generated type": 39,
+        "skipped": 102
+      },
+      "matchedOperations": 170
+    },
+    {
       "directory": "cryptokit",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -18,15 +41,15 @@
       "population": 611,
       "available": 611,
       "counts": {
-        "generated": 420,
+        "generated": 432,
         "generated type": 119,
-        "skipped": 72
+        "skipped": 60
       },
-      "matchedOperations": 431
+      "matchedOperations": 443
     },
     {
       "directory": "foundation",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -48,17 +71,17 @@
       "population": 6291,
       "available": 6273,
       "counts": {
-        "generated": 3217,
+        "generated": 3220,
         "generated type": 382,
         "not callable": 6,
-        "skipped": 2668,
+        "skipped": 2665,
         "unavailable": 18
       },
-      "matchedOperations": 3390
+      "matchedOperations": 3393
     },
     {
       "directory": "foundationmodels",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos26.0",
       "minimumMacOS": "26.0",
       "interfaces": [
@@ -83,7 +106,7 @@
     },
     {
       "directory": "metal",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -98,16 +121,16 @@
       "population": 162,
       "available": 159,
       "counts": {
-        "generated": 81,
+        "generated": 93,
         "generated type": 2,
-        "skipped": 76,
+        "skipped": 64,
         "unavailable": 3
       },
-      "matchedOperations": 81
+      "matchedOperations": 93
     },
     {
       "directory": "network",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -131,7 +154,7 @@
     },
     {
       "directory": "observation",
-      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -152,6 +175,53 @@
         "skipped": 10
       },
       "matchedOperations": 6
+    },
+    {
+      "directory": "spatial",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Spatial",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "95a37c6748c079722aaab3ae0311828293d79a4c1bf901e9a5bd6794598a7a21",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 1033,
+      "available": 1033,
+      "counts": {
+        "generated": 12,
+        "generated type": 25,
+        "skipped": 996
+      },
+      "matchedOperations": 12
+    },
+    {
+      "directory": "translation",
+      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Translation",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "7878d4b031c164078e829a505168d0ede65eb4d3a7ab3ffb05a47703f52bd1e0",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 76,
+      "available": 54,
+      "counts": {
+        "generated": 22,
+        "generated type": 9,
+        "skipped": 23,
+        "unavailable": 22
+      },
+      "matchedOperations": 30
     }
   ]
 }

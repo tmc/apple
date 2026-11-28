@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// MorphologyType provides static members and constructors for Swift Foundation.Morphology.
+// MorphologyType exposes static Swift Foundation.Morphology members on a specific [Library].
 type MorphologyType struct {
 	lib *Library
 }
@@ -53,47 +53,47 @@ func (t MorphologyType) AdoptSwiftValue(owned *swiftgo.Value) (*Morphology, erro
 //
 // # Creating a Morphology Instance
 //
-// - init()
+//   - init()
 //
 // # Accessing the User’s Morphology
 //
-// - user
+//   - user
 //
 // # Accessing Grammatical Properties
 //
-// - isUnspecified
-// - grammaticalGender
-// - Morphology.GrammaticalGender
-// - number
-// - Morphology.GrammaticalNumber
-// - partOfSpeech
-// - Morphology.PartOfSpeech
+//   - isUnspecified
+//   - grammaticalGender
+//   - Morphology.GrammaticalGender
+//   - number
+//   - Morphology.GrammaticalNumber
+//   - partOfSpeech
+//   - Morphology.PartOfSpeech
 //
 // # Accessing Per-Language Features
 //
-// - setCustomPronoun(_:forLanguage:)
-// - customPronoun(forLanguage:)
-// - Morphology.CustomPronoun
+//   - setCustomPronoun(_:forLanguage:)
+//   - customPronoun(forLanguage:)
+//   - Morphology.CustomPronoun
 //
 // # Structures
 //
-// - Morphology.Pronoun
+//   - Morphology.Pronoun
 //
 // # Instance Properties
 //
-// - definiteness
-// - determination
-// - grammaticalCase
-// - grammaticalPerson
-// - pronounType
+//   - definiteness
+//   - determination
+//   - grammaticalCase
+//   - grammaticalPerson
+//   - pronounType
 //
 // # Enumerations
 //
-// - Morphology.Definiteness
-// - Morphology.Determination
-// - Morphology.GrammaticalCase
-// - Morphology.GrammaticalPerson
-// - Morphology.PronounType
+//   - Morphology.Definiteness
+//   - Morphology.Determination
+//   - Morphology.GrammaticalCase
+//   - Morphology.GrammaticalPerson
+//   - Morphology.PronounType
 //
 // Introduced in macOS 12.0.
 //
@@ -642,6 +642,8 @@ func (t MorphologyType) Equal(lhs *Morphology, rhs *Morphology) (bool, error) {
 }
 
 // MorphologyEqual calls Swift Morphology.==(a:b:).
+//
+// Prefer [Morphology.Equal] when comparing an existing value.
 func MorphologyEqual(lhs *Morphology, rhs *Morphology) (bool, error) {
 	return Default().Morphology().Equal(lhs, rhs)
 }
@@ -728,7 +730,7 @@ var planMorphologyCustomPronoun = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — The language to query for any custom pronoun behavior.
+//   - language: The language to query for any custom pronoun behavior.
 //
 // # Return value
 //
@@ -786,8 +788,12 @@ var planMorphologySetCustomPronoun = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pronoun — A Morphology.CustomPronoun instance for the morphology to use.
-// - language — The language the morphology should apply the custom pronoun to.
+//   - pronoun: A Morphology.CustomPronoun instance for the morphology to use.
+//   - language: The language the morphology should apply the custom pronoun to.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //

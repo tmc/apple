@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSExtensionContextWillEnterForegroundMessageType provides static members and constructors for Swift Foundation.NSExtensionContext.WillEnterForegroundMessage.
+// NSExtensionContextWillEnterForegroundMessageType exposes static Swift Foundation.NSExtensionContext.WillEnterForegroundMessage members on a specific [Library].
 type NSExtensionContextWillEnterForegroundMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t NSExtensionContextWillEnterForegroundMessageType) AdoptSwiftValue(owned 
 //
 // # Creating a message for a host app entering the foreground
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

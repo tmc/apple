@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FloatingPointClassificationType provides static members and constructors for Swift Swift.FloatingPointClassification.
+// FloatingPointClassificationType exposes static Swift Swift.FloatingPointClassification members on a specific [Library].
 type FloatingPointClassificationType struct {
 	lib *Library
 }

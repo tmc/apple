@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveType provides static members and constructors for Swift CryptoKit.SecureEnclave.
+// SecureEnclaveType exposes static Swift CryptoKit.SecureEnclave members on a specific [Library].
 type SecureEnclaveType struct {
 	lib *Library
 }
@@ -44,18 +44,18 @@ func (t SecureEnclaveType) AdoptSwiftValue(owned *swiftgo.Value) (*SecureEnclave
 //
 // # Checking availability
 //
-// - isAvailable
+//   - isAvailable
 //
 // # Using the secure enclave
 //
-// - SecureEnclave.P256
-// - SecureEnclave.MLKEM1024
-// - SecureEnclave.MLKEM768
+//   - SecureEnclave.P256
+//   - SecureEnclave.MLKEM1024
+//   - SecureEnclave.MLKEM768
 //
 // # Enumerations
 //
-// - SecureEnclave.MLDSA65
-// - SecureEnclave.MLDSA87
+//   - SecureEnclave.MLDSA65
+//   - SecureEnclave.MLDSA87
 //
 // Introduced in macOS 10.15.
 //

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolQUICMetadataKeepAliveBehaviorType provides static members and constructors for Swift Network.NWProtocolQUIC.Metadata.KeepAliveBehavior.
+// NWProtocolQUICMetadataKeepAliveBehaviorType exposes static Swift Network.NWProtocolQUIC.Metadata.KeepAliveBehavior members on a specific [Library].
 type NWProtocolQUICMetadataKeepAliveBehaviorType struct {
 	lib *Library
 }
@@ -46,9 +46,9 @@ func (t NWProtocolQUICMetadataKeepAliveBehaviorType) AdoptSwiftValue(owned *swif
 //
 // # Keepalive Behaviors
 //
-// - NWProtocolQUIC.Metadata.KeepAliveBehavior.on
-// - NWProtocolQUIC.Metadata.KeepAliveBehavior.off
-// - NWProtocolQUIC.Metadata.KeepAliveBehavior.seconds(_:)
+//   - NWProtocolQUIC.Metadata.KeepAliveBehavior.on
+//   - NWProtocolQUIC.Metadata.KeepAliveBehavior.off
+//   - NWProtocolQUIC.Metadata.KeepAliveBehavior.seconds(_:)
 //
 // Introduced in macOS 12.0.
 //

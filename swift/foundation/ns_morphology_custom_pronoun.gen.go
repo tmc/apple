@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSMorphologyCustomPronounType provides static members and constructors for Swift Foundation.__NSMorphologyCustomPronoun.
+// NSMorphologyCustomPronounType exposes static Swift Foundation.__NSMorphologyCustomPronoun members on a specific [Library].
 type NSMorphologyCustomPronounType struct {
 	lib *Library
 }

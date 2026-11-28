@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICTLSType provides static members and constructors for Swift Network.QUIC.TLS.
+// QUICTLSType exposes static Swift Network.QUIC.TLS members on a specific [Library].
 type QUICTLSType struct {
 	lib *Library
 }
@@ -53,11 +53,11 @@ func (t QUICTLSType) AdoptSwiftValue(owned *swiftgo.Value) (*QUICTLS, error) {
 //
 // # Instance Methods
 //
-// - certificateValidator(_:)
-// - cipherSuites(_:)
-// - ciphersuiteGroups(_:)
-// - localIdentity(_:)
-// - peerAuthentication(_:)
+//   - certificateValidator(_:)
+//   - cipherSuites(_:)
+//   - ciphersuiteGroups(_:)
+//   - localIdentity(_:)
+//   - peerAuthentication(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -113,7 +113,7 @@ var planQUICTLSPeerAuthentication = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - preference — The peer authentication preference.
+//   - preference: The peer authentication preference.
 //
 // See https://developer.apple.com/documentation/network/quic/tls-swift.struct/peerauthentication%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -144,7 +144,7 @@ var planQUICTLSCipherSuites = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - suites — The cipher suites to set.
+//   - suites: The cipher suites to set.
 //
 // See https://developer.apple.com/documentation/network/quic/tls-swift.struct/ciphersuites%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DataDeallocatorType provides static members and constructors for Swift Foundation.Data.Deallocator.
+// DataDeallocatorType exposes static Swift Foundation.Data.Deallocator members on a specific [Library].
 type DataDeallocatorType struct {
 	lib *Library
 }
@@ -43,11 +43,11 @@ func (t DataDeallocatorType) AdoptSwiftValue(owned *swiftgo.Value) (*DataDealloc
 //
 // # Enumeration Cases
 //
-// - Data.Deallocator.custom(_:)
-// - Data.Deallocator.free
-// - Data.Deallocator.none
-// - Data.Deallocator.unmap
-// - Data.Deallocator.virtualMemory
+//   - Data.Deallocator.custom(_:)
+//   - Data.Deallocator.free
+//   - Data.Deallocator.none
+//   - Data.Deallocator.unmap
+//   - Data.Deallocator.virtualMemory
 //
 // Introduced in macOS 10.10.
 //

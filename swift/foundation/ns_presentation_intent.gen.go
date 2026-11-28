@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSPresentationIntentType provides static members and constructors for Swift Foundation.__NSPresentationIntent.
+// NSPresentationIntentType exposes static Swift Foundation.__NSPresentationIntent members on a specific [Library].
 type NSPresentationIntentType struct {
 	lib *Library
 }

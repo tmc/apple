@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringAttributeRunBoundariesType provides static members and constructors for Swift Foundation.AttributedString.AttributeRunBoundaries.
+// AttributedStringAttributeRunBoundariesType exposes static Swift Foundation.AttributedString.AttributeRunBoundaries members on a specific [Library].
 type AttributedStringAttributeRunBoundariesType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t AttributedStringAttributeRunBoundariesType) AdoptSwiftValue(owned *swift
 //
 // # Enumeration Cases
 //
-// - AttributedString.AttributeRunBoundaries.character(_:)
-// - AttributedString.AttributeRunBoundaries.paragraph
+//   - AttributedString.AttributeRunBoundaries.character(_:)
+//   - AttributedString.AttributeRunBoundaries.paragraph
 //
 // Introduced in macOS 13.0.
 //
@@ -133,6 +133,8 @@ func (t AttributedStringAttributeRunBoundariesType) Equal(lhs *AttributedStringA
 }
 
 // AttributedStringAttributeRunBoundariesEqual calls Swift AttributedString.AttributeRunBoundaries.==(a:b:).
+//
+// Prefer [AttributedStringAttributeRunBoundaries.Equal] when comparing an existing value.
 func AttributedStringAttributeRunBoundariesEqual(lhs *AttributedStringAttributeRunBoundaries, rhs *AttributedStringAttributeRunBoundaries) (bool, error) {
 	return Default().AttributedStringAttributeRunBoundaries().Equal(lhs, rhs)
 }

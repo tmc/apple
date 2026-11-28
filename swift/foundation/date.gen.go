@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateType provides static members and constructors for Swift Foundation.Date.
+// DateType exposes static Swift Foundation.Date members on a specific [Library].
 type DateType struct {
 	lib *Library
 }
@@ -55,103 +55,103 @@ func (t DateType) AdoptSwiftValue(owned *swiftgo.Value) (*Date, error) {
 //
 // # Creating a Date
 //
-// - init()
-// - init(timeIntervalSinceNow:)
-// - init(timeInterval:since:)
-// - init(timeIntervalSinceReferenceDate:)
-// - init(timeIntervalSince1970:)
+//   - init()
+//   - init(timeIntervalSinceNow:)
+//   - init(timeInterval:since:)
+//   - init(timeIntervalSinceReferenceDate:)
+//   - init(timeIntervalSince1970:)
 //
 // # Retrieving the Current Date
 //
-// - now
+//   - now
 //
 // # Getting Temporal Boundaries
 //
-// - distantFuture
-// - distantPast
+//   - distantFuture
+//   - distantPast
 //
 // # Comparing Dates
 //
-// - ==(_:_:)
-// - >(_:_:)
-// - <(_:_:)
-// - compare(_:)
-// - distance(to:)
+//   - ==(_:_:)
+//   - >(_:_:)
+//   - <(_:_:)
+//   - compare(_:)
+//   - distance(to:)
 //
 // # Getting Time Intervals
 //
-// - timeIntervalSince(_:)
-// - timeIntervalSinceNow
-// - timeIntervalSinceReferenceDate
-// - timeIntervalSince1970
-// - timeIntervalSinceReferenceDate
-// - timeIntervalBetween1970AndReferenceDate
-// - Date.Stride
+//   - timeIntervalSince(_:)
+//   - timeIntervalSinceNow
+//   - timeIntervalSinceReferenceDate
+//   - timeIntervalSince1970
+//   - timeIntervalSinceReferenceDate
+//   - timeIntervalBetween1970AndReferenceDate
+//   - Date.Stride
 //
 // # Adding or Subtracting a Time Interval
 //
-// - addTimeInterval(_:)
-// - addingTimeInterval(_:)
-// - advanced(by:)
-// - +(_:_:)
-// - +=(_:_:)
-// - -(_:_:)
-// - -=(_:_:)
+//   - addTimeInterval(_:)
+//   - addingTimeInterval(_:)
+//   - advanced(by:)
+//   - +(_:_:)
+//   - +=(_:_:)
+//   - -(_:_:)
+//   - -=(_:_:)
 //
 // # Formatting a Date
 //
-// - formatted()
-// - formatted(date:time:)
-// - formatted(_:)
-// - Date.FormatStyle
-// - Date.RelativeFormatStyle
-// - Date.IntervalFormatStyle
-// - ISO8601Format(_:)
-// - Date.ISO8601FormatStyle
+//   - formatted()
+//   - formatted(date:time:)
+//   - formatted(_:)
+//   - Date.FormatStyle
+//   - Date.RelativeFormatStyle
+//   - Date.IntervalFormatStyle
+//   - ISO8601Format(_:)
+//   - Date.ISO8601FormatStyle
 //
 // # Describing Dates
 //
-// - description
-// - description(with:)
-// - customPlaygroundQuickLook
+//   - description
+//   - description(with:)
+//   - customPlaygroundQuickLook
 //
 // # Working with notification messages
 //
-// - Date.SystemClockDidChangeMessage
+//   - Date.SystemClockDidChangeMessage
 //
 // # Using Reference Types
 //
-// - NSDate
+//   - NSDate
 //
 // # Structures
 //
-// - Date.AnchoredRelativeFormatStyle
-// - Date.AttributedStyle
-// - Date.ComponentsFormatStyle
-// - Date.FormatString
-// - Date.HTTPFormatStyle
-// - Date.ParseStrategy
-// - Date.VerbatimFormatStyle
+//   - Date.AnchoredRelativeFormatStyle
+//   - Date.AttributedStyle
+//   - Date.ComponentsFormatStyle
+//   - Date.FormatString
+//   - Date.HTTPFormatStyle
+//   - Date.ParseStrategy
+//   - Date.VerbatimFormatStyle
 //
 // # Initializers
 //
-// - init(_:strategy:)
-// - init(_:strategy:)
+//   - init(_:strategy:)
+//   - init(_:strategy:)
 //
 // # Type Aliases
 //
-// - Date.Specification
-// - Date.UnwrappedType
-// - Date.ValueType
+//   - Date.Specification
+//   - Date.UnwrappedType
+//   - Date.ValueType
 //
 // # Type Properties
 //
-// - defaultResolverSpecification
+//   - defaultResolverSpecification
 //
 // # Default Implementations
 //
-// - CustomStringConvertible Implementations
-// - Strideable Implementations
+//   - CustomStringConvertible Implementations
+//   - Strideable Implementations
 //
 // Introduced in macOS 10.10.
 //
@@ -209,7 +209,7 @@ var planDateISO8601Format = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - style — A customized Date.ISO8601FormatStyle to apply. By default, the method applies an unmodified ISO 8601 format style.
+//   - style: A customized Date.ISO8601FormatStyle to apply. By default, the method applies an unmodified ISO 8601 format style.
 //
 // # Return value
 //
@@ -256,8 +256,8 @@ var planDateFormattedDate = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date format style to apply to the date.
-// - time — The time format style to apply to the date.
+//   - date: The date format style to apply to the date.
+//   - time: The time format style to apply to the date.
 //
 // # Return value
 //
@@ -500,8 +500,8 @@ var planDateTypeNewTimeInterval = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeInterval — The number of seconds to add to date. A negative value means the receiver will be earlier than date.
-// - date — The reference date.
+//   - timeInterval: The number of seconds to add to date. A negative value means the receiver will be earlier than date.
+//   - date: The reference date.
 //
 // Introduced in macOS 10.10.
 //
@@ -524,8 +524,8 @@ func (t DateType) NewTimeInterval(timeInterval float64, date *Date) *Date {
 //
 // # Swift parameters
 //
-// - timeInterval — The number of seconds to add to date. A negative value means the receiver will be earlier than date.
-// - date — The reference date.
+//   - timeInterval: The number of seconds to add to date. A negative value means the receiver will be earlier than date.
+//   - date: The reference date.
 //
 // Introduced in macOS 10.10.
 //
@@ -607,7 +607,7 @@ var planDateTimeIntervalSince = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date with which to compare this one.
+//   - date: The date with which to compare this one.
 //
 // # Return value
 //
@@ -688,7 +688,7 @@ var planDateAddingTimeInterval = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeInterval — The value to add, in seconds.
+//   - timeInterval: The value to add, in seconds.
 //
 // # Return value
 //
@@ -721,7 +721,7 @@ var planDateAddTimeInterval = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeInterval — The value to add, in seconds.
+//   - timeInterval: The value to add, in seconds.
 //
 // Introduced in macOS 10.10.
 //
@@ -911,7 +911,7 @@ var planDateCompare = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — Another date.
+//   - other: Another date.
 //
 // Introduced in macOS 10.10.
 //
@@ -981,6 +981,8 @@ func (t DateType) Equal(lhs *Date, rhs *Date) (bool, error) {
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/date/==%28_:_:%29 for the Swift documentation.
+//
+// Prefer [Date.Equal] when comparing an existing value.
 func DateEqual(lhs *Date, rhs *Date) (bool, error) {
 	return Default().Date().Equal(lhs, rhs)
 }
@@ -1093,8 +1095,8 @@ var planDateTypeAdd = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - lhs — A date.
-// - rhs — A TimeInterval to add to the date.
+//   - lhs: A date.
+//   - rhs: A TimeInterval to add to the date.
 //
 // # Return value
 //
@@ -1120,8 +1122,8 @@ func (t DateType) Add(lhs *Date, rhs float64) (*Date, error) {
 //
 // # Swift parameters
 //
-// - lhs — A date.
-// - rhs — A TimeInterval to add to the date.
+//   - lhs: A date.
+//   - rhs: A TimeInterval to add to the date.
 //
 // # Return value
 //
@@ -1303,7 +1305,7 @@ var planDateDistance = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — Another date.
+//   - other: Another date.
 //
 // # Return value
 //
@@ -1336,7 +1338,7 @@ var planDateAdvanced = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - n — The time interval offset.
+//   - n: The time interval offset.
 //
 // # Return value
 //
@@ -1391,7 +1393,7 @@ var planDateDescriptionWith = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - locale — A Locale. If you pass nil, Date formats the date in the same way as the description property.
+//   - locale: A Locale. If you pass nil, Date formats the date in the same way as the description property.
 //
 // # Return value
 //

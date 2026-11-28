@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MachErrorType provides static members and constructors for Swift Foundation.MachError.
+// MachErrorType exposes static Swift Foundation.MachError members on a specific [Library].
 type MachErrorType struct {
 	lib *Library
 }
@@ -46,62 +46,62 @@ func (t MachErrorType) AdoptSwiftValue(owned *swiftgo.Value) (*MachError, error)
 //
 // # Type Aliases
 //
-// - MachError.Code
+//   - MachError.Code
 //
 // # Type Properties
 //
-// - aborted
-// - alreadyInSet
-// - alreadyWaiting
-// - codesignError
-// - defaultSet
-// - exceptionProtected
-// - failure
-// - invalidAddress
-// - invalidArgument
-// - invalidCapability
-// - invalidHost
-// - invalidLedger
-// - invalidMemoryControl
-// - invalidName
-// - invalidObject
-// - invalidPolicy
-// - invalidProcessorSet
-// - invalidRight
-// - invalidSecurity
-// - invalidTask
-// - invalidValue
-// - lockOwned
-// - lockOwnedSelf
-// - lockSetDestroyed
-// - lockUnstable
-// - memoryDataMoved
-// - memoryError
-// - memoryFailure
-// - memoryPresent
-// - memoryRestartCopy
-// - nameExists
-// - noAccess
-// - noSpace
-// - nodeDown
-// - notDepressed
-// - notInSet
-// - notReceiver
-// - notSupported
-// - notWaiting
-// - operationTimedOut
-// - policyLimit
-// - policyStatic
-// - protectionFailure
-// - resourceShortage
-// - rightExists
-// - rpcContinueOrphan
-// - rpcServerTerminated
-// - rpcTerminateOrphan
-// - semaphoreDestroyed
-// - success
-// - terminated
-// - userReferencesOverflow
+//   - aborted
+//   - alreadyInSet
+//   - alreadyWaiting
+//   - codesignError
+//   - defaultSet
+//   - exceptionProtected
+//   - failure
+//   - invalidAddress
+//   - invalidArgument
+//   - invalidCapability
+//   - invalidHost
+//   - invalidLedger
+//   - invalidMemoryControl
+//   - invalidName
+//   - invalidObject
+//   - invalidPolicy
+//   - invalidProcessorSet
+//   - invalidRight
+//   - invalidSecurity
+//   - invalidTask
+//   - invalidValue
+//   - lockOwned
+//   - lockOwnedSelf
+//   - lockSetDestroyed
+//   - lockUnstable
+//   - memoryDataMoved
+//   - memoryError
+//   - memoryFailure
+//   - memoryPresent
+//   - memoryRestartCopy
+//   - nameExists
+//   - noAccess
+//   - noSpace
+//   - nodeDown
+//   - notDepressed
+//   - notInSet
+//   - notReceiver
+//   - notSupported
+//   - notWaiting
+//   - operationTimedOut
+//   - policyLimit
+//   - policyStatic
+//   - protectionFailure
+//   - resourceShortage
+//   - rightExists
+//   - rpcContinueOrphan
+//   - rpcServerTerminated
+//   - rpcTerminateOrphan
+//   - semaphoreDestroyed
+//   - success
+//   - terminated
+//   - userReferencesOverflow
 //
 // Introduced in macOS 10.10.
 //

@@ -5,6 +5,7 @@
 package cryptokit
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// P256SigningPublicKeyType provides static members and constructors for Swift CryptoKit.P256.Signing.PublicKey.
+// P256SigningPublicKeyType exposes static Swift CryptoKit.P256.Signing.PublicKey members on a specific [Library].
 type P256SigningPublicKeyType struct {
 	lib *Library
 }
@@ -49,27 +50,27 @@ func (t P256SigningPublicKeyType) AdoptSwiftValue(owned *swiftgo.Value) (*P256Si
 //
 // # Creating a key
 //
-// - init(rawRepresentation:)
-// - init(compactRepresentation:)
-// - init(compressedRepresentation:)
-// - init(derRepresentation:)
-// - init(pemRepresentation:)
-// - init(x963Representation:)
+//   - init(rawRepresentation:)
+//   - init(compactRepresentation:)
+//   - init(compressedRepresentation:)
+//   - init(derRepresentation:)
+//   - init(pemRepresentation:)
+//   - init(x963Representation:)
 //
 // # Representing the key
 //
-// - rawRepresentation
-// - compactRepresentation
-// - compressedRepresentation
-// - derRepresentation
-// - pemRepresentation
-// - x963Representation
+//   - rawRepresentation
+//   - compactRepresentation
+//   - compressedRepresentation
+//   - derRepresentation
+//   - pemRepresentation
+//   - x963Representation
 //
 // # Verifying a signature
 //
-// - isValidSignature(_:for:)
-// - isValidSignature(_:for:)
-// - P256.Signing.ECDSASignature
+//   - isValidSignature(_:for:)
+//   - isValidSignature(_:for:)
+//   - P256.Signing.ECDSASignature
 //
 // Introduced in macOS 10.15.
 //
@@ -161,7 +162,6 @@ func (t P256SigningPublicKeyType) NewRawRepresentation[D ContiguousBytes](rawRep
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -224,7 +224,6 @@ func (t P256SigningPublicKeyType) NewCompactRepresentation[Bytes ContiguousBytes
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -289,7 +288,6 @@ func (t P256SigningPublicKeyType) NewX963Representation[Bytes ContiguousBytes](x
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -353,7 +351,6 @@ func (t P256SigningPublicKeyType) NewCompressedRepresentation[Bytes ContiguousBy
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -400,7 +397,6 @@ func (t P256SigningPublicKeyType) NewPemRepresentation(pemRepresentation string)
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -413,6 +409,90 @@ func (t P256SigningPublicKeyType) NewPemRepresentation(pemRepresentation string)
 // NewP256SigningPublicKeyPemRepresentation calls Swift P256.Signing.PublicKey.init(pemRepresentation:).
 func NewP256SigningPublicKeyPemRepresentation(pemRepresentation string) (*P256SigningPublicKey, error) {
 	return Default().P256SigningPublicKey().NewPemRepresentation(pemRepresentation)
+}
+
+// P256.Signing.PublicKey.init(derRepresentation:)
+var planP256SigningPublicKeyTypeNewDerRepresentation = swiftcall.Plan{
+	Symbol: "$s9CryptoKit4P256O7SigningO9PublicKeyV17derRepresentationAGx_tKcSkRzs5UInt8V7ElementRtzlufC", IndirectResult: true, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewDerRepresentation calls Swift P256.Signing.PublicKey.init(derRepresentation:).
+func (t P256SigningPublicKeyType) NewDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P256SigningPublicKey, error) {
+	bp, err := t.lib.bind(planP256SigningPublicKeyTypeNewDerRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := derRepresentation.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(derRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$ss5UInt8VN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.UInt8")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSkMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s9CryptoKit4P256O7SigningO9PublicKeyVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &P256SigningPublicKey{lib: t.lib, val: retVal}, nil
+}
+
+// NewP256SigningPublicKeyDerRepresentation calls Swift P256.Signing.PublicKey.init(derRepresentation:).
+func NewP256SigningPublicKeyDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P256SigningPublicKey, error) {
+	return Default().P256SigningPublicKey().NewDerRepresentation[Bytes](derRepresentation)
 }
 
 // P256.Signing.PublicKey.compactRepresentation

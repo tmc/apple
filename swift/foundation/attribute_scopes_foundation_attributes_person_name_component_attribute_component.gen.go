@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributeScopesFoundationAttributesPersonNameComponentAttributeComponentType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.
+// AttributeScopesFoundationAttributesPersonNameComponentAttributeComponentType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component members on a specific [Library].
 type AttributeScopesFoundationAttributesPersonNameComponentAttributeComponentType struct {
 	lib *Library
 }
@@ -45,13 +45,13 @@ func (t AttributeScopesFoundationAttributesPersonNameComponentAttributeComponent
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.delimiter
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.familyName
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.givenName
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.middleName
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.namePrefix
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.nameSuffix
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.nickname
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.delimiter
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.familyName
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.givenName
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.middleName
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.namePrefix
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.nameSuffix
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component.nickname
 //
 // Introduced in macOS 12.0.
 //
@@ -125,7 +125,6 @@ func (t AttributeScopesFoundationAttributesPersonNameComponentAttributeComponent
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

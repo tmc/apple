@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringMarkdownParsingOptionsInterpretedSyntaxType provides static members and constructors for Swift Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax.
+// AttributedStringMarkdownParsingOptionsInterpretedSyntaxType exposes static Swift Foundation.AttributedString.MarkdownParsingOptions.InterpretedSyntax members on a specific [Library].
 type AttributedStringMarkdownParsingOptionsInterpretedSyntaxType struct {
 	lib *Library
 }
@@ -46,9 +46,9 @@ func (t AttributedStringMarkdownParsingOptionsInterpretedSyntaxType) AdoptSwiftV
 //
 // # Syntax Values
 //
-// - AttributedString.MarkdownParsingOptions.InterpretedSyntax.full
-// - AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnly
-// - AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnlyPreservingWhitespace
+//   - AttributedString.MarkdownParsingOptions.InterpretedSyntax.full
+//   - AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnly
+//   - AttributedString.MarkdownParsingOptions.InterpretedSyntax.inlineOnlyPreservingWhitespace
 //
 // Introduced in macOS 12.0.
 //

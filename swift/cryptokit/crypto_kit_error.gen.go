@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CryptoKitErrorType provides static members and constructors for Swift CryptoKit.CryptoKitError.
+// CryptoKitErrorType exposes static Swift CryptoKit.CryptoKitError members on a specific [Library].
 type CryptoKitErrorType struct {
 	lib *Library
 }
@@ -569,6 +569,8 @@ func (t CryptoKitErrorType) Equal(lhs *CryptoKitError, rhs *CryptoKitError) (boo
 }
 
 // CryptoKitErrorEqual calls Swift CryptoKitError.==(a:b:).
+//
+// Prefer [CryptoKitError.Equal] when comparing an existing value.
 // Requires macOS 14.4 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func CryptoKitErrorEqual(lhs *CryptoKitError, rhs *CryptoKitError) (bool, error) {
 	return Default().CryptoKitError().Equal(lhs, rhs)

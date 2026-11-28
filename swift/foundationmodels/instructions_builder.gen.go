@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InstructionsBuilderType provides static members and constructors for Swift FoundationModels.InstructionsBuilder.
+// InstructionsBuilderType exposes static Swift FoundationModels.InstructionsBuilder members on a specific [Library].
 type InstructionsBuilderType struct {
 	lib *Library
 }
@@ -46,13 +46,13 @@ func (t InstructionsBuilderType) AdoptSwiftValue(owned *swiftgo.Value) (*Instruc
 //
 // # Building instructions
 //
-// - buildArray(_:)
-// - buildBlock(_:)
-// - buildEither(first:)
-// - buildEither(second:)
-// - buildExpression(_:)
-// - buildLimitedAvailability(_:)
-// - buildOptional(_:)
+//   - buildArray(_:)
+//   - buildBlock(_:)
+//   - buildEither(first:)
+//   - buildEither(second:)
+//   - buildExpression(_:)
+//   - buildLimitedAvailability(_:)
+//   - buildOptional(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -95,14 +95,6 @@ func (v *InstructionsBuilder) SwiftType() (swiftruntime.Type, error) {
 	return v.val.Type(), nil
 }
 
-// InstructionsBuilder.buildEither(first:)
-var planInstructionsBuilderTypeBuildEitherFirst = swiftcall.Plan{
-	Symbol: "$s16FoundationModels12InstructionsVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildEitherFirst calls Swift method InstructionsBuilder.buildEither(first:).
 //
 // Creates a builder with the first component.
@@ -111,7 +103,7 @@ var planInstructionsBuilderTypeBuildEitherFirst = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/instructionsbuilder/buildeither%28first:%29 for the Swift documentation.
 func (t InstructionsBuilderType) BuildEitherFirst[T InstructionsRepresentable](component T) (*Instructions, error) {
-	bp, err := t.lib.bind(planInstructionsBuilderTypeBuildEitherFirst)
+	bp, err := t.lib.bind(planInstructionsTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +141,6 @@ func (t InstructionsBuilderType) BuildEitherFirst[T InstructionsRepresentable](c
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -171,14 +162,6 @@ func InstructionsBuilderBuildEitherFirst[T InstructionsRepresentable](component 
 	return Default().InstructionsBuilder().BuildEitherFirst[T](component)
 }
 
-// InstructionsBuilder.buildEither(second:)
-var planInstructionsBuilderTypeBuildEitherSecond = swiftcall.Plan{
-	Symbol: "$s16FoundationModels12InstructionsVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildEitherSecond calls Swift method InstructionsBuilder.buildEither(second:).
 //
 // Creates a builder with the second component.
@@ -187,7 +170,7 @@ var planInstructionsBuilderTypeBuildEitherSecond = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/instructionsbuilder/buildeither%28second:%29 for the Swift documentation.
 func (t InstructionsBuilderType) BuildEitherSecond[T InstructionsRepresentable](component T) (*Instructions, error) {
-	bp, err := t.lib.bind(planInstructionsBuilderTypeBuildEitherSecond)
+	bp, err := t.lib.bind(planInstructionsTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -226,7 +209,6 @@ func (t InstructionsBuilderType) BuildEitherSecond[T InstructionsRepresentable](
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -247,14 +229,6 @@ func InstructionsBuilderBuildEitherSecond[T InstructionsRepresentable](component
 	return Default().InstructionsBuilder().BuildEitherSecond[T](component)
 }
 
-// InstructionsBuilder.buildLimitedAvailability(_:)
-var planInstructionsBuilderTypeBuildLimitedAvailability = swiftcall.Plan{
-	Symbol: "$s16FoundationModels12InstructionsVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildLimitedAvailability calls Swift method InstructionsBuilder.buildLimitedAvailability(_:).
 //
 // Creates a builder with a limited availability prompt.
@@ -263,7 +237,7 @@ var planInstructionsBuilderTypeBuildLimitedAvailability = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/instructionsbuilder/buildlimitedavailability%28_:%29 for the Swift documentation.
 func (t InstructionsBuilderType) BuildLimitedAvailability[T InstructionsRepresentable](instructions T) (*Instructions, error) {
-	bp, err := t.lib.bind(planInstructionsBuilderTypeBuildLimitedAvailability)
+	bp, err := t.lib.bind(planInstructionsTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -301,7 +275,6 @@ func (t InstructionsBuilderType) BuildLimitedAvailability[T InstructionsRepresen
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

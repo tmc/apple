@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsType provides static members and constructors for Swift Foundation.PredicateExpressions.
+// PredicateExpressionsType exposes static Swift Foundation.PredicateExpressions members on a specific [Library].
 type PredicateExpressionsType struct {
 	lib *Library
 }
@@ -48,101 +48,101 @@ func (t PredicateExpressionsType) AdoptSwiftValue(owned *swiftgo.Value) (*Predic
 //
 // # Structures
 //
-// - PredicateExpressions.Arithmetic
-// - PredicateExpressions.ClosedRange
-// - PredicateExpressions.CollectionContainsCollection
-// - PredicateExpressions.CollectionIndexSubscript
-// - PredicateExpressions.CollectionRangeSubscript
-// - PredicateExpressions.Comparison
-// - PredicateExpressions.Conditional
-// - PredicateExpressions.ConditionalCast
-// - PredicateExpressions.Conjunction
-// - PredicateExpressions.DictionaryKeyDefaultValueSubscript
-// - PredicateExpressions.DictionaryKeySubscript
-// - PredicateExpressions.Disjunction
-// - PredicateExpressions.Equal
-// - PredicateExpressions.ExpressionEvaluate
-// - PredicateExpressions.Filter
-// - PredicateExpressions.FloatDivision
-// - PredicateExpressions.ForceCast
-// - PredicateExpressions.ForcedUnwrap
-// - PredicateExpressions.IntDivision
-// - PredicateExpressions.IntRemainder
-// - PredicateExpressions.KeyPath
-// - PredicateExpressions.Negation
-// - PredicateExpressions.NilCoalesce
-// - PredicateExpressions.NilLiteral
-// - PredicateExpressions.NotEqual
-// - PredicateExpressions.OptionalFlatMap
-// - PredicateExpressions.PredicateEvaluate
-// - PredicateExpressions.PredicateRegex
-// - PredicateExpressions.Range
-// - PredicateExpressions.RangeExpressionContains
-// - PredicateExpressions.SequenceAllSatisfy
-// - PredicateExpressions.SequenceContains
-// - PredicateExpressions.SequenceContainsWhere
-// - PredicateExpressions.SequenceMaximum
-// - PredicateExpressions.SequenceMinimum
-// - PredicateExpressions.SequenceStartsWith
-// - PredicateExpressions.StringCaseInsensitiveCompare
-// - PredicateExpressions.StringContainsRegex
-// - PredicateExpressions.StringLocalizedCompare
-// - PredicateExpressions.StringLocalizedStandardContains
-// - PredicateExpressions.TypeCheck
-// - PredicateExpressions.UnaryMinus
-// - PredicateExpressions.Value
-// - PredicateExpressions.Variable
-// - PredicateExpressions.VariableID
+//   - PredicateExpressions.Arithmetic
+//   - PredicateExpressions.ClosedRange
+//   - PredicateExpressions.CollectionContainsCollection
+//   - PredicateExpressions.CollectionIndexSubscript
+//   - PredicateExpressions.CollectionRangeSubscript
+//   - PredicateExpressions.Comparison
+//   - PredicateExpressions.Conditional
+//   - PredicateExpressions.ConditionalCast
+//   - PredicateExpressions.Conjunction
+//   - PredicateExpressions.DictionaryKeyDefaultValueSubscript
+//   - PredicateExpressions.DictionaryKeySubscript
+//   - PredicateExpressions.Disjunction
+//   - PredicateExpressions.Equal
+//   - PredicateExpressions.ExpressionEvaluate
+//   - PredicateExpressions.Filter
+//   - PredicateExpressions.FloatDivision
+//   - PredicateExpressions.ForceCast
+//   - PredicateExpressions.ForcedUnwrap
+//   - PredicateExpressions.IntDivision
+//   - PredicateExpressions.IntRemainder
+//   - PredicateExpressions.KeyPath
+//   - PredicateExpressions.Negation
+//   - PredicateExpressions.NilCoalesce
+//   - PredicateExpressions.NilLiteral
+//   - PredicateExpressions.NotEqual
+//   - PredicateExpressions.OptionalFlatMap
+//   - PredicateExpressions.PredicateEvaluate
+//   - PredicateExpressions.PredicateRegex
+//   - PredicateExpressions.Range
+//   - PredicateExpressions.RangeExpressionContains
+//   - PredicateExpressions.SequenceAllSatisfy
+//   - PredicateExpressions.SequenceContains
+//   - PredicateExpressions.SequenceContainsWhere
+//   - PredicateExpressions.SequenceMaximum
+//   - PredicateExpressions.SequenceMinimum
+//   - PredicateExpressions.SequenceStartsWith
+//   - PredicateExpressions.StringCaseInsensitiveCompare
+//   - PredicateExpressions.StringContainsRegex
+//   - PredicateExpressions.StringLocalizedCompare
+//   - PredicateExpressions.StringLocalizedStandardContains
+//   - PredicateExpressions.TypeCheck
+//   - PredicateExpressions.UnaryMinus
+//   - PredicateExpressions.Value
+//   - PredicateExpressions.Variable
+//   - PredicateExpressions.VariableID
 //
 // # Type Methods
 //
-// - build_Arg(_:)
-// - build_Arg(_:)
-// - build_Arg(_:)
-// - build_Arithmetic(lhs:rhs:op:)
-// - build_ClosedRange(lower:upper:)
-// - build_Comparison(lhs:rhs:op:)
-// - build_Conditional(_:_:_:)
-// - build_Conjunction(lhs:rhs:)
-// - build_Disjunction(lhs:rhs:)
-// - build_Division(lhs:rhs:)
-// - build_Division(lhs:rhs:)
-// - build_Equal(lhs:rhs:)
-// - build_ForcedUnwrap(_:)
-// - build_KeyPath(root:keyPath:)
-// - build_Negation(_:)
-// - build_NilCoalesce(lhs:rhs:)
-// - build_NilLiteral()
-// - build_NotEqual(lhs:rhs:)
-// - build_Range(lower:upper:)
-// - build_Remainder(lhs:rhs:)
-// - build_UnaryMinus(_:)
-// - build_allSatisfy(_:_:)
-// - build_caseInsensitiveCompare(_:_:)
-// - build_contains(_:_:)
-// - build_contains(_:_:)
-// - build_contains(_:_:)
-// - build_contains(_:_:)
-// - build_contains(_:where:)
-// - build_evaluate(_:_:)
-// - build_evaluate(_:_:)
-// - build_filter(_:_:)
-// - build_flatMap(_:_:)
-// - build_flatMap(_:_:)
-// - build_localizedCompare(_:_:)
-// - build_localizedStandardContains(_:_:)
-// - build_max(_:)
-// - build_min(_:)
-// - build_starts(_:with:)
-// - build_subscript(_:_:)
-// - build_subscript(_:_:)
-// - build_subscript(_:_:)
-// - build_subscript(_:_:default:)
+//   - build_Arg(_:)
+//   - build_Arg(_:)
+//   - build_Arg(_:)
+//   - build_Arithmetic(lhs:rhs:op:)
+//   - build_ClosedRange(lower:upper:)
+//   - build_Comparison(lhs:rhs:op:)
+//   - build_Conditional(_:_:_:)
+//   - build_Conjunction(lhs:rhs:)
+//   - build_Disjunction(lhs:rhs:)
+//   - build_Division(lhs:rhs:)
+//   - build_Division(lhs:rhs:)
+//   - build_Equal(lhs:rhs:)
+//   - build_ForcedUnwrap(_:)
+//   - build_KeyPath(root:keyPath:)
+//   - build_Negation(_:)
+//   - build_NilCoalesce(lhs:rhs:)
+//   - build_NilLiteral()
+//   - build_NotEqual(lhs:rhs:)
+//   - build_Range(lower:upper:)
+//   - build_Remainder(lhs:rhs:)
+//   - build_UnaryMinus(_:)
+//   - build_allSatisfy(_:_:)
+//   - build_caseInsensitiveCompare(_:_:)
+//   - build_contains(_:_:)
+//   - build_contains(_:_:)
+//   - build_contains(_:_:)
+//   - build_contains(_:_:)
+//   - build_contains(_:where:)
+//   - build_evaluate(_:_:)
+//   - build_evaluate(_:_:)
+//   - build_filter(_:_:)
+//   - build_flatMap(_:_:)
+//   - build_flatMap(_:_:)
+//   - build_localizedCompare(_:_:)
+//   - build_localizedStandardContains(_:_:)
+//   - build_max(_:)
+//   - build_min(_:)
+//   - build_starts(_:with:)
+//   - build_subscript(_:_:)
+//   - build_subscript(_:_:)
+//   - build_subscript(_:_:)
+//   - build_subscript(_:_:default:)
 //
 // # Enumerations
 //
-// - PredicateExpressions.ArithmeticOperator
-// - PredicateExpressions.ComparisonOperator
+//   - PredicateExpressions.ArithmeticOperator
+//   - PredicateExpressions.ComparisonOperator
 //
 // Introduced in macOS 14.0.
 //

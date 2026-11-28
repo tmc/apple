@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolQUICMetadataType provides static members and constructors for Swift Network.NWProtocolQUIC.Metadata.
+// NWProtocolQUICMetadataType exposes static Swift Network.NWProtocolQUIC.Metadata members on a specific [Library].
 type NWProtocolQUICMetadataType struct {
 	lib *Library
 }
@@ -47,29 +47,29 @@ func (t NWProtocolQUICMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPr
 //
 // # Inspecting Connection State
 //
-// - negotiatedALPN
-// - localMaxStreamsBidirectional
-// - localMaxStreamsUnidirectional
-// - remoteMaxStreamsBidirectional
-// - remoteMaxStreamsUnidirectional
-// - remoteIdleTimeout
-// - securityProtocolMetadata
+//   - negotiatedALPN
+//   - localMaxStreamsBidirectional
+//   - localMaxStreamsUnidirectional
+//   - remoteMaxStreamsBidirectional
+//   - remoteMaxStreamsUnidirectional
+//   - remoteIdleTimeout
+//   - securityProtocolMetadata
 //
 // # Inspecting Stream State
 //
-// - streamIdentifier
-// - usableDatagramFrameSize
+//   - streamIdentifier
+//   - usableDatagramFrameSize
 //
 // # Handling Errors
 //
-// - applicationError
-// - NWProtocolQUIC.ApplicationError
-// - streamApplicationErrorCode
+//   - applicationError
+//   - NWProtocolQUIC.ApplicationError
+//   - streamApplicationErrorCode
 //
 // # Configuring Keepalives
 //
-// - keepAlive
-// - NWProtocolQUIC.Metadata.KeepAliveBehavior
+//   - keepAlive
+//   - NWProtocolQUIC.Metadata.KeepAliveBehavior
 //
 // Introduced in macOS 12.0.
 //
@@ -243,7 +243,6 @@ func (v *NWProtocolQUICMetadata) SetApplicationError(newValue *NWProtocolQUICApp
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -614,7 +613,6 @@ func (v *NWProtocolQUICMetadata) SetKeepAlive(newValue *NWProtocolQUICMetadataKe
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

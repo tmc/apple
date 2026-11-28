@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateISO8601FormatStyleType provides static members and constructors for Swift Foundation.Date.ISO8601FormatStyle.
+// DateISO8601FormatStyleType exposes static Swift Foundation.Date.ISO8601FormatStyle members on a specific [Library].
 type DateISO8601FormatStyleType struct {
 	lib *Library
 }
@@ -55,50 +55,50 @@ func (t DateISO8601FormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*Date
 //
 // # Creating an ISO 8601 Format Style
 //
-// - init(dateSeparator:dateTimeSeparator:timeZone:)
+//   - init(dateSeparator:dateTimeSeparator:timeZone:)
 //
 // # Modifying an ISO 8601 Format Style
 //
-// - dateSeparator
-// - dateTimeSeparator
-// - timeZone
-// - dateTimeSeparator(_:)
+//   - dateSeparator
+//   - dateTimeSeparator
+//   - timeZone
+//   - dateTimeSeparator(_:)
 //
 // # Modifying Dates in an ISO 8601 Format Style
 //
-// - dateSeparator(_:)
-// - year()
-// - month()
-// - weekOfYear()
-// - day()
+//   - dateSeparator(_:)
+//   - year()
+//   - month()
+//   - weekOfYear()
+//   - day()
 //
 // # Modifying Times in an ISO 8601 Format Style
 //
-// - time(includingFractionalSeconds:)
-// - timeSeparator(_:)
-// - timeZone(separator:)
-// - timeZoneSeparator(_:)
+//   - time(includingFractionalSeconds:)
+//   - timeSeparator(_:)
+//   - timeZone(separator:)
+//   - timeZoneSeparator(_:)
 //
 // # Comparing ISO 8601 Format Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Types
 //
-// - Date.ISO8601FormatStyle.DateSeparator
-// - Date.ISO8601FormatStyle.DateTimeSeparator
-// - Date.ISO8601FormatStyle.TimeSeparator
-// - Date.ISO8601FormatStyle.TimeZoneSeparator
+//   - Date.ISO8601FormatStyle.DateSeparator
+//   - Date.ISO8601FormatStyle.DateTimeSeparator
+//   - Date.ISO8601FormatStyle.TimeSeparator
+//   - Date.ISO8601FormatStyle.TimeZoneSeparator
 //
 // # Initializers
 //
-// - init(dateSeparator:dateTimeSeparator:timeSeparator:timeZoneSeparator:includingFractionalSeconds:timeZone:)
+//   - init(dateSeparator:dateTimeSeparator:timeSeparator:timeZoneSeparator:includingFractionalSeconds:timeZone:)
 //
 // # Instance Properties
 //
-// - includingFractionalSeconds
-// - timeSeparator
-// - timeZoneSeparator
+//   - includingFractionalSeconds
+//   - timeSeparator
+//   - timeZoneSeparator
 //
 // Introduced in macOS 12.0.
 //
@@ -379,6 +379,8 @@ func (t DateISO8601FormatStyleType) Equal(lhs *DateISO8601FormatStyle, rhs *Date
 }
 
 // DateISO8601FormatStyleEqual calls Swift Date.ISO8601FormatStyle.==(lhs:rhs:).
+//
+// Prefer [DateISO8601FormatStyle.Equal] when comparing an existing value.
 func DateISO8601FormatStyleEqual(lhs *DateISO8601FormatStyle, rhs *DateISO8601FormatStyle) (bool, error) {
 	return Default().DateISO8601FormatStyle().Equal(lhs, rhs)
 }
@@ -561,7 +563,7 @@ var planDateISO8601FormatStyleTime = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - includingFractionalSeconds — Specifies whether the format style inclues the fractional component of the seconds.
+//   - includingFractionalSeconds: Specifies whether the format style inclues the fractional component of the seconds.
 //
 // # Return value
 //
@@ -597,7 +599,7 @@ var planDateISO8601FormatStyleTimeZoneSeparatorDateISO8601FormatStyleTimeZoneSep
 //
 // # Swift parameters
 //
-// - separator — Character used to separate the time and time zone in a date.
+//   - separator: Character used to separate the time and time zone in a date.
 //
 // # Return value
 //
@@ -637,7 +639,7 @@ var planDateISO8601FormatStyleDateSeparatorDateISO8601FormatStyleDateSeparator =
 //
 // # Swift parameters
 //
-// - separator — Character used to separate the year, month, and day in a date.
+//   - separator: Character used to separate the year, month, and day in a date.
 //
 // # Return value
 //
@@ -677,7 +679,7 @@ var planDateISO8601FormatStyleDateTimeSeparatorDateISO8601FormatStyleDateTimeSep
 //
 // # Swift parameters
 //
-// - separator — Possible values are space and standard.
+//   - separator: Possible values are space and standard.
 //
 // # Return value
 //
@@ -717,7 +719,7 @@ var planDateISO8601FormatStyleTimeSeparatorDateISO8601FormatStyleTimeSeparator =
 //
 // # Swift parameters
 //
-// - separator — Character used to separate the hour and minute in a date.
+//   - separator: Character used to separate the hour and minute in a date.
 //
 // # Return value
 //
@@ -753,7 +755,7 @@ var planDateISO8601FormatStyleTimeZoneSeparator2 = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - separator — Character used to separate the time and time zone in a date.
+//   - separator: Character used to separate the time and time zone in a date.
 //
 // # Return value
 //

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// MorphologyCustomPronounType provides static members and constructors for Swift Foundation.Morphology.CustomPronoun.
+// MorphologyCustomPronounType exposes static Swift Foundation.Morphology.CustomPronoun members on a specific [Library].
 type MorphologyCustomPronounType struct {
 	lib *Library
 }
@@ -55,20 +55,20 @@ func (t MorphologyCustomPronounType) AdoptSwiftValue(owned *swiftgo.Value) (*Mor
 //
 // # Creating a Custom Pronoun
 //
-// - init()
+//   - init()
 //
 // # Assessing Custom Pronoun Support
 //
-// - isSupported(forLanguage:)
-// - requiredKeys(forLanguage:)
+//   - isSupported(forLanguage:)
+//   - requiredKeys(forLanguage:)
 //
 // # Determining Pronoun Forms
 //
-// - subjectForm
-// - objectForm
-// - possessiveForm
-// - possessiveAdjectiveForm
-// - reflexiveForm
+//   - subjectForm
+//   - objectForm
+//   - possessiveForm
+//   - possessiveAdjectiveForm
+//   - reflexiveForm
 //
 // Introduced in macOS 12.0.
 //
@@ -165,7 +165,7 @@ var planMorphologyCustomPronounTypeIsSupported = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — The language to query.
+//   - language: The language to query.
 //
 // # Return value
 //
@@ -204,7 +204,7 @@ func (t MorphologyCustomPronounType) IsSupported(language string) (bool, error) 
 //
 // # Swift parameters
 //
-// - language — The language to query.
+//   - language: The language to query.
 //
 // # Return value
 //
@@ -260,7 +260,6 @@ func (v *MorphologyCustomPronoun) SetSubjectForm(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -337,7 +336,6 @@ func (v *MorphologyCustomPronoun) SetObjectForm(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -412,7 +410,6 @@ func (v *MorphologyCustomPronoun) SetPossessiveForm(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -489,7 +486,6 @@ func (v *MorphologyCustomPronoun) SetPossessiveAdjectiveForm(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -564,7 +560,6 @@ func (v *MorphologyCustomPronoun) SetReflexiveForm(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -696,6 +691,8 @@ func (t MorphologyCustomPronounType) Equal(lhs *MorphologyCustomPronoun, rhs *Mo
 }
 
 // MorphologyCustomPronounEqual calls Swift Morphology.CustomPronoun.==(a:b:).
+//
+// Prefer [MorphologyCustomPronoun.Equal] when comparing an existing value.
 func MorphologyCustomPronounEqual(lhs *MorphologyCustomPronoun, rhs *MorphologyCustomPronoun) (bool, error) {
 	return Default().MorphologyCustomPronoun().Equal(lhs, rhs)
 }

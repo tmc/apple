@@ -8,7 +8,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LAContextType provides static members and constructors for Swift LocalAuthentication.LAContext.
+// LAContextType exposes static Swift LocalAuthentication.LAContext members on a specific [Library].
 type LAContextType struct {
 	lib *Library
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSLocaleLanguageDirectionType provides static members and constructors for Swift Foundation.NSLocale.LanguageDirection.
+// NSLocaleLanguageDirectionType exposes static Swift Foundation.NSLocale.LanguageDirection members on a specific [Library].
 type NSLocaleLanguageDirectionType struct {
 	lib *Library
 }
@@ -45,15 +45,15 @@ func (t NSLocaleLanguageDirectionType) AdoptSwiftValue(owned *swiftgo.Value) (*N
 //
 // # Constants
 //
-// - NSLocale.LanguageDirection.unknown
-// - NSLocale.LanguageDirection.leftToRight
-// - NSLocale.LanguageDirection.rightToLeft
-// - NSLocale.LanguageDirection.topToBottom
-// - NSLocale.LanguageDirection.bottomToTop
+//   - NSLocale.LanguageDirection.unknown
+//   - NSLocale.LanguageDirection.leftToRight
+//   - NSLocale.LanguageDirection.rightToLeft
+//   - NSLocale.LanguageDirection.topToBottom
+//   - NSLocale.LanguageDirection.bottomToTop
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.0.
 //

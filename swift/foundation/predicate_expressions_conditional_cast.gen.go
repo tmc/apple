@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsConditionalCastType provides static members and constructors for Swift Foundation.PredicateExpressions.ConditionalCast.
+// PredicateExpressionsConditionalCastType exposes static Swift Foundation.PredicateExpressions.ConditionalCast members on a specific [Library].
 type PredicateExpressionsConditionalCastType struct {
 	lib *Library
 }
@@ -64,11 +64,11 @@ func (t PredicateExpressionsConditionalCastType) SwiftType(typeArgs ...swiftrunt
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - input
+//   - input
 //
 // Introduced in macOS 14.0.
 //

@@ -22,94 +22,94 @@
 //
 // # Essentials
 //
-// - Foundation Models updates
-// - Generating content and performing tasks with Foundation Models
-// - Adding intelligent app features with generative models
+//   - Foundation Models updates
+//   - Generating content and performing tasks with Foundation Models
+//   - Adding intelligent app features with generative models
 //
 // # Sessions and prompts
 //
-// - Prompting an on-device foundation model
-// - Managing the context window
-// - Updating prompts for new model versions
-// - LanguageModelSession
-// - Instructions
-// - Prompt
-// - Transcript
-// - TranscriptErrorHandlingPolicy
-// - GenerationOptions
-// - ContextOptions
+//   - Prompting an on-device foundation model
+//   - Managing the context window
+//   - Updating prompts for new model versions
+//   - LanguageModelSession
+//   - Instructions
+//   - Prompt
+//   - Transcript
+//   - TranscriptErrorHandlingPolicy
+//   - GenerationOptions
+//   - ContextOptions
 //
 // # Prompt attachments
 //
-// - Analyzing images with multimodal prompting
-// - Attachment
-// - ImageAttachmentContent
-// - ImageReference
+//   - Analyzing images with multimodal prompting
+//   - Attachment
+//   - ImageAttachmentContent
+//   - ImageReference
 //
 // # Dynamic profiles
 //
-// - Composing dynamic sessions with instructions and profiles
-// - Origami: Crafting a dynamic tutorial for Apple Intelligence
-// - DynamicInstructions
-// - DynamicInstructionsForEach
-// - LanguageModelSession.DynamicProfile
-// - LanguageModelSession.DynamicProfileModifier
-// - LanguageModelSession.Profile
+//   - Composing dynamic sessions with instructions and profiles
+//   - Origami: Crafting a dynamic tutorial for Apple Intelligence
+//   - DynamicInstructions
+//   - DynamicInstructionsForEach
+//   - LanguageModelSession.DynamicProfile
+//   - LanguageModelSession.DynamicProfileModifier
+//   - LanguageModelSession.Profile
 //
 // # Structured output
 //
-// - Generating Swift data structures with guided generation
-// - Generable
-// - GenerationSchema
-// - DynamicGenerationSchema
-// - GeneratedContent
-// - ConvertibleToGeneratedContent
-// - ConvertibleFromGeneratedContent
+//   - Generating Swift data structures with guided generation
+//   - Generable
+//   - GenerationSchema
+//   - DynamicGenerationSchema
+//   - GeneratedContent
+//   - ConvertibleToGeneratedContent
+//   - ConvertibleFromGeneratedContent
 //
 // # Tools
 //
-// - Expanding generation with tool calling
-// - Generate dynamic game content with guided generation and tools
-// - Tool
+//   - Expanding generation with tool calling
+//   - Generate dynamic game content with guided generation and tools
+//   - Tool
 //
 // # System language model
 //
-// - Supporting languages and locales with Foundation Models
-// - Categorizing and organizing data with content tags
-// - SystemLanguageModel
-// - LanguageModelError
+//   - Supporting languages and locales with Foundation Models
+//   - Categorizing and organizing data with content tags
+//   - SystemLanguageModel
+//   - LanguageModelError
 //
 // # Private Cloud Compute
 //
-// - Adding server-side intelligence with Private Cloud Compute
-// - com.apple.developer.private-cloud-compute
-// - PrivateCloudComputeLanguageModel
+//   - Adding server-side intelligence with Private Cloud Compute
+//   - com.apple.developer.private-cloud-compute
+//   - PrivateCloudComputeLanguageModel
 //
 // # Custom language model provider
 //
-// - Optimizing key-value caching in language model sessions
-// - LanguageModel
-// - LanguageModelCapabilities
-// - LanguageModelExecutor
-// - LanguageModelExecutorGenerationChannel
-// - LanguageModelExecutorGenerationRequest
+//   - Optimizing key-value caching in language model sessions
+//   - LanguageModel
+//   - LanguageModelCapabilities
+//   - LanguageModelExecutor
+//   - LanguageModelExecutorGenerationChannel
+//   - LanguageModelExecutorGenerationRequest
 //
 // # Custom session properties
 //
-// - LanguageModelSession.SessionProperty
-// - SessionPropertyKey
-// - SessionPropertyValues
-// - SessionPropertyEntry()
+//   - LanguageModelSession.SessionProperty
+//   - SessionPropertyKey
+//   - SessionPropertyValues
+//   - SessionPropertyEntry()
 //
 // # Safety
 //
-// - Improving the safety of generative model output
+//   - Improving the safety of generative model output
 //
 // # Performance and evaluation
 //
-// - Evaluating prompts to measure performance and improve model responses
-// - Evaluating language model responses
-// - Analyzing the runtime performance of your Foundation Models app
+//   - Evaluating prompts to measure performance and improve model responses
+//   - Evaluating language model responses
+//   - Analyzing the runtime performance of your Foundation Models app
 //
 // See https://developer.apple.com/documentation/foundationmodels for the Swift documentation.
 package foundationmodels

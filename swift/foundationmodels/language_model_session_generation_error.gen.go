@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionGenerationErrorType provides static members and constructors for Swift FoundationModels.LanguageModelSession.GenerationError.
+// LanguageModelSessionGenerationErrorType exposes static Swift FoundationModels.LanguageModelSession.GenerationError members on a specific [Library].
 type LanguageModelSessionGenerationErrorType struct {
 	lib *Library
 }
@@ -47,33 +47,33 @@ func (t LanguageModelSessionGenerationErrorType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Generation errors
 //
-// - LanguageModelSession.GenerationError.assetsUnavailable(_:)
-// - LanguageModelSession.GenerationError.decodingFailure(_:)
-// - LanguageModelSession.GenerationError.exceededContextWindowSize(_:)
-// - LanguageModelSession.GenerationError.guardrailViolation(_:)
-// - LanguageModelSession.GenerationError.rateLimited(_:)
-// - LanguageModelSession.GenerationError.refusal(_:_:)
-// - LanguageModelSession.GenerationError.concurrentRequests(_:)
-// - LanguageModelSession.GenerationError.unsupportedGuide(_:)
-// - LanguageModelSession.GenerationError.unsupportedLanguageOrLocale(_:)
-// - LanguageModelSession.GenerationError.Context
-// - LanguageModelSession.GenerationError.Refusal
+//   - LanguageModelSession.GenerationError.assetsUnavailable(_:)
+//   - LanguageModelSession.GenerationError.decodingFailure(_:)
+//   - LanguageModelSession.GenerationError.exceededContextWindowSize(_:)
+//   - LanguageModelSession.GenerationError.guardrailViolation(_:)
+//   - LanguageModelSession.GenerationError.rateLimited(_:)
+//   - LanguageModelSession.GenerationError.refusal(_:_:)
+//   - LanguageModelSession.GenerationError.concurrentRequests(_:)
+//   - LanguageModelSession.GenerationError.unsupportedGuide(_:)
+//   - LanguageModelSession.GenerationError.unsupportedLanguageOrLocale(_:)
+//   - LanguageModelSession.GenerationError.Context
+//   - LanguageModelSession.GenerationError.Refusal
 //
 // # Getting the error description
 //
-// - errorDescription
+//   - errorDescription
 //
 // # Getting the failure reason
 //
-// - failureReason
+//   - failureReason
 //
 // # Getting the recovery suggestion
 //
-// - recoverySuggestion
+//   - recoverySuggestion
 //
 // # Default Implementations
 //
-// - LocalizedError Implementations
+//   - LocalizedError Implementations
 //
 // Introduced in macOS 26.0.
 //

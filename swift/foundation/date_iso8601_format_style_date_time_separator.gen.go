@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateISO8601FormatStyleDateTimeSeparatorType provides static members and constructors for Swift Foundation.Date.ISO8601FormatStyle.DateTimeSeparator.
+// DateISO8601FormatStyleDateTimeSeparatorType exposes static Swift Foundation.Date.ISO8601FormatStyle.DateTimeSeparator members on a specific [Library].
 type DateISO8601FormatStyleDateTimeSeparatorType struct {
 	lib *Library
 }
@@ -47,8 +47,8 @@ func (t DateISO8601FormatStyleDateTimeSeparatorType) AdoptSwiftValue(owned *swif
 //
 // # Specifying ISO 8601 Format Style Date Time Separators
 //
-// - Date.ISO8601FormatStyle.DateTimeSeparator.space
-// - Date.ISO8601FormatStyle.DateTimeSeparator.standard
+//   - Date.ISO8601FormatStyle.DateTimeSeparator.space
+//   - Date.ISO8601FormatStyle.DateTimeSeparator.standard
 //
 // Introduced in macOS 12.0.
 //
@@ -122,7 +122,6 @@ func (t DateISO8601FormatStyleDateTimeSeparatorType) NewRawValue(rawValue string
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

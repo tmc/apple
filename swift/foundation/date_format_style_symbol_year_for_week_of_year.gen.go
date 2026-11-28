@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolYearForWeekOfYearType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.
+// DateFormatStyleSymbolYearForWeekOfYearType exposes static Swift Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear members on a specific [Library].
 type DateFormatStyleSymbolYearForWeekOfYearType struct {
 	lib *Library
 }
@@ -48,17 +48,17 @@ func (t DateFormatStyleSymbolYearForWeekOfYearType) AdoptSwiftValue(owned *swift
 //
 // # Modifying a Year for Week-of-Year
 //
-// - defaultDigits
-// - twoDigits
-// - padded(_:)
+//   - defaultDigits
+//   - twoDigits
+//   - padded(_:)
 //
 // # Comparing a Year for Week-of-Year
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -144,6 +144,8 @@ func (t DateFormatStyleSymbolYearForWeekOfYearType) Equal(lhs *DateFormatStyleSy
 }
 
 // DateFormatStyleSymbolYearForWeekOfYearEqual calls Swift Date.FormatStyle.Symbol.YearForWeekOfYear.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolYearForWeekOfYear.Equal] when comparing an existing value.
 func DateFormatStyleSymbolYearForWeekOfYearEqual(lhs *DateFormatStyleSymbolYearForWeekOfYear, rhs *DateFormatStyleSymbolYearForWeekOfYear) (bool, error) {
 	return Default().DateFormatStyleSymbolYearForWeekOfYear().Equal(lhs, rhs)
 }
@@ -300,7 +302,7 @@ var planDateFormatStyleSymbolYearForWeekOfYearTypePadded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - length — The length of the string to display a calendar year.
+//   - length: The length of the string to display a calendar year.
 //
 // # Return value
 //
@@ -326,7 +328,7 @@ func (t DateFormatStyleSymbolYearForWeekOfYearType) Padded(length int) (*DateFor
 //
 // # Swift parameters
 //
-// - length — The length of the string to display a calendar year.
+//   - length: The length of the string to display a calendar year.
 //
 // # Return value
 //

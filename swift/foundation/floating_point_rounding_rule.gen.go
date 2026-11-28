@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FloatingPointRoundingRuleType provides static members and constructors for Swift Swift.FloatingPointRoundingRule.
+// FloatingPointRoundingRuleType exposes static Swift Swift.FloatingPointRoundingRule members on a specific [Library].
 type FloatingPointRoundingRuleType struct {
 	lib *Library
 }

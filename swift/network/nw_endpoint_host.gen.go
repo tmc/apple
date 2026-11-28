@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWEndpointHostType provides static members and constructors for Swift Network.NWEndpoint.Host.
+// NWEndpointHostType exposes static Swift Network.NWEndpoint.Host members on a specific [Library].
 type NWEndpointHostType struct {
 	lib *Library
 }
@@ -49,17 +49,17 @@ func (t NWEndpointHostType) AdoptSwiftValue(owned *swiftgo.Value) (*NWEndpointHo
 //
 // # Creating Hosts
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Accessing Host Types
 //
-// - NWEndpoint.Host.name(_:_:)
-// - NWEndpoint.Host.ipv4(_:)
-// - NWEndpoint.Host.ipv6(_:)
+//   - NWEndpoint.Host.name(_:_:)
+//   - NWEndpoint.Host.ipv4(_:)
+//   - NWEndpoint.Host.ipv6(_:)
 //
 // # Requiring Interfaces
 //
-// - interface
+//   - interface
 //
 // Introduced in macOS 10.14.
 //
@@ -409,7 +409,6 @@ func (t NWEndpointHostType) swiftgenCallNewStringLiteral(stringLiteral string) (
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -467,7 +466,6 @@ func (t NWEndpointHostType) swiftgenCallNew(stringArg string) (*NWEndpointHost, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -584,6 +582,8 @@ func (t NWEndpointHostType) Equal(lhs *NWEndpointHost, rhs *NWEndpointHost) (boo
 }
 
 // NWEndpointHostEqual calls Swift NWEndpoint.Host.==(a:b:).
+//
+// Prefer [NWEndpointHost.Equal] when comparing an existing value.
 func NWEndpointHostEqual(lhs *NWEndpointHost, rhs *NWEndpointHost) (bool, error) {
 	return Default().NWEndpointHost().Equal(lhs, rhs)
 }

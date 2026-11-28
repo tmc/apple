@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionDataTransferReportType provides static members and constructors for Swift Network.NWConnection.DataTransferReport.
+// NWConnectionDataTransferReportType exposes static Swift Network.NWConnection.DataTransferReport members on a specific [Library].
 type NWConnectionDataTransferReportType struct {
 	lib *Library
 }
@@ -47,13 +47,13 @@ func (t NWConnectionDataTransferReportType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Examining Data Transfer
 //
-// - aggregatePathReport
-// - pathReports
-// - NWConnection.DataTransferReport.PathReport
+//   - aggregatePathReport
+//   - pathReports
+//   - NWConnection.DataTransferReport.PathReport
 //
 // # Summarizing Reports
 //
-// - duration
+//   - duration
 //
 // Introduced in macOS 10.15.
 //

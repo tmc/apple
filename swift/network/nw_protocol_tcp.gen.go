@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolTCPType provides static members and constructors for Swift Network.NWProtocolTCP.
+// NWProtocolTCPType exposes static Swift Network.NWProtocolTCP members on a specific [Library].
 type NWProtocolTCPType struct {
 	lib *Library
 }
@@ -47,12 +47,12 @@ func (t NWProtocolTCPType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocolTCP
 //
 // # Creating TCP Connections
 //
-// - NWProtocolTCP.Options
-// - definition
+//   - NWProtocolTCP.Options
+//   - definition
 //
 // # Inspecting TCP State
 //
-// - NWProtocolTCP.Metadata
+//   - NWProtocolTCP.Metadata
 //
 // Introduced in macOS 10.14.
 //

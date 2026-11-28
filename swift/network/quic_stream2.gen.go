@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICStream2Type provides static members and constructors for Swift Network.QUIC.Stream.
+// QUICStream2Type exposes static Swift Network.QUIC.Stream members on a specific [Library].
 type QUICStream2Type struct {
 	lib *Library
 }
@@ -69,11 +69,11 @@ func (t QUICStream2Type) SwiftType(typeArgs ...swiftruntime.Type) (swiftruntime.
 //
 // # Instance Properties
 //
-// - directionality
-// - initiator
-// - parent
-// - streamApplicationErrorCode
-// - streamID
+//   - directionality
+//   - initiator
+//   - parent
+//   - streamApplicationErrorCode
+//   - streamID
 //
 // Introduced in macOS 26.0.
 //

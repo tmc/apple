@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLKEM768Type provides static members and constructors for Swift CryptoKit.MLKEM768.
+// MLKEM768Type exposes static Swift CryptoKit.MLKEM768 members on a specific [Library].
 type MLKEM768Type struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t MLKEM768Type) AdoptSwiftValue(owned *swiftgo.Value) (*MLKEM768, error) {
 //
 // # Keys
 //
-// - MLKEM768.PrivateKey
-// - MLKEM768.PublicKey
+//   - MLKEM768.PrivateKey
+//   - MLKEM768.PublicKey
 //
 // Introduced in macOS 26.0.
 //

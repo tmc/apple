@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateComponentsType provides static members and constructors for Swift Foundation.DateComponents.
+// DateComponentsType exposes static Swift Foundation.DateComponents members on a specific [Library].
 type DateComponentsType struct {
 	lib *Library
 }
@@ -54,79 +54,79 @@ func (t DateComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*DateComponen
 //
 // # Initializing Date Components
 //
-// - init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)
-// - calendar
-// - timeZone
+//   - init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)
+//   - calendar
+//   - timeZone
 //
 // # Validating a Date
 //
-// - isValidDate
-// - isValidDate(in:)
-// - date
+//   - isValidDate
+//   - isValidDate(in:)
+//   - date
 //
 // # Accessing Months and Years
 //
-// - era
-// - year
-// - yearForWeekOfYear
-// - quarter
-// - month
-// - isLeapMonth
+//   - era
+//   - year
+//   - yearForWeekOfYear
+//   - quarter
+//   - month
+//   - isLeapMonth
 //
 // # Accessing Weeks and Days
 //
-// - weekOfMonth
-// - weekOfYear
-// - weekday
-// - weekdayOrdinal
-// - day
+//   - weekOfMonth
+//   - weekOfYear
+//   - weekday
+//   - weekdayOrdinal
+//   - day
 //
 // # Accessing Hours and Seconds
 //
-// - hour
-// - minute
-// - second
-// - nanosecond
+//   - hour
+//   - minute
+//   - second
+//   - nanosecond
 //
 // # Accessing Calendar Components
 //
-// - value(for:)
-// - setValue(_:for:)
-// - Calendar.Component
+//   - value(for:)
+//   - setValue(_:for:)
+//   - Calendar.Component
 //
 // # Using Reference Types
 //
-// - NSDateComponents
+//   - NSDateComponents
 //
 // # Structures
 //
-// - DateComponents.HTTPFormatStyle
-// - DateComponents.ISO8601FormatStyle
+//   - DateComponents.HTTPFormatStyle
+//   - DateComponents.ISO8601FormatStyle
 //
 // # Initializers
 //
-// - init(_:strategy:)
-// - init(_:strategy:)
-// - init(subscriptionPeriod:)
+//   - init(_:strategy:)
+//   - init(_:strategy:)
+//   - init(subscriptionPeriod:)
 //
 // # Instance Properties
 //
-// - dayOfYear
-// - isRepeatedDay
+//   - dayOfYear
+//   - isRepeatedDay
 //
 // # Instance Methods
 //
-// - formatted(_:)
+//   - formatted(_:)
 //
 // # Type Aliases
 //
-// - DateComponents.Specification
-// - DateComponents.UnwrappedType
-// - DateComponents.ValueType
+//   - DateComponents.Specification
+//   - DateComponents.UnwrappedType
+//   - DateComponents.ValueType
 //
 // # Type Properties
 //
-// - defaultResolverSpecification
+//   - defaultResolverSpecification
 //
 // Introduced in macOS 10.9.
 //
@@ -335,7 +335,6 @@ func (t DateComponentsType) swiftgenCallNewCalendarTimeZoneEraYearMonthDayHourMi
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -354,13 +353,6 @@ func (t DateComponentsType) swiftgenCallNewCalendarTimeZoneEraYearMonthDayHourMi
 // See https://developer.apple.com/documentation/foundation/datecomponents/init%28calendar:timezone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayordinal:quarter:weekofmonth:weekofyear:yearforweekofyear:%29 for the Swift documentation.
 func NewDateComponentsCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYearYearForWeekOfYear(calendar *Calendar, timeZone *TimeZone, era *int, year *int, month *int, day *int, hour *int, minute *int, second *int, nanosecond *int, weekday *int, weekdayOrdinal *int, quarter *int, weekOfMonth *int, weekOfYear *int, yearForWeekOfYear *int) *DateComponents {
 	return Default().DateComponents().NewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYearYearForWeekOfYear(calendar, timeZone, era, year, month, day, hour, minute, second, nanosecond, weekday, weekdayOrdinal, quarter, weekOfMonth, weekOfYear, yearForWeekOfYear)
-}
-
-// DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:) with defaults
-var planDateComponentsTypeNew = swiftcall.Plan{
-	Symbol: "$s10Foundation14DateComponentsV8calendar8timeZone3era4year5month3day4hour6minute6second10nanosecond7weekday0O7Ordinal7quarter11weekOfMonth0rS4Year0h7ForWeeksU0AcA8CalendarVSg_AA04TimeF0VSgSiSgA13ZtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 0, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 2, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 4, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 6, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 8, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 10, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 12, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 14, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 16, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 18, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 20, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // New calls Swift DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:) with defaults.
@@ -391,7 +383,7 @@ func (t DateComponentsType) swiftgenCallNew() (*DateComponents, error) {
 	var _swiftDefault13 *int = nil
 	var _swiftDefault14 *int = nil
 	var _swiftDefault15 *int = nil
-	bp, err := t.lib.bind(planDateComponentsTypeNew)
+	bp, err := t.lib.bind(planDateComponentsTypeNewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYearYearForWeekOfYear)
 	if err != nil {
 		return nil, err
 	}
@@ -522,7 +514,6 @@ func (t DateComponentsType) swiftgenCallNew() (*DateComponents, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -543,13 +534,6 @@ func NewDateComponents() *DateComponents {
 	return Default().DateComponents().New()
 }
 
-// DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:) with trailing default
-var planDateComponentsTypeNewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYear = swiftcall.Plan{
-	Symbol: "$s10Foundation14DateComponentsV8calendar8timeZone3era4year5month3day4hour6minute6second10nanosecond7weekday0O7Ordinal7quarter11weekOfMonth0rS4Year0h7ForWeeksU0AcA8CalendarVSg_AA04TimeF0VSgSiSgA13ZtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 0, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 2, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 4, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 6, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 8, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 10, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 12, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 14, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 16, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 18, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 20, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYear calls Swift DateComponents.init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:) with trailing default.
 //
 // Initializes a date components value, optionally specifying values for its fields.
@@ -565,7 +549,7 @@ func (t DateComponentsType) NewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNa
 
 func (t DateComponentsType) swiftgenCallNewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYear(calendar *Calendar, timeZone *TimeZone, era *int, year *int, month *int, day *int, hour *int, minute *int, second *int, nanosecond *int, weekday *int, weekdayOrdinal *int, quarter *int, weekOfMonth *int, weekOfYear *int) (*DateComponents, error) {
 	var _swiftDefault15 *int = nil
-	bp, err := t.lib.bind(planDateComponentsTypeNewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYear)
+	bp, err := t.lib.bind(planDateComponentsTypeNewCalendarTimeZoneEraYearMonthDayHourMinuteSecondNanosecondWeekdayWeekdayOrdinalQuarterWeekOfMonthWeekOfYearYearForWeekOfYear)
 	if err != nil {
 		return nil, err
 	}
@@ -710,7 +694,6 @@ func (t DateComponentsType) swiftgenCallNewCalendarTimeZoneEraYearMonthDayHourMi
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -781,7 +764,6 @@ func (v *DateComponents) SetCalendar(newValue *Calendar) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -876,7 +858,6 @@ func (v *DateComponents) SetTimeZone(newValue *TimeZone) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -2357,6 +2338,8 @@ func (t DateComponentsType) Equal(lhs *DateComponents, rhs *DateComponents) (boo
 }
 
 // DateComponentsEqual calls Swift DateComponents.==(lhs:rhs:).
+//
+// Prefer [DateComponents.Equal] when comparing an existing value.
 func DateComponentsEqual(lhs *DateComponents, rhs *DateComponents) (bool, error) {
 	return Default().DateComponents().Equal(lhs, rhs)
 }

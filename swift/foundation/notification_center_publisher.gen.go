@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationCenterPublisherType provides static members and constructors for Swift Foundation.NotificationCenter.Publisher.
+// NotificationCenterPublisherType exposes static Swift Foundation.NotificationCenter.Publisher members on a specific [Library].
 type NotificationCenterPublisherType struct {
 	lib *Library
 }
@@ -46,13 +46,13 @@ func (t NotificationCenterPublisherType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Creating a Notification Publisher
 //
-// - init(center:name:object:)
+//   - init(center:name:object:)
 //
 // # Inspecting Notification Center Properties
 //
-// - center
-// - name
-// - object
+//   - center
+//   - name
+//   - object
 //
 // Introduced in macOS 10.15.
 //
@@ -163,6 +163,8 @@ func (t NotificationCenterPublisherType) Equal(lhs *NotificationCenterPublisher,
 }
 
 // NotificationCenterPublisherEqual calls Swift NotificationCenter.Publisher.==(lhs:rhs:).
+//
+// Prefer [NotificationCenterPublisher.Equal] when comparing an existing value.
 func NotificationCenterPublisherEqual(lhs *NotificationCenterPublisher, rhs *NotificationCenterPublisher) (bool, error) {
 	return Default().NotificationCenterPublisher().Equal(lhs, rhs)
 }

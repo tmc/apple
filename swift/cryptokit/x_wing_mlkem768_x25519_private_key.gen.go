@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// XWingMLKEM768X25519PrivateKeyType provides static members and constructors for Swift CryptoKit.XWingMLKEM768X25519.PrivateKey.
+// XWingMLKEM768X25519PrivateKeyType exposes static Swift CryptoKit.XWingMLKEM768X25519.PrivateKey members on a specific [Library].
 type XWingMLKEM768X25519PrivateKeyType struct {
 	lib *Library
 }
@@ -339,7 +339,6 @@ func (t XWingMLKEM768X25519PrivateKeyType) NewSeedRepresentation[D DataProtocol]
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -410,7 +409,6 @@ func (t XWingMLKEM768X25519PrivateKeyType) NewIntegrityCheckedRepresentation[D D
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

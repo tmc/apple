@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSFileSecurityType provides static members and constructors for Swift Foundation.NSFileSecurity.
+// NSFileSecurityType exposes static Swift Foundation.NSFileSecurity members on a specific [Library].
 type NSFileSecurityType struct {
 	lib *Library
 }
@@ -45,7 +45,7 @@ func (t NSFileSecurityType) AdoptSwiftValue(owned *swiftgo.Value) (*NSFileSecuri
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.7.
 //

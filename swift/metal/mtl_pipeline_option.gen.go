@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLPipelineOptionType provides static members and constructors for Swift Metal.MTLPipelineOption.
+// MTLPipelineOptionType exposes static Swift Metal.MTLPipelineOption members on a specific [Library].
 type MTLPipelineOptionType struct {
 	lib *Library
 }
@@ -43,17 +43,17 @@ func (t MTLPipelineOptionType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLPipeli
 //
 // # Retrieving argument information
 //
-// - bufferTypeInfo
-// - failOnBinaryArchiveMiss
-// - argumentInfo
+//   - bufferTypeInfo
+//   - failOnBinaryArchiveMiss
+//   - argumentInfo
 //
 // # Creating compilation options
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Type properties
 //
-// - bindingInfo
+//   - bindingInfo
 //
 // Introduced in macOS 10.11.
 //

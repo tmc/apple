@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLErrorType provides static members and constructors for Swift Foundation.URLError.
+// URLErrorType exposes static Swift Foundation.URLError members on a specific [Library].
 type URLErrorType struct {
 	lib *Library
 }
@@ -48,70 +48,70 @@ func (t URLErrorType) AdoptSwiftValue(owned *swiftgo.Value) (*URLError, error) {
 //
 // # Error details
 //
-// - failingURL
-// - failureURLPeerTrust
-// - failureURLString
-// - downloadTaskResumeData
-// - backgroundTaskCancelledReason
-// - URLError.BackgroundTaskCancelledReason
-// - networkUnavailableReason
-// - URLError.NetworkUnavailableReason
+//   - failingURL
+//   - failureURLPeerTrust
+//   - failureURLString
+//   - downloadTaskResumeData
+//   - backgroundTaskCancelledReason
+//   - URLError.BackgroundTaskCancelledReason
+//   - networkUnavailableReason
+//   - URLError.NetworkUnavailableReason
 //
 // # Error codes
 //
-// - appTransportSecurityRequiresSecureConnection
-// - backgroundSessionInUseByAnotherProcess
-// - backgroundSessionRequiresSharedContainer
-// - backgroundSessionWasDisconnected
-// - badServerResponse
-// - badURL
-// - callIsActive
-// - cancelled
-// - cannotCloseFile
-// - cannotConnectToHost
-// - cannotCreateFile
-// - cannotDecodeContentData
-// - cannotDecodeRawData
-// - cannotFindHost
-// - cannotLoadFromNetwork
-// - cannotMoveFile
-// - cannotOpenFile
-// - cannotParseResponse
-// - cannotRemoveFile
-// - cannotWriteToFile
-// - clientCertificateRejected
-// - clientCertificateRequired
-// - dataLengthExceedsMaximum
-// - dataNotAllowed
-// - dnsLookupFailed
-// - downloadDecodingFailedMidStream
-// - downloadDecodingFailedToComplete
-// - fileDoesNotExist
-// - fileIsDirectory
-// - httpTooManyRedirects
-// - internationalRoamingOff
-// - networkConnectionLost
-// - noPermissionsToReadFile
-// - notConnectedToInternet
-// - redirectToNonExistentLocation
-// - requestBodyStreamExhausted
-// - resourceUnavailable
-// - serverCertificateHasBadDate
-// - serverCertificateHasUnknownRoot
-// - serverCertificateNotYetValid
-// - serverCertificateUntrusted
-// - secureConnectionFailed
-// - timedOut
-// - unknown
-// - unsupportedURL
-// - userAuthenticationRequired
-// - userCancelledAuthentication
-// - zeroByteResource
-// - URLError.Code
+//   - appTransportSecurityRequiresSecureConnection
+//   - backgroundSessionInUseByAnotherProcess
+//   - backgroundSessionRequiresSharedContainer
+//   - backgroundSessionWasDisconnected
+//   - badServerResponse
+//   - badURL
+//   - callIsActive
+//   - cancelled
+//   - cannotCloseFile
+//   - cannotConnectToHost
+//   - cannotCreateFile
+//   - cannotDecodeContentData
+//   - cannotDecodeRawData
+//   - cannotFindHost
+//   - cannotLoadFromNetwork
+//   - cannotMoveFile
+//   - cannotOpenFile
+//   - cannotParseResponse
+//   - cannotRemoveFile
+//   - cannotWriteToFile
+//   - clientCertificateRejected
+//   - clientCertificateRequired
+//   - dataLengthExceedsMaximum
+//   - dataNotAllowed
+//   - dnsLookupFailed
+//   - downloadDecodingFailedMidStream
+//   - downloadDecodingFailedToComplete
+//   - fileDoesNotExist
+//   - fileIsDirectory
+//   - httpTooManyRedirects
+//   - internationalRoamingOff
+//   - networkConnectionLost
+//   - noPermissionsToReadFile
+//   - notConnectedToInternet
+//   - redirectToNonExistentLocation
+//   - requestBodyStreamExhausted
+//   - resourceUnavailable
+//   - serverCertificateHasBadDate
+//   - serverCertificateHasUnknownRoot
+//   - serverCertificateNotYetValid
+//   - serverCertificateUntrusted
+//   - secureConnectionFailed
+//   - timedOut
+//   - unknown
+//   - unsupportedURL
+//   - userAuthenticationRequired
+//   - userCancelledAuthentication
+//   - zeroByteResource
+//   - URLError.Code
 //
 // # Instance Properties
 //
-// - uploadTaskResumeData
+//   - uploadTaskResumeData
 //
 // Introduced in macOS 10.10.
 //

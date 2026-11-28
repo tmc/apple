@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileHandleDataAvailableMessageType provides static members and constructors for Swift Foundation.FileHandle.DataAvailableMessage.
+// FileHandleDataAvailableMessageType exposes static Swift Foundation.FileHandle.DataAvailableMessage members on a specific [Library].
 type FileHandleDataAvailableMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t FileHandleDataAvailableMessageType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

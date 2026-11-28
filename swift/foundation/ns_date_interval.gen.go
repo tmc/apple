@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDateIntervalType provides static members and constructors for Swift Foundation.NSDateInterval.
+// NSDateIntervalType exposes static Swift Foundation.NSDateInterval members on a specific [Library].
 type NSDateIntervalType struct {
 	lib *Library
 }
@@ -53,35 +53,35 @@ func (t NSDateIntervalType) AdoptSwiftValue(owned *swiftgo.Value) (*NSDateInterv
 //
 // # Creating Date Intervals
 //
-// - init()
-// - init(start:duration:)
-// - init(start:end:)
-// - init(coder:)
+//   - init()
+//   - init(start:duration:)
+//   - init(start:end:)
+//   - init(coder:)
 //
 // # Accessing Start Date, End Date, and Duration
 //
-// - startDate
-// - endDate
-// - duration
+//   - startDate
+//   - endDate
+//   - duration
 //
 // # Comparing Date Intervals
 //
-// - compare(_:)
-// - isEqual(to:)
+//   - compare(_:)
+//   - isEqual(to:)
 //
 // # Determining Intersections
 //
-// - intersects(_:)
-// - intersection(with:)
+//   - intersects(_:)
+//   - intersection(with:)
 //
 // # Determining Whether a Date Occurs Within a Date Interval
 //
-// - contains(_:)
+//   - contains(_:)
 //
 // # Initializers
 //
-// - init(startDate:duration:)
-// - init(startDate:endDate:)
+//   - init(startDate:duration:)
+//   - init(startDate:endDate:)
 //
 // Introduced in macOS 10.12.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringMarkdownSourcePositionType provides static members and constructors for Swift Foundation.AttributedString.MarkdownSourcePosition.
+// AttributedStringMarkdownSourcePositionType exposes static Swift Foundation.AttributedString.MarkdownSourcePosition members on a specific [Library].
 type AttributedStringMarkdownSourcePositionType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t AttributedStringMarkdownSourcePositionType) AdoptSwiftValue(owned *swift
 //
 // # Creating a Markdown Source Position
 //
-// - init(startLine:startColumn:endLine:endColumn:)
+//   - init(startLine:startColumn:endLine:endColumn:)
 //
 // # Inspecting Markdown Source Position Properties
 //
-// - startLine
-// - startColumn
-// - endLine
-// - endColumn
+//   - startLine
+//   - startColumn
+//   - endLine
+//   - endColumn
 //
 // Introduced in macOS 13.0.
 //
@@ -203,10 +203,10 @@ var planAttributedStringMarkdownSourcePositionTypeNewStartLineStartColumnEndLine
 //
 // # Swift parameters
 //
-// - startLine — The line where the text begins in the Markdown source.
-// - startColumn — The column where the text begins in the Markdown source.
-// - endLine — The line where the text ends in the Markdown source.
-// - endColumn — The column where the text ends in the Markdown source.
+//   - startLine: The line where the text begins in the Markdown source.
+//   - startColumn: The column where the text begins in the Markdown source.
+//   - endLine: The line where the text ends in the Markdown source.
+//   - endColumn: The column where the text ends in the Markdown source.
 //
 // Introduced in macOS 13.0.
 //
@@ -229,10 +229,10 @@ func (t AttributedStringMarkdownSourcePositionType) NewStartLineStartColumnEndLi
 //
 // # Swift parameters
 //
-// - startLine — The line where the text begins in the Markdown source.
-// - startColumn — The column where the text begins in the Markdown source.
-// - endLine — The line where the text ends in the Markdown source.
-// - endColumn — The column where the text ends in the Markdown source.
+//   - startLine: The line where the text begins in the Markdown source.
+//   - startColumn: The column where the text begins in the Markdown source.
+//   - endLine: The line where the text ends in the Markdown source.
+//   - endColumn: The column where the text ends in the Markdown source.
 //
 // Introduced in macOS 13.0.
 //
@@ -284,6 +284,8 @@ func (t AttributedStringMarkdownSourcePositionType) Equal(lhs *AttributedStringM
 }
 
 // AttributedStringMarkdownSourcePositionEqual calls Swift AttributedString.MarkdownSourcePosition.==(a:b:).
+//
+// Prefer [AttributedStringMarkdownSourcePosition.Equal] when comparing an existing value.
 func AttributedStringMarkdownSourcePositionEqual(lhs *AttributedStringMarkdownSourcePosition, rhs *AttributedStringMarkdownSourcePosition) (bool, error) {
 	return Default().AttributedStringMarkdownSourcePosition().Equal(lhs, rhs)
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLDataTypeType provides static members and constructors for Swift Metal.MTLDataType.
+// MTLDataTypeType exposes static Swift Metal.MTLDataType members on a specific [Library].
 type MTLDataTypeType struct {
 	lib *Library
 }
@@ -43,13 +43,13 @@ func (t MTLDataTypeType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLDataType, er
 //
 // Metal reports or accepts this type in several reflection and configuration contexts, such as:
 //
-// - The type property of MTLFunctionConstant
+//   - The type property of MTLFunctionConstant
 //
-// - The attributeType property of MTLAttribute
+//   - The attributeType property of MTLAttribute
 //
-// - The attributeType property of MTLVertexAttribute
+//   - The attributeType property of MTLVertexAttribute
 //
-// - The setConstantValue(_:type:withName:) method of MTLFunctionConstantValues
+//   - The setConstantValue(_:type:withName:) method of MTLFunctionConstantValues
 //
 // Color types with Snorm in the name are normalized signed integer types. For these types, values in the range [-1.0, 1.0] map to [MIN_INT, MAX_INT], where MIN_INT is the most negative integer and MAX_INT is the most positive integer for the number of bits in the storage size. Positive values and zero distribute uniformly in the range [0.0, 1.0], and negative integer values greater than (MIN_INT + 1) distribute uniformly in the range (-1.0, 0.0).
 //
@@ -61,158 +61,158 @@ func (t MTLDataTypeType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLDataType, er
 //
 // # 64-bit integer types
 //
-// - MTLDataType.long
-// - MTLDataType.long2
-// - MTLDataType.long3
-// - MTLDataType.long4
-// - MTLDataType.ulong
-// - MTLDataType.ulong2
-// - MTLDataType.ulong3
-// - MTLDataType.ulong4
+//   - MTLDataType.long
+//   - MTLDataType.long2
+//   - MTLDataType.long3
+//   - MTLDataType.long4
+//   - MTLDataType.ulong
+//   - MTLDataType.ulong2
+//   - MTLDataType.ulong3
+//   - MTLDataType.ulong4
 //
 // # 64-bit color integer types
 //
-// - MTLDataType.rgba16Snorm
-// - MTLDataType.rgba16Unorm
+//   - MTLDataType.rgba16Snorm
+//   - MTLDataType.rgba16Unorm
 //
 // # 32-bit floating-point types
 //
-// - MTLDataType.float
-// - MTLDataType.float2
-// - MTLDataType.float3
-// - MTLDataType.float4
+//   - MTLDataType.float
+//   - MTLDataType.float2
+//   - MTLDataType.float3
+//   - MTLDataType.float4
 //
 // # 32-bit floating-point matrix types
 //
-// - MTLDataType.float2x2
-// - MTLDataType.float2x3
-// - MTLDataType.float2x4
-// - MTLDataType.float3x2
-// - MTLDataType.float3x3
-// - MTLDataType.float3x4
-// - MTLDataType.float4x2
-// - MTLDataType.float4x3
-// - MTLDataType.float4x4
+//   - MTLDataType.float2x2
+//   - MTLDataType.float2x3
+//   - MTLDataType.float2x4
+//   - MTLDataType.float3x2
+//   - MTLDataType.float3x3
+//   - MTLDataType.float3x4
+//   - MTLDataType.float4x2
+//   - MTLDataType.float4x3
+//   - MTLDataType.float4x4
 //
 // # 32-bit color floating-point types
 //
-// - MTLDataType.rgb9e5Float
-// - MTLDataType.rg11b10Float
+//   - MTLDataType.rgb9e5Float
+//   - MTLDataType.rg11b10Float
 //
 // # 32-bit color integer types
 //
-// - MTLDataType.rgba8Snorm
-// - MTLDataType.rgba8Unorm
-// - MTLDataType.rgba8Unorm_srgb
-// - MTLDataType.rg16Snorm
-// - MTLDataType.rg16Unorm
-// - MTLDataType.rgb10a2Unorm
+//   - MTLDataType.rgba8Snorm
+//   - MTLDataType.rgba8Unorm
+//   - MTLDataType.rgba8Unorm_srgb
+//   - MTLDataType.rg16Snorm
+//   - MTLDataType.rg16Unorm
+//   - MTLDataType.rgb10a2Unorm
 //
 // # 32-bit integer types
 //
-// - MTLDataType.int
-// - MTLDataType.int2
-// - MTLDataType.int3
-// - MTLDataType.int4
-// - MTLDataType.uint
-// - MTLDataType.uint2
-// - MTLDataType.uint3
-// - MTLDataType.uint4
+//   - MTLDataType.int
+//   - MTLDataType.int2
+//   - MTLDataType.int3
+//   - MTLDataType.int4
+//   - MTLDataType.uint
+//   - MTLDataType.uint2
+//   - MTLDataType.uint3
+//   - MTLDataType.uint4
 //
 // # 16-bit floating-point types
 //
-// - MTLDataType.half
-// - MTLDataType.half2
-// - MTLDataType.half3
-// - MTLDataType.half4
+//   - MTLDataType.half
+//   - MTLDataType.half2
+//   - MTLDataType.half3
+//   - MTLDataType.half4
 //
 // # 16-bit floating-point matrix types
 //
-// - MTLDataType.half2x2
-// - MTLDataType.half2x3
-// - MTLDataType.half2x4
-// - MTLDataType.half3x2
-// - MTLDataType.half3x3
-// - MTLDataType.half3x4
-// - MTLDataType.half4x2
-// - MTLDataType.half4x3
-// - MTLDataType.half4x4
+//   - MTLDataType.half2x2
+//   - MTLDataType.half2x3
+//   - MTLDataType.half2x4
+//   - MTLDataType.half3x2
+//   - MTLDataType.half3x3
+//   - MTLDataType.half3x4
+//   - MTLDataType.half4x2
+//   - MTLDataType.half4x3
+//   - MTLDataType.half4x4
 //
 // # 16-bit brain floating-point types
 //
-// - MTLDataType.bfloat
-// - MTLDataType.bfloat2
-// - MTLDataType.bfloat3
-// - MTLDataType.bfloat4
+//   - MTLDataType.bfloat
+//   - MTLDataType.bfloat2
+//   - MTLDataType.bfloat3
+//   - MTLDataType.bfloat4
 //
 // # 16-bit integer types
 //
-// - MTLDataType.short
-// - MTLDataType.short2
-// - MTLDataType.short3
-// - MTLDataType.short4
-// - MTLDataType.ushort
-// - MTLDataType.ushort2
-// - MTLDataType.ushort3
-// - MTLDataType.ushort4
+//   - MTLDataType.short
+//   - MTLDataType.short2
+//   - MTLDataType.short3
+//   - MTLDataType.short4
+//   - MTLDataType.ushort
+//   - MTLDataType.ushort2
+//   - MTLDataType.ushort3
+//   - MTLDataType.ushort4
 //
 // # 16-bit color integer types
 //
-// - MTLDataType.rg8Snorm
-// - MTLDataType.rg8Unorm
-// - MTLDataType.r16Snorm
-// - MTLDataType.r16Unorm
+//   - MTLDataType.rg8Snorm
+//   - MTLDataType.rg8Unorm
+//   - MTLDataType.r16Snorm
+//   - MTLDataType.r16Unorm
 //
 // # 8-bit integer types
 //
-// - MTLDataType.char
-// - MTLDataType.char2
-// - MTLDataType.char3
-// - MTLDataType.char4
-// - MTLDataType.uchar
-// - MTLDataType.uchar2
-// - MTLDataType.uchar3
-// - MTLDataType.uchar4
+//   - MTLDataType.char
+//   - MTLDataType.char2
+//   - MTLDataType.char3
+//   - MTLDataType.char4
+//   - MTLDataType.uchar
+//   - MTLDataType.uchar2
+//   - MTLDataType.uchar3
+//   - MTLDataType.uchar4
 //
 // # 8-bit color integer types
 //
-// - MTLDataType.r8Snorm
-// - MTLDataType.r8Unorm
+//   - MTLDataType.r8Snorm
+//   - MTLDataType.r8Unorm
 //
 // # Boolean types
 //
-// - MTLDataType.bool
-// - MTLDataType.bool2
-// - MTLDataType.bool3
-// - MTLDataType.bool4
+//   - MTLDataType.bool
+//   - MTLDataType.bool2
+//   - MTLDataType.bool3
+//   - MTLDataType.bool4
 //
 // # Resource types
 //
-// - MTLDataType.tensor
-// - MTLDataType.sampler
-// - MTLDataType.texture
-// - MTLDataType.renderPipeline
-// - MTLDataType.computePipeline
-// - MTLDataType.depthStencilState
-// - MTLDataType.indirectCommandBuffer
-// - MTLDataType.visibleFunctionTable
-// - MTLDataType.intersectionFunctionTable
-// - MTLDataType.primitiveAccelerationStructure
-// - MTLDataType.instanceAccelerationStructure
+//   - MTLDataType.tensor
+//   - MTLDataType.sampler
+//   - MTLDataType.texture
+//   - MTLDataType.renderPipeline
+//   - MTLDataType.computePipeline
+//   - MTLDataType.depthStencilState
+//   - MTLDataType.indirectCommandBuffer
+//   - MTLDataType.visibleFunctionTable
+//   - MTLDataType.intersectionFunctionTable
+//   - MTLDataType.primitiveAccelerationStructure
+//   - MTLDataType.instanceAccelerationStructure
 //
 // # Collection types
 //
-// - MTLDataType.struct
-// - MTLDataType.array
-// - MTLDataType.pointer
+//   - MTLDataType.struct
+//   - MTLDataType.array
+//   - MTLDataType.pointer
 //
 // # Sentinel values
 //
-// - MTLDataType.none
+//   - MTLDataType.none
 //
 // # Swift support
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.11.
 //

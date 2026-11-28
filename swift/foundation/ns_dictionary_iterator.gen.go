@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDictionaryIteratorType provides static members and constructors for Swift Foundation.NSDictionary.Iterator.
+// NSDictionaryIteratorType exposes static Swift Foundation.NSDictionary.Iterator members on a specific [Library].
 type NSDictionaryIteratorType struct {
 	lib *Library
 }

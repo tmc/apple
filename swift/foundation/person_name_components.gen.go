@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// PersonNameComponentsType provides static members and constructors for Swift Foundation.PersonNameComponents.
+// PersonNameComponentsType exposes static Swift Foundation.PersonNameComponents members on a specific [Library].
 type PersonNameComponentsType struct {
 	lib *Library
 }
@@ -49,38 +49,38 @@ func (t PersonNameComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*Person
 //
 // # Creating Person Name Components
 //
-// - init()
+//   - init()
 //
 // # Accessing Person Name Components
 //
-// - namePrefix
-// - givenName
-// - middleName
-// - familyName
-// - nameSuffix
-// - nickname
-// - phoneticRepresentation
+//   - namePrefix
+//   - givenName
+//   - middleName
+//   - familyName
+//   - nameSuffix
+//   - nickname
+//   - phoneticRepresentation
 //
 // # Formatting Person Name Components
 //
-// - formatted()
-// - formatted(_:)
-// - PersonNameComponents.FormatStyle
+//   - formatted()
+//   - formatted(_:)
+//   - PersonNameComponents.FormatStyle
 //
 // # Using Reference Types
 //
-// - NSPersonNameComponents
+//   - NSPersonNameComponents
 //
 // # Structures
 //
-// - PersonNameComponents.AttributedStyle
-// - PersonNameComponents.ParseStrategy
+//   - PersonNameComponents.AttributedStyle
+//   - PersonNameComponents.ParseStrategy
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:strategy:)
-// - init(namePrefix:givenName:middleName:familyName:nameSuffix:nickname:phoneticRepresentation:)
+//   - init(_:)
+//   - init(_:strategy:)
+//   - init(namePrefix:givenName:middleName:familyName:nameSuffix:nickname:phoneticRepresentation:)
 //
 // Introduced in macOS 10.11.
 //
@@ -290,7 +290,6 @@ func (t PersonNameComponentsType) swiftgenCallNewNamePrefixGivenNameMiddleNameFa
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -309,13 +308,6 @@ func NewPersonNameComponentsNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNic
 	return Default().PersonNameComponents().NewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNicknamePhoneticRepresentation(namePrefix, givenName, middleName, familyName, nameSuffix, nickname, phoneticRepresentation)
 }
 
-// PersonNameComponents.init(namePrefix:givenName:middleName:familyName:nameSuffix:nickname:phoneticRepresentation:) with trailing default
-var planPersonNameComponentsTypeNewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNickname = swiftcall.Plan{
-	Symbol: "$s10Foundation20PersonNameComponentsV10namePrefix05givenC006middleC006familyC00E6Suffix8nickname22phoneticRepresentationACSSSg_A5kCSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 0, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 2, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: -1, Stack: 4, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNickname calls Swift PersonNameComponents.init(namePrefix:givenName:middleName:familyName:nameSuffix:nickname:phoneticRepresentation:) with trailing default.
 //
 // Introduced in macOS 12.0.
@@ -328,7 +320,7 @@ func (t PersonNameComponentsType) NewNamePrefixGivenNameMiddleNameFamilyNameName
 }
 
 func (t PersonNameComponentsType) swiftgenCallNewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNickname(namePrefix *string, givenName *string, middleName *string, familyName *string, nameSuffix *string, nickname *string) (*PersonNameComponents, error) {
-	bp, err := t.lib.bind(planPersonNameComponentsTypeNewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNickname)
+	bp, err := t.lib.bind(planPersonNameComponentsTypeNewNamePrefixGivenNameMiddleNameFamilyNameNameSuffixNicknamePhoneticRepresentation)
 	if err != nil {
 		return nil, err
 	}
@@ -436,7 +428,6 @@ func (t PersonNameComponentsType) swiftgenCallNewNamePrefixGivenNameMiddleNameFa
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -494,7 +485,6 @@ func (v *PersonNameComponents) SetNamePrefix(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -567,7 +557,6 @@ func (v *PersonNameComponents) SetGivenName(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -638,7 +627,6 @@ func (v *PersonNameComponents) SetMiddleName(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -711,7 +699,6 @@ func (v *PersonNameComponents) SetFamilyName(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -783,7 +770,6 @@ func (v *PersonNameComponents) SetNameSuffix(newValue *string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -854,7 +840,6 @@ func (v *PersonNameComponents) SetNickname(newValue *string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -935,7 +920,6 @@ func (v *PersonNameComponents) SetPhoneticRepresentation(newValue *PersonNameCom
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -1075,6 +1059,8 @@ func (t PersonNameComponentsType) Equal(lhs *PersonNameComponents, rhs *PersonNa
 }
 
 // PersonNameComponentsEqual calls Swift PersonNameComponents.==(lhs:rhs:).
+//
+// Prefer [PersonNameComponents.Equal] when comparing an existing value.
 func PersonNameComponentsEqual(lhs *PersonNameComponents, rhs *PersonNameComponents) (bool, error) {
 	return Default().PersonNameComponents().Equal(lhs, rhs)
 }
@@ -1242,23 +1228,27 @@ var planPersonNameComponentsTypeNewString = swiftcall.Plan{
 //
 // Here are some general rules that describe the name component parsing behavior:
 //
-// - Names in Latin script have components delimited by whitespace.
+//   - Names in Latin script have components delimited by whitespace.
 //
-// - The format style parses names with a single delimited component into their most likely name component.
+//   - The format style parses names with a single delimited component into their most likely name component.
 //
-// - Names in Latin script with more than two delimited components may include middle components in the givenName, middleName, or familyName name components.
+//   - Names in Latin script with more than two delimited components may include middle components in the givenName, middleName, or familyName name components.
 //
-// - The format style may parse names in inverted Latin script into components in a different order than they appear. Inverted names in CJK script won’t typically produce the correct results.
+//   - The format style may parse names in inverted Latin script into components in a different order than they appear. Inverted names in CJK script won’t typically produce the correct results.
 //
-// - Names in Latin script may use a comma to indicate name inversion.
+//   - Names in Latin script may use a comma to indicate name inversion.
 //
-// - Names in Latin script have capitalization preserved between string representation and parsed components.
+//   - Names in Latin script have capitalization preserved between string representation and parsed components.
 //
-// - The format style ignores text between parentheses or brackets, as well as extraneous characters in names.
+//   - The format style ignores text between parentheses or brackets, as well as extraneous characters in names.
 //
 // # Swift parameters
 //
-// - value — A string to parse into name components.
+//   - value: A string to parse into name components.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //
@@ -1287,7 +1277,6 @@ func (t PersonNameComponentsType) NewString(value string) (*PersonNameComponents
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1307,23 +1296,27 @@ func (t PersonNameComponentsType) NewString(value string) (*PersonNameComponents
 //
 // Here are some general rules that describe the name component parsing behavior:
 //
-// - Names in Latin script have components delimited by whitespace.
+//   - Names in Latin script have components delimited by whitespace.
 //
-// - The format style parses names with a single delimited component into their most likely name component.
+//   - The format style parses names with a single delimited component into their most likely name component.
 //
-// - Names in Latin script with more than two delimited components may include middle components in the givenName, middleName, or familyName name components.
+//   - Names in Latin script with more than two delimited components may include middle components in the givenName, middleName, or familyName name components.
 //
-// - The format style may parse names in inverted Latin script into components in a different order than they appear. Inverted names in CJK script won’t typically produce the correct results.
+//   - The format style may parse names in inverted Latin script into components in a different order than they appear. Inverted names in CJK script won’t typically produce the correct results.
 //
-// - Names in Latin script may use a comma to indicate name inversion.
+//   - Names in Latin script may use a comma to indicate name inversion.
 //
-// - Names in Latin script have capitalization preserved between string representation and parsed components.
+//   - Names in Latin script have capitalization preserved between string representation and parsed components.
 //
-// - The format style ignores text between parentheses or brackets, as well as extraneous characters in names.
+//   - The format style ignores text between parentheses or brackets, as well as extraneous characters in names.
 //
 // # Swift parameters
 //
-// - value — A string to parse into name components.
+//   - value: A string to parse into name components.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //

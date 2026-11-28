@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptStructuredSegmentType provides static members and constructors for Swift FoundationModels.Transcript.StructuredSegment.
+// TranscriptStructuredSegmentType exposes static Swift FoundationModels.Transcript.StructuredSegment members on a specific [Library].
 type TranscriptStructuredSegmentType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t TranscriptStructuredSegmentType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Creating a structured segment
 //
-// - init(id:source:content:)
-// - init(id:schemaName:content:)
+//   - init(id:source:content:)
+//   - init(id:schemaName:content:)
 //
 // # Inspecting a structured segment
 //
-// - content
-// - source
-// - schemaName
+//   - content
+//   - source
+//   - schemaName
 //
 // Introduced in macOS 26.0.
 //
@@ -127,7 +127,6 @@ func (v *TranscriptStructuredSegment) SetID(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -185,7 +184,6 @@ func (v *TranscriptStructuredSegment) SetSource(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -308,7 +306,6 @@ func (t TranscriptStructuredSegmentType) swiftgenCallNewIDSourceContent(id strin
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -370,6 +367,8 @@ func (t TranscriptStructuredSegmentType) Equal(lhs *TranscriptStructuredSegment,
 }
 
 // TranscriptStructuredSegmentEqual calls Swift Transcript.StructuredSegment.==(a:b:).
+//
+// Prefer [TranscriptStructuredSegment.Equal] when comparing an existing value.
 func TranscriptStructuredSegmentEqual(lhs *TranscriptStructuredSegment, rhs *TranscriptStructuredSegment) (bool, error) {
 	return Default().TranscriptStructuredSegment().Equal(lhs, rhs)
 }

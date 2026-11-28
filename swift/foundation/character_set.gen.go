@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// CharacterSetType provides static members and constructors for Swift Foundation.CharacterSet.
+// CharacterSetType exposes static Swift Foundation.CharacterSet members on a specific [Library].
 type CharacterSetType struct {
 	lib *Library
 }
@@ -53,101 +53,101 @@ func (t CharacterSetType) AdoptSwiftValue(owned *swiftgo.Value) (*CharacterSet, 
 //
 // # Getting Standard Character Sets
 //
-// - alphanumerics
-// - capitalizedLetters
-// - controlCharacters
-// - decimalDigits
-// - decomposables
-// - illegalCharacters
-// - letters
-// - lowercaseLetters
-// - newlines
-// - nonBaseCharacters
-// - punctuationCharacters
-// - symbols
-// - uppercaseLetters
-// - whitespaces
-// - whitespacesAndNewlines
+//   - alphanumerics
+//   - capitalizedLetters
+//   - controlCharacters
+//   - decimalDigits
+//   - decomposables
+//   - illegalCharacters
+//   - letters
+//   - lowercaseLetters
+//   - newlines
+//   - nonBaseCharacters
+//   - punctuationCharacters
+//   - symbols
+//   - uppercaseLetters
+//   - whitespaces
+//   - whitespacesAndNewlines
 //
 // # Getting Character Sets for URL Encoding
 //
-// - urlFragmentAllowed
-// - urlHostAllowed
-// - urlPasswordAllowed
-// - urlPathAllowed
-// - urlQueryAllowed
-// - urlUserAllowed
+//   - urlFragmentAllowed
+//   - urlHostAllowed
+//   - urlPasswordAllowed
+//   - urlPathAllowed
+//   - urlQueryAllowed
+//   - urlUserAllowed
 //
 // # Creating a Custom Character Set
 //
-// - init()
+//   - init()
 //
 // # Creating and Managing Bitmap Representations
 //
-// - bitmapRepresentation
+//   - bitmapRepresentation
 //
 // # Inverting a Character Set
 //
-// - invert()
-// - inverted
+//   - invert()
+//   - inverted
 //
 // # Combining Character Sets
 //
-// - formIntersection(_:)
-// - formSymmetricDifference(_:)
-// - formUnion(_:)
-// - hasMember(inPlane:)
-// - insert(charactersIn:)
-// - intersection(_:)
-// - invert()
-// - isSuperset(of:)
-// - remove(charactersIn:)
-// - subtracting(_:)
-// - symmetricDifference(_:)
-// - union(_:)
+//   - formIntersection(_:)
+//   - formSymmetricDifference(_:)
+//   - formUnion(_:)
+//   - hasMember(inPlane:)
+//   - insert(charactersIn:)
+//   - intersection(_:)
+//   - invert()
+//   - isSuperset(of:)
+//   - remove(charactersIn:)
+//   - subtracting(_:)
+//   - symmetricDifference(_:)
+//   - union(_:)
 //
 // # Adding Characters
 //
-// - insert(charactersIn:)
+//   - insert(charactersIn:)
 //
 // # Removing Characters
 //
-// - remove(charactersIn:)
-// - subtracting(_:)
+//   - remove(charactersIn:)
+//   - subtracting(_:)
 //
 // # Testing Set Membership
 //
-// - hasMember(inPlane:)
-// - isSuperset(of:)
+//   - hasMember(inPlane:)
+//   - isSuperset(of:)
 //
 // # Comparing Character Sets
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Using Reference Types
 //
-// - NSCharacterSet
-// - NSMutableCharacterSet
+//   - NSCharacterSet
+//   - NSMutableCharacterSet
 //
 // # Initializers
 //
-// - init(bitmapRepresentation:)
-// - init(charactersIn:)
-// - init(charactersIn:)
-// - init(charactersIn:)
-// - init(contentsOfFile:)
+//   - init(bitmapRepresentation:)
+//   - init(charactersIn:)
+//   - init(charactersIn:)
+//   - init(charactersIn:)
+//   - init(contentsOfFile:)
 //
 // # Instance Methods
 //
-// - contains(_:)
-// - insert(_:)
-// - insert(charactersIn:)
-// - insert(charactersIn:)
-// - remove(_:)
-// - remove(charactersIn:)
-// - remove(charactersIn:)
-// - subtract(_:)
-// - update(with:)
+//   - contains(_:)
+//   - insert(_:)
+//   - insert(charactersIn:)
+//   - insert(charactersIn:)
+//   - remove(_:)
+//   - remove(charactersIn:)
+//   - remove(charactersIn:)
+//   - subtract(_:)
+//   - update(with:)
 //
 // Introduced in macOS 10.10.
 //
@@ -236,7 +236,7 @@ var planCharacterSetTypeNewCharactersIn = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — The string content to inspect for characters.
+//   - string: The string content to inspect for characters.
 //
 // Introduced in macOS 10.10.
 //
@@ -277,7 +277,7 @@ func (t CharacterSetType) swiftgenCallNewCharactersIn(stringArg string) (*Charac
 //
 // # Swift parameters
 //
-// - string — The string content to inspect for characters.
+//   - string: The string content to inspect for characters.
 //
 // Introduced in macOS 10.10.
 //
@@ -301,7 +301,7 @@ var planCharacterSetTypeNewBitmapRepresentation = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - data — The bitmap representation.
+//   - data: The bitmap representation.
 //
 // Introduced in macOS 10.10.
 //
@@ -326,7 +326,7 @@ func (t CharacterSetType) NewBitmapRepresentation(data *Data) *CharacterSet {
 //
 // # Swift parameters
 //
-// - data — The bitmap representation.
+//   - data: The bitmap representation.
 //
 // Introduced in macOS 10.10.
 //
@@ -350,7 +350,7 @@ var planCharacterSetTypeNewContentsOfFile = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - file — The file to read.
+//   - file: The file to read.
 //
 // Introduced in macOS 10.10.
 //
@@ -393,7 +393,7 @@ func (t CharacterSetType) NewContentsOfFile(file string) (*CharacterSet, error) 
 //
 // # Swift parameters
 //
-// - file — The file to read.
+//   - file: The file to read.
 //
 // Introduced in macOS 10.10.
 //
@@ -1584,6 +1584,8 @@ func (t CharacterSetType) Equal(lhs *CharacterSet, rhs *CharacterSet) (bool, err
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/characterset/==%28_:_:%29 for the Swift documentation.
+//
+// Prefer [CharacterSet.Equal] when comparing an existing value.
 func CharacterSetEqual(lhs *CharacterSet, rhs *CharacterSet) (bool, error) {
 	return Default().CharacterSet().Equal(lhs, rhs)
 }

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P256SigningECDSASignatureType provides static members and constructors for Swift CryptoKit.P256.Signing.ECDSASignature.
+// P256SigningECDSASignatureType exposes static Swift CryptoKit.P256.Signing.ECDSASignature members on a specific [Library].
 type P256SigningECDSASignatureType struct {
 	lib *Library
 }
@@ -150,7 +150,6 @@ func (t P256SigningECDSASignatureType) NewRawRepresentation[D DataProtocol](rawR
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -213,7 +212,6 @@ func (t P256SigningECDSASignatureType) NewDerRepresentation[D DataProtocol](derR
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

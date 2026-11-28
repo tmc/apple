@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NeverType provides static members and constructors for Swift Swift.Never.
+// NeverType exposes static Swift Swift.Never members on a specific [Library].
 type NeverType struct {
 	lib *Library
 }
@@ -135,7 +135,6 @@ func (t NeverType) New(content *GeneratedContent) (*Never, error) {
 	if retType.Layout().Size != 0 {
 		return nil, fmt.Errorf("empty result type has size %d", retType.Layout().Size)
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(0, 0, args)
 	if err != nil {

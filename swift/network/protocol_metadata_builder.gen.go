@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ProtocolMetadataBuilderType provides static members and constructors for Swift Network.ProtocolMetadataBuilder.
+// ProtocolMetadataBuilderType exposes static Swift Network.ProtocolMetadataBuilder members on a specific [Library].
 type ProtocolMetadataBuilderType struct {
 	lib *Library
 }
@@ -46,7 +46,7 @@ func (t ProtocolMetadataBuilderType) AdoptSwiftValue(owned *swiftgo.Value) (*Pro
 //
 // # Type Methods
 //
-// - buildBlock(_:)
+//   - buildBlock(_:)
 //
 // Introduced in macOS 26.0.
 //

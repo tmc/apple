@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AESKeyWrapType provides static members and constructors for Swift CryptoKit.AES.KeyWrap.
+// AESKeyWrapType exposes static Swift CryptoKit.AES.KeyWrap members on a specific [Library].
 type AESKeyWrapType struct {
 	lib *Library
 }

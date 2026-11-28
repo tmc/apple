@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ProcessInfoThermalStateDidChangeMessageType provides static members and constructors for Swift Foundation.ProcessInfo.ThermalStateDidChangeMessage.
+// ProcessInfoThermalStateDidChangeMessageType exposes static Swift Foundation.ProcessInfo.ThermalStateDidChangeMessage members on a specific [Library].
 type ProcessInfoThermalStateDidChangeMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t ProcessInfoThermalStateDidChangeMessageType) AdoptSwiftValue(owned *swif
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

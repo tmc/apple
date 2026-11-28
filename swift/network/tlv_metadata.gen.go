@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLVMetadataType provides static members and constructors for Swift Network.TLV.Metadata.
+// TLVMetadataType exposes static Swift Network.TLV.Metadata members on a specific [Library].
 type TLVMetadataType struct {
 	lib *Library
 }

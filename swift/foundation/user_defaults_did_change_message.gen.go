@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UserDefaultsDidChangeMessageType provides static members and constructors for Swift Foundation.UserDefaults.DidChangeMessage.
+// UserDefaultsDidChangeMessageType exposes static Swift Foundation.UserDefaults.DidChangeMessage members on a specific [Library].
 type UserDefaultsDidChangeMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t UserDefaultsDidChangeMessageType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

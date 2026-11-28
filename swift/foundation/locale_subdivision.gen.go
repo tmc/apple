@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleSubdivisionType provides static members and constructors for Swift Foundation.Locale.Subdivision.
+// LocaleSubdivisionType exposes static Swift Foundation.Locale.Subdivision members on a specific [Library].
 type LocaleSubdivisionType struct {
 	lib *Library
 }
@@ -49,12 +49,12 @@ func (t LocaleSubdivisionType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleSub
 //
 // # Creating a subdivision
 //
-// - init(_:)
-// - subdivision(for:)
+//   - init(_:)
+//   - subdivision(for:)
 //
 // # Examining subdivision properties
 //
-// - identifier
+//   - identifier
 //
 // Introduced in macOS 13.0.
 //
@@ -135,7 +135,6 @@ func (t LocaleSubdivisionType) swiftgenCallNewStringLiteral(value string) (*Loca
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -184,7 +183,6 @@ func (v *LocaleSubdivision) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -245,7 +243,7 @@ var planLocaleSubdivisionTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The subdivision’s identifier.
+//   - identifier: The subdivision’s identifier.
 //
 // Introduced in macOS 13.0.
 //
@@ -280,7 +278,6 @@ func (t LocaleSubdivisionType) swiftgenCallNew(identifier string) (*LocaleSubdiv
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -296,7 +293,7 @@ func (t LocaleSubdivisionType) swiftgenCallNew(identifier string) (*LocaleSubdiv
 //
 // # Swift parameters
 //
-// - identifier — The subdivision’s identifier.
+//   - identifier: The subdivision’s identifier.
 //
 // Introduced in macOS 13.0.
 //
@@ -320,7 +317,7 @@ var planLocaleSubdivisionTypeSubdivision = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - region — A region to represent as a subdivision.
+//   - region: A region to represent as a subdivision.
 //
 // # Return value
 //
@@ -348,7 +345,7 @@ func (t LocaleSubdivisionType) Subdivision(region *LocaleRegion) (*LocaleSubdivi
 //
 // # Swift parameters
 //
-// - region — A region to represent as a subdivision.
+//   - region: A region to represent as a subdivision.
 //
 // # Return value
 //
@@ -458,6 +455,8 @@ func (t LocaleSubdivisionType) Equal(lhs *LocaleSubdivision, rhs *LocaleSubdivis
 }
 
 // LocaleSubdivisionEqual calls Swift Locale.Subdivision.==(lhs:rhs:).
+//
+// Prefer [LocaleSubdivision.Equal] when comparing an existing value.
 func LocaleSubdivisionEqual(lhs *LocaleSubdivision, rhs *LocaleSubdivision) (bool, error) {
 	return Default().LocaleSubdivision().Equal(lhs, rhs)
 }

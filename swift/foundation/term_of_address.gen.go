@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TermOfAddressType provides static members and constructors for Swift Foundation.TermOfAddress.
+// TermOfAddressType exposes static Swift Foundation.TermOfAddress members on a specific [Library].
 type TermOfAddressType struct {
 	lib *Library
 }
@@ -59,25 +59,25 @@ func (t TermOfAddressType) AdoptSwiftValue(owned *swiftgo.Value) (*TermOfAddress
 //
 // For examples of how to use terms of address, see:
 //
-// - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
+//   - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
 //
-// - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
+//   - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
 //
 // # Using predefined terms of address
 //
-// - feminine
-// - masculine
-// - neutral
+//   - feminine
+//   - masculine
+//   - neutral
 //
 // # Defining your own terms of address
 //
-// - localized(language:pronouns:)
-// - language
-// - pronouns
+//   - localized(language:pronouns:)
+//   - language
+//   - pronouns
 //
 // # Type Properties
 //
-// - currentUser
+//   - currentUser
 //
 // Introduced in macOS 14.0.
 //
@@ -360,8 +360,8 @@ var planTermOfAddressTypeLocalized = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — The language locale to use for the term of address.
-// - pronouns — The pronouns for representing the terms of address.
+//   - language: The language locale to use for the term of address.
+//   - pronouns: The pronouns for representing the terms of address.
 //
 // # Return value
 //
@@ -438,8 +438,8 @@ func (t TermOfAddressType) Localized(language *LocaleLanguage, pronouns []*Morph
 //
 // # Swift parameters
 //
-// - language — The language locale to use for the term of address.
-// - pronouns — The pronouns for representing the terms of address.
+//   - language: The language locale to use for the term of address.
+//   - pronouns: The pronouns for representing the terms of address.
 //
 // # Return value
 //
@@ -495,6 +495,8 @@ func (t TermOfAddressType) Equal(lhs *TermOfAddress, rhs *TermOfAddress) (bool, 
 }
 
 // TermOfAddressEqual calls Swift TermOfAddress.==(lhs:rhs:).
+//
+// Prefer [TermOfAddress.Equal] when comparing an existing value.
 func TermOfAddressEqual(lhs *TermOfAddress, rhs *TermOfAddress) (bool, error) {
 	return Default().TermOfAddress().Equal(lhs, rhs)
 }

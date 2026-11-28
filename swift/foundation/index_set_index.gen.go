@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IndexSetIndexType provides static members and constructors for Swift Foundation.IndexSet.Index.
+// IndexSetIndexType exposes static Swift Foundation.IndexSet.Index members on a specific [Library].
 type IndexSetIndexType struct {
 	lib *Library
 }
@@ -128,6 +128,8 @@ func (t IndexSetIndexType) Equal(lhs *IndexSetIndex, rhs *IndexSetIndex) (bool, 
 }
 
 // IndexSetIndexEqual calls Swift IndexSet.Index.==(lhs:rhs:).
+//
+// Prefer [IndexSetIndex.Equal] when comparing an existing value.
 func IndexSetIndexEqual(lhs *IndexSetIndex, rhs *IndexSetIndex) (bool, error) {
 	return Default().IndexSetIndex().Equal(lhs, rhs)
 }

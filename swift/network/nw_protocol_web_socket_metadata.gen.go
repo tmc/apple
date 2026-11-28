@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolWebSocketMetadataType provides static members and constructors for Swift Network.NWProtocolWebSocket.Metadata.
+// NWProtocolWebSocketMetadataType exposes static Swift Network.NWProtocolWebSocket.Metadata members on a specific [Library].
 type NWProtocolWebSocketMetadataType struct {
 	lib *Library
 }
@@ -48,22 +48,22 @@ func (t NWProtocolWebSocketMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Sending Messages
 //
-// - init(opcode:)
-// - NWProtocolWebSocket.Opcode
-// - setPongHandler(_:handler:)
-// - closeCode
-// - NWProtocolWebSocket.CloseCode
+//   - init(opcode:)
+//   - NWProtocolWebSocket.Opcode
+//   - setPongHandler(_:handler:)
+//   - closeCode
+//   - NWProtocolWebSocket.CloseCode
 //
 // # Receiving Messages
 //
-// - opcode
-// - closeCode
-// - NWProtocolWebSocket.CloseCode
+//   - opcode
+//   - closeCode
+//   - NWProtocolWebSocket.CloseCode
 //
 // # Inspecting Handshake Results
 //
-// - selectedSubprotocol
-// - additionalServerHeaders
+//   - selectedSubprotocol
+//   - additionalServerHeaders
 //
 // Introduced in macOS 10.15.
 //
@@ -167,7 +167,6 @@ func (t NWProtocolWebSocketMetadataType) swiftgenCallNewOpcode(opcode NWProtocol
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -238,7 +237,6 @@ func (v *NWProtocolWebSocketMetadata) SetCloseCode(newValue *NWProtocolWebSocket
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

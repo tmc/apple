@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CurrencyFormatStyleConfigurationPresentationType provides static members and constructors for Swift Foundation.CurrencyFormatStyleConfiguration.Presentation.
+// CurrencyFormatStyleConfigurationPresentationType exposes static Swift Foundation.CurrencyFormatStyleConfiguration.Presentation members on a specific [Library].
 type CurrencyFormatStyleConfigurationPresentationType struct {
 	lib *Library
 }
@@ -48,10 +48,10 @@ func (t CurrencyFormatStyleConfigurationPresentationType) AdoptSwiftValue(owned 
 //
 // # Specifying presentation
 //
-// - fullName
-// - isoCode
-// - narrow
-// - standard
+//   - fullName
+//   - isoCode
+//   - narrow
+//   - standard
 //
 // Introduced in macOS 12.0.
 //
@@ -285,6 +285,8 @@ func (t CurrencyFormatStyleConfigurationPresentationType) Equal(lhs *CurrencyFor
 }
 
 // CurrencyFormatStyleConfigurationPresentationEqual calls Swift CurrencyFormatStyleConfiguration.Presentation.==(a:b:).
+//
+// Prefer [CurrencyFormatStyleConfigurationPresentation.Equal] when comparing an existing value.
 func CurrencyFormatStyleConfigurationPresentationEqual(lhs *CurrencyFormatStyleConfigurationPresentation, rhs *CurrencyFormatStyleConfigurationPresentation) (bool, error) {
 	return Default().CurrencyFormatStyleConfigurationPresentation().Equal(lhs, rhs)
 }

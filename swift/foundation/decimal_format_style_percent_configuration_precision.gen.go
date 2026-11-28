@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentConfigurationPrecisionType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Precision.
+// DecimalFormatStylePercentConfigurationPrecisionType exposes static Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Precision members on a specific [Library].
 type DecimalFormatStylePercentConfigurationPrecisionType struct {
 	lib *Library
 }
@@ -43,14 +43,14 @@ func (t DecimalFormatStylePercentConfigurationPrecisionType) AdoptSwiftValue(own
 //
 // # Precision configurations
 //
-// - significantDigits(_:)
-// - significantDigits(_:)
-// - integerAndFractionLength(integerLimits:fractionLimits:)
-// - integerAndFractionLength(integer:fraction:)
-// - integerLength(_:)
-// - integerLength(_:)
-// - fractionLength(_:)
-// - fractionLength(_:)
+//   - significantDigits(_:)
+//   - significantDigits(_:)
+//   - integerAndFractionLength(integerLimits:fractionLimits:)
+//   - integerAndFractionLength(integer:fraction:)
+//   - integerLength(_:)
+//   - integerLength(_:)
+//   - fractionLength(_:)
+//   - fractionLength(_:)
 //
 // Introduced in macOS 12.0.
 //

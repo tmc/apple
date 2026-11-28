@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// StringCompareOptionsType provides static members and constructors for Swift Swift.String.CompareOptions.
+// StringCompareOptionsType exposes static Swift Swift.String.CompareOptions members on a specific [Library].
 type StringCompareOptionsType struct {
 	lib *Library
 }

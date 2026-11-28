@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLResourceUsageType provides static members and constructors for Swift Metal.MTLResourceUsage.
+// MTLResourceUsageType exposes static Swift Metal.MTLResourceUsage members on a specific [Library].
 type MTLResourceUsageType struct {
 	lib *Library
 }
@@ -45,13 +45,13 @@ func (t MTLResourceUsageType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLResourc
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Type Properties
 //
-// - read
-// - sample
-// - write
+//   - read
+//   - sample
+//   - write
 //
 // Introduced in macOS 10.13.
 //

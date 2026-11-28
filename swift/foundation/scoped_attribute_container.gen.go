@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ScopedAttributeContainerType provides static members and constructors for Swift Foundation.ScopedAttributeContainer.
+// ScopedAttributeContainerType exposes static Swift Foundation.ScopedAttributeContainer members on a specific [Library].
 type ScopedAttributeContainerType struct {
 	lib *Library
 }
@@ -67,7 +67,7 @@ func (t ScopedAttributeContainerType) SwiftType(typeArgs ...swiftruntime.Type) (
 //
 // # Accessing Attribute Keys
 //
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 12.0.
 //

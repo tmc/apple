@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLComponentsType provides static members and constructors for Swift Foundation.NSURLComponents.
+// NSURLComponentsType exposes static Swift Foundation.NSURLComponents members on a specific [Library].
 type NSURLComponentsType struct {
 	lib *Library
 }
@@ -51,55 +51,55 @@ func (t NSURLComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSURLCompon
 //
 // # Creating URL components
 //
-// - init()
-// - init(string:)
-// - init(string:encodingInvalidCharacters:)
-// - init(url:resolvingAgainstBaseURL:)
+//   - init()
+//   - init(string:)
+//   - init(string:encodingInvalidCharacters:)
+//   - init(url:resolvingAgainstBaseURL:)
 //
 // # Getting the URL
 //
-// - string
-// - url
-// - url(relativeTo:)
+//   - string
+//   - url
+//   - url(relativeTo:)
 //
 // # Accessing components in native format
 //
-// - fragment
-// - host
-// - encodedHost
-// - password
-// - path
-// - port
-// - query
-// - queryItems
-// - scheme
-// - user
+//   - fragment
+//   - host
+//   - encodedHost
+//   - password
+//   - path
+//   - port
+//   - query
+//   - queryItems
+//   - scheme
+//   - user
 //
 // # Accessing components in URL-encoded format
 //
-// - percentEncodedFragment
-// - percentEncodedHost
-// - percentEncodedPassword
-// - percentEncodedPath
-// - percentEncodedQuery
-// - percentEncodedUser
+//   - percentEncodedFragment
+//   - percentEncodedHost
+//   - percentEncodedPassword
+//   - percentEncodedPath
+//   - percentEncodedQuery
+//   - percentEncodedUser
 //
 // # Locating components in the URL string representation
 //
-// - percentEncodedQueryItems
-// - rangeOfFragment
-// - rangeOfHost
-// - rangeOfPassword
-// - rangeOfPath
-// - rangeOfPort
-// - rangeOfQuery
-// - rangeOfScheme
-// - rangeOfUser
+//   - percentEncodedQueryItems
+//   - rangeOfFragment
+//   - rangeOfHost
+//   - rangeOfPassword
+//   - rangeOfPath
+//   - rangeOfPort
+//   - rangeOfQuery
+//   - rangeOfScheme
+//   - rangeOfUser
 //
 // # Initializers
 //
-// - init(URL:resolvingAgainstBaseURL:)
-// - init(URL:resolvingAgainstBaseURL:)
+//   - init(URL:resolvingAgainstBaseURL:)
+//   - init(URL:resolvingAgainstBaseURL:)
 //
 // Introduced in macOS 10.9.
 //

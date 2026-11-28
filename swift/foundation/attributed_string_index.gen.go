@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringIndexType provides static members and constructors for Swift Foundation.AttributedString.Index.
+// AttributedStringIndexType exposes static Swift Foundation.AttributedString.Index members on a specific [Library].
 type AttributedStringIndexType struct {
 	lib *Library
 }
@@ -47,12 +47,12 @@ func (t AttributedStringIndexType) AdoptSwiftValue(owned *swiftgo.Value) (*Attri
 //
 // # Initializers
 //
-// - init(_:within:)
+//   - init(_:within:)
 //
 // # Instance Methods
 //
-// - isValid(within:)
-// - isValid(within:)
+//   - isValid(within:)
+//   - isValid(within:)
 //
 // Introduced in macOS 12.0.
 //
@@ -138,6 +138,8 @@ func (t AttributedStringIndexType) Equal(lhs *AttributedStringIndex, rhs *Attrib
 }
 
 // AttributedStringIndexEqual calls Swift AttributedString.Index.==(left:right:).
+//
+// Prefer [AttributedStringIndex.Equal] when comparing an existing value.
 func AttributedStringIndexEqual(lhs *AttributedStringIndex, rhs *AttributedStringIndex) (bool, error) {
 	return Default().AttributedStringIndex().Equal(lhs, rhs)
 }
@@ -203,7 +205,7 @@ var planAttributedStringIndexIsValidWithin = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - text — An attributed string used to validate the index.
+//   - text: An attributed string used to validate the index.
 //
 // # Return value
 //
@@ -261,7 +263,7 @@ var planAttributedStringIndexIsValidWithinDiscontiguousAttributedSubstring = swi
 //
 // # Swift parameters
 //
-// - text — A discontiguous attributed string used to validate the index.
+//   - text: A discontiguous attributed string used to validate the index.
 //
 // # Return value
 //
@@ -342,7 +344,6 @@ func (t AttributedStringIndexType) NewWithin[S AttributedStringProtocol](sourceP
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

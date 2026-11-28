@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// GeneratedContentType provides static members and constructors for Swift FoundationModels.GeneratedContent.
+// GeneratedContentType exposes static Swift FoundationModels.GeneratedContent members on a specific [Library].
 type GeneratedContentType struct {
 	lib *Library
 }
@@ -50,36 +50,36 @@ func (t GeneratedContentType) AdoptSwiftValue(owned *swiftgo.Value) (*GeneratedC
 //
 // # Creating generated content
 //
-// - init(_:)
-// - init(_:id:)
-// - init(elements:id:)
-// - init(properties:id:)
-// - init(properties:id:uniquingKeysWith:)
-// - init(json:)
-// - init(kind:id:)
-// - GeneratedContent.ParsingError
+//   - init(_:)
+//   - init(_:id:)
+//   - init(elements:id:)
+//   - init(properties:id:)
+//   - init(properties:id:uniquingKeysWith:)
+//   - init(json:)
+//   - init(kind:id:)
+//   - GeneratedContent.ParsingError
 //
 // # Accessing the content
 //
-// - kind
-// - GeneratedContent.Kind
-// - value(_:)
-// - value(_:forProperty:)
-// - isComplete
-// - generatedContent
-// - jsonString
-// - debugDescription
+//   - kind
+//   - GeneratedContent.Kind
+//   - value(_:)
+//   - value(_:forProperty:)
+//   - isComplete
+//   - generatedContent
+//   - jsonString
+//   - debugDescription
 //
 // # Identifying a generation
 //
-// - id
-// - GenerationID
+//   - id
+//   - GenerationID
 //
 // # Default Implementations
 //
-// - ConvertibleFromGeneratedContent Implementations
-// - ConvertibleToGeneratedContent Implementations
-// - CustomDebugStringConvertible Implementations
+//   - ConvertibleFromGeneratedContent Implementations
+//   - ConvertibleToGeneratedContent Implementations
+//   - CustomDebugStringConvertible Implementations
 //
 // Introduced in macOS 26.0.
 //
@@ -196,7 +196,6 @@ func (v *GeneratedContent) SetID(newValue *GenerationID) {
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -255,6 +254,10 @@ var planGeneratedContentTypeNew = swiftcall.Plan{
 //
 // This is used to satisfy Generable.init(_:).
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 26.0.
 //
 // See https://developer.apple.com/documentation/foundationmodels/generatedcontent/init%28_:%29-456z9 for the Swift documentation.
@@ -284,7 +287,6 @@ func (t GeneratedContentType) New(content *GeneratedContent) (*GeneratedContent,
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -299,6 +301,10 @@ func (t GeneratedContentType) New(content *GeneratedContent) (*GeneratedContent,
 // Creates generated content from another value.
 //
 // This is used to satisfy Generable.init(_:).
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -341,7 +347,7 @@ var planGeneratedContentTypeNewGenericParam = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The underlying value.
+//   - value: The underlying value.
 //
 // Introduced in macOS 26.0.
 //
@@ -386,7 +392,6 @@ func (t GeneratedContentType) NewGenericParam[T ConvertibleToGeneratedContent](v
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -402,7 +407,7 @@ func (t GeneratedContentType) NewGenericParam[T ConvertibleToGeneratedContent](v
 //
 // # Swift parameters
 //
-// - value — The underlying value.
+//   - value: The underlying value.
 //
 // Introduced in macOS 26.0.
 //
@@ -425,8 +430,8 @@ var planGeneratedContentTypeNewID = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The underlying value.
-// - id — The GenerationID for this content.
+//   - value: The underlying value.
+//   - id: The GenerationID for this content.
 //
 // Introduced in macOS 26.0.
 //
@@ -483,7 +488,6 @@ func (t GeneratedContentType) NewID[T ConvertibleToGeneratedContent](value T, id
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -499,8 +503,8 @@ func (t GeneratedContentType) NewID[T ConvertibleToGeneratedContent](value T, id
 //
 // # Swift parameters
 //
-// - value — The underlying value.
-// - id — The GenerationID for this content.
+//   - value: The underlying value.
+//   - id: The GenerationID for this content.
 //
 // Introduced in macOS 26.0.
 //
@@ -521,6 +525,10 @@ var planGeneratedContentTypeNewJSON = swiftcall.Plan{
 // Creates equivalent content from a JSON string.
 //
 // The JSON string you provide may be incomplete. This is useful for correctly handling partially generated responses.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -549,7 +557,6 @@ func (t GeneratedContentType) NewJSON(json string) (*GeneratedContent, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -564,6 +571,10 @@ func (t GeneratedContentType) NewJSON(json string) (*GeneratedContent, error) {
 // Creates equivalent content from a JSON string.
 //
 // The JSON string you provide may be incomplete. This is useful for correctly handling partially generated responses.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -682,6 +693,8 @@ func (t GeneratedContentType) Equal(lhs *GeneratedContent, rhs *GeneratedContent
 }
 
 // GeneratedContentEqual calls Swift GeneratedContent.==(a:b:).
+//
+// Prefer [GeneratedContent.Equal] when comparing an existing value.
 func GeneratedContentEqual(lhs *GeneratedContent, rhs *GeneratedContent) (bool, error) {
 	return Default().GeneratedContent().Equal(lhs, rhs)
 }
@@ -701,8 +714,8 @@ var planGeneratedContentTypeNewKindID = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - kind — The kind of content to create.
-// - id — An optional GenerationID to associate with this content.
+//   - kind: The kind of content to create.
+//   - id: An optional GenerationID to associate with this content.
 //
 // Introduced in macOS 26.0.
 //
@@ -763,7 +776,6 @@ func (t GeneratedContentType) swiftgenCallNewKindID(kind *GeneratedContentKind, 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -781,21 +793,14 @@ func (t GeneratedContentType) swiftgenCallNewKindID(kind *GeneratedContentKind, 
 //
 // # Swift parameters
 //
-// - kind — The kind of content to create.
-// - id — An optional GenerationID to associate with this content.
+//   - kind: The kind of content to create.
+//   - id: An optional GenerationID to associate with this content.
 //
 // Introduced in macOS 26.0.
 //
 // See https://developer.apple.com/documentation/foundationmodels/generatedcontent/init%28kind:id:%29 for the Swift documentation.
 func NewGeneratedContentKindID(kind *GeneratedContentKind, id *GenerationID) *GeneratedContent {
 	return Default().GeneratedContent().NewKindID(kind, id)
-}
-
-// GeneratedContent.init(kind:id:) with defaults
-var planGeneratedContentTypeNewKind = swiftcall.Plan{
-	Symbol: "$s16FoundationModels16GeneratedContentV4kind2idA2C4KindO_AA12GenerationIDVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewKind calls Swift GeneratedContent.init(kind:id:) with defaults.
@@ -806,8 +811,8 @@ var planGeneratedContentTypeNewKind = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - kind — The kind of content to create.
-// - id — An optional GenerationID to associate with this content.
+//   - kind: The kind of content to create.
+//   - id: An optional GenerationID to associate with this content.
 //
 // Introduced in macOS 26.0.
 //
@@ -819,7 +824,7 @@ func (t GeneratedContentType) NewKind(kind *GeneratedContentKind) *GeneratedCont
 }
 
 func (t GeneratedContentType) swiftgenCallNewKind(kind *GeneratedContentKind) (*GeneratedContent, error) {
-	bp, err := t.lib.bind(planGeneratedContentTypeNewKind)
+	bp, err := t.lib.bind(planGeneratedContentTypeNewKindID)
 	if err != nil {
 		return nil, err
 	}
@@ -861,7 +866,6 @@ func (t GeneratedContentType) swiftgenCallNewKind(kind *GeneratedContentKind) (*
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -879,8 +883,8 @@ func (t GeneratedContentType) swiftgenCallNewKind(kind *GeneratedContentKind) (*
 //
 // # Swift parameters
 //
-// - kind — The kind of content to create.
-// - id — An optional GenerationID to associate with this content.
+//   - kind: The kind of content to create.
+//   - id: An optional GenerationID to associate with this content.
 //
 // Introduced in macOS 26.0.
 //

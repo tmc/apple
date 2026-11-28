@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FramerType provides static members and constructors for Swift Network.Framer.
+// FramerType exposes static Swift Network.Framer members on a specific [Library].
 type FramerType struct {
 	lib *Library
 }
@@ -70,14 +70,14 @@ func (t FramerType) SwiftType(typeArgs ...swiftruntime.Type) (swiftruntime.Type,
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:)
-// - init(using:_:)
-// - init(using:_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(using:_:)
+//   - init(using:_:)
 //
 // # Instance Properties
 //
-// - options
+//   - options
 //
 // Introduced in macOS 26.0.
 //
@@ -167,7 +167,6 @@ func (v *Framer[T]) SetOptions(newValue *NWProtocolFramerOptions) error {
 	}
 	hidden := make([]uintptr, 0, 1)
 	hidden = append(hidden, v.val.Type().Pointer())
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args, hidden...)
 	if err != nil {

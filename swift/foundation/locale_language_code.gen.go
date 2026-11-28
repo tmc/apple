@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleLanguageCodeType provides static members and constructors for Swift Foundation.Locale.LanguageCode.
+// LocaleLanguageCodeType exposes static Swift Foundation.Locale.LanguageCode members on a specific [Library].
 type LocaleLanguageCodeType struct {
 	lib *Library
 }
@@ -49,138 +49,138 @@ func (t LocaleLanguageCodeType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleLa
 //
 // # Creating a language code
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining language code properties
 //
-// - identifier
-// - isISOLanguage
+//   - identifier
+//   - isISOLanguage
 //
 // # Using ISO-defined language codes
 //
-// - isoLanguageCodes
+//   - isoLanguageCodes
 //
 // # Instance Methods
 //
-// - identifier(_:)
+//   - identifier(_:)
 //
 // # Type Properties
 //
-// - ainu
-// - albanian
-// - amharic
-// - apacheWestern
-// - arabic
-// - armenian
-// - assamese
-// - assyrian
-// - azerbaijani
-// - bangla
-// - belarusian
-// - bodo
-// - bulgarian
-// - burmese
-// - cantonese
-// - catalan
-// - cherokee
-// - chinese
-// - croatian
-// - czech
-// - danish
-// - dhivehi
-// - dogri
-// - dutch
-// - dzongkha
-// - english
-// - estonian
-// - faroese
-// - finnish
-// - french
-// - fula
-// - georgian
-// - german
-// - greek
-// - gujarati
-// - hawaiian
-// - hebrew
-// - hindi
-// - hungarian
-// - icelandic
-// - igbo
-// - indonesian
-// - irish
-// - italian
-// - japanese
-// - kannada
-// - kashmiri
-// - kazakh
-// - khmer
-// - konkani
-// - korean
-// - kurdish
-// - kurdishSorani
-// - kyrgyz
-// - lao
-// - latvian
-// - lithuanian
-// - māori
-// - macedonian
-// - maithili
-// - malay
-// - malayalam
-// - maltese
-// - manipuri
-// - marathi
-// - mongolian
-// - multiple
-// - navajo
-// - nepali
-// - norwegian
-// - norwegianBokmål
-// - norwegianNynorsk
-// - odia
-// - pashto
-// - persian
-// - polish
-// - portuguese
-// - punjabi
-// - rohingya
-// - romanian
-// - russian
-// - samoan
-// - sanskrit
-// - santali
-// - serbian
-// - sindhi
-// - sinhala
-// - slovak
-// - slovenian
-// - spanish
-// - swahili
-// - swedish
-// - tagalog
-// - tajik
-// - tamil
-// - telugu
-// - thai
-// - tibetan
-// - tongan
-// - turkish
-// - turkmen
-// - ukrainian
-// - unavailable
-// - uncoded
-// - unidentified
-// - urdu
-// - uyghur
-// - uzbek
-// - vietnamese
-// - welsh
-// - yiddish
+//   - ainu
+//   - albanian
+//   - amharic
+//   - apacheWestern
+//   - arabic
+//   - armenian
+//   - assamese
+//   - assyrian
+//   - azerbaijani
+//   - bangla
+//   - belarusian
+//   - bodo
+//   - bulgarian
+//   - burmese
+//   - cantonese
+//   - catalan
+//   - cherokee
+//   - chinese
+//   - croatian
+//   - czech
+//   - danish
+//   - dhivehi
+//   - dogri
+//   - dutch
+//   - dzongkha
+//   - english
+//   - estonian
+//   - faroese
+//   - finnish
+//   - french
+//   - fula
+//   - georgian
+//   - german
+//   - greek
+//   - gujarati
+//   - hawaiian
+//   - hebrew
+//   - hindi
+//   - hungarian
+//   - icelandic
+//   - igbo
+//   - indonesian
+//   - irish
+//   - italian
+//   - japanese
+//   - kannada
+//   - kashmiri
+//   - kazakh
+//   - khmer
+//   - konkani
+//   - korean
+//   - kurdish
+//   - kurdishSorani
+//   - kyrgyz
+//   - lao
+//   - latvian
+//   - lithuanian
+//   - māori
+//   - macedonian
+//   - maithili
+//   - malay
+//   - malayalam
+//   - maltese
+//   - manipuri
+//   - marathi
+//   - mongolian
+//   - multiple
+//   - navajo
+//   - nepali
+//   - norwegian
+//   - norwegianBokmål
+//   - norwegianNynorsk
+//   - odia
+//   - pashto
+//   - persian
+//   - polish
+//   - portuguese
+//   - punjabi
+//   - rohingya
+//   - romanian
+//   - russian
+//   - samoan
+//   - sanskrit
+//   - santali
+//   - serbian
+//   - sindhi
+//   - sinhala
+//   - slovak
+//   - slovenian
+//   - spanish
+//   - swahili
+//   - swedish
+//   - tagalog
+//   - tajik
+//   - tamil
+//   - telugu
+//   - thai
+//   - tibetan
+//   - tongan
+//   - turkish
+//   - turkmen
+//   - ukrainian
+//   - unavailable
+//   - uncoded
+//   - unidentified
+//   - urdu
+//   - uyghur
+//   - uzbek
+//   - vietnamese
+//   - welsh
+//   - yiddish
 //
 // # Enumerations
 //
-// - Locale.LanguageCode.IdentifierType
+//   - Locale.LanguageCode.IdentifierType
 //
 // Introduced in macOS 13.0.
 //
@@ -261,7 +261,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNewStringLiteral(value string) (*Loc
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -289,7 +288,7 @@ var planLocaleLanguageCodeTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A two-letter ISO 639-1 or three-letter ISO 639-2 code, such as en for English. You can also use a code of your own choice for a custom language.
+//   - identifier: A two-letter ISO 639-1 or three-letter ISO 639-2 code, such as en for English. You can also use a code of your own choice for a custom language.
 //
 // Introduced in macOS 13.0.
 //
@@ -324,7 +323,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNew(identifier string) (*LocaleLangu
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -340,7 +338,7 @@ func (t LocaleLanguageCodeType) swiftgenCallNew(identifier string) (*LocaleLangu
 //
 // # Swift parameters
 //
-// - identifier — A two-letter ISO 639-1 or three-letter ISO 639-2 code, such as en for English. You can also use a code of your own choice for a custom language.
+//   - identifier: A two-letter ISO 639-1 or three-letter ISO 639-2 code, such as en for English. You can also use a code of your own choice for a custom language.
 //
 // Introduced in macOS 13.0.
 //
@@ -400,7 +398,6 @@ func (v *LocaleLanguageCode) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -660,6 +657,8 @@ func (t LocaleLanguageCodeType) Equal(lhs *LocaleLanguageCode, rhs *LocaleLangua
 }
 
 // LocaleLanguageCodeEqual calls Swift Locale.LanguageCode.==(lhs:rhs:).
+//
+// Prefer [LocaleLanguageCode.Equal] when comparing an existing value.
 func LocaleLanguageCodeEqual(lhs *LocaleLanguageCode, rhs *LocaleLanguageCode) (bool, error) {
 	return Default().LocaleLanguageCode().Equal(lhs, rhs)
 }
@@ -679,13 +678,6 @@ func (v *LocaleLanguageCode) HashValue() (int, error) {
 	return int(res.R1), nil
 }
 
-// Locale.LanguageCode.ainu
-var planLocaleLanguageCodeTypeAinuDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AinuDefault reads Swift property Locale.LanguageCode.ainu.
 func (t LocaleLanguageCodeType) AinuDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAinuDefault()
@@ -695,7 +687,7 @@ func (t LocaleLanguageCodeType) AinuDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAinuDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ain"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAinuDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -717,7 +709,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAinuDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -733,13 +724,6 @@ func LocaleLanguageCodeAinuDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AinuDefault()
 }
 
-// Locale.LanguageCode.albanian
-var planLocaleLanguageCodeTypeAlbanianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AlbanianDefault reads Swift property Locale.LanguageCode.albanian.
 func (t LocaleLanguageCodeType) AlbanianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAlbanianDefault()
@@ -749,7 +733,7 @@ func (t LocaleLanguageCodeType) AlbanianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAlbanianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sq"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAlbanianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -771,7 +755,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAlbanianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -787,13 +770,6 @@ func LocaleLanguageCodeAlbanianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AlbanianDefault()
 }
 
-// Locale.LanguageCode.amharic
-var planLocaleLanguageCodeTypeAmharicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AmharicDefault reads Swift property Locale.LanguageCode.amharic.
 func (t LocaleLanguageCodeType) AmharicDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAmharicDefault()
@@ -803,7 +779,7 @@ func (t LocaleLanguageCodeType) AmharicDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAmharicDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "am"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAmharicDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -825,7 +801,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAmharicDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -841,13 +816,6 @@ func LocaleLanguageCodeAmharicDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AmharicDefault()
 }
 
-// Locale.LanguageCode.apacheWestern
-var planLocaleLanguageCodeTypeApacheWesternDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ApacheWesternDefault reads Swift property Locale.LanguageCode.apacheWestern.
 func (t LocaleLanguageCodeType) ApacheWesternDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallApacheWesternDefault()
@@ -857,7 +825,7 @@ func (t LocaleLanguageCodeType) ApacheWesternDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallApacheWesternDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "apw"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeApacheWesternDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -879,7 +847,6 @@ func (t LocaleLanguageCodeType) swiftgenCallApacheWesternDefault() (*LocaleLangu
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -895,13 +862,6 @@ func LocaleLanguageCodeApacheWesternDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ApacheWesternDefault()
 }
 
-// Locale.LanguageCode.arabic
-var planLocaleLanguageCodeTypeArabicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArabicDefault reads Swift property Locale.LanguageCode.arabic.
 func (t LocaleLanguageCodeType) ArabicDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallArabicDefault()
@@ -911,7 +871,7 @@ func (t LocaleLanguageCodeType) ArabicDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallArabicDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ar"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeArabicDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -933,7 +893,6 @@ func (t LocaleLanguageCodeType) swiftgenCallArabicDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -949,13 +908,6 @@ func LocaleLanguageCodeArabicDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ArabicDefault()
 }
 
-// Locale.LanguageCode.armenian
-var planLocaleLanguageCodeTypeArmenianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ArmenianDefault reads Swift property Locale.LanguageCode.armenian.
 func (t LocaleLanguageCodeType) ArmenianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallArmenianDefault()
@@ -965,7 +917,7 @@ func (t LocaleLanguageCodeType) ArmenianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallArmenianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "hy"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeArmenianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -987,7 +939,6 @@ func (t LocaleLanguageCodeType) swiftgenCallArmenianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1003,13 +954,6 @@ func LocaleLanguageCodeArmenianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ArmenianDefault()
 }
 
-// Locale.LanguageCode.assamese
-var planLocaleLanguageCodeTypeAssameseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AssameseDefault reads Swift property Locale.LanguageCode.assamese.
 func (t LocaleLanguageCodeType) AssameseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAssameseDefault()
@@ -1019,7 +963,7 @@ func (t LocaleLanguageCodeType) AssameseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAssameseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "as"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAssameseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1041,7 +985,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAssameseDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1057,13 +1000,6 @@ func LocaleLanguageCodeAssameseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AssameseDefault()
 }
 
-// Locale.LanguageCode.assyrian
-var planLocaleLanguageCodeTypeAssyrianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AssyrianDefault reads Swift property Locale.LanguageCode.assyrian.
 func (t LocaleLanguageCodeType) AssyrianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAssyrianDefault()
@@ -1073,7 +1009,7 @@ func (t LocaleLanguageCodeType) AssyrianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAssyrianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "syr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAssyrianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1095,7 +1031,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAssyrianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1111,13 +1046,6 @@ func LocaleLanguageCodeAssyrianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AssyrianDefault()
 }
 
-// Locale.LanguageCode.azerbaijani
-var planLocaleLanguageCodeTypeAzerbaijaniDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // AzerbaijaniDefault reads Swift property Locale.LanguageCode.azerbaijani.
 func (t LocaleLanguageCodeType) AzerbaijaniDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallAzerbaijaniDefault()
@@ -1127,7 +1055,7 @@ func (t LocaleLanguageCodeType) AzerbaijaniDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallAzerbaijaniDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "az"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeAzerbaijaniDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1149,7 +1077,6 @@ func (t LocaleLanguageCodeType) swiftgenCallAzerbaijaniDefault() (*LocaleLanguag
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1165,13 +1092,6 @@ func LocaleLanguageCodeAzerbaijaniDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().AzerbaijaniDefault()
 }
 
-// Locale.LanguageCode.bangla
-var planLocaleLanguageCodeTypeBanglaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BanglaDefault reads Swift property Locale.LanguageCode.bangla.
 func (t LocaleLanguageCodeType) BanglaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBanglaDefault()
@@ -1181,7 +1101,7 @@ func (t LocaleLanguageCodeType) BanglaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallBanglaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "bn"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeBanglaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1203,7 +1123,6 @@ func (t LocaleLanguageCodeType) swiftgenCallBanglaDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1219,13 +1138,6 @@ func LocaleLanguageCodeBanglaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().BanglaDefault()
 }
 
-// Locale.LanguageCode.belarusian
-var planLocaleLanguageCodeTypeBelarusianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BelarusianDefault reads Swift property Locale.LanguageCode.belarusian.
 func (t LocaleLanguageCodeType) BelarusianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBelarusianDefault()
@@ -1235,7 +1147,7 @@ func (t LocaleLanguageCodeType) BelarusianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallBelarusianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "be"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeBelarusianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1257,7 +1169,6 @@ func (t LocaleLanguageCodeType) swiftgenCallBelarusianDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1273,13 +1184,6 @@ func LocaleLanguageCodeBelarusianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().BelarusianDefault()
 }
 
-// Locale.LanguageCode.bodo
-var planLocaleLanguageCodeTypeBodoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BodoDefault reads Swift property Locale.LanguageCode.bodo.
 func (t LocaleLanguageCodeType) BodoDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBodoDefault()
@@ -1289,7 +1193,7 @@ func (t LocaleLanguageCodeType) BodoDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallBodoDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "brx"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeBodoDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1311,7 +1215,6 @@ func (t LocaleLanguageCodeType) swiftgenCallBodoDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1327,13 +1230,6 @@ func LocaleLanguageCodeBodoDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().BodoDefault()
 }
 
-// Locale.LanguageCode.bulgarian
-var planLocaleLanguageCodeTypeBulgarianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BulgarianDefault reads Swift property Locale.LanguageCode.bulgarian.
 func (t LocaleLanguageCodeType) BulgarianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBulgarianDefault()
@@ -1343,7 +1239,7 @@ func (t LocaleLanguageCodeType) BulgarianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallBulgarianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "bg"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeBulgarianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1365,7 +1261,6 @@ func (t LocaleLanguageCodeType) swiftgenCallBulgarianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1381,13 +1276,6 @@ func LocaleLanguageCodeBulgarianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().BulgarianDefault()
 }
 
-// Locale.LanguageCode.burmese
-var planLocaleLanguageCodeTypeBurmeseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BurmeseDefault reads Swift property Locale.LanguageCode.burmese.
 func (t LocaleLanguageCodeType) BurmeseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallBurmeseDefault()
@@ -1397,7 +1285,7 @@ func (t LocaleLanguageCodeType) BurmeseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallBurmeseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "my"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeBurmeseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1419,7 +1307,6 @@ func (t LocaleLanguageCodeType) swiftgenCallBurmeseDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1435,13 +1322,6 @@ func LocaleLanguageCodeBurmeseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().BurmeseDefault()
 }
 
-// Locale.LanguageCode.cantonese
-var planLocaleLanguageCodeTypeCantoneseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CantoneseDefault reads Swift property Locale.LanguageCode.cantonese.
 func (t LocaleLanguageCodeType) CantoneseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCantoneseDefault()
@@ -1451,7 +1331,7 @@ func (t LocaleLanguageCodeType) CantoneseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallCantoneseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "yue"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeCantoneseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1473,7 +1353,6 @@ func (t LocaleLanguageCodeType) swiftgenCallCantoneseDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1489,13 +1368,6 @@ func LocaleLanguageCodeCantoneseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().CantoneseDefault()
 }
 
-// Locale.LanguageCode.catalan
-var planLocaleLanguageCodeTypeCatalanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CatalanDefault reads Swift property Locale.LanguageCode.catalan.
 func (t LocaleLanguageCodeType) CatalanDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCatalanDefault()
@@ -1505,7 +1377,7 @@ func (t LocaleLanguageCodeType) CatalanDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallCatalanDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ca"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeCatalanDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1527,7 +1399,6 @@ func (t LocaleLanguageCodeType) swiftgenCallCatalanDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1543,13 +1414,6 @@ func LocaleLanguageCodeCatalanDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().CatalanDefault()
 }
 
-// Locale.LanguageCode.cherokee
-var planLocaleLanguageCodeTypeCherokeeDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CherokeeDefault reads Swift property Locale.LanguageCode.cherokee.
 func (t LocaleLanguageCodeType) CherokeeDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCherokeeDefault()
@@ -1559,7 +1423,7 @@ func (t LocaleLanguageCodeType) CherokeeDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallCherokeeDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "chr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeCherokeeDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1581,7 +1445,6 @@ func (t LocaleLanguageCodeType) swiftgenCallCherokeeDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1597,13 +1460,6 @@ func LocaleLanguageCodeCherokeeDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().CherokeeDefault()
 }
 
-// Locale.LanguageCode.chinese
-var planLocaleLanguageCodeTypeChineseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ChineseDefault reads Swift property Locale.LanguageCode.chinese.
 func (t LocaleLanguageCodeType) ChineseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallChineseDefault()
@@ -1613,7 +1469,7 @@ func (t LocaleLanguageCodeType) ChineseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallChineseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "zh"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeChineseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1635,7 +1491,6 @@ func (t LocaleLanguageCodeType) swiftgenCallChineseDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1651,13 +1506,6 @@ func LocaleLanguageCodeChineseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ChineseDefault()
 }
 
-// Locale.LanguageCode.croatian
-var planLocaleLanguageCodeTypeCroatianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CroatianDefault reads Swift property Locale.LanguageCode.croatian.
 func (t LocaleLanguageCodeType) CroatianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCroatianDefault()
@@ -1667,7 +1515,7 @@ func (t LocaleLanguageCodeType) CroatianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallCroatianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "hr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeCroatianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1689,7 +1537,6 @@ func (t LocaleLanguageCodeType) swiftgenCallCroatianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1705,13 +1552,6 @@ func LocaleLanguageCodeCroatianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().CroatianDefault()
 }
 
-// Locale.LanguageCode.czech
-var planLocaleLanguageCodeTypeCzechDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // CzechDefault reads Swift property Locale.LanguageCode.czech.
 func (t LocaleLanguageCodeType) CzechDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallCzechDefault()
@@ -1721,7 +1561,7 @@ func (t LocaleLanguageCodeType) CzechDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallCzechDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "cs"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeCzechDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1743,7 +1583,6 @@ func (t LocaleLanguageCodeType) swiftgenCallCzechDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1759,13 +1598,6 @@ func LocaleLanguageCodeCzechDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().CzechDefault()
 }
 
-// Locale.LanguageCode.danish
-var planLocaleLanguageCodeTypeDanishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DanishDefault reads Swift property Locale.LanguageCode.danish.
 func (t LocaleLanguageCodeType) DanishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDanishDefault()
@@ -1775,7 +1607,7 @@ func (t LocaleLanguageCodeType) DanishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallDanishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "da"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeDanishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1797,7 +1629,6 @@ func (t LocaleLanguageCodeType) swiftgenCallDanishDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1813,13 +1644,6 @@ func LocaleLanguageCodeDanishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().DanishDefault()
 }
 
-// Locale.LanguageCode.dhivehi
-var planLocaleLanguageCodeTypeDhivehiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DhivehiDefault reads Swift property Locale.LanguageCode.dhivehi.
 func (t LocaleLanguageCodeType) DhivehiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDhivehiDefault()
@@ -1829,7 +1653,7 @@ func (t LocaleLanguageCodeType) DhivehiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallDhivehiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "dv"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeDhivehiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1851,7 +1675,6 @@ func (t LocaleLanguageCodeType) swiftgenCallDhivehiDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1867,13 +1690,6 @@ func LocaleLanguageCodeDhivehiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().DhivehiDefault()
 }
 
-// Locale.LanguageCode.dogri
-var planLocaleLanguageCodeTypeDogriDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DogriDefault reads Swift property Locale.LanguageCode.dogri.
 func (t LocaleLanguageCodeType) DogriDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDogriDefault()
@@ -1883,7 +1699,7 @@ func (t LocaleLanguageCodeType) DogriDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallDogriDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "doi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeDogriDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1905,7 +1721,6 @@ func (t LocaleLanguageCodeType) swiftgenCallDogriDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1921,13 +1736,6 @@ func LocaleLanguageCodeDogriDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().DogriDefault()
 }
 
-// Locale.LanguageCode.dutch
-var planLocaleLanguageCodeTypeDutchDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DutchDefault reads Swift property Locale.LanguageCode.dutch.
 func (t LocaleLanguageCodeType) DutchDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDutchDefault()
@@ -1937,7 +1745,7 @@ func (t LocaleLanguageCodeType) DutchDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallDutchDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "nl"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeDutchDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -1959,7 +1767,6 @@ func (t LocaleLanguageCodeType) swiftgenCallDutchDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -1975,13 +1782,6 @@ func LocaleLanguageCodeDutchDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().DutchDefault()
 }
 
-// Locale.LanguageCode.dzongkha
-var planLocaleLanguageCodeTypeDzongkhaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DzongkhaDefault reads Swift property Locale.LanguageCode.dzongkha.
 func (t LocaleLanguageCodeType) DzongkhaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallDzongkhaDefault()
@@ -1991,7 +1791,7 @@ func (t LocaleLanguageCodeType) DzongkhaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallDzongkhaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "dz"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeDzongkhaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2013,7 +1813,6 @@ func (t LocaleLanguageCodeType) swiftgenCallDzongkhaDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2029,13 +1828,6 @@ func LocaleLanguageCodeDzongkhaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().DzongkhaDefault()
 }
 
-// Locale.LanguageCode.english
-var planLocaleLanguageCodeTypeEnglishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EnglishDefault reads Swift property Locale.LanguageCode.english.
 func (t LocaleLanguageCodeType) EnglishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEnglishDefault()
@@ -2045,7 +1837,7 @@ func (t LocaleLanguageCodeType) EnglishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallEnglishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "en"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeEnglishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2067,7 +1859,6 @@ func (t LocaleLanguageCodeType) swiftgenCallEnglishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2083,13 +1874,6 @@ func LocaleLanguageCodeEnglishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().EnglishDefault()
 }
 
-// Locale.LanguageCode.estonian
-var planLocaleLanguageCodeTypeEstonianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // EstonianDefault reads Swift property Locale.LanguageCode.estonian.
 func (t LocaleLanguageCodeType) EstonianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallEstonianDefault()
@@ -2099,7 +1883,7 @@ func (t LocaleLanguageCodeType) EstonianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallEstonianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "et"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeEstonianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2121,7 +1905,6 @@ func (t LocaleLanguageCodeType) swiftgenCallEstonianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2137,13 +1920,6 @@ func LocaleLanguageCodeEstonianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().EstonianDefault()
 }
 
-// Locale.LanguageCode.faroese
-var planLocaleLanguageCodeTypeFaroeseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FaroeseDefault reads Swift property Locale.LanguageCode.faroese.
 func (t LocaleLanguageCodeType) FaroeseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFaroeseDefault()
@@ -2153,7 +1929,7 @@ func (t LocaleLanguageCodeType) FaroeseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallFaroeseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "fo"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeFaroeseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2175,7 +1951,6 @@ func (t LocaleLanguageCodeType) swiftgenCallFaroeseDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2191,13 +1966,6 @@ func LocaleLanguageCodeFaroeseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().FaroeseDefault()
 }
 
-// Locale.LanguageCode.finnish
-var planLocaleLanguageCodeTypeFinnishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FinnishDefault reads Swift property Locale.LanguageCode.finnish.
 func (t LocaleLanguageCodeType) FinnishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFinnishDefault()
@@ -2207,7 +1975,7 @@ func (t LocaleLanguageCodeType) FinnishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallFinnishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "fi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeFinnishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2229,7 +1997,6 @@ func (t LocaleLanguageCodeType) swiftgenCallFinnishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2245,13 +2012,6 @@ func LocaleLanguageCodeFinnishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().FinnishDefault()
 }
 
-// Locale.LanguageCode.french
-var planLocaleLanguageCodeTypeFrenchDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FrenchDefault reads Swift property Locale.LanguageCode.french.
 func (t LocaleLanguageCodeType) FrenchDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFrenchDefault()
@@ -2261,7 +2021,7 @@ func (t LocaleLanguageCodeType) FrenchDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallFrenchDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "fr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeFrenchDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2283,7 +2043,6 @@ func (t LocaleLanguageCodeType) swiftgenCallFrenchDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2299,13 +2058,6 @@ func LocaleLanguageCodeFrenchDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().FrenchDefault()
 }
 
-// Locale.LanguageCode.fula
-var planLocaleLanguageCodeTypeFulaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // FulaDefault reads Swift property Locale.LanguageCode.fula.
 func (t LocaleLanguageCodeType) FulaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallFulaDefault()
@@ -2315,7 +2067,7 @@ func (t LocaleLanguageCodeType) FulaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallFulaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ff"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeFulaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2337,7 +2089,6 @@ func (t LocaleLanguageCodeType) swiftgenCallFulaDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2353,13 +2104,6 @@ func LocaleLanguageCodeFulaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().FulaDefault()
 }
 
-// Locale.LanguageCode.georgian
-var planLocaleLanguageCodeTypeGeorgianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GeorgianDefault reads Swift property Locale.LanguageCode.georgian.
 func (t LocaleLanguageCodeType) GeorgianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGeorgianDefault()
@@ -2369,7 +2113,7 @@ func (t LocaleLanguageCodeType) GeorgianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallGeorgianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ka"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeGeorgianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2391,7 +2135,6 @@ func (t LocaleLanguageCodeType) swiftgenCallGeorgianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2407,13 +2150,6 @@ func LocaleLanguageCodeGeorgianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().GeorgianDefault()
 }
 
-// Locale.LanguageCode.german
-var planLocaleLanguageCodeTypeGermanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GermanDefault reads Swift property Locale.LanguageCode.german.
 func (t LocaleLanguageCodeType) GermanDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGermanDefault()
@@ -2423,7 +2159,7 @@ func (t LocaleLanguageCodeType) GermanDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallGermanDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "de"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeGermanDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2445,7 +2181,6 @@ func (t LocaleLanguageCodeType) swiftgenCallGermanDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2461,13 +2196,6 @@ func LocaleLanguageCodeGermanDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().GermanDefault()
 }
 
-// Locale.LanguageCode.greek
-var planLocaleLanguageCodeTypeGreekDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GreekDefault reads Swift property Locale.LanguageCode.greek.
 func (t LocaleLanguageCodeType) GreekDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGreekDefault()
@@ -2477,7 +2205,7 @@ func (t LocaleLanguageCodeType) GreekDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallGreekDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "el"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeGreekDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2499,7 +2227,6 @@ func (t LocaleLanguageCodeType) swiftgenCallGreekDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2515,13 +2242,6 @@ func LocaleLanguageCodeGreekDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().GreekDefault()
 }
 
-// Locale.LanguageCode.gujarati
-var planLocaleLanguageCodeTypeGujaratiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // GujaratiDefault reads Swift property Locale.LanguageCode.gujarati.
 func (t LocaleLanguageCodeType) GujaratiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallGujaratiDefault()
@@ -2531,7 +2251,7 @@ func (t LocaleLanguageCodeType) GujaratiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallGujaratiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "gu"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeGujaratiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2553,7 +2273,6 @@ func (t LocaleLanguageCodeType) swiftgenCallGujaratiDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2569,13 +2288,6 @@ func LocaleLanguageCodeGujaratiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().GujaratiDefault()
 }
 
-// Locale.LanguageCode.hawaiian
-var planLocaleLanguageCodeTypeHawaiianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HawaiianDefault reads Swift property Locale.LanguageCode.hawaiian.
 func (t LocaleLanguageCodeType) HawaiianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHawaiianDefault()
@@ -2585,7 +2297,7 @@ func (t LocaleLanguageCodeType) HawaiianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallHawaiianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "haw"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeHawaiianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2607,7 +2319,6 @@ func (t LocaleLanguageCodeType) swiftgenCallHawaiianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2623,13 +2334,6 @@ func LocaleLanguageCodeHawaiianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().HawaiianDefault()
 }
 
-// Locale.LanguageCode.hebrew
-var planLocaleLanguageCodeTypeHebrewDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HebrewDefault reads Swift property Locale.LanguageCode.hebrew.
 func (t LocaleLanguageCodeType) HebrewDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHebrewDefault()
@@ -2639,7 +2343,7 @@ func (t LocaleLanguageCodeType) HebrewDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallHebrewDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "he"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeHebrewDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2661,7 +2365,6 @@ func (t LocaleLanguageCodeType) swiftgenCallHebrewDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2677,13 +2380,6 @@ func LocaleLanguageCodeHebrewDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().HebrewDefault()
 }
 
-// Locale.LanguageCode.hindi
-var planLocaleLanguageCodeTypeHindiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HindiDefault reads Swift property Locale.LanguageCode.hindi.
 func (t LocaleLanguageCodeType) HindiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHindiDefault()
@@ -2693,7 +2389,7 @@ func (t LocaleLanguageCodeType) HindiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallHindiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "hi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeHindiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2715,7 +2411,6 @@ func (t LocaleLanguageCodeType) swiftgenCallHindiDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2731,13 +2426,6 @@ func LocaleLanguageCodeHindiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().HindiDefault()
 }
 
-// Locale.LanguageCode.hungarian
-var planLocaleLanguageCodeTypeHungarianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // HungarianDefault reads Swift property Locale.LanguageCode.hungarian.
 func (t LocaleLanguageCodeType) HungarianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallHungarianDefault()
@@ -2747,7 +2435,7 @@ func (t LocaleLanguageCodeType) HungarianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallHungarianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "hu"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeHungarianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2769,7 +2457,6 @@ func (t LocaleLanguageCodeType) swiftgenCallHungarianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2785,13 +2472,6 @@ func LocaleLanguageCodeHungarianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().HungarianDefault()
 }
 
-// Locale.LanguageCode.icelandic
-var planLocaleLanguageCodeTypeIcelandicDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IcelandicDefault reads Swift property Locale.LanguageCode.icelandic.
 func (t LocaleLanguageCodeType) IcelandicDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIcelandicDefault()
@@ -2801,7 +2481,7 @@ func (t LocaleLanguageCodeType) IcelandicDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallIcelandicDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "is"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeIcelandicDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2823,7 +2503,6 @@ func (t LocaleLanguageCodeType) swiftgenCallIcelandicDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2839,13 +2518,6 @@ func LocaleLanguageCodeIcelandicDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().IcelandicDefault()
 }
 
-// Locale.LanguageCode.igbo
-var planLocaleLanguageCodeTypeIgboDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IgboDefault reads Swift property Locale.LanguageCode.igbo.
 func (t LocaleLanguageCodeType) IgboDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIgboDefault()
@@ -2855,7 +2527,7 @@ func (t LocaleLanguageCodeType) IgboDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallIgboDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ig"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeIgboDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2877,7 +2549,6 @@ func (t LocaleLanguageCodeType) swiftgenCallIgboDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2893,13 +2564,6 @@ func LocaleLanguageCodeIgboDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().IgboDefault()
 }
 
-// Locale.LanguageCode.indonesian
-var planLocaleLanguageCodeTypeIndonesianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IndonesianDefault reads Swift property Locale.LanguageCode.indonesian.
 func (t LocaleLanguageCodeType) IndonesianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIndonesianDefault()
@@ -2909,7 +2573,7 @@ func (t LocaleLanguageCodeType) IndonesianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallIndonesianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "id"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeIndonesianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2931,7 +2595,6 @@ func (t LocaleLanguageCodeType) swiftgenCallIndonesianDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -2947,13 +2610,6 @@ func LocaleLanguageCodeIndonesianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().IndonesianDefault()
 }
 
-// Locale.LanguageCode.irish
-var planLocaleLanguageCodeTypeIrishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // IrishDefault reads Swift property Locale.LanguageCode.irish.
 func (t LocaleLanguageCodeType) IrishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallIrishDefault()
@@ -2963,7 +2619,7 @@ func (t LocaleLanguageCodeType) IrishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallIrishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ga"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeIrishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -2985,7 +2641,6 @@ func (t LocaleLanguageCodeType) swiftgenCallIrishDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3001,13 +2656,6 @@ func LocaleLanguageCodeIrishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().IrishDefault()
 }
 
-// Locale.LanguageCode.italian
-var planLocaleLanguageCodeTypeItalianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ItalianDefault reads Swift property Locale.LanguageCode.italian.
 func (t LocaleLanguageCodeType) ItalianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallItalianDefault()
@@ -3017,7 +2665,7 @@ func (t LocaleLanguageCodeType) ItalianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallItalianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "it"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeItalianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3039,7 +2687,6 @@ func (t LocaleLanguageCodeType) swiftgenCallItalianDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3055,13 +2702,6 @@ func LocaleLanguageCodeItalianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ItalianDefault()
 }
 
-// Locale.LanguageCode.japanese
-var planLocaleLanguageCodeTypeJapaneseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // JapaneseDefault reads Swift property Locale.LanguageCode.japanese.
 func (t LocaleLanguageCodeType) JapaneseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallJapaneseDefault()
@@ -3071,7 +2711,7 @@ func (t LocaleLanguageCodeType) JapaneseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallJapaneseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ja"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeJapaneseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3093,7 +2733,6 @@ func (t LocaleLanguageCodeType) swiftgenCallJapaneseDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3109,13 +2748,6 @@ func LocaleLanguageCodeJapaneseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().JapaneseDefault()
 }
 
-// Locale.LanguageCode.kannada
-var planLocaleLanguageCodeTypeKannadaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KannadaDefault reads Swift property Locale.LanguageCode.kannada.
 func (t LocaleLanguageCodeType) KannadaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKannadaDefault()
@@ -3125,7 +2757,7 @@ func (t LocaleLanguageCodeType) KannadaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKannadaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "kn"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKannadaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3147,7 +2779,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKannadaDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3163,13 +2794,6 @@ func LocaleLanguageCodeKannadaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KannadaDefault()
 }
 
-// Locale.LanguageCode.kashmiri
-var planLocaleLanguageCodeTypeKashmiriDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KashmiriDefault reads Swift property Locale.LanguageCode.kashmiri.
 func (t LocaleLanguageCodeType) KashmiriDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKashmiriDefault()
@@ -3179,7 +2803,7 @@ func (t LocaleLanguageCodeType) KashmiriDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKashmiriDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ks"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKashmiriDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3201,7 +2825,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKashmiriDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3217,13 +2840,6 @@ func LocaleLanguageCodeKashmiriDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KashmiriDefault()
 }
 
-// Locale.LanguageCode.kazakh
-var planLocaleLanguageCodeTypeKazakhDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KazakhDefault reads Swift property Locale.LanguageCode.kazakh.
 func (t LocaleLanguageCodeType) KazakhDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKazakhDefault()
@@ -3233,7 +2849,7 @@ func (t LocaleLanguageCodeType) KazakhDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKazakhDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "kk"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKazakhDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3255,7 +2871,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKazakhDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3271,13 +2886,6 @@ func LocaleLanguageCodeKazakhDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KazakhDefault()
 }
 
-// Locale.LanguageCode.khmer
-var planLocaleLanguageCodeTypeKhmerDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KhmerDefault reads Swift property Locale.LanguageCode.khmer.
 func (t LocaleLanguageCodeType) KhmerDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKhmerDefault()
@@ -3287,7 +2895,7 @@ func (t LocaleLanguageCodeType) KhmerDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKhmerDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "km"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKhmerDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3309,7 +2917,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKhmerDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3325,13 +2932,6 @@ func LocaleLanguageCodeKhmerDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KhmerDefault()
 }
 
-// Locale.LanguageCode.konkani
-var planLocaleLanguageCodeTypeKonkaniDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KonkaniDefault reads Swift property Locale.LanguageCode.konkani.
 func (t LocaleLanguageCodeType) KonkaniDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKonkaniDefault()
@@ -3341,7 +2941,7 @@ func (t LocaleLanguageCodeType) KonkaniDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKonkaniDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "kok"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKonkaniDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3363,7 +2963,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKonkaniDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3379,13 +2978,6 @@ func LocaleLanguageCodeKonkaniDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KonkaniDefault()
 }
 
-// Locale.LanguageCode.korean
-var planLocaleLanguageCodeTypeKoreanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KoreanDefault reads Swift property Locale.LanguageCode.korean.
 func (t LocaleLanguageCodeType) KoreanDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKoreanDefault()
@@ -3395,7 +2987,7 @@ func (t LocaleLanguageCodeType) KoreanDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKoreanDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ko"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKoreanDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3417,7 +3009,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKoreanDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3433,13 +3024,6 @@ func LocaleLanguageCodeKoreanDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KoreanDefault()
 }
 
-// Locale.LanguageCode.kurdish
-var planLocaleLanguageCodeTypeKurdishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KurdishDefault reads Swift property Locale.LanguageCode.kurdish.
 func (t LocaleLanguageCodeType) KurdishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKurdishDefault()
@@ -3449,7 +3033,7 @@ func (t LocaleLanguageCodeType) KurdishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKurdishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ku"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKurdishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3471,7 +3055,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKurdishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3487,13 +3070,6 @@ func LocaleLanguageCodeKurdishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KurdishDefault()
 }
 
-// Locale.LanguageCode.kurdishSorani
-var planLocaleLanguageCodeTypeKurdishSoraniDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KurdishSoraniDefault reads Swift property Locale.LanguageCode.kurdishSorani.
 func (t LocaleLanguageCodeType) KurdishSoraniDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKurdishSoraniDefault()
@@ -3503,7 +3079,7 @@ func (t LocaleLanguageCodeType) KurdishSoraniDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKurdishSoraniDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ckb"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKurdishSoraniDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3525,7 +3101,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKurdishSoraniDefault() (*LocaleLangu
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3541,13 +3116,6 @@ func LocaleLanguageCodeKurdishSoraniDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KurdishSoraniDefault()
 }
 
-// Locale.LanguageCode.kyrgyz
-var planLocaleLanguageCodeTypeKyrgyzDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // KyrgyzDefault reads Swift property Locale.LanguageCode.kyrgyz.
 func (t LocaleLanguageCodeType) KyrgyzDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallKyrgyzDefault()
@@ -3557,7 +3125,7 @@ func (t LocaleLanguageCodeType) KyrgyzDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallKyrgyzDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ky"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeKyrgyzDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3579,7 +3147,6 @@ func (t LocaleLanguageCodeType) swiftgenCallKyrgyzDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3595,13 +3162,6 @@ func LocaleLanguageCodeKyrgyzDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().KyrgyzDefault()
 }
 
-// Locale.LanguageCode.lao
-var planLocaleLanguageCodeTypeLaoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LaoDefault reads Swift property Locale.LanguageCode.lao.
 func (t LocaleLanguageCodeType) LaoDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLaoDefault()
@@ -3611,7 +3171,7 @@ func (t LocaleLanguageCodeType) LaoDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallLaoDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "lo"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeLaoDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3633,7 +3193,6 @@ func (t LocaleLanguageCodeType) swiftgenCallLaoDefault() (*LocaleLanguageCode, e
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3649,13 +3208,6 @@ func LocaleLanguageCodeLaoDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().LaoDefault()
 }
 
-// Locale.LanguageCode.latvian
-var planLocaleLanguageCodeTypeLatvianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LatvianDefault reads Swift property Locale.LanguageCode.latvian.
 func (t LocaleLanguageCodeType) LatvianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLatvianDefault()
@@ -3665,7 +3217,7 @@ func (t LocaleLanguageCodeType) LatvianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallLatvianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "lv"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeLatvianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3687,7 +3239,6 @@ func (t LocaleLanguageCodeType) swiftgenCallLatvianDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3703,13 +3254,6 @@ func LocaleLanguageCodeLatvianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().LatvianDefault()
 }
 
-// Locale.LanguageCode.lithuanian
-var planLocaleLanguageCodeTypeLithuanianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // LithuanianDefault reads Swift property Locale.LanguageCode.lithuanian.
 func (t LocaleLanguageCodeType) LithuanianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallLithuanianDefault()
@@ -3719,7 +3263,7 @@ func (t LocaleLanguageCodeType) LithuanianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallLithuanianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "lt"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeLithuanianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3741,7 +3285,6 @@ func (t LocaleLanguageCodeType) swiftgenCallLithuanianDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3757,13 +3300,6 @@ func LocaleLanguageCodeLithuanianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().LithuanianDefault()
 }
 
-// Locale.LanguageCode.macedonian
-var planLocaleLanguageCodeTypeMacedonianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MacedonianDefault reads Swift property Locale.LanguageCode.macedonian.
 func (t LocaleLanguageCodeType) MacedonianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMacedonianDefault()
@@ -3773,7 +3309,7 @@ func (t LocaleLanguageCodeType) MacedonianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMacedonianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mk"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMacedonianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3795,7 +3331,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMacedonianDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3811,13 +3346,6 @@ func LocaleLanguageCodeMacedonianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MacedonianDefault()
 }
 
-// Locale.LanguageCode.maithili
-var planLocaleLanguageCodeTypeMaithiliDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MaithiliDefault reads Swift property Locale.LanguageCode.maithili.
 func (t LocaleLanguageCodeType) MaithiliDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMaithiliDefault()
@@ -3827,7 +3355,7 @@ func (t LocaleLanguageCodeType) MaithiliDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMaithiliDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mai"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMaithiliDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3849,7 +3377,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMaithiliDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3865,13 +3392,6 @@ func LocaleLanguageCodeMaithiliDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MaithiliDefault()
 }
 
-// Locale.LanguageCode.malay
-var planLocaleLanguageCodeTypeMalayDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalayDefault reads Swift property Locale.LanguageCode.malay.
 func (t LocaleLanguageCodeType) MalayDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMalayDefault()
@@ -3881,7 +3401,7 @@ func (t LocaleLanguageCodeType) MalayDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMalayDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ms"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMalayDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3903,7 +3423,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMalayDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3919,13 +3438,6 @@ func LocaleLanguageCodeMalayDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MalayDefault()
 }
 
-// Locale.LanguageCode.malayalam
-var planLocaleLanguageCodeTypeMalayalamDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalayalamDefault reads Swift property Locale.LanguageCode.malayalam.
 func (t LocaleLanguageCodeType) MalayalamDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMalayalamDefault()
@@ -3935,7 +3447,7 @@ func (t LocaleLanguageCodeType) MalayalamDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMalayalamDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ml"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMalayalamDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -3957,7 +3469,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMalayalamDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -3973,13 +3484,6 @@ func LocaleLanguageCodeMalayalamDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MalayalamDefault()
 }
 
-// Locale.LanguageCode.maltese
-var planLocaleLanguageCodeTypeMalteseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MalteseDefault reads Swift property Locale.LanguageCode.maltese.
 func (t LocaleLanguageCodeType) MalteseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMalteseDefault()
@@ -3989,7 +3493,7 @@ func (t LocaleLanguageCodeType) MalteseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMalteseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mt"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMalteseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4011,7 +3515,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMalteseDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4027,13 +3530,6 @@ func LocaleLanguageCodeMalteseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MalteseDefault()
 }
 
-// Locale.LanguageCode.manipuri
-var planLocaleLanguageCodeTypeManipuriDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ManipuriDefault reads Swift property Locale.LanguageCode.manipuri.
 func (t LocaleLanguageCodeType) ManipuriDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallManipuriDefault()
@@ -4043,7 +3539,7 @@ func (t LocaleLanguageCodeType) ManipuriDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallManipuriDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mni"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeManipuriDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4065,7 +3561,6 @@ func (t LocaleLanguageCodeType) swiftgenCallManipuriDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4081,13 +3576,6 @@ func LocaleLanguageCodeManipuriDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ManipuriDefault()
 }
 
-// Locale.LanguageCode.māori
-var planLocaleLanguageCodeTypeMāoriDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MāoriDefault reads Swift property Locale.LanguageCode.māori.
 func (t LocaleLanguageCodeType) MāoriDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMāoriDefault()
@@ -4097,7 +3585,7 @@ func (t LocaleLanguageCodeType) MāoriDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMāoriDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMāoriDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4119,7 +3607,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMāoriDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4135,13 +3622,6 @@ func LocaleLanguageCodeMāoriDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MāoriDefault()
 }
 
-// Locale.LanguageCode.marathi
-var planLocaleLanguageCodeTypeMarathiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MarathiDefault reads Swift property Locale.LanguageCode.marathi.
 func (t LocaleLanguageCodeType) MarathiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMarathiDefault()
@@ -4151,7 +3631,7 @@ func (t LocaleLanguageCodeType) MarathiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMarathiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMarathiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4173,7 +3653,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMarathiDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4189,13 +3668,6 @@ func LocaleLanguageCodeMarathiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MarathiDefault()
 }
 
-// Locale.LanguageCode.mongolian
-var planLocaleLanguageCodeTypeMongolianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // MongolianDefault reads Swift property Locale.LanguageCode.mongolian.
 func (t LocaleLanguageCodeType) MongolianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallMongolianDefault()
@@ -4205,7 +3677,7 @@ func (t LocaleLanguageCodeType) MongolianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallMongolianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "mn"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeMongolianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4227,7 +3699,6 @@ func (t LocaleLanguageCodeType) swiftgenCallMongolianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4243,13 +3714,6 @@ func LocaleLanguageCodeMongolianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().MongolianDefault()
 }
 
-// Locale.LanguageCode.navajo
-var planLocaleLanguageCodeTypeNavajoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NavajoDefault reads Swift property Locale.LanguageCode.navajo.
 func (t LocaleLanguageCodeType) NavajoDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNavajoDefault()
@@ -4259,7 +3723,7 @@ func (t LocaleLanguageCodeType) NavajoDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallNavajoDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "nv"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNavajoDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4281,7 +3745,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNavajoDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4297,13 +3760,6 @@ func LocaleLanguageCodeNavajoDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().NavajoDefault()
 }
 
-// Locale.LanguageCode.nepali
-var planLocaleLanguageCodeTypeNepaliDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NepaliDefault reads Swift property Locale.LanguageCode.nepali.
 func (t LocaleLanguageCodeType) NepaliDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNepaliDefault()
@@ -4313,7 +3769,7 @@ func (t LocaleLanguageCodeType) NepaliDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallNepaliDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ne"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNepaliDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4335,7 +3791,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNepaliDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4351,13 +3806,6 @@ func LocaleLanguageCodeNepaliDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().NepaliDefault()
 }
 
-// Locale.LanguageCode.norwegian
-var planLocaleLanguageCodeTypeNorwegianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorwegianDefault reads Swift property Locale.LanguageCode.norwegian.
 func (t LocaleLanguageCodeType) NorwegianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorwegianDefault()
@@ -4367,7 +3815,7 @@ func (t LocaleLanguageCodeType) NorwegianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallNorwegianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "no"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNorwegianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4389,7 +3837,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNorwegianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4405,13 +3852,6 @@ func LocaleLanguageCodeNorwegianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().NorwegianDefault()
 }
 
-// Locale.LanguageCode.norwegianBokmål
-var planLocaleLanguageCodeTypeNorwegianBokmålDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorwegianBokmålDefault reads Swift property Locale.LanguageCode.norwegianBokmål.
 func (t LocaleLanguageCodeType) NorwegianBokmålDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorwegianBokmålDefault()
@@ -4421,7 +3861,7 @@ func (t LocaleLanguageCodeType) NorwegianBokmålDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallNorwegianBokmålDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "nb"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNorwegianBokmålDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4443,7 +3883,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNorwegianBokmålDefault() (*LocaleLa
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4459,13 +3898,6 @@ func LocaleLanguageCodeNorwegianBokmålDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().NorwegianBokmålDefault()
 }
 
-// Locale.LanguageCode.norwegianNynorsk
-var planLocaleLanguageCodeTypeNorwegianNynorskDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NorwegianNynorskDefault reads Swift property Locale.LanguageCode.norwegianNynorsk.
 func (t LocaleLanguageCodeType) NorwegianNynorskDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallNorwegianNynorskDefault()
@@ -4475,7 +3907,7 @@ func (t LocaleLanguageCodeType) NorwegianNynorskDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallNorwegianNynorskDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "nn"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNorwegianNynorskDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4497,7 +3929,6 @@ func (t LocaleLanguageCodeType) swiftgenCallNorwegianNynorskDefault() (*LocaleLa
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4513,13 +3944,6 @@ func LocaleLanguageCodeNorwegianNynorskDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().NorwegianNynorskDefault()
 }
 
-// Locale.LanguageCode.odia
-var planLocaleLanguageCodeTypeOdiaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // OdiaDefault reads Swift property Locale.LanguageCode.odia.
 func (t LocaleLanguageCodeType) OdiaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallOdiaDefault()
@@ -4529,7 +3953,7 @@ func (t LocaleLanguageCodeType) OdiaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallOdiaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "or"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeOdiaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4551,7 +3975,6 @@ func (t LocaleLanguageCodeType) swiftgenCallOdiaDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4567,13 +3990,6 @@ func LocaleLanguageCodeOdiaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().OdiaDefault()
 }
 
-// Locale.LanguageCode.pashto
-var planLocaleLanguageCodeTypePashtoDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PashtoDefault reads Swift property Locale.LanguageCode.pashto.
 func (t LocaleLanguageCodeType) PashtoDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPashtoDefault()
@@ -4583,7 +3999,7 @@ func (t LocaleLanguageCodeType) PashtoDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallPashtoDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ps"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypePashtoDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4605,7 +4021,6 @@ func (t LocaleLanguageCodeType) swiftgenCallPashtoDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4621,13 +4036,6 @@ func LocaleLanguageCodePashtoDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().PashtoDefault()
 }
 
-// Locale.LanguageCode.persian
-var planLocaleLanguageCodeTypePersianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PersianDefault reads Swift property Locale.LanguageCode.persian.
 func (t LocaleLanguageCodeType) PersianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPersianDefault()
@@ -4637,7 +4045,7 @@ func (t LocaleLanguageCodeType) PersianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallPersianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "fa"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypePersianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4659,7 +4067,6 @@ func (t LocaleLanguageCodeType) swiftgenCallPersianDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4675,13 +4082,6 @@ func LocaleLanguageCodePersianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().PersianDefault()
 }
 
-// Locale.LanguageCode.polish
-var planLocaleLanguageCodeTypePolishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PolishDefault reads Swift property Locale.LanguageCode.polish.
 func (t LocaleLanguageCodeType) PolishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPolishDefault()
@@ -4691,7 +4091,7 @@ func (t LocaleLanguageCodeType) PolishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallPolishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "pl"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypePolishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4713,7 +4113,6 @@ func (t LocaleLanguageCodeType) swiftgenCallPolishDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4729,13 +4128,6 @@ func LocaleLanguageCodePolishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().PolishDefault()
 }
 
-// Locale.LanguageCode.portuguese
-var planLocaleLanguageCodeTypePortugueseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PortugueseDefault reads Swift property Locale.LanguageCode.portuguese.
 func (t LocaleLanguageCodeType) PortugueseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPortugueseDefault()
@@ -4745,7 +4137,7 @@ func (t LocaleLanguageCodeType) PortugueseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallPortugueseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "pt"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypePortugueseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4767,7 +4159,6 @@ func (t LocaleLanguageCodeType) swiftgenCallPortugueseDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4783,13 +4174,6 @@ func LocaleLanguageCodePortugueseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().PortugueseDefault()
 }
 
-// Locale.LanguageCode.punjabi
-var planLocaleLanguageCodeTypePunjabiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // PunjabiDefault reads Swift property Locale.LanguageCode.punjabi.
 func (t LocaleLanguageCodeType) PunjabiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallPunjabiDefault()
@@ -4799,7 +4183,7 @@ func (t LocaleLanguageCodeType) PunjabiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallPunjabiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "pa"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypePunjabiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4821,7 +4205,6 @@ func (t LocaleLanguageCodeType) swiftgenCallPunjabiDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4837,13 +4220,6 @@ func LocaleLanguageCodePunjabiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().PunjabiDefault()
 }
 
-// Locale.LanguageCode.rohingya
-var planLocaleLanguageCodeTypeRohingyaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RohingyaDefault reads Swift property Locale.LanguageCode.rohingya.
 func (t LocaleLanguageCodeType) RohingyaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRohingyaDefault()
@@ -4853,7 +4229,7 @@ func (t LocaleLanguageCodeType) RohingyaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallRohingyaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "rhg"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeRohingyaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4875,7 +4251,6 @@ func (t LocaleLanguageCodeType) swiftgenCallRohingyaDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4891,13 +4266,6 @@ func LocaleLanguageCodeRohingyaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().RohingyaDefault()
 }
 
-// Locale.LanguageCode.romanian
-var planLocaleLanguageCodeTypeRomanianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RomanianDefault reads Swift property Locale.LanguageCode.romanian.
 func (t LocaleLanguageCodeType) RomanianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRomanianDefault()
@@ -4907,7 +4275,7 @@ func (t LocaleLanguageCodeType) RomanianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallRomanianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ro"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeRomanianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4929,7 +4297,6 @@ func (t LocaleLanguageCodeType) swiftgenCallRomanianDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4945,13 +4312,6 @@ func LocaleLanguageCodeRomanianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().RomanianDefault()
 }
 
-// Locale.LanguageCode.russian
-var planLocaleLanguageCodeTypeRussianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // RussianDefault reads Swift property Locale.LanguageCode.russian.
 func (t LocaleLanguageCodeType) RussianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallRussianDefault()
@@ -4961,7 +4321,7 @@ func (t LocaleLanguageCodeType) RussianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallRussianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ru"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeRussianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -4983,7 +4343,6 @@ func (t LocaleLanguageCodeType) swiftgenCallRussianDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -4999,13 +4358,6 @@ func LocaleLanguageCodeRussianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().RussianDefault()
 }
 
-// Locale.LanguageCode.samoan
-var planLocaleLanguageCodeTypeSamoanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SamoanDefault reads Swift property Locale.LanguageCode.samoan.
 func (t LocaleLanguageCodeType) SamoanDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSamoanDefault()
@@ -5015,7 +4367,7 @@ func (t LocaleLanguageCodeType) SamoanDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSamoanDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sm"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSamoanDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5037,7 +4389,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSamoanDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5053,13 +4404,6 @@ func LocaleLanguageCodeSamoanDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SamoanDefault()
 }
 
-// Locale.LanguageCode.sanskrit
-var planLocaleLanguageCodeTypeSanskritDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SanskritDefault reads Swift property Locale.LanguageCode.sanskrit.
 func (t LocaleLanguageCodeType) SanskritDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSanskritDefault()
@@ -5069,7 +4413,7 @@ func (t LocaleLanguageCodeType) SanskritDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSanskritDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sa"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSanskritDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5091,7 +4435,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSanskritDefault() (*LocaleLanguageCo
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5107,13 +4450,6 @@ func LocaleLanguageCodeSanskritDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SanskritDefault()
 }
 
-// Locale.LanguageCode.santali
-var planLocaleLanguageCodeTypeSantaliDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SantaliDefault reads Swift property Locale.LanguageCode.santali.
 func (t LocaleLanguageCodeType) SantaliDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSantaliDefault()
@@ -5123,7 +4459,7 @@ func (t LocaleLanguageCodeType) SantaliDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSantaliDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sat"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSantaliDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5145,7 +4481,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSantaliDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5161,13 +4496,6 @@ func LocaleLanguageCodeSantaliDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SantaliDefault()
 }
 
-// Locale.LanguageCode.serbian
-var planLocaleLanguageCodeTypeSerbianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SerbianDefault reads Swift property Locale.LanguageCode.serbian.
 func (t LocaleLanguageCodeType) SerbianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSerbianDefault()
@@ -5177,7 +4505,7 @@ func (t LocaleLanguageCodeType) SerbianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSerbianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSerbianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5199,7 +4527,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSerbianDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5215,13 +4542,6 @@ func LocaleLanguageCodeSerbianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SerbianDefault()
 }
 
-// Locale.LanguageCode.sindhi
-var planLocaleLanguageCodeTypeSindhiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SindhiDefault reads Swift property Locale.LanguageCode.sindhi.
 func (t LocaleLanguageCodeType) SindhiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSindhiDefault()
@@ -5231,7 +4551,7 @@ func (t LocaleLanguageCodeType) SindhiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSindhiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sd"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSindhiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5253,7 +4573,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSindhiDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5269,13 +4588,6 @@ func LocaleLanguageCodeSindhiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SindhiDefault()
 }
 
-// Locale.LanguageCode.sinhala
-var planLocaleLanguageCodeTypeSinhalaDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SinhalaDefault reads Swift property Locale.LanguageCode.sinhala.
 func (t LocaleLanguageCodeType) SinhalaDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSinhalaDefault()
@@ -5285,7 +4597,7 @@ func (t LocaleLanguageCodeType) SinhalaDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSinhalaDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "si"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSinhalaDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5307,7 +4619,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSinhalaDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5323,13 +4634,6 @@ func LocaleLanguageCodeSinhalaDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SinhalaDefault()
 }
 
-// Locale.LanguageCode.slovak
-var planLocaleLanguageCodeTypeSlovakDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SlovakDefault reads Swift property Locale.LanguageCode.slovak.
 func (t LocaleLanguageCodeType) SlovakDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSlovakDefault()
@@ -5339,7 +4643,7 @@ func (t LocaleLanguageCodeType) SlovakDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSlovakDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sk"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSlovakDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5361,7 +4665,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSlovakDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5377,13 +4680,6 @@ func LocaleLanguageCodeSlovakDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SlovakDefault()
 }
 
-// Locale.LanguageCode.slovenian
-var planLocaleLanguageCodeTypeSlovenianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SlovenianDefault reads Swift property Locale.LanguageCode.slovenian.
 func (t LocaleLanguageCodeType) SlovenianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSlovenianDefault()
@@ -5393,7 +4689,7 @@ func (t LocaleLanguageCodeType) SlovenianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSlovenianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sl"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSlovenianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5415,7 +4711,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSlovenianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5431,13 +4726,6 @@ func LocaleLanguageCodeSlovenianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SlovenianDefault()
 }
 
-// Locale.LanguageCode.spanish
-var planLocaleLanguageCodeTypeSpanishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SpanishDefault reads Swift property Locale.LanguageCode.spanish.
 func (t LocaleLanguageCodeType) SpanishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSpanishDefault()
@@ -5447,7 +4735,7 @@ func (t LocaleLanguageCodeType) SpanishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSpanishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "es"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSpanishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5469,7 +4757,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSpanishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5485,13 +4772,6 @@ func LocaleLanguageCodeSpanishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SpanishDefault()
 }
 
-// Locale.LanguageCode.swahili
-var planLocaleLanguageCodeTypeSwahiliDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SwahiliDefault reads Swift property Locale.LanguageCode.swahili.
 func (t LocaleLanguageCodeType) SwahiliDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSwahiliDefault()
@@ -5501,7 +4781,7 @@ func (t LocaleLanguageCodeType) SwahiliDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSwahiliDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sw"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSwahiliDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5523,7 +4803,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSwahiliDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5539,13 +4818,6 @@ func LocaleLanguageCodeSwahiliDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SwahiliDefault()
 }
 
-// Locale.LanguageCode.swedish
-var planLocaleLanguageCodeTypeSwedishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // SwedishDefault reads Swift property Locale.LanguageCode.swedish.
 func (t LocaleLanguageCodeType) SwedishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallSwedishDefault()
@@ -5555,7 +4827,7 @@ func (t LocaleLanguageCodeType) SwedishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallSwedishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "sv"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeSwedishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5577,7 +4849,6 @@ func (t LocaleLanguageCodeType) swiftgenCallSwedishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5593,13 +4864,6 @@ func LocaleLanguageCodeSwedishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().SwedishDefault()
 }
 
-// Locale.LanguageCode.tagalog
-var planLocaleLanguageCodeTypeTagalogDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TagalogDefault reads Swift property Locale.LanguageCode.tagalog.
 func (t LocaleLanguageCodeType) TagalogDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTagalogDefault()
@@ -5609,7 +4873,7 @@ func (t LocaleLanguageCodeType) TagalogDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTagalogDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "tl"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTagalogDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5631,7 +4895,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTagalogDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5647,13 +4910,6 @@ func LocaleLanguageCodeTagalogDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TagalogDefault()
 }
 
-// Locale.LanguageCode.tajik
-var planLocaleLanguageCodeTypeTajikDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TajikDefault reads Swift property Locale.LanguageCode.tajik.
 func (t LocaleLanguageCodeType) TajikDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTajikDefault()
@@ -5663,7 +4919,7 @@ func (t LocaleLanguageCodeType) TajikDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTajikDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "tg"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTajikDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5685,7 +4941,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTajikDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5701,13 +4956,6 @@ func LocaleLanguageCodeTajikDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TajikDefault()
 }
 
-// Locale.LanguageCode.tamil
-var planLocaleLanguageCodeTypeTamilDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TamilDefault reads Swift property Locale.LanguageCode.tamil.
 func (t LocaleLanguageCodeType) TamilDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTamilDefault()
@@ -5717,7 +4965,7 @@ func (t LocaleLanguageCodeType) TamilDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTamilDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ta"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTamilDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5739,7 +4987,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTamilDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5755,13 +5002,6 @@ func LocaleLanguageCodeTamilDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TamilDefault()
 }
 
-// Locale.LanguageCode.telugu
-var planLocaleLanguageCodeTypeTeluguDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TeluguDefault reads Swift property Locale.LanguageCode.telugu.
 func (t LocaleLanguageCodeType) TeluguDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTeluguDefault()
@@ -5771,7 +5011,7 @@ func (t LocaleLanguageCodeType) TeluguDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTeluguDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "te"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTeluguDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5793,7 +5033,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTeluguDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5809,13 +5048,6 @@ func LocaleLanguageCodeTeluguDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TeluguDefault()
 }
 
-// Locale.LanguageCode.thai
-var planLocaleLanguageCodeTypeThaiDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // ThaiDefault reads Swift property Locale.LanguageCode.thai.
 func (t LocaleLanguageCodeType) ThaiDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallThaiDefault()
@@ -5825,7 +5057,7 @@ func (t LocaleLanguageCodeType) ThaiDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallThaiDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "th"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeThaiDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5847,7 +5079,6 @@ func (t LocaleLanguageCodeType) swiftgenCallThaiDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5863,13 +5094,6 @@ func LocaleLanguageCodeThaiDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().ThaiDefault()
 }
 
-// Locale.LanguageCode.tibetan
-var planLocaleLanguageCodeTypeTibetanDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TibetanDefault reads Swift property Locale.LanguageCode.tibetan.
 func (t LocaleLanguageCodeType) TibetanDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTibetanDefault()
@@ -5879,7 +5103,7 @@ func (t LocaleLanguageCodeType) TibetanDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTibetanDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "bo"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTibetanDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5901,7 +5125,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTibetanDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5917,13 +5140,6 @@ func LocaleLanguageCodeTibetanDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TibetanDefault()
 }
 
-// Locale.LanguageCode.tongan
-var planLocaleLanguageCodeTypeTonganDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TonganDefault reads Swift property Locale.LanguageCode.tongan.
 func (t LocaleLanguageCodeType) TonganDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTonganDefault()
@@ -5933,7 +5149,7 @@ func (t LocaleLanguageCodeType) TonganDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTonganDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "to"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTonganDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -5955,7 +5171,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTonganDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -5971,13 +5186,6 @@ func LocaleLanguageCodeTonganDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TonganDefault()
 }
 
-// Locale.LanguageCode.turkish
-var planLocaleLanguageCodeTypeTurkishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TurkishDefault reads Swift property Locale.LanguageCode.turkish.
 func (t LocaleLanguageCodeType) TurkishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTurkishDefault()
@@ -5987,7 +5195,7 @@ func (t LocaleLanguageCodeType) TurkishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTurkishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "tr"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTurkishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6009,7 +5217,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTurkishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6025,13 +5232,6 @@ func LocaleLanguageCodeTurkishDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TurkishDefault()
 }
 
-// Locale.LanguageCode.turkmen
-var planLocaleLanguageCodeTypeTurkmenDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // TurkmenDefault reads Swift property Locale.LanguageCode.turkmen.
 func (t LocaleLanguageCodeType) TurkmenDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallTurkmenDefault()
@@ -6041,7 +5241,7 @@ func (t LocaleLanguageCodeType) TurkmenDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallTurkmenDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "tk"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeTurkmenDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6063,7 +5263,6 @@ func (t LocaleLanguageCodeType) swiftgenCallTurkmenDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6079,13 +5278,6 @@ func LocaleLanguageCodeTurkmenDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().TurkmenDefault()
 }
 
-// Locale.LanguageCode.ukrainian
-var planLocaleLanguageCodeTypeUkrainianDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UkrainianDefault reads Swift property Locale.LanguageCode.ukrainian.
 func (t LocaleLanguageCodeType) UkrainianDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUkrainianDefault()
@@ -6095,7 +5287,7 @@ func (t LocaleLanguageCodeType) UkrainianDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallUkrainianDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "uk"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeUkrainianDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6117,7 +5309,6 @@ func (t LocaleLanguageCodeType) swiftgenCallUkrainianDefault() (*LocaleLanguageC
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6133,13 +5324,6 @@ func LocaleLanguageCodeUkrainianDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().UkrainianDefault()
 }
 
-// Locale.LanguageCode.urdu
-var planLocaleLanguageCodeTypeUrduDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UrduDefault reads Swift property Locale.LanguageCode.urdu.
 func (t LocaleLanguageCodeType) UrduDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUrduDefault()
@@ -6149,7 +5333,7 @@ func (t LocaleLanguageCodeType) UrduDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallUrduDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ur"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeUrduDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6171,7 +5355,6 @@ func (t LocaleLanguageCodeType) swiftgenCallUrduDefault() (*LocaleLanguageCode, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6187,13 +5370,6 @@ func LocaleLanguageCodeUrduDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().UrduDefault()
 }
 
-// Locale.LanguageCode.uyghur
-var planLocaleLanguageCodeTypeUyghurDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UyghurDefault reads Swift property Locale.LanguageCode.uyghur.
 func (t LocaleLanguageCodeType) UyghurDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUyghurDefault()
@@ -6203,7 +5379,7 @@ func (t LocaleLanguageCodeType) UyghurDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallUyghurDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "ug"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeUyghurDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6225,7 +5401,6 @@ func (t LocaleLanguageCodeType) swiftgenCallUyghurDefault() (*LocaleLanguageCode
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6241,13 +5416,6 @@ func LocaleLanguageCodeUyghurDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().UyghurDefault()
 }
 
-// Locale.LanguageCode.uzbek
-var planLocaleLanguageCodeTypeUzbekDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // UzbekDefault reads Swift property Locale.LanguageCode.uzbek.
 func (t LocaleLanguageCodeType) UzbekDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallUzbekDefault()
@@ -6257,7 +5425,7 @@ func (t LocaleLanguageCodeType) UzbekDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallUzbekDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "uz"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeUzbekDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6279,7 +5447,6 @@ func (t LocaleLanguageCodeType) swiftgenCallUzbekDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6295,13 +5462,6 @@ func LocaleLanguageCodeUzbekDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().UzbekDefault()
 }
 
-// Locale.LanguageCode.vietnamese
-var planLocaleLanguageCodeTypeVietnameseDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // VietnameseDefault reads Swift property Locale.LanguageCode.vietnamese.
 func (t LocaleLanguageCodeType) VietnameseDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallVietnameseDefault()
@@ -6311,7 +5471,7 @@ func (t LocaleLanguageCodeType) VietnameseDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallVietnameseDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "vi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeVietnameseDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6333,7 +5493,6 @@ func (t LocaleLanguageCodeType) swiftgenCallVietnameseDefault() (*LocaleLanguage
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6349,13 +5508,6 @@ func LocaleLanguageCodeVietnameseDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().VietnameseDefault()
 }
 
-// Locale.LanguageCode.welsh
-var planLocaleLanguageCodeTypeWelshDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // WelshDefault reads Swift property Locale.LanguageCode.welsh.
 func (t LocaleLanguageCodeType) WelshDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallWelshDefault()
@@ -6365,7 +5517,7 @@ func (t LocaleLanguageCodeType) WelshDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallWelshDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "cy"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeWelshDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6387,7 +5539,6 @@ func (t LocaleLanguageCodeType) swiftgenCallWelshDefault() (*LocaleLanguageCode,
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -6403,13 +5554,6 @@ func LocaleLanguageCodeWelshDefault() *LocaleLanguageCode {
 	return Default().LocaleLanguageCode().WelshDefault()
 }
 
-// Locale.LanguageCode.yiddish
-var planLocaleLanguageCodeTypeYiddishDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV12LanguageCodeV13stringLiteralAESS_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // YiddishDefault reads Swift property Locale.LanguageCode.yiddish.
 func (t LocaleLanguageCodeType) YiddishDefault() *LocaleLanguageCode {
 	swiftgenResult0, swiftgenErr := t.swiftgenCallYiddishDefault()
@@ -6419,7 +5563,7 @@ func (t LocaleLanguageCodeType) YiddishDefault() *LocaleLanguageCode {
 
 func (t LocaleLanguageCodeType) swiftgenCallYiddishDefault() (*LocaleLanguageCode, error) {
 	var _swiftDefault0 string = "yi"
-	bp, err := t.lib.bind(planLocaleLanguageCodeTypeYiddishDefault)
+	bp, err := t.lib.bind(planLocaleLanguageCodeTypeNewStringLiteral)
 	if err != nil {
 		return nil, err
 	}
@@ -6441,7 +5585,6 @@ func (t LocaleLanguageCodeType) swiftgenCallYiddishDefault() (*LocaleLanguageCod
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

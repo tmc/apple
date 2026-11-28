@@ -14,13 +14,13 @@ package metal
 //
 // # Initializers
 //
-// - init()
-// - init(x:y:)
+//   - init()
+//   - init(x:y:)
 //
 // # Instance Properties
 //
-// - x
-// - y
+//   - x
+//   - y
 //
 // See https://developer.apple.com/documentation/metal/mtlsampleposition for the Swift documentation.
 type MTLSamplePosition struct {

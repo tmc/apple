@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TLSType provides static members and constructors for Swift Network.TLS.
+// TLSType exposes static Swift Network.TLS members on a specific [Library].
 type TLSType struct {
 	lib *Library
 }
@@ -54,24 +54,24 @@ func (t TLSType) AdoptSwiftValue(owned *swiftgo.Value) (*TLS, error) {
 //
 // # Initializers
 //
-// - init()
-// - init(_:)
+//   - init()
+//   - init(_:)
 //
 // # Instance Methods
 //
-// - applicationProtocols(_:)
-// - certificateValidator(_:)
-// - cipherSuiteGroups(_:)
-// - cipherSuites(_:)
-// - earlyDataEnabled(_:)
-// - localIdentity(_:)
-// - peerAuthentication(_:)
-// - ticketsEnabled(_:)
-// - version(min:max:)
+//   - applicationProtocols(_:)
+//   - certificateValidator(_:)
+//   - cipherSuiteGroups(_:)
+//   - cipherSuites(_:)
+//   - earlyDataEnabled(_:)
+//   - localIdentity(_:)
+//   - peerAuthentication(_:)
+//   - ticketsEnabled(_:)
+//   - version(min:max:)
 //
 // # Enumerations
 //
-// - TLS.PeerAuthentication
+//   - TLS.PeerAuthentication
 //
 // Introduced in macOS 26.0.
 //
@@ -160,7 +160,7 @@ var planTLSPeerAuthentication = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - preference — The peer authentication preference.
+//   - preference: The peer authentication preference.
 //
 // See https://developer.apple.com/documentation/network/tls/peerauthentication%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -261,7 +261,7 @@ var planTLSCipherSuites = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - suites — The cipher suites to set.
+//   - suites: The cipher suites to set.
 //
 // See https://developer.apple.com/documentation/network/tls/ciphersuites%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -343,7 +343,7 @@ var planTLSCipherSuiteGroups = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - groups — The cipher suite groups to set.
+//   - groups: The cipher suite groups to set.
 //
 // See https://developer.apple.com/documentation/network/tls/ciphersuitegroups%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -427,7 +427,7 @@ var planTLSEarlyDataEnabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - enabled — True to enable early data, false otherwise.
+//   - enabled: True to enable early data, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tls/earlydataenabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -458,7 +458,7 @@ var planTLSTicketsEnabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - enabled — True if enabled, false otherwise.
+//   - enabled: True if enabled, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tls/ticketsenabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

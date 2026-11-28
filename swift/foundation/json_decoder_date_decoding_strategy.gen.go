@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// JSONDecoderDateDecodingStrategyType provides static members and constructors for Swift Foundation.JSONDecoder.DateDecodingStrategy.
+// JSONDecoderDateDecodingStrategyType exposes static Swift Foundation.JSONDecoder.DateDecodingStrategy members on a specific [Library].
 type JSONDecoderDateDecodingStrategyType struct {
 	lib *Library
 }
@@ -43,21 +43,21 @@ func (t JSONDecoderDateDecodingStrategyType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Default Formats
 //
-// - JSONDecoder.DateDecodingStrategy.deferredToDate
+//   - JSONDecoder.DateDecodingStrategy.deferredToDate
 //
 // # Standard Formats
 //
-// - JSONDecoder.DateDecodingStrategy.iso8601
+//   - JSONDecoder.DateDecodingStrategy.iso8601
 //
 // # Custom Formats
 //
-// - JSONDecoder.DateDecodingStrategy.formatted(_:)
-// - JSONDecoder.DateDecodingStrategy.custom(_:)
+//   - JSONDecoder.DateDecodingStrategy.formatted(_:)
+//   - JSONDecoder.DateDecodingStrategy.custom(_:)
 //
 // # Epoch Formats
 //
-// - JSONDecoder.DateDecodingStrategy.millisecondsSince1970
-// - JSONDecoder.DateDecodingStrategy.secondsSince1970
+//   - JSONDecoder.DateDecodingStrategy.millisecondsSince1970
+//   - JSONDecoder.DateDecodingStrategy.secondsSince1970
 //
 // Introduced in macOS 10.10.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P521SigningECDSASignatureType provides static members and constructors for Swift CryptoKit.P521.Signing.ECDSASignature.
+// P521SigningECDSASignatureType exposes static Swift CryptoKit.P521.Signing.ECDSASignature members on a specific [Library].
 type P521SigningECDSASignatureType struct {
 	lib *Library
 }
@@ -150,7 +150,6 @@ func (t P521SigningECDSASignatureType) NewRawRepresentation[D DataProtocol](rawR
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -213,7 +212,6 @@ func (t P521SigningECDSASignatureType) NewDerRepresentation[D DataProtocol](derR
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

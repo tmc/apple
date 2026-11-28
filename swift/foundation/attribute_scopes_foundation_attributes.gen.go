@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.
+// AttributeScopesFoundationAttributesType exposes static Swift Foundation.AttributeScopes.FoundationAttributes members on a specific [Library].
 type AttributeScopesFoundationAttributesType struct {
 	lib *Library
 }
@@ -44,95 +44,95 @@ func (t AttributeScopesFoundationAttributesType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Using date attributes
 //
-// - dateField
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute
+//   - dateField
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute
 //
 // # Using language attributes
 //
-// - languageIdentifier
-// - AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute
+//   - languageIdentifier
+//   - AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute
 //
 // # Using URL attributes
 //
-// - imageURL
-// - AttributeScopes.FoundationAttributes.ImageURLAttribute
-// - link
-// - AttributeScopes.FoundationAttributes.LinkAttribute
+//   - imageURL
+//   - AttributeScopes.FoundationAttributes.ImageURLAttribute
+//   - link
+//   - AttributeScopes.FoundationAttributes.LinkAttribute
 //
 // # Using presentation intent attributes
 //
-// - inlinePresentationIntent
-// - AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute
-// - InlinePresentationIntent
-// - presentationIntent
-// - AttributeScopes.FoundationAttributes.PresentationIntentAttribute
-// - PresentationIntent
+//   - inlinePresentationIntent
+//   - AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute
+//   - InlinePresentationIntent
+//   - presentationIntent
+//   - AttributeScopes.FoundationAttributes.PresentationIntentAttribute
+//   - PresentationIntent
 //
 // # Using alternative description attributes
 //
-// - alternateDescription
-// - AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute
+//   - alternateDescription
+//   - AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute
 //
 // # Using string formatting attributes
 //
-// - replacementIndex
-// - AttributeScopes.FoundationAttributes.ReplacementIndexAttribute
+//   - replacementIndex
+//   - AttributeScopes.FoundationAttributes.ReplacementIndexAttribute
 //
 // # Using string localization attributes
 //
-// - localizedStringArgumentAttributes
-// - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes
+//   - localizedStringArgumentAttributes
+//   - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes
 //
 // # Using automatic grammar agreement attributes
 //
-// - inflect
-// - AttributeScopes.FoundationAttributes.InflectionRuleAttribute
-// - agreementArgument
-// - AttributeScopes.FoundationAttributes.AgreementArgumentAttribute
-// - agreementConcept
-// - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
-// - morphology
-// - AttributeScopes.FoundationAttributes.MorphologyAttribute
-// - referentConcept
-// - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
-// - inflectionAlternative
-// - AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute
+//   - inflect
+//   - AttributeScopes.FoundationAttributes.InflectionRuleAttribute
+//   - agreementArgument
+//   - AttributeScopes.FoundationAttributes.AgreementArgumentAttribute
+//   - agreementConcept
+//   - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
+//   - morphology
+//   - AttributeScopes.FoundationAttributes.MorphologyAttribute
+//   - referentConcept
+//   - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
+//   - inflectionAlternative
+//   - AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute
 //
 // # Using number formatting attributes
 //
-// - numberFormat
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes
+//   - numberFormat
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes
 //
 // # Using person name component attributes
 //
-// - personNameComponent
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute
+//   - personNameComponent
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute
 //
 // # Using Markdown source position attributes
 //
-// - markdownSourcePosition
-// - AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute
+//   - markdownSourcePosition
+//   - AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute
 //
 // # Structures
 //
-// - AttributeScopes.FoundationAttributes.MeasurementAttribute
+//   - AttributeScopes.FoundationAttributes.MeasurementAttribute
 //
 // # Instance Properties
 //
-// - byteCount
-// - durationField
-// - listItemDelimiter
-// - localizedNumberFormat
-// - measurement
-// - writingDirection
+//   - byteCount
+//   - durationField
+//   - listItemDelimiter
+//   - localizedNumberFormat
+//   - measurement
+//   - writingDirection
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute
-// - AttributeScopes.FoundationAttributes.DurationFieldAttribute
-// - AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute
-// - AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute
-// - AttributeScopes.FoundationAttributes.WritingDirectionAttribute
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute
+//   - AttributeScopes.FoundationAttributes.DurationFieldAttribute
+//   - AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute
+//   - AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute
+//   - AttributeScopes.FoundationAttributes.WritingDirectionAttribute
 //
 // Introduced in macOS 12.0.
 //

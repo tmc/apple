@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SymmetricKeyType provides static members and constructors for Swift CryptoKit.SymmetricKey.
+// SymmetricKeyType exposes static Swift CryptoKit.SymmetricKey members on a specific [Library].
 type SymmetricKeyType struct {
 	lib *Library
 }
@@ -50,12 +50,12 @@ func (t SymmetricKeyType) AdoptSwiftValue(owned *swiftgo.Value) (*SymmetricKey, 
 //
 // # Creating a key
 //
-// - init(data:)
-// - init(size:)
+//   - init(data:)
+//   - init(size:)
 //
 // # Getting the key length
 //
-// - bitCount
+//   - bitCount
 //
 // Introduced in macOS 10.15.
 //
@@ -113,7 +113,7 @@ var planSymmetricKeyTypeNewData = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - data — The contiguous bytes from which to create the key.
+//   - data: The contiguous bytes from which to create the key.
 //
 // Introduced in macOS 10.15.
 //
@@ -158,7 +158,6 @@ func (t SymmetricKeyType) NewData[D ContiguousBytes](data D) (*SymmetricKey, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -174,7 +173,7 @@ func (t SymmetricKeyType) NewData[D ContiguousBytes](data D) (*SymmetricKey, err
 //
 // # Swift parameters
 //
-// - data — The contiguous bytes from which to create the key.
+//   - data: The contiguous bytes from which to create the key.
 //
 // Introduced in macOS 10.15.
 //
@@ -196,7 +195,7 @@ var planSymmetricKeyTypeNewSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - size — The size of the key to generate. You can use one of the standard sizes, like bits256, or you can create a key of custom length by initializing a SymmetricKeySize instance with a non-standard value.
+//   - size: The size of the key to generate. You can use one of the standard sizes, like bits256, or you can create a key of custom length by initializing a SymmetricKeySize instance with a non-standard value.
 //
 // Introduced in macOS 10.15.
 //
@@ -248,7 +247,7 @@ func (t SymmetricKeyType) swiftgenCallNewSize(size *SymmetricKeySize) (*Symmetri
 //
 // # Swift parameters
 //
-// - size — The size of the key to generate. You can use one of the standard sizes, like bits256, or you can create a key of custom length by initializing a SymmetricKeySize instance with a non-standard value.
+//   - size: The size of the key to generate. You can use one of the standard sizes, like bits256, or you can create a key of custom length by initializing a SymmetricKeySize instance with a non-standard value.
 //
 // Introduced in macOS 10.15.
 //
@@ -321,6 +320,8 @@ func (t SymmetricKeyType) Equal(lhs *SymmetricKey, rhs *SymmetricKey) (bool, err
 }
 
 // SymmetricKeyEqual calls Swift SymmetricKey.==(lhs:rhs:).
+//
+// Prefer [SymmetricKey.Equal] when comparing an existing value.
 func SymmetricKeyEqual(lhs *SymmetricKey, rhs *SymmetricKey) (bool, error) {
 	return Default().SymmetricKey().Equal(lhs, rhs)
 }

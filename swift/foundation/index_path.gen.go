@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IndexPathType provides static members and constructors for Swift Foundation.IndexPath.
+// IndexPathType exposes static Swift Foundation.IndexPath members on a specific [Library].
 type IndexPathType struct {
 	lib *Library
 }
@@ -51,56 +51,56 @@ func (t IndexPathType) AdoptSwiftValue(owned *swiftgo.Value) (*IndexPath, error)
 //
 // # Creating Index Paths
 //
-// - init()
-// - init(index:)
-// - init(arrayLiteral:)
-// - init(indexes:)
-// - init(indexes:)
+//   - init()
+//   - init(index:)
+//   - init(arrayLiteral:)
+//   - init(indexes:)
+//   - init(indexes:)
 //
 // # Working with Special Node Names
 //
-// - item
-// - row
-// - section
+//   - item
+//   - row
+//   - section
 //
 // # Adding Nodes
 //
-// - +(_:_:)
-// - +=(_:_:)
+//   - +(_:_:)
+//   - +=(_:_:)
 //
 // # Selecting Nodes
 //
-// - append(_:)
-// - append(_:)
-// - append(_:)
-// - appending(_:)
-// - appending(_:)
-// - appending(_:)
-// - compare(_:)
-// - dropLast()
+//   - append(_:)
+//   - append(_:)
+//   - append(_:)
+//   - appending(_:)
+//   - appending(_:)
+//   - appending(_:)
+//   - compare(_:)
+//   - dropLast()
 //
 // # Excluding Nodes
 //
-// - dropLast()
+//   - dropLast()
 //
 // # Comparing Index Paths
 //
-// - compare(_:)
+//   - compare(_:)
 //
 // # Using Reference Types
 //
-// - NSIndexPath
+//   - NSIndexPath
 //
 // # Initializers
 //
-// - init(item:section:)
-// - init(item:section:)
-// - init(row:section:)
+//   - init(item:section:)
+//   - init(item:section:)
+//   - init(row:section:)
 //
 // # Instance Properties
 //
-// - item
-// - section
+//   - item
+//   - section
 //
 // Introduced in macOS 10.10.
 //
@@ -178,26 +178,122 @@ func NewIndexPath() *IndexPath {
 
 // IndexPath.init(indexes:)
 var planIndexPathTypeNewIndexes = swiftcall.Plan{
+	Symbol: "$s10Foundation9IndexPathV7indexesACx_tcSTRzSi7ElementRtzlufC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewIndexes calls Swift IndexPath.init(indexes:).
+//
+// Creates an index path from a sequence of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexpath/init%28indexes:%29-55we8 for the Swift documentation.
+func (t IndexPathType) NewIndexes[ElementSequence Sequence](indexes ElementSequence) (*IndexPath, error) {
+	bp, err := t.lib.bind(planIndexPathTypeNewIndexes)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := indexes.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(indexes)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$sSiN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.Int")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSTMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation9IndexPathVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &IndexPath{lib: t.lib, val: retVal}, nil
+}
+
+// NewIndexPathIndexes calls Swift IndexPath.init(indexes:).
+//
+// Creates an index path from a sequence of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexpath/init%28indexes:%29-55we8 for the Swift documentation.
+func NewIndexPathIndexes[ElementSequence Sequence](indexes ElementSequence) (*IndexPath, error) {
+	return Default().IndexPath().NewIndexes[ElementSequence](indexes)
+}
+
+// IndexPath.init(indexes:)
+var planIndexPathTypeNewIndexesArray = swiftcall.Plan{
 	Symbol: "$s10Foundation9IndexPathV7indexesACSaySiG_tcfC", IndirectResult: true,
 	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
 	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
-// NewIndexes calls Swift IndexPath.init(indexes:).
+// NewIndexesArray calls Swift IndexPath.init(indexes:).
 //
 // Creates an index path from an array of elements.
 //
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexpath/init%28indexes:%29-7auqk for the Swift documentation.
-func (t IndexPathType) NewIndexes(indexes []int) *IndexPath {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewIndexes(indexes)
+func (t IndexPathType) NewIndexesArray(indexes []int) *IndexPath {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewIndexesArray(indexes)
 	t.lib.recordError(swiftgenErr)
 	return swiftgenResult0
 }
 
-func (t IndexPathType) swiftgenCallNewIndexes(indexes []int) (*IndexPath, error) {
-	bp, err := t.lib.bind(planIndexPathTypeNewIndexes)
+func (t IndexPathType) swiftgenCallNewIndexesArray(indexes []int) (*IndexPath, error) {
+	bp, err := t.lib.bind(planIndexPathTypeNewIndexesArray)
 	if err != nil {
 		return nil, err
 	}
@@ -228,7 +324,6 @@ func (t IndexPathType) swiftgenCallNewIndexes(indexes []int) (*IndexPath, error)
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -238,15 +333,15 @@ func (t IndexPathType) swiftgenCallNewIndexes(indexes []int) (*IndexPath, error)
 	return &IndexPath{lib: t.lib, val: retVal}, nil
 }
 
-// NewIndexPathIndexes calls Swift IndexPath.init(indexes:).
+// NewIndexPathIndexesArray calls Swift IndexPath.init(indexes:).
 //
 // Creates an index path from an array of elements.
 //
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexpath/init%28indexes:%29-7auqk for the Swift documentation.
-func NewIndexPathIndexes(indexes []int) *IndexPath {
-	return Default().IndexPath().NewIndexes(indexes)
+func NewIndexPathIndexesArray(indexes []int) *IndexPath {
+	return Default().IndexPath().NewIndexesArray(indexes)
 }
 
 // IndexPath.init(index:)
@@ -723,6 +818,8 @@ func (t IndexPathType) Equal(lhs *IndexPath, rhs *IndexPath) (bool, error) {
 }
 
 // IndexPathEqual calls Swift IndexPath.==(lhs:rhs:).
+//
+// Prefer [IndexPath.Equal] when comparing an existing value.
 func IndexPathEqual(lhs *IndexPath, rhs *IndexPath) (bool, error) {
 	return Default().IndexPath().Equal(lhs, rhs)
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolDefinitionType provides static members and constructors for Swift Network.NWProtocolDefinition.
+// NWProtocolDefinitionType exposes static Swift Network.NWProtocolDefinition members on a specific [Library].
 type NWProtocolDefinitionType struct {
 	lib *Library
 }
@@ -46,7 +46,7 @@ func (t NWProtocolDefinitionType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProt
 //
 // # Inspecting Protocol Definitions
 //
-// - name
+//   - name
 //
 // Introduced in macOS 10.14.
 //
@@ -136,6 +136,8 @@ func (t NWProtocolDefinitionType) Equal(lhs *NWProtocolDefinition, rhs *NWProtoc
 }
 
 // NWProtocolDefinitionEqual calls Swift NWProtocolDefinition.==(lhs:rhs:).
+//
+// Prefer [NWProtocolDefinition.Equal] when comparing an existing value.
 func NWProtocolDefinitionEqual(lhs *NWProtocolDefinition, rhs *NWProtocolDefinition) (bool, error) {
 	return Default().NWProtocolDefinition().Equal(lhs, rhs)
 }

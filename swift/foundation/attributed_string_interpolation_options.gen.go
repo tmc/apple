@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringInterpolationOptionsType provides static members and constructors for Swift Foundation.AttributedString.InterpolationOptions.
+// AttributedStringInterpolationOptionsType exposes static Swift Foundation.AttributedString.InterpolationOptions members on a specific [Library].
 type AttributedStringInterpolationOptionsType struct {
 	lib *Library
 }
@@ -44,7 +44,7 @@ func (t AttributedStringInterpolationOptionsType) AdoptSwiftValue(owned *swiftgo
 //
 // # Type Properties
 //
-// - insertAttributesWithoutMerging
+//   - insertAttributesWithoutMerging
 //
 // Introduced in macOS 12.0.
 //

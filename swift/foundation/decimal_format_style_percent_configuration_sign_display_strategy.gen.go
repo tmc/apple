@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentConfigurationSignDisplayStrategyType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.Configuration.SignDisplayStrategy.
+// DecimalFormatStylePercentConfigurationSignDisplayStrategyType exposes static Swift Foundation.Decimal.FormatStyle.Percent.Configuration.SignDisplayStrategy members on a specific [Library].
 type DecimalFormatStylePercentConfigurationSignDisplayStrategyType struct {
 	lib *Library
 }
@@ -43,9 +43,9 @@ func (t DecimalFormatStylePercentConfigurationSignDisplayStrategyType) AdoptSwif
 //
 // # Sign display strategies
 //
-// - automatic
-// - always(includingZero:)
-// - never
+//   - automatic
+//   - always(includingZero:)
+//   - never
 //
 // Introduced in macOS 12.0.
 //

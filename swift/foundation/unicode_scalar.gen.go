@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UnicodeScalarType provides static members and constructors for Swift Swift.Unicode.Scalar.
+// UnicodeScalarType exposes static Swift Swift.Unicode.Scalar members on a specific [Library].
 type UnicodeScalarType struct {
 	lib *Library
 }

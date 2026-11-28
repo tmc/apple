@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesInflectionAlternativeAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute.
+// AttributeScopesFoundationAttributesInflectionAlternativeAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesInflectionAlternativeAttributeType struct {
 	lib *Library
 }

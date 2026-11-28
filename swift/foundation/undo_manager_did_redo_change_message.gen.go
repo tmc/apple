@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UndoManagerDidRedoChangeMessageType provides static members and constructors for Swift Foundation.UndoManager.DidRedoChangeMessage.
+// UndoManagerDidRedoChangeMessageType exposes static Swift Foundation.UndoManager.DidRedoChangeMessage members on a specific [Library].
 type UndoManagerDidRedoChangeMessageType struct {
 	lib *Library
 }
@@ -56,11 +56,11 @@ func (t UndoManagerDidRedoChangeMessageType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Initializers
 //
-// - init(groupIsDiscardable:)
+//   - init(groupIsDiscardable:)
 //
 // # Instance Properties
 //
-// - groupIsDiscardable
+//   - groupIsDiscardable
 //
 // Introduced in macOS 26.0.
 //
@@ -141,7 +141,7 @@ var planUndoManagerDidRedoChangeMessageTypeNewGroupIsDiscardable = swiftcall.Pla
 //
 // # Swift parameters
 //
-// - groupIsDiscardable — A Boolean value that indicates whether the undo group is discardable.
+//   - groupIsDiscardable: A Boolean value that indicates whether the undo group is discardable.
 //
 // Introduced in macOS 26.0.
 //
@@ -167,7 +167,7 @@ func (t UndoManagerDidRedoChangeMessageType) NewGroupIsDiscardable(groupIsDiscar
 //
 // # Swift parameters
 //
-// - groupIsDiscardable — A Boolean value that indicates whether the undo group is discardable.
+//   - groupIsDiscardable: A Boolean value that indicates whether the undo group is discardable.
 //
 // Introduced in macOS 26.0.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLResourceType provides static members and constructors for Swift Foundation.URLResource.
+// URLResourceType exposes static Swift Foundation.URLResource members on a specific [Library].
 type URLResourceType struct {
 	lib *Library
 }
@@ -50,14 +50,14 @@ func (t URLResourceType) AdoptSwiftValue(owned *swiftgo.Value) (*URLResource, er
 //
 // # Creating a URL resource
 //
-// - init(name:subdirectory:locale:bundle:)
+//   - init(name:subdirectory:locale:bundle:)
 //
 // # Accessing resource properties
 //
-// - bundle
-// - name
-// - subdirectory
-// - locale
+//   - bundle
+//   - name
+//   - subdirectory
+//   - locale
 //
 // Introduced in macOS 13.0.
 //
@@ -231,6 +231,8 @@ func (t URLResourceType) Equal(lhs *URLResource, rhs *URLResource) (bool, error)
 }
 
 // URLResourceEqual calls Swift URLResource.==(a:b:).
+//
+// Prefer [URLResource.Equal] when comparing an existing value.
 func URLResourceEqual(lhs *URLResource, rhs *URLResource) (bool, error) {
 	return Default().URLResource().Equal(lhs, rhs)
 }

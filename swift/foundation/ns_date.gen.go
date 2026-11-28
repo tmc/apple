@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDateType provides static members and constructors for Swift Foundation.NSDate.
+// NSDateType exposes static Swift Foundation.NSDate members on a specific [Library].
 type NSDateType struct {
 	lib *Library
 }
@@ -55,88 +55,88 @@ func (t NSDateType) AdoptSwiftValue(owned *swiftgo.Value) (*NSDate, error) {
 //
 // If you want to subclass NSDate to obtain behavior different than that provided by the private or public subclasses, you must:
 //
-// - Declare a suitable instance variable to hold the date and time value (relative to an absolute reference date)
+//   - Declare a suitable instance variable to hold the date and time value (relative to an absolute reference date)
 //
-// - Override the timeIntervalSinceReferenceDate instance method to provide the correct date and time value based on your instance variable
+//   - Override the timeIntervalSinceReferenceDate instance method to provide the correct date and time value based on your instance variable
 //
-// - Override init(timeIntervalSinceReferenceDate:), one of the designated initializer methods
+//   - Override init(timeIntervalSinceReferenceDate:), one of the designated initializer methods
 //
-// - If creating a subclass that represents a calendrical system, define methods that partition past and future periods into the units of this calendar
+//   - If creating a subclass that represents a calendrical system, define methods that partition past and future periods into the units of this calendar
 //
-// - Implement the methods required by the NSCopying and NSCoding protocols, because NSDate adopts these protocols
+//   - Implement the methods required by the NSCopying and NSCoding protocols, because NSDate adopts these protocols
 //
 // Your subclass may use a different reference date than the absolute reference date used by NSDate (00:00:00 UTC on 1 January 2001). If it does, it must still use the absolute reference date in its implementations of the methods timeIntervalSinceReferenceDate and init(timeIntervalSinceReferenceDate:). That is, the reference date referred to in the titles of these methods is the absolute reference date. If you do not use the absolute reference date in these methods, comparisons between NSDate objects of your subclass and NSDate objects of a private subclass will not work.
 //
 // # Initializing a Date
 //
-// - init()
-// - init(timeIntervalSinceNow:)
-// - init(timeIntervalSinceReferenceDate:)
-// - init(timeIntervalSince1970:)
-// - init(coder:)
+//   - init()
+//   - init(timeIntervalSinceNow:)
+//   - init(timeIntervalSinceReferenceDate:)
+//   - init(timeIntervalSince1970:)
+//   - init(coder:)
 //
 // # Getting Temporal Boundaries
 //
-// - distantFuture
-// - distantPast
+//   - distantFuture
+//   - distantPast
 //
 // # Retrieving the Current Date
 //
-// - now
+//   - now
 //
 // # Comparing Dates
 //
-// - isEqual(to:)
-// - earlierDate(_:)
-// - laterDate(_:)
-// - compare(_:)
+//   - isEqual(to:)
+//   - earlierDate(_:)
+//   - laterDate(_:)
+//   - compare(_:)
 //
 // # Getting Time Intervals
 //
-// - timeIntervalSince(_:)
-// - timeIntervalSinceNow
-// - timeIntervalSinceReferenceDate
-// - timeIntervalSince1970
-// - timeIntervalSinceReferenceDate
-// - NSTimeIntervalSince1970
+//   - timeIntervalSince(_:)
+//   - timeIntervalSinceNow
+//   - timeIntervalSinceReferenceDate
+//   - timeIntervalSince1970
+//   - timeIntervalSinceReferenceDate
+//   - NSTimeIntervalSince1970
 //
 // # Adding Time Intervals
 //
-// - addingTimeInterval(_:)
+//   - addingTimeInterval(_:)
 //
 // # Describing Dates
 //
-// - description
-// - description(with:)
-// - customPlaygroundQuickLook
+//   - description
+//   - description(with:)
+//   - customPlaygroundQuickLook
 //
 // # Recognizing Notifications
 //
-// - NSSystemClockDidChange
+//   - NSSystemClockDidChange
 //
 // # Legacy Operations
 //
-// - date(withNaturalLanguageString:)
-// - date(withNaturalLanguageString:locale:)
-// - date(with:)
-// - init(string:)
-// - addTimeInterval(_:)
-// - date(withCalendarFormat:timeZone:)
-// - description(withCalendarFormat:timeZone:locale:)
+//   - date(withNaturalLanguageString:)
+//   - date(withNaturalLanguageString:locale:)
+//   - date(with:)
+//   - init(string:)
+//   - addTimeInterval(_:)
+//   - date(withCalendarFormat:timeZone:)
+//   - description(withCalendarFormat:timeZone:locale:)
 //
 // # Initializers
 //
-// - init(SRAbsoluteTime:)
-// - init(SRAbsoluteTime:)
-// - init(timeInterval:since:)
+//   - init(SRAbsoluteTime:)
+//   - init(SRAbsoluteTime:)
+//   - init(timeInterval:since:)
 //
 // # Instance Properties
 //
-// - srAbsoluteTime
+//   - srAbsoluteTime
 //
 // # Default Implementations
 //
-// - NSDate Implementations
+//   - NSDate Implementations
 //
 // Introduced in macOS 10.0.
 //

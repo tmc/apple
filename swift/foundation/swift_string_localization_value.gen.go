@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SwiftStringLocalizationValueType provides static members and constructors for Swift Swift.String.LocalizationValue.
+// SwiftStringLocalizationValueType exposes static Swift Swift.String.LocalizationValue members on a specific [Library].
 type SwiftStringLocalizationValueType struct {
 	lib *Library
 }
@@ -122,6 +122,8 @@ func (t SwiftStringLocalizationValueType) Equal(lhs *SwiftStringLocalizationValu
 }
 
 // SwiftStringLocalizationValueEqual calls Swift Swift.String.LocalizationValue.==(a:b:).
+//
+// Prefer [SwiftStringLocalizationValue.Equal] when comparing an existing value.
 func SwiftStringLocalizationValueEqual(lhs *SwiftStringLocalizationValue, rhs *SwiftStringLocalizationValue) (bool, error) {
 	return Default().SwiftStringLocalizationValue().Equal(lhs, rhs)
 }

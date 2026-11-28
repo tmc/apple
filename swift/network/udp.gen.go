@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UDPType provides static members and constructors for Swift Network.UDP.
+// UDPType exposes static Swift Network.UDP members on a specific [Library].
 type UDPType struct {
 	lib *Library
 }
@@ -49,12 +49,12 @@ func (t UDPType) AdoptSwiftValue(owned *swiftgo.Value) (*UDP, error) {
 //
 // # Initializers
 //
-// - init()
-// - init(_:)
+//   - init()
+//   - init(_:)
 //
 // # Instance Methods
 //
-// - noChecksumPreferred(_:)
+//   - noChecksumPreferred(_:)
 //
 // Introduced in macOS 26.0.
 //

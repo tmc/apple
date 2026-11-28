@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalType provides static members and constructors for Swift Foundation.DateInterval.
+// DateIntervalType exposes static Swift Foundation.DateInterval members on a specific [Library].
 type DateIntervalType struct {
 	lib *Library
 }
@@ -51,32 +51,32 @@ func (t DateIntervalType) AdoptSwiftValue(owned *swiftgo.Value) (*DateInterval, 
 //
 // # Creating a Date Interval
 //
-// - init()
-// - init(start:duration:)
-// - init(start:end:)
+//   - init()
+//   - init(start:duration:)
+//   - init(start:end:)
 //
 // # Accessing Start Date, End Date, and Duration
 //
-// - start
-// - end
-// - duration
+//   - start
+//   - end
+//   - duration
 //
 // # Determining Intersections
 //
-// - intersection(with:)
-// - intersects(_:)
+//   - intersection(with:)
+//   - intersects(_:)
 //
 // # Determining Whether a Date Occurs Within a Date Interval
 //
-// - contains(_:)
+//   - contains(_:)
 //
 // # Using Reference Types
 //
-// - NSDateInterval
+//   - NSDateInterval
 //
 // # Instance Methods
 //
-// - compare(_:)
+//   - compare(_:)
 //
 // Introduced in macOS 10.12.
 //
@@ -593,6 +593,8 @@ func (t DateIntervalType) Equal(lhs *DateInterval, rhs *DateInterval) (bool, err
 }
 
 // DateIntervalEqual calls Swift DateInterval.==(lhs:rhs:).
+//
+// Prefer [DateInterval.Equal] when comparing an existing value.
 func DateIntervalEqual(lhs *DateInterval, rhs *DateInterval) (bool, error) {
 	return Default().DateInterval().Equal(lhs, rhs)
 }

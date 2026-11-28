@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationCenterBaseMessageIdentifierType provides static members and constructors for Swift Foundation.NotificationCenter.BaseMessageIdentifier.
+// NotificationCenterBaseMessageIdentifierType exposes static Swift Foundation.NotificationCenter.BaseMessageIdentifier members on a specific [Library].
 type NotificationCenterBaseMessageIdentifierType struct {
 	lib *Library
 }
@@ -61,11 +61,11 @@ func (t NotificationCenterBaseMessageIdentifierType) SwiftType(typeArgs ...swift
 //
 // # Creating an identifier for a main actor message
 //
-// - init()
+//   - init()
 //
 // # Creating an identifier for an asynchronous message
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

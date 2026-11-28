@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolStandaloneWeekdayType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.StandaloneWeekday.
+// DateFormatStyleSymbolStandaloneWeekdayType exposes static Swift Foundation.Date.FormatStyle.Symbol.StandaloneWeekday members on a specific [Library].
 type DateFormatStyleSymbolStandaloneWeekdayType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t DateFormatStyleSymbolStandaloneWeekdayType) AdoptSwiftValue(owned *swift
 //
 // # Modifying a Standalone Weekday
 //
-// - abbreviated
-// - narrow
-// - oneDigit
-// - short
-// - wide
+//   - abbreviated
+//   - narrow
+//   - oneDigit
+//   - short
+//   - wide
 //
 // # Comparing Standalone Weekdays
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -142,6 +142,8 @@ func (t DateFormatStyleSymbolStandaloneWeekdayType) Equal(lhs *DateFormatStyleSy
 }
 
 // DateFormatStyleSymbolStandaloneWeekdayEqual calls Swift Date.FormatStyle.Symbol.StandaloneWeekday.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolStandaloneWeekday.Equal] when comparing an existing value.
 func DateFormatStyleSymbolStandaloneWeekdayEqual(lhs *DateFormatStyleSymbolStandaloneWeekday, rhs *DateFormatStyleSymbolStandaloneWeekday) (bool, error) {
 	return Default().DateFormatStyleSymbolStandaloneWeekday().Equal(lhs, rhs)
 }

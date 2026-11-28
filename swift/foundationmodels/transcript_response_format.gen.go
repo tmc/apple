@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TranscriptResponseFormatType provides static members and constructors for Swift FoundationModels.Transcript.ResponseFormat.
+// TranscriptResponseFormatType exposes static Swift FoundationModels.Transcript.ResponseFormat members on a specific [Library].
 type TranscriptResponseFormatType struct {
 	lib *Library
 }
@@ -47,20 +47,20 @@ func (t TranscriptResponseFormatType) AdoptSwiftValue(owned *swiftgo.Value) (*Tr
 //
 // # Creating a response format
 //
-// - init(schema:)
-// - init(type:)
+//   - init(schema:)
+//   - init(type:)
 //
 // # Inspecting a response format
 //
-// - name
+//   - name
 //
 // # Instance Properties
 //
-// - kind
+//   - kind
 //
 // # Enumerations
 //
-// - Transcript.ResponseFormat.Kind
+//   - Transcript.ResponseFormat.Kind
 //
 // Introduced in macOS 26.0.
 //
@@ -139,7 +139,7 @@ var planTranscriptResponseFormatTypeNewSchema = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - schema — A schema to use as the response format.
+//   - schema: A schema to use as the response format.
 //
 // Introduced in macOS 26.0.
 //
@@ -191,7 +191,7 @@ func (t TranscriptResponseFormatType) swiftgenCallNewSchema(schema *GenerationSc
 //
 // # Swift parameters
 //
-// - schema — A schema to use as the response format.
+//   - schema: A schema to use as the response format.
 //
 // Introduced in macOS 26.0.
 //
@@ -243,6 +243,8 @@ func (t TranscriptResponseFormatType) Equal(lhs *TranscriptResponseFormat, rhs *
 }
 
 // TranscriptResponseFormatEqual calls Swift Transcript.ResponseFormat.==(a:b:).
+//
+// Prefer [TranscriptResponseFormat.Equal] when comparing an existing value.
 func TranscriptResponseFormatEqual(lhs *TranscriptResponseFormat, rhs *TranscriptResponseFormat) (bool, error) {
 	return Default().TranscriptResponseFormat().Equal(lhs, rhs)
 }

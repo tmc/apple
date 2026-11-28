@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionDataTransferReportPathReportType provides static members and constructors for Swift Network.NWConnection.DataTransferReport.PathReport.
+// NWConnectionDataTransferReportPathReportType exposes static Swift Network.NWConnection.DataTransferReport.PathReport members on a specific [Library].
 type NWConnectionDataTransferReportPathReportType struct {
 	lib *Library
 }
@@ -47,32 +47,32 @@ func (t NWConnectionDataTransferReportPathReportType) AdoptSwiftValue(owned *swi
 //
 // # Identifying Paths
 //
-// - interface
+//   - interface
 //
 // # Inspecting Application Metrics
 //
-// - receivedApplicationByteCount
-// - sentApplicationByteCount
+//   - receivedApplicationByteCount
+//   - sentApplicationByteCount
 //
 // # Inspecting Transport Metrics
 //
-// - receivedTransportByteCount
-// - receivedTransportDuplicateByteCount
-// - receivedTransportOutOfOrderByteCount
-// - sentTransportByteCount
-// - retransmittedTransportByteCount
-// - transportSmoothedRTT
-// - transportMinimumRTT
-// - transportRTTVariance
+//   - receivedTransportByteCount
+//   - receivedTransportDuplicateByteCount
+//   - receivedTransportOutOfOrderByteCount
+//   - sentTransportByteCount
+//   - retransmittedTransportByteCount
+//   - transportSmoothedRTT
+//   - transportMinimumRTT
+//   - transportRTTVariance
 //
 // # Inspecting Packet Metrics
 //
-// - receivedIPPacketCount
-// - sentIPPacketCount
+//   - receivedIPPacketCount
+//   - sentIPPacketCount
 //
 // # Instance Properties
 //
-// - radioType
+//   - radioType
 //
 // Introduced in macOS 10.15.
 //

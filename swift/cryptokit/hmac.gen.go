@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HMACType provides static members and constructors for Swift CryptoKit.HMAC.
+// HMACType exposes static Swift CryptoKit.HMAC members on a specific [Library].
 type HMACType struct {
 	lib *Library
 }
@@ -114,7 +114,7 @@ var planHMACUpdate = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - data — The data for which to compute the authentication code.
+//   - data: The data for which to compute the authentication code.
 //
 // Introduced in macOS 10.15.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolHourType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Hour.
+// DateFormatStyleSymbolHourType exposes static Swift Foundation.Date.FormatStyle.Symbol.Hour members on a specific [Library].
 type DateFormatStyleSymbolHourType struct {
 	lib *Library
 }
@@ -56,24 +56,24 @@ func (t DateFormatStyleSymbolHourType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Modifying an Hour
 //
-// - defaultDigitsNoAMPM
-// - twoDigitsNoAMPM
-// - conversationalDefaultDigits(amPM:)
-// - conversationalTwoDigits(amPM:)
-// - defaultDigits(amPM:)
-// - twoDigits(amPM:)
+//   - defaultDigitsNoAMPM
+//   - twoDigitsNoAMPM
+//   - conversationalDefaultDigits(amPM:)
+//   - conversationalTwoDigits(amPM:)
+//   - defaultDigits(amPM:)
+//   - twoDigits(amPM:)
 //
 // # Supporting Structures
 //
-// - Date.FormatStyle.Symbol.Hour.AMPMStyle
+//   - Date.FormatStyle.Symbol.Hour.AMPMStyle
 //
 // # Comparing an Hour
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -159,6 +159,8 @@ func (t DateFormatStyleSymbolHourType) Equal(lhs *DateFormatStyleSymbolHour, rhs
 }
 
 // DateFormatStyleSymbolHourEqual calls Swift Date.FormatStyle.Symbol.Hour.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolHour.Equal] when comparing an existing value.
 func DateFormatStyleSymbolHourEqual(lhs *DateFormatStyleSymbolHour, rhs *DateFormatStyleSymbolHour) (bool, error) {
 	return Default().DateFormatStyleSymbolHour().Equal(lhs, rhs)
 }
@@ -247,7 +249,7 @@ var planDateFormatStyleSymbolHourTypeDefaultDigits = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -275,7 +277,7 @@ func (t DateFormatStyleSymbolHourType) DefaultDigits(amPM *DateFormatStyleSymbol
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -303,7 +305,7 @@ var planDateFormatStyleSymbolHourTypeTwoDigits = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -331,7 +333,7 @@ func (t DateFormatStyleSymbolHourType) TwoDigits(amPM *DateFormatStyleSymbolHour
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -359,7 +361,7 @@ var planDateFormatStyleSymbolHourTypeConversationalDefaultDigits = swiftcall.Pla
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -387,7 +389,7 @@ func (t DateFormatStyleSymbolHourType) ConversationalDefaultDigits(amPM *DateFor
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -415,7 +417,7 @@ var planDateFormatStyleSymbolHourTypeConversationalTwoDigits = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //
@@ -443,7 +445,7 @@ func (t DateFormatStyleSymbolHourType) ConversationalTwoDigits(amPM *DateFormatS
 //
 // # Swift parameters
 //
-// - amPM — Specifies the format of the day period representation.
+//   - amPM: Specifies the format of the day period representation.
 //
 // # Return value
 //

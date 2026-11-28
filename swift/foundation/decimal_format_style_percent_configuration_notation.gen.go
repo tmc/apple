@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentConfigurationNotationType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Notation.
+// DecimalFormatStylePercentConfigurationNotationType exposes static Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Notation members on a specific [Library].
 type DecimalFormatStylePercentConfigurationNotationType struct {
 	lib *Library
 }
@@ -43,9 +43,9 @@ func (t DecimalFormatStylePercentConfigurationNotationType) AdoptSwiftValue(owne
 //
 // # Notations
 //
-// - automatic
-// - compactName
-// - scientific
+//   - automatic
+//   - compactName
+//   - scientific
 //
 // Introduced in macOS 12.0.
 //

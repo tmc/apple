@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolTCPOptionsType provides static members and constructors for Swift Network.NWProtocolTCP.Options.
+// NWProtocolTCPOptionsType exposes static Swift Network.NWProtocolTCP.Options members on a specific [Library].
 type NWProtocolTCPOptionsType struct {
 	lib *Library
 }
@@ -48,28 +48,28 @@ func (t NWProtocolTCPOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProt
 //
 // # Customizing TCP Options
 //
-// - init()
-// - enableFastOpen
-// - maximumSegmentSize
-// - noDelay
-// - noOptions
-// - noPush
-// - retransmitFinDrop
-// - disableAckStretching
-// - disableECN
+//   - init()
+//   - enableFastOpen
+//   - maximumSegmentSize
+//   - noDelay
+//   - noOptions
+//   - noPush
+//   - retransmitFinDrop
+//   - disableAckStretching
+//   - disableECN
 //
 // # Configuring Keepalives
 //
-// - enableKeepalive
-// - keepaliveIdle
-// - keepaliveCount
-// - keepaliveInterval
+//   - enableKeepalive
+//   - keepaliveIdle
+//   - keepaliveCount
+//   - keepaliveInterval
 //
 // # Setting Timeouts
 //
-// - connectionTimeout
-// - connectionDropTime
-// - persistTimeout
+//   - connectionTimeout
+//   - connectionDropTime
+//   - persistTimeout
 //
 // Introduced in macOS 10.14.
 //

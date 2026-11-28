@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObservationsType provides static members and constructors for Swift Observation.Observations.
+// ObservationsType exposes static Swift Observation.Observations members on a specific [Library].
 type ObservationsType struct {
 	lib *Library
 }
@@ -48,19 +48,19 @@ func (t ObservationsType) AdoptSwiftValue(owned *swiftgo.Value) (*Observations, 
 //
 // # Structures
 //
-// - Observations.Iterator
+//   - Observations.Iterator
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Type Methods
 //
-// - untilFinished(_:)
+//   - untilFinished(_:)
 //
 // # Enumerations
 //
-// - Observations.Iteration
+//   - Observations.Iteration
 //
 // Introduced in macOS 26.0.
 //

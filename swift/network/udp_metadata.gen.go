@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UDPMetadataType provides static members and constructors for Swift Network.UDP.Metadata.
+// UDPMetadataType exposes static Swift Network.UDP.Metadata members on a specific [Library].
 type UDPMetadataType struct {
 	lib *Library
 }

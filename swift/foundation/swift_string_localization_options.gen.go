@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SwiftStringLocalizationOptionsType provides static members and constructors for Swift Swift.String.LocalizationOptions.
+// SwiftStringLocalizationOptionsType exposes static Swift Swift.String.LocalizationOptions members on a specific [Library].
 type SwiftStringLocalizationOptionsType struct {
 	lib *Library
 }

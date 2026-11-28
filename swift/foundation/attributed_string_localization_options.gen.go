@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributedStringLocalizationOptionsType provides static members and constructors for Swift Foundation.AttributedString.LocalizationOptions.
+// AttributedStringLocalizationOptionsType exposes static Swift Foundation.AttributedString.LocalizationOptions members on a specific [Library].
 type AttributedStringLocalizationOptionsType struct {
 	lib *Library
 }
@@ -49,19 +49,19 @@ func (t AttributedStringLocalizationOptionsType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Properties
 //
-// - applyReplacementIndexAttribute
-// - concepts
-// - inflect
-// - replacements
+//   - applyReplacementIndexAttribute
+//   - concepts
+//   - inflect
+//   - replacements
 //
 // # Type Methods
 //
-// - localizedPhraseConcept(_:)
-// - termsOfAddressConcept(_:)
+//   - localizedPhraseConcept(_:)
+//   - termsOfAddressConcept(_:)
 //
 // Introduced in macOS 13.0.
 //

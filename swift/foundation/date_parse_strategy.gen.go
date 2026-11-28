@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateParseStrategyType provides static members and constructors for Swift Foundation.Date.ParseStrategy.
+// DateParseStrategyType exposes static Swift Foundation.Date.ParseStrategy members on a specific [Library].
 type DateParseStrategyType struct {
 	lib *Library
 }
@@ -49,20 +49,20 @@ func (t DateParseStrategyType) AdoptSwiftValue(owned *swiftgo.Value) (*DateParse
 //
 // # Initializers
 //
-// - init(format:locale:timeZone:calendar:isLenient:twoDigitStartDate:)
+//   - init(format:locale:timeZone:calendar:isLenient:twoDigitStartDate:)
 //
 // # Instance Properties
 //
-// - calendar
-// - format
-// - isLenient
-// - locale
-// - timeZone
-// - twoDigitStartDate
+//   - calendar
+//   - format
+//   - isLenient
+//   - locale
+//   - timeZone
+//   - twoDigitStartDate
 //
 // # Default Implementations
 //
-// - ParseStrategy Implementations
+//   - ParseStrategy Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -257,11 +257,11 @@ var planDateParseStrategyTypeNewFormatLocaleTimeZoneCalendarIsLenientTwoDigitSta
 //
 // # Swift parameters
 //
-// - format — A fixed format representing the pattern of the date string.
-// - locale — The locale of the fixed format.
-// - timeZone — The time zone to use for creating the date.
-// - isLenient — Whether to use heuristics when parsing the representation.
-// - twoDigitStartDate — The earliest date that can be denoted by a two-digit year specifier.
+//   - format: A fixed format representing the pattern of the date string.
+//   - locale: The locale of the fixed format.
+//   - timeZone: The time zone to use for creating the date.
+//   - isLenient: Whether to use heuristics when parsing the representation.
+//   - twoDigitStartDate: The earliest date that can be denoted by a two-digit year specifier.
 //
 // Introduced in macOS 12.0.
 //
@@ -359,7 +359,6 @@ func (t DateParseStrategyType) swiftgenCallNewFormatLocaleTimeZoneCalendarIsLeni
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -375,11 +374,11 @@ func (t DateParseStrategyType) swiftgenCallNewFormatLocaleTimeZoneCalendarIsLeni
 //
 // # Swift parameters
 //
-// - format — A fixed format representing the pattern of the date string.
-// - locale — The locale of the fixed format.
-// - timeZone — The time zone to use for creating the date.
-// - isLenient — Whether to use heuristics when parsing the representation.
-// - twoDigitStartDate — The earliest date that can be denoted by a two-digit year specifier.
+//   - format: A fixed format representing the pattern of the date string.
+//   - locale: The locale of the fixed format.
+//   - timeZone: The time zone to use for creating the date.
+//   - isLenient: Whether to use heuristics when parsing the representation.
+//   - twoDigitStartDate: The earliest date that can be denoted by a two-digit year specifier.
 //
 // Introduced in macOS 12.0.
 //
@@ -431,6 +430,8 @@ func (t DateParseStrategyType) Equal(lhs *DateParseStrategy, rhs *DateParseStrat
 }
 
 // DateParseStrategyEqual calls Swift Date.ParseStrategy.==(a:b:).
+//
+// Prefer [DateParseStrategy.Equal] when comparing an existing value.
 func DateParseStrategyEqual(lhs *DateParseStrategy, rhs *DateParseStrategy) (bool, error) {
 	return Default().DateParseStrategy().Equal(lhs, rhs)
 }
@@ -519,11 +520,15 @@ var planDateParseStrategyParse = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — A string representation of a date.
+//   - value: A string representation of a date.
 //
 // # Return value
 //
 // A Date represented by value.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 12.0.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ComparisonResultType provides static members and constructors for Swift Foundation.ComparisonResult.
+// ComparisonResultType exposes static Swift Foundation.ComparisonResult members on a specific [Library].
 type ComparisonResultType struct {
 	lib *Library
 }
@@ -45,13 +45,13 @@ func (t ComparisonResultType) AdoptSwiftValue(owned *swiftgo.Value) (*Comparison
 //
 // # Creating a comparison result
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - ComparisonResult.orderedAscending
-// - ComparisonResult.orderedSame
-// - ComparisonResult.orderedDescending
+//   - ComparisonResult.orderedAscending
+//   - ComparisonResult.orderedSame
+//   - ComparisonResult.orderedDescending
 //
 // Introduced in macOS 10.0.
 //

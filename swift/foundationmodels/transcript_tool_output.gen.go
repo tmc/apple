@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptToolOutputType provides static members and constructors for Swift FoundationModels.Transcript.ToolOutput.
+// TranscriptToolOutputType exposes static Swift FoundationModels.Transcript.ToolOutput members on a specific [Library].
 type TranscriptToolOutputType struct {
 	lib *Library
 }
@@ -49,13 +49,13 @@ func (t TranscriptToolOutputType) AdoptSwiftValue(owned *swiftgo.Value) (*Transc
 //
 // # Creating a tool output
 //
-// - init(id:toolName:segments:)
+//   - init(id:toolName:segments:)
 //
 // # Inspecting a tool output
 //
-// - id
-// - segments
-// - toolName
+//   - id
+//   - segments
+//   - toolName
 //
 // Introduced in macOS 26.0.
 //
@@ -127,7 +127,6 @@ func (v *TranscriptToolOutput) SetID(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -185,7 +184,6 @@ func (v *TranscriptToolOutput) SetToolName(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -282,7 +280,6 @@ func (v *TranscriptToolOutput) SetSegments(newValue []*TranscriptSegment) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -432,7 +429,6 @@ func (t TranscriptToolOutputType) swiftgenCallNewIDToolNameSegments(id string, t
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -494,6 +490,8 @@ func (t TranscriptToolOutputType) Equal(lhs *TranscriptToolOutput, rhs *Transcri
 }
 
 // TranscriptToolOutputEqual calls Swift Transcript.ToolOutput.==(a:b:).
+//
+// Prefer [TranscriptToolOutput.Equal] when comparing an existing value.
 func TranscriptToolOutputEqual(lhs *TranscriptToolOutput, rhs *TranscriptToolOutput) (bool, error) {
 	return Default().TranscriptToolOutput().Equal(lhs, rhs)
 }

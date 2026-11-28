@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P384SigningType provides static members and constructors for Swift CryptoKit.P384.Signing.
+// P384SigningType exposes static Swift CryptoKit.P384.Signing members on a specific [Library].
 type P384SigningType struct {
 	lib *Library
 }

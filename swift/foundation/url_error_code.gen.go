@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLErrorCodeType provides static members and constructors for Swift Foundation.URLError.Code.
+// URLErrorCodeType exposes static Swift Foundation.URLError.Code members on a specific [Library].
 type URLErrorCodeType struct {
 	lib *Library
 }
@@ -44,54 +44,54 @@ func (t URLErrorCodeType) AdoptSwiftValue(owned *swiftgo.Value) (*URLErrorCode, 
 //
 // # Error codes
 //
-// - appTransportSecurityRequiresSecureConnection
-// - backgroundSessionInUseByAnotherProcess
-// - backgroundSessionRequiresSharedContainer
-// - backgroundSessionWasDisconnected
-// - badServerResponse
-// - badURL
-// - callIsActive
-// - cancelled
-// - cannotCloseFile
-// - cannotConnectToHost
-// - cannotCreateFile
-// - cannotDecodeContentData
-// - cannotDecodeRawData
-// - cannotFindHost
-// - cannotLoadFromNetwork
-// - cannotMoveFile
-// - cannotOpenFile
-// - cannotParseResponse
-// - cannotRemoveFile
-// - cannotWriteToFile
-// - clientCertificateRejected
-// - clientCertificateRequired
-// - dataLengthExceedsMaximum
-// - dataNotAllowed
-// - dnsLookupFailed
-// - downloadDecodingFailedMidStream
-// - downloadDecodingFailedToComplete
-// - fileDoesNotExist
-// - fileIsDirectory
-// - httpTooManyRedirects
-// - internationalRoamingOff
-// - networkConnectionLost
-// - noPermissionsToReadFile
-// - notConnectedToInternet
-// - redirectToNonExistentLocation
-// - requestBodyStreamExhausted
-// - resourceUnavailable
-// - secureConnectionFailed
-// - serverCertificateHasBadDate
-// - serverCertificateHasUnknownRoot
-// - serverCertificateNotYetValid
-// - serverCertificateUntrusted
-// - timedOut
-// - unknown
-// - unsupportedURL
-// - userAuthenticationRequired
-// - userCancelledAuthentication
-// - zeroByteResource
+//   - appTransportSecurityRequiresSecureConnection
+//   - backgroundSessionInUseByAnotherProcess
+//   - backgroundSessionRequiresSharedContainer
+//   - backgroundSessionWasDisconnected
+//   - badServerResponse
+//   - badURL
+//   - callIsActive
+//   - cancelled
+//   - cannotCloseFile
+//   - cannotConnectToHost
+//   - cannotCreateFile
+//   - cannotDecodeContentData
+//   - cannotDecodeRawData
+//   - cannotFindHost
+//   - cannotLoadFromNetwork
+//   - cannotMoveFile
+//   - cannotOpenFile
+//   - cannotParseResponse
+//   - cannotRemoveFile
+//   - cannotWriteToFile
+//   - clientCertificateRejected
+//   - clientCertificateRequired
+//   - dataLengthExceedsMaximum
+//   - dataNotAllowed
+//   - dnsLookupFailed
+//   - downloadDecodingFailedMidStream
+//   - downloadDecodingFailedToComplete
+//   - fileDoesNotExist
+//   - fileIsDirectory
+//   - httpTooManyRedirects
+//   - internationalRoamingOff
+//   - networkConnectionLost
+//   - noPermissionsToReadFile
+//   - notConnectedToInternet
+//   - redirectToNonExistentLocation
+//   - requestBodyStreamExhausted
+//   - resourceUnavailable
+//   - secureConnectionFailed
+//   - serverCertificateHasBadDate
+//   - serverCertificateHasUnknownRoot
+//   - serverCertificateNotYetValid
+//   - serverCertificateUntrusted
+//   - timedOut
+//   - unknown
+//   - unsupportedURL
+//   - userAuthenticationRequired
+//   - userCancelledAuthentication
+//   - zeroByteResource
 //
 // Introduced in macOS 10.10.
 //

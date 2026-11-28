@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleTimeStyleType provides static members and constructors for Swift Foundation.Date.FormatStyle.TimeStyle.
+// DateFormatStyleTimeStyleType exposes static Swift Foundation.Date.FormatStyle.TimeStyle members on a specific [Library].
 type DateFormatStyleTimeStyleType struct {
 	lib *Library
 }
@@ -54,14 +54,14 @@ func (t DateFormatStyleTimeStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*Da
 //
 // # Modifying a Time Style
 //
-// - complete
-// - omitted
-// - shortened
-// - standard
+//   - complete
+//   - omitted
+//   - shortened
+//   - standard
 //
 // # Comparing Time Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -295,6 +295,8 @@ func (t DateFormatStyleTimeStyleType) Equal(lhs *DateFormatStyleTimeStyle, rhs *
 }
 
 // DateFormatStyleTimeStyleEqual calls Swift Date.FormatStyle.TimeStyle.==(a:b:).
+//
+// Prefer [DateFormatStyleTimeStyle.Equal] when comparing an existing value.
 func DateFormatStyleTimeStyleEqual(lhs *DateFormatStyleTimeStyle, rhs *DateFormatStyleTimeStyle) (bool, error) {
 	return Default().DateFormatStyleTimeStyle().Equal(lhs, rhs)
 }

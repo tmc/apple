@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LanguageModelSessionGenerationErrorContextType provides static members and constructors for Swift FoundationModels.LanguageModelSession.GenerationError.Context.
+// LanguageModelSessionGenerationErrorContextType exposes static Swift FoundationModels.LanguageModelSession.GenerationError.Context members on a specific [Library].
 type LanguageModelSessionGenerationErrorContextType struct {
 	lib *Library
 }
@@ -110,7 +110,7 @@ var planLanguageModelSessionGenerationErrorContextTypeNewDebugDescription = swif
 //
 // # Swift parameters
 //
-// - debugDescription — The debug description to help developers diagnose issues during development.
+//   - debugDescription: The debug description to help developers diagnose issues during development.
 //
 // Introduced in macOS 26.0.
 //
@@ -145,7 +145,6 @@ func (t LanguageModelSessionGenerationErrorContextType) swiftgenCallNewDebugDesc
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -161,7 +160,7 @@ func (t LanguageModelSessionGenerationErrorContextType) swiftgenCallNewDebugDesc
 //
 // # Swift parameters
 //
-// - debugDescription — The debug description to help developers diagnose issues during development.
+//   - debugDescription: The debug description to help developers diagnose issues during development.
 //
 // Introduced in macOS 26.0.
 //

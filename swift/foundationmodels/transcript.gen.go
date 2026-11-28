@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TranscriptType provides static members and constructors for Swift FoundationModels.Transcript.
+// TranscriptType exposes static Swift FoundationModels.Transcript members on a specific [Library].
 type TranscriptType struct {
 	lib *Library
 }
@@ -51,22 +51,22 @@ func (t TranscriptType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcript, erro
 //
 // # Creating a transcript
 //
-// - init(entries:)
-// - Transcript.Entry
-// - Transcript.Segment
+//   - init(entries:)
+//   - Transcript.Entry
+//   - Transcript.Segment
 //
 // # Getting the transcript types
 //
-// - Transcript.Instructions
-// - Transcript.Prompt
-// - Transcript.Response
-// - Transcript.ResponseFormat
-// - Transcript.StructuredSegment
-// - Transcript.TextSegment
-// - Transcript.ToolCall
-// - Transcript.ToolCalls
-// - Transcript.ToolDefinition
-// - Transcript.ToolOutput
+//   - Transcript.Instructions
+//   - Transcript.Prompt
+//   - Transcript.Response
+//   - Transcript.ResponseFormat
+//   - Transcript.StructuredSegment
+//   - Transcript.TextSegment
+//   - Transcript.ToolCall
+//   - Transcript.ToolCalls
+//   - Transcript.ToolDefinition
+//   - Transcript.ToolOutput
 //
 // Introduced in macOS 26.0.
 //
@@ -214,6 +214,8 @@ func (t TranscriptType) Equal(lhs *Transcript, rhs *Transcript) (bool, error) {
 }
 
 // TranscriptEqual calls Swift Transcript.==(a:b:).
+//
+// Prefer [Transcript.Equal] when comparing an existing value.
 func TranscriptEqual(lhs *Transcript, rhs *Transcript) (bool, error) {
 	return Default().Transcript().Equal(lhs, rhs)
 }
@@ -258,7 +260,6 @@ func (t TranscriptType) NewFrom(decoder Decoder) (*Transcript, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

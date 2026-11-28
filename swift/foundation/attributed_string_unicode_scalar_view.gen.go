@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringUnicodeScalarViewType provides static members and constructors for Swift Foundation.AttributedString.UnicodeScalarView.
+// AttributedStringUnicodeScalarViewType exposes static Swift Foundation.AttributedString.UnicodeScalarView members on a specific [Library].
 type AttributedStringUnicodeScalarViewType struct {
 	lib *Library
 }

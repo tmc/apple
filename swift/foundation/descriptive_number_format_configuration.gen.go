@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DescriptiveNumberFormatConfigurationType provides static members and constructors for Swift Foundation.DescriptiveNumberFormatConfiguration.
+// DescriptiveNumberFormatConfigurationType exposes static Swift Foundation.DescriptiveNumberFormatConfiguration members on a specific [Library].
 type DescriptiveNumberFormatConfigurationType struct {
 	lib *Library
 }
@@ -41,8 +41,8 @@ func (t DescriptiveNumberFormatConfigurationType) AdoptSwiftValue(owned *swiftgo
 //
 // # Specifying Configuration
 //
-// - DescriptiveNumberFormatConfiguration.CapitalizationContext
-// - DescriptiveNumberFormatConfiguration.Presentation
+//   - DescriptiveNumberFormatConfiguration.CapitalizationContext
+//   - DescriptiveNumberFormatConfiguration.Presentation
 //
 // Introduced in macOS 12.0.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// BundleDidLoadMessageType provides static members and constructors for Swift Foundation.Bundle.DidLoadMessage.
+// BundleDidLoadMessageType exposes static Swift Foundation.Bundle.DidLoadMessage members on a specific [Library].
 type BundleDidLoadMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t BundleDidLoadMessageType) AdoptSwiftValue(owned *swiftgo.Value) (*Bundle
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

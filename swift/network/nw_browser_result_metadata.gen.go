@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserResultMetadataType provides static members and constructors for Swift Network.NWBrowser.Result.Metadata.
+// NWBrowserResultMetadataType exposes static Swift Network.NWBrowser.Result.Metadata members on a specific [Library].
 type NWBrowserResultMetadataType struct {
 	lib *Library
 }
@@ -48,8 +48,8 @@ func (t NWBrowserResultMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (*NWB
 //
 // # Metadata Types
 //
-// - NWBrowser.Result.Metadata.bonjour(_:)
-// - NWBrowser.Result.Metadata.none
+//   - NWBrowser.Result.Metadata.bonjour(_:)
+//   - NWBrowser.Result.Metadata.none
 //
 // Introduced in macOS 10.15.
 //
@@ -343,6 +343,8 @@ func (t NWBrowserResultMetadataType) Equal(lhs *NWBrowserResultMetadata, rhs *NW
 }
 
 // NWBrowserResultMetadataEqual calls Swift NWBrowser.Result.Metadata.==(lhs:rhs:).
+//
+// Prefer [NWBrowserResultMetadata.Equal] when comparing an existing value.
 func NWBrowserResultMetadataEqual(lhs *NWBrowserResultMetadata, rhs *NWBrowserResultMetadata) (bool, error) {
 	return Default().NWBrowserResultMetadata().Equal(lhs, rhs)
 }

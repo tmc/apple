@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentConfigurationGroupingType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Grouping.
+// DecimalFormatStylePercentConfigurationGroupingType exposes static Swift Foundation.Decimal.FormatStyle.Percent.Configuration.Grouping members on a specific [Library].
 type DecimalFormatStylePercentConfigurationGroupingType struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t DecimalFormatStylePercentConfigurationGroupingType) AdoptSwiftValue(owne
 //
 // # Grouping configurations
 //
-// - automatic
-// - never
+//   - automatic
+//   - never
 //
 // Introduced in macOS 12.0.
 //

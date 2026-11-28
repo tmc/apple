@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesAgreementConceptAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.AgreementConceptAttribute.
+// AttributeScopesFoundationAttributesAgreementConceptAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.AgreementConceptAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesAgreementConceptAttributeType struct {
 	lib *Library
 }
@@ -52,15 +52,15 @@ func (t AttributeScopesFoundationAttributesAgreementConceptAttributeType) AdoptS
 //
 // The following steps ensure proper gender agreement in the translation:
 //
-// - Create a type associating the name  with a feminine term of address. For example, create a Contact structure containing two properties — one property representing Anne’s name and another (an array) representing Anne’s preferred terms of address.
+//   - Create a type associating the name  with a feminine term of address. For example, create a Contact structure containing two properties — one property representing Anne’s name and another (an array) representing Anne’s preferred terms of address.
 //
-// - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with the name  as a placeholder variable representing the word to agree with.
+//   - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with the name  as a placeholder variable representing the word to agree with.
 //
-// - Create an instance of AttributedString.LocalizationOptions and pass an inflection concept of type InflectionConcept.termsOfAddress(_:) containing the term of address associated with the name  into its concepts property
+//   - Create an instance of AttributedString.LocalizationOptions and pass an inflection concept of type InflectionConcept.termsOfAddress(_:) containing the term of address associated with the name  into its concepts property
 //
-// - In the Spanish localization file, wrap the Spanish term, , in the agreeWithConcept attribute, with the index pointing to the first inflection concept instance in the concepts property.
+//   - In the Spanish localization file, wrap the Spanish term, , in the agreeWithConcept attribute, with the index pointing to the first inflection concept instance in the concepts property.
 //
-// - Then inflect the masculine word  into its feminine form  by passing the resource and options to a new AttributedString.
+//   - Then inflect the masculine word  into its feminine form  by passing the resource and options to a new AttributedString.
 //
 // Using a localized phrase for grammatical agreement is the same as using a term of address except you inflect on an InflectionConcept.localizedPhrase(_:) instead of a term of address.
 //
@@ -72,17 +72,17 @@ func (t AttributeScopesFoundationAttributesAgreementConceptAttributeType) AdoptS
 //
 // The following steps ensure proper gender agreement in the translation:
 //
-// - Create a type associating the food order item to its size. For example, create an Order structure containing two localizable string properties for item and size.
+//   - Create a type associating the food order item to its size. For example, create an Order structure containing two localizable string properties for item and size.
 //
-// - Add the necessary translations for the food items and the sizes to the Spanish localization file.
+//   - Add the necessary translations for the food items and the sizes to the Spanish localization file.
 //
-// - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with the placeholder variable representing the phrase to inflect (order.size).
+//   - Create a LocalizedStringResource containing the English key phrase from the Spanish localization file to translate, along with the placeholder variable representing the phrase to inflect (order.size).
 //
-// - Create an instance of AttributedString.LocalizationOptions and pass into its concepts property an inflection concept of type InflectionConcept.localizedPhrase(_:) passing in the placeholder variable representing the phrase to inflect for that translation (order.item).
+//   - Create an instance of AttributedString.LocalizationOptions and pass into its concepts property an inflection concept of type InflectionConcept.localizedPhrase(_:) passing in the placeholder variable representing the phrase to inflect for that translation (order.item).
 //
-// - In the Spanish localization file, add %@ placeholders for the word you want to substitute for the size. Wrap the Spanish phrase for the size with the agreeWithConcept attribute, with the index pointing to the first inflection concept instance in the concepts property.
+//   - In the Spanish localization file, add %@ placeholders for the word you want to substitute for the size. Wrap the Spanish phrase for the size with the agreeWithConcept attribute, with the index pointing to the first inflection concept instance in the concepts property.
 //
-// - Then inflect the masculine word  into its feminine form  by passing the resource and options to a new AttributedString.
+//   - Then inflect the masculine word  into its feminine form  by passing the resource and options to a new AttributedString.
 //
 // Introduced in macOS 14.0.
 //

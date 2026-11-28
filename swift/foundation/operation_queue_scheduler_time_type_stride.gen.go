@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// OperationQueueSchedulerTimeTypeStrideType provides static members and constructors for Swift Foundation.OperationQueue.SchedulerTimeType.Stride.
+// OperationQueueSchedulerTimeTypeStrideType exposes static Swift Foundation.OperationQueue.SchedulerTimeType.Stride members on a specific [Library].
 type OperationQueueSchedulerTimeTypeStrideType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t OperationQueueSchedulerTimeTypeStrideType) AdoptSwiftValue(owned *swiftg
 //
 // # Managing Stride Properties
 //
-// - timeInterval
-// - magnitude
+//   - timeInterval
+//   - magnitude
 //
 // # Creating Scheduler Time Strides
 //
-// - init(_:)
+//   - init(_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -273,7 +273,6 @@ func (t OperationQueueSchedulerTimeTypeStrideType) NewExactly[T BinaryInteger](s
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -574,6 +573,8 @@ func (t OperationQueueSchedulerTimeTypeStrideType) Equal(lhs *OperationQueueSche
 }
 
 // OperationQueueSchedulerTimeTypeStrideEqual calls Swift OperationQueue.SchedulerTimeType.Stride.==(a:b:).
+//
+// Prefer [OperationQueueSchedulerTimeTypeStride.Equal] when comparing an existing value.
 func OperationQueueSchedulerTimeTypeStrideEqual(lhs *OperationQueueSchedulerTimeTypeStride, rhs *OperationQueueSchedulerTimeTypeStride) (bool, error) {
 	return Default().OperationQueueSchedulerTimeTypeStride().Equal(lhs, rhs)
 }

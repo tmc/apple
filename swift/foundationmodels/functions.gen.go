@@ -55,7 +55,6 @@ func (l *Library) NewBool(content *GeneratedContent) (bool, error) {
 		swiftcall.Int(uintptr(vptr0)),
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {
 		return false, err
@@ -125,7 +124,6 @@ func (l *Library) NewInt(content *GeneratedContent) (int, error) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(vptr0)),
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {
@@ -197,7 +195,6 @@ func (l *Library) NewFloat(content *GeneratedContent) (float32, error) {
 		swiftcall.Int(uintptr(vptr0)),
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {
 		return 0, err
@@ -267,7 +264,6 @@ func (l *Library) NewDouble(content *GeneratedContent) (float64, error) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(vptr0)),
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {

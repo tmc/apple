@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleCollationType provides static members and constructors for Swift Foundation.Locale.Collation.
+// LocaleCollationType exposes static Swift Foundation.Locale.Collation members on a specific [Library].
 type LocaleCollationType struct {
 	lib *Library
 }
@@ -49,24 +49,24 @@ func (t LocaleCollationType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleColla
 //
 // # Creating a collation
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining collation properties
 //
-// - identifier
+//   - identifier
 //
 // # Using special-purpose collations
 //
-// - standard
-// - searchRules
+//   - standard
+//   - searchRules
 //
 // # Type Properties
 //
-// - availableCollations
+//   - availableCollations
 //
 // # Type Methods
 //
-// - availableCollations(for:)
+//   - availableCollations(for:)
 //
 // Introduced in macOS 13.0.
 //
@@ -147,7 +147,6 @@ func (t LocaleCollationType) swiftgenCallNewStringLiteral(value string) (*Locale
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -196,7 +195,6 @@ func (v *LocaleCollation) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -257,7 +255,7 @@ var planLocaleCollationTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The BCP 47 collation identifier, like standard for a language’s standard ordering, or phonetic for phonetic ordering.
+//   - identifier: The BCP 47 collation identifier, like standard for a language’s standard ordering, or phonetic for phonetic ordering.
 //
 // Introduced in macOS 13.0.
 //
@@ -292,7 +290,6 @@ func (t LocaleCollationType) swiftgenCallNew(identifier string) (*LocaleCollatio
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -308,7 +305,7 @@ func (t LocaleCollationType) swiftgenCallNew(identifier string) (*LocaleCollatio
 //
 // # Swift parameters
 //
-// - identifier — The BCP 47 collation identifier, like standard for a language’s standard ordering, or phonetic for phonetic ordering.
+//   - identifier: The BCP 47 collation identifier, like standard for a language’s standard ordering, or phonetic for phonetic ordering.
 //
 // Introduced in macOS 13.0.
 //
@@ -488,6 +485,8 @@ func (t LocaleCollationType) Equal(lhs *LocaleCollation, rhs *LocaleCollation) (
 }
 
 // LocaleCollationEqual calls Swift Locale.Collation.==(lhs:rhs:).
+//
+// Prefer [LocaleCollation.Equal] when comparing an existing value.
 func LocaleCollationEqual(lhs *LocaleCollation, rhs *LocaleCollation) (bool, error) {
 	return Default().LocaleCollation().Equal(lhs, rhs)
 }

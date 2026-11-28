@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ProxyConfigurationRelayHopType provides static members and constructors for Swift Network.ProxyConfiguration.RelayHop.
+// ProxyConfigurationRelayHopType exposes static Swift Network.ProxyConfiguration.RelayHop members on a specific [Library].
 type ProxyConfigurationRelayHopType struct {
 	lib *Library
 }
@@ -50,8 +50,8 @@ func (t ProxyConfigurationRelayHopType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Creating Relay Hops
 //
-// - init(http3RelayEndpoint:http2RelayEndpoint:tlsOptions:additionalHTTPHeaderFields:)
-// - init(http2RelayEndpoint:tlsOptions:additionalHTTPHeaderFields:)
+//   - init(http3RelayEndpoint:http2RelayEndpoint:tlsOptions:additionalHTTPHeaderFields:)
+//   - init(http2RelayEndpoint:tlsOptions:additionalHTTPHeaderFields:)
 //
 // Introduced in macOS 14.0.
 //
@@ -124,10 +124,10 @@ var planProxyConfigurationRelayHopTypeNewHttp3RelayEndpoint = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - http3RelayEndpoint — A URL or host endpoint identifying the relay server accessible using HTTP/3.
-// - http2RelayEndpoint — An optional URL or host endpoint identifying the relay server accessible using HTTP/2. This can be the same endpoint as http3RelayEndpoint.
-// - tlsOptions — The TLS options to use for the TLS handshake to the relay.
-// - additionalHTTPHeaderFields — A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
+//   - http3RelayEndpoint: A URL or host endpoint identifying the relay server accessible using HTTP/3.
+//   - http2RelayEndpoint: An optional URL or host endpoint identifying the relay server accessible using HTTP/2. This can be the same endpoint as http3RelayEndpoint.
+//   - tlsOptions: The TLS options to use for the TLS handshake to the relay.
+//   - additionalHTTPHeaderFields: A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
 //
 // Introduced in macOS 14.0.
 //
@@ -216,7 +216,6 @@ func (t ProxyConfigurationRelayHopType) swiftgenCallNewHttp3RelayEndpoint(http3R
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -232,10 +231,10 @@ func (t ProxyConfigurationRelayHopType) swiftgenCallNewHttp3RelayEndpoint(http3R
 //
 // # Swift parameters
 //
-// - http3RelayEndpoint — A URL or host endpoint identifying the relay server accessible using HTTP/3.
-// - http2RelayEndpoint — An optional URL or host endpoint identifying the relay server accessible using HTTP/2. This can be the same endpoint as http3RelayEndpoint.
-// - tlsOptions — The TLS options to use for the TLS handshake to the relay.
-// - additionalHTTPHeaderFields — A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
+//   - http3RelayEndpoint: A URL or host endpoint identifying the relay server accessible using HTTP/3.
+//   - http2RelayEndpoint: An optional URL or host endpoint identifying the relay server accessible using HTTP/2. This can be the same endpoint as http3RelayEndpoint.
+//   - tlsOptions: The TLS options to use for the TLS handshake to the relay.
+//   - additionalHTTPHeaderFields: A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
 //
 // Introduced in macOS 14.0.
 //
@@ -257,9 +256,9 @@ var planProxyConfigurationRelayHopTypeNewHttp2RelayEndpoint = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - http2RelayEndpoint — A URL or host endpoint identifying the relay server accessible using HTTP/2.
-// - tlsOptions — The TLS options to use for the TLS handshake to the relay.
-// - additionalHTTPHeaderFields — A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
+//   - http2RelayEndpoint: A URL or host endpoint identifying the relay server accessible using HTTP/2.
+//   - tlsOptions: The TLS options to use for the TLS handshake to the relay.
+//   - additionalHTTPHeaderFields: A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
 //
 // Introduced in macOS 14.0.
 //
@@ -324,7 +323,6 @@ func (t ProxyConfigurationRelayHopType) swiftgenCallNewHttp2RelayEndpoint(http2R
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -340,9 +338,9 @@ func (t ProxyConfigurationRelayHopType) swiftgenCallNewHttp2RelayEndpoint(http2R
 //
 // # Swift parameters
 //
-// - http2RelayEndpoint — A URL or host endpoint identifying the relay server accessible using HTTP/2.
-// - tlsOptions — The TLS options to use for the TLS handshake to the relay.
-// - additionalHTTPHeaderFields — A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
+//   - http2RelayEndpoint: A URL or host endpoint identifying the relay server accessible using HTTP/2.
+//   - tlsOptions: The TLS options to use for the TLS handshake to the relay.
+//   - additionalHTTPHeaderFields: A dictionary of additional HTTP headers to send as part of CONNECT requests to the relay.
 //
 // Introduced in macOS 14.0.
 //

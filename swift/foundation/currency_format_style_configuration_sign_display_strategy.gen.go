@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CurrencyFormatStyleConfigurationSignDisplayStrategyType provides static members and constructors for Swift Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy.
+// CurrencyFormatStyleConfigurationSignDisplayStrategyType exposes static Swift Foundation.CurrencyFormatStyleConfiguration.SignDisplayStrategy members on a specific [Library].
 type CurrencyFormatStyleConfigurationSignDisplayStrategyType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t CurrencyFormatStyleConfigurationSignDisplayStrategyType) AdoptSwiftValue
 //
 // # Specifying sign display strategy
 //
-// - never
-// - automatic
-// - accounting
-// - accountingAlways(showZero:)
-// - always(showZero:)
+//   - never
+//   - automatic
+//   - accounting
+//   - accountingAlways(showZero:)
+//   - always(showZero:)
 //
 // Introduced in macOS 12.0.
 //
@@ -174,7 +174,7 @@ var planCurrencyFormatStyleConfigurationSignDisplayStrategyTypeAlways = swiftcal
 //
 // # Swift parameters
 //
-// - showZero — A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to true.
+//   - showZero: A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to true.
 //
 // # Return value
 //
@@ -200,7 +200,7 @@ func (t CurrencyFormatStyleConfigurationSignDisplayStrategyType) Always(showZero
 //
 // # Swift parameters
 //
-// - showZero — A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to true.
+//   - showZero: A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to true.
 //
 // # Return value
 //
@@ -263,7 +263,7 @@ var planCurrencyFormatStyleConfigurationSignDisplayStrategyTypeAccountingAlways 
 //
 // # Swift parameters
 //
-// - showZero — A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to false.
+//   - showZero: A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to false.
 //
 // # Return value
 //
@@ -289,7 +289,7 @@ func (t CurrencyFormatStyleConfigurationSignDisplayStrategyType) AccountingAlway
 //
 // # Swift parameters
 //
-// - showZero — A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to false.
+//   - showZero: A Boolean value that indicates whether to show the sign symbol on zero values. Defaults to false.
 //
 // # Return value
 //
@@ -345,6 +345,8 @@ func (t CurrencyFormatStyleConfigurationSignDisplayStrategyType) Equal(lhs *Curr
 }
 
 // CurrencyFormatStyleConfigurationSignDisplayStrategyEqual calls Swift CurrencyFormatStyleConfiguration.SignDisplayStrategy.==(a:b:).
+//
+// Prefer [CurrencyFormatStyleConfigurationSignDisplayStrategy.Equal] when comparing an existing value.
 func CurrencyFormatStyleConfigurationSignDisplayStrategyEqual(lhs *CurrencyFormatStyleConfigurationSignDisplayStrategy, rhs *CurrencyFormatStyleConfigurationSignDisplayStrategy) (bool, error) {
 	return Default().CurrencyFormatStyleConfigurationSignDisplayStrategy().Equal(lhs, rhs)
 }

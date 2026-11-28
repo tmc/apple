@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolEraType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Era.
+// DateFormatStyleSymbolEraType exposes static Swift Foundation.Date.FormatStyle.Symbol.Era members on a specific [Library].
 type DateFormatStyleSymbolEraType struct {
 	lib *Library
 }
@@ -56,17 +56,17 @@ func (t DateFormatStyleSymbolEraType) AdoptSwiftValue(owned *swiftgo.Value) (*Da
 //
 // # Modifying an Era
 //
-// - abbreviated
-// - narrow
-// - wide
+//   - abbreviated
+//   - narrow
+//   - wide
 //
 // # Comparing an Era
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -152,6 +152,8 @@ func (t DateFormatStyleSymbolEraType) Equal(lhs *DateFormatStyleSymbolEra, rhs *
 }
 
 // DateFormatStyleSymbolEraEqual calls Swift Date.FormatStyle.Symbol.Era.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolEra.Equal] when comparing an existing value.
 func DateFormatStyleSymbolEraEqual(lhs *DateFormatStyleSymbolEra, rhs *DateFormatStyleSymbolEra) (bool, error) {
 	return Default().DateFormatStyleSymbolEra().Equal(lhs, rhs)
 }

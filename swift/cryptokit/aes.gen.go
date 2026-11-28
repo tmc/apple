@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AESType provides static members and constructors for Swift CryptoKit.AES.
+// AESType exposes static Swift CryptoKit.AES members on a specific [Library].
 type AESType struct {
 	lib *Library
 }

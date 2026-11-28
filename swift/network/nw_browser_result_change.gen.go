@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserResultChangeType provides static members and constructors for Swift Network.NWBrowser.Result.Change.
+// NWBrowserResultChangeType exposes static Swift Network.NWBrowser.Result.Change members on a specific [Library].
 type NWBrowserResultChangeType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t NWBrowserResultChangeType) AdoptSwiftValue(owned *swiftgo.Value) (*NWBro
 //
 // # Inspecting Change Types
 //
-// - NWBrowser.Result.Change.identical
-// - NWBrowser.Result.Change.added(_:)
-// - NWBrowser.Result.Change.removed(_:)
-// - NWBrowser.Result.Change.changed(old:new:flags:)
-// - NWBrowser.Result.Change.Flags
+//   - NWBrowser.Result.Change.identical
+//   - NWBrowser.Result.Change.added(_:)
+//   - NWBrowser.Result.Change.removed(_:)
+//   - NWBrowser.Result.Change.changed(old:new:flags:)
+//   - NWBrowser.Result.Change.Flags
 //
 // # Calculating Result Changes
 //
-// - init(between:_:)
+//   - init(between:_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -466,6 +466,8 @@ func (t NWBrowserResultChangeType) Equal(lhs *NWBrowserResultChange, rhs *NWBrow
 }
 
 // NWBrowserResultChangeEqual calls Swift NWBrowser.Result.Change.==(lhs:rhs:).
+//
+// Prefer [NWBrowserResultChange.Equal] when comparing an existing value.
 func NWBrowserResultChangeEqual(lhs *NWBrowserResultChange, rhs *NWBrowserResultChange) (bool, error) {
 	return Default().NWBrowserResultChange().Equal(lhs, rhs)
 }
@@ -551,7 +553,6 @@ func (t NWBrowserResultChangeType) swiftgenCallNewBetween(old *NWBrowserResult, 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

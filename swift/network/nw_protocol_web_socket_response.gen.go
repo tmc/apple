@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolWebSocketResponseType provides static members and constructors for Swift Network.NWProtocolWebSocket.Response.
+// NWProtocolWebSocketResponseType exposes static Swift Network.NWProtocolWebSocket.Response members on a specific [Library].
 type NWProtocolWebSocketResponseType struct {
 	lib *Library
 }
@@ -44,11 +44,11 @@ func (t NWProtocolWebSocketResponseType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Sending Handshake Responses
 //
-// - init(status:subprotocol:additionalHeaders:)
-// - NWProtocolWebSocket.Response.Status
-// - status
-// - subprotocol
-// - additionalHeaders
+//   - init(status:subprotocol:additionalHeaders:)
+//   - NWProtocolWebSocket.Response.Status
+//   - status
+//   - subprotocol
+//   - additionalHeaders
 //
 // Introduced in macOS 10.15.
 //
