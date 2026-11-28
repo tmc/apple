@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package exp contains experimental wrappers for private or unstable
 // Virtualization.framework features.
 //

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package custommmio provides experimental custom MMIO device helpers.
 //
 // It is intended to wrap private custom MMIO device configuration types,

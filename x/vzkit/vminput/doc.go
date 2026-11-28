@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package vminput provides direct virtual-machine input injection helpers.
 //
 // It is intended to wrap the private keyboard, pointer, scroll, and multitouch

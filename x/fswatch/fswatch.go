@@ -239,6 +239,9 @@ func Watch(ctx context.Context, paths []string, opts Options) (*Watcher, error) 
 		api.invalidate(stream)
 		queue.Sync(func() {})
 		api.release(stream)
+		if api.dispatchRelease != nil && queue.Handle() != 0 {
+			api.dispatchRelease(queue.Handle())
+		}
 		unregisterWatcher(w.regID)
 		return nil, errors.New("fswatch: FSEventStreamStart failed")
 	}
@@ -276,9 +279,12 @@ func (w *Watcher) shutdown() {
 		w.api.stop(w.stream)
 		w.api.invalidate(w.stream)
 		// Drain any callback already queued on the serial dispatch queue
-		// before releasing the stream and unregistering the watcher.
+		// before releasing the stream, the queue, and unregistering the watcher.
 		w.queue.Sync(func() {})
 		w.api.release(w.stream)
+		if w.api.dispatchRelease != nil && w.queue.Handle() != 0 {
+			w.api.dispatchRelease(w.queue.Handle())
+		}
 		unregisterWatcher(w.regID)
 
 		close(w.stopCh)

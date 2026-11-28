@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package storagehotplug provides runtime storage device management.
 //
 // It is intended to wrap the private storage device APIs used to create live

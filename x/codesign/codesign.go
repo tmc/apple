@@ -104,7 +104,13 @@ func EnsureSigned(opts Options) error {
 	if err != nil {
 		return fmt.Errorf("codesign: create entitlements file: %w", err)
 	}
-	defer os.Remove(entFile.Name())
+	entName := entFile.Name()
+	removed := false
+	defer func() {
+		if !removed {
+			_ = os.Remove(entName)
+		}
+	}()
 	if _, err := entFile.Write(opts.Entitlements); err != nil {
 		entFile.Close()
 		return fmt.Errorf("codesign: write entitlements: %w", err)
@@ -113,9 +119,13 @@ func EnsureSigned(opts Options) error {
 		return fmt.Errorf("codesign: close entitlements: %w", err)
 	}
 
-	if _, err := run("-s", "-", "-f", "--entitlements", entFile.Name(), exe); err != nil {
+	if _, err := run("-s", "-", "-f", "--entitlements", entName, exe); err != nil {
 		return fmt.Errorf("codesign: sign: %w", err)
 	}
+	// Remove explicitly before syscall.Exec, which replaces the process image
+	// without running deferred functions.
+	_ = os.Remove(entName)
+	removed = true
 
 	if opts.VerifyHash {
 		hashAfter, err := hashFile(exe)

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package usbpassthrough provides runtime USB passthrough helpers.
 //
 // It is intended to wrap the private USB controller, XHCI controller, and host

@@ -7,8 +7,28 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/dispatch"
 )
+
+var (
+	dispatchReleaseOnce sync.Once
+	dispatchReleaseFn   func(uintptr)
+)
+
+func releaseDispatchObject(handle uintptr) {
+	if handle == 0 {
+		return
+	}
+	dispatchReleaseOnce.Do(func() {
+		if sym, err := purego.Dlsym(purego.RTLD_DEFAULT, "dispatch_release"); err == nil && sym != 0 {
+			purego.RegisterFunc(&dispatchReleaseFn, sym)
+		}
+	})
+	if dispatchReleaseFn != nil {
+		dispatchReleaseFn(handle)
+	}
+}
 
 // Level represents a Darwin memory-pressure state.
 type Level uint8
@@ -58,12 +78,14 @@ func levelFromFlags(flags dispatch.MemoryPressureFlags) (Level, bool) {
 // The zero value is not usable; construct a Watcher with [NewWatcher] and call
 // [Watcher.Close] when done.
 type Watcher struct {
-	src       dispatch.Source
-	handler   func(Level)
-	mu        sync.Mutex
-	level     atomic.Uint32
-	closed    atomic.Bool
-	closeOnce sync.Once
+	src        dispatch.Source
+	queue      dispatch.Queue
+	cancelDone chan struct{}
+	handler    func(Level)
+	mu         sync.Mutex
+	level      atomic.Uint32
+	closed     atomic.Bool
+	closeOnce  sync.Once
 }
 
 // NewWatcher creates an active Watcher that invokes handler on Darwin
@@ -73,15 +95,24 @@ type Watcher struct {
 // [Watcher.Notify]. A nil handler is allowed and still updates [Watcher.Level].
 func NewWatcher(handler func(Level)) *Watcher {
 	w := &Watcher{
-		handler: handler,
+		handler:    handler,
+		cancelDone: make(chan struct{}),
 	}
 	queue := dispatch.QueueCreate("com.github.tmc.apple.mempressure")
 	mask := dispatch.MemPressureNormal | dispatch.MemPressureWarn | dispatch.MemPressureCritical
+	w.queue = queue
 	w.src = dispatch.NewMemoryPressureSource(mask, queue, func(events dispatch.MemoryPressureFlags) {
 		if level, ok := levelFromFlags(events); ok {
 			w.deliver(level)
 		}
 	})
+	if w.src.Handle() != 0 {
+		w.src.SetCancelHandler(func() {
+			close(w.cancelDone)
+		})
+	} else {
+		close(w.cancelDone)
+	}
 	return w
 }
 
@@ -127,6 +158,11 @@ func (w *Watcher) Close() error {
 		w.closed.Store(true)
 		if w.src.Handle() != 0 {
 			w.src.Cancel()
+			<-w.cancelDone
+			w.src.Release()
+		}
+		if w.queue.Handle() != 0 {
+			releaseDispatchObject(w.queue.Handle())
 		}
 	})
 	return nil

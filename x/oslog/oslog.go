@@ -25,6 +25,7 @@ var (
 	symsOnce sync.Once
 
 	osLogCreate func(subsystem, category *byte) uintptr
+	osRelease   func(obj uintptr)
 	osLogImpl   func(dso unsafe.Pointer, log uintptr, typ uint8, format, buf *byte, size uint32)
 	osLogEnab   func(log uintptr, typ uint8) bool
 )
@@ -33,6 +34,9 @@ func loadSymbols() {
 	symsOnce.Do(func() {
 		if s, err := purego.Dlsym(purego.RTLD_DEFAULT, "os_log_create"); err == nil && s != 0 {
 			purego.RegisterFunc(&osLogCreate, s)
+		}
+		if s, err := purego.Dlsym(purego.RTLD_DEFAULT, "os_release"); err == nil && s != 0 {
+			purego.RegisterFunc(&osRelease, s)
 		}
 		if s, err := purego.Dlsym(purego.RTLD_DEFAULT, "_os_log_impl"); err == nil && s != 0 {
 			purego.RegisterFunc(&osLogImpl, s)
@@ -44,9 +48,13 @@ func loadSymbols() {
 }
 
 // Logger writes messages to a single os_log handle. Create one with [New]. It
-// is safe for concurrent use. The zero value is not usable.
+// is safe for concurrent use. The zero value is not usable. Call [Logger.Close]
+// when done to release the underlying handle promptly; a garbage-collection
+// cleanup also releases it if Close is not called.
 type Logger struct {
-	handle uintptr
+	mu      sync.RWMutex
+	handle  uintptr
+	cleanup runtime.Cleanup
 }
 
 // New returns a Logger that writes under the given subsystem (reverse-DNS, e.g.
@@ -61,13 +69,42 @@ func New(subsystem, category string) *Logger {
 		l.handle = osLogCreate(&sub[0], &cat[0])
 		runtime.KeepAlive(sub)
 		runtime.KeepAlive(cat)
+		if l.handle != 0 && osRelease != nil {
+			l.cleanup = runtime.AddCleanup(l, func(h uintptr) { osRelease(h) }, l.handle)
+		}
 	}
 	return l
 }
 
+// Close releases the underlying os_log handle. Subsequent log calls become
+// no-ops. Close is safe to call concurrently and more than once.
+func (l *Logger) Close() error {
+	if l == nil {
+		return nil
+	}
+	l.mu.Lock()
+	h := l.handle
+	l.handle = 0
+	c := l.cleanup
+	l.cleanup = runtime.Cleanup{}
+	l.mu.Unlock()
+	if h != 0 {
+		c.Stop()
+		if osRelease != nil {
+			osRelease(h)
+		}
+	}
+	return nil
+}
+
 // Enabled reports whether messages of the given type are being recorded.
 func (l *Logger) Enabled(t Type) bool {
-	if l == nil || l.handle == 0 || osLogEnab == nil {
+	if l == nil || osLogEnab == nil {
+		return false
+	}
+	l.mu.RLock()
+	defer l.mu.RUnlock()
+	if l.handle == 0 {
 		return false
 	}
 	return osLogEnab(l.handle, uint8(t))
@@ -95,7 +132,12 @@ func (l *Logger) Fault(format string, args ...any) { l.Log(TypeFault, format, ar
 // set its visibility; the default matches os_log (scalars public, strings
 // private on release builds).
 func (l *Logger) Log(t Type, format string, args ...any) {
-	if l == nil || l.handle == 0 || osLogImpl == nil {
+	if l == nil || osLogImpl == nil {
+		return
+	}
+	l.mu.RLock()
+	defer l.mu.RUnlock()
+	if l.handle == 0 {
 		return
 	}
 	if osLogEnab != nil && !osLogEnab(l.handle, uint8(t)) {

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package capture provides image conversion and processing utilities
 // for VM screenshot workflows.
 //

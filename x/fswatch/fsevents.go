@@ -19,13 +19,14 @@ import (
 // subframework. On modern macOS releases these symbols live in the FSEvents
 // subframework rather than the umbrella CoreServices dylib.
 type fseventsAPI struct {
-	create     func(corefoundation.CFAllocatorRef, uintptr, unsafe.Pointer, corefoundation.CFArrayRef, coreservices.FSEventStreamEventId, corefoundation.CFTimeInterval, coreservices.FSEventStreamCreateFlags) coreservices.FSEventStreamRef
-	setQueue   func(coreservices.FSEventStreamRef, uintptr)
-	start      func(coreservices.FSEventStreamRef) bool
-	stop       func(coreservices.FSEventStreamRef)
-	invalidate func(coreservices.FSEventStreamRef)
-	release    func(coreservices.FSEventStreamRef)
-	cfRelease  func(uintptr)
+	create          func(corefoundation.CFAllocatorRef, uintptr, unsafe.Pointer, corefoundation.CFArrayRef, coreservices.FSEventStreamEventId, corefoundation.CFTimeInterval, coreservices.FSEventStreamCreateFlags) coreservices.FSEventStreamRef
+	setQueue        func(coreservices.FSEventStreamRef, uintptr)
+	start           func(coreservices.FSEventStreamRef) bool
+	stop            func(coreservices.FSEventStreamRef)
+	invalidate      func(coreservices.FSEventStreamRef)
+	release         func(coreservices.FSEventStreamRef)
+	cfRelease       func(uintptr)
+	dispatchRelease func(uintptr)
 }
 
 var (
@@ -75,6 +76,9 @@ func loadFSEvents() (fseventsAPI, error) {
 				return
 			}
 			purego.RegisterLibFunc(&api.cfRelease, cfLib, "CFRelease")
+			if sym, derr := purego.Dlsym(purego.RTLD_DEFAULT, "dispatch_release"); derr == nil && sym != 0 {
+				purego.RegisterFunc(&api.dispatchRelease, sym)
+			}
 			fsAPI = api
 			return
 		}

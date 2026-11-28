@@ -1,6 +1,7 @@
 package codesign
 
 import (
+	"os"
 	"strings"
 	"testing"
 )
@@ -116,3 +117,36 @@ var errStub = stubErr("codesign: no signature")
 type stubErr string
 
 func (e stubErr) Error() string { return string(e) }
+
+func TestEnsureSignedRemovesTempEntitlementsFile(t *testing.T) {
+	var entPath string
+	opts := Options{
+		Entitlements: []byte("<plist></plist>"),
+		RequireKeys:  []string{"com.apple.security.virtualization"},
+		GuardEnv:     "CODESIGN_TEST_TEMP_CLEANUP",
+		VerifyHash:   true,
+		runner: func(args ...string) ([]byte, error) {
+			if len(args) > 0 && args[0] == "-d" {
+				return nil, errStub
+			}
+			for i := 0; i < len(args)-1; i++ {
+				if args[i] == "--entitlements" {
+					entPath = args[i+1]
+					if _, err := os.Stat(entPath); err != nil {
+						t.Errorf("temp entitlements file missing during sign: %v", err)
+					}
+				}
+			}
+			return nil, nil
+		},
+	}
+	if err := EnsureSigned(opts); err != nil {
+		t.Fatalf("EnsureSigned() = %v, want nil (unchanged hash)", err)
+	}
+	if entPath == "" {
+		t.Fatal("runner did not receive --entitlements path")
+	}
+	if _, err := os.Stat(entPath); !os.IsNotExist(err) {
+		t.Fatalf("temp entitlements file %q still exists after signing: %v", entPath, err)
+	}
+}

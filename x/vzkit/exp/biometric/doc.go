@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package biometric provides experimental biometric device configuration
 // helpers.
 //

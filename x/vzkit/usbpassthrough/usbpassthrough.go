@@ -1,3 +1,5 @@
+//go:build darwin
+
 package usbpassthrough
 
 import (
@@ -155,7 +157,8 @@ func (c Controller) Capture(ctx context.Context) error {
 		done <- foundation.NSErrorFrom(errID)
 	})
 	defer block.Release()
-	if err := c.usb().CapturePassthroughDevicesWithCompletionHandler(unsafe.Pointer(block)); err != nil {
+	blockPtr := *(*unsafe.Pointer)(unsafe.Pointer(&block))
+	if err := c.usb().CapturePassthroughDevicesWithCompletionHandler(blockPtr); err != nil {
 		return err
 	}
 	select {

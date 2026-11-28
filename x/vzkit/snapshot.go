@@ -1,3 +1,5 @@
+//go:build darwin
+
 package vzkit
 
 import snapshotx "github.com/tmc/apple/x/vzkit/snapshot"

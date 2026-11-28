@@ -1,3 +1,5 @@
+//go:build darwin
+
 package machdebug
 
 // Mach and AArch64 constants used by this package.

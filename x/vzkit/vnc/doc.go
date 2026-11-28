@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package vnc provides headless remote display serving for virtual machines.
 //
 // It is intended to wrap the private VZVNCServer APIs and their security

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package disk provides helpers for managing macOS disk images via hdiutil.
 //
 // It can query whether a disk image is currently attached, detach it safely
