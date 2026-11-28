@@ -6,9 +6,11 @@
 // passthrough device configuration APIs so callers can capture host USB devices
 // and attach or detach them from a running virtual machine.
 //
-// The package should cover:
+// The package covers:
 //
 //	Host device discovery and lookup
+//	Passthrough and mass-storage device creation for a live VM
+//	Runtime USB device introspection (kind, UUID, mass-storage backing path)
 //	Passthrough device capture and release
 //	Live attach and detach through a controller
 //

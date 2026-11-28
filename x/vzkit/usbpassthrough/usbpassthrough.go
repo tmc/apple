@@ -5,6 +5,7 @@ package usbpassthrough
 import (
 	"context"
 	"fmt"
+	"strings"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
@@ -14,6 +15,15 @@ import (
 	vz "github.com/tmc/apple/virtualization"
 	"github.com/tmc/apple/x/vzkit"
 )
+
+// DeviceInfo describes a live USB device attached to a virtual machine controller.
+type DeviceInfo struct {
+	Kind        string
+	Description string
+	UUID        string
+	Path        string
+	ReadOnly    bool
+}
 
 // HostDevice wraps a live host USB passthrough device.
 type HostDevice struct {
@@ -224,4 +234,130 @@ func (c Controller) Detach(ctx context.Context, device objectivec.IObject) error
 	case <-ctx.Done():
 		return ctx.Err()
 	}
+}
+
+// MakeUSBMassStorageDevice creates a live USB mass-storage device for machine
+// from a public VZUSBMassStorageDeviceConfiguration.
+func MakeUSBMassStorageDevice(cfg vz.VZUSBMassStorageDeviceConfiguration, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if cfg.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("usb mass storage configuration is nil")
+	}
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	pcfg := pvz.VZUSBMassStorageDeviceConfiguration{
+		VZUSBMassStorageDeviceConfiguration: cfg,
+	}
+	dev := pcfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb mass storage device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MakeHostPassthroughDeviceFromLocationID creates a live host USB passthrough
+// device for machine from an IOKit USB location ID.
+func MakeHostPassthroughDeviceFromLocationID(locationID uint32, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	cfg, err := NewHostPassthroughConfigurationFromLocationID(locationID)
+	if err != nil {
+		return vz.VZUSBDeviceObject{}, err
+	}
+	cfg.Retain()
+	dev := cfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb passthrough device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MakeHostPassthroughDeviceFromService creates a live host USB passthrough
+// device for machine from an IOKit service ID.
+func MakeHostPassthroughDeviceFromService(service uint32, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	cfg, err := NewHostPassthroughConfigurationFromService(service)
+	if err != nil {
+		return vz.VZUSBDeviceObject{}, err
+	}
+	cfg.Retain()
+	dev := cfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb passthrough device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MassStorageDetails inspects a live USB mass-storage device and returns its
+// backing disk-image path and read-only flag when backed by a disk image.
+func MassStorageDetails(device objectivec.IObject) (path string, readOnly bool, ok bool) {
+	if device == nil || device.GetID() == 0 {
+		return "", false, false
+	}
+	switch objcClassName(device) {
+	case "VZUSBMassStorageDevice", "_VZUSBMassStorageDevice":
+	default:
+		return "", false, false
+	}
+	dev := pvz.VZUSBMassStorageDevice{
+		VZUSBMassStorageDevice: vz.VZUSBMassStorageDeviceFromID(device.GetID()),
+	}
+	conf := dev.Configuration()
+	if conf == nil || conf.GetID() == 0 {
+		return "", false, false
+	}
+	cfg := vz.VZStorageDeviceConfigurationFromID(conf.GetID())
+	attachment := cfg.Attachment()
+	if attachment == nil || attachment.GetID() == 0 {
+		return "", false, false
+	}
+	switch objcClassName(attachment) {
+	case "VZDiskImageStorageDeviceAttachment", "_VZDiskImageStorageDeviceAttachment":
+	default:
+		return "", false, false
+	}
+	disk := vz.VZDiskImageStorageDeviceAttachmentFromID(attachment.GetID())
+	if url := disk.URL(); url.GetID() != 0 {
+		path = url.Path()
+	}
+	return path, disk.IsReadOnly(), true
+}
+
+// InspectDevice returns runtime metadata describing a live USB device.
+func InspectDevice(device objectivec.IObject) DeviceInfo {
+	if device == nil || device.GetID() == 0 {
+		return DeviceInfo{}
+	}
+	info := DeviceInfo{
+		Kind:        objcClassName(device),
+		Description: objectivec.ObjectFromID(device.GetID()).Description(),
+	}
+	if objc.RespondsToSelector(device.GetID(), objc.Sel("uuid")) {
+		if uuid := vz.VZUSBDeviceObjectFromID(device.GetID()).Uuid(); uuid.GetID() != 0 {
+			info.UUID = uuid.UUIDString()
+		}
+	}
+	if path, readOnly, ok := MassStorageDetails(device); ok {
+		info.Path = path
+		info.ReadOnly = readOnly
+	}
+	return info
+}
+
+func objcClassName(obj objectivec.IObject) string {
+	if obj == nil || obj.GetID() == 0 {
+		return ""
+	}
+	classID := objc.Send[objc.ID](obj.GetID(), objc.Sel("class"))
+	if classID == 0 {
+		return ""
+	}
+	nameID := objc.Send[objc.ID](classID, objc.Sel("className"))
+	if nameID == 0 {
+		return ""
+	}
+	return strings.TrimSpace(foundation.NSStringFromID(nameID).String())
 }

@@ -6,11 +6,12 @@
 // devices, swap attachments, resize backing media, and detach or replace disks
 // on a running virtual machine.
 //
-// The package should focus on:
+// The package focuses on:
 //
+//	Listing and inspecting live storage devices on a running VM
 //	Constructing live storage devices from attachments
 //	Swapping attachments with completion handlers
-//	Safe helpers for common hot-plug and hot-swap flows
+//	Resizing live disk image attachments
 //
 // This package complements the static storage configuration helpers in the
 // parent vzkit package.

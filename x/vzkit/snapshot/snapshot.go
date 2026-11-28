@@ -3,7 +3,9 @@
 package snapshot
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -11,9 +13,97 @@ import (
 	"time"
 
 	"github.com/tmc/apple/foundation"
+	pvz "github.com/tmc/apple/private/virtualization"
 	vz "github.com/tmc/apple/virtualization"
 	"github.com/tmc/apple/x/vzkit/vm"
 )
+
+var (
+	// ErrSaveOptionsUnavailable reports that the private
+	// _VZVirtualMachineSaveOptions class is not available on this OS.
+	ErrSaveOptionsUnavailable = errors.New("private save options class unavailable")
+	// ErrSaveWithOptionsUnsupported reports that the VM does not respond to
+	// _saveMachineStateToURL:options:completionHandler:.
+	ErrSaveWithOptionsUnsupported = errors.New("private save with options selector unavailable")
+)
+
+// SaveOptions configures private VM state saving via
+// _saveMachineStateToURL:options:completionHandler:.
+type SaveOptions struct {
+	Compress bool
+	Encrypt  bool
+}
+
+// CanSaveWithOptions reports whether machine supports saving state with
+// private SaveOptions on this host.
+func CanSaveWithOptions(machine vz.VZVirtualMachine) bool {
+	if machine.ID == 0 {
+		return false
+	}
+	if pvz.GetVZVirtualMachineSaveOptionsClass().Class() == 0 {
+		return false
+	}
+	return pvz.VZVirtualMachine{VZVirtualMachine: machine}.CanSaveMachineStateToURLOptionsCompletionHandler()
+}
+
+// SaveMachineStateWithOptions saves machine state to url using the private
+// _saveMachineStateToURL:options:completionHandler: selector.
+//
+// If the private class or selector is unavailable, it returns
+// ErrSaveOptionsUnavailable or ErrSaveWithOptionsUnsupported without hanging.
+// If ctx expires before completion, it returns ctx.Err(); callers must not
+// retry to the same URL or resume the VM while the save may still be running.
+func SaveMachineStateWithOptions(ctx context.Context, machine vz.VZVirtualMachine, queue *vm.Queue, url foundation.NSURL, opts SaveOptions) error {
+	if machine.ID == 0 {
+		return errors.New("virtual machine is nil")
+	}
+	if queue == nil || queue.Queue().Handle() == 0 {
+		return errors.New("queue is nil")
+	}
+	if url.ID == 0 {
+		return errors.New("save url is nil")
+	}
+	if ctx == nil {
+		ctx = context.Background()
+	}
+
+	rawOpts := pvz.NewVZVirtualMachineSaveOptions()
+	if rawOpts.ID == 0 {
+		return ErrSaveOptionsUnavailable
+	}
+	if opts.Compress {
+		rawOpts.SetCompress(true)
+	}
+	if opts.Encrypt {
+		rawOpts.SetEncrypt(true)
+	}
+
+	errCh := make(chan error, 1)
+	var callErr error
+	queue.Sync(func() {
+		pvm := pvz.VZVirtualMachine{VZVirtualMachine: machine}
+		if !pvm.CanSaveMachineStateToURLOptionsCompletionHandler() {
+			callErr = ErrSaveWithOptionsUnsupported
+			return
+		}
+		callErr = pvm.SaveMachineStateToURLOptionsCompletionHandler(url, rawOpts, func(err error) {
+			errCh <- err
+		})
+	})
+	if callErr != nil {
+		return fmt.Errorf("save machine state with options: %w", callErr)
+	}
+
+	select {
+	case err := <-errCh:
+		if err != nil {
+			return fmt.Errorf("save machine state with options: %w", err)
+		}
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
 
 // Meta is the on-disk metadata format for VM state snapshots.
 type Meta struct {

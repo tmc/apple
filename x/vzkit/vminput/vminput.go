@@ -174,6 +174,37 @@ func (s *Sender) SendIOHIDEventObjects(events []pvz.VZIOHIDEvent, hidDeviceIndex
 	return nil
 }
 
+// CanProcessHIDReports reports whether the VM responds to the private
+// _processHIDReports:forDevice:deviceType: selector.
+func (s *Sender) CanProcessHIDReports() bool {
+	if s == nil || s.vm.ID == 0 {
+		return false
+	}
+	return s.privateVM().CanProcessHIDReportsForDeviceDeviceType()
+}
+
+// ProcessHIDReports injects an opaque private HID reports buffer into the VM
+// via _processHIDReports:forDevice:deviceType: on the VM's dispatch queue.
+func (s *Sender) ProcessHIDReports(reports unsafe.Pointer, device uint32, deviceType int32) error {
+	if s == nil {
+		return errors.New("sender is nil")
+	}
+	if reports == nil {
+		return errors.New("hid reports pointer is nil")
+	}
+	if err := s.requireReady(); err != nil {
+		return err
+	}
+	var callErr error
+	s.sync(func() {
+		callErr = s.privateVM().ProcessHIDReportsForDeviceDeviceType(pvz.UnsafeHIDReports(reports), device, deviceType)
+	})
+	if callErr != nil {
+		return fmt.Errorf("process hid reports: %w", callErr)
+	}
+	return nil
+}
+
 // SendMouseEvents sends mouse event objects to the VM.
 //
 // Deprecated: this still forwards an opaque private payload.
