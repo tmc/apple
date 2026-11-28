@@ -1,7 +1,9 @@
 package codesign
 
 import (
+	"errors"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -148,5 +150,138 @@ func TestEnsureSignedRemovesTempEntitlementsFile(t *testing.T) {
 	}
 	if _, err := os.Stat(entPath); !os.IsNotExist(err) {
 		t.Fatalf("temp entitlements file %q still exists after signing: %v", entPath, err)
+	}
+}
+
+func TestSignBinaryValidation(t *testing.T) {
+	called := false
+	err := SignBinary("", SignOptions{
+		runner: func(args ...string) ([]byte, error) {
+			called = true
+			return nil, nil
+		},
+	})
+	if err == nil || !strings.Contains(err.Error(), "path") {
+		t.Fatalf("SignBinary(\"\") error = %v, want error mentioning path", err)
+	}
+	if called {
+		t.Error("runner was invoked despite empty path")
+	}
+}
+
+func TestSignBinaryArgs(t *testing.T) {
+	tests := []struct {
+		name string
+		path string
+		opts SignOptions
+		want []string
+	}{
+		{
+			name: "zero options ad-hoc",
+			path: "/tmp/app",
+			opts: SignOptions{},
+			want: []string{"-s", "-", "--", "/tmp/app"},
+		},
+		{
+			name: "explicit dash ad-hoc with force",
+			path: "/tmp/app",
+			opts: SignOptions{Identity: "-", Force: true},
+			want: []string{"-s", "-", "-f", "--", "/tmp/app"},
+		},
+		{
+			name: "identity force identifier",
+			path: "/agent path/vz-agent",
+			opts: SignOptions{
+				Identity:   "Agent Signing Identity",
+				Identifier: "com.tmc.cove.vz-agent",
+				Force:      true,
+			},
+			want: []string{"-s", "Agent Signing Identity", "-f", "--identifier", "com.tmc.cove.vz-agent", "--", "/agent path/vz-agent"},
+		},
+		{
+			name: "ad-hoc with identifier",
+			path: "/tmp/tool",
+			opts: SignOptions{Identifier: "com.example.tool"},
+			want: []string{"-s", "-", "--identifier", "com.example.tool", "--", "/tmp/tool"},
+		},
+		{
+			name: "dash-prefixed filename",
+			path: "-dashbin",
+			opts: SignOptions{Force: true},
+			want: []string{"-s", "-", "-f", "--", "-dashbin"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var got []string
+			opts := tt.opts
+			opts.runner = func(args ...string) ([]byte, error) {
+				got = append([]string(nil), args...)
+				return nil, nil
+			}
+			if err := SignBinary(tt.path, opts); err != nil {
+				t.Fatalf("SignBinary() = %v", err)
+			}
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("args = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestSignBinaryRemovesTempEntitlementsFile(t *testing.T) {
+	const plist = `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict/></plist>`
+
+	tests := []struct {
+		name    string
+		runErr  error
+		wantErr bool
+	}{
+		{name: "on success", runErr: nil, wantErr: false},
+		{name: "on failure", runErr: errStub, wantErr: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var entPath string
+			var entData []byte
+			err := SignBinary("/tmp/app", SignOptions{
+				Force:        true,
+				Entitlements: []byte(plist),
+				runner: func(args ...string) ([]byte, error) {
+					for i := 0; i < len(args)-1; i++ {
+						if args[i] == "--entitlements" {
+							entPath = args[i+1]
+							var readErr error
+							entData, readErr = os.ReadFile(entPath)
+							if readErr != nil {
+								t.Errorf("read temp entitlements during sign: %v", readErr)
+							}
+						}
+					}
+					return nil, tt.runErr
+				},
+			})
+			if tt.wantErr {
+				if err == nil {
+					t.Fatal("SignBinary() = nil, want error")
+				}
+				if !errors.Is(err, errStub) {
+					t.Errorf("SignBinary() error %v does not wrap %v", err, errStub)
+				}
+			} else if err != nil {
+				t.Fatalf("SignBinary() = %v, want nil", err)
+			}
+			if entPath == "" {
+				t.Fatal("runner did not receive --entitlements path")
+			}
+			if string(entData) != plist {
+				t.Errorf("temp entitlements content = %q, want %q", string(entData), plist)
+			}
+			if _, statErr := os.Stat(entPath); !os.IsNotExist(statErr) {
+				t.Fatalf("temp entitlements file %q still exists after SignBinary: %v", entPath, statErr)
+			}
+		})
 	}
 }
