@@ -1,0 +1,10 @@
+[
+  "doc.gen.go",
+  "hasher.gen.go",
+  "helpers.gen.go",
+  "library.gen.go",
+  "observation_registrar.gen.go",
+  "observations.gen.go",
+  "observations_iterator.gen.go",
+  "protocols.gen.go"
+]

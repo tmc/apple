@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "directory": "cryptokit",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "CryptoKit",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "aa317d8eec67bcc2963b89c28e2af4fc8682904be8c86e91c143075bd5ecb447",
+          "compiler": "Apple Swift version 6.3.2 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 611,
+      "available": 611,
+      "counts": {
+        "generated": 420,
+        "generated type": 119,
+        "skipped": 72
+      },
+      "matchedOperations": 431
+    },
+    {
+      "directory": "foundation",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Foundation",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "576e8b754983055486e4e0d742bc67668b9396c47aa172f9cd1e37bc5e27b298",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        },
+        {
+          "module": "Observation",
+          "target": "arm64e-apple-macosx26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "d49914ca4799ac0b9dcc8644cfa9b9d0c0543e7e4c272f0c3beb03f38a81bc28",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 6291,
+      "available": 6273,
+      "counts": {
+        "generated": 3217,
+        "generated type": 382,
+        "not callable": 6,
+        "skipped": 2668,
+        "unavailable": 18
+      },
+      "matchedOperations": 3390
+    },
+    {
+      "directory": "foundationmodels",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos26.0",
+      "minimumMacOS": "26.0",
+      "interfaces": [
+        {
+          "module": "FoundationModels",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "ff2285670b0966addb9827dc895a3ee3c9db6e186baae62c034fed012632aacc",
+          "compiler": "Apple Swift version 6.3.2 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 369,
+      "available": 352,
+      "counts": {
+        "generated": 196,
+        "generated type": 54,
+        "not callable": 4,
+        "skipped": 98,
+        "unavailable": 17
+      },
+      "matchedOperations": 240
+    },
+    {
+      "directory": "metal",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Metal",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "9686fadb121a41249430ff88e6be8c5f3f46fc8ad9572f5e2b9311612b095009",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 162,
+      "available": 159,
+      "counts": {
+        "generated": 81,
+        "generated type": 2,
+        "skipped": 76,
+        "unavailable": 3
+      },
+      "matchedOperations": 81
+    },
+    {
+      "directory": "network",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Network",
+          "target": "arm64e-apple-macos26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "49884bb84f706b58135928b60d5e9532995c4d657e522f67a48382041086358f",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 1007,
+      "available": 1000,
+      "counts": {
+        "generated": 584,
+        "generated type": 166,
+        "skipped": 250,
+        "unavailable": 7
+      },
+      "matchedOperations": 665
+    },
+    {
+      "directory": "observation",
+      "generatorRevision": "8970e3525ea6f76efc24853fd8bfdf9b0e17f2de",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Observation",
+          "target": "arm64e-apple-macosx26.5",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "d49914ca4799ac0b9dcc8644cfa9b9d0c0543e7e4c272f0c3beb03f38a81bc28",
+          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+        }
+      ],
+      "population": 23,
+      "available": 23,
+      "counts": {
+        "generated": 6,
+        "generated type": 4,
+        "not callable": 3,
+        "skipped": 10
+      },
+      "matchedOperations": 6
+    }
+  ]
+}

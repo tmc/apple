@@ -1,0 +1,43 @@
+[
+  {
+    "swiftName": "Foundation.Data",
+    "mangledName": "10Foundation4DataV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Data"
+  },
+  {
+    "swiftName": "Foundation.Date",
+    "mangledName": "10Foundation4DateV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Date"
+  },
+  {
+    "swiftName": "Foundation.Locale",
+    "mangledName": "10Foundation6LocaleV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Locale"
+  },
+  {
+    "swiftName": "Foundation.URL",
+    "mangledName": "10Foundation3URLV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "URL"
+  },
+  {
+    "swiftName": "LocalAuthentication.LAContext",
+    "mangledName": "So9LAContextC",
+    "kind": "objc_class",
+    "importPath": "github.com/tmc/apple/localauthentication",
+    "goType": "LAContext"
+  },
+  {
+    "swiftName": "Security.SecAccessControl",
+    "kind": "cf_ref",
+    "importPath": "github.com/tmc/apple/security",
+    "goType": "SecAccessControlRef"
+  }
+]
