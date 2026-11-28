@@ -216,6 +216,8 @@ func checkSyntax(fset *token.FileSet, files []*ast.File, min version, inventory 
 		}
 	}
 
+	errs = append(errs, checkInlineWrappers(files, min, rows)...)
+
 	type binding struct {
 		symbol, name string
 	}

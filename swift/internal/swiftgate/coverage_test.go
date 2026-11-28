@@ -60,6 +60,7 @@ type operation struct {
 	Name           string
 	Symbol         string
 	BindingSymbols []string
+	InlineWrapper  *inlineWrapper
 }
 
 type ledgerRow struct {
