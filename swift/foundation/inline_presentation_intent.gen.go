@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InlinePresentationIntentType provides static members and constructors for Swift Foundation.InlinePresentationIntent.
+// InlinePresentationIntentType exposes static Swift Foundation.InlinePresentationIntent members on a specific [Library].
 type InlinePresentationIntentType struct {
 	lib *Library
 }
@@ -43,18 +43,18 @@ func (t InlinePresentationIntentType) AdoptSwiftValue(owned *swiftgo.Value) (*In
 //
 // # Getting inline presentation types
 //
-// - code
-// - emphasized
-// - lineBreak
-// - softBreak
-// - strikethrough
-// - stronglyEmphasized
-// - inlineHTML
-// - blockHTML
+//   - code
+//   - emphasized
+//   - lineBreak
+//   - softBreak
+//   - strikethrough
+//   - stronglyEmphasized
+//   - inlineHTML
+//   - blockHTML
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 12.0.
 //

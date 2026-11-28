@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkListenerType provides static members and constructors for Swift Network.NetworkListener.
+// NetworkListenerType exposes static Swift Network.NetworkListener members on a specific [Library].
 type NetworkListenerType struct {
 	lib *Library
 }
@@ -73,32 +73,32 @@ func (t NetworkListenerType) SwiftType(typeArgs ...swiftruntime.Type) (swiftrunt
 //
 // # Initializers
 //
-// - init(for:using:)
-// - init(for:using:)
+//   - init(for:using:)
+//   - init(for:using:)
 //
 // # Instance Properties
 //
-// - newConnectionLimit
-// - port
-// - service
+//   - newConnectionLimit
+//   - port
+//   - service
 //
 // # Instance Methods
 //
-// - newConnectionLimit(_:)
-// - onServiceRegistrationUpdate(_:)
-// - onStateUpdate(_:)
-// - run(_:)
-// - run(_:)
+//   - newConnectionLimit(_:)
+//   - onServiceRegistrationUpdate(_:)
+//   - onStateUpdate(_:)
+//   - run(_:)
+//   - run(_:)
 //
 // # Type Aliases
 //
-// - NetworkListener.ServiceRegistrationUpdateHandler
-// - NetworkListener.StateUpdateHandler
+//   - NetworkListener.ServiceRegistrationUpdateHandler
+//   - NetworkListener.StateUpdateHandler
 //
 // # Enumerations
 //
-// - NetworkListener.ServiceRegistrationChange
-// - NetworkListener.State
+//   - NetworkListener.ServiceRegistrationChange
+//   - NetworkListener.State
 //
 // Introduced in macOS 26.0.
 //
@@ -190,7 +190,7 @@ var planNetworkListenerNewConnectionLimit = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - limit — The new connection limit.
+//   - limit: The new connection limit.
 //
 // See https://developer.apple.com/documentation/network/networklistener/newconnectionlimit%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -382,7 +382,6 @@ func (v *NetworkListener[ApplicationProtocol]) SetService(newValue *NWListenerSe
 	if err != nil {
 		return err
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolVerbatimHourType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour.
+// DateFormatStyleSymbolVerbatimHourType exposes static Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour members on a specific [Library].
 type DateFormatStyleSymbolVerbatimHourType struct {
 	lib *Library
 }
@@ -48,17 +48,17 @@ func (t DateFormatStyleSymbolVerbatimHourType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Modifying a Verbatim Hour
 //
-// - defaultDigits(clock:hourCycle:)
-// - twoDigits(clock:hourCycle:)
+//   - defaultDigits(clock:hourCycle:)
+//   - twoDigits(clock:hourCycle:)
 //
 // # Supporting Structures
 //
-// - Date.FormatStyle.Symbol.VerbatimHour.Clock
-// - Date.FormatStyle.Symbol.VerbatimHour.HourCycle
+//   - Date.FormatStyle.Symbol.VerbatimHour.Clock
+//   - Date.FormatStyle.Symbol.VerbatimHour.HourCycle
 //
 // # Comparing a Verbatim Hour
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -144,6 +144,8 @@ func (t DateFormatStyleSymbolVerbatimHourType) Equal(lhs *DateFormatStyleSymbolV
 }
 
 // DateFormatStyleSymbolVerbatimHourEqual calls Swift Date.FormatStyle.Symbol.VerbatimHour.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolVerbatimHour.Equal] when comparing an existing value.
 func DateFormatStyleSymbolVerbatimHourEqual(lhs *DateFormatStyleSymbolVerbatimHour, rhs *DateFormatStyleSymbolVerbatimHour) (bool, error) {
 	return Default().DateFormatStyleSymbolVerbatimHour().Equal(lhs, rhs)
 }
@@ -230,8 +232,8 @@ var planDateFormatStyleSymbolVerbatimHourTypeDefaultDigits = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - clock — The clock representation.
-// - hourCycle — The start of the clock representation.
+//   - clock: The clock representation.
+//   - hourCycle: The start of the clock representation.
 //
 // # Return value
 //
@@ -257,8 +259,8 @@ func (t DateFormatStyleSymbolVerbatimHourType) DefaultDigits(clock *DateFormatSt
 //
 // # Swift parameters
 //
-// - clock — The clock representation.
-// - hourCycle — The start of the clock representation.
+//   - clock: The clock representation.
+//   - hourCycle: The start of the clock representation.
 //
 // # Return value
 //
@@ -284,8 +286,8 @@ var planDateFormatStyleSymbolVerbatimHourTypeTwoDigits = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - clock — The clock representation.
-// - hourCycle — The start of the clock representation.
+//   - clock: The clock representation.
+//   - hourCycle: The start of the clock representation.
 //
 // # Return value
 //
@@ -311,8 +313,8 @@ func (t DateFormatStyleSymbolVerbatimHourType) TwoDigits(clock *DateFormatStyleS
 //
 // # Swift parameters
 //
-// - clock — The clock representation.
-// - hourCycle — The start of the clock representation.
+//   - clock: The clock representation.
+//   - hourCycle: The start of the clock representation.
 //
 // # Return value
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationOptionsType provides static members and constructors for Swift FoundationModels.GenerationOptions.
+// GenerationOptionsType exposes static Swift FoundationModels.GenerationOptions members on a specific [Library].
 type GenerationOptionsType struct {
 	lib *Library
 }
@@ -54,19 +54,19 @@ func (t GenerationOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*Generatio
 //
 // # Creating options
 //
-// - init(samplingMode:temperature:maximumResponseTokens:)
-// - init(samplingMode:temperature:maximumResponseTokens:toolCallingMode:)
-// - init(sampling:temperature:maximumResponseTokens:)
+//   - init(samplingMode:temperature:maximumResponseTokens:)
+//   - init(samplingMode:temperature:maximumResponseTokens:toolCallingMode:)
+//   - init(sampling:temperature:maximumResponseTokens:)
 //
 // # Configuring options
 //
-// - temperature
-// - sampling
-// - samplingMode
-// - GenerationOptions.SamplingMode
-// - toolCallingMode
-// - GenerationOptions.ToolCallingMode
-// - maximumResponseTokens
+//   - temperature
+//   - sampling
+//   - samplingMode
+//   - GenerationOptions.SamplingMode
+//   - toolCallingMode
+//   - GenerationOptions.ToolCallingMode
+//   - maximumResponseTokens
 //
 // Introduced in macOS 26.0.
 //
@@ -161,7 +161,6 @@ func (v *GenerationOptions) SetSampling(newValue *GenerationOptionsSamplingMode)
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -371,9 +370,9 @@ var planGenerationOptionsTypeNewSamplingTemperatureMaximumResponseTokens = swift
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -434,7 +433,6 @@ func (t GenerationOptionsType) swiftgenCallNewSamplingTemperatureMaximumResponse
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -450,9 +448,9 @@ func (t GenerationOptionsType) swiftgenCallNewSamplingTemperatureMaximumResponse
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -461,22 +459,15 @@ func NewGenerationOptionsSamplingTemperatureMaximumResponseTokens(sampling *Gene
 	return Default().GenerationOptions().NewSamplingTemperatureMaximumResponseTokens(sampling, temperature, maximumResponseTokens)
 }
 
-// GenerationOptions.init(sampling:temperature:maximumResponseTokens:) with defaults
-var planGenerationOptionsTypeNew = swiftcall.Plan{
-	Symbol: "$s16FoundationModels17GenerationOptionsV8sampling11temperature21maximumResponseTokensA2C12SamplingModeVSg_SdSgSiSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift GenerationOptions.init(sampling:temperature:maximumResponseTokens:) with defaults.
 //
 // Creates generation options that control token sampling behavior.
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -490,7 +481,7 @@ func (t GenerationOptionsType) New() *GenerationOptions {
 func (t GenerationOptionsType) swiftgenCallNew() (*GenerationOptions, error) {
 	var _swiftDefault1 *float64 = nil
 	var _swiftDefault2 *int = nil
-	bp, err := t.lib.bind(planGenerationOptionsTypeNew)
+	bp, err := t.lib.bind(planGenerationOptionsTypeNewSamplingTemperatureMaximumResponseTokens)
 	if err != nil {
 		return nil, err
 	}
@@ -532,7 +523,6 @@ func (t GenerationOptionsType) swiftgenCallNew() (*GenerationOptions, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -548,9 +538,9 @@ func (t GenerationOptionsType) swiftgenCallNew() (*GenerationOptions, error) {
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -559,22 +549,15 @@ func NewGenerationOptions() *GenerationOptions {
 	return Default().GenerationOptions().New()
 }
 
-// GenerationOptions.init(sampling:temperature:maximumResponseTokens:) with trailing default
-var planGenerationOptionsTypeNewSamplingTemperature = swiftcall.Plan{
-	Symbol: "$s16FoundationModels17GenerationOptionsV8sampling11temperature21maximumResponseTokensA2C12SamplingModeVSg_SdSgSiSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewSamplingTemperature calls Swift GenerationOptions.init(sampling:temperature:maximumResponseTokens:) with trailing default.
 //
 // Creates generation options that control token sampling behavior.
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -587,7 +570,7 @@ func (t GenerationOptionsType) NewSamplingTemperature(sampling *GenerationOption
 
 func (t GenerationOptionsType) swiftgenCallNewSamplingTemperature(sampling *GenerationOptionsSamplingMode, temperature *float64) (*GenerationOptions, error) {
 	var _swiftDefault2 *int = nil
-	bp, err := t.lib.bind(planGenerationOptionsTypeNewSamplingTemperature)
+	bp, err := t.lib.bind(planGenerationOptionsTypeNewSamplingTemperatureMaximumResponseTokens)
 	if err != nil {
 		return nil, err
 	}
@@ -636,7 +619,6 @@ func (t GenerationOptionsType) swiftgenCallNewSamplingTemperature(sampling *Gene
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -652,9 +634,9 @@ func (t GenerationOptionsType) swiftgenCallNewSamplingTemperature(sampling *Gene
 //
 // # Swift parameters
 //
-// - sampling — A strategy to use for sampling from a distribution.
-// - temperature — Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
-// - maximumResponseTokens — The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
+//   - sampling: A strategy to use for sampling from a distribution.
+//   - temperature: Increasing temperature makes it possible for the model to produce less likely responses. Must be between 0 and 1, inclusive.
+//   - maximumResponseTokens: The maximum number of tokens the model is allowed to produce before being artificially halted. Must be positive.
 //
 // Introduced in macOS 26.0.
 //
@@ -706,6 +688,8 @@ func (t GenerationOptionsType) Equal(lhs *GenerationOptions, rhs *GenerationOpti
 }
 
 // GenerationOptionsEqual calls Swift GenerationOptions.==(a:b:).
+//
+// Prefer [GenerationOptions.Equal] when comparing an existing value.
 func GenerationOptionsEqual(lhs *GenerationOptions, rhs *GenerationOptions) (bool, error) {
 	return Default().GenerationOptions().Equal(lhs, rhs)
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PromptBuilderType provides static members and constructors for Swift FoundationModels.PromptBuilder.
+// PromptBuilderType exposes static Swift FoundationModels.PromptBuilder members on a specific [Library].
 type PromptBuilderType struct {
 	lib *Library
 }
@@ -46,13 +46,13 @@ func (t PromptBuilderType) AdoptSwiftValue(owned *swiftgo.Value) (*PromptBuilder
 //
 // # Building a prompt
 //
-// - buildArray(_:)
-// - buildBlock(_:)
-// - buildEither(first:)
-// - buildEither(second:)
-// - buildExpression(_:)
-// - buildLimitedAvailability(_:)
-// - buildOptional(_:)
+//   - buildArray(_:)
+//   - buildBlock(_:)
+//   - buildEither(first:)
+//   - buildEither(second:)
+//   - buildExpression(_:)
+//   - buildLimitedAvailability(_:)
+//   - buildOptional(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -95,14 +95,6 @@ func (v *PromptBuilder) SwiftType() (swiftruntime.Type, error) {
 	return v.val.Type(), nil
 }
 
-// PromptBuilder.buildEither(first:)
-var planPromptBuilderTypeBuildEitherFirst = swiftcall.Plan{
-	Symbol: "$s16FoundationModels6PromptVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildEitherFirst calls Swift method PromptBuilder.buildEither(first:).
 //
 // Creates a builder with the first component.
@@ -111,7 +103,7 @@ var planPromptBuilderTypeBuildEitherFirst = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/promptbuilder/buildeither%28first:%29 for the Swift documentation.
 func (t PromptBuilderType) BuildEitherFirst[T PromptRepresentable](component T) (*Prompt, error) {
-	bp, err := t.lib.bind(planPromptBuilderTypeBuildEitherFirst)
+	bp, err := t.lib.bind(planPromptTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +141,6 @@ func (t PromptBuilderType) BuildEitherFirst[T PromptRepresentable](component T) 
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -171,14 +162,6 @@ func PromptBuilderBuildEitherFirst[T PromptRepresentable](component T) (*Prompt,
 	return Default().PromptBuilder().BuildEitherFirst[T](component)
 }
 
-// PromptBuilder.buildEither(second:)
-var planPromptBuilderTypeBuildEitherSecond = swiftcall.Plan{
-	Symbol: "$s16FoundationModels6PromptVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildEitherSecond calls Swift method PromptBuilder.buildEither(second:).
 //
 // Creates a builder with the second component.
@@ -187,7 +170,7 @@ var planPromptBuilderTypeBuildEitherSecond = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/promptbuilder/buildeither%28second:%29 for the Swift documentation.
 func (t PromptBuilderType) BuildEitherSecond[T PromptRepresentable](component T) (*Prompt, error) {
-	bp, err := t.lib.bind(planPromptBuilderTypeBuildEitherSecond)
+	bp, err := t.lib.bind(planPromptTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -226,7 +209,6 @@ func (t PromptBuilderType) BuildEitherSecond[T PromptRepresentable](component T)
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -247,14 +229,6 @@ func PromptBuilderBuildEitherSecond[T PromptRepresentable](component T) (*Prompt
 	return Default().PromptBuilder().BuildEitherSecond[T](component)
 }
 
-// PromptBuilder.buildLimitedAvailability(_:)
-var planPromptBuilderTypeBuildLimitedAvailability = swiftcall.Plan{
-	Symbol: "$s16FoundationModels6PromptVyACxcAA0C13RepresentableRzlufC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // BuildLimitedAvailability calls Swift method PromptBuilder.buildLimitedAvailability(_:).
 //
 // Creates a builder with a limited availability prompt.
@@ -263,7 +237,7 @@ var planPromptBuilderTypeBuildLimitedAvailability = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundationmodels/promptbuilder/buildlimitedavailability%28_:%29 for the Swift documentation.
 func (t PromptBuilderType) BuildLimitedAvailability[T PromptRepresentable](prompt T) (*Prompt, error) {
-	bp, err := t.lib.bind(planPromptBuilderTypeBuildLimitedAvailability)
+	bp, err := t.lib.bind(planPromptTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -301,7 +275,6 @@ func (t PromptBuilderType) BuildLimitedAvailability[T PromptRepresentable](promp
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

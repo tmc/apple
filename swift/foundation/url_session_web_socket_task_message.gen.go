@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLSessionWebSocketTaskMessageType provides static members and constructors for Swift Foundation.URLSessionWebSocketTask.Message.
+// URLSessionWebSocketTaskMessageType exposes static Swift Foundation.URLSessionWebSocketTask.Message members on a specific [Library].
 type URLSessionWebSocketTaskMessageType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t URLSessionWebSocketTaskMessageType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Message types
 //
-// - URLSessionWebSocketTask.Message.data(_:)
-// - URLSessionWebSocketTask.Message.string(_:)
+//   - URLSessionWebSocketTask.Message.data(_:)
+//   - URLSessionWebSocketTask.Message.string(_:)
 //
 // Introduced in macOS 10.15.
 //

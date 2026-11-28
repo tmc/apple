@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLTileRenderPipelineDescriptorType provides static members and constructors for Swift Metal.MTLTileRenderPipelineDescriptor.
+// MTLTileRenderPipelineDescriptorType exposes static Swift Metal.MTLTileRenderPipelineDescriptor members on a specific [Library].
 type MTLTileRenderPipelineDescriptorType struct {
 	lib *Library
 }
@@ -43,45 +43,45 @@ func (t MTLTileRenderPipelineDescriptorType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Identifying the render pipeline
 //
-// - label
+//   - label
 //
 // # Specifying graphics functions and associated data
 //
-// - tileFunction
-// - tileBuffers
-// - maxCallStackDepth
+//   - tileFunction
+//   - tileBuffers
+//   - maxCallStackDepth
 //
 // # Specifying rasterization and visibility state
 //
-// - threadgroupSizeMatchesTileSize
-// - rasterSampleCount
+//   - threadgroupSizeMatchesTileSize
+//   - rasterSampleCount
 //
 // # Specifying rendering pipeline state
 //
-// - reset()
-// - colorAttachments
+//   - reset()
+//   - colorAttachments
 //
 // # Specifying threads per threadgroup
 //
-// - maxTotalThreadsPerThreadgroup
+//   - maxTotalThreadsPerThreadgroup
 //
 // # Specifying precompiled shader binaries
 //
-// - supportAddingBinaryFunctions
-// - binaryArchives
+//   - supportAddingBinaryFunctions
+//   - binaryArchives
 //
 // # Specifying callable functions for the pipeline
 //
-// - linkedFunctions
+//   - linkedFunctions
 //
 // # Specifying shader validation
 //
-// - shaderValidation
+//   - shaderValidation
 //
 // # Instance Properties
 //
-// - preloadedLibraries
-// - requiredThreadsPerThreadgroup
+//   - preloadedLibraries
+//   - requiredThreadsPerThreadgroup
 //
 // Introduced in macOS 11.0.
 //

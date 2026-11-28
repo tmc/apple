@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesByteCountAttributeComponentType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.
+// AttributeScopesFoundationAttributesByteCountAttributeComponentType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Component members on a specific [Library].
 type AttributeScopesFoundationAttributesByteCountAttributeComponentType struct {
 	lib *Library
 }
@@ -46,10 +46,10 @@ func (t AttributeScopesFoundationAttributesByteCountAttributeComponentType) Adop
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.actualByteCount
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.spelledOutValue
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.unit(_:)
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.value
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.actualByteCount
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.spelledOutValue
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.unit(_:)
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.value
 //
 // Introduced in macOS 12.0.
 //
@@ -135,6 +135,8 @@ func (t AttributeScopesFoundationAttributesByteCountAttributeComponentType) Equa
 }
 
 // AttributeScopesFoundationAttributesByteCountAttributeComponentEqual calls Swift AttributeScopes.FoundationAttributes.ByteCountAttribute.Component.==(a:b:).
+//
+// Prefer [AttributeScopesFoundationAttributesByteCountAttributeComponent.Equal] when comparing an existing value.
 func AttributeScopesFoundationAttributesByteCountAttributeComponentEqual(lhs *AttributeScopesFoundationAttributesByteCountAttributeComponent, rhs *AttributeScopesFoundationAttributesByteCountAttributeComponent) (bool, error) {
 	return Default().AttributeScopesFoundationAttributesByteCountAttributeComponent().Equal(lhs, rhs)
 }

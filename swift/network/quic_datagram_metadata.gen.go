@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICDatagramMetadataType provides static members and constructors for Swift Network.QUICDatagram.Metadata.
+// QUICDatagramMetadataType exposes static Swift Network.QUICDatagram.Metadata members on a specific [Library].
 type QUICDatagramMetadataType struct {
 	lib *Library
 }

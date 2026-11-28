@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HasherType provides static members and constructors for Swift Swift.Hasher.
+// HasherType exposes static Swift Swift.Hasher members on a specific [Library].
 type HasherType struct {
 	lib *Library
 }

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsVariableType provides static members and constructors for Swift Foundation.PredicateExpressions.Variable.
+// PredicateExpressionsVariableType exposes static Swift Foundation.PredicateExpressions.Variable members on a specific [Library].
 type PredicateExpressionsVariableType struct {
 	lib *Library
 }
@@ -56,11 +56,11 @@ func (t PredicateExpressionsVariableType) SwiftType(typeArgs ...swiftruntime.Typ
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Properties
 //
-// - key
+//   - key
 //
 // Introduced in macOS 14.0.
 //

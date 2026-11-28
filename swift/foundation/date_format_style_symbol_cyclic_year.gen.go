@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolCyclicYearType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.CyclicYear.
+// DateFormatStyleSymbolCyclicYearType exposes static Swift Foundation.Date.FormatStyle.Symbol.CyclicYear members on a specific [Library].
 type DateFormatStyleSymbolCyclicYearType struct {
 	lib *Library
 }
@@ -56,17 +56,17 @@ func (t DateFormatStyleSymbolCyclicYearType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Modifying a Cyclic Year
 //
-// - abbreviated
-// - narrow
-// - wide
+//   - abbreviated
+//   - narrow
+//   - wide
 //
 // # Comparing Cyclic Years
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -152,6 +152,8 @@ func (t DateFormatStyleSymbolCyclicYearType) Equal(lhs *DateFormatStyleSymbolCyc
 }
 
 // DateFormatStyleSymbolCyclicYearEqual calls Swift Date.FormatStyle.Symbol.CyclicYear.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolCyclicYear.Equal] when comparing an existing value.
 func DateFormatStyleSymbolCyclicYearEqual(lhs *DateFormatStyleSymbolCyclicYear, rhs *DateFormatStyleSymbolCyclicYear) (bool, error) {
 	return Default().DateFormatStyleSymbolCyclicYear().Equal(lhs, rhs)
 }

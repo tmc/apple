@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DescriptiveNumberFormatConfigurationPresentationType provides static members and constructors for Swift Foundation.DescriptiveNumberFormatConfiguration.Presentation.
+// DescriptiveNumberFormatConfigurationPresentationType exposes static Swift Foundation.DescriptiveNumberFormatConfiguration.Presentation members on a specific [Library].
 type DescriptiveNumberFormatConfigurationPresentationType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t DescriptiveNumberFormatConfigurationPresentationType) AdoptSwiftValue(ow
 //
 // # Type Properties
 //
-// - ordinal
-// - spellOut
+//   - ordinal
+//   - spellOut
 //
 // Introduced in macOS 12.0.
 //
@@ -191,6 +191,8 @@ func (t DescriptiveNumberFormatConfigurationPresentationType) Equal(lhs *Descrip
 }
 
 // DescriptiveNumberFormatConfigurationPresentationEqual calls Swift DescriptiveNumberFormatConfiguration.Presentation.==(a:b:).
+//
+// Prefer [DescriptiveNumberFormatConfigurationPresentation.Equal] when comparing an existing value.
 func DescriptiveNumberFormatConfigurationPresentationEqual(lhs *DescriptiveNumberFormatConfigurationPresentation, rhs *DescriptiveNumberFormatConfigurationPresentation) (bool, error) {
 	return Default().DescriptiveNumberFormatConfigurationPresentation().Equal(lhs, rhs)
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSMeasurementType provides static members and constructors for Swift Foundation.NSMeasurement.
+// NSMeasurementType exposes static Swift Foundation.NSMeasurement members on a specific [Library].
 type NSMeasurementType struct {
 	lib *Library
 }
@@ -53,26 +53,26 @@ func (t NSMeasurementType) AdoptSwiftValue(owned *swiftgo.Value) (*NSMeasurement
 //
 // # Creating Measurements
 //
-// - init(doubleValue:unit:)
+//   - init(doubleValue:unit:)
 //
 // # Accessing Unit and Value
 //
-// - unit
-// - doubleValue
+//   - unit
+//   - doubleValue
 //
 // # Converting to Other Units
 //
-// - canBeConverted(to:)
-// - converting(to:)
+//   - canBeConverted(to:)
+//   - converting(to:)
 //
 // # Operating on Measurements
 //
-// - adding(_:)
-// - subtracting(_:)
+//   - adding(_:)
+//   - subtracting(_:)
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.12.
 //

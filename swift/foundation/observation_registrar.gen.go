@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObservationRegistrarType provides static members and constructors for Swift Foundation.ObservationRegistrar.
+// ObservationRegistrarType exposes static Swift Foundation.ObservationRegistrar members on a specific [Library].
 type ObservationRegistrarType struct {
 	lib *Library
 }
@@ -145,6 +145,8 @@ func (t ObservationRegistrarType) Equal(lhs *ObservationRegistrar, rhs *Observat
 }
 
 // ObservationRegistrarEqual calls Swift ObservationRegistrar.==(lhs:rhs:).
+//
+// Prefer [ObservationRegistrar.Equal] when comparing an existing value.
 func ObservationRegistrarEqual(lhs *ObservationRegistrar, rhs *ObservationRegistrar) (bool, error) {
 	return Default().ObservationRegistrar().Equal(lhs, rhs)
 }

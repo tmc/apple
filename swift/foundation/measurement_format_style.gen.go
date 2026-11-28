@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementFormatStyleType provides static members and constructors for Swift Foundation.Measurement.FormatStyle.
+// MeasurementFormatStyleType exposes static Swift Foundation.Measurement.FormatStyle members on a specific [Library].
 type MeasurementFormatStyleType struct {
 	lib *Library
 }
@@ -37,25 +37,25 @@ func (l *Library) MeasurementFormatStyle() MeasurementFormatStyleType {
 //
 // # Creating a measurement format style
 //
-// - init(width:locale:usage:numberFormatStyle:)
-// - init(width:locale:usage:hidesScaleName:numberFormatStyle:)
+//   - init(width:locale:usage:numberFormatStyle:)
+//   - init(width:locale:usage:hidesScaleName:numberFormatStyle:)
 //
 // # Modifying a measurement format style
 //
-// - width
-// - Measurement.FormatStyle.UnitWidth
-// - numberFormatStyle
-// - usage
-// - hidesScaleName
-// - locale
+//   - width
+//   - Measurement.FormatStyle.UnitWidth
+//   - numberFormatStyle
+//   - usage
+//   - hidesScaleName
+//   - locale
 //
 // # Inspecting a measurement format style
 //
-// - attributed
+//   - attributed
 //
 // # Applying byte count styles
 //
-// - Measurement.FormatStyle.ByteCount
+//   - Measurement.FormatStyle.ByteCount
 //
 // Introduced in macOS 12.0.
 //

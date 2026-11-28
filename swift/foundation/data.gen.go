@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DataType provides static members and constructors for Swift Foundation.Data.
+// DataType exposes static Swift Foundation.Data members on a specific [Library].
 type DataType struct {
 	lib *Library
 }
@@ -54,153 +54,153 @@ func (t DataType) AdoptSwiftValue(owned *swiftgo.Value) (*Data, error) {
 //
 // # Creating Empty Data
 //
-// - init()
-// - init(capacity:)
-// - init(count:)
-// - resetBytes(in:)
+//   - init()
+//   - init(capacity:)
+//   - init(count:)
+//   - resetBytes(in:)
 //
 // # Creating Populated Data
 //
-// - init()
-// - init(buffer:)
-// - init(buffer:)
-// - init(bytes:count:)
-// - init(bytesNoCopy:count:deallocator:)
-// - init(capacity:)
-// - init(count:)
+//   - init()
+//   - init(buffer:)
+//   - init(buffer:)
+//   - init(bytes:count:)
+//   - init(bytesNoCopy:count:deallocator:)
+//   - init(capacity:)
+//   - init(count:)
 //
 // # Creating Data from Raw Memory
 //
-// - init(bytes:count:)
-// - init(buffer:)
-// - init(buffer:)
-// - init(bytesNoCopy:count:deallocator:)
-// - Data.Deallocator
+//   - init(bytes:count:)
+//   - init(buffer:)
+//   - init(buffer:)
+//   - init(bytesNoCopy:count:deallocator:)
+//   - Data.Deallocator
 //
 // # Reading and Writing Data
 //
-// - write(to:options:)
-// - Data.ReadingOptions
-// - Data.WritingOptions
+//   - write(to:options:)
+//   - Data.ReadingOptions
+//   - Data.WritingOptions
 //
 // # Base-64 Encoding
 //
-// - base64EncodedData(options:)
-// - base64EncodedString(options:)
-// - Data.Base64DecodingOptions
-// - Data.Base64EncodingOptions
+//   - base64EncodedData(options:)
+//   - base64EncodedString(options:)
+//   - Data.Base64DecodingOptions
+//   - Data.Base64EncodingOptions
 //
 // # Accessing Bytes
 //
-// - subscript(_:)
-// - subscript(_:)
+//   - subscript(_:)
+//   - subscript(_:)
 //
 // # Accessing Underlying Memory
 //
-// - withUnsafeBytes(_:)
-// - withUnsafeMutableBytes(_:)
-// - copyBytes(to:count:)
-// - copyBytes(to:from:)
-// - copyBytes(to:from:)
+//   - withUnsafeBytes(_:)
+//   - withUnsafeMutableBytes(_:)
+//   - copyBytes(to:count:)
+//   - copyBytes(to:from:)
+//   - copyBytes(to:from:)
 //
 // # Adding Bytes
 //
-// - append(_:)
-// - append(_:)
-// - append(_:count:)
-// - reserveCapacity(_:)
+//   - append(_:)
+//   - append(_:)
+//   - append(_:count:)
+//   - reserveCapacity(_:)
 //
 // # Replacing a Range of Bytes
 //
-// - replaceSubrange(_:with:)
-// - replaceSubrange(_:with:)
-// - replaceSubrange(_:with:count:)
+//   - replaceSubrange(_:with:)
+//   - replaceSubrange(_:with:)
+//   - replaceSubrange(_:with:count:)
 //
 // # Finding Bytes
 //
-// - range(of:options:in:)
-// - Data.SearchOptions
+//   - range(of:options:in:)
+//   - Data.SearchOptions
 //
 // # Excluding Bytes
 //
-// - advanced(by:)
+//   - advanced(by:)
 //
 // # Iterating Over Bytes
 //
-// - makeIterator()
-// - Data.Iterator
-// - enumerateBytes(_:)
+//   - makeIterator()
+//   - Data.Iterator
+//   - enumerateBytes(_:)
 //
 // # Splitting the Buffer
 //
-// - subdata(in:)
+//   - subdata(in:)
 //
 // # Comparing Data
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Manipulating Indexes
 //
-// - Data.Index
-// - startIndex
-// - endIndex
-// - index(after:)
-// - index(before:)
+//   - Data.Index
+//   - startIndex
+//   - endIndex
+//   - index(after:)
+//   - index(before:)
 //
 // # Manipulating Index Ranges
 //
-// - Data.Indices
+//   - Data.Indices
 //
 // # Describing Data
 //
-// - description
-// - debugDescription
+//   - description
+//   - debugDescription
 //
 // # Using Reference Types
 //
-// - NSData
-// - NSMutableData
+//   - NSData
+//   - NSMutableData
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:)
-// - init(base64Encoded:options:)
-// - init(base64Encoded:options:)
-// - init(bytes:)
-// - init(bytes:)
-// - init(bytes:)
-// - init(contentsOf:options:)
-// - init(referencing:)
-// - init(repeating:count:)
+//   - init(_:)
+//   - init(_:)
+//   - init(base64Encoded:options:)
+//   - init(base64Encoded:options:)
+//   - init(bytes:)
+//   - init(bytes:)
+//   - init(bytes:)
+//   - init(contentsOf:options:)
+//   - init(referencing:)
+//   - init(repeating:count:)
 //
 // # Instance Properties
 //
-// - bytes
-// - count
-// - mutableBytes
-// - mutableSpan
-// - span
+//   - bytes
+//   - count
+//   - mutableBytes
+//   - mutableSpan
+//   - span
 //
 // # Instance Methods
 //
-// - append(contentsOf:)
-// - append(contentsOf:)
-// - replaceSubrange(_:with:)
-// - withUnsafeMutableBytes(_:)
+//   - append(contentsOf:)
+//   - append(contentsOf:)
+//   - replaceSubrange(_:with:)
+//   - withUnsafeMutableBytes(_:)
 //
 // # Subscripts
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // # Default Implementations
 //
-// - Attachable Implementations
-// - Collection Implementations
-// - CustomDebugStringConvertible Implementations
-// - CustomStringConvertible Implementations
-// - Equatable Implementations
-// - Hashable Implementations
+//   - Attachable Implementations
+//   - Collection Implementations
+//   - CustomDebugStringConvertible Implementations
+//   - CustomStringConvertible Implementations
+//   - Equatable Implementations
+//   - Hashable Implementations
 //
 // Introduced in macOS 10.10.
 //
@@ -260,8 +260,8 @@ var planDataTypeNewBytes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bytes — A pointer to the memory to copy.
-// - count — The number of bytes to copy.
+//   - bytes: A pointer to the memory to copy.
+//   - count: The number of bytes to copy.
 //
 // Introduced in macOS 10.10.
 //
@@ -284,8 +284,8 @@ func (t DataType) NewBytes(bytes *UnsafeRawPointer, count int) *Data {
 //
 // # Swift parameters
 //
-// - bytes — A pointer to the memory to copy.
-// - count — The number of bytes to copy.
+//   - bytes: A pointer to the memory to copy.
+//   - count: The number of bytes to copy.
 //
 // Introduced in macOS 10.10.
 //
@@ -307,8 +307,8 @@ var planDataTypeNewRepeating = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - repeatedValue — A byte to initialize the pattern
-// - count — The number of bytes the data initially contains initialized to the repeatedValue
+//   - repeatedValue: A byte to initialize the pattern
+//   - count: The number of bytes the data initially contains initialized to the repeatedValue
 //
 // Introduced in macOS 10.10.
 //
@@ -331,8 +331,8 @@ func (t DataType) NewRepeating(repeatedValue uint8, count int) *Data {
 //
 // # Swift parameters
 //
-// - repeatedValue — A byte to initialize the pattern
-// - count — The number of bytes the data initially contains initialized to the repeatedValue
+//   - repeatedValue: A byte to initialize the pattern
+//   - count: The number of bytes the data initially contains initialized to the repeatedValue
 //
 // Introduced in macOS 10.10.
 //
@@ -360,7 +360,7 @@ var planDataTypeNewCapacity = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - capacity — The size of the data.
+//   - capacity: The size of the data.
 //
 // Introduced in macOS 10.10.
 //
@@ -389,7 +389,7 @@ func (t DataType) NewCapacity(capacity int) *Data {
 //
 // # Swift parameters
 //
-// - capacity — The size of the data.
+//   - capacity: The size of the data.
 //
 // Introduced in macOS 10.10.
 //
@@ -411,7 +411,7 @@ var planDataTypeNewCount = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - count — The number of bytes the data initially contains.
+//   - count: The number of bytes the data initially contains.
 //
 // Introduced in macOS 10.10.
 //
@@ -434,7 +434,7 @@ func (t DataType) NewCount(count int) *Data {
 //
 // # Swift parameters
 //
-// - count — The number of bytes the data initially contains.
+//   - count: The number of bytes the data initially contains.
 //
 // Introduced in macOS 10.10.
 //
@@ -491,8 +491,12 @@ var planDataTypeNewContentsOf = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - url — The URL to read.
-// - options — Options for the read operation. Default value is [].
+//   - url: The URL to read.
+//   - options: Options for the read operation. Default value is [].
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -547,8 +551,12 @@ func (t DataType) NewContentsOf(url *URL, options *NSDataReadingOptions) (*Data,
 //
 // # Swift parameters
 //
-// - url — The URL to read.
-// - options — Options for the read operation. Default value is [].
+//   - url: The URL to read.
+//   - options: Options for the read operation. Default value is [].
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -571,7 +579,7 @@ var planDataReserveCapacity = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - minimumCapacity — The requested number of elements to store.
+//   - minimumCapacity: The requested number of elements to store.
 //
 // Introduced in macOS 10.10.
 //
@@ -704,7 +712,7 @@ var planDataAdvanced = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - amount — The number of bytes to strip from the input data buffer. The value must be less than the original data buffer’s length.
+//   - amount: The number of bytes to strip from the input data buffer. The value must be less than the original data buffer’s length.
 //
 // # Return value
 //
@@ -939,6 +947,8 @@ func (t DataType) Equal(lhs *Data, rhs *Data) (bool, error) {
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/==%28_:_:%29 for the Swift documentation.
+//
+// Prefer [Data.Equal] when comparing an existing value.
 func DataEqual(lhs *Data, rhs *Data) (bool, error) {
 	return Default().Data().Equal(lhs, rhs)
 }
@@ -1049,8 +1059,8 @@ var planDataTypeNewBase64EncodedOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - base64String — The string to parse.
-// - options — Encoding options. Default value is [].
+//   - base64String: The string to parse.
+//   - options: Encoding options. Default value is [].
 //
 // Introduced in macOS 10.10.
 //
@@ -1113,8 +1123,8 @@ func (t DataType) NewBase64EncodedOptions(base64String string, options *NSDataBa
 //
 // # Swift parameters
 //
-// - base64String — The string to parse.
-// - options — Encoding options. Default value is [].
+//   - base64String: The string to parse.
+//   - options: Encoding options. Default value is [].
 //
 // Introduced in macOS 10.10.
 //
@@ -1138,8 +1148,8 @@ var planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions = swiftca
 //
 // # Swift parameters
 //
-// - base64Data — Base-64, UTF-8 encoded input data.
-// - options — Decoding options. Default value is [].
+//   - base64Data: Base-64, UTF-8 encoded input data.
+//   - options: Decoding options. Default value is [].
 //
 // Introduced in macOS 10.10.
 //
@@ -1202,8 +1212,8 @@ func (t DataType) NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64D
 //
 // # Swift parameters
 //
-// - base64Data — Base-64, UTF-8 encoded input data.
-// - options — Decoding options. Default value is [].
+//   - base64Data: Base-64, UTF-8 encoded input data.
+//   - options: Decoding options. Default value is [].
 //
 // Introduced in macOS 10.10.
 //
@@ -1225,7 +1235,7 @@ var planDataBase64EncodedString = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - options — The options to use for the encoding. Default value is [].
+//   - options: The options to use for the encoding. Default value is [].
 //
 // # Return value
 //
@@ -1260,7 +1270,7 @@ var planDataBase64EncodedData = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - options — The options to use for the encoding. Default value is [].
+//   - options: The options to use for the encoding. Default value is [].
 //
 // # Return value
 //
@@ -1360,7 +1370,7 @@ var planDataTypeNewReferencing = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - reference — The instance of NSData that you wish to wrap. This instance will be copied by struct Data.
+//   - reference: The instance of NSData that you wish to wrap. This instance will be copied by struct Data.
 //
 // Introduced in macOS 10.10.
 //
@@ -1387,7 +1397,7 @@ func (t DataType) NewReferencing(reference *NSData) *Data {
 //
 // # Swift parameters
 //
-// - reference — The instance of NSData that you wish to wrap. This instance will be copied by struct Data.
+//   - reference: The instance of NSData that you wish to wrap. This instance will be copied by struct Data.
 //
 // Introduced in macOS 10.10.
 //

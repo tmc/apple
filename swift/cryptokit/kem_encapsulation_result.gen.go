@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// KEMEncapsulationResultType provides static members and constructors for Swift CryptoKit.KEM.EncapsulationResult.
+// KEMEncapsulationResultType exposes static Swift CryptoKit.KEM.EncapsulationResult members on a specific [Library].
 type KEMEncapsulationResultType struct {
 	lib *Library
 }

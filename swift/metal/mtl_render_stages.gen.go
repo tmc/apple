@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLRenderStagesType provides static members and constructors for Swift Metal.MTLRenderStages.
+// MTLRenderStagesType exposes static Swift Metal.MTLRenderStages members on a specific [Library].
 type MTLRenderStagesType struct {
 	lib *Library
 }
@@ -45,15 +45,15 @@ func (t MTLRenderStagesType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLRenderSt
 //
 // # Render pass stages
 //
-// - object
-// - mesh
-// - vertex
-// - fragment
-// - tile
+//   - object
+//   - mesh
+//   - vertex
+//   - fragment
+//   - tile
 //
 // # Swift support
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.13.
 //

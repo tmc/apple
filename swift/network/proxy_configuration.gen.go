@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// ProxyConfigurationType provides static members and constructors for Swift Network.ProxyConfiguration.
+// ProxyConfigurationType exposes static Swift Network.ProxyConfiguration members on a specific [Library].
 type ProxyConfigurationType struct {
 	lib *Library
 }
@@ -50,24 +50,24 @@ func (t ProxyConfigurationType) AdoptSwiftValue(owned *swiftgo.Value) (*ProxyCon
 //
 // # Creating Proxy Configurations
 //
-// - init(relayHops:)
-// - ProxyConfiguration.RelayHop
-// - init(httpCONNECTProxy:tlsOptions:)
-// - init(socksv5Proxy:)
+//   - init(relayHops:)
+//   - ProxyConfiguration.RelayHop
+//   - init(httpCONNECTProxy:tlsOptions:)
+//   - init(socksv5Proxy:)
 //
 // # Customizing Proxy Behavior
 //
-// - allowFailover
-// - applyCredential(username:password:)
+//   - allowFailover
+//   - applyCredential(username:password:)
 //
 // # Initializers
 //
-// - init(obliviousHTTPRelay:relayResourcePath:gatewayKeyConfig:matchDomains:)
+//   - init(obliviousHTTPRelay:relayResourcePath:gatewayKeyConfig:matchDomains:)
 //
 // # Instance Properties
 //
-// - excludedDomains
-// - matchDomains
+//   - excludedDomains
+//   - matchDomains
 //
 // Introduced in macOS 14.0.
 //
@@ -223,7 +223,6 @@ func (v *ProxyConfiguration) SetMatchDomains(newValue []string) {
 		swiftcall.Int(arrArg0.Word()),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -323,7 +322,6 @@ func (v *ProxyConfiguration) SetExcludedDomains(newValue []string) {
 		swiftcall.Int(arrArg0.Word()),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -380,8 +378,8 @@ var planProxyConfigurationApplyCredential = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - username — A proxy authentication username.
-// - password — A proxy authentication password.
+//   - username: A proxy authentication username.
+//   - password: A proxy authentication password.
 //
 // Introduced in macOS 14.0.
 //
@@ -427,7 +425,7 @@ var planProxyConfigurationTypeNewSocksv5Proxy = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - socksv5Proxy — A host endpoint identifying the SOCKS proxy server.
+//   - socksv5Proxy: A host endpoint identifying the SOCKS proxy server.
 //
 // Introduced in macOS 14.0.
 //
@@ -479,7 +477,7 @@ func (t ProxyConfigurationType) swiftgenCallNewSocksv5Proxy(socksv5Proxy *NWEndp
 //
 // # Swift parameters
 //
-// - socksv5Proxy — A host endpoint identifying the SOCKS proxy server.
+//   - socksv5Proxy: A host endpoint identifying the SOCKS proxy server.
 //
 // Introduced in macOS 14.0.
 //
@@ -503,8 +501,8 @@ var planProxyConfigurationTypeNewHTTPCONNECTProxyTLSOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - httpCONNECTProxy — A host endpoint identifying the proxy server accessible using HTTP/1.1.
-// - tlsOptions — Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
+//   - httpCONNECTProxy: A host endpoint identifying the proxy server accessible using HTTP/1.1.
+//   - tlsOptions: Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
 //
 // Introduced in macOS 14.0.
 //
@@ -568,7 +566,6 @@ func (t ProxyConfigurationType) swiftgenCallNewHTTPCONNECTProxyTLSOptions(httpCO
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -586,21 +583,14 @@ func (t ProxyConfigurationType) swiftgenCallNewHTTPCONNECTProxyTLSOptions(httpCO
 //
 // # Swift parameters
 //
-// - httpCONNECTProxy — A host endpoint identifying the proxy server accessible using HTTP/1.1.
-// - tlsOptions — Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
+//   - httpCONNECTProxy: A host endpoint identifying the proxy server accessible using HTTP/1.1.
+//   - tlsOptions: Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
 //
 // Introduced in macOS 14.0.
 //
 // See https://developer.apple.com/documentation/network/proxyconfiguration/init%28httpconnectproxy:tlsoptions:%29 for the Swift documentation.
 func NewProxyConfigurationHTTPCONNECTProxyTLSOptions(httpCONNECTProxy *NWEndpoint, tlsOptions *NWProtocolTLSOptions) *ProxyConfiguration {
 	return Default().ProxyConfiguration().NewHTTPCONNECTProxyTLSOptions(httpCONNECTProxy, tlsOptions)
-}
-
-// ProxyConfiguration.init(httpCONNECTProxy:tlsOptions:) with defaults
-var planProxyConfigurationTypeNewHTTPCONNECTProxy = swiftcall.Plan{
-	Symbol: "$s7Network18ProxyConfigurationV16httpCONNECTProxy10tlsOptionsAcA10NWEndpointO_AA13NWProtocolTLSC0G0CSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewHTTPCONNECTProxy calls Swift ProxyConfiguration.init(httpCONNECTProxy:tlsOptions:) with defaults.
@@ -611,8 +601,8 @@ var planProxyConfigurationTypeNewHTTPCONNECTProxy = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - httpCONNECTProxy — A host endpoint identifying the proxy server accessible using HTTP/1.1.
-// - tlsOptions — Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
+//   - httpCONNECTProxy: A host endpoint identifying the proxy server accessible using HTTP/1.1.
+//   - tlsOptions: Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
 //
 // Introduced in macOS 14.0.
 //
@@ -624,7 +614,7 @@ func (t ProxyConfigurationType) NewHTTPCONNECTProxy(httpCONNECTProxy *NWEndpoint
 }
 
 func (t ProxyConfigurationType) swiftgenCallNewHTTPCONNECTProxy(httpCONNECTProxy *NWEndpoint) (*ProxyConfiguration, error) {
-	bp, err := t.lib.bind(planProxyConfigurationTypeNewHTTPCONNECTProxy)
+	bp, err := t.lib.bind(planProxyConfigurationTypeNewHTTPCONNECTProxyTLSOptions)
 	if err != nil {
 		return nil, err
 	}
@@ -669,7 +659,6 @@ func (t ProxyConfigurationType) swiftgenCallNewHTTPCONNECTProxy(httpCONNECTProxy
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -687,8 +676,8 @@ func (t ProxyConfigurationType) swiftgenCallNewHTTPCONNECTProxy(httpCONNECTProxy
 //
 // # Swift parameters
 //
-// - httpCONNECTProxy — A host endpoint identifying the proxy server accessible using HTTP/1.1.
-// - tlsOptions — Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
+//   - httpCONNECTProxy: A host endpoint identifying the proxy server accessible using HTTP/1.1.
+//   - tlsOptions: Optional TLS options to use for a TLS handshake to the relay. If no TLS options are provided, the proxy will be accessed using cleartext HTTP.
 //
 // Introduced in macOS 14.0.
 //
@@ -710,7 +699,7 @@ var planProxyConfigurationTypeNewRelayHops = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - relayHops — An array of relay hops, which must contain either one or two hops.
+//   - relayHops: An array of relay hops, which must contain either one or two hops.
 //
 // Introduced in macOS 14.0.
 //
@@ -777,7 +766,6 @@ func (t ProxyConfigurationType) swiftgenCallNewRelayHops(relayHops []*ProxyConfi
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -793,7 +781,7 @@ func (t ProxyConfigurationType) swiftgenCallNewRelayHops(relayHops []*ProxyConfi
 //
 // # Swift parameters
 //
-// - relayHops — An array of relay hops, which must contain either one or two hops.
+//   - relayHops: An array of relay hops, which must contain either one or two hops.
 //
 // Introduced in macOS 14.0.
 //
@@ -899,7 +887,6 @@ func (t ProxyConfigurationType) swiftgenCallNewObliviousHTTPRelay(obliviousHTTPR
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AESGCMNonceType provides static members and constructors for Swift CryptoKit.AES.GCM.Nonce.
+// AESGCMNonceType exposes static Swift CryptoKit.AES.GCM.Nonce members on a specific [Library].
 type AESGCMNonceType struct {
 	lib *Library
 }
@@ -150,7 +150,6 @@ func (t AESGCMNonceType) NewData[D DataProtocol](data D) (*AESGCMNonce, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

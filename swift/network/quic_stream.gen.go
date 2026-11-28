@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICStreamType provides static members and constructors for Swift Network.QUICStream.
+// QUICStreamType exposes static Swift Network.QUICStream members on a specific [Library].
 type QUICStreamType struct {
 	lib *Library
 }
@@ -50,8 +50,8 @@ func (t QUICStreamType) AdoptSwiftValue(owned *swiftgo.Value) (*QUICStream, erro
 //
 // # Enumerations
 //
-// - QUICStream.Directionality
-// - QUICStream.Initiator
+//   - QUICStream.Directionality
+//   - QUICStream.Initiator
 //
 // Introduced in macOS 26.0.
 //

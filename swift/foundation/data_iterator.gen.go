@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DataIteratorType provides static members and constructors for Swift Foundation.Data.Iterator.
+// DataIteratorType exposes static Swift Foundation.Data.Iterator members on a specific [Library].
 type DataIteratorType struct {
 	lib *Library
 }

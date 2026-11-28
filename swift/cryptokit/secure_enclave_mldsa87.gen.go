@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveMLDSA87Type provides static members and constructors for Swift CryptoKit.SecureEnclave.MLDSA87.
+// SecureEnclaveMLDSA87Type exposes static Swift CryptoKit.SecureEnclave.MLDSA87 members on a specific [Library].
 type SecureEnclaveMLDSA87Type struct {
 	lib *Library
 }

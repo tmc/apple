@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkPropertyListCoderType provides static members and constructors for Swift Network.NetworkPropertyListCoder.
+// NetworkPropertyListCoderType exposes static Swift Network.NetworkPropertyListCoder members on a specific [Library].
 type NetworkPropertyListCoderType struct {
 	lib *Library
 }
@@ -45,8 +45,8 @@ func (t NetworkPropertyListCoderType) AdoptSwiftValue(owned *swiftgo.Value) (*Ne
 //
 // # Instance Methods
 //
-// - makeDecoder()
-// - makeEncoder()
+//   - makeDecoder()
+//   - makeEncoder()
 //
 // Introduced in macOS 26.0.
 //

@@ -18,7 +18,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveP256SigningPrivateKeyType provides static members and constructors for Swift CryptoKit.SecureEnclave.P256.Signing.PrivateKey.
+// SecureEnclaveP256SigningPrivateKeyType exposes static Swift CryptoKit.SecureEnclave.P256.Signing.PrivateKey members on a specific [Library].
 type SecureEnclaveP256SigningPrivateKeyType struct {
 	lib *Library
 }
@@ -286,7 +286,6 @@ func (t SecureEnclaveP256SigningPrivateKeyType) NewDataRepresentationAuthenticat
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)
 		return callErr
@@ -302,16 +301,9 @@ func NewSecureEnclaveP256SigningPrivateKeyDataRepresentationAuthenticationContex
 	return Default().SecureEnclaveP256SigningPrivateKey().NewDataRepresentationAuthenticationContext(dataRepresentation, authenticationContext)
 }
 
-// SecureEnclave.P256.Signing.PrivateKey.init(dataRepresentation:authenticationContext:) with defaults
-var planSecureEnclaveP256SigningPrivateKeyTypeNewDataRepresentation = swiftcall.Plan{
-	Symbol: "$s9CryptoKit13SecureEnclaveO4P256O7SigningO10PrivateKeyV18dataRepresentation21authenticationContextAI10Foundation4DataV_So9LAContextCSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewDataRepresentation calls Swift SecureEnclave.P256.Signing.PrivateKey.init(dataRepresentation:authenticationContext:) with defaults.
 func (t SecureEnclaveP256SigningPrivateKeyType) NewDataRepresentation(dataRepresentation *foundation.Data) (*SecureEnclaveP256SigningPrivateKey, error) {
-	bp, err := t.lib.bind(planSecureEnclaveP256SigningPrivateKeyTypeNewDataRepresentation)
+	bp, err := t.lib.bind(planSecureEnclaveP256SigningPrivateKeyTypeNewDataRepresentationAuthenticationContext)
 	if err != nil {
 		return nil, err
 	}
@@ -347,7 +339,7 @@ func (t SecureEnclaveP256SigningPrivateKeyType) NewDataRepresentation(dataRepres
 		return nil, fmt.Errorf("optional argument %d does not fit one word", 1)
 	}
 	args := []swiftcall.Arg{
-		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planSecureEnclaveP256SigningPrivateKeyTypeNewDataRepresentation.Args[0]),
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planSecureEnclaveP256SigningPrivateKeyTypeNewDataRepresentationAuthenticationContext.Args[0]),
 		swiftcall.Int(*(*uintptr)(optarg1.Pointer())),
 	}
 	retType, err := t.lib.lib.TypeByAccessor("$s9CryptoKit13SecureEnclaveO4P256O7SigningO10PrivateKeyVMa")
@@ -355,7 +347,6 @@ func (t SecureEnclaveP256SigningPrivateKeyType) NewDataRepresentation(dataRepres
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)
@@ -451,7 +442,6 @@ func (t SecureEnclaveP256SigningPrivateKeyType) NewCompactRepresentableAccessCon
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)
 		return callErr
@@ -467,16 +457,9 @@ func NewSecureEnclaveP256SigningPrivateKeyCompactRepresentableAccessControlAuthe
 	return Default().SecureEnclaveP256SigningPrivateKey().NewCompactRepresentableAccessControlAuthenticationContext(compactRepresentable, accessControl, authenticationContext)
 }
 
-// SecureEnclave.P256.Signing.PrivateKey.init(compactRepresentable:accessControl:authenticationContext:) with trailing default
-var planSecureEnclaveP256SigningPrivateKeyTypeNewCompactRepresentableAccessControl = swiftcall.Plan{
-	Symbol: "$s9CryptoKit13SecureEnclaveO4P256O7SigningO10PrivateKeyV20compactRepresentable13accessControl21authenticationContextAISb_So09SecAccessL3RefaSo9LAContextCSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewCompactRepresentableAccessControl calls Swift SecureEnclave.P256.Signing.PrivateKey.init(compactRepresentable:accessControl:authenticationContext:) with trailing default. The caller keeps the foreign reference alive during the call.
 func (t SecureEnclaveP256SigningPrivateKeyType) NewCompactRepresentableAccessControl(compactRepresentable bool, accessControl security.SecAccessControlRef) (*SecureEnclaveP256SigningPrivateKey, error) {
-	bp, err := t.lib.bind(planSecureEnclaveP256SigningPrivateKeyTypeNewCompactRepresentableAccessControl)
+	bp, err := t.lib.bind(planSecureEnclaveP256SigningPrivateKeyTypeNewCompactRepresentableAccessControlAuthenticationContext)
 	if err != nil {
 		return nil, err
 	}
@@ -522,7 +505,6 @@ func (t SecureEnclaveP256SigningPrivateKeyType) NewCompactRepresentableAccessCon
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)

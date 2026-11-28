@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolIPType provides static members and constructors for Swift Network.NWProtocolIP.
+// NWProtocolIPType exposes static Swift Network.NWProtocolIP members on a specific [Library].
 type NWProtocolIPType struct {
 	lib *Library
 }
@@ -47,16 +47,16 @@ func (t NWProtocolIPType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocolIP, 
 //
 // # Handling IP Packets
 //
-// - NWProtocolIP.Metadata
+//   - NWProtocolIP.Metadata
 //
 // # Configuring IP Connections
 //
-// - NWProtocolIP.Options
-// - definition
+//   - NWProtocolIP.Options
+//   - definition
 //
 // # Enumerations
 //
-// - NWProtocolIP.ECN
+//   - NWProtocolIP.ECN
 //
 // Introduced in macOS 10.14.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSTimeZoneNameStyleType provides static members and constructors for Swift Foundation.NSTimeZone.NameStyle.
+// NSTimeZoneNameStyleType exposes static Swift Foundation.NSTimeZone.NameStyle members on a specific [Library].
 type NSTimeZoneNameStyleType struct {
 	lib *Library
 }
@@ -43,16 +43,16 @@ func (t NSTimeZoneNameStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*NSTimeZ
 //
 // # Constants
 //
-// - NSTimeZone.NameStyle.standard
-// - NSTimeZone.NameStyle.shortStandard
-// - NSTimeZone.NameStyle.daylightSaving
-// - NSTimeZone.NameStyle.shortDaylightSaving
-// - NSTimeZone.NameStyle.generic
-// - NSTimeZone.NameStyle.shortGeneric
+//   - NSTimeZone.NameStyle.standard
+//   - NSTimeZone.NameStyle.shortStandard
+//   - NSTimeZone.NameStyle.daylightSaving
+//   - NSTimeZone.NameStyle.shortDaylightSaving
+//   - NSTimeZone.NameStyle.generic
+//   - NSTimeZone.NameStyle.shortGeneric
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.0.
 //

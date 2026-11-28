@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P256Type provides static members and constructors for Swift CryptoKit.P256.
+// P256Type exposes static Swift CryptoKit.P256 members on a specific [Library].
 type P256Type struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t P256Type) AdoptSwiftValue(owned *swiftgo.Value) (*P256, error) {
 //
 // # Performing operations
 //
-// - P256.KeyAgreement
-// - P256.Signing
+//   - P256.KeyAgreement
+//   - P256.Signing
 //
 // Introduced in macOS 10.15.
 //

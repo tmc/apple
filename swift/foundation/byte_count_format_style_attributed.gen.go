@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ByteCountFormatStyleAttributedType provides static members and constructors for Swift Foundation.ByteCountFormatStyle.Attributed.
+// ByteCountFormatStyleAttributedType exposes static Swift Foundation.ByteCountFormatStyle.Attributed members on a specific [Library].
 type ByteCountFormatStyleAttributedType struct {
 	lib *Library
 }
@@ -52,15 +52,15 @@ func (t ByteCountFormatStyleAttributedType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Customizing style behavior
 //
-// - style
-// - ByteCountFormatStyle.Style
+//   - style
+//   - ByteCountFormatStyle.Style
 //
 // # Accessing style properties
 //
-// - allowedUnits
-// - spellsOutZero
-// - includesActualByteCount
-// - locale
+//   - allowedUnits
+//   - spellsOutZero
+//   - includesActualByteCount
+//   - locale
 //
 // Introduced in macOS 12.0.
 //
@@ -151,7 +151,6 @@ func (v *ByteCountFormatStyleAttributed) SetStyle(newValue ByteCountFormatStyleS
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(enumValue0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -408,6 +407,8 @@ func (t ByteCountFormatStyleAttributedType) Equal(lhs *ByteCountFormatStyleAttri
 }
 
 // ByteCountFormatStyleAttributedEqual calls Swift ByteCountFormatStyle.Attributed.==(a:b:).
+//
+// Prefer [ByteCountFormatStyleAttributed.Equal] when comparing an existing value.
 func ByteCountFormatStyleAttributedEqual(lhs *ByteCountFormatStyleAttributed, rhs *ByteCountFormatStyleAttributed) (bool, error) {
 	return Default().ByteCountFormatStyleAttributed().Equal(lhs, rhs)
 }

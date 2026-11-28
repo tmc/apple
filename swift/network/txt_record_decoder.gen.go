@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TXTRecordDecoderType provides static members and constructors for Swift Network.TXTRecordDecoder.
+// TXTRecordDecoderType exposes static Swift Network.TXTRecordDecoder members on a specific [Library].
 type TXTRecordDecoderType struct {
 	lib *Library
 }
@@ -45,11 +45,11 @@ func (t TXTRecordDecoderType) AdoptSwiftValue(owned *swiftgo.Value) (*TXTRecordD
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Methods
 //
-// - decode(_:from:)
+//   - decode(_:from:)
 //
 // Introduced in macOS 15.0.
 //

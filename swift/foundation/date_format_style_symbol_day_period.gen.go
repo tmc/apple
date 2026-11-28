@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolDayPeriodType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.DayPeriod.
+// DateFormatStyleSymbolDayPeriodType exposes static Swift Foundation.Date.FormatStyle.Symbol.DayPeriod members on a specific [Library].
 type DateFormatStyleSymbolDayPeriodType struct {
 	lib *Library
 }
@@ -54,21 +54,21 @@ func (t DateFormatStyleSymbolDayPeriodType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Modifying a Day Period
 //
-// - conversational(_:)
-// - standard(_:)
-// - with12s(_:)
+//   - conversational(_:)
+//   - standard(_:)
+//   - with12s(_:)
 //
 // # Supporting Enumerations
 //
-// - Date.FormatStyle.Symbol.DayPeriod.Width
+//   - Date.FormatStyle.Symbol.DayPeriod.Width
 //
 // # Comparing Day Periods
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -154,6 +154,8 @@ func (t DateFormatStyleSymbolDayPeriodType) Equal(lhs *DateFormatStyleSymbolDayP
 }
 
 // DateFormatStyleSymbolDayPeriodEqual calls Swift Date.FormatStyle.Symbol.DayPeriod.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolDayPeriod.Equal] when comparing an existing value.
 func DateFormatStyleSymbolDayPeriodEqual(lhs *DateFormatStyleSymbolDayPeriod, rhs *DateFormatStyleSymbolDayPeriod) (bool, error) {
 	return Default().DateFormatStyleSymbolDayPeriod().Equal(lhs, rhs)
 }
@@ -240,7 +242,7 @@ var planDateFormatStyleSymbolDayPeriodTypeStandard = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -291,7 +293,7 @@ func (t DateFormatStyleSymbolDayPeriodType) Standard(width DateFormatStyleSymbol
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -317,7 +319,7 @@ var planDateFormatStyleSymbolDayPeriodTypeWith12s = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -368,7 +370,7 @@ func (t DateFormatStyleSymbolDayPeriodType) With12s(width DateFormatStyleSymbolD
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -394,7 +396,7 @@ var planDateFormatStyleSymbolDayPeriodTypeConversational = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -445,7 +447,7 @@ func (t DateFormatStyleSymbolDayPeriodType) Conversational(width DateFormatStyle
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //

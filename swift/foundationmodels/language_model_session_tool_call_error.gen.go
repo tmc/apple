@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionToolCallErrorType provides static members and constructors for Swift FoundationModels.LanguageModelSession.ToolCallError.
+// LanguageModelSessionToolCallErrorType exposes static Swift FoundationModels.LanguageModelSession.ToolCallError members on a specific [Library].
 type LanguageModelSessionToolCallErrorType struct {
 	lib *Library
 }
@@ -47,23 +47,23 @@ func (t LanguageModelSessionToolCallErrorType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Creating a tool call error
 //
-// - init(tool:underlyingError:)
+//   - init(tool:underlyingError:)
 //
 // # Getting the tool
 //
-// - tool
+//   - tool
 //
 // # Getting the error description
 //
-// - errorDescription
+//   - errorDescription
 //
 // # Getting the underlying error
 //
-// - underlyingError
+//   - underlyingError
 //
 // # Default Implementations
 //
-// - LocalizedError Implementations
+//   - LocalizedError Implementations
 //
 // Introduced in macOS 26.0.
 //

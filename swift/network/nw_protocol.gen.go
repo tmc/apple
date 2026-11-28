@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolType provides static members and constructors for Swift Network.NWProtocol.
+// NWProtocolType exposes static Swift Network.NWProtocol members on a specific [Library].
 type NWProtocolType struct {
 	lib *Library
 }
@@ -43,12 +43,12 @@ func (t NWProtocolType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocol, erro
 //
 // # Adding Protocols to Connections
 //
-// - NWProtocolOptions
-// - NWProtocolDefinition
+//   - NWProtocolOptions
+//   - NWProtocolDefinition
 //
 // # Interacting with Protocols
 //
-// - NWProtocolMetadata
+//   - NWProtocolMetadata
 //
 // Introduced in macOS 10.14.
 //

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateCodableConfigurationType provides static members and constructors for Swift Foundation.PredicateCodableConfiguration.
+// PredicateCodableConfigurationType exposes static Swift Foundation.PredicateCodableConfiguration members on a specific [Library].
 type PredicateCodableConfigurationType struct {
 	lib *Library
 }
@@ -46,26 +46,26 @@ func (t PredicateCodableConfigurationType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Creating a configuration
 //
-// - init()
-// - standardConfiguration
+//   - init()
+//   - standardConfiguration
 //
 // # Allowing types and key paths
 //
-// - allow(_:)
-// - allowKeyPathsForPropertiesProvided(by:recursive:)
-// - allowPartialType(_:identifier:)
-// - allowType(_:identifier:)
+//   - allow(_:)
+//   - allowKeyPathsForPropertiesProvided(by:recursive:)
+//   - allowPartialType(_:identifier:)
+//   - allowType(_:identifier:)
 //
 // # Disallowing types and key paths
 //
-// - disallowKeyPathsForPropertiesProvided(by:recursive:)
-// - disallowPartialType(_:)
-// - disallowType(_:)
+//   - disallowKeyPathsForPropertiesProvided(by:recursive:)
+//   - disallowPartialType(_:)
+//   - disallowType(_:)
 //
 // # Instance Methods
 //
-// - allowKeyPath(_:identifier:)
-// - disallowKeyPath(_:)
+//   - allowKeyPath(_:identifier:)
+//   - disallowKeyPath(_:)
 //
 // Introduced in macOS 14.0.
 //

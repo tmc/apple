@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InsecureSHA1DigestType provides static members and constructors for Swift CryptoKit.Insecure.SHA1Digest.
+// InsecureSHA1DigestType exposes static Swift CryptoKit.Insecure.SHA1Digest members on a specific [Library].
 type InsecureSHA1DigestType struct {
 	lib *Library
 }

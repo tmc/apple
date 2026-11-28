@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionStateType provides static members and constructors for Swift Network.NWConnection.State.
+// NWConnectionStateType exposes static Swift Network.NWConnection.State members on a specific [Library].
 type NWConnectionStateType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t NWConnectionStateType) AdoptSwiftValue(owned *swiftgo.Value) (*NWConnect
 //
 // # States
 //
-// - NWConnection.State.setup
-// - NWConnection.State.waiting(_:)
-// - NWConnection.State.preparing
-// - NWConnection.State.ready
-// - NWConnection.State.failed(_:)
-// - NWConnection.State.cancelled
+//   - NWConnection.State.setup
+//   - NWConnection.State.waiting(_:)
+//   - NWConnection.State.preparing
+//   - NWConnection.State.ready
+//   - NWConnection.State.failed(_:)
+//   - NWConnection.State.cancelled
 //
 // Introduced in macOS 10.14.
 //
@@ -630,6 +630,8 @@ func (t NWConnectionStateType) Equal(lhs *NWConnectionState, rhs *NWConnectionSt
 }
 
 // NWConnectionStateEqual calls Swift NWConnection.State.==(a:b:).
+//
+// Prefer [NWConnectionState.Equal] when comparing an existing value.
 func NWConnectionStateEqual(lhs *NWConnectionState, rhs *NWConnectionState) (bool, error) {
 	return Default().NWConnectionState().Equal(lhs, rhs)
 }

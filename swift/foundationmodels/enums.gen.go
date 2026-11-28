@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelFeedbackIssueCategoryType provides static members and constructors for Swift FoundationModels.LanguageModelFeedback.Issue.Category.
+// LanguageModelFeedbackIssueCategoryType exposes static Swift FoundationModels.LanguageModelFeedback.Issue.Category members on a specific [Library].
 type LanguageModelFeedbackIssueCategoryType struct {
 	lib *Library
 }
@@ -139,7 +139,7 @@ func (l *Library) enumTagLanguageModelFeedbackIssueCategory(e LanguageModelFeedb
 	}
 }
 
-// LanguageModelFeedbackSentimentType provides static members and constructors for Swift FoundationModels.LanguageModelFeedback.Sentiment.
+// LanguageModelFeedbackSentimentType exposes static Swift FoundationModels.LanguageModelFeedback.Sentiment members on a specific [Library].
 type LanguageModelFeedbackSentimentType struct {
 	lib *Library
 }
@@ -155,9 +155,9 @@ func (l *Library) LanguageModelFeedbackSentiment() LanguageModelFeedbackSentimen
 //
 // # Sentiment values
 //
-// - LanguageModelFeedback.Sentiment.negative
-// - LanguageModelFeedback.Sentiment.neutral
-// - LanguageModelFeedback.Sentiment.positive
+//   - LanguageModelFeedback.Sentiment.negative
+//   - LanguageModelFeedback.Sentiment.neutral
+//   - LanguageModelFeedback.Sentiment.positive
 //
 // Introduced in macOS 26.0.
 //

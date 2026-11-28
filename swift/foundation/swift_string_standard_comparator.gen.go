@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// SwiftStringStandardComparatorType provides static members and constructors for Swift Swift.String.StandardComparator.
+// SwiftStringStandardComparatorType exposes static Swift Swift.String.StandardComparator members on a specific [Library].
 type SwiftStringStandardComparatorType struct {
 	lib *Library
 }
@@ -324,6 +324,8 @@ func (t SwiftStringStandardComparatorType) Equal(lhs *SwiftStringStandardCompara
 }
 
 // SwiftStringStandardComparatorEqual calls Swift Swift.String.StandardComparator.==(a:b:).
+//
+// Prefer [SwiftStringStandardComparator.Equal] when comparing an existing value.
 func SwiftStringStandardComparatorEqual(lhs *SwiftStringStandardComparator, rhs *SwiftStringStandardComparator) (bool, error) {
 	return Default().SwiftStringStandardComparator().Equal(lhs, rhs)
 }

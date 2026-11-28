@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA512Type provides static members and constructors for Swift CryptoKit.SHA512.
+// SHA512Type exposes static Swift CryptoKit.SHA512 members on a specific [Library].
 type SHA512Type struct {
 	lib *Library
 }
@@ -51,19 +51,19 @@ func (t SHA512Type) AdoptSwiftValue(owned *swiftgo.Value) (*SHA512, error) {
 //
 // # Specifying the output type
 //
-// - SHA512.Digest
-// - SHA512Digest
+//   - SHA512.Digest
+//   - SHA512Digest
 //
 // # Computing a hash iteratively
 //
-// - init()
-// - update(bufferPointer:)
-// - finalize()
+//   - init()
+//   - update(bufferPointer:)
+//   - finalize()
 //
 // # Inspecting hash information
 //
-// - byteCount
-// - blockByteCount
+//   - byteCount
+//   - blockByteCount
 //
 // Introduced in macOS 10.15.
 //
@@ -229,7 +229,7 @@ var planSHA512Update = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bufferPointer — A pointer to the next block of data for the ongoing digest calculation.
+//   - bufferPointer: A pointer to the next block of data for the ongoing digest calculation.
 //
 // Introduced in macOS 10.15.
 //

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWInterfaceRadioTypeCellularType provides static members and constructors for Swift Network.NWInterface.RadioType.Cellular.
+// NWInterfaceRadioTypeCellularType exposes static Swift Network.NWInterface.RadioType.Cellular members on a specific [Library].
 type NWInterfaceRadioTypeCellularType struct {
 	lib *Library
 }
@@ -44,17 +44,17 @@ func (t NWInterfaceRadioTypeCellularType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Enumeration Cases
 //
-// - NWInterface.RadioType.Cellular.cdma
-// - NWInterface.RadioType.Cellular.dualConnectivity5G(_:)
-// - NWInterface.RadioType.Cellular.evdo
-// - NWInterface.RadioType.Cellular.gsm
-// - NWInterface.RadioType.Cellular.lte
-// - NWInterface.RadioType.Cellular.standalone5G(_:)
-// - NWInterface.RadioType.Cellular.wcdma
+//   - NWInterface.RadioType.Cellular.cdma
+//   - NWInterface.RadioType.Cellular.dualConnectivity5G(_:)
+//   - NWInterface.RadioType.Cellular.evdo
+//   - NWInterface.RadioType.Cellular.gsm
+//   - NWInterface.RadioType.Cellular.lte
+//   - NWInterface.RadioType.Cellular.standalone5G(_:)
+//   - NWInterface.RadioType.Cellular.wcdma
 //
 // # Enumerations
 //
-// - NWInterface.RadioType.Cellular.NewRadio5GVariant
+//   - NWInterface.RadioType.Cellular.NewRadio5GVariant
 //
 // Introduced in macOS 12.0.
 //

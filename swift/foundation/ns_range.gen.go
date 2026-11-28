@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSRangeType provides static members and constructors for Swift Foundation.NSRange.
+// NSRangeType exposes static Swift Foundation.NSRange members on a specific [Library].
 type NSRangeType struct {
 	lib *Library
 }

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA256Type provides static members and constructors for Swift CryptoKit.SHA256.
+// SHA256Type exposes static Swift CryptoKit.SHA256 members on a specific [Library].
 type SHA256Type struct {
 	lib *Library
 }
@@ -51,19 +51,19 @@ func (t SHA256Type) AdoptSwiftValue(owned *swiftgo.Value) (*SHA256, error) {
 //
 // # Specifying the output type
 //
-// - SHA256.Digest
-// - SHA256Digest
+//   - SHA256.Digest
+//   - SHA256Digest
 //
 // # Computing a hash iteratively
 //
-// - init()
-// - update(bufferPointer:)
-// - finalize()
+//   - init()
+//   - update(bufferPointer:)
+//   - finalize()
 //
 // # Inspecting hash information
 //
-// - byteCount
-// - blockByteCount
+//   - byteCount
+//   - blockByteCount
 //
 // Introduced in macOS 10.15.
 //
@@ -229,7 +229,7 @@ var planSHA256Update = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bufferPointer — A pointer to the next block of data for the ongoing digest calculation.
+//   - bufferPointer: A pointer to the next block of data for the ongoing digest calculation.
 //
 // Introduced in macOS 10.15.
 //

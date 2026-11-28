@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA3512Type provides static members and constructors for Swift CryptoKit.SHA3_512.
+// SHA3512Type exposes static Swift CryptoKit.SHA3_512 members on a specific [Library].
 type SHA3512Type struct {
 	lib *Library
 }
@@ -54,21 +54,21 @@ func (t SHA3512Type) AdoptSwiftValue(owned *swiftgo.Value) (*SHA3512, error) {
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Methods
 //
-// - finalize()
-// - update(bufferPointer:)
+//   - finalize()
+//   - update(bufferPointer:)
 //
 // # Type Aliases
 //
-// - SHA3_512.Digest
+//   - SHA3_512.Digest
 //
 // # Type Properties
 //
-// - blockByteCount
-// - byteCount
+//   - blockByteCount
+//   - byteCount
 //
 // Introduced in macOS 26.0.
 //
@@ -234,7 +234,7 @@ var planSHA3512Update = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bufferPointer — A pointer to the next block of data for the ongoing digest calculation.
+//   - bufferPointer: A pointer to the next block of data for the ongoing digest calculation.
 //
 // See https://developer.apple.com/documentation/cryptokit/sha3_512/update%28bufferpointer:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

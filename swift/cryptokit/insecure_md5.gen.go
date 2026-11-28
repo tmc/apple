@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InsecureMD5Type provides static members and constructors for Swift CryptoKit.Insecure.MD5.
+// InsecureMD5Type exposes static Swift CryptoKit.Insecure.MD5 members on a specific [Library].
 type InsecureMD5Type struct {
 	lib *Library
 }

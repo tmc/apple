@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerInstanceWakeupTimeType provides static members and constructors for Swift Network.NWProtocolFramer.Instance.WakeupTime.
+// NWProtocolFramerInstanceWakeupTimeType exposes static Swift Network.NWProtocolFramer.Instance.WakeupTime members on a specific [Library].
 type NWProtocolFramerInstanceWakeupTimeType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t NWProtocolFramerInstanceWakeupTimeType) AdoptSwiftValue(owned *swiftgo.V
 //
 // # Time Values
 //
-// - NWProtocolFramer.Instance.WakeupTime.milliseconds(_:)
-// - NWProtocolFramer.Instance.WakeupTime.forever
+//   - NWProtocolFramer.Instance.WakeupTime.milliseconds(_:)
+//   - NWProtocolFramer.Instance.WakeupTime.forever
 //
 // Introduced in macOS 10.15.
 //

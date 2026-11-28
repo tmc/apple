@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWListenerServiceType provides static members and constructors for Swift Network.NWListener.Service.
+// NWListenerServiceType exposes static Swift Network.NWListener.Service members on a specific [Library].
 type NWListenerServiceType struct {
 	lib *Library
 }
@@ -48,21 +48,21 @@ func (t NWListenerServiceType) AdoptSwiftValue(owned *swiftgo.Value) (*NWListene
 //
 // # Defining Services
 //
-// - init(name:type:domain:txtRecord:)
-// - init(name:type:domain:txtRecord:)
-// - noAutoRename
+//   - init(name:type:domain:txtRecord:)
+//   - init(name:type:domain:txtRecord:)
+//   - noAutoRename
 //
 // # Inspecting Services
 //
-// - name
-// - type
-// - domain
-// - txtRecordObject
-// - txtRecord
+//   - name
+//   - type
+//   - domain
+//   - txtRecordObject
+//   - txtRecord
 //
 // # Initializers
 //
-// - init(applicationService:)
+//   - init(applicationService:)
 //
 // Introduced in macOS 10.14.
 //
@@ -148,6 +148,8 @@ func (t NWListenerServiceType) Equal(lhs *NWListenerService, rhs *NWListenerServ
 }
 
 // NWListenerServiceEqual calls Swift NWListener.Service.==(lhs:rhs:).
+//
+// Prefer [NWListenerService.Equal] when comparing an existing value.
 func NWListenerServiceEqual(lhs *NWListenerService, rhs *NWListenerService) (bool, error) {
 	return Default().NWListenerService().Equal(lhs, rhs)
 }
@@ -286,7 +288,6 @@ func (v *NWListenerService) SetTxtRecordObject(newValue *NWTXTRecord) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -503,7 +504,6 @@ func (t NWListenerServiceType) swiftgenCallNewName(name *string, typeArg string,
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -526,13 +526,6 @@ func NewNWListenerServiceName(name *string, typeArg string, domain *string, txtR
 	return Default().NWListenerService().NewName(name, typeArg, domain, txtRecord)
 }
 
-// NWListener.Service.init(name:type:domain:txtRecord:) with defaults
-var planNWListenerServiceTypeNewType = swiftcall.Plan{
-	Symbol: "$s7Network10NWListenerC7ServiceV4name4type6domain9txtRecordAESSSg_SSAjA11NWTXTRecordVtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewType calls Swift NWListener.Service.init(name:type:domain:txtRecord:) with defaults.
 //
 // Initializes a Bonjour service to advertise with a TXT record.
@@ -551,7 +544,7 @@ func (t NWListenerServiceType) NewType(typeArg string, txtRecord *NWTXTRecord) *
 func (t NWListenerServiceType) swiftgenCallNewType(typeArg string, txtRecord *NWTXTRecord) (*NWListenerService, error) {
 	var _swiftDefault0 *string = nil
 	var _swiftDefault2 *string = nil
-	bp, err := t.lib.bind(planNWListenerServiceTypeNewType)
+	bp, err := t.lib.bind(planNWListenerServiceTypeNewName)
 	if err != nil {
 		return nil, err
 	}
@@ -612,7 +605,6 @@ func (t NWListenerServiceType) swiftgenCallNewType(typeArg string, txtRecord *NW
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -652,7 +644,7 @@ var planNWListenerServiceTypeNewApplicationService = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - applicationService — The name of the application service. This must match the name passed to the network device picker.
+//   - applicationService: The name of the application service. This must match the name passed to the network device picker.
 //
 // Introduced in macOS 13.0.
 //
@@ -687,7 +679,6 @@ func (t NWListenerServiceType) swiftgenCallNewApplicationService(applicationServ
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -707,7 +698,7 @@ func (t NWListenerServiceType) swiftgenCallNewApplicationService(applicationServ
 //
 // # Swift parameters
 //
-// - applicationService — The name of the application service. This must match the name passed to the network device picker.
+//   - applicationService: The name of the application service. This must match the name passed to the network device picker.
 //
 // Introduced in macOS 13.0.
 //

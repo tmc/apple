@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UndoManagerDidCloseUndoGroupMessageType provides static members and constructors for Swift Foundation.UndoManager.DidCloseUndoGroupMessage.
+// UndoManagerDidCloseUndoGroupMessageType exposes static Swift Foundation.UndoManager.DidCloseUndoGroupMessage members on a specific [Library].
 type UndoManagerDidCloseUndoGroupMessageType struct {
 	lib *Library
 }
@@ -56,11 +56,11 @@ func (t UndoManagerDidCloseUndoGroupMessageType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Initializers
 //
-// - init(groupIsDiscardable:)
+//   - init(groupIsDiscardable:)
 //
 // # Instance Properties
 //
-// - groupIsDiscardable
+//   - groupIsDiscardable
 //
 // Introduced in macOS 26.0.
 //
@@ -141,7 +141,7 @@ var planUndoManagerDidCloseUndoGroupMessageTypeNewGroupIsDiscardable = swiftcall
 //
 // # Swift parameters
 //
-// - groupIsDiscardable — A Boolean value that indicates whether the undo group as a whole is discardable.
+//   - groupIsDiscardable: A Boolean value that indicates whether the undo group as a whole is discardable.
 //
 // Introduced in macOS 26.0.
 //
@@ -167,7 +167,7 @@ func (t UndoManagerDidCloseUndoGroupMessageType) NewGroupIsDiscardable(groupIsDi
 //
 // # Swift parameters
 //
-// - groupIsDiscardable — A Boolean value that indicates whether the undo group as a whole is discardable.
+//   - groupIsDiscardable: A Boolean value that indicates whether the undo group as a whole is discardable.
 //
 // Introduced in macOS 26.0.
 //

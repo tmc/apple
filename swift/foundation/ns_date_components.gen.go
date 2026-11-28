@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDateComponentsType provides static members and constructors for Swift Foundation.NSDateComponents.
+// NSDateComponentsType exposes static Swift Foundation.NSDateComponents members on a specific [Library].
 type NSDateComponentsType struct {
 	lib *Library
 }
@@ -55,56 +55,56 @@ func (t NSDateComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSDateComp
 //
 // # Setting a Calendar and Time Zone
 //
-// - calendar
-// - timeZone
+//   - calendar
+//   - timeZone
 //
 // # Validating a Date
 //
-// - isValidDate
-// - isValidDate(in:)
-// - date
-// - Undefined Components
+//   - isValidDate
+//   - isValidDate(in:)
+//   - date
+//   - Undefined Components
 //
 // # Accessing Years and Months
 //
-// - era
-// - year
-// - yearForWeekOfYear
-// - quarter
-// - month
-// - isLeapMonth
+//   - era
+//   - year
+//   - yearForWeekOfYear
+//   - quarter
+//   - month
+//   - isLeapMonth
 //
 // # Accessing Weeks and Days
 //
-// - weekday
-// - weekdayOrdinal
-// - weekOfMonth
-// - weekOfYear
-// - day
-// - week()
-// - setWeek(_:)
+//   - weekday
+//   - weekdayOrdinal
+//   - weekOfMonth
+//   - weekOfYear
+//   - day
+//   - week()
+//   - setWeek(_:)
 //
 // # Accessing Hours and Seconds
 //
-// - hour
-// - minute
-// - second
-// - nanosecond
+//   - hour
+//   - minute
+//   - second
+//   - nanosecond
 //
 // # Accessing Components as Calendrical Units
 //
-// - value(forComponent:)
-// - setValue(_:forComponent:)
-// - NSCalendar.Unit
+//   - value(forComponent:)
+//   - setValue(_:forComponent:)
+//   - NSCalendar.Unit
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // # Instance Properties
 //
-// - dayOfYear
-// - isRepeatedDay
+//   - dayOfYear
+//   - isRepeatedDay
 //
 // Introduced in macOS 10.0.
 //

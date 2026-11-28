@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SymmetricKeySizeType provides static members and constructors for Swift CryptoKit.SymmetricKeySize.
+// SymmetricKeySizeType exposes static Swift CryptoKit.SymmetricKeySize members on a specific [Library].
 type SymmetricKeySizeType struct {
 	lib *Library
 }
@@ -46,17 +46,17 @@ func (t SymmetricKeySizeType) AdoptSwiftValue(owned *swiftgo.Value) (*SymmetricK
 //
 // # Using standard key lengths
 //
-// - bits128
-// - bits192
-// - bits256
+//   - bits128
+//   - bits192
+//   - bits256
 //
 // # Creating a nonstandard key length
 //
-// - init(bitCount:)
+//   - init(bitCount:)
 //
 // # Getting the length
 //
-// - bitCount
+//   - bitCount
 //
 // Introduced in macOS 10.15.
 //
@@ -234,7 +234,7 @@ var planSymmetricKeySizeTypeNewBitCount = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bitCount — The number of bits in the key size.
+//   - bitCount: The number of bits in the key size.
 //
 // Introduced in macOS 10.15.
 //
@@ -259,7 +259,7 @@ func (t SymmetricKeySizeType) NewBitCount(bitCount int) *SymmetricKeySize {
 //
 // # Swift parameters
 //
-// - bitCount — The number of bits in the key size.
+//   - bitCount: The number of bits in the key size.
 //
 // Introduced in macOS 10.15.
 //

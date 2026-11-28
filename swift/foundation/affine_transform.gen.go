@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AffineTransformType provides static members and constructors for Swift Foundation.AffineTransform.
+// AffineTransformType exposes static Swift Foundation.AffineTransform members on a specific [Library].
 type AffineTransformType struct {
 	lib *Library
 }
@@ -49,47 +49,47 @@ func (t AffineTransformType) AdoptSwiftValue(owned *swiftgo.Value) (*AffineTrans
 //
 // # Creating Transforms
 //
-// - init()
-// - init(rotationByDegrees:)
-// - init(rotationByRadians:)
-// - init(scale:)
-// - init(scaleByX:byY:)
-// - init(translationByX:byY:)
-// - init(m11:m12:m21:m22:tX:tY:)
+//   - init()
+//   - init(rotationByDegrees:)
+//   - init(rotationByRadians:)
+//   - init(scale:)
+//   - init(scaleByX:byY:)
+//   - init(translationByX:byY:)
+//   - init(m11:m12:m21:m22:tX:tY:)
 //
 // # Getting the Identity Transform
 //
-// - identity
+//   - identity
 //
 // # Accumulating Tranformations
 //
-// - rotate(byDegrees:)
-// - rotate(byRadians:)
-// - scale(_:)
-// - scale(x:y:)
-// - translate(x:y:)
-// - append(_:)
-// - prepend(_:)
-// - invert()
-// - inverted()
+//   - rotate(byDegrees:)
+//   - rotate(byRadians:)
+//   - scale(_:)
+//   - scale(x:y:)
+//   - translate(x:y:)
+//   - append(_:)
+//   - prepend(_:)
+//   - invert()
+//   - inverted()
 //
 // # Transforming Data and Objects
 //
-// - transform(_:)
-// - transform(_:)
+//   - transform(_:)
+//   - transform(_:)
 //
 // # Accessing the Transformation Matrix
 //
-// - m11
-// - m12
-// - m21
-// - m22
-// - tX
-// - tY
+//   - m11
+//   - m12
+//   - m21
+//   - m22
+//   - tX
+//   - tY
 //
 // # Using Reference Types
 //
-// - NSAffineTransform
+//   - NSAffineTransform
 //
 // Introduced in macOS 10.10.
 //
@@ -467,8 +467,8 @@ var planAffineTransformTypeNewTranslationByX = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - x — The horizontal translation value.
-// - y — The vertical translation value.
+//   - x: The horizontal translation value.
+//   - y: The vertical translation value.
 //
 // Introduced in macOS 10.10.
 //
@@ -493,8 +493,8 @@ func (t AffineTransformType) NewTranslationByX(x float64, y float64) *AffineTran
 //
 // # Swift parameters
 //
-// - x — The horizontal translation value.
-// - y — The vertical translation value.
+//   - x: The horizontal translation value.
+//   - y: The vertical translation value.
 //
 // Introduced in macOS 10.10.
 //
@@ -518,8 +518,8 @@ var planAffineTransformTypeNewScaleByX = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - x — The horizontal scale factor.
-// - y — The vertical scale factor.
+//   - x: The horizontal scale factor.
+//   - y: The vertical scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -544,8 +544,8 @@ func (t AffineTransformType) NewScaleByX(x float64, y float64) *AffineTransform 
 //
 // # Swift parameters
 //
-// - x — The horizontal scale factor.
-// - y — The vertical scale factor.
+//   - x: The horizontal scale factor.
+//   - y: The vertical scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -569,7 +569,7 @@ var planAffineTransformTypeNewScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - factor — The scale factor.
+//   - factor: The scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -594,7 +594,7 @@ func (t AffineTransformType) NewScale(factor float64) *AffineTransform {
 //
 // # Swift parameters
 //
-// - factor — The scale factor.
+//   - factor: The scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -618,7 +618,7 @@ var planAffineTransformTypeNewRotationByRadians = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in radians.
+//   - angle: The rotation angle in radians.
 //
 // Introduced in macOS 10.10.
 //
@@ -643,7 +643,7 @@ func (t AffineTransformType) NewRotationByRadians(angle float64) *AffineTransfor
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in radians.
+//   - angle: The rotation angle in radians.
 //
 // Introduced in macOS 10.10.
 //
@@ -667,7 +667,7 @@ var planAffineTransformTypeNewRotationByDegrees = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in degrees.
+//   - angle: The rotation angle in degrees.
 //
 // Introduced in macOS 10.10.
 //
@@ -692,7 +692,7 @@ func (t AffineTransformType) NewRotationByDegrees(angle float64) *AffineTransfor
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in degrees.
+//   - angle: The rotation angle in degrees.
 //
 // Introduced in macOS 10.10.
 //
@@ -746,8 +746,8 @@ var planAffineTransformTranslate = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - x — The horizontal translation value.
-// - y — The vertical translation value.
+//   - x: The horizontal translation value.
+//   - y: The vertical translation value.
 //
 // Introduced in macOS 10.10.
 //
@@ -773,7 +773,7 @@ var planAffineTransformRotateByDegrees = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in degrees.
+//   - angle: The rotation angle in degrees.
 //
 // Introduced in macOS 10.10.
 //
@@ -799,7 +799,7 @@ var planAffineTransformRotateByRadians = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - angle — The rotation angle in radians.
+//   - angle: The rotation angle in radians.
 //
 // Introduced in macOS 10.10.
 //
@@ -823,7 +823,7 @@ var planAffineTransformScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - scale — The scale factor.
+//   - scale: The scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -847,8 +847,8 @@ var planAffineTransformScaleX = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - x — The horizontal scale factor.
-// - y — The vertical scale factor.
+//   - x: The horizontal scale factor.
+//   - y: The vertical scale factor.
 //
 // Introduced in macOS 10.10.
 //
@@ -928,7 +928,7 @@ var planAffineTransformAppend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - transform — The affine transform that follows this transform.
+//   - transform: The affine transform that follows this transform.
 //
 // Introduced in macOS 10.10.
 //
@@ -952,7 +952,7 @@ var planAffineTransformPrepend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - transform — The affine transform that precedes this transform.
+//   - transform: The affine transform that precedes this transform.
 //
 // Introduced in macOS 10.10.
 //
@@ -977,7 +977,7 @@ var planAffineTransformTransform = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - point — The point to transform.
+//   - point: The point to transform.
 //
 // # Return value
 //
@@ -1017,7 +1017,7 @@ var planAffineTransformTransformNSSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - size — The size to transform.
+//   - size: The size to transform.
 //
 // # Return value
 //
@@ -1175,6 +1175,8 @@ func (t AffineTransformType) Equal(lhs *AffineTransform, rhs *AffineTransform) (
 }
 
 // AffineTransformEqual calls Swift AffineTransform.==(lhs:rhs:).
+//
+// Prefer [AffineTransform.Equal] when comparing an existing value.
 func AffineTransformEqual(lhs *AffineTransform, rhs *AffineTransform) (bool, error) {
 	return Default().AffineTransform().Equal(lhs, rhs)
 }

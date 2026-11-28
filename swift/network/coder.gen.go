@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CoderType provides static members and constructors for Swift Network.Coder.
+// CoderType exposes static Swift Network.Coder members on a specific [Library].
 type CoderType struct {
 	lib *Library
 }
@@ -88,12 +88,12 @@ func (t CoderType) SwiftType(typeArgs ...swiftruntime.Type) (swiftruntime.Type, 
 //
 // # Initializers
 //
-// - init(_:using:_:)
-// - init(_:using:_:)
-// - init(receiving:sending:using:_:)
-// - init(receiving:sending:using:_:)
-// - init(sending:receiving:using:_:)
-// - init(sending:receiving:using:_:)
+//   - init(_:using:_:)
+//   - init(_:using:_:)
+//   - init(receiving:sending:using:_:)
+//   - init(receiving:sending:using:_:)
+//   - init(sending:receiving:using:_:)
+//   - init(sending:receiving:using:_:)
 //
 // Introduced in macOS 26.0.
 //

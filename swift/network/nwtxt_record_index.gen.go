@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWTXTRecordIndexType provides static members and constructors for Swift Network.NWTXTRecord.Index.
+// NWTXTRecordIndexType exposes static Swift Network.NWTXTRecord.Index members on a specific [Library].
 type NWTXTRecordIndexType struct {
 	lib *Library
 }
@@ -122,6 +122,8 @@ func (t NWTXTRecordIndexType) Equal(lhs *NWTXTRecordIndex, rhs *NWTXTRecordIndex
 }
 
 // NWTXTRecordIndexEqual calls Swift NWTXTRecord.Index.==(lhs:rhs:).
+//
+// Prefer [NWTXTRecordIndex.Equal] when comparing an existing value.
 func NWTXTRecordIndexEqual(lhs *NWTXTRecordIndex, rhs *NWTXTRecordIndex) (bool, error) {
 	return Default().NWTXTRecordIndex().Equal(lhs, rhs)
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ByteCountFormatStyleType provides static members and constructors for Swift Foundation.ByteCountFormatStyle.
+// ByteCountFormatStyleType exposes static Swift Foundation.ByteCountFormatStyle members on a specific [Library].
 type ByteCountFormatStyleType struct {
 	lib *Library
 }
@@ -52,26 +52,26 @@ func (t ByteCountFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*ByteCo
 //
 // # Creating a byte count style
 //
-// - init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)
-// - ByteCountFormatStyle.Units
+//   - init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)
+//   - ByteCountFormatStyle.Units
 //
 // # Customizing style behavior
 //
-// - style
-// - ByteCountFormatStyle.Style
+//   - style
+//   - ByteCountFormatStyle.Style
 //
 // # Accessing style properties
 //
-// - allowedUnits
-// - ByteCountFormatStyle.Units
-// - spellsOutZero
-// - includesActualByteCount
-// - locale
+//   - allowedUnits
+//   - ByteCountFormatStyle.Units
+//   - spellsOutZero
+//   - includesActualByteCount
+//   - locale
 //
 // # Creating attributed strings
 //
-// - attributed
-// - ByteCountFormatStyle.Attributed
+//   - attributed
+//   - ByteCountFormatStyle.Attributed
 //
 // Introduced in macOS 12.0.
 //
@@ -162,7 +162,6 @@ func (v *ByteCountFormatStyle) SetStyle(newValue ByteCountFormatStyleStyle) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(enumValue0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -442,11 +441,11 @@ var planByteCountFormatStyleTypeNewStyleAllowedUnitsSpellsOutZeroIncludesActualB
 //
 // # Swift parameters
 //
-// - style — The style of byte count to express, such as memory or file system storage.
-// - allowedUnits — The units the format style can use to express the byte count.
-// - spellsOutZero — A Boolean value that indicates whether the format style should spell out zero-byte values as text, like Zero kB.
-// - includesActualByteCount — A Boolean value that indicates whether the format style should include the exact byte count, in addition to expressing it in terms of units. For example, 1 kB (1,024 bytes).
-// - locale — The locale to use to format the numeric part of the byte count.
+//   - style: The style of byte count to express, such as memory or file system storage.
+//   - allowedUnits: The units the format style can use to express the byte count.
+//   - spellsOutZero: A Boolean value that indicates whether the format style should spell out zero-byte values as text, like Zero kB.
+//   - includesActualByteCount: A Boolean value that indicates whether the format style should include the exact byte count, in addition to expressing it in terms of units. For example, 1 kB (1,024 bytes).
+//   - locale: The locale to use to format the numeric part of the byte count.
 //
 // Introduced in macOS 12.0.
 //
@@ -521,7 +520,6 @@ func (t ByteCountFormatStyleType) swiftgenCallNewStyleAllowedUnitsSpellsOutZeroI
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -539,11 +537,11 @@ func (t ByteCountFormatStyleType) swiftgenCallNewStyleAllowedUnitsSpellsOutZeroI
 //
 // # Swift parameters
 //
-// - style — The style of byte count to express, such as memory or file system storage.
-// - allowedUnits — The units the format style can use to express the byte count.
-// - spellsOutZero — A Boolean value that indicates whether the format style should spell out zero-byte values as text, like Zero kB.
-// - includesActualByteCount — A Boolean value that indicates whether the format style should include the exact byte count, in addition to expressing it in terms of units. For example, 1 kB (1,024 bytes).
-// - locale — The locale to use to format the numeric part of the byte count.
+//   - style: The style of byte count to express, such as memory or file system storage.
+//   - allowedUnits: The units the format style can use to express the byte count.
+//   - spellsOutZero: A Boolean value that indicates whether the format style should spell out zero-byte values as text, like Zero kB.
+//   - includesActualByteCount: A Boolean value that indicates whether the format style should include the exact byte count, in addition to expressing it in terms of units. For example, 1 kB (1,024 bytes).
+//   - locale: The locale to use to format the numeric part of the byte count.
 //
 // Introduced in macOS 12.0.
 //
@@ -595,6 +593,8 @@ func (t ByteCountFormatStyleType) Equal(lhs *ByteCountFormatStyle, rhs *ByteCoun
 }
 
 // ByteCountFormatStyleEqual calls Swift ByteCountFormatStyle.==(a:b:).
+//
+// Prefer [ByteCountFormatStyle.Equal] when comparing an existing value.
 func ByteCountFormatStyleEqual(lhs *ByteCountFormatStyle, rhs *ByteCountFormatStyle) (bool, error) {
 	return Default().ByteCountFormatStyle().Equal(lhs, rhs)
 }

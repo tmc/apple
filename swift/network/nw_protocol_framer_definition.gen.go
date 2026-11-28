@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerDefinitionType provides static members and constructors for Swift Network.NWProtocolFramer.Definition.
+// NWProtocolFramerDefinitionType exposes static Swift Network.NWProtocolFramer.Definition members on a specific [Library].
 type NWProtocolFramerDefinitionType struct {
 	lib *Library
 }
@@ -43,7 +43,7 @@ func (t NWProtocolFramerDefinitionType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Defining Framer Protocols
 //
-// - init(implementation:)
+//   - init(implementation:)
 //
 // Introduced in macOS 10.15.
 //

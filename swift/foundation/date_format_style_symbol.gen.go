@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.
+// DateFormatStyleSymbolType exposes static Swift Foundation.Date.FormatStyle.Symbol members on a specific [Library].
 type DateFormatStyleSymbolType struct {
 	lib *Library
 }
@@ -48,30 +48,30 @@ func (t DateFormatStyleSymbolType) AdoptSwiftValue(owned *swiftgo.Value) (*DateF
 //
 // # Modifying Date Style Format Symbols
 //
-// - Date.FormatStyle.Symbol.CyclicYear
-// - Date.FormatStyle.Symbol.Day
-// - Date.FormatStyle.Symbol.DayOfYear
-// - Date.FormatStyle.Symbol.DayPeriod
-// - Date.FormatStyle.Symbol.Era
-// - Date.FormatStyle.Symbol.Hour
-// - Date.FormatStyle.Symbol.Minute
-// - Date.FormatStyle.Symbol.Month
-// - Date.FormatStyle.Symbol.Quarter
-// - Date.FormatStyle.Symbol.Second
-// - Date.FormatStyle.Symbol.SecondFraction
-// - Date.FormatStyle.Symbol.StandaloneMonth
-// - Date.FormatStyle.Symbol.StandaloneQuarter
-// - Date.FormatStyle.Symbol.StandaloneWeekday
-// - Date.FormatStyle.Symbol.TimeZone
-// - Date.FormatStyle.Symbol.VerbatimHour
-// - Date.FormatStyle.Symbol.Week
-// - Date.FormatStyle.Symbol.Weekday
-// - Date.FormatStyle.Symbol.Year
-// - Date.FormatStyle.Symbol.YearForWeekOfYear
+//   - Date.FormatStyle.Symbol.CyclicYear
+//   - Date.FormatStyle.Symbol.Day
+//   - Date.FormatStyle.Symbol.DayOfYear
+//   - Date.FormatStyle.Symbol.DayPeriod
+//   - Date.FormatStyle.Symbol.Era
+//   - Date.FormatStyle.Symbol.Hour
+//   - Date.FormatStyle.Symbol.Minute
+//   - Date.FormatStyle.Symbol.Month
+//   - Date.FormatStyle.Symbol.Quarter
+//   - Date.FormatStyle.Symbol.Second
+//   - Date.FormatStyle.Symbol.SecondFraction
+//   - Date.FormatStyle.Symbol.StandaloneMonth
+//   - Date.FormatStyle.Symbol.StandaloneQuarter
+//   - Date.FormatStyle.Symbol.StandaloneWeekday
+//   - Date.FormatStyle.Symbol.TimeZone
+//   - Date.FormatStyle.Symbol.VerbatimHour
+//   - Date.FormatStyle.Symbol.Week
+//   - Date.FormatStyle.Symbol.Weekday
+//   - Date.FormatStyle.Symbol.Year
+//   - Date.FormatStyle.Symbol.YearForWeekOfYear
 //
 // # Comparing Date Style Format Symbols
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -157,6 +157,8 @@ func (t DateFormatStyleSymbolType) Equal(lhs *DateFormatStyleSymbol, rhs *DateFo
 }
 
 // DateFormatStyleSymbolEqual calls Swift Date.FormatStyle.Symbol.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbol.Equal] when comparing an existing value.
 func DateFormatStyleSymbolEqual(lhs *DateFormatStyleSymbol, rhs *DateFormatStyleSymbol) (bool, error) {
 	return Default().DateFormatStyleSymbol().Equal(lhs, rhs)
 }

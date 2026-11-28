@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedDateArgumentAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute.
+// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedDateArgumentAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedDateArgumentAttributeType struct {
 	lib *Library
 }

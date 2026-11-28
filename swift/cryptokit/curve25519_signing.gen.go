@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// Curve25519SigningType provides static members and constructors for Swift CryptoKit.Curve25519.Signing.
+// Curve25519SigningType exposes static Swift CryptoKit.Curve25519.Signing members on a specific [Library].
 type Curve25519SigningType struct {
 	lib *Library
 }

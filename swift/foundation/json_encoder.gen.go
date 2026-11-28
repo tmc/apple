@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// JSONEncoderType provides static members and constructors for Swift Foundation.JSONEncoder.
+// JSONEncoderType exposes static Swift Foundation.JSONEncoder members on a specific [Library].
 type JSONEncoderType struct {
 	lib *Library
 }
@@ -49,36 +49,36 @@ func (t JSONEncoderType) AdoptSwiftValue(owned *swiftgo.Value) (*JSONEncoder, er
 //
 // # First Steps
 //
-// - init()
-// - encode(_:)
+//   - init()
+//   - encode(_:)
 //
 // # Customizing Encoding
 //
-// - outputFormatting
-// - JSONEncoder.OutputFormatting
-// - keyEncodingStrategy
-// - JSONEncoder.KeyEncodingStrategy
-// - userInfo
+//   - outputFormatting
+//   - JSONEncoder.OutputFormatting
+//   - keyEncodingStrategy
+//   - JSONEncoder.KeyEncodingStrategy
+//   - userInfo
 //
 // # Encoding Dates
 //
-// - dateEncodingStrategy
-// - JSONEncoder.DateEncodingStrategy
+//   - dateEncodingStrategy
+//   - JSONEncoder.DateEncodingStrategy
 //
 // # Encoding Raw Data
 //
-// - dataEncodingStrategy
-// - JSONEncoder.DataEncodingStrategy
+//   - dataEncodingStrategy
+//   - JSONEncoder.DataEncodingStrategy
 //
 // # Encoding Exceptional Numbers
 //
-// - nonConformingFloatEncodingStrategy
-// - JSONEncoder.NonConformingFloatEncodingStrategy
+//   - nonConformingFloatEncodingStrategy
+//   - JSONEncoder.NonConformingFloatEncodingStrategy
 //
 // # Instance Methods
 //
-// - encode(_:configuration:)
-// - encode(_:configuration:)
+//   - encode(_:configuration:)
+//   - encode(_:configuration:)
 //
 // Introduced in macOS 10.10.
 //

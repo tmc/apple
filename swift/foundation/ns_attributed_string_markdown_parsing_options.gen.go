@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSAttributedStringMarkdownParsingOptionsType provides static members and constructors for Swift Foundation.__NSAttributedStringMarkdownParsingOptions.
+// NSAttributedStringMarkdownParsingOptionsType exposes static Swift Foundation.__NSAttributedStringMarkdownParsingOptions members on a specific [Library].
 type NSAttributedStringMarkdownParsingOptionsType struct {
 	lib *Library
 }

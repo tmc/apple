@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P384KeyAgreementType provides static members and constructors for Swift CryptoKit.P384.KeyAgreement.
+// P384KeyAgreementType exposes static Swift CryptoKit.P384.KeyAgreement members on a specific [Library].
 type P384KeyAgreementType struct {
 	lib *Library
 }

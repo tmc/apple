@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ObservationsIteratorType provides static members and constructors for Swift Observation.Observations.Iterator.
+// ObservationsIteratorType exposes static Swift Observation.Observations.Iterator members on a specific [Library].
 type ObservationsIteratorType struct {
 	lib *Library
 }

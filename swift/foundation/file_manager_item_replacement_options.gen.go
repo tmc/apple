@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileManagerItemReplacementOptionsType provides static members and constructors for Swift Foundation.FileManager.ItemReplacementOptions.
+// FileManagerItemReplacementOptionsType exposes static Swift Foundation.FileManager.ItemReplacementOptions members on a specific [Library].
 type FileManagerItemReplacementOptionsType struct {
 	lib *Library
 }
@@ -45,9 +45,9 @@ func (t FileManagerItemReplacementOptionsType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Using File Replacement Options
 //
-// - init(rawValue:)
-// - usingNewMetadataOnly
-// - withoutDeletingBackupItem
+//   - init(rawValue:)
+//   - usingNewMetadataOnly
+//   - withoutDeletingBackupItem
 //
 // Introduced in macOS 10.6.
 //

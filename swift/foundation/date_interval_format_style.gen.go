@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalFormatStyleType provides static members and constructors for Swift Foundation.Date.IntervalFormatStyle.
+// DateIntervalFormatStyleType exposes static Swift Foundation.Date.IntervalFormatStyle members on a specific [Library].
 type DateIntervalFormatStyleType struct {
 	lib *Library
 }
@@ -64,34 +64,34 @@ func (t DateIntervalFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*Dat
 //
 // # Creating a Date Interval Format Style
 //
-// - init(date:time:locale:calendar:timeZone:)
+//   - init(date:time:locale:calendar:timeZone:)
 //
 // # Specifying Date Interval Format Styles
 //
-// - timeZone(_:)
-// - calendar
-// - locale
-// - timeZone
+//   - timeZone(_:)
+//   - calendar
+//   - locale
+//   - timeZone
 //
 // # Modifying Date Interval Format Styles
 //
-// - day()
-// - hour(_:)
-// - minute()
-// - month(_:)
-// - second()
-// - weekday(_:)
-// - year()
+//   - day()
+//   - hour(_:)
+//   - minute()
+//   - month(_:)
+//   - second()
+//   - weekday(_:)
+//   - year()
 //
 // # Comparing Date Interval Format Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Types
 //
-// - Date.IntervalFormatStyle.DateStyle
-// - Date.IntervalFormatStyle.Symbol
-// - Date.IntervalFormatStyle.TimeStyle
+//   - Date.IntervalFormatStyle.DateStyle
+//   - Date.IntervalFormatStyle.Symbol
+//   - Date.IntervalFormatStyle.TimeStyle
 //
 // Introduced in macOS 12.0.
 //
@@ -257,6 +257,8 @@ func (t DateIntervalFormatStyleType) Equal(lhs *DateIntervalFormatStyle, rhs *Da
 }
 
 // DateIntervalFormatStyleEqual calls Swift Date.IntervalFormatStyle.==(a:b:).
+//
+// Prefer [DateIntervalFormatStyle.Equal] when comparing an existing value.
 func DateIntervalFormatStyleEqual(lhs *DateIntervalFormatStyle, rhs *DateIntervalFormatStyle) (bool, error) {
 	return Default().DateIntervalFormatStyle().Equal(lhs, rhs)
 }
@@ -371,7 +373,7 @@ var planDateIntervalFormatStyleMonth = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The month format style to apply to the date interval format style.
+//   - format: The month format style to apply to the date interval format style.
 //
 // # Return value
 //
@@ -431,7 +433,7 @@ var planDateIntervalFormatStyleWeekday = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The weekday format style to apply to the date interval format style.
+//   - format: The weekday format style to apply to the date interval format style.
 //
 // # Return value
 //
@@ -469,7 +471,7 @@ var planDateIntervalFormatStyleHour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The hour format style to apply to the date interval format style.
+//   - format: The hour format style to apply to the date interval format style.
 //
 // # Return value
 //
@@ -553,7 +555,7 @@ var planDateIntervalFormatStyleTimeZoneDateIntervalFormatStyleSymbolTimeZone = s
 //
 // # Swift parameters
 //
-// - format — The time zone format style for formatting a date interval.
+//   - format: The time zone format style for formatting a date interval.
 //
 // # Return value
 //

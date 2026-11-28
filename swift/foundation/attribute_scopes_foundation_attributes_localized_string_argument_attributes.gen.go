@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.
+// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes members on a specific [Library].
 type AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesType struct {
 	lib *Library
 }
@@ -45,14 +45,14 @@ func (t AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesType
 //
 // # Retrieving localization arguments
 //
-// - localizedNumericArgument
-// - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute
-// - localizedDateArgument
-// - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute
-// - localizedDateIntervalArgument
-// - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute
-// - localizedURLArgument
-// - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute
+//   - localizedNumericArgument
+//   - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute
+//   - localizedDateArgument
+//   - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateArgumentAttribute
+//   - localizedDateIntervalArgument
+//   - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedDateIntervalArgumentAttribute
+//   - localizedURLArgument
+//   - AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedURLArgumentAttribute
 //
 // Introduced in macOS 13.0.
 //

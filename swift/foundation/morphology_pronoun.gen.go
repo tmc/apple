@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// MorphologyPronounType provides static members and constructors for Swift Foundation.Morphology.Pronoun.
+// MorphologyPronounType exposes static Swift Foundation.Morphology.Pronoun members on a specific [Library].
 type MorphologyPronounType struct {
 	lib *Library
 }
@@ -53,13 +53,13 @@ func (t MorphologyPronounType) AdoptSwiftValue(owned *swiftgo.Value) (*Morpholog
 //
 // # Creating pronouns
 //
-// - init(pronoun:morphology:dependentMorphology:)
+//   - init(pronoun:morphology:dependentMorphology:)
 //
 // # Using pronouns
 //
-// - pronoun
-// - morphology
-// - dependentMorphology
+//   - pronoun
+//   - morphology
+//   - dependentMorphology
 //
 // Introduced in macOS 14.0.
 //
@@ -193,9 +193,9 @@ var planMorphologyPronounTypeNewPronounMorphologyDependentMorphology = swiftcall
 //
 // # Swift parameters
 //
-// - pronoun — The name to use for the pronoun.
-// - morphology — The grammatical properties associated with the pronoun.
-// - dependentMorphology — The dependent grammatical properties associated with the pronoun.
+//   - pronoun: The name to use for the pronoun.
+//   - morphology: The grammatical properties associated with the pronoun.
+//   - dependentMorphology: The dependent grammatical properties associated with the pronoun.
 //
 // Introduced in macOS 14.0.
 //
@@ -266,7 +266,6 @@ func (t MorphologyPronounType) swiftgenCallNewPronounMorphologyDependentMorpholo
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -282,9 +281,9 @@ func (t MorphologyPronounType) swiftgenCallNewPronounMorphologyDependentMorpholo
 //
 // # Swift parameters
 //
-// - pronoun — The name to use for the pronoun.
-// - morphology — The grammatical properties associated with the pronoun.
-// - dependentMorphology — The dependent grammatical properties associated with the pronoun.
+//   - pronoun: The name to use for the pronoun.
+//   - morphology: The grammatical properties associated with the pronoun.
+//   - dependentMorphology: The dependent grammatical properties associated with the pronoun.
 //
 // Introduced in macOS 14.0.
 //
@@ -293,22 +292,15 @@ func NewMorphologyPronounPronounMorphologyDependentMorphology(pronoun string, mo
 	return Default().MorphologyPronoun().NewPronounMorphologyDependentMorphology(pronoun, morphology, dependentMorphology)
 }
 
-// Morphology.Pronoun.init(pronoun:morphology:dependentMorphology:) with defaults
-var planMorphologyPronounTypeNewPronounMorphology = swiftcall.Plan{
-	Symbol: "$s10Foundation10MorphologyV7PronounV7pronoun10morphology09dependentB0AESS_A2CSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewPronounMorphology calls Swift Morphology.Pronoun.init(pronoun:morphology:dependentMorphology:) with defaults.
 //
 // Creates a pronoun with the specified name, morphology, and dependent morphology.
 //
 // # Swift parameters
 //
-// - pronoun — The name to use for the pronoun.
-// - morphology — The grammatical properties associated with the pronoun.
-// - dependentMorphology — The dependent grammatical properties associated with the pronoun.
+//   - pronoun: The name to use for the pronoun.
+//   - morphology: The grammatical properties associated with the pronoun.
+//   - dependentMorphology: The dependent grammatical properties associated with the pronoun.
 //
 // Introduced in macOS 14.0.
 //
@@ -320,7 +312,7 @@ func (t MorphologyPronounType) NewPronounMorphology(pronoun string, morphology *
 }
 
 func (t MorphologyPronounType) swiftgenCallNewPronounMorphology(pronoun string, morphology *Morphology) (*MorphologyPronoun, error) {
-	bp, err := t.lib.bind(planMorphologyPronounTypeNewPronounMorphology)
+	bp, err := t.lib.bind(planMorphologyPronounTypeNewPronounMorphologyDependentMorphology)
 	if err != nil {
 		return nil, err
 	}
@@ -372,7 +364,6 @@ func (t MorphologyPronounType) swiftgenCallNewPronounMorphology(pronoun string, 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -388,9 +379,9 @@ func (t MorphologyPronounType) swiftgenCallNewPronounMorphology(pronoun string, 
 //
 // # Swift parameters
 //
-// - pronoun — The name to use for the pronoun.
-// - morphology — The grammatical properties associated with the pronoun.
-// - dependentMorphology — The dependent grammatical properties associated with the pronoun.
+//   - pronoun: The name to use for the pronoun.
+//   - morphology: The grammatical properties associated with the pronoun.
+//   - dependentMorphology: The dependent grammatical properties associated with the pronoun.
 //
 // Introduced in macOS 14.0.
 //
@@ -442,6 +433,8 @@ func (t MorphologyPronounType) Equal(lhs *MorphologyPronoun, rhs *MorphologyPron
 }
 
 // MorphologyPronounEqual calls Swift Morphology.Pronoun.==(a:b:).
+//
+// Prefer [MorphologyPronoun.Equal] when comparing an existing value.
 func MorphologyPronounEqual(lhs *MorphologyPronoun, rhs *MorphologyPronoun) (bool, error) {
 	return Default().MorphologyPronoun().Equal(lhs, rhs)
 }

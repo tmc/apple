@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateRelativeFormatStyleType provides static members and constructors for Swift Foundation.Date.RelativeFormatStyle.
+// DateRelativeFormatStyleType exposes static Swift Foundation.Date.RelativeFormatStyle members on a specific [Library].
 type DateRelativeFormatStyleType struct {
 	lib *Library
 }
@@ -58,36 +58,36 @@ func (t DateRelativeFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*Dat
 //
 // # Creating a Relative Date Format Style
 //
-// - init(presentation:unitsStyle:locale:calendar:capitalizationContext:)
+//   - init(presentation:unitsStyle:locale:calendar:capitalizationContext:)
 //
 // # Modifying a Relative Date Format Style
 //
-// - presentation
-// - unitsStyle
-// - calendar
-// - capitalizationContext
-// - locale
+//   - presentation
+//   - unitsStyle
+//   - calendar
+//   - capitalizationContext
+//   - locale
 //
 // # Comparing Relative Date Format Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Types
 //
-// - Date.RelativeFormatStyle.Presentation
-// - Date.RelativeFormatStyle.UnitsStyle
+//   - Date.RelativeFormatStyle.Presentation
+//   - Date.RelativeFormatStyle.UnitsStyle
 //
 // # Initializers
 //
-// - init(allowedFields:presentation:unitsStyle:locale:calendar:capitalizationContext:)
+//   - init(allowedFields:presentation:unitsStyle:locale:calendar:capitalizationContext:)
 //
 // # Instance Properties
 //
-// - allowedFields
+//   - allowedFields
 //
 // # Type Aliases
 //
-// - Date.RelativeFormatStyle.Field
+//   - Date.RelativeFormatStyle.Field
 //
 // Introduced in macOS 12.0.
 //
@@ -257,11 +257,11 @@ var planDateRelativeFormatStyleTypeNewPresentationUnitsStyleLocaleCalendarCapita
 //
 // # Swift parameters
 //
-// - presentation — The style to use when describing a relative date, such as “1 day ago” or “yesterday”.
-// - unitsStyle — The style to use when formatting the quantity or the name of the unit, such as “1 day ago” or “one day ago”.
-// - locale — The locale to use when formatting the relative date.
-// - calendar — The calendar to use when formatting the relative date.
-// - capitalizationContext — The capitalization context to use when formatting the relative date.
+//   - presentation: The style to use when describing a relative date, such as “1 day ago” or “yesterday”.
+//   - unitsStyle: The style to use when formatting the quantity or the name of the unit, such as “1 day ago” or “one day ago”.
+//   - locale: The locale to use when formatting the relative date.
+//   - calendar: The calendar to use when formatting the relative date.
+//   - capitalizationContext: The capitalization context to use when formatting the relative date.
 //
 // Introduced in macOS 12.0.
 //
@@ -286,11 +286,11 @@ func (t DateRelativeFormatStyleType) NewPresentationUnitsStyleLocaleCalendarCapi
 //
 // # Swift parameters
 //
-// - presentation — The style to use when describing a relative date, such as “1 day ago” or “yesterday”.
-// - unitsStyle — The style to use when formatting the quantity or the name of the unit, such as “1 day ago” or “one day ago”.
-// - locale — The locale to use when formatting the relative date.
-// - calendar — The calendar to use when formatting the relative date.
-// - capitalizationContext — The capitalization context to use when formatting the relative date.
+//   - presentation: The style to use when describing a relative date, such as “1 day ago” or “yesterday”.
+//   - unitsStyle: The style to use when formatting the quantity or the name of the unit, such as “1 day ago” or “one day ago”.
+//   - locale: The locale to use when formatting the relative date.
+//   - calendar: The calendar to use when formatting the relative date.
+//   - capitalizationContext: The capitalization context to use when formatting the relative date.
 //
 // Introduced in macOS 12.0.
 //
@@ -381,6 +381,8 @@ func (t DateRelativeFormatStyleType) Equal(lhs *DateRelativeFormatStyle, rhs *Da
 }
 
 // DateRelativeFormatStyleEqual calls Swift Date.RelativeFormatStyle.==(a:b:).
+//
+// Prefer [DateRelativeFormatStyle.Equal] when comparing an existing value.
 func DateRelativeFormatStyleEqual(lhs *DateRelativeFormatStyle, rhs *DateRelativeFormatStyle) (bool, error) {
 	return Default().DateRelativeFormatStyle().Equal(lhs, rhs)
 }
@@ -471,8 +473,8 @@ var planDateRelativeFormatStyleTypeRelative = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - presentation — The style to use when describing a relative date; for example, “1 day ago” or “yesterday”.
-// - unitsStyle — The style to use when formatting the quantity or the name of the unit; for example, “1 day ago” or “one day ago”.
+//   - presentation: The style to use when describing a relative date; for example, “1 day ago” or “yesterday”.
+//   - unitsStyle: The style to use when formatting the quantity or the name of the unit; for example, “1 day ago” or “one day ago”.
 //
 // # Return value
 //
@@ -502,8 +504,8 @@ func (t DateRelativeFormatStyleType) Relative(presentation *DateRelativeFormatSt
 //
 // # Swift parameters
 //
-// - presentation — The style to use when describing a relative date; for example, “1 day ago” or “yesterday”.
-// - unitsStyle — The style to use when formatting the quantity or the name of the unit; for example, “1 day ago” or “one day ago”.
+//   - presentation: The style to use when describing a relative date; for example, “1 day ago” or “yesterday”.
+//   - unitsStyle: The style to use when formatting the quantity or the name of the unit; for example, “1 day ago” or “one day ago”.
 //
 // # Return value
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWParametersType provides static members and constructors for Swift Network.NWParameters.
+// NWParametersType exposes static Swift Network.NWParameters members on a specific [Library].
 type NWParametersType struct {
 	lib *Library
 }
@@ -48,72 +48,72 @@ func (t NWParametersType) AdoptSwiftValue(owned *swiftgo.Value) (*NWParameters, 
 //
 // # Creating Parameters
 //
-// - tls
-// - tcp
-// - dtls
-// - udp
-// - quic(alpn:)
-// - quicDatagram(alpn:)
-// - init(tls:tcp:)
-// - init(dtls:udp:)
-// - init(quic:)
-// - init()
-// - init(customIPProtocolNumber:)
-// - copy()
+//   - tls
+//   - tcp
+//   - dtls
+//   - udp
+//   - quic(alpn:)
+//   - quicDatagram(alpn:)
+//   - init(tls:tcp:)
+//   - init(dtls:udp:)
+//   - init(quic:)
+//   - init()
+//   - init(customIPProtocolNumber:)
+//   - copy()
 //
 // # Modifying Protocol Stacks
 //
-// - defaultProtocolStack
-// - NWParameters.ProtocolStack
-// - NWProtocol
+//   - defaultProtocolStack
+//   - NWParameters.ProtocolStack
+//   - NWProtocol
 //
 // # Selecting Paths
 //
-// - requiredInterfaceType
-// - requiredInterface
-// - requiredLocalEndpoint
-// - prohibitConstrainedPaths
-// - prohibitExpensivePaths
-// - prohibitedInterfaceTypes
-// - prohibitedInterfaces
+//   - requiredInterfaceType
+//   - requiredInterface
+//   - requiredLocalEndpoint
+//   - prohibitConstrainedPaths
+//   - prohibitExpensivePaths
+//   - prohibitedInterfaceTypes
+//   - prohibitedInterfaces
 //
 // # Customizing Connection Options
 //
-// - multipathServiceType
-// - NWParameters.MultipathServiceType
-// - serviceClass
-// - NWParameters.ServiceClass
-// - allowFastOpen
-// - expiredDNSBehavior
-// - NWParameters.ExpiredDNSBehavior
-// - requiresDNSSECValidation
-// - preferNoProxies
-// - includePeerToPeer
-// - allowLocalEndpointReuse
-// - acceptLocalOnly
+//   - multipathServiceType
+//   - NWParameters.MultipathServiceType
+//   - serviceClass
+//   - NWParameters.ServiceClass
+//   - allowFastOpen
+//   - expiredDNSBehavior
+//   - NWParameters.ExpiredDNSBehavior
+//   - requiresDNSSECValidation
+//   - preferNoProxies
+//   - includePeerToPeer
+//   - allowLocalEndpointReuse
+//   - acceptLocalOnly
 //
 // # Configuring Privacy Settings
 //
-// - setPrivacyContext(_:)
-// - NWParameters.PrivacyContext
+//   - setPrivacyContext(_:)
+//   - NWParameters.PrivacyContext
 //
 // # Instance Properties
 //
-// - allowUltraConstrainedPaths
-// - attribution
-// - wifiAware
+//   - allowUltraConstrainedPaths
+//   - attribution
+//   - wifiAware
 //
 // # Instance Methods
 //
-// - wifiAware(_:)
+//   - wifiAware(_:)
 //
 // # Type Properties
 //
-// - applicationService
+//   - applicationService
 //
 // # Enumerations
 //
-// - NWParameters.Attribution
+//   - NWParameters.Attribution
 //
 // Introduced in macOS 10.14.
 //
@@ -301,7 +301,6 @@ func (t NWParametersType) swiftgenCallNewTLS(tls *NWProtocolTLSOptions, tcp *NWP
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -408,7 +407,6 @@ func (t NWParametersType) swiftgenCallNewDtls(dtls *NWProtocolTLSOptions, udp *N
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -452,7 +450,7 @@ var planNWParametersTypeNewQuic = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - quic — A QUIC options instance.
+//   - quic: A QUIC options instance.
 //
 // Introduced in macOS 12.0.
 //
@@ -492,7 +490,6 @@ func (t NWParametersType) swiftgenCallNewQuic(quic *NWProtocolQUICOptions) (*NWP
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -518,7 +515,7 @@ func (t NWParametersType) swiftgenCallNewQuic(quic *NWProtocolQUICOptions) (*NWP
 //
 // # Swift parameters
 //
-// - quic — A QUIC options instance.
+//   - quic: A QUIC options instance.
 //
 // Introduced in macOS 12.0.
 //
@@ -1008,7 +1005,6 @@ func (v *NWParameters) SetRequiredInterface(newValue *NWInterface) {
 		return
 	}
 	called = true
-	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
 	if err != nil {
@@ -1108,7 +1104,6 @@ func (v *NWParameters) SetRequiredInterfaceType(newValue NWInterfaceInterfaceTyp
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -1443,7 +1438,6 @@ func (v *NWParameters) SetRequiredLocalEndpoint(newValue *NWEndpoint) {
 		return
 	}
 	called = true
-	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
 	if err != nil {
@@ -1769,9 +1763,9 @@ var planNWParametersSetServiceClass = swiftcall.Plan{
 //
 // There are two steps to enable Cellular Network Slicing:
 //
-// - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
+//   - Set the entitlements in your property list for 5G Network Slicing App Category and 5G Network Slicing Traffic Category. If you don’t entitle your app by specifying both these entitlements, your apps network connections won’t be using Cellular Network Slicing, even if supported by the carrier.
 //
-// - Set this to the appropriate NWParameters.ServiceClass.
+//   - Set this to the appropriate NWParameters.ServiceClass.
 //
 // Introduced in macOS 10.14.
 //
@@ -1815,7 +1809,6 @@ func (v *NWParameters) SetServiceClass(newValue NWParametersServiceClass) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -1876,7 +1869,6 @@ func (v *NWParameters) SetMultipathServiceType(newValue NWParametersMultipathSer
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -1994,7 +1986,6 @@ func (v *NWParameters) SetExpiredDNSBehavior(newValue *NWParametersExpiredDNSBeh
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -2224,7 +2215,6 @@ func (v *NWParameters) SetAttribution(newValue NWParametersAttribution) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

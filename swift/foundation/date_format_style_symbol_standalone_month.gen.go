@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolStandaloneMonthType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.StandaloneMonth.
+// DateFormatStyleSymbolStandaloneMonthType exposes static Swift Foundation.Date.FormatStyle.Symbol.StandaloneMonth members on a specific [Library].
 type DateFormatStyleSymbolStandaloneMonthType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t DateFormatStyleSymbolStandaloneMonthType) AdoptSwiftValue(owned *swiftgo
 //
 // # Modifying a Standalone Month
 //
-// - abbreviated
-// - defaultDigits
-// - narrow
-// - twoDigits
-// - wide
+//   - abbreviated
+//   - defaultDigits
+//   - narrow
+//   - twoDigits
+//   - wide
 //
 // # Comparing Standalone Months
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -142,6 +142,8 @@ func (t DateFormatStyleSymbolStandaloneMonthType) Equal(lhs *DateFormatStyleSymb
 }
 
 // DateFormatStyleSymbolStandaloneMonthEqual calls Swift Date.FormatStyle.Symbol.StandaloneMonth.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolStandaloneMonth.Equal] when comparing an existing value.
 func DateFormatStyleSymbolStandaloneMonthEqual(lhs *DateFormatStyleSymbolStandaloneMonth, rhs *DateFormatStyleSymbolStandaloneMonth) (bool, error) {
 	return Default().DateFormatStyleSymbolStandaloneMonth().Equal(lhs, rhs)
 }

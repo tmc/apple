@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolIPMetadataType provides static members and constructors for Swift Network.NWProtocolIP.Metadata.
+// NWProtocolIPMetadataType exposes static Swift Network.NWProtocolIP.Metadata members on a specific [Library].
 type NWProtocolIPMetadataType struct {
 	lib *Library
 }
@@ -48,19 +48,19 @@ func (t NWProtocolIPMetadataType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProt
 //
 // # Sending IP Options
 //
-// - init()
-// - ecn
-// - NWProtocolIP.ECN
-// - serviceClass
+//   - init()
+//   - ecn
+//   - NWProtocolIP.ECN
+//   - serviceClass
 //
 // # Receiving IP Packets
 //
-// - receiveTime
+//   - receiveTime
 //
 // # Instance Methods
 //
-// - ecn(_:)
-// - serviceClass(_:)
+//   - ecn(_:)
+//   - serviceClass(_:)
 //
 // Introduced in macOS 10.14.
 //
@@ -156,7 +156,6 @@ func (v *NWProtocolIPMetadata) SetEcn(newValue NWProtocolIPECN) {
 		return
 	}
 	called = true
-	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
 	if err != nil {
@@ -216,7 +215,6 @@ func (v *NWProtocolIPMetadata) SetServiceClass(newValue NWParametersServiceClass
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)

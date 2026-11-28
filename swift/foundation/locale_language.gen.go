@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleLanguageType provides static members and constructors for Swift Foundation.Locale.Language.
+// LocaleLanguageType exposes static Swift Foundation.Locale.Language members on a specific [Library].
 type LocaleLanguageType struct {
 	lib *Library
 }
@@ -49,37 +49,37 @@ func (t LocaleLanguageType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleLangua
 //
 // # Creating a language
 //
-// - init(identifier:)
-// - init(components:)
-// - Locale.Language.Components
-// - init(languageCode:script:region:)
+//   - init(identifier:)
+//   - init(components:)
+//   - Locale.Language.Components
+//   - init(languageCode:script:region:)
 //
 // # Examining language properties
 //
-// - languageCode
-// - Locale.LanguageCode
-// - region
-// - Locale.Region
-// - script
-// - Locale.Script
-// - characterDirection
-// - Locale.LanguageDirection
+//   - languageCode
+//   - Locale.LanguageCode
+//   - region
+//   - Locale.Region
+//   - script
+//   - Locale.Script
+//   - characterDirection
+//   - Locale.LanguageDirection
 //
 // # Examining language relationships
 //
-// - parent
-// - hasCommonParent(with:)
-// - isEquivalent(to:)
+//   - parent
+//   - hasCommonParent(with:)
+//   - isEquivalent(to:)
 //
 // # Using system languages
 //
-// - systemLanguages
+//   - systemLanguages
 //
 // # Instance Properties
 //
-// - lineLayoutDirection
-// - maximalIdentifier
-// - minimalIdentifier
+//   - lineLayoutDirection
+//   - maximalIdentifier
+//   - minimalIdentifier
 //
 // Introduced in macOS 13.0.
 //
@@ -135,7 +135,7 @@ var planLocaleLanguageTypeNewComponents = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - components — A Locale.Language.Components instance that provides a custom language code, region, and script for the new Locale.Language instance.
+//   - components: A Locale.Language.Components instance that provides a custom language code, region, and script for the new Locale.Language instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -194,9 +194,9 @@ var planLocaleLanguageTypeNewLanguageCodeScriptRegion = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -293,7 +293,6 @@ func (t LocaleLanguageType) swiftgenCallNewLanguageCodeScriptRegion(languageCode
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -309,9 +308,9 @@ func (t LocaleLanguageType) swiftgenCallNewLanguageCodeScriptRegion(languageCode
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -320,22 +319,15 @@ func NewLocaleLanguageLanguageCodeScriptRegion(languageCode *LocaleLanguageCode,
 	return Default().LocaleLanguage().NewLanguageCodeScriptRegion(languageCode, script, region)
 }
 
-// Locale.Language.init(languageCode:script:region:) with defaults
-var planLocaleLanguageTypeNew = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV8LanguageV12languageCode6script6regionAeC0cE0VSg_AC6ScriptVSgAC6RegionVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift Locale.Language.init(languageCode:script:region:) with defaults.
 //
 // Creates a language from a given language code, script, and region.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -347,7 +339,7 @@ func (t LocaleLanguageType) New() *LocaleLanguage {
 }
 
 func (t LocaleLanguageType) swiftgenCallNew() (*LocaleLanguage, error) {
-	bp, err := t.lib.bind(planLocaleLanguageTypeNew)
+	bp, err := t.lib.bind(planLocaleLanguageTypeNewLanguageCodeScriptRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -411,7 +403,6 @@ func (t LocaleLanguageType) swiftgenCallNew() (*LocaleLanguage, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -427,9 +418,9 @@ func (t LocaleLanguageType) swiftgenCallNew() (*LocaleLanguage, error) {
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -438,22 +429,15 @@ func NewLocaleLanguage() *LocaleLanguage {
 	return Default().LocaleLanguage().New()
 }
 
-// Locale.Language.init(languageCode:script:region:) with trailing default
-var planLocaleLanguageTypeNewLanguageCodeScript = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV8LanguageV12languageCode6script6regionAeC0cE0VSg_AC6ScriptVSgAC6RegionVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewLanguageCodeScript calls Swift Locale.Language.init(languageCode:script:region:) with trailing default.
 //
 // Creates a language from a given language code, script, and region.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -465,7 +449,7 @@ func (t LocaleLanguageType) NewLanguageCodeScript(languageCode *LocaleLanguageCo
 }
 
 func (t LocaleLanguageType) swiftgenCallNewLanguageCodeScript(languageCode *LocaleLanguageCode, script *LocaleScript) (*LocaleLanguage, error) {
-	bp, err := t.lib.bind(planLocaleLanguageTypeNewLanguageCodeScript)
+	bp, err := t.lib.bind(planLocaleLanguageTypeNewLanguageCodeScriptRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -543,7 +527,6 @@ func (t LocaleLanguageType) swiftgenCallNewLanguageCodeScript(languageCode *Loca
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -559,9 +542,9 @@ func (t LocaleLanguageType) swiftgenCallNewLanguageCodeScript(languageCode *Loca
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - region — The region to use for the new components instance.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - region: The region to use for the new components instance.
 //
 // Introduced in macOS 13.0.
 //
@@ -679,6 +662,8 @@ func (t LocaleLanguageType) Equal(lhs *LocaleLanguage, rhs *LocaleLanguage) (boo
 }
 
 // LocaleLanguageEqual calls Swift Locale.Language.==(a:b:).
+//
+// Prefer [LocaleLanguage.Equal] when comparing an existing value.
 func LocaleLanguageEqual(lhs *LocaleLanguage, rhs *LocaleLanguage) (bool, error) {
 	return Default().LocaleLanguage().Equal(lhs, rhs)
 }
@@ -848,7 +833,7 @@ var planLocaleLanguageHasCommonParent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — A language to compare parentage with.
+//   - language: A language to compare parentage with.
 //
 // # Return value
 //
@@ -883,7 +868,7 @@ var planLocaleLanguageIsEquivalent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - language — A language to compare equivalence with.
+//   - language: A language to compare equivalence with.
 //
 // # Return value
 //
@@ -916,7 +901,7 @@ var planLocaleLanguageTypeNewIdentifier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A Unicode language identifier, like en-US, es-419, or zh-Hant-TW.
+//   - identifier: A Unicode language identifier, like en-US, es-419, or zh-Hant-TW.
 //
 // Introduced in macOS 13.0.
 //
@@ -951,7 +936,6 @@ func (t LocaleLanguageType) swiftgenCallNewIdentifier(identifier string) (*Local
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -967,7 +951,7 @@ func (t LocaleLanguageType) swiftgenCallNewIdentifier(identifier string) (*Local
 //
 // # Swift parameters
 //
-// - identifier — A Unicode language identifier, like en-US, es-419, or zh-Hant-TW.
+//   - identifier: A Unicode language identifier, like en-US, es-419, or zh-Hant-TW.
 //
 // Introduced in macOS 13.0.
 //

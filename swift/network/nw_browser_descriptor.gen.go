@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserDescriptorType provides static members and constructors for Swift Network.NWBrowser.Descriptor.
+// NWBrowserDescriptorType exposes static Swift Network.NWBrowser.Descriptor members on a specific [Library].
 type NWBrowserDescriptorType struct {
 	lib *Library
 }
@@ -43,12 +43,12 @@ func (t NWBrowserDescriptorType) AdoptSwiftValue(owned *swiftgo.Value) (*NWBrows
 //
 // # Descriptor Types
 //
-// - NWBrowser.Descriptor.bonjour(type:domain:)
-// - NWBrowser.Descriptor.bonjourWithTXTRecord(type:domain:)
+//   - NWBrowser.Descriptor.bonjour(type:domain:)
+//   - NWBrowser.Descriptor.bonjourWithTXTRecord(type:domain:)
 //
 // # Enumeration Cases
 //
-// - NWBrowser.Descriptor.applicationService(name:)
+//   - NWBrowser.Descriptor.applicationService(name:)
 //
 // Introduced in macOS 10.15.
 //

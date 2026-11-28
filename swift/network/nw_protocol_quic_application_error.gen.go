@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWProtocolQUICApplicationErrorType provides static members and constructors for Swift Network.NWProtocolQUIC.ApplicationError.
+// NWProtocolQUICApplicationErrorType exposes static Swift Network.NWProtocolQUIC.ApplicationError members on a specific [Library].
 type NWProtocolQUICApplicationErrorType struct {
 	lib *Library
 }
@@ -47,12 +47,12 @@ func (t NWProtocolQUICApplicationErrorType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Configuring Application Errors
 //
-// - init(code:reason:)
+//   - init(code:reason:)
 //
 // # Inspecting Application Errors
 //
-// - code
-// - reason
+//   - code
+//   - reason
 //
 // Introduced in macOS 12.0.
 //
@@ -177,8 +177,8 @@ var planNWProtocolQUICApplicationErrorTypeNewCodeReason = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - code — The error code.
-// - reason — A string that describes the error.
+//   - code: The error code.
+//   - reason: A string that describes the error.
 //
 // Introduced in macOS 12.0.
 //
@@ -217,7 +217,6 @@ func (t NWProtocolQUICApplicationErrorType) swiftgenCallNewCodeReason(code uint6
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -233,8 +232,8 @@ func (t NWProtocolQUICApplicationErrorType) swiftgenCallNewCodeReason(code uint6
 //
 // # Swift parameters
 //
-// - code — The error code.
-// - reason — A string that describes the error.
+//   - code: The error code.
+//   - reason: A string that describes the error.
 //
 // Introduced in macOS 12.0.
 //
@@ -243,21 +242,14 @@ func NewNWProtocolQUICApplicationErrorCodeReason(code uint64, reason *string) *N
 	return Default().NWProtocolQUICApplicationError().NewCodeReason(code, reason)
 }
 
-// NWProtocolQUIC.ApplicationError.init(code:reason:) with defaults
-var planNWProtocolQUICApplicationErrorTypeNewCode = swiftcall.Plan{
-	Symbol: "$s7Network14NWProtocolQUICC16ApplicationErrorV4code6reasonAEs6UInt64V_SSSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewCode calls Swift NWProtocolQUIC.ApplicationError.init(code:reason:) with defaults.
 //
 // Initializes a QUIC application error with an error code and an optional reason.
 //
 // # Swift parameters
 //
-// - code — The error code.
-// - reason — A string that describes the error.
+//   - code: The error code.
+//   - reason: A string that describes the error.
 //
 // Introduced in macOS 12.0.
 //
@@ -270,7 +262,7 @@ func (t NWProtocolQUICApplicationErrorType) NewCode(code uint64) *NWProtocolQUIC
 
 func (t NWProtocolQUICApplicationErrorType) swiftgenCallNewCode(code uint64) (*NWProtocolQUICApplicationError, error) {
 	var _swiftDefault1 *string = nil
-	bp, err := t.lib.bind(planNWProtocolQUICApplicationErrorTypeNewCode)
+	bp, err := t.lib.bind(planNWProtocolQUICApplicationErrorTypeNewCodeReason)
 	if err != nil {
 		return nil, err
 	}
@@ -297,7 +289,6 @@ func (t NWProtocolQUICApplicationErrorType) swiftgenCallNewCode(code uint64) (*N
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -313,8 +304,8 @@ func (t NWProtocolQUICApplicationErrorType) swiftgenCallNewCode(code uint64) (*N
 //
 // # Swift parameters
 //
-// - code — The error code.
-// - reason — A string that describes the error.
+//   - code: The error code.
+//   - reason: A string that describes the error.
 //
 // Introduced in macOS 12.0.
 //

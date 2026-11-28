@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolWeekType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Week.
+// DateFormatStyleSymbolWeekType exposes static Swift Foundation.Date.FormatStyle.Symbol.Week members on a specific [Library].
 type DateFormatStyleSymbolWeekType struct {
 	lib *Library
 }
@@ -56,17 +56,17 @@ func (t DateFormatStyleSymbolWeekType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Modifying a Week
 //
-// - defaultDigits
-// - twoDigits
-// - weekOfMonth
+//   - defaultDigits
+//   - twoDigits
+//   - weekOfMonth
 //
 // # Comparing Weeks
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -152,6 +152,8 @@ func (t DateFormatStyleSymbolWeekType) Equal(lhs *DateFormatStyleSymbolWeek, rhs
 }
 
 // DateFormatStyleSymbolWeekEqual calls Swift Date.FormatStyle.Symbol.Week.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolWeek.Equal] when comparing an existing value.
 func DateFormatStyleSymbolWeekEqual(lhs *DateFormatStyleSymbolWeek, rhs *DateFormatStyleSymbolWeek) (bool, error) {
 	return Default().DateFormatStyleSymbolWeek().Equal(lhs, rhs)
 }

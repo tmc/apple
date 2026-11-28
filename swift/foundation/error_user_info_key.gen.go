@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// ErrorUserInfoKeyType provides static members and constructors for Swift Foundation.ErrorUserInfoKey.
+// ErrorUserInfoKeyType exposes static Swift Foundation.ErrorUserInfoKey members on a specific [Library].
 type ErrorUserInfoKeyType struct {
 	lib *Library
 }
@@ -45,16 +45,16 @@ func (t ErrorUserInfoKeyType) AdoptSwiftValue(owned *swiftgo.Value) (*ErrorUserI
 //
 // # Type Properties
 //
-// - NSURLErrorKey
-// - filePathErrorKey
-// - helpAnchorErrorKey
-// - localizedDescriptionKey
-// - localizedFailureReasonErrorKey
-// - localizedRecoveryOptionsErrorKey
-// - localizedRecoverySuggestionErrorKey
-// - recoveryAttempterErrorKey
-// - stringEncodingErrorKey
-// - underlyingErrorKey
+//   - NSURLErrorKey
+//   - filePathErrorKey
+//   - helpAnchorErrorKey
+//   - localizedDescriptionKey
+//   - localizedFailureReasonErrorKey
+//   - localizedRecoveryOptionsErrorKey
+//   - localizedRecoverySuggestionErrorKey
+//   - recoveryAttempterErrorKey
+//   - stringEncodingErrorKey
+//   - underlyingErrorKey
 //
 // Introduced in macOS 10.10.
 //
@@ -135,7 +135,6 @@ func (t ErrorUserInfoKeyType) swiftgenCallNewRawValue(rawValue string) (*ErrorUs
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -178,7 +177,6 @@ func (v *ErrorUserInfoKey) SetRawValue(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {

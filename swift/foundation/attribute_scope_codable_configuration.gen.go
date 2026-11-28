@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopeCodableConfigurationType provides static members and constructors for Swift Foundation.AttributeScopeCodableConfiguration.
+// AttributeScopeCodableConfigurationType exposes static Swift Foundation.AttributeScopeCodableConfiguration members on a specific [Library].
 type AttributeScopeCodableConfigurationType struct {
 	lib *Library
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UnsafeRawPointerType provides static members and constructors for Swift Swift.UnsafeRawPointer.
+// UnsafeRawPointerType exposes static Swift Swift.UnsafeRawPointer members on a specific [Library].
 type UnsafeRawPointerType struct {
 	lib *Library
 }

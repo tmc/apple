@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileHandleConnectionAcceptedMessageType provides static members and constructors for Swift Foundation.FileHandle.ConnectionAcceptedMessage.
+// FileHandleConnectionAcceptedMessageType exposes static Swift Foundation.FileHandle.ConnectionAcceptedMessage members on a specific [Library].
 type FileHandleConnectionAcceptedMessageType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t FileHandleConnectionAcceptedMessageType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Initializers
 //
-// - init(fileHandleItem:)
+//   - init(fileHandleItem:)
 //
 // # Instance Properties
 //
-// - fileHandleItem
+//   - fileHandleItem
 //
 // Introduced in macOS 26.0.
 //

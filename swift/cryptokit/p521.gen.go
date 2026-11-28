@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P521Type provides static members and constructors for Swift CryptoKit.P521.
+// P521Type exposes static Swift CryptoKit.P521 members on a specific [Library].
 type P521Type struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t P521Type) AdoptSwiftValue(owned *swiftgo.Value) (*P521, error) {
 //
 // # Performing operations
 //
-// - P521.KeyAgreement
-// - P521.Signing
+//   - P521.KeyAgreement
+//   - P521.Signing
 //
 // Introduced in macOS 10.15.
 //

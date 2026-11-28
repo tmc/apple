@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleConfigurationGroupingType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Configuration.Grouping.
+// DecimalFormatStyleConfigurationGroupingType exposes static Swift Foundation.Decimal.FormatStyle.Configuration.Grouping members on a specific [Library].
 type DecimalFormatStyleConfigurationGroupingType struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t DecimalFormatStyleConfigurationGroupingType) AdoptSwiftValue(owned *swif
 //
 // # Grouping configurations
 //
-// - automatic
-// - never
+//   - automatic
+//   - never
 //
 // Introduced in macOS 12.0.
 //

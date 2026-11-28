@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolTimeZoneType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.TimeZone.
+// DateFormatStyleSymbolTimeZoneType exposes static Swift Foundation.Date.FormatStyle.Symbol.TimeZone members on a specific [Library].
 type DateFormatStyleSymbolTimeZoneType struct {
 	lib *Library
 }
@@ -56,25 +56,25 @@ func (t DateFormatStyleSymbolTimeZoneType) AdoptSwiftValue(owned *swiftgo.Value)
 //
 // # Modifying a Time Zone
 //
-// - specificName(_:)
-// - genericName(_:)
-// - iso8601(_:)
-// - localizedGMT(_:)
-// - identifier(_:)
-// - exemplarLocation
-// - genericLocation
+//   - specificName(_:)
+//   - genericName(_:)
+//   - iso8601(_:)
+//   - localizedGMT(_:)
+//   - identifier(_:)
+//   - exemplarLocation
+//   - genericLocation
 //
 // # Comparing Time Zones
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Enumerations
 //
-// - Date.FormatStyle.Symbol.TimeZone.Width
+//   - Date.FormatStyle.Symbol.TimeZone.Width
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -160,6 +160,8 @@ func (t DateFormatStyleSymbolTimeZoneType) Equal(lhs *DateFormatStyleSymbolTimeZ
 }
 
 // DateFormatStyleSymbolTimeZoneEqual calls Swift Date.FormatStyle.Symbol.TimeZone.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolTimeZone.Equal] when comparing an existing value.
 func DateFormatStyleSymbolTimeZoneEqual(lhs *DateFormatStyleSymbolTimeZone, rhs *DateFormatStyleSymbolTimeZone) (bool, error) {
 	return Default().DateFormatStyleSymbolTimeZone().Equal(lhs, rhs)
 }
@@ -248,7 +250,7 @@ var planDateFormatStyleSymbolTimeZoneTypeSpecificName = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -301,7 +303,7 @@ func (t DateFormatStyleSymbolTimeZoneType) SpecificName(width DateFormatStyleSym
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -329,7 +331,7 @@ var planDateFormatStyleSymbolTimeZoneTypeGenericName = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -382,7 +384,7 @@ func (t DateFormatStyleSymbolTimeZoneType) GenericName(width DateFormatStyleSymb
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -410,7 +412,7 @@ var planDateFormatStyleSymbolTimeZoneTypeIso8601 = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -463,7 +465,7 @@ func (t DateFormatStyleSymbolTimeZoneType) Iso8601(width DateFormatStyleSymbolTi
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -491,7 +493,7 @@ var planDateFormatStyleSymbolTimeZoneTypeLocalizedGMT = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -544,7 +546,7 @@ func (t DateFormatStyleSymbolTimeZoneType) LocalizedGMT(width DateFormatStyleSym
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -572,7 +574,7 @@ var planDateFormatStyleSymbolTimeZoneTypeIdentifier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //
@@ -625,7 +627,7 @@ func (t DateFormatStyleSymbolTimeZoneType) Identifier(width DateFormatStyleSymbo
 //
 // # Swift parameters
 //
-// - width — Specifies the width of the string result.
+//   - width: Specifies the width of the string result.
 //
 // # Return value
 //

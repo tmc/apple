@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PropertyListEncoderType provides static members and constructors for Swift Foundation.PropertyListEncoder.
+// PropertyListEncoderType exposes static Swift Foundation.PropertyListEncoder members on a specific [Library].
 type PropertyListEncoderType struct {
 	lib *Library
 }
@@ -47,15 +47,15 @@ func (t PropertyListEncoderType) AdoptSwiftValue(owned *swiftgo.Value) (*Propert
 //
 // # Encoding
 //
-// - init()
-// - encode(_:)
-// - encode(_:configuration:)
-// - encode(_:configuration:)
+//   - init()
+//   - encode(_:)
+//   - encode(_:configuration:)
+//   - encode(_:configuration:)
 //
 // # Customizing Encoding
 //
-// - outputFormat
-// - userInfo
+//   - outputFormat
+//   - userInfo
 //
 // Introduced in macOS 10.10.
 //

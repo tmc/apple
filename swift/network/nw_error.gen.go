@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWErrorType provides static members and constructors for Swift Network.NWError.
+// NWErrorType exposes static Swift Network.NWError members on a specific [Library].
 type NWErrorType struct {
 	lib *Library
 }
@@ -48,17 +48,17 @@ func (t NWErrorType) AdoptSwiftValue(owned *swiftgo.Value) (*NWError, error) {
 //
 // # Checking Error Types
 //
-// - NWError.posix(_:)
-// - NWError.dns(_:)
-// - NWError.tls(_:)
+//   - NWError.posix(_:)
+//   - NWError.dns(_:)
+//   - NWError.tls(_:)
 //
 // # Enumeration Cases
 //
-// - NWError.wifiAware(_:)
+//   - NWError.wifiAware(_:)
 //
 // # Instance Properties
 //
-// - wifiAware
+//   - wifiAware
 //
 // Introduced in macOS 10.14.
 //
@@ -532,6 +532,8 @@ func (t NWErrorType) Equal(lhs *NWError, rhs *NWError) (bool, error) {
 }
 
 // NWErrorEqual calls Swift NWError.==(a:b:).
+//
+// Prefer [NWError.Equal] when comparing an existing value.
 func NWErrorEqual(lhs *NWError, rhs *NWError) (bool, error) {
 	return Default().NWError().Equal(lhs, rhs)
 }

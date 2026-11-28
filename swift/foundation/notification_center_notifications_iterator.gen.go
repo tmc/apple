@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationCenterNotificationsIteratorType provides static members and constructors for Swift Foundation.NotificationCenter.Notifications.Iterator.
+// NotificationCenterNotificationsIteratorType exposes static Swift Foundation.NotificationCenter.Notifications.Iterator members on a specific [Library].
 type NotificationCenterNotificationsIteratorType struct {
 	lib *Library
 }

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PersonNameComponentsFormatStyleStyleType provides static members and constructors for Swift Foundation.PersonNameComponents.FormatStyle.Style.
+// PersonNameComponentsFormatStyleStyleType exposes static Swift Foundation.PersonNameComponents.FormatStyle.Style members on a specific [Library].
 type PersonNameComponentsFormatStyleStyleType struct {
 	lib *Library
 }
@@ -48,10 +48,10 @@ func (t PersonNameComponentsFormatStyleStyleType) AdoptSwiftValue(owned *swiftgo
 //
 // # Enumeration Cases
 //
-// - PersonNameComponents.FormatStyle.Style.abbreviated
-// - PersonNameComponents.FormatStyle.Style.long
-// - PersonNameComponents.FormatStyle.Style.medium
-// - PersonNameComponents.FormatStyle.Style.short
+//   - PersonNameComponents.FormatStyle.Style.abbreviated
+//   - PersonNameComponents.FormatStyle.Style.long
+//   - PersonNameComponents.FormatStyle.Style.medium
+//   - PersonNameComponents.FormatStyle.Style.short
 //
 // Introduced in macOS 12.0.
 //

@@ -30,18 +30,18 @@ type SwiftValue interface {
 //
 // # Delcaring Key Properties
 //
-// - name
-// - Value
+//   - name
+//   - Value
 //
 // # Describing the Key
 //
-// - description
+//   - description
 //
 // # Type Properties
 //
-// - inheritedByAddedText
-// - invalidationConditions
-// - runBoundaries
+//   - inheritedByAddedText
+//   - invalidationConditions
+//   - runBoundaries
 //
 // Introduced in macOS 12.0.
 //
@@ -62,11 +62,11 @@ func (l *Library) AttributedStringKeyProtocol() (swiftruntime.Protocol, error) {
 //
 // # Decoding
 //
-// - init(from:configuration:)
+//   - init(from:configuration:)
 //
 // # Supporting Types
 //
-// - DecodingConfiguration
+//   - DecodingConfiguration
 //
 // Introduced in macOS 12.0.
 //
@@ -87,11 +87,11 @@ func (l *Library) DecodableWithConfigurationProtocol() (swiftruntime.Protocol, e
 //
 // # Encoding
 //
-// - encode(to:configuration:)
+//   - encode(to:configuration:)
 //
 // # Supporting Types
 //
-// - EncodingConfiguration
+//   - EncodingConfiguration
 //
 // Introduced in macOS 12.0.
 //
@@ -112,11 +112,11 @@ func (l *Library) EncodableWithConfigurationProtocol() (swiftruntime.Protocol, e
 //
 // # Accessing the Configuration
 //
-// - decodingConfiguration
+//   - decodingConfiguration
 //
 // # Supporting Types
 //
-// - DecodingConfiguration
+//   - DecodingConfiguration
 //
 // Introduced in macOS 12.0.
 //
@@ -137,11 +137,11 @@ func (l *Library) DecodingConfigurationProvidingProtocol() (swiftruntime.Protoco
 //
 // # Accessing the Configuration
 //
-// - encodingConfiguration
+//   - encodingConfiguration
 //
 // # Supporting Types
 //
-// - EncodingConfiguration
+//   - EncodingConfiguration
 //
 // Introduced in macOS 12.0.
 //
@@ -175,9 +175,9 @@ func (l *Library) ComparableProtocol() (swiftruntime.Protocol, error) {
 //
 // There are two basic approaches to using a FormatStyle:
 //
-// - Create an instance of a type that conforms to FormatStyle and apply it to one or more instances of the input type, by calling the style’s format(_:) method. Use this when you want to customize a style once and apply it repeatedly to many instances.
+//   - Create an instance of a type that conforms to FormatStyle and apply it to one or more instances of the input type, by calling the style’s format(_:) method. Use this when you want to customize a style once and apply it repeatedly to many instances.
 //
-// - Pass an instance of a type that conforms to FormatStyle to the data type’s formatted(_:) method, which takes the style as a parameter. Use this for one-off formatting scenarios, or when you want to apply different format styles to the same data value. For the simplest cases, most types that support formatting also have a no-argument formatted() method that applies a locale-appropriate default format style.
+//   - Pass an instance of a type that conforms to FormatStyle to the data type’s formatted(_:) method, which takes the style as a parameter. Use this for one-off formatting scenarios, or when you want to apply different format styles to the same data value. For the simplest cases, most types that support formatting also have a no-argument formatted() method that applies a locale-appropriate default format style.
 //
 // Foundation provides format styles for integers (IntegerFormatStyle), floating-point numbers (FloatingPointFormatStyle), decimals (Decimal.FormatStyle), measurements (Measurement.FormatStyle), arrays (ListFormatStyle), and more. The “Conforming types” section below shows all the format styles available from Foundation and any system frameworks that implement the FormatStyle protocol. The numeric format styles also provide supporting format styles to format currency and percent values, like IntegerFormatStyle.Currency and Decimal.FormatStyle.Percent.
 //
@@ -197,143 +197,143 @@ func (l *Library) ComparableProtocol() (swiftruntime.Protocol, error) {
 //
 // You can use a ParseStrategy one of two ways:
 //
-// - Initialize the data type by calling an initializer of that type that takes a formatted instance and a parse strategy as parameters. For example, you can create a Decimal from a formatted string with the initializer init(_:format:lenient:).
+//   - Initialize the data type by calling an initializer of that type that takes a formatted instance and a parse strategy as parameters. For example, you can create a Decimal from a formatted string with the initializer init(_:format:lenient:).
 //
-// - Create a parse strategy and call its parse(_:) method on one or more formatted instances.
+//   - Create a parse strategy and call its parse(_:) method on one or more formatted instances.
 //
 // # Performing formatting
 //
-// - format(_:)
+//   - format(_:)
 //
 // # Setting style Locale
 //
-// - locale(_:)
+//   - locale(_:)
 //
 // # Applying numeric styles for integers
 //
-// - number
-// - number
-// - number
-// - number
-// - number
-// - number
-// - number
-// - number
-// - number
-// - number
-// - IntegerFormatStyle
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - number
+//   - IntegerFormatStyle
 //
 // # Applying numeric styles for floating-point values
 //
-// - number
-// - number
-// - number
-// - FloatingPointFormatStyle
+//   - number
+//   - number
+//   - number
+//   - FloatingPointFormatStyle
 //
 // # Applying numeric styles for decimals
 //
-// - number
-// - Decimal.FormatStyle
+//   - number
+//   - Decimal.FormatStyle
 //
 // # Applying percentage styles for integers
 //
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - percent
-// - IntegerFormatStyle.Percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - percent
+//   - IntegerFormatStyle.Percent
 //
 // # Applying percentage styles for floating-point values
 //
-// - percent
-// - percent
-// - percent
-// - FloatingPointFormatStyle.Percent
+//   - percent
+//   - percent
+//   - percent
+//   - FloatingPointFormatStyle.Percent
 //
 // # Applying percentage styles for decimals
 //
-// - percent
-// - Decimal.FormatStyle.Percent
+//   - percent
+//   - Decimal.FormatStyle.Percent
 //
 // # Applying date and time styles
 //
-// - dateTime
-// - Date.FormatStyle
-// - Date.ISO8601FormatStyle
-// - verbatim(_:locale:timeZone:calendar:)
-// - Date.VerbatimFormatStyle
-// - interval
-// - Date.IntervalFormatStyle
-// - relative(presentation:unitsStyle:)
-// - Date.RelativeFormatStyle
-// - components(style:fields:)
-// - Date.ComponentsFormatStyle
+//   - dateTime
+//   - Date.FormatStyle
+//   - Date.ISO8601FormatStyle
+//   - verbatim(_:locale:timeZone:calendar:)
+//   - Date.VerbatimFormatStyle
+//   - interval
+//   - Date.IntervalFormatStyle
+//   - relative(presentation:unitsStyle:)
+//   - Date.RelativeFormatStyle
+//   - components(style:fields:)
+//   - Date.ComponentsFormatStyle
 //
 // # Applying duration styles
 //
-// - timeDuration
-// - Date.ComponentsFormatStyle
-// - time(pattern:)
-// - units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)
-// - units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)
+//   - timeDuration
+//   - Date.ComponentsFormatStyle
+//   - time(pattern:)
+//   - units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)
+//   - units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)
 //
 // # Applying currency styles
 //
-// - currency(code:)
-// - currency(code:)
-// - currency(code:)
+//   - currency(code:)
+//   - currency(code:)
+//   - currency(code:)
 //
 // # Applying measurement styles
 //
-// - measurement(width:usage:numberFormatStyle:)
-// - measurement(width:usage:hidesScaleName:numberFormatStyle:)
+//   - measurement(width:usage:numberFormatStyle:)
+//   - measurement(width:usage:hidesScaleName:numberFormatStyle:)
 //
 // # Applying person name styles
 //
-// - name(style:)
+//   - name(style:)
 //
 // # Applying list styles
 //
-// - list(memberStyle:type:width:)
-// - list(type:width:)
+//   - list(memberStyle:type:width:)
+//   - list(type:width:)
 //
 // # Applying byte-count styles
 //
-// - byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)
-// - ByteCountFormatStyle
-// - byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)
-// - Measurement.FormatStyle.ByteCount
+//   - byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)
+//   - ByteCountFormatStyle
+//   - byteCount(style:allowedUnits:spellsOutZero:includesActualByteCount:)
+//   - Measurement.FormatStyle.ByteCount
 //
 // # Applying URL styles
 //
-// - url
-// - URL.FormatStyle
+//   - url
+//   - URL.FormatStyle
 //
 // # Declaring input and output types
 //
-// - FormatInput
-// - FormatOutput
+//   - FormatInput
+//   - FormatOutput
 //
 // # Type Properties
 //
-// - http
-// - http
-// - iso8601
-// - iso8601
+//   - http
+//   - http
+//   - iso8601
+//   - iso8601
 //
 // # Type Methods
 //
-// - offset(to:allowedFields:maxFieldCount:sign:)
-// - reference(to:allowedFields:maxFieldCount:thresholdField:)
-// - stopwatch(startingAt:showsHours:maxFieldCount:maxPrecision:)
-// - timer(countingDownIn:showsHours:maxFieldCount:maxPrecision:)
-// - timer(countingUpIn:showsHours:maxFieldCount:maxPrecision:)
+//   - offset(to:allowedFields:maxFieldCount:sign:)
+//   - reference(to:allowedFields:maxFieldCount:thresholdField:)
+//   - stopwatch(startingAt:showsHours:maxFieldCount:maxPrecision:)
+//   - timer(countingDownIn:showsHours:maxFieldCount:maxPrecision:)
+//   - timer(countingUpIn:showsHours:maxFieldCount:maxPrecision:)
 //
 // Introduced in macOS 12.0.
 //
@@ -370,6 +370,17 @@ func (l *Library) BinaryIntegerProtocol() (swiftruntime.Protocol, error) {
 	return l.Protocol("$sSzMp")
 }
 
+// Sequence is the Go constraint interface for Swift Swift.Sequence conformers.
+type Sequence interface {
+	SwiftValue() *swiftgo.Value
+	SwiftType() (swiftruntime.Type, error)
+}
+
+// SequenceProtocol returns the Swift protocol descriptor for Swift.Sequence.
+func (l *Library) SequenceProtocol() (swiftruntime.Protocol, error) {
+	return l.Protocol("$sSTMp")
+}
+
 // Error is the Go constraint interface for Swift Swift.Error conformers.
 type Error interface {
 	SwiftValue() *swiftgo.Value
@@ -389,8 +400,8 @@ func (l *Library) ErrorProtocol() (swiftruntime.Protocol, error) {
 //
 // # Evaluating a predicate expression
 //
-// - Output
-// - evaluate(_:)
+//   - Output
+//   - evaluate(_:)
 //
 // Introduced in macOS 14.0.
 //
@@ -415,12 +426,12 @@ func (l *Library) PredicateExpressionProtocol() (swiftruntime.Protocol, error) {
 //
 // # Supporting Coding Configurations
 //
-// - encodingConfiguration
-// - decodingConfiguration
+//   - encodingConfiguration
+//   - decodingConfiguration
 //
 // # Type Properties
 //
-// - attributeKeys
+//   - attributeKeys
 //
 // Introduced in macOS 12.0.
 //
@@ -463,8 +474,8 @@ func (l *Library) KeyValueCodingAndObservingProtocol() (swiftruntime.Protocol, e
 //
 // # Type Methods
 //
-// - automaticallyNotifiesObservers(for:)
-// - keyPathsAffectingValue(for:)
+//   - automaticallyNotifiesObservers(for:)
+//   - keyPathsAffectingValue(for:)
 //
 // Introduced in macOS 10.10.
 //
@@ -487,7 +498,7 @@ func (l *Library) NSKeyValueObservingCustomizationProtocol() (swiftruntime.Proto
 //
 // # Encoding Values
 //
-// - encode(_:to:)
+//   - encode(_:to:)
 //
 // Introduced in macOS 12.0.
 //
@@ -510,7 +521,7 @@ func (l *Library) EncodableAttributedStringKeyProtocol() (swiftruntime.Protocol,
 //
 // # Decoding Values
 //
-// - decode(from:)
+//   - decode(from:)
 //
 // Introduced in macOS 12.0.
 //
@@ -539,11 +550,11 @@ func (l *Library) DecodableAttributedStringKeyProtocol() (swiftruntime.Protocol,
 //
 // # Decoding Values
 //
-// - decodeMarkdown(from:)
+//   - decodeMarkdown(from:)
 //
 // # Accessing the Markdown Name
 //
-// - markdownName
+//   - markdownName
 //
 // Introduced in macOS 12.0.
 //
@@ -564,9 +575,9 @@ func (l *Library) MarkdownDecodableAttributedStringKeyProtocol() (swiftruntime.P
 //
 // # Mutating the String’s Attributes
 //
-// - setAttributes(_:)
-// - mergeAttributes(_:mergePolicy:)
-// - replaceAttributes(_:with:)
+//   - setAttributes(_:)
+//   - mergeAttributes(_:mergePolicy:)
+//   - replaceAttributes(_:with:)
 //
 // Introduced in macOS 12.0.
 //
@@ -589,61 +600,61 @@ func (l *Library) AttributedStringAttributeMutationProtocol() (swiftruntime.Prot
 //
 // # Applying Attributes
 //
-// - settingAttributes(_:)
-// - mergingAttributes(_:mergePolicy:)
-// - AttributedString.AttributeMergePolicy
-// - replacingAttributes(_:with:)
+//   - settingAttributes(_:)
+//   - mergingAttributes(_:mergePolicy:)
+//   - AttributedString.AttributeMergePolicy
+//   - replacingAttributes(_:with:)
 //
 // # Searching for a Substring
 //
-// - range(of:options:locale:)
+//   - range(of:options:locale:)
 //
 // # Accessing a Range
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // # Accessing Indices
 //
-// - startIndex
-// - endIndex
-// - index(_:offsetByCharacters:)
-// - index(_:offsetByRuns:)
-// - index(_:offsetByUnicodeScalars:)
-// - index(afterCharacter:)
-// - index(afterRun:)
-// - index(afterUnicodeScalar:)
-// - index(beforeCharacter:)
-// - index(beforeRun:)
-// - index(beforeUnicodeScalar:)
-// - AttributedString.Index
+//   - startIndex
+//   - endIndex
+//   - index(_:offsetByCharacters:)
+//   - index(_:offsetByRuns:)
+//   - index(_:offsetByUnicodeScalars:)
+//   - index(afterCharacter:)
+//   - index(afterRun:)
+//   - index(afterUnicodeScalar:)
+//   - index(beforeCharacter:)
+//   - index(beforeRun:)
+//   - index(beforeUnicodeScalar:)
+//   - AttributedString.Index
 //
 // # Accessing Views into the Attributed String
 //
-// - characters
-// - unicodeScalars
-// - runs
+//   - characters
+//   - unicodeScalars
+//   - runs
 //
 // # Accessing Whole-String Attributes
 //
-// - subscript(_:)
-// - subscript(dynamicMember:)
-// - AttributeDynamicLookup
-// - subscript(dynamicMember:)
-// - ScopedAttributeContainer
+//   - subscript(_:)
+//   - subscript(dynamicMember:)
+//   - AttributeDynamicLookup
+//   - subscript(dynamicMember:)
+//   - ScopedAttributeContainer
 //
 // # Comparing Attributed Strings or Substrings
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Instance Properties
 //
-// - utf16
-// - utf8
+//   - utf16
+//   - utf8
 //
 // # Default Implementations
 //
-// - CustomStringConvertible Implementations
-// - Hashable Implementations
+//   - CustomStringConvertible Implementations
+//   - Hashable Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -653,9 +664,16 @@ type AttributedStringProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// AttributedStringProtocolProtocol returns the Swift protocol descriptor for Foundation.AttributedStringProtocol.
-func (l *Library) AttributedStringProtocolProtocol() (swiftruntime.Protocol, error) {
+// AttributedStringProtocolDescriptor returns the Swift protocol descriptor for Foundation.AttributedStringProtocol.
+func (l *Library) AttributedStringProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation24AttributedStringProtocolMp")
+}
+
+// AttributedStringProtocolProtocol returns the Swift protocol descriptor for Foundation.AttributedStringProtocol.
+//
+// Deprecated: Use [Library.AttributedStringProtocolDescriptor].
+func (l *Library) AttributedStringProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.AttributedStringProtocolDescriptor()
 }
 
 // ObjectiveCConvertibleAttributedStringKey is the Go constraint interface for Swift Foundation.ObjectiveCConvertibleAttributedStringKey conformers.
@@ -668,12 +686,12 @@ func (l *Library) AttributedStringProtocolProtocol() (swiftruntime.Protocol, err
 //
 // # Accessing the Objective-C Type
 //
-// - ObjectiveCValue
+//   - ObjectiveCValue
 //
 // # Converting between Swift and Objective-C Types
 //
-// - objectiveCValue(for:)
-// - value(for:)
+//   - objectiveCValue(for:)
+//   - value(for:)
 //
 // Introduced in macOS 12.0.
 //
@@ -694,11 +712,11 @@ func (l *Library) ObjectiveCConvertibleAttributedStringKeyProtocol() (swiftrunti
 //
 // # Accessing Underlying Storage
 //
-// - withUnsafeBytes(_:)
+//   - withUnsafeBytes(_:)
 //
 // # Instance Methods
 //
-// - withBytes(_:)
+//   - withBytes(_:)
 //
 // Introduced in macOS 10.10.
 //
@@ -725,24 +743,24 @@ func (l *Library) ContiguousBytesProtocol() (swiftruntime.Protocol, error) {
 //
 // # Accessing Backing Storage
 //
-// - regions
-// - Regions
+//   - regions
+//   - Regions
 //
 // # Copying Underlying Bytes
 //
-// - copyBytes(to:)
-// - copyBytes(to:)
-// - copyBytes(to:count:)
-// - copyBytes(to:count:)
-// - copyBytes(to:from:)
-// - copyBytes(to:from:)
+//   - copyBytes(to:)
+//   - copyBytes(to:)
+//   - copyBytes(to:count:)
+//   - copyBytes(to:count:)
+//   - copyBytes(to:from:)
+//   - copyBytes(to:from:)
 //
 // # Searching Within Data
 //
-// - firstRange(of:)
-// - firstRange(of:in:)
-// - lastRange(of:)
-// - lastRange(of:in:)
+//   - firstRange(of:)
+//   - firstRange(of:in:)
+//   - lastRange(of:)
+//   - lastRange(of:in:)
 //
 // Introduced in macOS 10.10.
 //
@@ -758,9 +776,16 @@ type DataProtocolMarker struct{}
 
 func (DataProtocolMarker) swiftConformsToDataProtocol() {}
 
-// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
-func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+// DataProtocolDescriptor returns the Swift protocol descriptor for Foundation.DataProtocol.
+func (l *Library) DataProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation12DataProtocolMp")
+}
+
+// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
+//
+// Deprecated: Use [Library.DataProtocolDescriptor].
+func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.DataProtocolDescriptor()
 }
 
 // MutableDataProtocol is the Go constraint interface for Swift Foundation.MutableDataProtocol conformers.
@@ -769,7 +794,7 @@ func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
 //
 // # Resetting Backing Storage
 //
-// - resetBytes(in:)
+//   - resetBytes(in:)
 //
 // Introduced in macOS 10.10.
 //
@@ -779,9 +804,16 @@ type MutableDataProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// MutableDataProtocolProtocol returns the Swift protocol descriptor for Foundation.MutableDataProtocol.
-func (l *Library) MutableDataProtocolProtocol() (swiftruntime.Protocol, error) {
+// MutableDataProtocolDescriptor returns the Swift protocol descriptor for Foundation.MutableDataProtocol.
+func (l *Library) MutableDataProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation19MutableDataProtocolMp")
+}
+
+// MutableDataProtocolProtocol returns the Swift protocol descriptor for Foundation.MutableDataProtocol.
+//
+// Deprecated: Use [Library.MutableDataProtocolDescriptor].
+func (l *Library) MutableDataProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.MutableDataProtocolDescriptor()
 }
 
 // ErrorCodeProtocol is the Go constraint interface for Swift Foundation._ErrorCodeProtocol conformers.
@@ -790,9 +822,16 @@ type ErrorCodeProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// ErrorCodeProtocolProtocol returns the Swift protocol descriptor for Foundation._ErrorCodeProtocol.
-func (l *Library) ErrorCodeProtocolProtocol() (swiftruntime.Protocol, error) {
+// ErrorCodeProtocolDescriptor returns the Swift protocol descriptor for Foundation._ErrorCodeProtocol.
+func (l *Library) ErrorCodeProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation18_ErrorCodeProtocolMp")
+}
+
+// ErrorCodeProtocolProtocol returns the Swift protocol descriptor for Foundation._ErrorCodeProtocol.
+//
+// Deprecated: Use [Library.ErrorCodeProtocolDescriptor].
+func (l *Library) ErrorCodeProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.ErrorCodeProtocolDescriptor()
 }
 
 // LocalizedError is the Go constraint interface for Swift Foundation.LocalizedError conformers.
@@ -801,10 +840,10 @@ func (l *Library) ErrorCodeProtocolProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Properties
 //
-// - errorDescription
-// - failureReason
-// - helpAnchor
-// - recoverySuggestion
+//   - errorDescription
+//   - failureReason
+//   - helpAnchor
+//   - recoverySuggestion
 //
 // Introduced in macOS 10.10.
 //
@@ -825,12 +864,12 @@ func (l *Library) LocalizedErrorProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Properties
 //
-// - errorCode
-// - errorUserInfo
+//   - errorCode
+//   - errorUserInfo
 //
 // # Type Properties
 //
-// - errorDomain
+//   - errorDomain
 //
 // Introduced in macOS 10.10.
 //
@@ -863,20 +902,20 @@ func (l *Library) CustomNSErrorProtocol() (swiftruntime.Protocol, error) {
 //
 // The following schematic shows an overview of the guarantees given by the protocol:
 //
-// - the formatted output for everything in zB...zA (including bounds) is  to be equal to format(y)
+//   - the formatted output for everything in zB...zA (including bounds) is  to be equal to format(y)
 //
-// - the formatted output for xB and lower is  different from format(y)
+//   - the formatted output for xB and lower is  different from format(y)
 //
-// - the formatted output for xA and higher is  different from format(y)
+//   - the formatted output for xA and higher is  different from format(y)
 //
-// - the  formatted output between xB and zB, as well as zA and xA (excluding bounds) cannot be predicted
+//   - the  formatted output between xB and zB, as well as zA and xA (excluding bounds) cannot be predicted
 //
 // # Instance Methods
 //
-// - discreteInput(after:)
-// - discreteInput(before:)
-// - input(after:)
-// - input(before:)
+//   - discreteInput(after:)
+//   - discreteInput(before:)
+//   - input(after:)
+//   - input(before:)
 //
 // Introduced in macOS 15.0.
 //
@@ -897,24 +936,24 @@ func (l *Library) DiscreteFormatStyleProtocol() (swiftruntime.Protocol, error) {
 //
 // # Declaring Parse Strategy
 //
-// - parseStrategy
-// - Strategy
+//   - parseStrategy
+//   - Strategy
 //
 // # Type Properties
 //
-// - dateTime
-// - http
-// - http
-// - iso8601
-// - iso8601
-// - number
-// - percent
-// - url
+//   - dateTime
+//   - http
+//   - http
+//   - iso8601
+//   - iso8601
+//   - number
+//   - percent
+//   - url
 //
 // # Type Methods
 //
-// - currency(code:)
-// - name(style:)
+//   - currency(code:)
+//   - name(style:)
 //
 // Introduced in macOS 12.0.
 //
@@ -935,9 +974,9 @@ func (l *Library) ParseableFormatStyleProtocol() (swiftruntime.Protocol, error) 
 //
 // A ParseStrategy allows you to convert a formatted representation into a data type, using one of two approaches:
 //
-// - Initialize the data type by calling an initializer of that type that takes a formatted instance and a parse strategy as parameters. For example, you can create a Decimal from a formatted string with the initializer init(_:format:lenient:).
+//   - Initialize the data type by calling an initializer of that type that takes a formatted instance and a parse strategy as parameters. For example, you can create a Decimal from a formatted string with the initializer init(_:format:lenient:).
 //
-// - Create a parse strategy and call its parse(_:) method on one or more formatted instances.
+//   - Create a parse strategy and call its parse(_:) method on one or more formatted instances.
 //
 // ParseStrategy is closely related to FormatStyle, which provides the opposite conversion: from data type to formatted representation. To use a parse strategy, you create a FormatStyle to define the representation you expect, then access the style’s parseStrategy property to get a strategy instance.
 //
@@ -945,29 +984,29 @@ func (l *Library) ParseableFormatStyleProtocol() (swiftruntime.Protocol, error) 
 //
 // # Performing parsing
 //
-// - parse(_:)
+//   - parse(_:)
 //
 // # Commonly-used parsers
 //
-// - fixed(format:timeZone:locale:)
-// - url
-// - name
+//   - fixed(format:timeZone:locale:)
+//   - url
+//   - name
 //
 // # Commonly-used format styles
 //
-// - dateTime
+//   - dateTime
 //
 // # Supporting types
 //
-// - ParseInput
-// - ParseOutput
+//   - ParseInput
+//   - ParseOutput
 //
 // # Type Properties
 //
-// - http
-// - http
-// - iso8601
-// - iso8601
+//   - http
+//   - http
+//   - iso8601
+//   - iso8601
 //
 // Introduced in macOS 12.0.
 //
@@ -988,7 +1027,7 @@ func (l *Library) ParseStrategyProtocol() (swiftruntime.Protocol, error) {
 //
 // # Allowing key paths
 //
-// - predicateCodableKeyPaths
+//   - predicateCodableKeyPaths
 //
 // Introduced in macOS 14.0.
 //
@@ -1030,14 +1069,14 @@ func (l *Library) StandardPredicateExpressionProtocol() (swiftruntime.Protocol, 
 //
 // # Inspecting a Comparator
 //
-// - order
-// - localized
-// - localizedStandard
+//   - order
+//   - localized
+//   - localizedStandard
 //
 // # Using a Comparator
 //
-// - compare(_:_:)
-// - Compared
+//   - compare(_:_:)
+//   - Compared
 //
 // Introduced in macOS 12.0.
 //
@@ -1062,7 +1101,7 @@ func (l *Library) SortComparatorProtocol() (swiftruntime.Protocol, error) {
 //
 // # Supporting types
 //
-// - ReferenceType
+//   - ReferenceType
 //
 // Introduced in macOS 10.10.
 //
@@ -1083,12 +1122,12 @@ func (l *Library) ReferenceConvertibleProtocol() (swiftruntime.Protocol, error) 
 //
 // # Instance Properties
 //
-// - recoveryOptions
+//   - recoveryOptions
 //
 // # Instance Methods
 //
-// - attemptRecovery(optionIndex:)
-// - attemptRecovery(optionIndex:resultHandler:)
+//   - attemptRecovery(optionIndex:)
+//   - attemptRecovery(optionIndex:resultHandler:)
 //
 // Introduced in macOS 10.10.
 //
@@ -1155,7 +1194,7 @@ func (l *Library) FormatSpecifiableProtocol() (swiftruntime.Protocol, error) {
 //
 // # Describing a resource
 //
-// - localizedStringResource
+//   - localizedStringResource
 //
 // Introduced in macOS 13.0.
 //
@@ -1198,9 +1237,16 @@ type StringProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// StringProtocolProtocol returns the Swift protocol descriptor for Swift.StringProtocol.
-func (l *Library) StringProtocolProtocol() (swiftruntime.Protocol, error) {
+// StringProtocolDescriptor returns the Swift protocol descriptor for Swift.StringProtocol.
+func (l *Library) StringProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$sSyMp")
+}
+
+// StringProtocolProtocol returns the Swift protocol descriptor for Swift.StringProtocol.
+//
+// Deprecated: Use [Library.StringProtocolDescriptor].
+func (l *Library) StringProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.StringProtocolDescriptor()
 }
 
 // RegexComponent is the Go constraint interface for Swift RegexComponent conformers.

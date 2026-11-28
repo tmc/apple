@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.
+// NumberFormatStyleConfigurationType exposes static Swift Foundation.NumberFormatStyleConfiguration members on a specific [Library].
 type NumberFormatStyleConfigurationType struct {
 	lib *Library
 }
@@ -45,12 +45,12 @@ func (t NumberFormatStyleConfigurationType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Specifying Configuration
 //
-// - NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy
-// - NumberFormatStyleConfiguration.Grouping
-// - NumberFormatStyleConfiguration.Precision
-// - NumberFormatStyleConfiguration.RoundingRule
-// - NumberFormatStyleConfiguration.SignDisplayStrategy
-// - NumberFormatStyleConfiguration.Notation
+//   - NumberFormatStyleConfiguration.DecimalSeparatorDisplayStrategy
+//   - NumberFormatStyleConfiguration.Grouping
+//   - NumberFormatStyleConfiguration.Precision
+//   - NumberFormatStyleConfiguration.RoundingRule
+//   - NumberFormatStyleConfiguration.SignDisplayStrategy
+//   - NumberFormatStyleConfiguration.Notation
 //
 // Introduced in macOS 12.0.
 //

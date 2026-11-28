@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// Curve25519Type provides static members and constructors for Swift CryptoKit.Curve25519.
+// Curve25519Type exposes static Swift CryptoKit.Curve25519 members on a specific [Library].
 type Curve25519Type struct {
 	lib *Library
 }

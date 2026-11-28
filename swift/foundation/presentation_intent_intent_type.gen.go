@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PresentationIntentIntentTypeType provides static members and constructors for Swift Foundation.PresentationIntent.IntentType.
+// PresentationIntentIntentTypeType exposes static Swift Foundation.PresentationIntent.IntentType members on a specific [Library].
 type PresentationIntentIntentTypeType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t PresentationIntentIntentTypeType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Instance Properties
 //
-// - identity
-// - kind
+//   - identity
+//   - kind
 //
 // Introduced in macOS 12.0.
 //
@@ -223,6 +223,8 @@ func (t PresentationIntentIntentTypeType) Equal(lhs *PresentationIntentIntentTyp
 }
 
 // PresentationIntentIntentTypeEqual calls Swift PresentationIntent.IntentType.==(a:b:).
+//
+// Prefer [PresentationIntentIntentType.Equal] when comparing an existing value.
 func PresentationIntentIntentTypeEqual(lhs *PresentationIntentIntentType, rhs *PresentationIntentIntentType) (bool, error) {
 	return Default().PresentationIntentIntentType().Equal(lhs, rhs)
 }

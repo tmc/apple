@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLFormatStyleType provides static members and constructors for Swift Foundation.URL.FormatStyle.
+// URLFormatStyleType exposes static Swift Foundation.URL.FormatStyle members on a specific [Library].
 type URLFormatStyleType struct {
 	lib *Library
 }
@@ -62,30 +62,30 @@ func (t URLFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*URLFormatSty
 //
 // # Creating a URL format style
 //
-// - init(scheme:user:password:host:port:path:query:fragment:)
-// - URL.FormatStyle.ComponentDisplayOption
-// - URL.FormatStyle.HostDisplayOption
+//   - init(scheme:user:password:host:port:path:query:fragment:)
+//   - URL.FormatStyle.ComponentDisplayOption
+//   - URL.FormatStyle.HostDisplayOption
 //
 // # Customizing style behavior
 //
-// - scheme(_:)
-// - user(_:)
-// - password(_:)
-// - host(_:)
-// - URL.FormatStyle.HostDisplayOption
-// - port(_:)
-// - path(_:)
-// - query(_:)
-// - fragment(_:)
-// - URL.FormatStyle.ComponentDisplayOption
+//   - scheme(_:)
+//   - user(_:)
+//   - password(_:)
+//   - host(_:)
+//   - URL.FormatStyle.HostDisplayOption
+//   - port(_:)
+//   - path(_:)
+//   - query(_:)
+//   - fragment(_:)
+//   - URL.FormatStyle.ComponentDisplayOption
 //
 // # Parsing URLs
 //
-// - URL.ParseStrategy
+//   - URL.ParseStrategy
 //
 // # Enumerations
 //
-// - URL.FormatStyle.Component
+//   - URL.FormatStyle.Component
 //
 // Introduced in macOS 13.0.
 //
@@ -143,14 +143,14 @@ var planURLFormatStyleTypeNewSchemeUserPasswordHostPortPathQueryFragment = swift
 //
 // # Swift parameters
 //
-// - scheme — An option to control display of the URL scheme component.
-// - user — An option to control display of the URL user component.
-// - password — An option to control display of the URL password component.
-// - host — An option to control display of the URL host component.
-// - port — An option to control display of the URL port component.
-// - path — An option to control display of the URL path component.
-// - query — An option to control display of the URL query component.
-// - fragment — An option to control display of the URL fragment component.
+//   - scheme: An option to control display of the URL scheme component.
+//   - user: An option to control display of the URL user component.
+//   - password: An option to control display of the URL password component.
+//   - host: An option to control display of the URL host component.
+//   - port: An option to control display of the URL port component.
+//   - path: An option to control display of the URL path component.
+//   - query: An option to control display of the URL query component.
+//   - fragment: An option to control display of the URL fragment component.
 //
 // Introduced in macOS 13.0.
 //
@@ -175,14 +175,14 @@ func (t URLFormatStyleType) NewSchemeUserPasswordHostPortPathQueryFragment(schem
 //
 // # Swift parameters
 //
-// - scheme — An option to control display of the URL scheme component.
-// - user — An option to control display of the URL user component.
-// - password — An option to control display of the URL password component.
-// - host — An option to control display of the URL host component.
-// - port — An option to control display of the URL port component.
-// - path — An option to control display of the URL path component.
-// - query — An option to control display of the URL query component.
-// - fragment — An option to control display of the URL fragment component.
+//   - scheme: An option to control display of the URL scheme component.
+//   - user: An option to control display of the URL user component.
+//   - password: An option to control display of the URL password component.
+//   - host: An option to control display of the URL host component.
+//   - port: An option to control display of the URL port component.
+//   - path: An option to control display of the URL path component.
+//   - query: An option to control display of the URL query component.
+//   - fragment: An option to control display of the URL fragment component.
 //
 // Introduced in macOS 13.0.
 //
@@ -234,6 +234,8 @@ func (t URLFormatStyleType) Equal(lhs *URLFormatStyle, rhs *URLFormatStyle) (boo
 }
 
 // URLFormatStyleEqual calls Swift URL.FormatStyle.==(a:b:).
+//
+// Prefer [URLFormatStyle.Equal] when comparing an existing value.
 func URLFormatStyleEqual(lhs *URLFormatStyle, rhs *URLFormatStyle) (bool, error) {
 	return Default().URLFormatStyle().Equal(lhs, rhs)
 }
@@ -320,7 +322,7 @@ var planURLFormatStyleScheme = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the scheme.
+//   - strategy: A component display option that indicates when, if ever, to display the scheme.
 //
 // # Return value
 //
@@ -352,7 +354,7 @@ var planURLFormatStyleUser = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the user component.
+//   - strategy: A component display option that indicates when, if ever, to display the user component.
 //
 // # Return value
 //
@@ -384,7 +386,7 @@ var planURLFormatStylePassword = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the password component.
+//   - strategy: A component display option that indicates when, if ever, to display the password component.
 //
 // # Return value
 //
@@ -416,7 +418,7 @@ var planURLFormatStyleHost = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A host display option that indicates when, if ever, to display the host component.
+//   - strategy: A host display option that indicates when, if ever, to display the host component.
 //
 // # Return value
 //
@@ -448,7 +450,7 @@ var planURLFormatStylePort = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the port component.
+//   - strategy: A component display option that indicates when, if ever, to display the port component.
 //
 // # Return value
 //
@@ -480,7 +482,7 @@ var planURLFormatStylePath = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the path component.
+//   - strategy: A component display option that indicates when, if ever, to display the path component.
 //
 // # Return value
 //
@@ -512,7 +514,7 @@ var planURLFormatStyleQuery = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the query component.
+//   - strategy: A component display option that indicates when, if ever, to display the query component.
 //
 // # Return value
 //
@@ -544,7 +546,7 @@ var planURLFormatStyleFragment = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - strategy — A component display option that indicates when, if ever, to display the fragment component.
+//   - strategy: A component display option that indicates when, if ever, to display the fragment component.
 //
 // # Return value
 //

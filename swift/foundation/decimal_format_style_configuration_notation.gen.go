@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleConfigurationNotationType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Configuration.Notation.
+// DecimalFormatStyleConfigurationNotationType exposes static Swift Foundation.Decimal.FormatStyle.Configuration.Notation members on a specific [Library].
 type DecimalFormatStyleConfigurationNotationType struct {
 	lib *Library
 }
@@ -43,9 +43,9 @@ func (t DecimalFormatStyleConfigurationNotationType) AdoptSwiftValue(owned *swif
 //
 // # Notations
 //
-// - automatic
-// - compactName
-// - scientific
+//   - automatic
+//   - compactName
+//   - scientific
 //
 // Introduced in macOS 12.0.
 //

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarRecurrenceRuleFrequencyType provides static members and constructors for Swift Foundation.Calendar.RecurrenceRule.Frequency.
+// CalendarRecurrenceRuleFrequencyType exposes static Swift Foundation.Calendar.RecurrenceRule.Frequency members on a specific [Library].
 type CalendarRecurrenceRuleFrequencyType struct {
 	lib *Library
 }
@@ -49,12 +49,12 @@ func (t CalendarRecurrenceRuleFrequencyType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Enumeration Cases
 //
-// - Calendar.RecurrenceRule.Frequency.daily
-// - Calendar.RecurrenceRule.Frequency.hourly
-// - Calendar.RecurrenceRule.Frequency.minutely
-// - Calendar.RecurrenceRule.Frequency.monthly
-// - Calendar.RecurrenceRule.Frequency.weekly
-// - Calendar.RecurrenceRule.Frequency.yearly
+//   - Calendar.RecurrenceRule.Frequency.daily
+//   - Calendar.RecurrenceRule.Frequency.hourly
+//   - Calendar.RecurrenceRule.Frequency.minutely
+//   - Calendar.RecurrenceRule.Frequency.monthly
+//   - Calendar.RecurrenceRule.Frequency.weekly
+//   - Calendar.RecurrenceRule.Frequency.yearly
 //
 // Introduced in macOS 15.0.
 //

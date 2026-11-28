@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HKDFType provides static members and constructors for Swift CryptoKit.HKDF.
+// HKDFType exposes static Swift CryptoKit.HKDF members on a specific [Library].
 type HKDFType struct {
 	lib *Library
 }

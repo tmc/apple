@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileManagerSearchPathDirectoryType provides static members and constructors for Swift Foundation.FileManager.SearchPathDirectory.
+// FileManagerSearchPathDirectoryType exposes static Swift Foundation.FileManager.SearchPathDirectory members on a specific [Library].
 type FileManagerSearchPathDirectoryType struct {
 	lib *Library
 }
@@ -45,37 +45,37 @@ func (t FileManagerSearchPathDirectoryType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Directory Locations
 //
-// - FileManager.SearchPathDirectory.applicationDirectory
-// - FileManager.SearchPathDirectory.demoApplicationDirectory
-// - FileManager.SearchPathDirectory.developerApplicationDirectory
-// - FileManager.SearchPathDirectory.adminApplicationDirectory
-// - FileManager.SearchPathDirectory.libraryDirectory
-// - FileManager.SearchPathDirectory.developerDirectory
-// - FileManager.SearchPathDirectory.userDirectory
-// - FileManager.SearchPathDirectory.documentationDirectory
-// - FileManager.SearchPathDirectory.documentDirectory
-// - FileManager.SearchPathDirectory.coreServiceDirectory
-// - FileManager.SearchPathDirectory.autosavedInformationDirectory
-// - FileManager.SearchPathDirectory.desktopDirectory
-// - FileManager.SearchPathDirectory.cachesDirectory
-// - FileManager.SearchPathDirectory.applicationSupportDirectory
-// - FileManager.SearchPathDirectory.downloadsDirectory
-// - FileManager.SearchPathDirectory.inputMethodsDirectory
-// - FileManager.SearchPathDirectory.moviesDirectory
-// - FileManager.SearchPathDirectory.musicDirectory
-// - FileManager.SearchPathDirectory.picturesDirectory
-// - FileManager.SearchPathDirectory.printerDescriptionDirectory
-// - FileManager.SearchPathDirectory.sharedPublicDirectory
-// - FileManager.SearchPathDirectory.preferencePanesDirectory
-// - FileManager.SearchPathDirectory.applicationScriptsDirectory
-// - FileManager.SearchPathDirectory.itemReplacementDirectory
-// - FileManager.SearchPathDirectory.allApplicationsDirectory
-// - FileManager.SearchPathDirectory.allLibrariesDirectory
-// - FileManager.SearchPathDirectory.trashDirectory
+//   - FileManager.SearchPathDirectory.applicationDirectory
+//   - FileManager.SearchPathDirectory.demoApplicationDirectory
+//   - FileManager.SearchPathDirectory.developerApplicationDirectory
+//   - FileManager.SearchPathDirectory.adminApplicationDirectory
+//   - FileManager.SearchPathDirectory.libraryDirectory
+//   - FileManager.SearchPathDirectory.developerDirectory
+//   - FileManager.SearchPathDirectory.userDirectory
+//   - FileManager.SearchPathDirectory.documentationDirectory
+//   - FileManager.SearchPathDirectory.documentDirectory
+//   - FileManager.SearchPathDirectory.coreServiceDirectory
+//   - FileManager.SearchPathDirectory.autosavedInformationDirectory
+//   - FileManager.SearchPathDirectory.desktopDirectory
+//   - FileManager.SearchPathDirectory.cachesDirectory
+//   - FileManager.SearchPathDirectory.applicationSupportDirectory
+//   - FileManager.SearchPathDirectory.downloadsDirectory
+//   - FileManager.SearchPathDirectory.inputMethodsDirectory
+//   - FileManager.SearchPathDirectory.moviesDirectory
+//   - FileManager.SearchPathDirectory.musicDirectory
+//   - FileManager.SearchPathDirectory.picturesDirectory
+//   - FileManager.SearchPathDirectory.printerDescriptionDirectory
+//   - FileManager.SearchPathDirectory.sharedPublicDirectory
+//   - FileManager.SearchPathDirectory.preferencePanesDirectory
+//   - FileManager.SearchPathDirectory.applicationScriptsDirectory
+//   - FileManager.SearchPathDirectory.itemReplacementDirectory
+//   - FileManager.SearchPathDirectory.allApplicationsDirectory
+//   - FileManager.SearchPathDirectory.allLibrariesDirectory
+//   - FileManager.SearchPathDirectory.trashDirectory
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.0.
 //

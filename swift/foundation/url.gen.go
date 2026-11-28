@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLType provides static members and constructors for Swift Foundation.URL.
+// URLType exposes static Swift Foundation.URL members on a specific [Library].
 type URLType struct {
 	lib *Library
 }
@@ -58,224 +58,224 @@ func (t URLType) AdoptSwiftValue(owned *swiftgo.Value) (*URL, error) {
 //
 // # Creating a URL from a string
 //
-// - init(string:)
-// - init(string:encodingInvalidCharacters:)
-// - init(string:relativeTo:)
-// - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
-// - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
+//   - init(string:)
+//   - init(string:encodingInvalidCharacters:)
+//   - init(string:relativeTo:)
+//   - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
+//   - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
 //
 // # Creating a file URL from a string path
 //
-// - init(filePath:directoryHint:relativeTo:)
-// - URL.DirectoryHint
-// - init(fileURLWithPath:)
-// - init(fileURLWithPath:isDirectory:)
-// - init(fileURLWithPath:relativeTo:)
-// - init(fileURLWithPath:isDirectory:relativeTo:)
-// - init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
-// - init(fileReferenceLiteralResourceName:)
-// - init(filePath:directoryHint:)
+//   - init(filePath:directoryHint:relativeTo:)
+//   - URL.DirectoryHint
+//   - init(fileURLWithPath:)
+//   - init(fileURLWithPath:isDirectory:)
+//   - init(fileURLWithPath:relativeTo:)
+//   - init(fileURLWithPath:isDirectory:relativeTo:)
+//   - init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
+//   - init(fileReferenceLiteralResourceName:)
+//   - init(filePath:directoryHint:)
 //
 // # Creating a file URL from a file path
 //
-// - init(_:)
-// - init(_:isDirectory:)
-// - FilePath
+//   - init(_:)
+//   - init(_:isDirectory:)
+//   - FilePath
 //
 // # Creating a file URL for a common directory
 //
-// - init(for:in:appropriateFor:create:)
-// - FileManager.SearchPathDirectory
-// - FileManager.SearchPathDomainMask
+//   - init(for:in:appropriateFor:create:)
+//   - FileManager.SearchPathDirectory
+//   - FileManager.SearchPathDomainMask
 //
 // # Creating a URL by resolving a bookmark
 //
-// - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
-// - init(resolvingAliasFileAt:options:)
-// - URL.BookmarkResolutionOptions
-// - NSURL.BookmarkResolutionOptions
+//   - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
+//   - init(resolvingAliasFileAt:options:)
+//   - URL.BookmarkResolutionOptions
+//   - NSURL.BookmarkResolutionOptions
 //
 // # Creating a URL from a resource
 //
-// - init(resource:)
+//   - init(resource:)
 //
 // # Creating a URL by parsing
 //
-// - init(_:strategy:)
-// - URL.ParseStrategy
+//   - init(_:strategy:)
+//   - URL.ParseStrategy
 //
 // # Accessing the parts of a URL
 //
-// - fragment(percentEncoded:)
-// - fragment
-// - host(percentEncoded:)
-// - host
-// - lastPathComponent
-// - path(percentEncoded:)
-// - path
-// - password(percentEncoded:)
-// - password
-// - pathComponents
-// - pathExtension
-// - port
-// - query(percentEncoded:)
-// - query
-// - scheme
-// - user(percentEncoded:)
-// - user
+//   - fragment(percentEncoded:)
+//   - fragment
+//   - host(percentEncoded:)
+//   - host
+//   - lastPathComponent
+//   - path(percentEncoded:)
+//   - path
+//   - password(percentEncoded:)
+//   - password
+//   - pathComponents
+//   - pathExtension
+//   - port
+//   - query(percentEncoded:)
+//   - query
+//   - scheme
+//   - user(percentEncoded:)
+//   - user
 //
 // # Accessing URL representations
 //
-// - baseURL
-// - absoluteString
-// - absoluteURL
-// - relativePath
-// - relativeString
-// - standardized
-// - standardizedFileURL
+//   - baseURL
+//   - absoluteString
+//   - absoluteURL
+//   - relativePath
+//   - relativeString
+//   - standardized
+//   - standardizedFileURL
 //
 // # Accessing resource values
 //
-// - resourceValues(forKeys:)
-// - setResourceValues(_:)
-// - removeCachedResourceValue(forKey:)
-// - removeAllCachedResourceValues()
-// - setTemporaryResourceValue(_:forKey:)
-// - URLResourceKey
-// - URLResourceValues
+//   - resourceValues(forKeys:)
+//   - setResourceValues(_:)
+//   - removeCachedResourceValue(forKey:)
+//   - removeAllCachedResourceValues()
+//   - setTemporaryResourceValue(_:forKey:)
+//   - URLResourceKey
+//   - URLResourceValues
 //
 // # Working with the data representation of a URL
 //
-// - init(dataRepresentation:relativeTo:isAbsolute:)
-// - dataRepresentation
+//   - init(dataRepresentation:relativeTo:isAbsolute:)
+//   - dataRepresentation
 //
 // # Working with file URLs
 //
-// - isFileURL
-// - hasDirectoryPath
-// - withUnsafeFileSystemRepresentation(_:)
-// - resolveSymlinksInPath()
-// - resolvingSymlinksInPath()
-// - standardize()
+//   - isFileURL
+//   - hasDirectoryPath
+//   - withUnsafeFileSystemRepresentation(_:)
+//   - resolveSymlinksInPath()
+//   - resolvingSymlinksInPath()
+//   - standardize()
 //
 // # Accessing common directories
 //
-// - applicationDirectory
-// - applicationSupportDirectory
-// - cachesDirectory
-// - desktopDirectory
-// - documentsDirectory
-// - downloadsDirectory
-// - libraryDirectory
-// - moviesDirectory
-// - musicDirectory
-// - picturesDirectory
-// - sharedPublicDirectory
-// - temporaryDirectory
-// - trashDirectory
-// - userDirectory
+//   - applicationDirectory
+//   - applicationSupportDirectory
+//   - cachesDirectory
+//   - desktopDirectory
+//   - documentsDirectory
+//   - downloadsDirectory
+//   - libraryDirectory
+//   - moviesDirectory
+//   - musicDirectory
+//   - picturesDirectory
+//   - sharedPublicDirectory
+//   - temporaryDirectory
+//   - trashDirectory
+//   - userDirectory
 //
 // # Accessing home and user directories
 //
-// - currentDirectory()
-// - homeDirectory
-// - homeDirectory(forUser:)
+//   - currentDirectory()
+//   - homeDirectory
+//   - homeDirectory(forUser:)
 //
 // # Adding path components
 //
-// - append(path:directoryHint:)
-// - append(component:directoryHint:)
-// - appendPathComponent(_:)
-// - appendPathComponent(_:isDirectory:)
-// - appending(path:directoryHint:)
-// - appending(component:directoryHint:)
-// - appendingPathComponent(_:)
-// - appendingPathComponent(_:isDirectory:)
-// - append(components:directoryHint:)
-// - appending(components:directoryHint:)
-// - appendPathComponent(_:conformingTo:)
-// - appendingPathComponent(_:conformingTo:)
+//   - append(path:directoryHint:)
+//   - append(component:directoryHint:)
+//   - appendPathComponent(_:)
+//   - appendPathComponent(_:isDirectory:)
+//   - appending(path:directoryHint:)
+//   - appending(component:directoryHint:)
+//   - appendingPathComponent(_:)
+//   - appendingPathComponent(_:isDirectory:)
+//   - append(components:directoryHint:)
+//   - appending(components:directoryHint:)
+//   - appendPathComponent(_:conformingTo:)
+//   - appendingPathComponent(_:conformingTo:)
 //
 // # Adding a path extension
 //
-// - appendPathExtension(_:)
-// - appendingPathExtension(_:)
-// - appendPathExtension(for:)
-// - appendingPathExtension(for:)
+//   - appendPathExtension(_:)
+//   - appendingPathExtension(_:)
+//   - appendPathExtension(for:)
+//   - appendingPathExtension(for:)
 //
 // # Adding query items
 //
-// - append(queryItems:)
-// - appending(queryItems:)
-// - URLQueryItem
+//   - append(queryItems:)
+//   - appending(queryItems:)
+//   - URLQueryItem
 //
 // # Removing path components
 //
-// - deleteLastPathComponent()
-// - deletingLastPathComponent()
+//   - deleteLastPathComponent()
+//   - deletingLastPathComponent()
 //
 // # Removing a path extension
 //
-// - deletePathExtension()
-// - deletingPathExtension()
+//   - deletePathExtension()
+//   - deletingPathExtension()
 //
 // # Creating bookmarks
 //
-// - bookmarkData(options:includingResourceValuesForKeys:relativeTo:)
-// - bookmarkData(withContentsOf:)
-// - writeBookmarkData(_:to:)
-// - resourceValues(forKeys:fromBookmarkData:)
-// - URL.BookmarkCreationOptions
-// - NSURL.BookmarkCreationOptions
+//   - bookmarkData(options:includingResourceValuesForKeys:relativeTo:)
+//   - bookmarkData(withContentsOf:)
+//   - writeBookmarkData(_:to:)
+//   - resourceValues(forKeys:fromBookmarkData:)
+//   - URL.BookmarkCreationOptions
+//   - NSURL.BookmarkCreationOptions
 //
 // # Checking reachability
 //
-// - checkResourceIsReachable()
+//   - checkResourceIsReachable()
 //
 // # Loading URL contents asynchronously
 //
-// - resourceBytes
-// - lines
-// - URL.AsyncBytes
+//   - resourceBytes
+//   - lines
+//   - URL.AsyncBytes
 //
 // # Working with promised items
 //
-// - checkPromisedItemIsReachable()
-// - promisedItemResourceValues(forKeys:)
+//   - checkPromisedItemIsReachable()
+//   - promisedItemResourceValues(forKeys:)
 //
 // # Working with security scoped resources
 //
-// - startAccessingSecurityScopedResource()
-// - stopAccessingSecurityScopedResource()
+//   - startAccessingSecurityScopedResource()
+//   - stopAccessingSecurityScopedResource()
 //
 // # Describing a URL
 //
-// - customPlaygroundQuickLook
+//   - customPlaygroundQuickLook
 //
 // # Formatting a URL
 //
-// - formatted()
-// - formatted(_:)
-// - URL.FormatStyle
+//   - formatted()
+//   - formatted(_:)
+//   - URL.FormatStyle
 //
 // # Using reference types
 //
-// - NSURL
+//   - NSURL
 //
 // # App Intents support
 //
-// - defaultResolverSpecification
-// - URL.Specification
-// - URL.UnwrappedType
-// - URL.ValueType
+//   - defaultResolverSpecification
+//   - URL.Specification
+//   - URL.UnwrappedType
+//   - URL.ValueType
 //
 // # Structures
 //
-// - URL.Template
+//   - URL.Template
 //
 // # Initializers
 //
-// - init(template:variables:)
+//   - init(template:variables:)
 //
 // Introduced in macOS 10.10.
 //
@@ -333,7 +333,7 @@ var planURLTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
+//   - path: The location in the file system.
 //
 // Introduced in macOS 11.0.
 //
@@ -366,7 +366,6 @@ func (t URLType) New(path *FilePath) (*URL, error) {
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -387,7 +386,7 @@ func (t URLType) New(path *FilePath) (*URL, error) {
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
+//   - path: The location in the file system.
 //
 // Introduced in macOS 11.0.
 //
@@ -413,8 +412,8 @@ var planURLTypeNewIsDirectory = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
 //
 // Introduced in macOS 11.0.
 //
@@ -448,7 +447,6 @@ func (t URLType) NewIsDirectory(path *FilePath, isDirectory bool) (*URL, error) 
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -469,8 +467,8 @@ func (t URLType) NewIsDirectory(path *FilePath, isDirectory bool) (*URL, error) 
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
 //
 // Introduced in macOS 11.0.
 //
@@ -498,7 +496,7 @@ var planURLTypeNewString = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — A URL location.
+//   - string: A URL location.
 //
 // Introduced in macOS 10.10.
 //
@@ -543,7 +541,7 @@ func (t URLType) NewString(stringArg string) (*URL, error) {
 //
 // # Swift parameters
 //
-// - string — A URL location.
+//   - string: A URL location.
 //
 // Introduced in macOS 10.10.
 //
@@ -569,8 +567,8 @@ var planURLTypeNewStringRelativeTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — A relative URL location.
-// - url — A URL that provides a base location that the string extends.
+//   - string: A relative URL location.
+//   - url: A URL that provides a base location that the string extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -633,8 +631,8 @@ func (t URLType) NewStringRelativeTo(stringArg string, url *URL) (*URL, error) {
 //
 // # Swift parameters
 //
-// - string — A relative URL location.
-// - url — A URL that provides a base location that the string extends.
+//   - string: A relative URL location.
+//   - url: A URL that provides a base location that the string extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -658,8 +656,8 @@ var planURLTypeNewStringEncodingInvalidCharacters = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - string — A URL location.
-// - encodingInvalidCharacters — A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
+//   - string: A URL location.
+//   - encodingInvalidCharacters: A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
 //
 // Introduced in macOS 14.0.
 //
@@ -703,8 +701,8 @@ func (t URLType) NewStringEncodingInvalidCharacters(stringArg string, encodingIn
 //
 // # Swift parameters
 //
-// - string — A URL location.
-// - encodingInvalidCharacters — A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
+//   - string: A URL location.
+//   - encodingInvalidCharacters: A Boolean value that indicates whether the initializer attempts to encode any invalid characters in string.
 //
 // Introduced in macOS 14.0.
 //
@@ -730,9 +728,9 @@ var planURLTypeNewFileURLWithPathIsDirectoryRelativeTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -798,9 +796,9 @@ func (t URLType) swiftgenCallNewFileURLWithPathIsDirectoryRelativeTo(path string
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -828,8 +826,8 @@ var planURLTypeNewFileURLWithPathRelativeTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -894,8 +892,8 @@ func (t URLType) swiftgenCallNewFileURLWithPathRelativeTo(path string, base *URL
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 10.10.
 //
@@ -923,8 +921,8 @@ var planURLTypeNewFileURLWithPathIsDirectory = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
 //
 // Introduced in macOS 10.10.
 //
@@ -972,8 +970,8 @@ func (t URLType) swiftgenCallNewFileURLWithPathIsDirectory(path string, isDirect
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
-// - isDirectory — A Boolean value that indicates whether the location is a directory.
+//   - path: The location in the file system.
+//   - isDirectory: A Boolean value that indicates whether the location is a directory.
 //
 // Introduced in macOS 10.10.
 //
@@ -999,7 +997,7 @@ var planURLTypeNewFileURLWithPath = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
+//   - path: The location in the file system.
 //
 // Introduced in macOS 10.10.
 //
@@ -1044,7 +1042,7 @@ func (t URLType) swiftgenCallNewFileURLWithPath(path string) (*URL, error) {
 //
 // # Swift parameters
 //
-// - path — The location in the file system.
+//   - path: The location in the file system.
 //
 // Introduced in macOS 10.10.
 //
@@ -1133,13 +1131,6 @@ func NewURLDataRepresentationRelativeToIsAbsolute(dataRepresentation *Data, base
 	return Default().URL().NewDataRepresentationRelativeToIsAbsolute(dataRepresentation, base, isAbsolute)
 }
 
-// URL.init?(dataRepresentation:relativeTo:isAbsolute:) with defaults
-var planURLTypeNewDataRepresentationRelativeTo = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV18dataRepresentation10relativeTo10isAbsoluteACSgAA4DataVh_AGhSbtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 3, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewDataRepresentationRelativeTo calls Swift URL.init?(dataRepresentation:relativeTo:isAbsolute:) with defaults.
 //
 // Initializes a newly created URL using the contents of the given data, relative to a base URL.
@@ -1151,11 +1142,11 @@ var planURLTypeNewDataRepresentationRelativeTo = swiftcall.Plan{
 // See https://developer.apple.com/documentation/foundation/url/init%28datarepresentation:relativeto:isabsolute:%29 for the Swift documentation.
 func (t URLType) NewDataRepresentationRelativeTo(dataRepresentation *Data, base *URL) (*URL, error) {
 	var _swiftDefault2 bool = false
-	bp, err := t.lib.bind(planURLTypeNewDataRepresentationRelativeTo)
+	bp, err := t.lib.bind(planURLTypeNewDataRepresentationRelativeToIsAbsolute)
 	if err != nil {
 		return nil, err
 	}
-	varg0, err := t.lib.valArgDirect(dataRepresentation.SwiftValue(), planURLTypeNewDataRepresentationRelativeTo.Args[0])
+	varg0, err := t.lib.valArgDirect(dataRepresentation.SwiftValue(), planURLTypeNewDataRepresentationRelativeToIsAbsolute.Args[0])
 	if err != nil {
 		return nil, err
 	}
@@ -1227,13 +1218,17 @@ var planURLTypeNewResolvingAliasFileAt = swiftcall.Plan{
 //
 // This method throws an error in the following cases:
 //
-// - The url argument is unreachable.
+//   - The url argument is unreachable.
 //
-// - The original file or directory is unknown or unreachable.
+//   - The original file or directory is unknown or unreachable.
 //
-// - The original file or directory is on a volume that the system can’t locate or can’t mount.
+//   - The original file or directory is on a volume that the system can’t locate or can’t mount.
 //
 // This method doesn’t support the withSecurityScope option.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -1276,13 +1271,17 @@ func (t URLType) NewResolvingAliasFileAt(url *URL, options *NSURLBookmarkResolut
 //
 // This method throws an error in the following cases:
 //
-// - The url argument is unreachable.
+//   - The url argument is unreachable.
 //
-// - The original file or directory is unknown or unreachable.
+//   - The original file or directory is unknown or unreachable.
 //
-// - The original file or directory is on a volume that the system can’t locate or can’t mount.
+//   - The original file or directory is on a volume that the system can’t locate or can’t mount.
 //
 // This method doesn’t support the withSecurityScope option.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -1510,7 +1509,7 @@ var planURLHostPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1532,13 +1531,6 @@ func (v *URL) HostPercentEncoded(percentEncoded bool) (string, bool) {
 	return strOut, strOK
 }
 
-// URL.host(percentEncoded:) with defaults
-var planURLHostDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV4host14percentEncodedSSSgSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // HostDefault calls Swift method URL.host(percentEncoded:) with defaults.
 //
 // Returns the host component of the URL, optionally removing any percent-encoding.
@@ -1549,7 +1541,7 @@ var planURLHostDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1563,7 +1555,7 @@ func (v *URL) HostDefault() (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
-	res, err := v.lib.lib.CallScalar(planURLHostDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLHostPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return "", false
 	}
@@ -1644,7 +1636,7 @@ var planURLUserPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1668,20 +1660,13 @@ func (v *URL) UserPercentEncoded(percentEncoded bool) (string, bool) {
 	return strOut, strOK
 }
 
-// URL.user(percentEncoded:) with defaults
-var planURLUserDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV4user14percentEncodedSSSgSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // UserDefault calls Swift method URL.user(percentEncoded:) with defaults.
 //
 // Returns the user component of the URL, optionally removing any percent-encoding.
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1697,7 +1682,7 @@ func (v *URL) UserDefault() (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
-	res, err := v.lib.lib.CallScalar(planURLUserDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLUserPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return "", false
 	}
@@ -1752,7 +1737,7 @@ var planURLPasswordPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1774,13 +1759,6 @@ func (v *URL) PasswordPercentEncoded(percentEncoded bool) (string, bool) {
 	return strOut, strOK
 }
 
-// URL.password(percentEncoded:) with defaults
-var planURLPasswordDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV8password14percentEncodedSSSgSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // PasswordDefault calls Swift method URL.password(percentEncoded:) with defaults.
 //
 // Returns the password component of the URL, optionally removing any percent-encoding.
@@ -1791,7 +1769,7 @@ var planURLPasswordDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1805,7 +1783,7 @@ func (v *URL) PasswordDefault() (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
-	res, err := v.lib.lib.CallScalar(planURLPasswordDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLPasswordPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return "", false
 	}
@@ -1864,7 +1842,7 @@ var planURLPathPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1886,13 +1864,6 @@ func (v *URL) PathPercentEncoded(percentEncoded bool) string {
 	return strOut
 }
 
-// URL.path(percentEncoded:) with defaults
-var planURLPathDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV4path14percentEncodedSSSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // PathDefault calls Swift method URL.path(percentEncoded:) with defaults.
 //
 // Returns the path component of the URL, optionally removing any percent-encoding.
@@ -1903,7 +1874,7 @@ var planURLPathDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -1917,7 +1888,7 @@ func (v *URL) PathDefault() string {
 	if v == nil || v.val == nil {
 		return ""
 	}
-	res, err := v.lib.lib.CallScalar(planURLPathDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLPathPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return ""
 	}
@@ -2001,7 +1972,7 @@ var planURLQueryPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -2023,13 +1994,6 @@ func (v *URL) QueryPercentEncoded(percentEncoded bool) (string, bool) {
 	return strOut, strOK
 }
 
-// URL.query(percentEncoded:) with defaults
-var planURLQueryDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV5query14percentEncodedSSSgSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // QueryDefault calls Swift method URL.query(percentEncoded:) with defaults.
 //
 // Returns the query component of the URL, optionally removing any percent-encoding.
@@ -2040,7 +2004,7 @@ var planURLQueryDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -2054,7 +2018,7 @@ func (v *URL) QueryDefault() (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
-	res, err := v.lib.lib.CallScalar(planURLQueryDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLQueryPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return "", false
 	}
@@ -2109,7 +2073,7 @@ var planURLFragmentPercentEncoded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -2131,13 +2095,6 @@ func (v *URL) FragmentPercentEncoded(percentEncoded bool) (string, bool) {
 	return strOut, strOK
 }
 
-// URL.fragment(percentEncoded:) with defaults
-var planURLFragmentDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV8fragment14percentEncodedSSSgSb_tF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // FragmentDefault calls Swift method URL.fragment(percentEncoded:) with defaults.
 //
 // Returns the fragment component of the URL, optionally removing any percent-encoding.
@@ -2148,7 +2105,7 @@ var planURLFragmentDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - percentEncoded — A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
+//   - percentEncoded: A Boolean value that indicates whether the URL percent-encodes any unreserved characters. Defaults to true.
 //
 // # Return value
 //
@@ -2162,7 +2119,7 @@ func (v *URL) FragmentDefault() (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
-	res, err := v.lib.lib.CallScalar(planURLFragmentDefault, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := v.lib.lib.CallScalar(planURLFragmentPercentEncoded, v.val, false, swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		return "", false
 	}
@@ -2297,8 +2254,8 @@ var planURLAppendingPathComponentIsDirectory = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathComponent — The path component to add.
-// - isDirectory — If true, the method treats the path component as a directory.
+//   - pathComponent: The path component to add.
+//   - isDirectory: If true, the method treats the path component as a directory.
 //
 // # Return value
 //
@@ -2354,7 +2311,7 @@ var planURLAppendingPathComponent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathComponent — The path component to add.
+//   - pathComponent: The path component to add.
 //
 // Introduced in macOS 10.10.
 //
@@ -2429,7 +2386,7 @@ var planURLAppendingPathExtension = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathExtension — The extension to append.
+//   - pathExtension: The extension to append.
 //
 // Introduced in macOS 10.10.
 //
@@ -2497,8 +2454,8 @@ var planURLAppendPathComponentIsDirectory = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathComponent — The path component to add.
-// - isDirectory — Use true if the resulting path is a directory.
+//   - pathComponent: The path component to add.
+//   - isDirectory: Use true if the resulting path is a directory.
 //
 // Introduced in macOS 10.10.
 //
@@ -2544,7 +2501,7 @@ var planURLAppendPathComponent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathComponent — The path component to add.
+//   - pathComponent: The path component to add.
 //
 // Introduced in macOS 10.10.
 //
@@ -2587,7 +2544,7 @@ var planURLAppendPathExtension = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pathExtension — The extension to append.
+//   - pathExtension: The extension to append.
 //
 // Introduced in macOS 10.10.
 //
@@ -2765,6 +2722,10 @@ var planURLCheckResourceIsReachable = swiftcall.Plan{Symbol: "$s10Foundation3URL
 //
 // This method synchronously checks if the resource’s backing store is reachable. Checking reachability is appropriate when making decisions that do not require other immediate operations on the resource, e.g. periodic maintenance of UI state that depends on the existence of a specific document. When performing operations such as opening a file or copying resource properties, it is more efficient to simply try the operation and handle failures. This method is currently applicable only to URLs for file system resources. For other URL types, false is returned.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/url/checkresourceisreachable%28%29 for the Swift documentation.
@@ -2791,6 +2752,10 @@ var planURLCheckPromisedItemIsReachable = swiftcall.Plan{Symbol: "$s10Foundation
 // Returns whether the promised item URL’s resource exists and is reachable.
 //
 // This method synchronously checks if the resource’s backing store is reachable. Checking reachability is appropriate when making decisions that do not require other immediate operations on the resource, e.g. periodic maintenance of UI state that depends on the existence of a specific document. When performing operations such as opening a file or copying resource properties, it is more efficient to simply try the operation and handle failures. This method is currently applicable only to URLs for file system resources. For other URL types, false is returned.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -2823,6 +2788,10 @@ var planURLSetResourceValues = swiftcall.Plan{
 // This method writes the new resource values out to the backing store. Attempts to set a read-only resource property or to set a resource property not supported by the resource are ignored and are not considered errors. This method is currently applicable only to URLs for file system resources.
 //
 // URLResourceValues keeps track of which of its properties have been set. Those values are the ones used by this function to determine which properties to write.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -2881,6 +2850,10 @@ var planURLTypeWriteBookmarkData = swiftcall.Plan{
 //
 // The data must have been created with the suitableForBookmarkFile option. The url must either refer to an existing file (which will be overwritten), or to location in an existing directory.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/url/writebookmarkdata%28_:to:%29 for the Swift documentation.
@@ -2916,6 +2889,10 @@ func (t URLType) WriteBookmarkData(data *Data, url *URL) error {
 //
 // The data must have been created with the suitableForBookmarkFile option. The url must either refer to an existing file (which will be overwritten), or to location in an existing directory.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/url/writebookmarkdata%28_:to:%29 for the Swift documentation.
@@ -2935,6 +2912,10 @@ var planURLTypeBookmarkData = swiftcall.Plan{
 // Initializes and returns bookmark data derived from an alias file pointed to by a specified URL.
 //
 // If bookmarkFileURL refers to an alias file created prior to OS X 10.6 that contains Alias Manager information but no bookmark data, this method synthesizes bookmark data for the file.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -2980,6 +2961,10 @@ func (t URLType) BookmarkData(url *URL) (*Data, error) {
 // Initializes and returns bookmark data derived from an alias file pointed to by a specified URL.
 //
 // If bookmarkFileURL refers to an alias file created prior to OS X 10.6 that contains Alias Manager information but no bookmark data, this method synthesizes bookmark data for the file.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 10.10.
 //
@@ -3145,6 +3130,8 @@ func (t URLType) Equal(lhs *URL, rhs *URL) (bool, error) {
 }
 
 // URLEqual calls Swift URL.==(lhs:rhs:).
+//
+// Prefer [URL.Equal] when comparing an existing value.
 func URLEqual(lhs *URL, rhs *URL) (bool, error) {
 	return Default().URL().Equal(lhs, rhs)
 }
@@ -3177,9 +3164,9 @@ var planURLTypeNewFilePathDirectoryHintRelativeTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The location in the file system, as a string.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system, as a string.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 13.0.
 //
@@ -3262,7 +3249,6 @@ func (t URLType) swiftgenCallNewFilePathDirectoryHintRelativeTo(path string, dir
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -3278,9 +3264,9 @@ func (t URLType) swiftgenCallNewFilePathDirectoryHintRelativeTo(path string, dir
 //
 // # Swift parameters
 //
-// - path — The location in the file system, as a string.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system, as a string.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 13.0.
 //
@@ -3289,22 +3275,15 @@ func NewURLFilePathDirectoryHintRelativeTo(path string, directoryHint URLDirecto
 	return Default().URL().NewFilePathDirectoryHintRelativeTo(path, directoryHint, base)
 }
 
-// URL.init(filePath:directoryHint:relativeTo:) with trailing default
-var planURLTypeNewFilePathDirectoryHint = swiftcall.Plan{
-	Symbol: "$s10Foundation3URLV8filePath13directoryHint10relativeToACSS_AC09DirectoryF0OACSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewFilePathDirectoryHint calls Swift URL.init(filePath:directoryHint:relativeTo:) with trailing default.
 //
 // Creates a file URL that references a path you specify as a string.
 //
 // # Swift parameters
 //
-// - path — The location in the file system, as a string.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system, as a string.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 13.0.
 //
@@ -3316,7 +3295,7 @@ func (t URLType) NewFilePathDirectoryHint(path string, directoryHint URLDirector
 }
 
 func (t URLType) swiftgenCallNewFilePathDirectoryHint(path string, directoryHint URLDirectoryHint) (*URL, error) {
-	bp, err := t.lib.bind(planURLTypeNewFilePathDirectoryHint)
+	bp, err := t.lib.bind(planURLTypeNewFilePathDirectoryHintRelativeTo)
 	if err != nil {
 		return nil, err
 	}
@@ -3380,7 +3359,6 @@ func (t URLType) swiftgenCallNewFilePathDirectoryHint(path string, directoryHint
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -3396,9 +3374,9 @@ func (t URLType) swiftgenCallNewFilePathDirectoryHint(path string, directoryHint
 //
 // # Swift parameters
 //
-// - path — The location in the file system, as a string.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
-// - base — A URL that provides a file system location that the path extends.
+//   - path: The location in the file system, as a string.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the initializer to make this determination.
+//   - base: A URL that provides a file system location that the path extends.
 //
 // Introduced in macOS 13.0.
 //
@@ -3423,8 +3401,8 @@ var planURLAppendingPath = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The path to add.
-// - directoryHint — A hint to the method to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
+//   - path: The path to add.
+//   - directoryHint: A hint to the method to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
 //
 // # Return value
 //
@@ -3502,8 +3480,8 @@ var planURLAppendPath = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - path — The path component to add.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
+//   - path: The path component to add.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
 //
 // Introduced in macOS 13.0.
 //
@@ -3574,8 +3552,8 @@ var planURLAppendingComponent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — The path component to add.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
+//   - component: The path component to add.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
 //
 // # Return value
 //
@@ -3653,8 +3631,8 @@ var planURLAppendComponent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — The path component to add.
-// - directoryHint — A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
+//   - component: The path component to add.
+//   - directoryHint: A hint to the initializer to indicate whether the path is a directory, or to instruct the method to make this determination. Defaults to URL.DirectoryHint.inferFromPath.
 //
 // Introduced in macOS 13.0.
 //
@@ -3722,7 +3700,7 @@ var planURLAppendingQueryItems = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - queryItems — An array of URLQueryItem instances to append to the URL.
+//   - queryItems: An array of URLQueryItem instances to append to the URL.
 //
 // Introduced in macOS 13.0.
 //
@@ -3798,7 +3776,7 @@ var planURLAppendQueryItems = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - queryItems — An array of URLQueryItem instances to append to the URL.
+//   - queryItems: An array of URLQueryItem instances to append to the URL.
 //
 // Introduced in macOS 13.0.
 //
@@ -3951,7 +3929,7 @@ var planURLTypeHomeDirectoryForUser = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - user — The system user name for a given user.
+//   - user: The system user name for a given user.
 //
 // # Return value
 //
@@ -3996,7 +3974,7 @@ func (t URLType) HomeDirectoryForUser(user string) (*URL, error) {
 //
 // # Swift parameters
 //
-// - user — The system user name for a given user.
+//   - user: The system user name for a given user.
 //
 // # Return value
 //
@@ -4704,7 +4682,7 @@ var planURLTypeNewFileReferenceLiteralResourceName = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The playground file literal name, as a string.
+//   - name: The playground file literal name, as a string.
 //
 // Introduced in macOS 10.10.
 //
@@ -4739,7 +4717,6 @@ func (t URLType) swiftgenCallNewFileReferenceLiteralResourceName(name string) (*
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -4755,7 +4732,7 @@ func (t URLType) swiftgenCallNewFileReferenceLiteralResourceName(name string) (*
 //
 // # Swift parameters
 //
-// - name — The playground file literal name, as a string.
+//   - name: The playground file literal name, as a string.
 //
 // Introduced in macOS 10.10.
 //
@@ -4834,7 +4811,7 @@ var planURLTypeNewResource = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - resource — A URLResource that provides a reference to a resource in a given bundle.
+//   - resource: A URLResource that provides a reference to a resource in a given bundle.
 //
 // Introduced in macOS 13.0.
 //
@@ -4865,7 +4842,6 @@ func (t URLType) NewResource(resource *URLResource) (*URL, error) {
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -4886,7 +4862,7 @@ func (t URLType) NewResource(resource *URLResource) (*URL, error) {
 //
 // # Swift parameters
 //
-// - resource — A URLResource that provides a reference to a resource in a given bundle.
+//   - resource: A URLResource that provides a reference to a resource in a given bundle.
 //
 // Introduced in macOS 13.0.
 //

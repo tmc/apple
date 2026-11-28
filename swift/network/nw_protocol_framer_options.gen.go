@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerOptionsType provides static members and constructors for Swift Network.NWProtocolFramer.Options.
+// NWProtocolFramerOptionsType exposes static Swift Network.NWProtocolFramer.Options members on a specific [Library].
 type NWProtocolFramerOptionsType struct {
 	lib *Library
 }
@@ -47,11 +47,11 @@ func (t NWProtocolFramerOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWP
 //
 // # Creating Framer Options
 //
-// - init(definition:)
+//   - init(definition:)
 //
 // # Subscripts
 //
-// - subscript(_:)
+//   - subscript(_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -142,7 +142,6 @@ func (t NWProtocolFramerOptionsType) swiftgenCallNewDefinition(definition *NWPro
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

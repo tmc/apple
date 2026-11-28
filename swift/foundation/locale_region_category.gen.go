@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LocaleRegionCategoryType provides static members and constructors for Swift Foundation.Locale.Region.Category.
+// LocaleRegionCategoryType exposes static Swift Foundation.Locale.Region.Category members on a specific [Library].
 type LocaleRegionCategoryType struct {
 	lib *Library
 }
@@ -51,11 +51,11 @@ func (t LocaleRegionCategoryType) AdoptSwiftValue(owned *swiftgo.Value) (*Locale
 //
 // # Type Properties
 //
-// - continent
-// - grouping
-// - subcontinent
-// - territory
-// - world
+//   - continent
+//   - grouping
+//   - subcontinent
+//   - territory
+//   - world
 //
 // Introduced in macOS 26.0.
 //
@@ -349,6 +349,8 @@ func (t LocaleRegionCategoryType) Equal(lhs *LocaleRegionCategory, rhs *LocaleRe
 }
 
 // LocaleRegionCategoryEqual calls Swift Locale.Region.Category.==(a:b:).
+//
+// Prefer [LocaleRegionCategory.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func LocaleRegionCategoryEqual(lhs *LocaleRegionCategory, rhs *LocaleRegionCategory) (bool, error) {
 	return Default().LocaleRegionCategory().Equal(lhs, rhs)

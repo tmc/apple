@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWInterfaceType provides static members and constructors for Swift Network.NWInterface.
+// NWInterfaceType exposes static Swift Network.NWInterface members on a specific [Library].
 type NWInterfaceType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t NWInterfaceType) AdoptSwiftValue(owned *swiftgo.Value) (*NWInterface, er
 //
 // # Inspecting Interfaces
 //
-// - type
-// - NWInterface.InterfaceType
-// - name
-// - index
+//   - type
+//   - NWInterface.InterfaceType
+//   - name
+//   - index
 //
 // # Enumerations
 //
-// - NWInterface.RadioType
+//   - NWInterface.RadioType
 //
 // Introduced in macOS 10.14.
 //
@@ -202,6 +202,8 @@ func (t NWInterfaceType) Equal(lhs *NWInterface, rhs *NWInterface) (bool, error)
 }
 
 // NWInterfaceEqual calls Swift NWInterface.==(a:b:).
+//
+// Prefer [NWInterface.Equal] when comparing an existing value.
 func NWInterfaceEqual(lhs *NWInterface, rhs *NWInterface) (bool, error) {
 	return Default().NWInterface().Equal(lhs, rhs)
 }

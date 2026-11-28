@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateFormatStringType provides static members and constructors for Swift Foundation.Date.FormatString.
+// DateFormatStringType exposes static Swift Foundation.Date.FormatString members on a specific [Library].
 type DateFormatStringType struct {
 	lib *Library
 }
@@ -129,6 +129,8 @@ func (t DateFormatStringType) Equal(lhs *DateFormatString, rhs *DateFormatString
 }
 
 // DateFormatStringEqual calls Swift Date.FormatString.==(a:b:).
+//
+// Prefer [DateFormatString.Equal] when comparing an existing value.
 func DateFormatStringEqual(lhs *DateFormatString, rhs *DateFormatString) (bool, error) {
 	return Default().DateFormatString().Equal(lhs, rhs)
 }
@@ -293,7 +295,6 @@ func (t DateFormatStringType) swiftgenCallNewStringLiteral(value string) (*DateF
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

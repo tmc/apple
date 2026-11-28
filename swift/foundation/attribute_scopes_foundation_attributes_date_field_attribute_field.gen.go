@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesDateFieldAttributeFieldType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.
+// AttributeScopesFoundationAttributesDateFieldAttributeFieldType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field members on a specific [Library].
 type AttributeScopesFoundationAttributesDateFieldAttributeFieldType struct {
 	lib *Library
 }
@@ -46,23 +46,23 @@ func (t AttributeScopesFoundationAttributesDateFieldAttributeFieldType) AdoptSwi
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.amPM
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.day
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.dayOfYear
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.era
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.hour
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.minute
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.month
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.quarter
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.relatedGregorianYear
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.second
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.secondFraction
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.timeZone
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekOfMonth
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekOfYear
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekday
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekdayOrdinal
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.year
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.amPM
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.day
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.dayOfYear
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.era
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.hour
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.minute
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.month
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.quarter
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.relatedGregorianYear
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.second
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.secondFraction
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.timeZone
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekOfMonth
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekOfYear
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekday
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.weekdayOrdinal
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.year
 //
 // Introduced in macOS 12.0.
 //
@@ -148,6 +148,8 @@ func (t AttributeScopesFoundationAttributesDateFieldAttributeFieldType) Equal(lh
 }
 
 // AttributeScopesFoundationAttributesDateFieldAttributeFieldEqual calls Swift AttributeScopes.FoundationAttributes.DateFieldAttribute.Field.==(a:b:).
+//
+// Prefer [AttributeScopesFoundationAttributesDateFieldAttributeField.Equal] when comparing an existing value.
 func AttributeScopesFoundationAttributesDateFieldAttributeFieldEqual(lhs *AttributeScopesFoundationAttributesDateFieldAttributeField, rhs *AttributeScopesFoundationAttributesDateFieldAttributeField) (bool, error) {
 	return Default().AttributeScopesFoundationAttributesDateFieldAttributeField().Equal(lhs, rhs)
 }

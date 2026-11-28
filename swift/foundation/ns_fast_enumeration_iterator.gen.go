@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSFastEnumerationIteratorType provides static members and constructors for Swift Foundation.NSFastEnumerationIterator.
+// NSFastEnumerationIteratorType exposes static Swift Foundation.NSFastEnumerationIterator members on a specific [Library].
 type NSFastEnumerationIteratorType struct {
 	lib *Library
 }
@@ -41,7 +41,7 @@ func (t NSFastEnumerationIteratorType) AdoptSwiftValue(owned *swiftgo.Value) (*N
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // Introduced in macOS 10.10.
 //

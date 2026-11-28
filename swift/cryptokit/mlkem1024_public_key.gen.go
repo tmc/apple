@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLKEM1024PublicKeyType provides static members and constructors for Swift CryptoKit.MLKEM1024.PublicKey.
+// MLKEM1024PublicKeyType exposes static Swift CryptoKit.MLKEM1024.PublicKey members on a specific [Library].
 type MLKEM1024PublicKeyType struct {
 	lib *Library
 }
@@ -138,7 +138,6 @@ func (t MLKEM1024PublicKeyType) NewRawRepresentation[D DataProtocol](rawRepresen
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

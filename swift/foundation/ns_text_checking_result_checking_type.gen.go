@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSTextCheckingResultCheckingTypeType provides static members and constructors for Swift Foundation.NSTextCheckingResult.CheckingType.
+// NSTextCheckingResultCheckingTypeType exposes static Swift Foundation.NSTextCheckingResult.CheckingType members on a specific [Library].
 type NSTextCheckingResultCheckingTypeType struct {
 	lib *Library
 }
@@ -44,29 +44,29 @@ func (t NSTextCheckingResultCheckingTypeType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Constants
 //
-// - orthography
-// - spelling
-// - grammar
-// - date
-// - address
-// - link
-// - quote
-// - dash
-// - replacement
-// - correction
-// - regularExpression
-// - phoneNumber
-// - transitInformation
+//   - orthography
+//   - spelling
+//   - grammar
+//   - date
+//   - address
+//   - link
+//   - quote
+//   - dash
+//   - replacement
+//   - correction
+//   - regularExpression
+//   - phoneNumber
+//   - transitInformation
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Type Properties
 //
-// - allCustomTypes
-// - allSystemTypes
-// - allTypes
+//   - allCustomTypes
+//   - allSystemTypes
+//   - allTypes
 //
 // Introduced in macOS 10.0.
 //

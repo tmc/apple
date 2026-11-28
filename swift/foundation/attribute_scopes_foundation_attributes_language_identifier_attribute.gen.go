@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLanguageIdentifierAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute.
+// AttributeScopesFoundationAttributesLanguageIdentifierAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LanguageIdentifierAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesLanguageIdentifierAttributeType struct {
 	lib *Library
 }

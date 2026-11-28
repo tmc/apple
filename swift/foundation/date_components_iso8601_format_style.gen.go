@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateComponentsISO8601FormatStyleType provides static members and constructors for Swift Foundation.DateComponents.ISO8601FormatStyle.
+// DateComponentsISO8601FormatStyleType exposes static Swift Foundation.DateComponents.ISO8601FormatStyle members on a specific [Library].
 type DateComponentsISO8601FormatStyleType struct {
 	lib *Library
 }
@@ -52,29 +52,29 @@ func (t DateComponentsISO8601FormatStyleType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Initializers
 //
-// - init(dateSeparator:dateTimeSeparator:timeSeparator:timeZoneSeparator:includingFractionalSeconds:timeZone:)
+//   - init(dateSeparator:dateTimeSeparator:timeSeparator:timeZoneSeparator:includingFractionalSeconds:timeZone:)
 //
 // # Instance Properties
 //
-// - dateSeparator
-// - dateTimeSeparator
-// - includingFractionalSeconds
-// - timeSeparator
-// - timeZone
-// - timeZoneSeparator
+//   - dateSeparator
+//   - dateTimeSeparator
+//   - includingFractionalSeconds
+//   - timeSeparator
+//   - timeZone
+//   - timeZoneSeparator
 //
 // # Instance Methods
 //
-// - dateSeparator(_:)
-// - dateTimeSeparator(_:)
-// - day()
-// - month()
-// - time(includingFractionalSeconds:)
-// - timeSeparator(_:)
-// - timeZone(separator:)
-// - timeZoneSeparator(_:)
-// - weekOfYear()
-// - year()
+//   - dateSeparator(_:)
+//   - dateTimeSeparator(_:)
+//   - day()
+//   - month()
+//   - time(includingFractionalSeconds:)
+//   - timeSeparator(_:)
+//   - timeZone(separator:)
+//   - timeZoneSeparator(_:)
+//   - weekOfYear()
+//   - year()
 //
 // Introduced in macOS 26.0.
 //
@@ -339,6 +339,8 @@ func (t DateComponentsISO8601FormatStyleType) Equal(lhs *DateComponentsISO8601Fo
 }
 
 // DateComponentsISO8601FormatStyleEqual calls Swift DateComponents.ISO8601FormatStyle.==(lhs:rhs:).
+//
+// Prefer [DateComponentsISO8601FormatStyle.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DateComponentsISO8601FormatStyleEqual(lhs *DateComponentsISO8601FormatStyle, rhs *DateComponentsISO8601FormatStyle) (bool, error) {
 	return Default().DateComponentsISO8601FormatStyle().Equal(lhs, rhs)

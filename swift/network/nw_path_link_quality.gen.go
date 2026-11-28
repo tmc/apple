@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWPathLinkQualityType provides static members and constructors for Swift Network.NWPath.LinkQuality.
+// NWPathLinkQualityType exposes static Swift Network.NWPath.LinkQuality members on a specific [Library].
 type NWPathLinkQualityType struct {
 	lib *Library
 }
@@ -53,10 +53,10 @@ func (t NWPathLinkQualityType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPathLin
 //
 // # Enumeration Cases
 //
-// - NWPath.LinkQuality.good
-// - NWPath.LinkQuality.minimal
-// - NWPath.LinkQuality.moderate
-// - NWPath.LinkQuality.unknown
+//   - NWPath.LinkQuality.good
+//   - NWPath.LinkQuality.minimal
+//   - NWPath.LinkQuality.moderate
+//   - NWPath.LinkQuality.unknown
 //
 // Introduced in macOS 26.0.
 //
@@ -146,6 +146,8 @@ func (t NWPathLinkQualityType) Equal(lhs *NWPathLinkQuality, rhs *NWPathLinkQual
 }
 
 // NWPathLinkQualityEqual calls Swift NWPath.LinkQuality.==(a:b:).
+//
+// Prefer [NWPathLinkQuality.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func NWPathLinkQualityEqual(lhs *NWPathLinkQuality, rhs *NWPathLinkQuality) (bool, error) {
 	return Default().NWPathLinkQuality().Equal(lhs, rhs)

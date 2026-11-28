@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStylePercentConfigurationRoundingRuleType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Percent.Configuration.RoundingRule.
+// DecimalFormatStylePercentConfigurationRoundingRuleType exposes static Swift Foundation.Decimal.FormatStyle.Percent.Configuration.RoundingRule members on a specific [Library].
 type DecimalFormatStylePercentConfigurationRoundingRuleType struct {
 	lib *Library
 }

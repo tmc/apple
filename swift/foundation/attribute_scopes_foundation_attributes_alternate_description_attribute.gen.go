@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesAlternateDescriptionAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute.
+// AttributeScopesFoundationAttributesAlternateDescriptionAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.AlternateDescriptionAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesAlternateDescriptionAttributeType struct {
 	lib *Library
 }

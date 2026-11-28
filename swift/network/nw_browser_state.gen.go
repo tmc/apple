@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserStateType provides static members and constructors for Swift Network.NWBrowser.State.
+// NWBrowserStateType exposes static Swift Network.NWBrowser.State members on a specific [Library].
 type NWBrowserStateType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t NWBrowserStateType) AdoptSwiftValue(owned *swiftgo.Value) (*NWBrowserSta
 //
 // # States
 //
-// - NWBrowser.State.setup
-// - NWBrowser.State.ready
-// - NWBrowser.State.failed(_:)
-// - NWBrowser.State.cancelled
+//   - NWBrowser.State.setup
+//   - NWBrowser.State.ready
+//   - NWBrowser.State.failed(_:)
+//   - NWBrowser.State.cancelled
 //
 // # Enumeration Cases
 //
-// - NWBrowser.State.waiting(_:)
+//   - NWBrowser.State.waiting(_:)
 //
 // Introduced in macOS 10.15.
 //
@@ -573,6 +573,8 @@ func (t NWBrowserStateType) Equal(lhs *NWBrowserState, rhs *NWBrowserState) (boo
 }
 
 // NWBrowserStateEqual calls Swift NWBrowser.State.==(a:b:).
+//
+// Prefer [NWBrowserState.Equal] when comparing an existing value.
 func NWBrowserStateEqual(lhs *NWBrowserState, rhs *NWBrowserState) (bool, error) {
 	return Default().NWBrowserState().Equal(lhs, rhs)
 }

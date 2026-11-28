@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationPrecisionType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.Precision.
+// NumberFormatStyleConfigurationPrecisionType exposes static Swift Foundation.NumberFormatStyleConfiguration.Precision members on a specific [Library].
 type NumberFormatStyleConfigurationPrecisionType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t NumberFormatStyleConfigurationPrecisionType) AdoptSwiftValue(owned *swif
 //
 // # Precision configurations
 //
-// - significantDigits(_:)
-// - significantDigits(_:)
-// - integerAndFractionLength(integerLimits:fractionLimits:)
-// - integerAndFractionLength(integer:fraction:)
-// - integerLength(_:)
-// - integerLength(_:)
-// - fractionLength(_:)
-// - fractionLength(_:)
+//   - significantDigits(_:)
+//   - significantDigits(_:)
+//   - integerAndFractionLength(integerLimits:fractionLimits:)
+//   - integerAndFractionLength(integer:fraction:)
+//   - integerLength(_:)
+//   - integerLength(_:)
+//   - fractionLength(_:)
+//   - fractionLength(_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -113,7 +113,7 @@ var planNumberFormatStyleConfigurationPrecisionTypeSignificantDigits = swiftcall
 //
 // # Swift parameters
 //
-// - digits — The maximum number of significant digits to use when formatting values.
+//   - digits: The maximum number of significant digits to use when formatting values.
 //
 // # Return value
 //
@@ -141,7 +141,7 @@ func (t NumberFormatStyleConfigurationPrecisionType) SignificantDigits(digits in
 //
 // # Swift parameters
 //
-// - digits — The maximum number of significant digits to use when formatting values.
+//   - digits: The maximum number of significant digits to use when formatting values.
 //
 // # Return value
 //
@@ -169,8 +169,8 @@ var planNumberFormatStyleConfigurationPrecisionTypeIntegerAndFractionLength = sw
 //
 // # Swift parameters
 //
-// - integer — The number of digits to use when formatting the integer part of a number.
-// - fraction — The number of digits to use when formatting the fraction part of a number.
+//   - integer: The number of digits to use when formatting the integer part of a number.
+//   - fraction: The number of digits to use when formatting the fraction part of a number.
 //
 // # Return value
 //
@@ -198,8 +198,8 @@ func (t NumberFormatStyleConfigurationPrecisionType) IntegerAndFractionLength(in
 //
 // # Swift parameters
 //
-// - integer — The number of digits to use when formatting the integer part of a number.
-// - fraction — The number of digits to use when formatting the fraction part of a number.
+//   - integer: The number of digits to use when formatting the integer part of a number.
+//   - fraction: The number of digits to use when formatting the fraction part of a number.
 //
 // # Return value
 //
@@ -226,7 +226,7 @@ var planNumberFormatStyleConfigurationPrecisionTypeIntegerLength = swiftcall.Pla
 //
 // # Swift parameters
 //
-// - limits — A range from the minimum to the maximum number of digits to use when formatting the integer part of a number.
+//   - limits: A range from the minimum to the maximum number of digits to use when formatting the integer part of a number.
 //
 // # Return value
 //
@@ -274,7 +274,7 @@ func (t NumberFormatStyleConfigurationPrecisionType) IntegerLength[R RangeExpres
 //
 // # Swift parameters
 //
-// - limits — A range from the minimum to the maximum number of digits to use when formatting the integer part of a number.
+//   - limits: A range from the minimum to the maximum number of digits to use when formatting the integer part of a number.
 //
 // # Return value
 //
@@ -300,7 +300,7 @@ var planNumberFormatStyleConfigurationPrecisionTypeIntegerLengthInt = swiftcall.
 //
 // # Swift parameters
 //
-// - length — The number of digits to use when formatting the integer part of a number.
+//   - length: The number of digits to use when formatting the integer part of a number.
 //
 // # Return value
 //
@@ -326,7 +326,7 @@ func (t NumberFormatStyleConfigurationPrecisionType) IntegerLengthInt(length int
 //
 // # Swift parameters
 //
-// - length — The number of digits to use when formatting the integer part of a number.
+//   - length: The number of digits to use when formatting the integer part of a number.
 //
 // # Return value
 //
@@ -352,7 +352,7 @@ var planNumberFormatStyleConfigurationPrecisionTypeFractionLength = swiftcall.Pl
 //
 // # Swift parameters
 //
-// - length — The number of digits to use when formatting the fraction part of a number.
+//   - length: The number of digits to use when formatting the fraction part of a number.
 //
 // # Return value
 //
@@ -378,7 +378,7 @@ func (t NumberFormatStyleConfigurationPrecisionType) FractionLength(length int) 
 //
 // # Swift parameters
 //
-// - length — The number of digits to use when formatting the fraction part of a number.
+//   - length: The number of digits to use when formatting the fraction part of a number.
 //
 // # Return value
 //
@@ -434,6 +434,8 @@ func (t NumberFormatStyleConfigurationPrecisionType) Equal(lhs *NumberFormatStyl
 }
 
 // NumberFormatStyleConfigurationPrecisionEqual calls Swift NumberFormatStyleConfiguration.Precision.==(a:b:).
+//
+// Prefer [NumberFormatStyleConfigurationPrecision.Equal] when comparing an existing value.
 func NumberFormatStyleConfigurationPrecisionEqual(lhs *NumberFormatStyleConfigurationPrecision, rhs *NumberFormatStyleConfigurationPrecision) (bool, error) {
 	return Default().NumberFormatStyleConfigurationPrecision().Equal(lhs, rhs)
 }

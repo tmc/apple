@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationGroupingType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.Grouping.
+// NumberFormatStyleConfigurationGroupingType exposes static Swift Foundation.NumberFormatStyleConfiguration.Grouping members on a specific [Library].
 type NumberFormatStyleConfigurationGroupingType struct {
 	lib *Library
 }
@@ -48,8 +48,8 @@ func (t NumberFormatStyleConfigurationGroupingType) AdoptSwiftValue(owned *swift
 //
 // # Grouping configurations
 //
-// - automatic
-// - never
+//   - automatic
+//   - never
 //
 // Introduced in macOS 12.0.
 //
@@ -218,6 +218,8 @@ func (t NumberFormatStyleConfigurationGroupingType) Equal(lhs *NumberFormatStyle
 }
 
 // NumberFormatStyleConfigurationGroupingEqual calls Swift NumberFormatStyleConfiguration.Grouping.==(a:b:).
+//
+// Prefer [NumberFormatStyleConfigurationGrouping.Equal] when comparing an existing value.
 func NumberFormatStyleConfigurationGroupingEqual(lhs *NumberFormatStyleConfigurationGrouping, rhs *NumberFormatStyleConfigurationGrouping) (bool, error) {
 	return Default().NumberFormatStyleConfigurationGrouping().Equal(lhs, rhs)
 }

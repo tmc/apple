@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICMetadataType provides static members and constructors for Swift Network.QUIC.Metadata.
+// QUICMetadataType exposes static Swift Network.QUIC.Metadata members on a specific [Library].
 type QUICMetadataType struct {
 	lib *Library
 }

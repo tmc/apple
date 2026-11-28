@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateFormatStringStringInterpolationType provides static members and constructors for Swift Foundation.Date.FormatString.StringInterpolation.
+// DateFormatStringStringInterpolationType exposes static Swift Foundation.Date.FormatString.StringInterpolation members on a specific [Library].
 type DateFormatStringStringInterpolationType struct {
 	lib *Library
 }

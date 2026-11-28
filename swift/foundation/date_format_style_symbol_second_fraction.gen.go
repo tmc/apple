@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolSecondFractionType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.SecondFraction.
+// DateFormatStyleSymbolSecondFractionType exposes static Swift Foundation.Date.FormatStyle.Symbol.SecondFraction members on a specific [Library].
 type DateFormatStyleSymbolSecondFractionType struct {
 	lib *Library
 }
@@ -54,16 +54,16 @@ func (t DateFormatStyleSymbolSecondFractionType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Modifying a Second Fraction
 //
-// - fractional(_:)
-// - milliseconds(_:)
+//   - fractional(_:)
+//   - milliseconds(_:)
 //
 // # Comparing Second Fractions
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -149,6 +149,8 @@ func (t DateFormatStyleSymbolSecondFractionType) Equal(lhs *DateFormatStyleSymbo
 }
 
 // DateFormatStyleSymbolSecondFractionEqual calls Swift Date.FormatStyle.Symbol.SecondFraction.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolSecondFraction.Equal] when comparing an existing value.
 func DateFormatStyleSymbolSecondFractionEqual(lhs *DateFormatStyleSymbolSecondFraction, rhs *DateFormatStyleSymbolSecondFraction) (bool, error) {
 	return Default().DateFormatStyleSymbolSecondFraction().Equal(lhs, rhs)
 }
@@ -235,7 +237,7 @@ var planDateFormatStyleSymbolSecondFractionTypeFractional = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - val — Length of the string representation of the fractional seconds component.
+//   - val: Length of the string representation of the fractional seconds component.
 //
 // # Return value
 //
@@ -261,7 +263,7 @@ func (t DateFormatStyleSymbolSecondFractionType) Fractional(valArg int) (*DateFo
 //
 // # Swift parameters
 //
-// - val — Length of the string representation of the fractional seconds component.
+//   - val: Length of the string representation of the fractional seconds component.
 //
 // # Return value
 //
@@ -287,7 +289,7 @@ var planDateFormatStyleSymbolSecondFractionTypeMilliseconds = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - val — Length of the string representation of the number of milliseconds elapsed in a day.
+//   - val: Length of the string representation of the number of milliseconds elapsed in a day.
 //
 // # Return value
 //
@@ -313,7 +315,7 @@ func (t DateFormatStyleSymbolSecondFractionType) Milliseconds(valArg int) (*Date
 //
 // # Swift parameters
 //
-// - val — Length of the string representation of the number of milliseconds elapsed in a day.
+//   - val: Length of the string representation of the number of milliseconds elapsed in a day.
 //
 // # Return value
 //

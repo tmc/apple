@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IndexSetRangeViewType provides static members and constructors for Swift Foundation.IndexSet.RangeView.
+// IndexSetRangeViewType exposes static Swift Foundation.IndexSet.RangeView members on a specific [Library].
 type IndexSetRangeViewType struct {
 	lib *Library
 }
@@ -48,14 +48,14 @@ func (t IndexSetRangeViewType) AdoptSwiftValue(owned *swiftgo.Value) (*IndexSetR
 //
 // # Counting Indexes
 //
-// - count
-// - first
-// - isEmpty
-// - last
+//   - count
+//   - first
+//   - isEmpty
+//   - last
 //
 // # Testing for Inclusion in the Range
 //
-// - contains(_:)
+//   - contains(_:)
 //
 // Introduced in macOS 10.10.
 //
@@ -141,6 +141,8 @@ func (t IndexSetRangeViewType) Equal(lhs *IndexSetRangeView, rhs *IndexSetRangeV
 }
 
 // IndexSetRangeViewEqual calls Swift IndexSet.RangeView.==(lhs:rhs:).
+//
+// Prefer [IndexSetRangeView.Equal] when comparing an existing value.
 func IndexSetRangeViewEqual(lhs *IndexSetRangeView, rhs *IndexSetRangeView) (bool, error) {
 	return Default().IndexSetRangeView().Equal(lhs, rhs)
 }

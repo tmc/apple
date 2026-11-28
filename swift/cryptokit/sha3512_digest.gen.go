@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SHA3512DigestType provides static members and constructors for Swift CryptoKit.SHA3_512Digest.
+// SHA3512DigestType exposes static Swift CryptoKit.SHA3_512Digest members on a specific [Library].
 type SHA3512DigestType struct {
 	lib *Library
 }
@@ -51,15 +51,15 @@ func (t SHA3512DigestType) AdoptSwiftValue(owned *swiftgo.Value) (*SHA3512Digest
 //
 // # Instance Properties
 //
-// - description
+//   - description
 //
 // # Instance Methods
 //
-// - hash(into:)
+//   - hash(into:)
 //
 // # Type Properties
 //
-// - byteCount
+//   - byteCount
 //
 // Introduced in macOS 26.0.
 //
@@ -173,7 +173,7 @@ var planSHA3512DigestHash = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - hasher — The hash function to use when combining the components of the digest.
+//   - hasher: The hash function to use when combining the components of the digest.
 //
 // See https://developer.apple.com/documentation/cryptokit/sha3_512digest/hash%28into:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// StringStyleType provides static members and constructors for Swift Foundation.StringStyle.
+// StringStyleType exposes static Swift Foundation.StringStyle members on a specific [Library].
 type StringStyleType struct {
 	lib *Library
 }
@@ -161,6 +161,8 @@ func (t StringStyleType) Equal(lhs *StringStyle, rhs *StringStyle) (bool, error)
 }
 
 // StringStyleEqual calls Swift StringStyle.==(a:b:).
+//
+// Prefer [StringStyle.Equal] when comparing an existing value.
 func StringStyleEqual(lhs *StringStyle, rhs *StringStyle) (bool, error) {
 	return Default().StringStyle().Equal(lhs, rhs)
 }

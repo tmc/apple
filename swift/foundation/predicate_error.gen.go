@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateErrorType provides static members and constructors for Swift Foundation.PredicateError.
+// PredicateErrorType exposes static Swift Foundation.PredicateError members on a specific [Library].
 type PredicateErrorType struct {
 	lib *Library
 }
@@ -48,10 +48,10 @@ func (t PredicateErrorType) AdoptSwiftValue(owned *swiftgo.Value) (*PredicateErr
 //
 // # Errors
 //
-// - forceCastFailure
-// - forceUnwrapFailure
-// - invalidInput
-// - undefinedVariable
+//   - forceCastFailure
+//   - forceUnwrapFailure
+//   - invalidInput
+//   - undefinedVariable
 //
 // Introduced in macOS 14.0.
 //
@@ -162,6 +162,8 @@ func (t PredicateErrorType) Equal(lhs *PredicateError, rhs *PredicateError) (boo
 }
 
 // PredicateErrorEqual calls Swift PredicateError.==(lhs:rhs:).
+//
+// Prefer [PredicateError.Equal] when comparing an existing value.
 func PredicateErrorEqual(lhs *PredicateError, rhs *PredicateError) (bool, error) {
 	return Default().PredicateError().Equal(lhs, rhs)
 }

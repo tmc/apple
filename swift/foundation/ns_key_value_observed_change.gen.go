@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSKeyValueObservedChangeType provides static members and constructors for Swift Foundation.NSKeyValueObservedChange.
+// NSKeyValueObservedChangeType exposes static Swift Foundation.NSKeyValueObservedChange members on a specific [Library].
 type NSKeyValueObservedChangeType struct {
 	lib *Library
 }
@@ -56,15 +56,15 @@ func (t NSKeyValueObservedChangeType) SwiftType(typeArgs ...swiftruntime.Type) (
 //
 // # Instance Properties
 //
-// - indexes
-// - isPrior
-// - kind
-// - newValue
-// - oldValue
+//   - indexes
+//   - isPrior
+//   - kind
+//   - newValue
+//   - oldValue
 //
 // # Type Aliases
 //
-// - NSKeyValueObservedChange.Kind
+//   - NSKeyValueObservedChange.Kind
 //
 // Introduced in macOS 10.10.
 //

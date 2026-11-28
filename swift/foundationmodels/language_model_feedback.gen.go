@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelFeedbackType provides static members and constructors for Swift FoundationModels.LanguageModelFeedback.
+// LanguageModelFeedbackType exposes static Swift FoundationModels.LanguageModelFeedback members on a specific [Library].
 type LanguageModelFeedbackType struct {
 	lib *Library
 }
@@ -47,9 +47,9 @@ func (t LanguageModelFeedbackType) AdoptSwiftValue(owned *swiftgo.Value) (*Langu
 //
 // # Creating feedback
 //
-// - LanguageModelFeedback.Issue
-// - LanguageModelFeedback.Sentiment
-// - logFeedbackAttachment(sentiment:issues:desiredOutput:)
+//   - LanguageModelFeedback.Issue
+//   - LanguageModelFeedback.Sentiment
+//   - logFeedbackAttachment(sentiment:issues:desiredOutput:)
 //
 // Introduced in macOS 26.0.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// RunLoopSchedulerTimeTypeType provides static members and constructors for Swift Foundation.RunLoop.SchedulerTimeType.
+// RunLoopSchedulerTimeTypeType exposes static Swift Foundation.RunLoop.SchedulerTimeType members on a specific [Library].
 type RunLoopSchedulerTimeTypeType struct {
 	lib *Library
 }
@@ -47,17 +47,17 @@ func (t RunLoopSchedulerTimeTypeType) AdoptSwiftValue(owned *swiftgo.Value) (*Ru
 //
 // # Creating Scheduler Times
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Working with Scheduler Time Intervals
 //
-// - RunLoop.SchedulerTimeType.Stride
-// - advanced(by:)
-// - distance(to:)
+//   - RunLoop.SchedulerTimeType.Stride
+//   - advanced(by:)
+//   - distance(to:)
 //
 // # Inspecting Properties
 //
-// - date
+//   - date
 //
 // Introduced in macOS 10.15.
 //
@@ -133,7 +133,7 @@ var planRunLoopSchedulerTimeTypeTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to represent.
+//   - date: The date to represent.
 //
 // Introduced in macOS 10.15.
 //
@@ -185,7 +185,7 @@ func (t RunLoopSchedulerTimeTypeType) swiftgenCallNew(date *Date) (*RunLoopSched
 //
 // # Swift parameters
 //
-// - date — The date to represent.
+//   - date: The date to represent.
 //
 // Introduced in macOS 10.15.
 //
@@ -207,7 +207,7 @@ var planRunLoopSchedulerTimeTypeDistance = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — Another run loop time.
+//   - other: Another run loop time.
 //
 // # Return value
 //
@@ -239,7 +239,7 @@ var planRunLoopSchedulerTimeTypeAdvanced = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - n — A time interval to advance.
+//   - n: A time interval to advance.
 //
 // # Return value
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NotificationCenterNotificationsType provides static members and constructors for Swift Foundation.NotificationCenter.Notifications.
+// NotificationCenterNotificationsType exposes static Swift Foundation.NotificationCenter.Notifications members on a specific [Library].
 type NotificationCenterNotificationsType struct {
 	lib *Library
 }
@@ -47,7 +47,7 @@ func (t NotificationCenterNotificationsType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Creating an Iterator
 //
-// - NotificationCenter.Notifications.Iterator
+//   - NotificationCenter.Notifications.Iterator
 //
 // Introduced in macOS 12.0.
 //

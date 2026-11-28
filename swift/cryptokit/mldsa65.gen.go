@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLDSA65Type provides static members and constructors for Swift CryptoKit.MLDSA65.
+// MLDSA65Type exposes static Swift CryptoKit.MLDSA65 members on a specific [Library].
 type MLDSA65Type struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t MLDSA65Type) AdoptSwiftValue(owned *swiftgo.Value) (*MLDSA65, error) {
 //
 // # Keys
 //
-// - MLDSA65.PrivateKey
-// - MLDSA65.PublicKey
+//   - MLDSA65.PrivateKey
+//   - MLDSA65.PublicKey
 //
 // Introduced in macOS 26.0.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolDayOfYearType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.DayOfYear.
+// DateFormatStyleSymbolDayOfYearType exposes static Swift Foundation.Date.FormatStyle.Symbol.DayOfYear members on a specific [Library].
 type DateFormatStyleSymbolDayOfYearType struct {
 	lib *Library
 }
@@ -56,17 +56,17 @@ func (t DateFormatStyleSymbolDayOfYearType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Modifying a Day of Year Value
 //
-// - defaultDigits
-// - threeDigits
-// - twoDigits
+//   - defaultDigits
+//   - threeDigits
+//   - twoDigits
 //
 // # Comparing Day of Year Values
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -152,6 +152,8 @@ func (t DateFormatStyleSymbolDayOfYearType) Equal(lhs *DateFormatStyleSymbolDayO
 }
 
 // DateFormatStyleSymbolDayOfYearEqual calls Swift Date.FormatStyle.Symbol.DayOfYear.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolDayOfYear.Equal] when comparing an existing value.
 func DateFormatStyleSymbolDayOfYearEqual(lhs *DateFormatStyleSymbolDayOfYear, rhs *DateFormatStyleSymbolDayOfYear) (bool, error) {
 	return Default().DateFormatStyleSymbolDayOfYear().Equal(lhs, rhs)
 }

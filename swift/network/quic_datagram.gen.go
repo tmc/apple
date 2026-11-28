@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICDatagramType provides static members and constructors for Swift Network.QUICDatagram.
+// QUICDatagramType exposes static Swift Network.QUICDatagram members on a specific [Library].
 type QUICDatagramType struct {
 	lib *Library
 }

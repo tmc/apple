@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// KeyPathComparatorType provides static members and constructors for Swift Foundation.KeyPathComparator.
+// KeyPathComparatorType exposes static Swift Foundation.KeyPathComparator members on a specific [Library].
 type KeyPathComparatorType struct {
 	lib *Library
 }
@@ -59,16 +59,16 @@ func (t KeyPathComparatorType) SwiftType(typeArgs ...swiftruntime.Type) (swiftru
 //
 // # Inspecting Key Path Comparators
 //
-// - keyPath
+//   - keyPath
 //
 // # Initializers
 //
-// - init(_:comparator:)
-// - init(_:comparator:)
-// - init(_:comparator:order:)
-// - init(_:comparator:order:)
-// - init(_:order:)
-// - init(_:order:)
+//   - init(_:comparator:)
+//   - init(_:comparator:)
+//   - init(_:comparator:order:)
+//   - init(_:comparator:order:)
+//   - init(_:order:)
+//   - init(_:order:)
 //
 // Introduced in macOS 12.0.
 //

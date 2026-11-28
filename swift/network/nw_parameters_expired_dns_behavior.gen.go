@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWParametersExpiredDNSBehaviorType provides static members and constructors for Swift Network.NWParameters.ExpiredDNSBehavior.
+// NWParametersExpiredDNSBehaviorType exposes static Swift Network.NWParameters.ExpiredDNSBehavior members on a specific [Library].
 type NWParametersExpiredDNSBehaviorType struct {
 	lib *Library
 }
@@ -48,13 +48,13 @@ func (t NWParametersExpiredDNSBehaviorType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Behaviors
 //
-// - NWParameters.ExpiredDNSBehavior.systemDefault
-// - NWParameters.ExpiredDNSBehavior.allow
-// - NWParameters.ExpiredDNSBehavior.prohibit
+//   - NWParameters.ExpiredDNSBehavior.systemDefault
+//   - NWParameters.ExpiredDNSBehavior.allow
+//   - NWParameters.ExpiredDNSBehavior.prohibit
 //
 // # Enumeration Cases
 //
-// - NWParameters.ExpiredDNSBehavior.persistent
+//   - NWParameters.ExpiredDNSBehavior.persistent
 //
 // Introduced in macOS 10.14.
 //
@@ -140,6 +140,8 @@ func (t NWParametersExpiredDNSBehaviorType) Equal(lhs *NWParametersExpiredDNSBeh
 }
 
 // NWParametersExpiredDNSBehaviorEqual calls Swift NWParameters.ExpiredDNSBehavior.==(a:b:).
+//
+// Prefer [NWParametersExpiredDNSBehavior.Equal] when comparing an existing value.
 func NWParametersExpiredDNSBehaviorEqual(lhs *NWParametersExpiredDNSBehavior, rhs *NWParametersExpiredDNSBehavior) (bool, error) {
 	return Default().NWParametersExpiredDNSBehavior().Equal(lhs, rhs)
 }

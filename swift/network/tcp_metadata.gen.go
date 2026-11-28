@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TCPMetadataType provides static members and constructors for Swift Network.TCP.Metadata.
+// TCPMetadataType exposes static Swift Network.TCP.Metadata members on a specific [Library].
 type TCPMetadataType struct {
 	lib *Library
 }

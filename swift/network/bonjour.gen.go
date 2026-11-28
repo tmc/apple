@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// BonjourType provides static members and constructors for Swift Network.Bonjour.
+// BonjourType exposes static Swift Network.Bonjour members on a specific [Library].
 type BonjourType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t BonjourType) AdoptSwiftValue(owned *swiftgo.Value) (*Bonjour, error) {
 //
 // # Structures
 //
-// - Bonjour.Endpoint
+//   - Bonjour.Endpoint
 //
 // Introduced in macOS 26.0.
 //
@@ -104,9 +104,9 @@ var planBonjourTypeBonjour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - type — The Bonjour type to browse for.
-// - domain — Optional Bonjour domain to browse in. If not specified, uses the Bonjour default browse domain, nil, which is recommended in most cases.
-// - includeTxtRecord — Boolean specifying whether to query for TXT records.
+//   - type: The Bonjour type to browse for.
+//   - domain: Optional Bonjour domain to browse in. If not specified, uses the Bonjour default browse domain, nil, which is recommended in most cases.
+//   - includeTxtRecord: Boolean specifying whether to query for TXT records.
 //
 // See https://developer.apple.com/documentation/network/browserprovider/bonjour%28_:domain:includetxtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -156,9 +156,9 @@ func (t BonjourType) Bonjour(typeArg string, domain *string, includeTxtRecord bo
 //
 // # Swift parameters
 //
-// - type — The Bonjour type to browse for.
-// - domain — Optional Bonjour domain to browse in. If not specified, uses the Bonjour default browse domain, nil, which is recommended in most cases.
-// - includeTxtRecord — Boolean specifying whether to query for TXT records.
+//   - type: The Bonjour type to browse for.
+//   - domain: Optional Bonjour domain to browse in. If not specified, uses the Bonjour default browse domain, nil, which is recommended in most cases.
+//   - includeTxtRecord: Boolean specifying whether to query for TXT records.
 //
 // See https://developer.apple.com/documentation/network/browserprovider/bonjour%28_:domain:includetxtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

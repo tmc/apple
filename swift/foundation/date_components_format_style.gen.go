@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateComponentsFormatStyleType provides static members and constructors for Swift Foundation.Date.ComponentsFormatStyle.
+// DateComponentsFormatStyleType exposes static Swift Foundation.Date.ComponentsFormatStyle members on a specific [Library].
 type DateComponentsFormatStyleType struct {
 	lib *Library
 }
@@ -48,28 +48,28 @@ func (t DateComponentsFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Structures
 //
-// - Date.ComponentsFormatStyle.Field
-// - Date.ComponentsFormatStyle.Style
+//   - Date.ComponentsFormatStyle.Field
+//   - Date.ComponentsFormatStyle.Style
 //
 // # Initializers
 //
-// - init(style:locale:calendar:fields:)
+//   - init(style:locale:calendar:fields:)
 //
 // # Instance Properties
 //
-// - calendar
-// - fields
-// - isPositive
-// - locale
-// - style
+//   - calendar
+//   - fields
+//   - isPositive
+//   - locale
+//   - style
 //
 // # Instance Methods
 //
-// - calendar(_:)
+//   - calendar(_:)
 //
 // # Default Implementations
 //
-// - DiscreteFormatStyle Implementations
+//   - DiscreteFormatStyle Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -276,6 +276,8 @@ func (t DateComponentsFormatStyleType) Equal(lhs *DateComponentsFormatStyle, rhs
 }
 
 // DateComponentsFormatStyleEqual calls Swift Date.ComponentsFormatStyle.==(a:b:).
+//
+// Prefer [DateComponentsFormatStyle.Equal] when comparing an existing value.
 func DateComponentsFormatStyleEqual(lhs *DateComponentsFormatStyle, rhs *DateComponentsFormatStyle) (bool, error) {
 	return Default().DateComponentsFormatStyle().Equal(lhs, rhs)
 }

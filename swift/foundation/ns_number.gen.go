@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSNumberType provides static members and constructors for Swift Foundation.NSNumber.
+// NSNumberType exposes static Swift Foundation.NSNumber members on a specific [Library].
 type NSNumberType struct {
 	lib *Library
 }
@@ -55,79 +55,79 @@ func (t NSNumberType) AdoptSwiftValue(owned *swiftgo.Value) (*NSNumber, error) {
 //
 // As with any class cluster, subclasses of NSNumber must override the primitive methods of its superclass, NSValue. In addition, there are two requirements around the data type your subclass represents:
 //
-// - Your implementation of objCType must return one of “c”, “C”, “s”, “S”, “i”, “I”, “l”, “L”, “q”, “Q”, “f”, and “d”. This is required for the other methods of NSNumber to behave correctly.
+//   - Your implementation of objCType must return one of “c”, “C”, “s”, “S”, “i”, “I”, “l”, “L”, “q”, “Q”, “f”, and “d”. This is required for the other methods of NSNumber to behave correctly.
 //
-// - Your subclass must override the accessor method that corresponds to the declared type—for example, if your implementation of objCType returns  “i”, you must override int32Value.
+//   - Your subclass must override the accessor method that corresponds to the declared type—for example, if your implementation of objCType returns  “i”, you must override int32Value.
 //
 // # Initializing an NSNumber Object
 //
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
-// - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
+//   - init(value:)
 //
 // # Accessing Numeric Values
 //
-// - boolValue
-// - int8Value
-// - decimalValue
-// - doubleValue
-// - floatValue
-// - int32Value
-// - intValue
-// - int64Value
-// - int16Value
-// - uint8Value
-// - uintValue
-// - uint32Value
-// - uint64Value
-// - uint16Value
+//   - boolValue
+//   - int8Value
+//   - decimalValue
+//   - doubleValue
+//   - floatValue
+//   - int32Value
+//   - intValue
+//   - int64Value
+//   - int16Value
+//   - uint8Value
+//   - uintValue
+//   - uint32Value
+//   - uint64Value
+//   - uint16Value
 //
 // # Retrieving String Representations
 //
-// - description(withLocale:)
-// - stringValue
+//   - description(withLocale:)
+//   - stringValue
 //
 // # Comparing NSNumber Objects
 //
-// - compare(_:)
-// - isEqual(to:)
+//   - compare(_:)
+//   - isEqual(to:)
 //
 // # Number Validation
 //
-// - NSDecimalIsNotANumber(_:)
+//   - NSDecimalIsNotANumber(_:)
 //
 // # Initializers
 //
-// - init(bool:)
-// - init(char:)
-// - init(coder:)
-// - init(double:)
-// - init(float:)
-// - init(int:)
-// - init(integer:)
-// - init(longLong:)
-// - init(short:)
-// - init(unsignedChar:)
-// - init(unsignedInt:)
-// - init(unsignedInteger:)
-// - init(unsignedLongLong:)
-// - init(unsignedShort:)
+//   - init(bool:)
+//   - init(char:)
+//   - init(coder:)
+//   - init(double:)
+//   - init(float:)
+//   - init(int:)
+//   - init(integer:)
+//   - init(longLong:)
+//   - init(short:)
+//   - init(unsignedChar:)
+//   - init(unsignedInt:)
+//   - init(unsignedInteger:)
+//   - init(unsignedLongLong:)
+//   - init(unsignedShort:)
 //
 // # Default Implementations
 //
-// - ExpressibleByBooleanLiteral Implementations
-// - ExpressibleByFloatLiteral Implementations
-// - ExpressibleByIntegerLiteral Implementations
+//   - ExpressibleByBooleanLiteral Implementations
+//   - ExpressibleByFloatLiteral Implementations
+//   - ExpressibleByIntegerLiteral Implementations
 //
 // Introduced in macOS 10.0.
 //

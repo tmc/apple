@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDataType provides static members and constructors for Swift Foundation.NSData.
+// NSDataType exposes static Swift Foundation.NSData members on a specific [Library].
 type NSDataType struct {
 	lib *Library
 }
@@ -61,83 +61,83 @@ func (t NSDataType) AdoptSwiftValue(owned *swiftgo.Value) (*NSData, error) {
 //
 // # Creating Data
 //
-// - init(bytes:length:)
-// - init(bytesNoCopy:length:)
-// - init(bytesNoCopy:length:deallocator:)
-// - init(bytesNoCopy:length:freeWhenDone:)
-// - init(data:)
+//   - init(bytes:length:)
+//   - init(bytesNoCopy:length:)
+//   - init(bytesNoCopy:length:deallocator:)
+//   - init(bytesNoCopy:length:freeWhenDone:)
+//   - init(data:)
 //
 // # Reading Data from a File
 //
-// - init(contentsOfFile:)
-// - init(contentsOfFile:options:)
-// - NSData.ReadingOptions
-// - init(contentsOfMappedFile:)
-// - dataWithContentsOfMappedFile(_:)
+//   - init(contentsOfFile:)
+//   - init(contentsOfFile:options:)
+//   - NSData.ReadingOptions
+//   - init(contentsOfMappedFile:)
+//   - dataWithContentsOfMappedFile(_:)
 //
 // # Writing Data to a File
 //
-// - write(toFile:atomically:)
-// - write(toFile:options:)
-// - write(to:atomically:)
-// - write(to:options:)
-// - NSData.WritingOptions
+//   - write(toFile:atomically:)
+//   - write(toFile:options:)
+//   - write(to:atomically:)
+//   - write(to:options:)
+//   - NSData.WritingOptions
 //
 // # Encoding and Decoding Base64 Representations
 //
-// - init(base64EncodedData:options:)
-// - init(base64Encoding:)
-// - init(base64EncodedString:options:)
-// - base64EncodedData(options:)
-// - base64EncodedString(options:)
-// - base64Encoding()
-// - NSData.Base64EncodingOptions
-// - NSData.Base64DecodingOptions
+//   - init(base64EncodedData:options:)
+//   - init(base64Encoding:)
+//   - init(base64EncodedString:options:)
+//   - base64EncodedData(options:)
+//   - base64EncodedString(options:)
+//   - base64Encoding()
+//   - NSData.Base64EncodingOptions
+//   - NSData.Base64DecodingOptions
 //
 // # Accessing Underlying Bytes
 //
-// - bytes
-// - enumerateBytes(_:)
-// - getBytes(_:)
-// - getBytes(_:length:)
-// - getBytes(_:range:)
+//   - bytes
+//   - enumerateBytes(_:)
+//   - getBytes(_:)
+//   - getBytes(_:length:)
+//   - getBytes(_:range:)
 //
 // # Finding Data
 //
-// - subdata(with:)
-// - range(of:options:in:)
-// - NSData.SearchOptions
+//   - subdata(with:)
+//   - range(of:options:in:)
+//   - NSData.SearchOptions
 //
 // # Testing Data
 //
-// - isEqual(to:)
-// - length
+//   - isEqual(to:)
+//   - length
 //
 // # Describing Data
 //
-// - description
+//   - description
 //
 // # Compressing and Decompressing Data
 //
-// - compressed(using:)
-// - decompressed(using:)
-// - NSData.CompressionAlgorithm
-// - NSCompressionErrorMaximum
-// - NSCompressionErrorMinimum
-// - NSCompressionFailedError
-// - NSDecompressionFailedError
+//   - compressed(using:)
+//   - decompressed(using:)
+//   - NSData.CompressionAlgorithm
+//   - NSCompressionErrorMaximum
+//   - NSCompressionErrorMinimum
+//   - NSCompressionFailedError
+//   - NSDecompressionFailedError
 //
 // # Initializers
 //
-// - init(base64Encoded:options:)
-// - init(base64Encoded:options:)
-// - init(coder:)
-// - init(contentsOf:)
-// - init(contentsOf:options:)
+//   - init(base64Encoded:options:)
+//   - init(base64Encoded:options:)
+//   - init(coder:)
+//   - init(contentsOf:)
+//   - init(contentsOf:options:)
 //
 // # Default Implementations
 //
-// - NSData Implementations
+//   - NSData Implementations
 //
 // Introduced in macOS 10.0.
 //

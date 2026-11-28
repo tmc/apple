@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWEthernetChannelStateType provides static members and constructors for Swift Network.NWEthernetChannel.State.
+// NWEthernetChannelStateType exposes static Swift Network.NWEthernetChannel.State members on a specific [Library].
 type NWEthernetChannelStateType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t NWEthernetChannelStateType) AdoptSwiftValue(owned *swiftgo.Value) (*NWEt
 //
 // # States
 //
-// - NWEthernetChannel.State.setup
-// - NWEthernetChannel.State.waiting(_:)
-// - NWEthernetChannel.State.preparing
-// - NWEthernetChannel.State.ready
-// - NWEthernetChannel.State.failed(_:)
-// - NWEthernetChannel.State.cancelled
+//   - NWEthernetChannel.State.setup
+//   - NWEthernetChannel.State.waiting(_:)
+//   - NWEthernetChannel.State.preparing
+//   - NWEthernetChannel.State.ready
+//   - NWEthernetChannel.State.failed(_:)
+//   - NWEthernetChannel.State.cancelled
 //
 // Introduced in macOS 10.15.
 //
@@ -628,6 +628,8 @@ func (t NWEthernetChannelStateType) Equal(lhs *NWEthernetChannelState, rhs *NWEt
 }
 
 // NWEthernetChannelStateEqual calls Swift NWEthernetChannel.State.==(a:b:).
+//
+// Prefer [NWEthernetChannelState.Equal] when comparing an existing value.
 func NWEthernetChannelStateEqual(lhs *NWEthernetChannelState, rhs *NWEthernetChannelState) (bool, error) {
 	return Default().NWEthernetChannelState().Equal(lhs, rhs)
 }

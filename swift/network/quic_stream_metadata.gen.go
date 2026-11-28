@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICStreamMetadataType provides static members and constructors for Swift Network.QUICStream.Metadata.
+// QUICStreamMetadataType exposes static Swift Network.QUICStream.Metadata members on a specific [Library].
 type QUICStreamMetadataType struct {
 	lib *Library
 }

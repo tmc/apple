@@ -18,7 +18,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveMLDSA65PrivateKeyType provides static members and constructors for Swift CryptoKit.SecureEnclave.MLDSA65.PrivateKey.
+// SecureEnclaveMLDSA65PrivateKeyType exposes static Swift CryptoKit.SecureEnclave.MLDSA65.PrivateKey members on a specific [Library].
 type SecureEnclaveMLDSA65PrivateKeyType struct {
 	lib *Library
 }
@@ -216,7 +216,6 @@ func (t SecureEnclaveMLDSA65PrivateKeyType) NewAccessControlAuthenticationContex
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)
 		return callErr
@@ -233,20 +232,13 @@ func NewSecureEnclaveMLDSA65PrivateKeyAccessControlAuthenticationContext(accessC
 	return Default().SecureEnclaveMLDSA65PrivateKey().NewAccessControlAuthenticationContext(accessControl, authenticationContext)
 }
 
-// SecureEnclave.MLDSA65.PrivateKey.init(accessControl:authenticationContext:) with trailing default
-var planSecureEnclaveMLDSA65PrivateKeyTypeNewAccessControl = swiftcall.Plan{
-	Symbol: "$s9CryptoKit13SecureEnclaveO7MLDSA65O10PrivateKeyV13accessControl21authenticationContextAGSo09SecAccessI3Refa_So9LAContextCSgtKcfC", IndirectResult: true, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewAccessControl calls Swift SecureEnclave.MLDSA65.PrivateKey.init(accessControl:authenticationContext:) with trailing default. The caller keeps the foreign reference alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func (t SecureEnclaveMLDSA65PrivateKeyType) NewAccessControl(accessControl security.SecAccessControlRef) (*SecureEnclaveMLDSA65PrivateKey, error) {
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	bp, err := t.lib.bind(planSecureEnclaveMLDSA65PrivateKeyTypeNewAccessControl)
+	bp, err := t.lib.bind(planSecureEnclaveMLDSA65PrivateKeyTypeNewAccessControlAuthenticationContext)
 	if err != nil {
 		return nil, err
 	}
@@ -294,7 +286,6 @@ func (t SecureEnclaveMLDSA65PrivateKeyType) NewAccessControl(accessControl secur
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		called = importedReferenceCalled(callErr)
@@ -410,7 +401,6 @@ func (t SecureEnclaveMLDSA65PrivateKeyType) NewDataRepresentation[D DataProtocol
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		called = importedReferenceCalled(callErr)

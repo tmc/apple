@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolVerbatimHourClockType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock.
+// DateFormatStyleSymbolVerbatimHourClockType exposes static Swift Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock members on a specific [Library].
 type DateFormatStyleSymbolVerbatimHourClockType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t DateFormatStyleSymbolVerbatimHourClockType) AdoptSwiftValue(owned *swift
 //
 // # Modifying a Verbatim Hour Clock
 //
-// - twelveHour
-// - twentyFourHour
+//   - twelveHour
+//   - twentyFourHour
 //
 // # Comparing Verbatim Hour Clocks
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -205,6 +205,8 @@ func (t DateFormatStyleSymbolVerbatimHourClockType) Equal(lhs *DateFormatStyleSy
 }
 
 // DateFormatStyleSymbolVerbatimHourClockEqual calls Swift Date.FormatStyle.Symbol.VerbatimHour.Clock.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolVerbatimHourClock.Equal] when comparing an existing value.
 func DateFormatStyleSymbolVerbatimHourClockEqual(lhs *DateFormatStyleSymbolVerbatimHourClock, rhs *DateFormatStyleSymbolVerbatimHourClock) (bool, error) {
 	return Default().DateFormatStyleSymbolVerbatimHourClock().Equal(lhs, rhs)
 }

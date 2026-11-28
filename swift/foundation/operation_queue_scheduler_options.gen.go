@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// OperationQueueSchedulerOptionsType provides static members and constructors for Swift Foundation.OperationQueue.SchedulerOptions.
+// OperationQueueSchedulerOptionsType exposes static Swift Foundation.OperationQueue.SchedulerOptions members on a specific [Library].
 type OperationQueueSchedulerOptionsType struct {
 	lib *Library
 }

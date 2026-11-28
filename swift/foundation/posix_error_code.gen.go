@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// POSIXErrorCodeType provides static members and constructors for Swift _DarwinFoundation1.POSIXErrorCode.
+// POSIXErrorCodeType exposes static Swift _DarwinFoundation1.POSIXErrorCode members on a specific [Library].
 type POSIXErrorCodeType struct {
 	lib *Library
 }

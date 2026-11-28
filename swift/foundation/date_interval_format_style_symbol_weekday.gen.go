@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalFormatStyleSymbolWeekdayType provides static members and constructors for Swift Foundation.Date.IntervalFormatStyle.Symbol.Weekday.
+// DateIntervalFormatStyleSymbolWeekdayType exposes static Swift Foundation.Date.IntervalFormatStyle.Symbol.Weekday members on a specific [Library].
 type DateIntervalFormatStyleSymbolWeekdayType struct {
 	lib *Library
 }
@@ -51,20 +51,20 @@ func (t DateIntervalFormatStyleSymbolWeekdayType) AdoptSwiftValue(owned *swiftgo
 //
 // # Modifying a Weekday
 //
-// - abbreviated
-// - narrow
-// - oneDigit
-// - short
-// - twoDigits
-// - wide
+//   - abbreviated
+//   - narrow
+//   - oneDigit
+//   - short
+//   - twoDigits
+//   - wide
 //
 // # Comparing a Weekday
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //

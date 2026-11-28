@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleVariantType provides static members and constructors for Swift Foundation.Locale.Variant.
+// LocaleVariantType exposes static Swift Foundation.Locale.Variant members on a specific [Library].
 type LocaleVariantType struct {
 	lib *Library
 }
@@ -51,15 +51,15 @@ func (t LocaleVariantType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleVariant
 //
 // # Creating a variant
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining variant properties
 //
-// - identifier
+//   - identifier
 //
 // # Using defined variants
 //
-// - posix
+//   - posix
 //
 // Introduced in macOS 13.0.
 //
@@ -140,7 +140,6 @@ func (t LocaleVariantType) swiftgenCallNewStringLiteral(value string) (*LocaleVa
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -189,7 +188,6 @@ func (v *LocaleVariant) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -250,7 +248,7 @@ var planLocaleVariantTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The variant’s BCP 47 identifier.
+//   - identifier: The variant’s BCP 47 identifier.
 //
 // Introduced in macOS 13.0.
 //
@@ -285,7 +283,6 @@ func (t LocaleVariantType) swiftgenCallNew(identifier string) (*LocaleVariant, e
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -301,7 +298,7 @@ func (t LocaleVariantType) swiftgenCallNew(identifier string) (*LocaleVariant, e
 //
 // # Swift parameters
 //
-// - identifier — The variant’s BCP 47 identifier.
+//   - identifier: The variant’s BCP 47 identifier.
 //
 // Introduced in macOS 13.0.
 //
@@ -436,6 +433,8 @@ func (t LocaleVariantType) Equal(lhs *LocaleVariant, rhs *LocaleVariant) (bool, 
 }
 
 // LocaleVariantEqual calls Swift Locale.Variant.==(lhs:rhs:).
+//
+// Prefer [LocaleVariant.Equal] when comparing an existing value.
 func LocaleVariantEqual(lhs *LocaleVariant, rhs *LocaleVariant) (bool, error) {
 	return Default().LocaleVariant().Equal(lhs, rhs)
 }

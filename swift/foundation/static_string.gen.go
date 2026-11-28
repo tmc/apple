@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// StaticStringType provides static members and constructors for Swift Swift.StaticString.
+// StaticStringType exposes static Swift Swift.StaticString members on a specific [Library].
 type StaticStringType struct {
 	lib *Library
 }

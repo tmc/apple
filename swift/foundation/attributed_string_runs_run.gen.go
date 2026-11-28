@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringRunsRunType provides static members and constructors for Swift Foundation.AttributedString.Runs.Run.
+// AttributedStringRunsRunType exposes static Swift Foundation.AttributedString.Runs.Run members on a specific [Library].
 type AttributedStringRunsRunType struct {
 	lib *Library
 }
@@ -44,14 +44,14 @@ func (t AttributedStringRunsRunType) AdoptSwiftValue(owned *swiftgo.Value) (*Att
 //
 // # Instance Properties
 //
-// - attributes
-// - range
+//   - attributes
+//   - range
 //
 // # Subscripts
 //
-// - subscript(_:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(_:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 12.0.
 //
@@ -137,6 +137,8 @@ func (t AttributedStringRunsRunType) Equal(lhs *AttributedStringRunsRun, rhs *At
 }
 
 // AttributedStringRunsRunEqual calls Swift AttributedString.Runs.Run.==(lhs:rhs:).
+//
+// Prefer [AttributedStringRunsRun.Equal] when comparing an existing value.
 func AttributedStringRunsRunEqual(lhs *AttributedStringRunsRun, rhs *AttributedStringRunsRun) (bool, error) {
 	return Default().AttributedStringRunsRun().Equal(lhs, rhs)
 }

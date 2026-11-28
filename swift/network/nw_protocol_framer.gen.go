@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolFramerType provides static members and constructors for Swift Network.NWProtocolFramer.
+// NWProtocolFramerType exposes static Swift Network.NWProtocolFramer members on a specific [Library].
 type NWProtocolFramerType struct {
 	lib *Library
 }
@@ -43,18 +43,18 @@ func (t NWProtocolFramerType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocol
 //
 // # Implementing Framer Protocols
 //
-// - NWProtocolFramerImplementation
-// - NWProtocolFramer.Instance
+//   - NWProtocolFramerImplementation
+//   - NWProtocolFramer.Instance
 //
 // # Using Framers with Connections
 //
-// - NWProtocolFramer.Definition
-// - NWProtocolFramer.Options
-// - NWProtocolFramer.Message
+//   - NWProtocolFramer.Definition
+//   - NWProtocolFramer.Options
+//   - NWProtocolFramer.Message
 //
 // # Enumerations
 //
-// - NWProtocolFramer.StartResult
+//   - NWProtocolFramer.StartResult
 //
 // Introduced in macOS 10.15.
 //

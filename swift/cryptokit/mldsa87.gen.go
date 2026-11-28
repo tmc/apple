@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLDSA87Type provides static members and constructors for Swift CryptoKit.MLDSA87.
+// MLDSA87Type exposes static Swift CryptoKit.MLDSA87 members on a specific [Library].
 type MLDSA87Type struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t MLDSA87Type) AdoptSwiftValue(owned *swiftgo.Value) (*MLDSA87, error) {
 //
 // # Keys
 //
-// - MLDSA87.PrivateKey
-// - MLDSA87.PublicKey
+//   - MLDSA87.PrivateKey
+//   - MLDSA87.PublicKey
 //
 // Introduced in macOS 26.0.
 //

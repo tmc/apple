@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LocaleCurrentLocaleDidChangeMessageType provides static members and constructors for Swift Foundation.Locale.CurrentLocaleDidChangeMessage.
+// LocaleCurrentLocaleDidChangeMessageType exposes static Swift Foundation.Locale.CurrentLocaleDidChangeMessage members on a specific [Library].
 type LocaleCurrentLocaleDidChangeMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t LocaleCurrentLocaleDidChangeMessageType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Creating a message for a change in locale
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

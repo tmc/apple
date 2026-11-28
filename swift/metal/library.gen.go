@@ -8,7 +8,9 @@ import (
 	"sync"
 
 	"github.com/tmc/swiftgo"
+	"github.com/tmc/swiftgo/swiftasync"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftruntime"
 )
 
 // DefaultImage is the dynamic library path opened by [Open] and [Default].
@@ -16,11 +18,15 @@ const DefaultImage = "/usr/lib/swift/libswiftMetal.dylib"
 
 // Library holds an opened Swift dynamic library handle backed by [swiftgo.Library].
 type Library struct {
-	lib       *swiftgo.Library
-	openErr   error
-	isDefault bool
-	mu        sync.Mutex
-	plans     map[string]*swiftgo.BoundPlan
+	lib         *swiftgo.Library
+	openErr     error
+	isDefault   bool
+	mu          sync.Mutex
+	plans       map[string]*swiftgo.BoundPlan
+	asyncMu     sync.Mutex
+	asyncClosed bool
+	asyncRT     *swiftasync.Runtime
+	asyncFns    map[string]swiftasync.Function
 }
 
 var (
@@ -58,8 +64,9 @@ func OpenPath(path string, opts ...swiftgo.Option) (*Library, error) {
 		return nil, err
 	}
 	return &Library{
-		lib:   lib,
-		plans: make(map[string]*swiftgo.BoundPlan),
+		lib:      lib,
+		plans:    make(map[string]*swiftgo.BoundPlan),
+		asyncFns: make(map[string]swiftasync.Function),
 	}, nil
 }
 
@@ -72,7 +79,21 @@ func (l *Library) Close() error {
 	l.mu.Lock()
 	l.plans = nil
 	l.mu.Unlock()
-	return l.lib.Close()
+	l.asyncMu.Lock()
+	l.asyncClosed = true
+	asyncRT := l.asyncRT
+	l.asyncRT = nil
+	l.asyncFns = nil
+	l.asyncMu.Unlock()
+	var asyncErr error
+	if asyncRT != nil {
+		asyncErr = asyncRT.Close()
+	}
+	libErr := l.lib.Close()
+	if asyncErr != nil {
+		return asyncErr
+	}
+	return libErr
 }
 
 // Closed reports whether l is nil, zero, or has been closed.
@@ -134,4 +155,67 @@ func (l *Library) bind(plan swiftcall.Plan) (*swiftgo.BoundPlan, error) {
 	l.plans[plan.Symbol] = bp
 	l.mu.Unlock()
 	return bp, nil
+}
+
+func (l *Library) asyncRuntime() (*swiftasync.Runtime, error) {
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	l.asyncMu.Lock()
+	defer l.asyncMu.Unlock()
+	if l.asyncClosed || l.lib.Closed() {
+		return nil, swiftgo.ErrClosed
+	}
+	if l.asyncRT != nil {
+		return l.asyncRT, nil
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	conc, err := swiftruntime.OpenConcurrency()
+	if err != nil {
+		return nil, err
+	}
+	asyncRT, err := swiftasync.New(rt, conc)
+	if err != nil {
+		return nil, err
+	}
+	l.asyncRT = asyncRT
+	return asyncRT, nil
+}
+
+func (l *Library) asyncFunc(sym string) (swiftasync.Function, error) {
+	if err := l.ready(); err != nil {
+		return swiftasync.Function{}, err
+	}
+	l.asyncMu.Lock()
+	if l.asyncClosed {
+		l.asyncMu.Unlock()
+		return swiftasync.Function{}, swiftgo.ErrClosed
+	}
+	if fn, ok := l.asyncFns[sym]; ok {
+		l.asyncMu.Unlock()
+		return fn, nil
+	}
+	l.asyncMu.Unlock()
+	addr, err := l.lib.Resolve(sym)
+	if err != nil {
+		return swiftasync.Function{}, err
+	}
+	fn, err := swiftasync.ReadFunction(addr)
+	if err != nil {
+		return swiftasync.Function{}, err
+	}
+	l.asyncMu.Lock()
+	if l.asyncClosed || l.lib.Closed() {
+		l.asyncMu.Unlock()
+		return swiftasync.Function{}, swiftgo.ErrClosed
+	}
+	if l.asyncFns == nil {
+		l.asyncFns = make(map[string]swiftasync.Function)
+	}
+	l.asyncFns[sym] = fn
+	l.asyncMu.Unlock()
+	return fn, nil
 }

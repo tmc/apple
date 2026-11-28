@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PresentationIntentType provides static members and constructors for Swift Foundation.PresentationIntent.
+// PresentationIntentType exposes static Swift Foundation.PresentationIntent members on a specific [Library].
 type PresentationIntentType struct {
 	lib *Library
 }
@@ -49,24 +49,24 @@ func (t PresentationIntentType) AdoptSwiftValue(owned *swiftgo.Value) (*Presenta
 //
 // # Structures
 //
-// - PresentationIntent.IntentType
-// - PresentationIntent.TableColumn
+//   - PresentationIntent.IntentType
+//   - PresentationIntent.TableColumn
 //
 // # Initializers
 //
-// - init(_:identity:parent:)
-// - init(types:)
+//   - init(_:identity:parent:)
+//   - init(types:)
 //
 // # Instance Properties
 //
-// - components
-// - count
-// - indentationLevel
-// - isValid
+//   - components
+//   - count
+//   - indentationLevel
+//   - isValid
 //
 // # Enumerations
 //
-// - PresentationIntent.Kind
+//   - PresentationIntent.Kind
 //
 // Introduced in macOS 12.0.
 //
@@ -173,7 +173,6 @@ func (v *PresentationIntent) SetComponents(newValue []*PresentationIntentIntentT
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -332,7 +331,6 @@ func (t PresentationIntentType) swiftgenCallNewIdentityParent(kind *Presentation
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -351,13 +349,6 @@ func NewPresentationIntentIdentityParent(kind *PresentationIntentKind, identity 
 	return Default().PresentationIntent().NewIdentityParent(kind, identity, parent)
 }
 
-// PresentationIntent.init(_:identity:parent:) with defaults
-var planPresentationIntentTypeNewIdentity = swiftcall.Plan{
-	Symbol: "$s10Foundation18PresentationIntentV_8identity6parentA2C4KindO_SiACSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewIdentity calls Swift PresentationIntent.init(_:identity:parent:) with defaults.
 //
 // Introduced in macOS 12.0.
@@ -370,7 +361,7 @@ func (t PresentationIntentType) NewIdentity(kind *PresentationIntentKind, identi
 }
 
 func (t PresentationIntentType) swiftgenCallNewIdentity(kind *PresentationIntentKind, identity int) (*PresentationIntent, error) {
-	bp, err := t.lib.bind(planPresentationIntentTypeNewIdentity)
+	bp, err := t.lib.bind(planPresentationIntentTypeNewIdentityParent)
 	if err != nil {
 		return nil, err
 	}
@@ -412,7 +403,6 @@ func (t PresentationIntentType) swiftgenCallNewIdentity(kind *PresentationIntent
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -505,7 +495,6 @@ func (t PresentationIntentType) swiftgenCallNewTypes(types []*PresentationIntent
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -606,6 +595,8 @@ func (t PresentationIntentType) Equal(lhs *PresentationIntent, rhs *Presentation
 }
 
 // PresentationIntentEqual calls Swift PresentationIntent.==(a:b:).
+//
+// Prefer [PresentationIntent.Equal] when comparing an existing value.
 func PresentationIntentEqual(lhs *PresentationIntent, rhs *PresentationIntent) (bool, error) {
 	return Default().PresentationIntent().Equal(lhs, rhs)
 }

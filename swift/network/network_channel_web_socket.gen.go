@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkChannelWebSocketType provides static members and constructors for Swift Network.NetworkChannel<Network.WebSocket>.
+// NetworkChannelWebSocketType exposes static Swift Network.NetworkChannel<Network.WebSocket> members on a specific [Library].
 type NetworkChannelWebSocketType struct {
 	lib *Library
 }
@@ -75,53 +75,53 @@ func (t NetworkChannelWebSocketType) AdoptSwiftValue(owned *swiftgo.Value) (*Net
 //
 // # Operators
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Instance Properties
 //
-// - debugDescription
-// - id
-// - maximumDatagramSize
-// - messages
-// - parameters
-// - state
+//   - debugDescription
+//   - id
+//   - maximumDatagramSize
+//   - messages
+//   - parameters
+//   - state
 //
 // # Instance Methods
 //
-// - close(code:reason:metadata:)
-// - dataTransferReport()
-// - establishmentReport()
-// - metadata(definition:)
-// - ping(_:metadata:)
-// - pong(_:metadata:)
-// - receive()
-// - receive()
-// - receive()
-// - receive()
-// - receive()
-// - receive(as:)
-// - receive(atLeast:atMost:)
-// - receive(exactly:)
-// - send(_:endOfStream:metadata:)
-// - send(_:endOfStream:metadata:)
-// - send(_:lastMessage:metadata:other:)
-// - send(_:metadata:)
-// - send(_:metadata:)
-// - send(_:metadata:)
-// - send(_:metadata:)
-// - send(_:type:lastMessage:metadata:)
-// - sendIdempotent(_:endOfStream:metadata:)
-// - sendIdempotent(_:endOfStream:metadata:)
-// - sendIdempotent(_:metadata:)
-// - sendIdempotent(_:metadata:)
-// - sendIdempotent(_:type:lastMessage:metadata:)
-// - startReceive(_:)
-// - startSend(_:metadata:handler:)
-// - startSend(_:metadata:handler:)
+//   - close(code:reason:metadata:)
+//   - dataTransferReport()
+//   - establishmentReport()
+//   - metadata(definition:)
+//   - ping(_:metadata:)
+//   - pong(_:metadata:)
+//   - receive()
+//   - receive()
+//   - receive()
+//   - receive()
+//   - receive()
+//   - receive(as:)
+//   - receive(atLeast:atMost:)
+//   - receive(exactly:)
+//   - send(_:endOfStream:metadata:)
+//   - send(_:endOfStream:metadata:)
+//   - send(_:lastMessage:metadata:other:)
+//   - send(_:metadata:)
+//   - send(_:metadata:)
+//   - send(_:metadata:)
+//   - send(_:metadata:)
+//   - send(_:type:lastMessage:metadata:)
+//   - sendIdempotent(_:endOfStream:metadata:)
+//   - sendIdempotent(_:endOfStream:metadata:)
+//   - sendIdempotent(_:metadata:)
+//   - sendIdempotent(_:metadata:)
+//   - sendIdempotent(_:type:lastMessage:metadata:)
+//   - startReceive(_:)
+//   - startSend(_:metadata:handler:)
+//   - startSend(_:metadata:handler:)
 //
 // # Enumerations
 //
-// - NetworkChannel.State
+//   - NetworkChannel.State
 //
 // Introduced in macOS 26.0.
 //

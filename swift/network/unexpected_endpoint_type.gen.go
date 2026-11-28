@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UnexpectedEndpointTypeType provides static members and constructors for Swift Network.UnexpectedEndpointType.
+// UnexpectedEndpointTypeType exposes static Swift Network.UnexpectedEndpointType members on a specific [Library].
 type UnexpectedEndpointTypeType struct {
 	lib *Library
 }
@@ -49,11 +49,11 @@ func (t UnexpectedEndpointTypeType) AdoptSwiftValue(owned *swiftgo.Value) (*Unex
 //
 // # Initializers
 //
-// - init(endpoint:)
+//   - init(endpoint:)
 //
 // # Instance Properties
 //
-// - endpoint
+//   - endpoint
 //
 // Introduced in macOS 26.0.
 //

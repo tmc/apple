@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionEstablishmentReportType provides static members and constructors for Swift Network.NWConnection.EstablishmentReport.
+// NWConnectionEstablishmentReportType exposes static Swift Network.NWConnection.EstablishmentReport members on a specific [Library].
 type NWConnectionEstablishmentReportType struct {
 	lib *Library
 }
@@ -55,25 +55,25 @@ func (t NWConnectionEstablishmentReportType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Inspecting Connection Attempts
 //
-// - duration
-// - previousAttemptCount
-// - attemptStartedAfterInterval
+//   - duration
+//   - previousAttemptCount
+//   - attemptStartedAfterInterval
 //
 // # Inspecting Resolution
 //
-// - resolutions
-// - NWConnection.EstablishmentReport.Resolution
+//   - resolutions
+//   - NWConnection.EstablishmentReport.Resolution
 //
 // # Inspecting Protocol Handshakes
 //
-// - handshakes
-// - NWConnection.EstablishmentReport.Handshake
+//   - handshakes
+//   - NWConnection.EstablishmentReport.Handshake
 //
 // # Checking for Proxies
 //
-// - proxyConfigured
-// - usedProxy
-// - proxyEndpoint
+//   - proxyConfigured
+//   - usedProxy
+//   - proxyEndpoint
 //
 // Introduced in macOS 10.15.
 //

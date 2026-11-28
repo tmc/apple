@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWEndpointType provides static members and constructors for Swift Network.NWEndpoint.
+// NWEndpointType exposes static Swift Network.NWEndpoint members on a specific [Library].
 type NWEndpointType struct {
 	lib *Library
 }
@@ -48,42 +48,42 @@ func (t NWEndpointType) AdoptSwiftValue(owned *swiftgo.Value) (*NWEndpoint, erro
 //
 // # Endpoint Types
 //
-// - NWEndpoint.hostPort(host:port:)
-// - NWEndpoint.service(name:type:domain:interface:)
-// - NWEndpoint.url(_:)
-// - NWEndpoint.unix(path:)
+//   - NWEndpoint.hostPort(host:port:)
+//   - NWEndpoint.service(name:type:domain:interface:)
+//   - NWEndpoint.url(_:)
+//   - NWEndpoint.unix(path:)
 //
 // # Host and Ports
 //
-// - NWEndpoint.Host
-// - NWEndpoint.Port
+//   - NWEndpoint.Host
+//   - NWEndpoint.Port
 //
 // # Internet Addresses
 //
-// - IPAddress
-// - IPv4Address
-// - IPv6Address
+//   - IPAddress
+//   - IPv4Address
+//   - IPv6Address
 //
 // # Endpoint Properties
 //
-// - interface
+//   - interface
 //
 // # Enumeration Cases
 //
-// - NWEndpoint.opaque(_:)
+//   - NWEndpoint.opaque(_:)
 //
 // # Initializers
 //
-// - init(copying:newPort:)
+//   - init(copying:newPort:)
 //
 // # Instance Properties
 //
-// - txtRecord
-// - wifiAware
+//   - txtRecord
+//   - wifiAware
 //
 // # Instance Methods
 //
-// - wifiAware(port:)
+//   - wifiAware(port:)
 //
 // Introduced in macOS 10.14.
 //
@@ -390,6 +390,8 @@ func (t NWEndpointType) Equal(lhs *NWEndpoint, rhs *NWEndpoint) (bool, error) {
 }
 
 // NWEndpointEqual calls Swift NWEndpoint.==(lhs:rhs:).
+//
+// Prefer [NWEndpoint.Equal] when comparing an existing value.
 func NWEndpointEqual(lhs *NWEndpoint, rhs *NWEndpoint) (bool, error) {
 	return Default().NWEndpoint().Equal(lhs, rhs)
 }

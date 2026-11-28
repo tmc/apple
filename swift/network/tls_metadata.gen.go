@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLSMetadataType provides static members and constructors for Swift Network.TLS.Metadata.
+// TLSMetadataType exposes static Swift Network.TLS.Metadata members on a specific [Library].
 type TLSMetadataType struct {
 	lib *Library
 }

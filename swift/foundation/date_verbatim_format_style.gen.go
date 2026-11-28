@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateVerbatimFormatStyleType provides static members and constructors for Swift Foundation.Date.VerbatimFormatStyle.
+// DateVerbatimFormatStyleType exposes static Swift Foundation.Date.VerbatimFormatStyle members on a specific [Library].
 type DateVerbatimFormatStyleType struct {
 	lib *Library
 }
@@ -48,19 +48,19 @@ func (t DateVerbatimFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*Dat
 //
 // # Structures
 //
-// - Date.VerbatimFormatStyle.Attributed
+//   - Date.VerbatimFormatStyle.Attributed
 //
 // # Initializers
 //
-// - init(format:locale:timeZone:calendar:)
+//   - init(format:locale:timeZone:calendar:)
 //
 // # Instance Properties
 //
-// - attributed
-// - attributedStyle
-// - calendar
-// - locale
-// - timeZone
+//   - attributed
+//   - attributedStyle
+//   - calendar
+//   - locale
+//   - timeZone
 //
 // Introduced in macOS 12.0.
 //
@@ -266,7 +266,6 @@ func (t DateVerbatimFormatStyleType) swiftgenCallNewFormatLocale(format *DateFor
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -285,13 +284,6 @@ func NewDateVerbatimFormatStyleFormatLocale(format *DateFormatString, locale *Lo
 	return Default().DateVerbatimFormatStyle().NewFormatLocale(format, locale, timeZone, calendar)
 }
 
-// Date.VerbatimFormatStyle.init(format:locale:timeZone:calendar:) with defaults
-var planDateVerbatimFormatStyleTypeNewFormatTimeZone = swiftcall.Plan{
-	Symbol: "$s10Foundation4DateV19VerbatimFormatStyleV6format6locale8timeZone8calendarAeC0D6StringV_AA6LocaleVSgAA04TimeI0VAA8CalendarVtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewFormatTimeZone calls Swift Date.VerbatimFormatStyle.init(format:locale:timeZone:calendar:) with defaults.
 //
 // Introduced in macOS 12.0.
@@ -304,7 +296,7 @@ func (t DateVerbatimFormatStyleType) NewFormatTimeZone(format *DateFormatString,
 }
 
 func (t DateVerbatimFormatStyleType) swiftgenCallNewFormatTimeZone(format *DateFormatString, timeZone *TimeZone, calendar *Calendar) (*DateVerbatimFormatStyle, error) {
-	bp, err := t.lib.bind(planDateVerbatimFormatStyleTypeNewFormatTimeZone)
+	bp, err := t.lib.bind(planDateVerbatimFormatStyleTypeNewFormatLocale)
 	if err != nil {
 		return nil, err
 	}
@@ -369,7 +361,6 @@ func (t DateVerbatimFormatStyleType) swiftgenCallNewFormatTimeZone(format *DateF
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -493,6 +484,8 @@ func (t DateVerbatimFormatStyleType) Equal(lhs *DateVerbatimFormatStyle, rhs *Da
 }
 
 // DateVerbatimFormatStyleEqual calls Swift Date.VerbatimFormatStyle.==(a:b:).
+//
+// Prefer [DateVerbatimFormatStyle.Equal] when comparing an existing value.
 func DateVerbatimFormatStyleEqual(lhs *DateVerbatimFormatStyle, rhs *DateVerbatimFormatStyle) (bool, error) {
 	return Default().DateVerbatimFormatStyle().Equal(lhs, rhs)
 }
@@ -585,10 +578,10 @@ var planDateVerbatimFormatStyleTypeVerbatim = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
-// - locale — The locale to use when formatting. Defaults to nil.
-// - timeZone — The time zone to use when formatting.
-// - calendar — The calendar to use when formatting.
+//   - format: A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
+//   - locale: The locale to use when formatting. Defaults to nil.
+//   - timeZone: The time zone to use when formatting.
+//   - calendar: The calendar to use when formatting.
 //
 // # Return value
 //
@@ -663,10 +656,10 @@ func (t DateVerbatimFormatStyleType) Verbatim(format *DateFormatString, locale *
 //
 // # Swift parameters
 //
-// - format — A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
-// - locale — The locale to use when formatting. Defaults to nil.
-// - timeZone — The time zone to use when formatting.
-// - calendar — The calendar to use when formatting.
+//   - format: A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
+//   - locale: The locale to use when formatting. Defaults to nil.
+//   - timeZone: The time zone to use when formatting.
+//   - calendar: The calendar to use when formatting.
 //
 // # Return value
 //
@@ -677,13 +670,6 @@ func (t DateVerbatimFormatStyleType) Verbatim(format *DateFormatString, locale *
 // See https://developer.apple.com/documentation/foundation/formatstyle/verbatim%28_:locale:timezone:calendar:%29 for the Swift documentation.
 func DateVerbatimFormatStyleVerbatim(format *DateFormatString, locale *Locale, timeZone *TimeZone, calendar *Calendar) (*DateVerbatimFormatStyle, error) {
 	return Default().DateVerbatimFormatStyle().Verbatim(format, locale, timeZone, calendar)
-}
-
-// Foundation.FormatStyle.verbatim(_:locale:timeZone:calendar:) with defaults
-var planDateVerbatimFormatStyleTypeVerbatimDefault = swiftcall.Plan{
-	Symbol: "$s10Foundation11FormatStylePA2A4DateV08VerbatimbC0VRszrlE8verbatim_6locale8timeZone8calendarAgE0B6StringV_AA6LocaleVSgAA04TimeI0VAA8CalendarVtFZ", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // VerbatimDefault calls Swift method Foundation.FormatStyle.verbatim(_:locale:timeZone:calendar:) with defaults.
@@ -698,10 +684,10 @@ var planDateVerbatimFormatStyleTypeVerbatimDefault = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
-// - locale — The locale to use when formatting. Defaults to nil.
-// - timeZone — The time zone to use when formatting.
-// - calendar — The calendar to use when formatting.
+//   - format: A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
+//   - locale: The locale to use when formatting. Defaults to nil.
+//   - timeZone: The time zone to use when formatting.
+//   - calendar: The calendar to use when formatting.
 //
 // # Return value
 //
@@ -711,7 +697,7 @@ var planDateVerbatimFormatStyleTypeVerbatimDefault = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/foundation/formatstyle/verbatim%28_:locale:timezone:calendar:%29 for the Swift documentation.
 func (t DateVerbatimFormatStyleType) VerbatimDefault(format *DateFormatString, timeZone *TimeZone, calendar *Calendar) (*DateVerbatimFormatStyle, error) {
-	bp, err := t.lib.bind(planDateVerbatimFormatStyleTypeVerbatimDefault)
+	bp, err := t.lib.bind(planDateVerbatimFormatStyleTypeVerbatim)
 	if err != nil {
 		return nil, err
 	}
@@ -769,10 +755,10 @@ func (t DateVerbatimFormatStyleType) VerbatimDefault(format *DateFormatString, t
 //
 // # Swift parameters
 //
-// - format — A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
-// - locale — The locale to use when formatting. Defaults to nil.
-// - timeZone — The time zone to use when formatting.
-// - calendar — The calendar to use when formatting.
+//   - format: A Date.FormatString that provides the explicit components and their respective styles to use when formatting a date.
+//   - locale: The locale to use when formatting. Defaults to nil.
+//   - timeZone: The time zone to use when formatting.
+//   - calendar: The calendar to use when formatting.
 //
 // # Return value
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DynamicGenerationSchemaPropertyType provides static members and constructors for Swift FoundationModels.DynamicGenerationSchema.Property.
+// DynamicGenerationSchemaPropertyType exposes static Swift FoundationModels.DynamicGenerationSchema.Property members on a specific [Library].
 type DynamicGenerationSchemaPropertyType struct {
 	lib *Library
 }
@@ -49,7 +49,7 @@ func (t DynamicGenerationSchemaPropertyType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Creating a property
 //
-// - init(name:description:schema:isOptional:)
+//   - init(name:description:schema:isOptional:)
 //
 // Introduced in macOS 26.0.
 //
@@ -105,10 +105,10 @@ var planDynamicGenerationSchemaPropertyTypeNewNameDescriptionSchemaIsOptional = 
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //
@@ -169,7 +169,6 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameDescriptionSchem
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -185,10 +184,10 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameDescriptionSchem
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //
@@ -197,23 +196,16 @@ func NewDynamicGenerationSchemaPropertyNameDescriptionSchemaIsOptional(name stri
 	return Default().DynamicGenerationSchemaProperty().NewNameDescriptionSchemaIsOptional(name, description, schema, isOptional)
 }
 
-// DynamicGenerationSchema.Property.init(name:description:schema:isOptional:) with defaults
-var planDynamicGenerationSchemaPropertyTypeNewNameSchema = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV8PropertyV4name11description6schema10isOptionalAESS_SSSgACSbtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 5, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNameSchema calls Swift DynamicGenerationSchema.Property.init(name:description:schema:isOptional:) with defaults.
 //
 // Creates a property referencing a dynamic schema.
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //
@@ -227,7 +219,7 @@ func (t DynamicGenerationSchemaPropertyType) NewNameSchema(name string, schema *
 func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameSchema(name string, schema *DynamicGenerationSchema) (*DynamicGenerationSchemaProperty, error) {
 	var _swiftDefault1 *string = nil
 	var _swiftDefault3 bool = false
-	bp, err := t.lib.bind(planDynamicGenerationSchemaPropertyTypeNewNameSchema)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaPropertyTypeNewNameDescriptionSchemaIsOptional)
 	if err != nil {
 		return nil, err
 	}
@@ -276,7 +268,6 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameSchema(name stri
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -292,10 +283,10 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameSchema(name stri
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //
@@ -304,23 +295,16 @@ func NewDynamicGenerationSchemaPropertyNameSchema(name string, schema *DynamicGe
 	return Default().DynamicGenerationSchemaProperty().NewNameSchema(name, schema)
 }
 
-// DynamicGenerationSchema.Property.init(name:description:schema:isOptional:) with trailing default
-var planDynamicGenerationSchemaPropertyTypeNewNameDescriptionSchema = swiftcall.Plan{
-	Symbol: "$s16FoundationModels23DynamicGenerationSchemaV8PropertyV4name11description6schema10isOptionalAESS_SSSgACSbtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 5, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewNameDescriptionSchema calls Swift DynamicGenerationSchema.Property.init(name:description:schema:isOptional:) with trailing default.
 //
 // Creates a property referencing a dynamic schema.
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //
@@ -333,7 +317,7 @@ func (t DynamicGenerationSchemaPropertyType) NewNameDescriptionSchema(name strin
 
 func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameDescriptionSchema(name string, description *string, schema *DynamicGenerationSchema) (*DynamicGenerationSchemaProperty, error) {
 	var _swiftDefault3 bool = false
-	bp, err := t.lib.bind(planDynamicGenerationSchemaPropertyTypeNewNameDescriptionSchema)
+	bp, err := t.lib.bind(planDynamicGenerationSchemaPropertyTypeNewNameDescriptionSchemaIsOptional)
 	if err != nil {
 		return nil, err
 	}
@@ -382,7 +366,6 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameDescriptionSchem
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -398,10 +381,10 @@ func (t DynamicGenerationSchemaPropertyType) swiftgenCallNewNameDescriptionSchem
 //
 // # Swift parameters
 //
-// - name — A name for this property.
-// - description — An optional natural language description of this property’s contents.
-// - schema — A schema representing the type this property contains.
-// - isOptional — Determines if this property is required or not.
+//   - name: A name for this property.
+//   - description: An optional natural language description of this property’s contents.
+//   - schema: A schema representing the type this property contains.
+//   - isOptional: Determines if this property is required or not.
 //
 // Introduced in macOS 26.0.
 //

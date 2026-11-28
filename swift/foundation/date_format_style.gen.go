@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// DateFormatStyleType provides static members and constructors for Swift Foundation.Date.FormatStyle.
+// DateFormatStyleType exposes static Swift Foundation.Date.FormatStyle members on a specific [Library].
 type DateFormatStyleType struct {
 	lib *Library
 }
@@ -51,11 +51,11 @@ func (t DateFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*DateFormatS
 //
 // When you want to apply a specific formatting style to a single Date instance, use Date.FormatStyle. For other instances, use the following:
 //
-// - When working with date representations in ISO 8601 format, use Date.ISO8601FormatStyle.
+//   - When working with date representations in ISO 8601 format, use Date.ISO8601FormatStyle.
 //
-// - To represent an interval between two date instances, use Date.RelativeFormatStyle.
+//   - To represent an interval between two date instances, use Date.RelativeFormatStyle.
 //
-// - To represent two dates as a pair, for example to get output that looks like 10/21/1985 1:45 PM - 9/13/2015 6:33 PM, use Date.IntervalFormatStyle.
+//   - To represent two dates as a pair, for example to get output that looks like 10/21/1985 1:45 PM - 9/13/2015 6:33 PM, use Date.IntervalFormatStyle.
 //
 // Date.FormatStyle provides a variety of localized presets and configuration options to create user-visible representations of dates and times from instances of Date.
 //
@@ -93,60 +93,60 @@ func (t DateFormatStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*DateFormatS
 //
 // # Creating a Date Format Style
 //
-// - init(date:time:locale:calendar:timeZone:capitalizationContext:)
+//   - init(date:time:locale:calendar:timeZone:capitalizationContext:)
 //
 // # Specifying the Date Format
 //
-// - day(_:)
-// - dayOfYear(_:)
-// - era(_:)
-// - month(_:)
-// - quarter(_:)
-// - week(_:)
-// - weekday(_:)
-// - year(_:)
-// - Date.FormatStyle.DateStyle
+//   - day(_:)
+//   - dayOfYear(_:)
+//   - era(_:)
+//   - month(_:)
+//   - quarter(_:)
+//   - week(_:)
+//   - weekday(_:)
+//   - year(_:)
+//   - Date.FormatStyle.DateStyle
 //
 // # Specifying the Time Format
 //
-// - hour(_:)
-// - minute(_:)
-// - second(_:)
-// - secondFraction(_:)
-// - timeZone(_:)
-// - Date.FormatStyle.TimeStyle
+//   - hour(_:)
+//   - minute(_:)
+//   - second(_:)
+//   - secondFraction(_:)
+//   - timeZone(_:)
+//   - Date.FormatStyle.TimeStyle
 //
 // # Modifying a Date Format Style
 //
-// - timeZone
-// - calendar
-// - capitalizationContext
-// - locale
+//   - timeZone
+//   - calendar
+//   - capitalizationContext
+//   - locale
 //
 // # Applying Visual Attributes to Dates
 //
-// - attributed
-// - Date.AttributedStyle
+//   - attributed
+//   - Date.AttributedStyle
 //
 // # Parsing Dates
 //
-// - Date.ParseStrategy
+//   - Date.ParseStrategy
 //
 // # Comparing Date Format Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Supporting Symbols
 //
-// - Date.FormatStyle.Symbol
+//   - Date.FormatStyle.Symbol
 //
 // # Structures
 //
-// - Date.FormatStyle.Attributed
+//   - Date.FormatStyle.Attributed
 //
 // # Instance Properties
 //
-// - attributedStyle
+//   - attributedStyle
 //
 // Introduced in macOS 12.0.
 //
@@ -322,12 +322,12 @@ var planDateFormatStyleTypeNewDateTimeLocaleCalendarTimeZoneCapitalizationContex
 //
 // # Swift parameters
 //
-// - date — The Date.FormatStyle.DateStyle used to create the string representation of the date.
-// - time — The Date.FormatStyle.TimeStyle used to create the string representation of the date.
-// - locale — The Locale used to create the string representation of the date.
-// - calendar — The Calendar used to create the string representation of the date.
-// - timeZone — The TimeZone used to create the string representation of the date.
-// - capitalizationContext — The FormatStyleCapitalizationContext used to create the string representation of the date.
+//   - date: The Date.FormatStyle.DateStyle used to create the string representation of the date.
+//   - time: The Date.FormatStyle.TimeStyle used to create the string representation of the date.
+//   - locale: The Locale used to create the string representation of the date.
+//   - calendar: The Calendar used to create the string representation of the date.
+//   - timeZone: The TimeZone used to create the string representation of the date.
+//   - capitalizationContext: The FormatStyleCapitalizationContext used to create the string representation of the date.
 //
 // Introduced in macOS 12.0.
 //
@@ -448,7 +448,6 @@ func (t DateFormatStyleType) swiftgenCallNewDateTimeLocaleCalendarTimeZoneCapita
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -468,12 +467,12 @@ func (t DateFormatStyleType) swiftgenCallNewDateTimeLocaleCalendarTimeZoneCapita
 //
 // # Swift parameters
 //
-// - date — The Date.FormatStyle.DateStyle used to create the string representation of the date.
-// - time — The Date.FormatStyle.TimeStyle used to create the string representation of the date.
-// - locale — The Locale used to create the string representation of the date.
-// - calendar — The Calendar used to create the string representation of the date.
-// - timeZone — The TimeZone used to create the string representation of the date.
-// - capitalizationContext — The FormatStyleCapitalizationContext used to create the string representation of the date.
+//   - date: The Date.FormatStyle.DateStyle used to create the string representation of the date.
+//   - time: The Date.FormatStyle.TimeStyle used to create the string representation of the date.
+//   - locale: The Locale used to create the string representation of the date.
+//   - calendar: The Calendar used to create the string representation of the date.
+//   - timeZone: The TimeZone used to create the string representation of the date.
+//   - capitalizationContext: The FormatStyleCapitalizationContext used to create the string representation of the date.
 //
 // Introduced in macOS 12.0.
 //
@@ -530,7 +529,7 @@ var planDateFormatStyleEra = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The era format style applied to the date format style.
+//   - format: The era format style applied to the date format style.
 //
 // # Return value
 //
@@ -570,7 +569,7 @@ var planDateFormatStyleYear = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The year format style applied to the date format style.
+//   - format: The year format style applied to the date format style.
 //
 // # Return value
 //
@@ -610,7 +609,7 @@ var planDateFormatStyleQuarter = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The quarter format style applied to the date format style.
+//   - format: The quarter format style applied to the date format style.
 //
 // # Return value
 //
@@ -650,7 +649,7 @@ var planDateFormatStyleMonth = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The month format style applied to the date format style.
+//   - format: The month format style applied to the date format style.
 //
 // # Return value
 //
@@ -690,7 +689,7 @@ var planDateFormatStyleWeek = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The week format style applied to the date format style.
+//   - format: The week format style applied to the date format style.
 //
 // # Return value
 //
@@ -730,7 +729,7 @@ var planDateFormatStyleDay = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The day format style applied to the date format style.
+//   - format: The day format style applied to the date format style.
 //
 // # Return value
 //
@@ -770,7 +769,7 @@ var planDateFormatStyleDayOfYear = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The day of the year format style applied to the date format style.
+//   - format: The day of the year format style applied to the date format style.
 //
 // # Return value
 //
@@ -804,7 +803,7 @@ var planDateFormatStyleWeekday = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The weekday format style applied to the date format style.
+//   - format: The weekday format style applied to the date format style.
 //
 // # Return value
 //
@@ -846,7 +845,7 @@ var planDateFormatStyleHour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The hour format style applied to the date format style.
+//   - format: The hour format style applied to the date format style.
 //
 // # Return value
 //
@@ -886,7 +885,7 @@ var planDateFormatStyleMinute = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The minute format style applied to the date format style.
+//   - format: The minute format style applied to the date format style.
 //
 // # Return value
 //
@@ -926,7 +925,7 @@ var planDateFormatStyleSecond = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The second format style applied to the date format style.
+//   - format: The second format style applied to the date format style.
 //
 // # Return value
 //
@@ -964,7 +963,7 @@ var planDateFormatStyleSecondFraction = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The second fraction format style applied to the date format style.
+//   - format: The second fraction format style applied to the date format style.
 //
 // # Return value
 //
@@ -1000,7 +999,7 @@ var planDateFormatStyleTimeZoneDateFormatStyleSymbolTimeZone = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - format — The time zone format style applied to the date format style.
+//   - format: The time zone format style applied to the date format style.
 //
 // # Return value
 //
@@ -1136,6 +1135,8 @@ func (t DateFormatStyleType) Equal(lhs *DateFormatStyle, rhs *DateFormatStyle) (
 }
 
 // DateFormatStyleEqual calls Swift Date.FormatStyle.==(a:b:).
+//
+// Prefer [DateFormatStyle.Equal] when comparing an existing value.
 func DateFormatStyleEqual(lhs *DateFormatStyle, rhs *DateFormatStyle) (bool, error) {
 	return Default().DateFormatStyle().Equal(lhs, rhs)
 }

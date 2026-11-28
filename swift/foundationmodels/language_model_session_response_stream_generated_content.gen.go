@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionResponseStreamGeneratedContentType provides static members and constructors for Swift FoundationModels.LanguageModelSession.ResponseStream<FoundationModels.GeneratedContent>.
+// LanguageModelSessionResponseStreamGeneratedContentType exposes static Swift FoundationModels.LanguageModelSession.ResponseStream<FoundationModels.GeneratedContent> members on a specific [Library].
 type LanguageModelSessionResponseStreamGeneratedContentType struct {
 	lib *Library
 }
@@ -70,11 +70,11 @@ func (t LanguageModelSessionResponseStreamGeneratedContentType) AdoptSwiftValue(
 //
 // # Collecting the response stream
 //
-// - collect()
+//   - collect()
 //
 // # Getting a snapshot of a partial response
 //
-// - LanguageModelSession.ResponseStream.Snapshot
+//   - LanguageModelSession.ResponseStream.Snapshot
 //
 // Introduced in macOS 26.0.
 //

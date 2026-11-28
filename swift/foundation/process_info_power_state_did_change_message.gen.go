@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ProcessInfoPowerStateDidChangeMessageType provides static members and constructors for Swift Foundation.ProcessInfo.PowerStateDidChangeMessage.
+// ProcessInfoPowerStateDidChangeMessageType exposes static Swift Foundation.ProcessInfo.PowerStateDidChangeMessage members on a specific [Library].
 type ProcessInfoPowerStateDidChangeMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t ProcessInfoPowerStateDidChangeMessageType) AdoptSwiftValue(owned *swiftg
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

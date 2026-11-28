@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// Curve25519KeyAgreementType provides static members and constructors for Swift CryptoKit.Curve25519.KeyAgreement.
+// Curve25519KeyAgreementType exposes static Swift CryptoKit.Curve25519.KeyAgreement members on a specific [Library].
 type Curve25519KeyAgreementType struct {
 	lib *Library
 }

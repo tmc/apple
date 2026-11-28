@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ComparableComparatorType provides static members and constructors for Swift Foundation.ComparableComparator.
+// ComparableComparatorType exposes static Swift Foundation.ComparableComparator members on a specific [Library].
 type ComparableComparatorType struct {
 	lib *Library
 }
@@ -70,7 +70,7 @@ func (t ComparableComparatorType) SwiftType(typeArgs ...swiftruntime.Type) (swif
 //
 // # Initializers
 //
-// - init(order:)
+//   - init(order:)
 //
 // Introduced in macOS 12.0.
 //

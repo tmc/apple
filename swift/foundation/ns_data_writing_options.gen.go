@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSDataWritingOptionsType provides static members and constructors for Swift Foundation.NSData.WritingOptions.
+// NSDataWritingOptionsType exposes static Swift Foundation.NSData.WritingOptions members on a specific [Library].
 type NSDataWritingOptionsType struct {
 	lib *Library
 }
@@ -43,27 +43,27 @@ func (t NSDataWritingOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NSData
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - atomic
-// - withoutOverwriting
-// - noFileProtection
-// - completeFileProtection
-// - completeFileProtectionUnlessOpen
-// - completeFileProtectionUntilFirstUserAuthentication
-// - fileProtectionMask
-// - completeFileProtectionWhenUserInactive
+//   - atomic
+//   - withoutOverwriting
+//   - noFileProtection
+//   - completeFileProtection
+//   - completeFileProtectionUnlessOpen
+//   - completeFileProtectionUntilFirstUserAuthentication
+//   - fileProtectionMask
+//   - completeFileProtectionWhenUserInactive
 //
 // # Legacy Constants
 //
-// - atomicWrite
-// - atomicWrite
+//   - atomicWrite
+//   - atomicWrite
 //
 // # Entitlements
 //
-// - Data Protection Entitlement
+//   - Data Protection Entitlement
 //
 // Introduced in macOS 10.0.
 //

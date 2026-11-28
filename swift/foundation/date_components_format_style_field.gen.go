@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateComponentsFormatStyleFieldType provides static members and constructors for Swift Foundation.Date.ComponentsFormatStyle.Field.
+// DateComponentsFormatStyleFieldType exposes static Swift Foundation.Date.ComponentsFormatStyle.Field members on a specific [Library].
 type DateComponentsFormatStyleFieldType struct {
 	lib *Library
 }
@@ -46,13 +46,13 @@ func (t DateComponentsFormatStyleFieldType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Type Properties
 //
-// - day
-// - hour
-// - minute
-// - month
-// - second
-// - week
-// - year
+//   - day
+//   - hour
+//   - minute
+//   - month
+//   - second
+//   - week
+//   - year
 //
 // Introduced in macOS 12.0.
 //
@@ -341,6 +341,8 @@ func (t DateComponentsFormatStyleFieldType) Equal(lhs *DateComponentsFormatStyle
 }
 
 // DateComponentsFormatStyleFieldEqual calls Swift Date.ComponentsFormatStyle.Field.==(a:b:).
+//
+// Prefer [DateComponentsFormatStyleField.Equal] when comparing an existing value.
 func DateComponentsFormatStyleFieldEqual(lhs *DateComponentsFormatStyleField, rhs *DateComponentsFormatStyleField) (bool, error) {
 	return Default().DateComponentsFormatStyleField().Equal(lhs, rhs)
 }

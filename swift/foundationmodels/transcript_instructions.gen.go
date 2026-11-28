@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptInstructionsType provides static members and constructors for Swift FoundationModels.Transcript.Instructions.
+// TranscriptInstructionsType exposes static Swift FoundationModels.Transcript.Instructions members on a specific [Library].
 type TranscriptInstructionsType struct {
 	lib *Library
 }
@@ -51,12 +51,12 @@ func (t TranscriptInstructionsType) AdoptSwiftValue(owned *swiftgo.Value) (*Tran
 //
 // # Creating instructions
 //
-// - init(id:segments:toolDefinitions:)
+//   - init(id:segments:toolDefinitions:)
 //
 // # Inspecting instructions
 //
-// - segments
-// - toolDefinitions
+//   - segments
+//   - toolDefinitions
 //
 // Introduced in macOS 26.0.
 //
@@ -127,7 +127,6 @@ func (v *TranscriptInstructions) SetID(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -220,7 +219,6 @@ func (v *TranscriptInstructions) SetSegments(newValue []*TranscriptSegment) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -345,7 +343,6 @@ func (v *TranscriptInstructions) SetToolDefinitions(newValue []*TranscriptToolDe
 		swiftcall.Int(arrArg0.Word()),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -413,9 +410,9 @@ var planTranscriptInstructionsTypeNewIDSegmentsToolDefinitions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - id — A unique identifier for this instructions segment.
-// - segments — An array of segments that make up the instructions.
-// - toolDefinitions — Tools that the model should be allowed to call.
+//   - id: A unique identifier for this instructions segment.
+//   - segments: An array of segments that make up the instructions.
+//   - toolDefinitions: Tools that the model should be allowed to call.
 //
 // Introduced in macOS 26.0.
 //
@@ -534,7 +531,6 @@ func (t TranscriptInstructionsType) swiftgenCallNewIDSegmentsToolDefinitions(id 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -550,9 +546,9 @@ func (t TranscriptInstructionsType) swiftgenCallNewIDSegmentsToolDefinitions(id 
 //
 // # Swift parameters
 //
-// - id — A unique identifier for this instructions segment.
-// - segments — An array of segments that make up the instructions.
-// - toolDefinitions — Tools that the model should be allowed to call.
+//   - id: A unique identifier for this instructions segment.
+//   - segments: An array of segments that make up the instructions.
+//   - toolDefinitions: Tools that the model should be allowed to call.
 //
 // Introduced in macOS 26.0.
 //
@@ -604,6 +600,8 @@ func (t TranscriptInstructionsType) Equal(lhs *TranscriptInstructions, rhs *Tran
 }
 
 // TranscriptInstructionsEqual calls Swift Transcript.Instructions.==(a:b:).
+//
+// Prefer [TranscriptInstructions.Equal] when comparing an existing value.
 func TranscriptInstructionsEqual(lhs *TranscriptInstructions, rhs *TranscriptInstructions) (bool, error) {
 	return Default().TranscriptInstructions().Equal(lhs, rhs)
 }

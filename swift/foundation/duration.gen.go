@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DurationType provides static members and constructors for Swift Swift.Duration.
+// DurationType exposes static Swift Swift.Duration members on a specific [Library].
 type DurationType struct {
 	lib *Library
 }

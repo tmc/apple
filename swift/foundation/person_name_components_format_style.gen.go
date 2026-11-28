@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PersonNameComponentsFormatStyleType provides static members and constructors for Swift Foundation.PersonNameComponents.FormatStyle.
+// PersonNameComponentsFormatStyleType exposes static Swift Foundation.PersonNameComponents.FormatStyle members on a specific [Library].
 type PersonNameComponentsFormatStyleType struct {
 	lib *Library
 }
@@ -52,23 +52,23 @@ func (t PersonNameComponentsFormatStyleType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // You can configure a PersonNameComponents.FormatStyle to represent names in a variety of styles:
 //
-// - Long (PersonNameComponents.FormatStyle.Style.long)
+//   - Long (PersonNameComponents.FormatStyle.Style.long)
 //
-// - Medium (PersonNameComponents.FormatStyle.Style.medium)
+//   - Medium (PersonNameComponents.FormatStyle.Style.medium)
 //
-// - Short (PersonNameComponents.FormatStyle.Style.short)
+//   - Short (PersonNameComponents.FormatStyle.Style.short)
 //
-// - Abbreviated (PersonNameComponents.FormatStyle.Style.abbreviated)
+//   - Abbreviated (PersonNameComponents.FormatStyle.Style.abbreviated)
 //
 // When determining how to represent a name in a particular style, a number of factors determine the final format. In order of priority:
 //
-// - Script derived behaviors — Scripts may specify a strict sort or display order of given and family names, and the availability of styles. The format style assigns an “Unknown” script, which has its own set of behaviors and characteristics, to a name that contains more than one script (for example, given name: John; family name: 王).
+//   - Script derived behaviors — Scripts may specify a strict sort or display order of given and family names, and the availability of styles. The format style assigns an “Unknown” script, which has its own set of behaviors and characteristics, to a name that contains more than one script (for example, given name: John; family name: 王).
 //
-// - User specified preferences —  Users can enable and configure the display of short names, as well as whether to display nicknames when available. Users can also override the default sort and display order of given and family names for their current locale.
+//   - User specified preferences —  Users can enable and configure the display of short names, as well as whether to display nicknames when available. Users can also override the default sort and display order of given and family names for their current locale.
 //
-// - Locale derived defaults — Locales specify a default sort and display order for given and family names.
+//   - Locale derived defaults — Locales specify a default sort and display order for given and family names.
 //
-// - Developer specified configuration — The style property value set for the PersonNameComponent.FormatStyle.
+//   - Developer specified configuration — The style property value set for the PersonNameComponent.FormatStyle.
 //
 // In the case of a conflict, the format style uses the factor with the highest precedence. For example, the U.S. English (en-US) style formats names in “given name followed by the family name” (for example, Anne Johnson). This behavior would be overridden if the user changed their system preferences to have names displayed as family name followed by given name (for example, Johnson, Anne), because user-specified preferences take precedence over locale-derived defaults. Furthermore, if the name to be formatted were Japanese (for example, given name: 泰夫; family name: 木田), the behavior derived for the name’s script (CJK, for Chinese, Japanese, and Korean languages) would take precedence over any locale-derived defaults or user-specified preferences to have the name displayed as family name followed by given name (for example, 木田 泰夫).
 //
@@ -86,19 +86,19 @@ func (t PersonNameComponentsFormatStyleType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Creating a Format Style
 //
-// - init(style:locale:)
+//   - init(style:locale:)
 //
 // # Parsing Person Name Components
 //
-// - init(_:)
-// - init(_:strategy:)
+//   - init(_:)
+//   - init(_:strategy:)
 //
 // # Modifying a Format Style
 //
-// - style
-// - PersonNameComponents.FormatStyle.Style
-// - locale
-// - attributed
+//   - style
+//   - PersonNameComponents.FormatStyle.Style
+//   - locale
+//   - attributed
 //
 // Introduced in macOS 12.0.
 //
@@ -172,15 +172,15 @@ var planPersonNameComponentsFormatStyleStyle = swiftcall.Plan{Symbol: "$s10Found
 //
 // Abbreviated style is supported for names in several scripts, with the following general characteristics:
 //
-// - For names in Cyrillic, Greek, or Latin script, the first characters of givenName, middleName, and familyName may be used.
+//   - For names in Cyrillic, Greek, or Latin script, the first characters of givenName, middleName, and familyName may be used.
 //
-// - For names in Chinese or Japanese script, familyName may be used. If familyName is too long, or if the family name is nil, the Short or Medium style may be used instead.
+//   - For names in Chinese or Japanese script, familyName may be used. If familyName is too long, or if the family name is nil, the Short or Medium style may be used instead.
 //
-// - For names in Korean script, givenName may be used. If givenName is too long, the first character of givenName may be used. If givenName is nil, the familyName may be used instead.
+//   - For names in Korean script, givenName may be used. If givenName is too long, the first character of givenName may be used. If givenName is nil, the familyName may be used instead.
 //
-// - For names in Bengali, Devanagari, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Sinhala, Tamil, Telugu, Tibetan, or Thai script, the first character of givenName may be used. If givenName is nil, the first character of familyName may be used instead.
+//   - For names in Bengali, Devanagari, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Sinhala, Tamil, Telugu, Tibetan, or Thai script, the first character of givenName may be used. If givenName is nil, the first character of familyName may be used instead.
 //
-// - For names that contain more than one script, the abbreviated style may use the familyName, givenName, or the first characters of givenName and/or familyName.
+//   - For names that contain more than one script, the abbreviated style may use the familyName, givenName, or the first characters of givenName and/or familyName.
 //
 // If the Abbreviated style is unavailable, the Short style is used instead—unless that too is unsupported, in which case the Medium style is used instead.
 //
@@ -258,8 +258,8 @@ var planPersonNameComponentsFormatStyleTypeNewStyleLocale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - style — The PersonNameComponents.FormatStyle.Style used to format the name.
-// - locale — The Locale used to create the string representation of the name.
+//   - style: The PersonNameComponents.FormatStyle.Style used to format the name.
+//   - locale: The Locale used to create the string representation of the name.
 //
 // Introduced in macOS 12.0.
 //
@@ -288,8 +288,8 @@ func (t PersonNameComponentsFormatStyleType) NewStyleLocale(style *PersonNameCom
 //
 // # Swift parameters
 //
-// - style — The PersonNameComponents.FormatStyle.Style used to format the name.
-// - locale — The Locale used to create the string representation of the name.
+//   - style: The PersonNameComponents.FormatStyle.Style used to format the name.
+//   - locale: The Locale used to create the string representation of the name.
 //
 // Introduced in macOS 12.0.
 //
@@ -380,6 +380,8 @@ func (t PersonNameComponentsFormatStyleType) Equal(lhs *PersonNameComponentsForm
 }
 
 // PersonNameComponentsFormatStyleEqual calls Swift PersonNameComponents.FormatStyle.==(a:b:).
+//
+// Prefer [PersonNameComponentsFormatStyle.Equal] when comparing an existing value.
 func PersonNameComponentsFormatStyleEqual(lhs *PersonNameComponentsFormatStyle, rhs *PersonNameComponentsFormatStyle) (bool, error) {
 	return Default().PersonNameComponentsFormatStyle().Equal(lhs, rhs)
 }
@@ -484,7 +486,7 @@ var planPersonNameComponentsFormatStyleTypeNameStyle = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - style — A name-formatting style, such as PersonNameComponents.FormatStyle.Style.long or PersonNameComponents.FormatStyle.Style.abbreviated.
+//   - style: A name-formatting style, such as PersonNameComponents.FormatStyle.Style.long or PersonNameComponents.FormatStyle.Style.abbreviated.
 //
 // # Return value
 //
@@ -514,7 +516,7 @@ func (t PersonNameComponentsFormatStyleType) NameStyle(style *PersonNameComponen
 //
 // # Swift parameters
 //
-// - style — A name-formatting style, such as PersonNameComponents.FormatStyle.Style.long or PersonNameComponents.FormatStyle.Style.abbreviated.
+//   - style: A name-formatting style, such as PersonNameComponents.FormatStyle.Style.long or PersonNameComponents.FormatStyle.Style.abbreviated.
 //
 // # Return value
 //

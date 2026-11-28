@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTL4BufferRangeType provides static members and constructors for Swift Metal.MTL4BufferRange.
+// MTL4BufferRangeType exposes static Swift Metal.MTL4BufferRange members on a specific [Library].
 type MTL4BufferRangeType struct {
 	lib *Library
 }
@@ -43,13 +43,13 @@ func (t MTL4BufferRangeType) AdoptSwiftValue(owned *swiftgo.Value) (*MTL4BufferR
 //
 // # Initializers
 //
-// - init()
-// - init(bufferAddress:length:)
+//   - init()
+//   - init(bufferAddress:length:)
 //
 // # Instance Properties
 //
-// - bufferAddress
-// - length
+//   - bufferAddress
+//   - length
 //
 // See https://developer.apple.com/documentation/metal/mtl4bufferrange for the Swift documentation.
 type MTL4BufferRange struct {

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringMarkdownParsingOptionsFailurePolicyType provides static members and constructors for Swift Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy.
+// AttributedStringMarkdownParsingOptionsFailurePolicyType exposes static Swift Foundation.AttributedString.MarkdownParsingOptions.FailurePolicy members on a specific [Library].
 type AttributedStringMarkdownParsingOptionsFailurePolicyType struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t AttributedStringMarkdownParsingOptionsFailurePolicyType) AdoptSwiftValue
 //
 // # Declaring Failure Policies
 //
-// - AttributedString.MarkdownParsingOptions.FailurePolicy.returnPartiallyParsedIfPossible
-// - AttributedString.MarkdownParsingOptions.FailurePolicy.throwError
+//   - AttributedString.MarkdownParsingOptions.FailurePolicy.returnPartiallyParsedIfPossible
+//   - AttributedString.MarkdownParsingOptions.FailurePolicy.throwError
 //
 // Introduced in macOS 12.0.
 //

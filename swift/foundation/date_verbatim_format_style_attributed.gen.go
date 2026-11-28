@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateVerbatimFormatStyleAttributedType provides static members and constructors for Swift Foundation.Date.VerbatimFormatStyle.Attributed.
+// DateVerbatimFormatStyleAttributedType exposes static Swift Foundation.Date.VerbatimFormatStyle.Attributed members on a specific [Library].
 type DateVerbatimFormatStyleAttributedType struct {
 	lib *Library
 }
@@ -53,8 +53,8 @@ func (t DateVerbatimFormatStyleAttributedType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Subscripts
 //
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 15.0.
 //
@@ -190,6 +190,8 @@ func (t DateVerbatimFormatStyleAttributedType) Equal(lhs *DateVerbatimFormatStyl
 }
 
 // DateVerbatimFormatStyleAttributedEqual calls Swift Date.VerbatimFormatStyle.Attributed.==(a:b:).
+//
+// Prefer [DateVerbatimFormatStyleAttributed.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DateVerbatimFormatStyleAttributedEqual(lhs *DateVerbatimFormatStyleAttributed, rhs *DateVerbatimFormatStyleAttributed) (bool, error) {
 	return Default().DateVerbatimFormatStyleAttributed().Equal(lhs, rhs)

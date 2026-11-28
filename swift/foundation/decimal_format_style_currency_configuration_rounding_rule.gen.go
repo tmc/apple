@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleCurrencyConfigurationRoundingRuleType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Currency.Configuration.RoundingRule.
+// DecimalFormatStyleCurrencyConfigurationRoundingRuleType exposes static Swift Foundation.Decimal.FormatStyle.Currency.Configuration.RoundingRule members on a specific [Library].
 type DecimalFormatStyleCurrencyConfigurationRoundingRuleType struct {
 	lib *Library
 }

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesByteCountAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.
+// AttributeScopesFoundationAttributesByteCountAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesByteCountAttributeType struct {
 	lib *Library
 }
@@ -42,8 +42,8 @@ func (t AttributeScopesFoundationAttributesByteCountAttributeType) AdoptSwiftVal
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Component
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit
 //
 // Introduced in macOS 12.0.
 //

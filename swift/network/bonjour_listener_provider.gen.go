@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// BonjourListenerProviderType provides static members and constructors for Swift Network.BonjourListenerProvider.
+// BonjourListenerProviderType exposes static Swift Network.BonjourListenerProvider members on a specific [Library].
 type BonjourListenerProviderType struct {
 	lib *Library
 }
@@ -51,11 +51,11 @@ func (t BonjourListenerProviderType) AdoptSwiftValue(owned *swiftgo.Value) (*Bon
 //
 // # Initializers
 //
-// - init(name:type:domain:txtRecord:)
+//   - init(name:type:domain:txtRecord:)
 //
 // # Instance Properties
 //
-// - service
+//   - service
 //
 // Introduced in macOS 26.0.
 //
@@ -115,10 +115,10 @@ var planBonjourListenerProviderTypeNewNameTypeDomainTxtRecord = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -202,7 +202,6 @@ func (t BonjourListenerProviderType) NewNameTypeDomainTxtRecord(name *string, ty
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -222,22 +221,15 @@ func (t BonjourListenerProviderType) NewNameTypeDomainTxtRecord(name *string, ty
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func NewBonjourListenerProviderNameTypeDomainTxtRecord(name *string, typeArg string, domain *string, txtRecord *NWTXTRecord) (*BonjourListenerProvider, error) {
 	return Default().BonjourListenerProvider().NewNameTypeDomainTxtRecord(name, typeArg, domain, txtRecord)
-}
-
-// BonjourListenerProvider.init(name:type:domain:txtRecord:) with defaults
-var planBonjourListenerProviderTypeNewType = swiftcall.Plan{
-	Symbol: "$s7Network23BonjourListenerProviderV4name4type6domain9txtRecordACSSSg_SSAhA11NWTXTRecordVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewType calls Swift BonjourListenerProvider.init(name:type:domain:txtRecord:) with defaults.
@@ -250,10 +242,10 @@ var planBonjourListenerProviderTypeNewType = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -263,7 +255,7 @@ func (t BonjourListenerProviderType) NewType(typeArg string) (*BonjourListenerPr
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	bp, err := t.lib.bind(planBonjourListenerProviderTypeNewType)
+	bp, err := t.lib.bind(planBonjourListenerProviderTypeNewNameTypeDomainTxtRecord)
 	if err != nil {
 		return nil, err
 	}
@@ -332,7 +324,6 @@ func (t BonjourListenerProviderType) NewType(typeArg string) (*BonjourListenerPr
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -352,22 +343,15 @@ func (t BonjourListenerProviderType) NewType(typeArg string) (*BonjourListenerPr
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func NewBonjourListenerProviderType(typeArg string) (*BonjourListenerProvider, error) {
 	return Default().BonjourListenerProvider().NewType(typeArg)
-}
-
-// BonjourListenerProvider.init(name:type:domain:txtRecord:) with trailing default
-var planBonjourListenerProviderTypeNewNameTypeDomain = swiftcall.Plan{
-	Symbol: "$s7Network23BonjourListenerProviderV4name4type6domain9txtRecordACSSSg_SSAhA11NWTXTRecordVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // NewNameTypeDomain calls Swift BonjourListenerProvider.init(name:type:domain:txtRecord:) with trailing default.
@@ -380,10 +364,10 @@ var planBonjourListenerProviderTypeNewNameTypeDomain = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -391,7 +375,7 @@ func (t BonjourListenerProviderType) NewNameTypeDomain(name *string, typeArg str
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	bp, err := t.lib.bind(planBonjourListenerProviderTypeNewNameTypeDomain)
+	bp, err := t.lib.bind(planBonjourListenerProviderTypeNewNameTypeDomainTxtRecord)
 	if err != nil {
 		return nil, err
 	}
@@ -460,7 +444,6 @@ func (t BonjourListenerProviderType) NewNameTypeDomain(name *string, typeArg str
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -480,10 +463,10 @@ func (t BonjourListenerProviderType) NewNameTypeDomain(name *string, typeArg str
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/bonjourlistenerprovider/init%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -529,10 +512,10 @@ var planBonjourListenerProviderTypeBonjour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -610,22 +593,15 @@ func (t BonjourListenerProviderType) Bonjour(name *string, typeArg string, domai
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func BonjourListenerProviderBonjour(name *string, typeArg string, domain *string, txtRecord *NWTXTRecord) (*BonjourListenerProvider, error) {
 	return Default().BonjourListenerProvider().Bonjour(name, typeArg, domain, txtRecord)
-}
-
-// Network.ListenerProvider.bonjour(name:type:domain:txtRecord:) with defaults
-var planBonjourListenerProviderTypeBonjourDefaultType = swiftcall.Plan{
-	Symbol: "$s7Network16ListenerProviderPA2A07BonjourbC0VRszrlE7bonjour4name4type6domain9txtRecordAESSSg_SSAkA11NWTXTRecordVSgtFZ", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // BonjourDefaultType calls Swift method Network.ListenerProvider.bonjour(name:type:domain:txtRecord:) with defaults.
@@ -636,10 +612,10 @@ var planBonjourListenerProviderTypeBonjourDefaultType = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -649,7 +625,7 @@ func (t BonjourListenerProviderType) BonjourDefaultType(typeArg string) (*Bonjou
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	bp, err := t.lib.bind(planBonjourListenerProviderTypeBonjourDefaultType)
+	bp, err := t.lib.bind(planBonjourListenerProviderTypeBonjour)
 	if err != nil {
 		return nil, err
 	}
@@ -712,22 +688,15 @@ func (t BonjourListenerProviderType) BonjourDefaultType(typeArg string) (*Bonjou
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func BonjourListenerProviderBonjourDefaultType(typeArg string) (*BonjourListenerProvider, error) {
 	return Default().BonjourListenerProvider().BonjourDefaultType(typeArg)
-}
-
-// Network.ListenerProvider.bonjour(name:type:domain:txtRecord:) with trailing default
-var planBonjourListenerProviderTypeBonjourDefaultName = swiftcall.Plan{
-	Symbol: "$s7Network16ListenerProviderPA2A07BonjourbC0VRszrlE7bonjour4name4type6domain9txtRecordAESSSg_SSAkA11NWTXTRecordVSgtFZ", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
 // BonjourDefaultName calls Swift method Network.ListenerProvider.bonjour(name:type:domain:txtRecord:) with trailing default.
@@ -738,10 +707,10 @@ var planBonjourListenerProviderTypeBonjourDefaultName = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -749,7 +718,7 @@ func (t BonjourListenerProviderType) BonjourDefaultName(name *string, typeArg st
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	bp, err := t.lib.bind(planBonjourListenerProviderTypeBonjourDefaultName)
+	bp, err := t.lib.bind(planBonjourListenerProviderTypeBonjour)
 	if err != nil {
 		return nil, err
 	}
@@ -812,10 +781,10 @@ func (t BonjourListenerProviderType) BonjourDefaultName(name *string, typeArg st
 //
 // # Swift parameters
 //
-// - name — The name to advertise. Defaults to nil, which allows the system to provide the name.
-// - type — The Bonjour service type to advertise.
-// - domain — The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
-// - txtRecord — An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
+//   - name: The name to advertise. Defaults to nil, which allows the system to provide the name.
+//   - type: The Bonjour service type to advertise.
+//   - domain: The domain to advertise. Defaults to nil, which allows Bonjour to register in all default registration domains.
+//   - txtRecord: An optional text record to advertise. If not provided, Bonjour will not register any text record associated with this service. Later, a text record can be advertised by setting service on NetworkListener with a TXT record.
 //
 // See https://developer.apple.com/documentation/network/listenerprovider/bonjour%28name:type:domain:txtrecord:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

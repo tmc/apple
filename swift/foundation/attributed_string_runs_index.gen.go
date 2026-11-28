@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringRunsIndexType provides static members and constructors for Swift Foundation.AttributedString.Runs.Index.
+// AttributedStringRunsIndexType exposes static Swift Foundation.AttributedString.Runs.Index members on a specific [Library].
 type AttributedStringRunsIndexType struct {
 	lib *Library
 }
@@ -122,6 +122,8 @@ func (t AttributedStringRunsIndexType) Equal(lhs *AttributedStringRunsIndex, rhs
 }
 
 // AttributedStringRunsIndexEqual calls Swift AttributedString.Runs.Index.==(lhs:rhs:).
+//
+// Prefer [AttributedStringRunsIndex.Equal] when comparing an existing value.
 func AttributedStringRunsIndexEqual(lhs *AttributedStringRunsIndex, rhs *AttributedStringRunsIndex) (bool, error) {
 	return Default().AttributedStringRunsIndex().Equal(lhs, rhs)
 }

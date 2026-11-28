@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSMetadataQueryDidStartGatheringMessageType provides static members and constructors for Swift Foundation.NSMetadataQuery.DidStartGatheringMessage.
+// NSMetadataQueryDidStartGatheringMessageType exposes static Swift Foundation.NSMetadataQuery.DidStartGatheringMessage members on a specific [Library].
 type NSMetadataQueryDidStartGatheringMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t NSMetadataQueryDidStartGatheringMessageType) AdoptSwiftValue(owned *swif
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

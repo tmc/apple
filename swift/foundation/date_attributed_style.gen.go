@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateAttributedStyleType provides static members and constructors for Swift Foundation.Date.AttributedStyle.
+// DateAttributedStyleType exposes static Swift Foundation.Date.AttributedStyle members on a specific [Library].
 type DateAttributedStyleType struct {
 	lib *Library
 }
@@ -58,11 +58,11 @@ func (t DateAttributedStyleType) AdoptSwiftValue(owned *swiftgo.Value) (*DateAtt
 //
 // # Applying Date Attributed Styles
 //
-// - format(_:)
+//   - format(_:)
 //
 // # Comparing Date Attributed Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -124,7 +124,7 @@ var planDateAttributedStyleFormat = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The date to format.
+//   - value: The date to format.
 //
 // # Return value
 //
@@ -206,6 +206,8 @@ func (t DateAttributedStyleType) Equal(lhs *DateAttributedStyle, rhs *DateAttrib
 }
 
 // DateAttributedStyleEqual calls Swift Date.AttributedStyle.==(a:b:).
+//
+// Prefer [DateAttributedStyle.Equal] when comparing an existing value.
 func DateAttributedStyleEqual(lhs *DateAttributedStyle, rhs *DateAttributedStyle) (bool, error) {
 	return Default().DateAttributedStyle().Equal(lhs, rhs)
 }

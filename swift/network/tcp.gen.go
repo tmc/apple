@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TCPType provides static members and constructors for Swift Network.TCP.
+// TCPType exposes static Swift Network.TCP members on a specific [Library].
 type TCPType struct {
 	lib *Library
 }
@@ -49,23 +49,23 @@ func (t TCPType) AdoptSwiftValue(owned *swiftgo.Value) (*TCP, error) {
 //
 // # Initializers
 //
-// - init()
-// - init(_:)
+//   - init()
+//   - init(_:)
 //
 // # Instance Methods
 //
-// - ackStretchingDisabled(_:)
-// - connectionTimeout(_:)
-// - ecnDisabled(_:)
-// - fastOpenAllowed(_:)
-// - keepalive(idleTimeInSeconds:count:intervalInSeconds:)
-// - maximumSegmentSize(_:)
-// - noDelay(_:)
-// - noOptions(_:)
-// - noPush(_:)
-// - persistTimeout(_:)
-// - retransmitConnectionDropTime(_:)
-// - retransmitFinDrop(_:)
+//   - ackStretchingDisabled(_:)
+//   - connectionTimeout(_:)
+//   - ecnDisabled(_:)
+//   - fastOpenAllowed(_:)
+//   - keepalive(idleTimeInSeconds:count:intervalInSeconds:)
+//   - maximumSegmentSize(_:)
+//   - noDelay(_:)
+//   - noOptions(_:)
+//   - noPush(_:)
+//   - persistTimeout(_:)
+//   - retransmitConnectionDropTime(_:)
+//   - retransmitFinDrop(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -156,7 +156,7 @@ var planTCPNoDelay = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - noDelay — True to disable Nagle’s algorithm, false otherwise.
+//   - noDelay: True to disable Nagle’s algorithm, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/nodelay%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -189,7 +189,7 @@ var planTCPNoPush = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - noPush — True to use no-push mode, false otherwise.
+//   - noPush: True to use no-push mode, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/nopush%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -222,7 +222,7 @@ var planTCPNoOptions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - noOptions — True to use no-options mode, false otherwise.
+//   - noOptions: True to use no-options mode, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/nooptions%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -253,9 +253,9 @@ var planTCPKeepalive = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - idleTimeInSeconds — The number of seconds of idleness to wait before keepalive probes are sent by TCP (TCP_KEEPALIVE).
-// - count — The number of keepalive probes to send before terminating.
-// - intervalInSeconds — The number of seconds of to wait before resending TCP keepalive probes (TCP_KEEPINTVL).
+//   - idleTimeInSeconds: The number of seconds of idleness to wait before keepalive probes are sent by TCP (TCP_KEEPALIVE).
+//   - count: The number of keepalive probes to send before terminating.
+//   - intervalInSeconds: The number of seconds of to wait before resending TCP keepalive probes (TCP_KEEPINTVL).
 //
 // See https://developer.apple.com/documentation/network/tcp/keepalive%28idletimeinseconds:count:intervalinseconds:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -288,7 +288,7 @@ var planTCPMaximumSegmentSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - bytes — The maximum segment size in bytes.
+//   - bytes: The maximum segment size in bytes.
 //
 // See https://developer.apple.com/documentation/network/tcp/maximumsegmentsize%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -321,7 +321,7 @@ var planTCPConnectionTimeout = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeout — The connection establishment timeout, in seconds.
+//   - timeout: The connection establishment timeout, in seconds.
 //
 // See https://developer.apple.com/documentation/network/tcp/connectiontimeout%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -354,7 +354,7 @@ var planTCPPersistTimeout = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeout — The persist timeout, in seconds.
+//   - timeout: The persist timeout, in seconds.
 //
 // See https://developer.apple.com/documentation/network/tcp/persisttimeout%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -387,7 +387,7 @@ var planTCPRetransmitConnectionDropTime = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeout — The retransmission attempt timeout, in seconds.
+//   - timeout: The retransmission attempt timeout, in seconds.
 //
 // See https://developer.apple.com/documentation/network/tcp/retransmitconnectiondroptime%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -420,7 +420,7 @@ var planTCPRetransmitFinDrop = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - drop — True to drop, false otherwise.
+//   - drop: True to drop, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/retransmitfindrop%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -453,7 +453,7 @@ var planTCPAckStretchingDisabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - disableAckStretching — True to disable ACK stretching, false otherwise.
+//   - disableAckStretching: True to disable ACK stretching, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/ackstretchingdisabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -484,7 +484,7 @@ var planTCPEcnDisabled = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - disableECN — True to disable ECN, false otherwise.
+//   - disableECN: True to disable ECN, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/ecndisabled%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -519,7 +519,7 @@ var planTCPFastOpenAllowed = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - allowed — True to allow TFO, false otherwise.
+//   - allowed: True to allow TFO, false otherwise.
 //
 // See https://developer.apple.com/documentation/network/tcp/fastopenallowed%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateRelativeFormatStyleUnitsStyleType provides static members and constructors for Swift Foundation.Date.RelativeFormatStyle.UnitsStyle.
+// DateRelativeFormatStyleUnitsStyleType exposes static Swift Foundation.Date.RelativeFormatStyle.UnitsStyle members on a specific [Library].
 type DateRelativeFormatStyleUnitsStyleType struct {
 	lib *Library
 }
@@ -50,14 +50,14 @@ func (t DateRelativeFormatStyleUnitsStyleType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Modifying a Relative Date Format Units Style
 //
-// - abbreviated
-// - narrow
-// - spellOut
-// - wide
+//   - abbreviated
+//   - narrow
+//   - spellOut
+//   - wide
 //
 // # Comparing Relative Date Format Units Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -279,6 +279,8 @@ func (t DateRelativeFormatStyleUnitsStyleType) Equal(lhs *DateRelativeFormatStyl
 }
 
 // DateRelativeFormatStyleUnitsStyleEqual calls Swift Date.RelativeFormatStyle.UnitsStyle.==(a:b:).
+//
+// Prefer [DateRelativeFormatStyleUnitsStyle.Equal] when comparing an existing value.
 func DateRelativeFormatStyleUnitsStyleEqual(lhs *DateRelativeFormatStyleUnitsStyle, rhs *DateRelativeFormatStyleUnitsStyle) (bool, error) {
 	return Default().DateRelativeFormatStyleUnitsStyle().Equal(lhs, rhs)
 }

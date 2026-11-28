@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWMultiplexGroupType provides static members and constructors for Swift Network.NWMultiplexGroup.
+// NWMultiplexGroupType exposes static Swift Network.NWMultiplexGroup members on a specific [Library].
 type NWMultiplexGroupType struct {
 	lib *Library
 }
@@ -46,11 +46,11 @@ func (t NWMultiplexGroupType) AdoptSwiftValue(owned *swiftgo.Value) (*NWMultiple
 //
 // # Initializers
 //
-// - init(to:)
+//   - init(to:)
 //
 // # Instance Properties
 //
-// - members
+//   - members
 //
 // Introduced in macOS 12.0.
 //
@@ -190,7 +190,6 @@ func (t NWMultiplexGroupType) swiftgenCallNewTo(to *NWEndpoint) (*NWMultiplexGro
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CoderMetadataType provides static members and constructors for Swift Network.Coder.Metadata.
+// CoderMetadataType exposes static Swift Network.Coder.Metadata members on a specific [Library].
 type CoderMetadataType struct {
 	lib *Library
 }

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSAttributedStringType provides static members and constructors for Swift Foundation.NSAttributedString.
+// NSAttributedStringType exposes static Swift Foundation.NSAttributedString members on a specific [Library].
 type NSAttributedStringType struct {
 	lib *Library
 }
@@ -47,19 +47,19 @@ func (t NSAttributedStringType) AdoptSwiftValue(owned *swiftgo.Value) (*NSAttrib
 //
 // NSAttributedString is a type you use to manage strings of stylized Unicode text. In addition to text, an attributed string contains key-value pairs known as  that specify additional information to apply to ranges of characters within the string. Attributed strings support many different kinds of attributes, including:
 //
-// - Rendering attributes that specify font, color, kern, ligature, and other details
+//   - Rendering attributes that specify font, color, kern, ligature, and other details
 //
-// - Attributes for attachments and adaptive image glyphs
+//   - Attributes for attachments and adaptive image glyphs
 //
-// - Semantic attributes such as link URLs or tool-tip information
+//   - Semantic attributes such as link URLs or tool-tip information
 //
-// - Language attributes to support automatic gender agreement and text layout
+//   - Language attributes to support automatic gender agreement and text layout
 //
-// - Accessibility attributes that provide information for assistive technologies
+//   - Accessibility attributes that provide information for assistive technologies
 //
-// - Attributes that summarize details of the Markdown import process
+//   - Attributes that summarize details of the Markdown import process
 //
-// - Custom attributes you define for your app
+//   - Custom attributes you define for your app
 //
 // Use attributed strings anywhere you need styled text, or when you need to associate additional information with your text. Because NSAttributedString is an immutable type, you specify all of the text and attributes for it at creation time and can’t change them later. You can create attributed strings directly from a string of characters and a dictionary of attributes. You can also create attributed strings from the contents of a file, including files that contain RTF, RTFD, HTML, Markdown, or other file formats. If you need to modify the contents of an attributed string later, use the NSMutableAttributedString type instead.
 //
@@ -83,108 +83,108 @@ func (t NSAttributedStringType) AdoptSwiftValue(owned *swiftgo.Value) (*NSAttrib
 //
 // # Creating attributed strings
 //
-// - Creation methods
+//   - Creation methods
 //
 // # Exporting the string as data
 //
-// - data(from:documentAttributes:)
-// - fileWrapper(from:documentAttributes:)
-// - docFormat(from:documentAttributes:)
-// - rtf(from:documentAttributes:)
-// - rtfd(from:documentAttributes:)
-// - rtfdFileWrapper(from:documentAttributes:)
+//   - data(from:documentAttributes:)
+//   - fileWrapper(from:documentAttributes:)
+//   - docFormat(from:documentAttributes:)
+//   - rtf(from:documentAttributes:)
+//   - rtfd(from:documentAttributes:)
+//   - rtfdFileWrapper(from:documentAttributes:)
 //
 // # Getting the characters
 //
-// - string
-// - length
-// - attributedSubstring(from:)
+//   - string
+//   - length
+//   - attributedSubstring(from:)
 //
 // # Getting font attribute information
 //
-// - fontAttributes(in:)
-// - rulerAttributes(in:)
+//   - fontAttributes(in:)
+//   - rulerAttributes(in:)
 //
 // # Getting attributes for a range of text
 //
-// - attributes(at:effectiveRange:)
-// - attributes(at:longestEffectiveRange:in:)
-// - attribute(_:at:effectiveRange:)
-// - attribute(_:at:longestEffectiveRange:in:)
-// - enumerateAttribute(_:in:options:using:)
-// - enumerateAttributes(in:options:using:)
-// - NSAttributedString.EnumerationOptions
+//   - attributes(at:effectiveRange:)
+//   - attributes(at:longestEffectiveRange:in:)
+//   - attribute(_:at:effectiveRange:)
+//   - attribute(_:at:longestEffectiveRange:in:)
+//   - enumerateAttribute(_:in:options:using:)
+//   - enumerateAttributes(in:options:using:)
+//   - NSAttributedString.EnumerationOptions
 //
 // # Getting text content attributes
 //
-// - NSAttributedString.Key
-// - NSAttributedString.TextHighlightStyle
-// - NSAttributedString.TextHighlightColorScheme
-// - NSAttributedString.TextEffectStyle
-// - NSAttributedString.SpellingState
-// - NSUnderlineStyle
-// - NSWritingDirectionFormatType
+//   - NSAttributedString.Key
+//   - NSAttributedString.TextHighlightStyle
+//   - NSAttributedString.TextHighlightColorScheme
+//   - NSAttributedString.TextEffectStyle
+//   - NSAttributedString.SpellingState
+//   - NSUnderlineStyle
+//   - NSWritingDirectionFormatType
 //
 // # Getting document-wide attributes
 //
-// - NSAttributedString.DocumentAttributeKey
-// - NSAttributedString.DocumentReadingOptionKey
-// - HTML attributes
-// - NSAttributedString.DocumentType
-// - NSAttributedString.TextLayoutSectionKey
-// - NSTextScalingType
+//   - NSAttributedString.DocumentAttributeKey
+//   - NSAttributedString.DocumentReadingOptionKey
+//   - HTML attributes
+//   - NSAttributedString.DocumentType
+//   - NSAttributedString.TextLayoutSectionKey
+//   - NSTextScalingType
 //
 // # Representing markdown attributes
 //
-// - InlinePresentationIntent
+//   - InlinePresentationIntent
 //
 // # Comparing strings
 //
-// - isEqual(to:)
+//   - isEqual(to:)
 //
 // # Getting the supported text-file formats
 //
-// - prefersRTFD(in:)
-// - textTypes
-// - textUnfilteredTypes
+//   - prefersRTFD(in:)
+//   - textTypes
+//   - textUnfilteredTypes
 //
 // # Calculating linguistic units
 //
-// - doubleClick(at:)
-// - lineBreak(before:within:)
-// - lineBreakByHyphenating(before:within:)
-// - nextWord(from:forward:)
+//   - doubleClick(at:)
+//   - lineBreak(before:within:)
+//   - lineBreakByHyphenating(before:within:)
+//   - nextWord(from:forward:)
 //
 // # Performing automatic grammar agreement
 //
-// - inflecting()
+//   - inflecting()
 //
 // # Calculating ranges for common elements
 //
-// - itemNumber(in:at:)
-// - range(of:at:)
-// - range(of:at:)
-// - range(of:at:)
+//   - itemNumber(in:at:)
+//   - range(of:at:)
+//   - range(of:at:)
+//   - range(of:at:)
 //
 // # Drawing the attributed string
 //
-// - draw(at:)
-// - draw(in:)
-// - draw(with:options:context:)
+//   - draw(at:)
+//   - draw(in:)
+//   - draw(with:options:context:)
 //
 // # Getting metrics for the string
 //
-// - size()
-// - boundingRect(with:options:context:)
-// - containsAttachments(in:)
+//   - size()
+//   - boundingRect(with:options:context:)
+//   - containsAttachments(in:)
 //
 // # Deprecated
 //
-// - Deprecated Symbols
+//   - Deprecated Symbols
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.0.
 //
@@ -242,7 +242,7 @@ var planNSAttributedStringTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - attrStr — The value type attributed string that provides the text and attributes of the new object.
+//   - attrStr: The value type attributed string that provides the text and attributes of the new object.
 //
 // Introduced in macOS 12.0.
 //
@@ -282,7 +282,6 @@ func (t NSAttributedStringType) swiftgenCallNew(attrStr *AttributedString) (*NSA
 		return nil, fmt.Errorf("unexpected Swift Objective-C class layout")
 	}
 	retVal, err := t.lib.lib.NewValue(selfMeta, func(dst unsafe.Pointer) error {
-		called = true
 		res, callErr := bp.Execute(selfMeta.Pointer(), 0, args)
 		if callErr != nil {
 			return callErr
@@ -308,7 +307,7 @@ func (t NSAttributedStringType) swiftgenCallNew(attrStr *AttributedString) (*NSA
 //
 // # Swift parameters
 //
-// - attrStr — The value type attributed string that provides the text and attributes of the new object.
+//   - attrStr: The value type attributed string that provides the text and attributes of the new object.
 //
 // Introduced in macOS 12.0.
 //

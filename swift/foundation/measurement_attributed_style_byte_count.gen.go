@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementAttributedStyleByteCountType provides static members and constructors for Swift Foundation.Measurement.AttributedStyle.ByteCount.
+// MeasurementAttributedStyleByteCountType exposes static Swift Foundation.Measurement.AttributedStyle.ByteCount members on a specific [Library].
 type MeasurementAttributedStyleByteCountType struct {
 	lib *Library
 }
@@ -47,17 +47,17 @@ func (t MeasurementAttributedStyleByteCountType) AdoptSwiftValue(owned *swiftgo.
 //
 // # Creating an attributed byte count format style
 //
-// - init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)
+//   - init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)
 //
 // # Accessing style properties
 //
-// - allowedUnits
-// - Measurement.AttributedStyle.ByteCount.Units
-// - spellsOutZero
-// - includesActualByteCount
-// - style
-// - Measurement.AttributedStyle.ByteCount.Style
-// - locale
+//   - allowedUnits
+//   - Measurement.AttributedStyle.ByteCount.Units
+//   - spellsOutZero
+//   - includesActualByteCount
+//   - style
+//   - Measurement.AttributedStyle.ByteCount.Style
+//   - locale
 //
 // Introduced in macOS 13.0.
 //

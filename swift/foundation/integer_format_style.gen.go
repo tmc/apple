@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IntegerFormatStyleType provides static members and constructors for Swift Foundation.IntegerFormatStyle.
+// IntegerFormatStyleType exposes static Swift Foundation.IntegerFormatStyle members on a specific [Library].
 type IntegerFormatStyleType struct {
 	lib *Library
 }
@@ -85,57 +85,57 @@ func (t IntegerFormatStyleType) SwiftType(typeArgs ...swiftruntime.Type) (swiftr
 //
 // # Creating an integer format style
 //
-// - init(locale:)
+//   - init(locale:)
 //
 // # Formatting integer values
 //
-// - format(_:)
+//   - format(_:)
 //
 // # Customizing style behavior
 //
-// - decimalSeparator(strategy:)
-// - grouping(_:)
-// - notation(_:)
-// - precision(_:)
-// - rounded(rule:increment:)
-// - scale(_:)
-// - sign(strategy:)
-// - IntegerFormatStyle.Configuration
-// - NumberFormatStyleConfiguration
+//   - decimalSeparator(strategy:)
+//   - grouping(_:)
+//   - notation(_:)
+//   - precision(_:)
+//   - rounded(rule:increment:)
+//   - scale(_:)
+//   - sign(strategy:)
+//   - IntegerFormatStyle.Configuration
+//   - NumberFormatStyleConfiguration
 //
 // # Acessing style locale
 //
-// - locale
+//   - locale
 //
 // # Applying currency styles
 //
-// - IntegerFormatStyle.Currency
+//   - IntegerFormatStyle.Currency
 //
 // # Applying measurement styles
 //
-// - Measurement.FormatStyle
+//   - Measurement.FormatStyle
 //
 // # Applying list styles
 //
-// - ListFormatStyle
+//   - ListFormatStyle
 //
 // # Creating attributed strings
 //
-// - attributed
-// - IntegerFormatStyle.Attributed
+//   - attributed
+//   - IntegerFormatStyle.Attributed
 //
 // # Parsing integers
 //
-// - IntegerParseStrategy
+//   - IntegerParseStrategy
 //
 // # Supporting types
 //
-// - IntegerFormatStyle.Currency
-// - IntegerFormatStyle.Percent
+//   - IntegerFormatStyle.Currency
+//   - IntegerFormatStyle.Percent
 //
 // # Default Implementations
 //
-// - FormatStyle Implementations
+//   - FormatStyle Implementations
 //
 // Introduced in macOS 12.0.
 //
@@ -224,7 +224,6 @@ func (v *IntegerFormatStyle[Value]) SetLocale(newValue *Locale) error {
 	hidden := make([]uintptr, 0, 1)
 	hidden = append(hidden, v.val.Type().Pointer())
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args, hidden...)
 	if err != nil {
 		return err
@@ -288,7 +287,7 @@ var planIntegerFormatStyleScale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - multiplicand — The multiplicand to apply to the format style.
+//   - multiplicand: The multiplicand to apply to the format style.
 //
 // # Return value
 //
@@ -370,7 +369,7 @@ var planIntegerFormatStyleFormat = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - value — The integer to format.
+//   - value: The integer to format.
 //
 // # Return value
 //

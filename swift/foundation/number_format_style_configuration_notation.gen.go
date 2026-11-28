@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationNotationType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.Notation.
+// NumberFormatStyleConfigurationNotationType exposes static Swift Foundation.NumberFormatStyleConfiguration.Notation members on a specific [Library].
 type NumberFormatStyleConfigurationNotationType struct {
 	lib *Library
 }
@@ -48,9 +48,9 @@ func (t NumberFormatStyleConfigurationNotationType) AdoptSwiftValue(owned *swift
 //
 // # Notations
 //
-// - automatic
-// - compactName
-// - scientific
+//   - automatic
+//   - compactName
+//   - scientific
 //
 // Introduced in macOS 12.0.
 //
@@ -260,6 +260,8 @@ func (t NumberFormatStyleConfigurationNotationType) Equal(lhs *NumberFormatStyle
 }
 
 // NumberFormatStyleConfigurationNotationEqual calls Swift NumberFormatStyleConfiguration.Notation.==(a:b:).
+//
+// Prefer [NumberFormatStyleConfigurationNotation.Equal] when comparing an existing value.
 func NumberFormatStyleConfigurationNotationEqual(lhs *NumberFormatStyleConfigurationNotation, rhs *NumberFormatStyleConfigurationNotation) (bool, error) {
 	return Default().NumberFormatStyleConfigurationNotation().Equal(lhs, rhs)
 }

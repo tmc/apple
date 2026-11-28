@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// RunLoopSchedulerTimeTypeStrideType provides static members and constructors for Swift Foundation.RunLoop.SchedulerTimeType.Stride.
+// RunLoopSchedulerTimeTypeStrideType exposes static Swift Foundation.RunLoop.SchedulerTimeType.Stride members on a specific [Library].
 type RunLoopSchedulerTimeTypeStrideType struct {
 	lib *Library
 }
@@ -48,12 +48,12 @@ func (t RunLoopSchedulerTimeTypeStrideType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Creating Scheduler Time Strides
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Inspecting Stride Properties
 //
-// - magnitude
-// - timeInterval
+//   - magnitude
+//   - timeInterval
 //
 // Introduced in macOS 10.15.
 //
@@ -273,7 +273,6 @@ func (t RunLoopSchedulerTimeTypeStrideType) NewExactly[T BinaryInteger](source T
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -574,6 +573,8 @@ func (t RunLoopSchedulerTimeTypeStrideType) Equal(lhs *RunLoopSchedulerTimeTypeS
 }
 
 // RunLoopSchedulerTimeTypeStrideEqual calls Swift RunLoop.SchedulerTimeType.Stride.==(a:b:).
+//
+// Prefer [RunLoopSchedulerTimeTypeStride.Equal] when comparing an existing value.
 func RunLoopSchedulerTimeTypeStrideEqual(lhs *RunLoopSchedulerTimeTypeStride, rhs *RunLoopSchedulerTimeTypeStride) (bool, error) {
 	return Default().RunLoopSchedulerTimeTypeStride().Equal(lhs, rhs)
 }

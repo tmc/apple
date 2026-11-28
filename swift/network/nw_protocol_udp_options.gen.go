@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolUDPOptionsType provides static members and constructors for Swift Network.NWProtocolUDP.Options.
+// NWProtocolUDPOptionsType exposes static Swift Network.NWProtocolUDP.Options members on a specific [Library].
 type NWProtocolUDPOptionsType struct {
 	lib *Library
 }
@@ -48,8 +48,8 @@ func (t NWProtocolUDPOptionsType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProt
 //
 // # Customizing UDP Connections
 //
-// - init()
-// - preferNoChecksum
+//   - init()
+//   - preferNoChecksum
 //
 // Introduced in macOS 10.14.
 //

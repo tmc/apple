@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLKEM1024Type provides static members and constructors for Swift CryptoKit.MLKEM1024.
+// MLKEM1024Type exposes static Swift CryptoKit.MLKEM1024 members on a specific [Library].
 type MLKEM1024Type struct {
 	lib *Library
 }
@@ -46,8 +46,8 @@ func (t MLKEM1024Type) AdoptSwiftValue(owned *swiftgo.Value) (*MLKEM1024, error)
 //
 // # Keys
 //
-// - MLKEM1024.PrivateKey
-// - MLKEM1024.PublicKey
+//   - MLKEM1024.PrivateKey
+//   - MLKEM1024.PublicKey
 //
 // Introduced in macOS 26.0.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// SwiftStringLocalizationValueStringInterpolationType provides static members and constructors for Swift Swift.String.StringInterpolation.
+// SwiftStringLocalizationValueStringInterpolationType exposes static Swift Swift.String.StringInterpolation members on a specific [Library].
 type SwiftStringLocalizationValueStringInterpolationType struct {
 	lib *Library
 }

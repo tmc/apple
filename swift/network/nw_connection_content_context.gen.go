@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionContentContextType provides static members and constructors for Swift Network.NWConnection.ContentContext.
+// NWConnectionContentContextType exposes static Swift Network.NWConnection.ContentContext members on a specific [Library].
 type NWConnectionContentContextType struct {
 	lib *Library
 }
@@ -55,24 +55,24 @@ func (t NWConnectionContentContextType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Using Constant Send Contexts
 //
-// - defaultMessage
-// - finalMessage
-// - defaultStream
+//   - defaultMessage
+//   - finalMessage
+//   - defaultStream
 //
 // # Creating Custom Send Contexts
 //
-// - init(identifier:expiration:priority:isFinal:antecedent:metadata:)
-// - identifier
-// - protocolMetadata
-// - NWProtocolMetadata
-// - antecedent
-// - expirationMilliseconds
-// - relativePriority
+//   - init(identifier:expiration:priority:isFinal:antecedent:metadata:)
+//   - identifier
+//   - protocolMetadata
+//   - NWProtocolMetadata
+//   - antecedent
+//   - expirationMilliseconds
+//   - relativePriority
 //
 // # Inspecting Receive Contexts
 //
-// - isFinal
-// - protocolMetadata(definition:)
+//   - isFinal
+//   - protocolMetadata(definition:)
 //
 // Introduced in macOS 10.14.
 //

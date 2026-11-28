@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSExtensionContextWillResignActiveMessageType provides static members and constructors for Swift Foundation.NSExtensionContext.WillResignActiveMessage.
+// NSExtensionContextWillResignActiveMessageType exposes static Swift Foundation.NSExtensionContext.WillResignActiveMessage members on a specific [Library].
 type NSExtensionContextWillResignActiveMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t NSExtensionContextWillResignActiveMessageType) AdoptSwiftValue(owned *sw
 //
 // # Creating a message for a host app becoming inactive
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

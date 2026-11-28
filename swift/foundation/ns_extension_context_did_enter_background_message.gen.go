@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSExtensionContextDidEnterBackgroundMessageType provides static members and constructors for Swift Foundation.NSExtensionContext.DidEnterBackgroundMessage.
+// NSExtensionContextDidEnterBackgroundMessageType exposes static Swift Foundation.NSExtensionContext.DidEnterBackgroundMessage members on a specific [Library].
 type NSExtensionContextDidEnterBackgroundMessageType struct {
 	lib *Library
 }
@@ -58,7 +58,7 @@ func (t NSExtensionContextDidEnterBackgroundMessageType) AdoptSwiftValue(owned *
 //
 // # Creating a message for a host app entering the background
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWPathMonitorType provides static members and constructors for Swift Network.NWPathMonitor.
+// NWPathMonitorType exposes static Swift Network.NWPathMonitor members on a specific [Library].
 type NWPathMonitorType struct {
 	lib *Library
 }
@@ -48,28 +48,28 @@ func (t NWPathMonitorType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPathMonitor
 //
 // # Creating Path Monitors
 //
-// - init()
-// - init(requiredInterfaceType:)
-// - init(prohibitedInterfaceTypes:)
-// - start(queue:)
-// - queue
+//   - init()
+//   - init(requiredInterfaceType:)
+//   - init(prohibitedInterfaceTypes:)
+//   - start(queue:)
+//   - queue
 //
 // # Handling Path Updates
 //
-// - currentPath
-// - pathUpdateHandler
+//   - currentPath
+//   - pathUpdateHandler
 //
 // # Canceling Path Monitors
 //
-// - cancel()
+//   - cancel()
 //
 // # Structures
 //
-// - NWPathMonitor.Iterator
+//   - NWPathMonitor.Iterator
 //
 // # Type Properties
 //
-// - ethernetChannel
+//   - ethernetChannel
 //
 // Introduced in macOS 10.14.
 //
@@ -152,7 +152,6 @@ func (v *NWPathMonitor) SetCurrentPath(newValue *NWPath) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -471,7 +470,6 @@ func (t NWPathMonitorType) swiftgenCallNewRequiredInterfaceType(requiredInterfac
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// JSONDecoderType provides static members and constructors for Swift Foundation.JSONDecoder.
+// JSONDecoderType exposes static Swift Foundation.JSONDecoder members on a specific [Library].
 type JSONDecoderType struct {
 	lib *Library
 }
@@ -49,39 +49,39 @@ func (t JSONDecoderType) AdoptSwiftValue(owned *swiftgo.Value) (*JSONDecoder, er
 //
 // # Creating a Decoder
 //
-// - init()
+//   - init()
 //
 // # Decoding
 //
-// - decode(_:from:)
+//   - decode(_:from:)
 //
 // # Customizing Decoding
 //
-// - keyDecodingStrategy
-// - JSONDecoder.KeyDecodingStrategy
-// - userInfo
-// - allowsJSON5
-// - assumesTopLevelDictionary
+//   - keyDecodingStrategy
+//   - JSONDecoder.KeyDecodingStrategy
+//   - userInfo
+//   - allowsJSON5
+//   - assumesTopLevelDictionary
 //
 // # Decoding Dates
 //
-// - dateDecodingStrategy
-// - JSONDecoder.DateDecodingStrategy
+//   - dateDecodingStrategy
+//   - JSONDecoder.DateDecodingStrategy
 //
 // # Decoding Raw Data
 //
-// - dataDecodingStrategy
-// - JSONDecoder.DataDecodingStrategy
+//   - dataDecodingStrategy
+//   - JSONDecoder.DataDecodingStrategy
 //
 // # Decoding Exceptional Numbers
 //
-// - nonConformingFloatDecodingStrategy
-// - JSONDecoder.NonConformingFloatDecodingStrategy
+//   - nonConformingFloatDecodingStrategy
+//   - JSONDecoder.NonConformingFloatDecodingStrategy
 //
 // # Instance Methods
 //
-// - decode(_:from:configuration:)
-// - decode(_:from:configuration:)
+//   - decode(_:from:configuration:)
+//   - decode(_:from:configuration:)
 //
 // Introduced in macOS 10.10.
 //

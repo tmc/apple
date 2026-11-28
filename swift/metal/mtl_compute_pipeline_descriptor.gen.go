@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLComputePipelineDescriptorType provides static members and constructors for Swift Metal.MTLComputePipelineDescriptor.
+// MTLComputePipelineDescriptorType exposes static Swift Metal.MTLComputePipelineDescriptor members on a specific [Library].
 type MTLComputePipelineDescriptorType struct {
 	lib *Library
 }
@@ -47,56 +47,56 @@ func (t MTLComputePipelineDescriptorType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Configuring the compute execution environment
 //
-// - computeFunction
-// - threadGroupSizeIsMultipleOfThreadExecutionWidth
-// - maxTotalThreadsPerThreadgroup
-// - maxCallStackDepth
+//   - computeFunction
+//   - threadGroupSizeIsMultipleOfThreadExecutionWidth
+//   - maxTotalThreadsPerThreadgroup
+//   - maxCallStackDepth
 //
 // # Configuring compute pass inputs
 //
-// - stageInputDescriptor
-// - MTLAttributeDescriptor
-// - MTLAttributeDescriptorArray
-// - MTLBufferLayoutDescriptor
-// - MTLBufferLayoutDescriptorArray
+//   - stageInputDescriptor
+//   - MTLAttributeDescriptor
+//   - MTLAttributeDescriptorArray
+//   - MTLBufferLayoutDescriptor
+//   - MTLBufferLayoutDescriptorArray
 //
 // # Configuring buffer mutability
 //
-// - buffers
+//   - buffers
 //
 // # Identifying the pipeline state object
 //
-// - label
+//   - label
 //
 // # Configuring indirect command buffers
 //
-// - supportIndirectCommandBuffers
+//   - supportIndirectCommandBuffers
 //
 // # Configuring shader validation
 //
-// - shaderValidation
+//   - shaderValidation
 //
 // # Reset to defaults
 //
-// - reset()
+//   - reset()
 //
 // # Loading dynamic libraries to link at runtime
 //
-// - preloadedLibraries
-// - insertLibraries
+//   - preloadedLibraries
+//   - insertLibraries
 //
 // # Setting callable functions
 //
-// - linkedFunctions
+//   - linkedFunctions
 //
 // # Loading binary archives
 //
-// - supportAddingBinaryFunctions
-// - binaryArchives
+//   - supportAddingBinaryFunctions
+//   - binaryArchives
 //
 // # Instance Properties
 //
-// - requiredThreadsPerThreadgroup
+//   - requiredThreadsPerThreadgroup
 //
 // Introduced in macOS 10.11.
 //

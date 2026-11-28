@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsValueType provides static members and constructors for Swift Foundation.PredicateExpressions.Value.
+// PredicateExpressionsValueType exposes static Swift Foundation.PredicateExpressions.Value members on a specific [Library].
 type PredicateExpressionsValueType struct {
 	lib *Library
 }
@@ -57,11 +57,11 @@ func (t PredicateExpressionsValueType) SwiftType(typeArgs ...swiftruntime.Type) 
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - value
+//   - value
 //
 // Introduced in macOS 14.0.
 //
@@ -190,7 +190,6 @@ func (t PredicateExpressionsValueType) New[Output SwiftValue](value Output) (*Pr
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

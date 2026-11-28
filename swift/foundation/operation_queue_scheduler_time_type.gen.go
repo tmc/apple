@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// OperationQueueSchedulerTimeTypeType provides static members and constructors for Swift Foundation.OperationQueue.SchedulerTimeType.
+// OperationQueueSchedulerTimeTypeType exposes static Swift Foundation.OperationQueue.SchedulerTimeType members on a specific [Library].
 type OperationQueueSchedulerTimeTypeType struct {
 	lib *Library
 }
@@ -47,14 +47,14 @@ func (t OperationQueueSchedulerTimeTypeType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Creating Scheduler Time Types
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Managing Scheduler Time Type Properties
 //
-// - date
-// - advanced(by:)
-// - distance(to:)
-// - OperationQueue.SchedulerTimeType.Stride
+//   - date
+//   - advanced(by:)
+//   - distance(to:)
+//   - OperationQueue.SchedulerTimeType.Stride
 //
 // Introduced in macOS 10.15.
 //
@@ -130,7 +130,7 @@ var planOperationQueueSchedulerTimeTypeTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date that the scheduler time represents.
+//   - date: The date that the scheduler time represents.
 //
 // Introduced in macOS 10.15.
 //
@@ -182,7 +182,7 @@ func (t OperationQueueSchedulerTimeTypeType) swiftgenCallNew(date *Date) (*Opera
 //
 // # Swift parameters
 //
-// - date — The date that the scheduler time represents.
+//   - date: The date that the scheduler time represents.
 //
 // Introduced in macOS 10.15.
 //
@@ -204,7 +204,7 @@ var planOperationQueueSchedulerTimeTypeDistance = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - other — Another operation queue scheduler time.
+//   - other: Another operation queue scheduler time.
 //
 // # Return value
 //
@@ -236,7 +236,7 @@ var planOperationQueueSchedulerTimeTypeAdvanced = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - n — The time interval to advance date by.
+//   - n: The time interval to advance date by.
 //
 // # Return value
 //

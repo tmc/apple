@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLLogContainerType provides static members and constructors for Swift Metal.MTLLogContainer.
+// MTLLogContainerType exposes static Swift Metal.MTLLogContainer members on a specific [Library].
 type MTLLogContainerType struct {
 	lib *Library
 }

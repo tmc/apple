@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesMeasurementAttributeComponentType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.MeasurementAttribute.Component.
+// AttributeScopesFoundationAttributesMeasurementAttributeComponentType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.MeasurementAttribute.Component members on a specific [Library].
 type AttributeScopesFoundationAttributesMeasurementAttributeComponentType struct {
 	lib *Library
 }
@@ -44,8 +44,8 @@ func (t AttributeScopesFoundationAttributesMeasurementAttributeComponentType) Ad
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.MeasurementAttribute.Component.unit
-// - AttributeScopes.FoundationAttributes.MeasurementAttribute.Component.value
+//   - AttributeScopes.FoundationAttributes.MeasurementAttribute.Component.unit
+//   - AttributeScopes.FoundationAttributes.MeasurementAttribute.Component.value
 //
 // Introduced in macOS 12.0.
 //

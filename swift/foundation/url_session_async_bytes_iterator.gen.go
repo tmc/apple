@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLSessionAsyncBytesIteratorType provides static members and constructors for Swift Foundation.URLSession.AsyncBytes.Iterator.
+// URLSessionAsyncBytesIteratorType exposes static Swift Foundation.URLSession.AsyncBytes.Iterator members on a specific [Library].
 type URLSessionAsyncBytesIteratorType struct {
 	lib *Library
 }

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// UndoManagerCheckpointMessageType provides static members and constructors for Swift Foundation.UndoManager.CheckpointMessage.
+// UndoManagerCheckpointMessageType exposes static Swift Foundation.UndoManager.CheckpointMessage members on a specific [Library].
 type UndoManagerCheckpointMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t UndoManagerCheckpointMessageType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

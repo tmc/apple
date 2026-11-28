@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWPathType provides static members and constructors for Swift Network.NWPath.
+// NWPathType exposes static Swift Network.NWPath members on a specific [Library].
 type NWPathType struct {
 	lib *Library
 }
@@ -47,39 +47,39 @@ func (t NWPathType) AdoptSwiftValue(owned *swiftgo.Value) (*NWPath, error) {
 //
 // # Checking Path Availability
 //
-// - status
-// - NWPath.Status
+//   - status
+//   - NWPath.Status
 //
 // # Inspecting Interfaces
 //
-// - usesInterfaceType(_:)
-// - availableInterfaces
-// - gateways
+//   - usesInterfaceType(_:)
+//   - availableInterfaces
+//   - gateways
 //
 // # Checking Path Capabilities
 //
-// - supportsIPv4
-// - supportsIPv6
-// - supportsDNS
-// - isConstrained
-// - isExpensive
+//   - supportsIPv4
+//   - supportsIPv6
+//   - supportsDNS
+//   - isConstrained
+//   - isExpensive
 //
 // # Inspecting Connected Paths
 //
-// - localEndpoint
-// - remoteEndpoint
+//   - localEndpoint
+//   - remoteEndpoint
 //
 // # Instance Properties
 //
-// - isUltraConstrained
-// - linkQuality
-// - unsatisfiedReason
-// - wifiAware
+//   - isUltraConstrained
+//   - linkQuality
+//   - unsatisfiedReason
+//   - wifiAware
 //
 // # Enumerations
 //
-// - NWPath.LinkQuality
-// - NWPath.UnsatisfiedReason
+//   - NWPath.LinkQuality
+//   - NWPath.UnsatisfiedReason
 //
 // Introduced in macOS 10.14.
 //
@@ -552,6 +552,8 @@ func (t NWPathType) Equal(lhs *NWPath, rhs *NWPath) (bool, error) {
 }
 
 // NWPathEqual calls Swift NWPath.==(lhs:rhs:).
+//
+// Prefer [NWPath.Equal] when comparing an existing value.
 func NWPathEqual(lhs *NWPath, rhs *NWPath) (bool, error) {
 	return Default().NWPath().Equal(lhs, rhs)
 }

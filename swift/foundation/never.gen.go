@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NeverType provides static members and constructors for Swift Swift.Never.
+// NeverType exposes static Swift Swift.Never members on a specific [Library].
 type NeverType struct {
 	lib *Library
 }

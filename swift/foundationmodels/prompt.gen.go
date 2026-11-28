@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PromptType provides static members and constructors for Swift FoundationModels.Prompt.
+// PromptType exposes static Swift FoundationModels.Prompt members on a specific [Library].
 type PromptType struct {
 	lib *Library
 }
@@ -54,23 +54,23 @@ func (t PromptType) AdoptSwiftValue(owned *swiftgo.Value) (*Prompt, error) {
 //
 // Prompts can consume a lot of tokens, especially when you send multiple prompts to the same session. To reduce your prompt size when you exceed the context window size:
 //
-// - Write shorter prompts to save tokens.
+//   - Write shorter prompts to save tokens.
 //
-// - Provide only the information necessary to perform the task.
+//   - Provide only the information necessary to perform the task.
 //
-// - Use concise and imperative language instead of indirect or jargon that the model might misinterpret.
+//   - Use concise and imperative language instead of indirect or jargon that the model might misinterpret.
 //
-// - Use a clear verb that tells the model what to do, like “Generate”, “List”, or “Summarize”.
+//   - Use a clear verb that tells the model what to do, like “Generate”, “List”, or “Summarize”.
 //
-// - Include the target response length you want, like “In three sentences” or “List five reasons”.
+//   - Include the target response length you want, like “In three sentences” or “List five reasons”.
 //
 // Prompting the same session eventually leads to exceeding the context window size. When that happens, create a new context window by initializing a new instance of LanguageModelSession. For more information on managing the context window size, see TN3193: Managing the on-device foundation model’s context window.
 //
 // # Creating a prompt
 //
-// - init(_:)
-// - PromptBuilder
-// - PromptRepresentable
+//   - init(_:)
+//   - PromptBuilder
+//   - PromptRepresentable
 //
 // Introduced in macOS 26.0.
 //
@@ -167,7 +167,6 @@ func (t PromptType) New[T PromptRepresentable](content T) (*Prompt, error) {
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

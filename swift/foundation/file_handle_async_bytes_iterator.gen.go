@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FileHandleAsyncBytesIteratorType provides static members and constructors for Swift Foundation.FileHandle.AsyncBytes.Iterator.
+// FileHandleAsyncBytesIteratorType exposes static Swift Foundation.FileHandle.AsyncBytes.Iterator members on a specific [Library].
 type FileHandleAsyncBytesIteratorType struct {
 	lib *Library
 }

@@ -8,7 +8,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DataType provides static members and constructors for Swift Foundation.Data.
+// DataType exposes static Swift Foundation.Data members on a specific [Library].
 type DataType struct {
 	lib *Library
 }

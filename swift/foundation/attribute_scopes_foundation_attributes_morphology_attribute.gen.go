@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesMorphologyAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.MorphologyAttribute.
+// AttributeScopesFoundationAttributesMorphologyAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.MorphologyAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesMorphologyAttributeType struct {
 	lib *Library
 }

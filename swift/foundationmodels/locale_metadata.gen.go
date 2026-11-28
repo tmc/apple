@@ -8,7 +8,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LocaleType provides static members and constructors for Swift Foundation.Locale.
+// LocaleType exposes static Swift Foundation.Locale members on a specific [Library].
 type LocaleType struct {
 	lib *Library
 }

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesDateFieldAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.
+// AttributeScopesFoundationAttributesDateFieldAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesDateFieldAttributeType struct {
 	lib *Library
 }
@@ -46,7 +46,7 @@ func (t AttributeScopesFoundationAttributesDateFieldAttributeType) AdoptSwiftVal
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field
+//   - AttributeScopes.FoundationAttributes.DateFieldAttribute.Field
 //
 // Introduced in macOS 12.0.
 //

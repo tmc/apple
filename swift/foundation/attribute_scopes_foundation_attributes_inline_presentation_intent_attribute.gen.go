@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesInlinePresentationIntentAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.
+// AttributeScopesFoundationAttributesInlinePresentationIntentAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesInlinePresentationIntentAttributeType struct {
 	lib *Library
 }

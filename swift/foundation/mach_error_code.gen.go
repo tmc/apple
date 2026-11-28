@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MachErrorCodeType provides static members and constructors for Swift Darwin.MachErrorCode.
+// MachErrorCodeType exposes static Swift Darwin.MachErrorCode members on a specific [Library].
 type MachErrorCodeType struct {
 	lib *Library
 }

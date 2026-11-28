@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TLSCiphersuiteGroupTType provides static members and constructors for Swift Security.tls_ciphersuite_group_t.
+// TLSCiphersuiteGroupTType exposes static Swift Security.tls_ciphersuite_group_t members on a specific [Library].
 type TLSCiphersuiteGroupTType struct {
 	lib *Library
 }

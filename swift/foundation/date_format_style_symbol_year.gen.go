@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolYearType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Year.
+// DateFormatStyleSymbolYearType exposes static Swift Foundation.Date.FormatStyle.Symbol.Year members on a specific [Library].
 type DateFormatStyleSymbolYearType struct {
 	lib *Library
 }
@@ -56,19 +56,19 @@ func (t DateFormatStyleSymbolYearType) AdoptSwiftValue(owned *swiftgo.Value) (*D
 //
 // # Modifying a Year
 //
-// - defaultDigits
-// - twoDigits
-// - padded(_:)
-// - relatedGregorian(minimumLength:)
-// - extended(minimumLength:)
+//   - defaultDigits
+//   - twoDigits
+//   - padded(_:)
+//   - relatedGregorian(minimumLength:)
+//   - extended(minimumLength:)
 //
 // # Comparing Years
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -154,6 +154,8 @@ func (t DateFormatStyleSymbolYearType) Equal(lhs *DateFormatStyleSymbolYear, rhs
 }
 
 // DateFormatStyleSymbolYearEqual calls Swift Date.FormatStyle.Symbol.Year.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolYear.Equal] when comparing an existing value.
 func DateFormatStyleSymbolYearEqual(lhs *DateFormatStyleSymbolYear, rhs *DateFormatStyleSymbolYear) (bool, error) {
 	return Default().DateFormatStyleSymbolYear().Equal(lhs, rhs)
 }
@@ -312,7 +314,7 @@ var planDateFormatStyleSymbolYearTypePadded = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - length — The length of the string to display a calendar year.
+//   - length: The length of the string to display a calendar year.
 //
 // # Return value
 //
@@ -340,7 +342,7 @@ func (t DateFormatStyleSymbolYearType) Padded(length int) (*DateFormatStyleSymbo
 //
 // # Swift parameters
 //
-// - length — The length of the string to display a calendar year.
+//   - length: The length of the string to display a calendar year.
 //
 // # Return value
 //
@@ -368,7 +370,7 @@ var planDateFormatStyleSymbolYearTypeRelatedGregorian = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - minimumLength — The minimum length to display the full year.
+//   - minimumLength: The minimum length to display the full year.
 //
 // # Return value
 //
@@ -396,7 +398,7 @@ func (t DateFormatStyleSymbolYearType) RelatedGregorian(minimumLength int) (*Dat
 //
 // # Swift parameters
 //
-// - minimumLength — The minimum length to display the full year.
+//   - minimumLength: The minimum length to display the full year.
 //
 // # Return value
 //
@@ -424,7 +426,7 @@ var planDateFormatStyleSymbolYearTypeExtended = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - minimumLength — The minimum length to display the full year.
+//   - minimumLength: The minimum length to display the full year.
 //
 // # Return value
 //
@@ -452,7 +454,7 @@ func (t DateFormatStyleSymbolYearType) Extended(minimumLength int) (*DateFormatS
 //
 // # Swift parameters
 //
-// - minimumLength — The minimum length to display the full year.
+//   - minimumLength: The minimum length to display the full year.
 //
 // # Return value
 //

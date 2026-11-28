@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLIOCompressionMethodType provides static members and constructors for Swift Metal.MTLIOCompressionMethod.
+// MTLIOCompressionMethodType exposes static Swift Metal.MTLIOCompressionMethod members on a specific [Library].
 type MTLIOCompressionMethodType struct {
 	lib *Library
 }
@@ -45,15 +45,15 @@ func (t MTLIOCompressionMethodType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLI
 //
 // # Compression codecs
 //
-// - MTLIOCompressionMethod.zlib
-// - MTLIOCompressionMethod.lzfse
-// - MTLIOCompressionMethod.lz4
-// - MTLIOCompressionMethod.lzma
-// - MTLIOCompressionMethod.lzBitmap
+//   - MTLIOCompressionMethod.zlib
+//   - MTLIOCompressionMethod.lzfse
+//   - MTLIOCompressionMethod.lz4
+//   - MTLIOCompressionMethod.lzma
+//   - MTLIOCompressionMethod.lzBitmap
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // See https://developer.apple.com/documentation/metal/mtliocompressionmethod for the Swift documentation.
 type MTLIOCompressionMethod struct {

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// KEMType provides static members and constructors for Swift CryptoKit.KEM.
+// KEMType exposes static Swift CryptoKit.KEM members on a specific [Library].
 type KEMType struct {
 	lib *Library
 }
@@ -45,11 +45,11 @@ func (t KEMType) AdoptSwiftValue(owned *swiftgo.Value) (*KEM, error) {
 //
 // # Defining encapsulation outputs
 //
-// - KEM.EncapsulationResult
+//   - KEM.EncapsulationResult
 //
 // # Handling errors
 //
-// - KEM.Errors
+//   - KEM.Errors
 //
 // Introduced in macOS 14.0.
 //

@@ -42,22 +42,22 @@ func (l *Library) DecodableProtocol() (swiftruntime.Protocol, error) {
 //
 // # Associated Types
 //
-// - Decoder
-// - Encoder
+//   - Decoder
+//   - Encoder
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // # Instance Methods
 //
-// - makeDecoder()
-// - makeEncoder()
+//   - makeDecoder()
+//   - makeEncoder()
 //
 // # Type Properties
 //
-// - json
-// - propertyList
+//   - json
+//   - propertyList
 //
 // Introduced in macOS 26.0.
 //
@@ -80,7 +80,7 @@ func (l *Library) NetworkCoderProtocol() (swiftruntime.Protocol, error) {
 //
 // # Type Properties
 //
-// - definition
+//   - definition
 //
 // Introduced in macOS 26.0.
 //
@@ -90,9 +90,16 @@ type FramerProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// FramerProtocolProtocol returns the Swift protocol descriptor for Network.FramerProtocol.
-func (l *Library) FramerProtocolProtocol() (swiftruntime.Protocol, error) {
+// FramerProtocolDescriptor returns the Swift protocol descriptor for Network.FramerProtocol.
+func (l *Library) FramerProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network14FramerProtocolMp")
+}
+
+// FramerProtocolProtocol returns the Swift protocol descriptor for Network.FramerProtocol.
+//
+// Deprecated: Use [Library.FramerProtocolDescriptor].
+func (l *Library) FramerProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.FramerProtocolDescriptor()
 }
 
 // BrowserProvider is the Go constraint interface for Swift Network.BrowserProvider conformers.
@@ -101,12 +108,12 @@ func (l *Library) FramerProtocolProtocol() (swiftruntime.Protocol, error) {
 //
 // # Associated Types
 //
-// - Endpoint
+//   - Endpoint
 //
 // # Type Methods
 //
-// - bonjour(_:domain:includeTxtRecord:)
-// - wifiAware(_:active:)
+//   - bonjour(_:domain:includeTxtRecord:)
+//   - wifiAware(_:active:)
 //
 // Introduced in macOS 26.0.
 //
@@ -125,13 +132,13 @@ func (l *Library) BrowserProviderProtocol() (swiftruntime.Protocol, error) {
 //
 // # Associated Types
 //
-// - BelowProtocol
-// - Metadata
-// - ProtocolStorage
+//   - BelowProtocol
+//   - Metadata
+//   - ProtocolStorage
 //
 // # Type Aliases
 //
-// - NetworkProtocolOptions.Message
+//   - NetworkProtocolOptions.Message
 //
 // Introduced in macOS 26.0.
 //
@@ -169,16 +176,16 @@ func (l *Library) ConnectableProtocol() (swiftruntime.Protocol, error) {
 //
 // # Creating Addresses
 //
-// - init(_:)
-// - init(_:_:)
+//   - init(_:)
+//   - init(_:_:)
 //
 // # Inspecting Address Properties
 //
-// - rawValue
-// - interface
-// - isLinkLocal
-// - isLoopback
-// - isMulticast
+//   - rawValue
+//   - interface
+//   - isLinkLocal
+//   - isLoopback
+//   - isMulticast
 //
 // Introduced in macOS 10.14.
 //
@@ -201,12 +208,12 @@ func (l *Library) IPAddressProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Properties
 //
-// - service
+//   - service
 //
 // # Type Methods
 //
-// - bonjour(name:type:domain:txtRecord:)
-// - wifiAware(_:active:)
+//   - bonjour(name:type:domain:txtRecord:)
+//   - wifiAware(_:active:)
 //
 // Introduced in macOS 26.0.
 //
@@ -227,18 +234,18 @@ func (l *Library) ListenerProviderProtocol() (swiftruntime.Protocol, error) {
 //
 // # Handling Instance Lifetime
 //
-// - init(framer:)
-// - start(framer:)
-// - NWProtocolFramer.StartResult
-// - wakeup(framer:)
-// - stop(framer:)
-// - cleanup(framer:)
-// - label
+//   - init(framer:)
+//   - start(framer:)
+//   - NWProtocolFramer.StartResult
+//   - wakeup(framer:)
+//   - stop(framer:)
+//   - cleanup(framer:)
+//   - label
 //
 // # Handling Data
 //
-// - handleOutput(framer:message:messageLength:isComplete:)
-// - handleInput(framer:)
+//   - handleOutput(framer:message:messageLength:isComplete:)
+//   - handleInput(framer:)
 //
 // Introduced in macOS 10.15.
 //
@@ -257,11 +264,11 @@ func (l *Library) NWProtocolFramerImplementationProtocol() (swiftruntime.Protoco
 //
 // # Initializers
 //
-// - init(bigEndian:)
+//   - init(bigEndian:)
 //
 // # Instance Properties
 //
-// - bigEndian
+//   - bigEndian
 //
 // Introduced in macOS 26.0.
 //
@@ -288,9 +295,16 @@ type NetworkMetadataProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// NetworkMetadataProtocolProtocol returns the Swift protocol descriptor for Network.NetworkMetadataProtocol.
-func (l *Library) NetworkMetadataProtocolProtocol() (swiftruntime.Protocol, error) {
+// NetworkMetadataProtocolDescriptor returns the Swift protocol descriptor for Network.NetworkMetadataProtocol.
+func (l *Library) NetworkMetadataProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network0A16MetadataProtocolMp")
+}
+
+// NetworkMetadataProtocolProtocol returns the Swift protocol descriptor for Network.NetworkMetadataProtocol.
+//
+// Deprecated: Use [Library.NetworkMetadataProtocolDescriptor].
+func (l *Library) NetworkMetadataProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.NetworkMetadataProtocolDescriptor()
 }
 
 // ConnectionStorage is the Go constraint interface for Swift Network.ConnectionStorage conformers.
@@ -299,7 +313,7 @@ func (l *Library) NetworkMetadataProtocolProtocol() (swiftruntime.Protocol, erro
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //
@@ -326,9 +340,16 @@ type OneToOneProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// OneToOneProtocolProtocol returns the Swift protocol descriptor for Network.OneToOneProtocol.
-func (l *Library) OneToOneProtocolProtocol() (swiftruntime.Protocol, error) {
+// OneToOneProtocolDescriptor returns the Swift protocol descriptor for Network.OneToOneProtocol.
+func (l *Library) OneToOneProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network05OneToB8ProtocolMp")
+}
+
+// OneToOneProtocolProtocol returns the Swift protocol descriptor for Network.OneToOneProtocol.
+//
+// Deprecated: Use [Library.OneToOneProtocolDescriptor].
+func (l *Library) OneToOneProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.OneToOneProtocolDescriptor()
 }
 
 // MultiplexProtocol is the Go constraint interface for Swift Network.MultiplexProtocol conformers.
@@ -345,9 +366,16 @@ type MultiplexProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// MultiplexProtocolProtocol returns the Swift protocol descriptor for Network.MultiplexProtocol.
-func (l *Library) MultiplexProtocolProtocol() (swiftruntime.Protocol, error) {
+// MultiplexProtocolDescriptor returns the Swift protocol descriptor for Network.MultiplexProtocol.
+func (l *Library) MultiplexProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network17MultiplexProtocolMp")
+}
+
+// MultiplexProtocolProtocol returns the Swift protocol descriptor for Network.MultiplexProtocol.
+//
+// Deprecated: Use [Library.MultiplexProtocolDescriptor].
+func (l *Library) MultiplexProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.MultiplexProtocolDescriptor()
 }
 
 // StreamProtocol is the Go constraint interface for Swift Network.StreamProtocol conformers.
@@ -362,9 +390,16 @@ type StreamProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// StreamProtocolProtocol returns the Swift protocol descriptor for Network.StreamProtocol.
-func (l *Library) StreamProtocolProtocol() (swiftruntime.Protocol, error) {
+// StreamProtocolDescriptor returns the Swift protocol descriptor for Network.StreamProtocol.
+func (l *Library) StreamProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network14StreamProtocolMp")
+}
+
+// StreamProtocolProtocol returns the Swift protocol descriptor for Network.StreamProtocol.
+//
+// Deprecated: Use [Library.StreamProtocolDescriptor].
+func (l *Library) StreamProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.StreamProtocolDescriptor()
 }
 
 // MessageProtocol is the Go constraint interface for Swift Network.MessageProtocol conformers.
@@ -373,8 +408,8 @@ func (l *Library) StreamProtocolProtocol() (swiftruntime.Protocol, error) {
 //
 // # Associated Types
 //
-// - ContentType
-// - LegacyMessage
+//   - ContentType
+//   - LegacyMessage
 //
 // Introduced in macOS 26.0.
 //
@@ -384,9 +419,16 @@ type MessageProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// MessageProtocolProtocol returns the Swift protocol descriptor for Network.MessageProtocol.
-func (l *Library) MessageProtocolProtocol() (swiftruntime.Protocol, error) {
+// MessageProtocolDescriptor returns the Swift protocol descriptor for Network.MessageProtocol.
+func (l *Library) MessageProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network15MessageProtocolMp")
+}
+
+// MessageProtocolProtocol returns the Swift protocol descriptor for Network.MessageProtocol.
+//
+// Deprecated: Use [Library.MessageProtocolDescriptor].
+func (l *Library) MessageProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.MessageProtocolDescriptor()
 }
 
 // DatagramProtocol is the Go constraint interface for Swift Network.DatagramProtocol conformers.
@@ -401,9 +443,16 @@ type DatagramProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// DatagramProtocolProtocol returns the Swift protocol descriptor for Network.DatagramProtocol.
-func (l *Library) DatagramProtocolProtocol() (swiftruntime.Protocol, error) {
+// DatagramProtocolDescriptor returns the Swift protocol descriptor for Network.DatagramProtocol.
+func (l *Library) DatagramProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Network16DatagramProtocolMp")
+}
+
+// DatagramProtocolProtocol returns the Swift protocol descriptor for Network.DatagramProtocol.
+//
+// Deprecated: Use [Library.DatagramProtocolDescriptor].
+func (l *Library) DatagramProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.DatagramProtocolDescriptor()
 }
 
 // NWParametersProvider is the Go constraint interface for Swift Network.NWParametersProvider conformers.
@@ -412,28 +461,28 @@ func (l *Library) DatagramProtocolProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Properties
 //
-// - parameters
+//   - parameters
 //
 // # Instance Methods
 //
-// - constrainedPathsProhibited(_:)
-// - dnssecValidationRequired(_:)
-// - expensivePathsProhibited(_:)
-// - expiredDNSBehavior(_:)
-// - fastOpenAllowed(_:)
-// - localEndpoint(_:)
-// - localEndpointReuseAllowed(_:)
-// - localOnly(_:)
-// - localPort(_:)
-// - multipathServiceType(_:)
-// - noProxiesPreferred(_:)
-// - peerToPeerIncluded(_:)
-// - prohibitedInterfaceTypes(_:)
-// - prohibitedInterfaces(_:)
-// - requiredInterface(_:)
-// - requiredInterfaceType(_:)
-// - serviceClass(_:)
-// - ultraConstrainedPathsAllowed(_:)
+//   - constrainedPathsProhibited(_:)
+//   - dnssecValidationRequired(_:)
+//   - expensivePathsProhibited(_:)
+//   - expiredDNSBehavior(_:)
+//   - fastOpenAllowed(_:)
+//   - localEndpoint(_:)
+//   - localEndpointReuseAllowed(_:)
+//   - localOnly(_:)
+//   - localPort(_:)
+//   - multipathServiceType(_:)
+//   - noProxiesPreferred(_:)
+//   - peerToPeerIncluded(_:)
+//   - prohibitedInterfaceTypes(_:)
+//   - prohibitedInterfaces(_:)
+//   - requiredInterface(_:)
+//   - requiredInterfaceType(_:)
+//   - serviceClass(_:)
+//   - ultraConstrainedPathsAllowed(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -454,7 +503,7 @@ func (l *Library) NWParametersProviderProtocol() (swiftruntime.Protocol, error) 
 //
 // # Instance Methods
 //
-// - encode(_:)
+//   - encode(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -475,7 +524,7 @@ func (l *Library) NetworkEncoderProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Methods
 //
-// - decode(_:from:)
+//   - decode(_:from:)
 //
 // Introduced in macOS 26.0.
 //
@@ -496,7 +545,7 @@ func (l *Library) NetworkDecoderProtocol() (swiftruntime.Protocol, error) {
 //
 // # Inspecting Groups
 //
-// - members
+//   - members
 //
 // Introduced in macOS 11.0.
 //
@@ -517,7 +566,14 @@ type DataProtocol interface {
 	SwiftType() (swiftruntime.Type, error)
 }
 
-// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
-func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+// DataProtocolDescriptor returns the Swift protocol descriptor for Foundation.DataProtocol.
+func (l *Library) DataProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation12DataProtocolMp")
+}
+
+// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
+//
+// Deprecated: Use [Library.DataProtocolDescriptor].
+func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.DataProtocolDescriptor()
 }

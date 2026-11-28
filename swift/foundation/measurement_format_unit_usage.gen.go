@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementFormatUnitUsageType provides static members and constructors for Swift Foundation.MeasurementFormatUnitUsage.
+// MeasurementFormatUnitUsageType exposes static Swift Foundation.MeasurementFormatUnitUsage members on a specific [Library].
 type MeasurementFormatUnitUsageType struct {
 	lib *Library
 }
@@ -43,38 +43,38 @@ func (t MeasurementFormatUnitUsageType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Selecting a General Format for a Measurement Unit
 //
-// - general
-// - asProvided
+//   - general
+//   - asProvided
 //
 // # Selecting a Format for an Energy Measurement
 //
-// - food
-// - workout
+//   - food
+//   - workout
 //
 // # Selecting a Format for a Length Measurement
 //
-// - person
-// - personHeight
-// - road
+//   - person
+//   - personHeight
+//   - road
 //
 // # Selecting a Format for a Mass Measurement
 //
-// - personWeight
+//   - personWeight
 //
 // # Selecting a Format for a Temperature Measurement
 //
-// - person
-// - weather
+//   - person
+//   - weather
 //
 // # Type Properties
 //
-// - barometric
-// - focalLength
-// - liquid
-// - rainfall
-// - snowfall
-// - visibility
-// - wind
+//   - barometric
+//   - focalLength
+//   - liquid
+//   - rainfall
+//   - snowfall
+//   - visibility
+//   - wind
 //
 // Introduced in macOS 12.0.
 //

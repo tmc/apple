@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSIndexPathType provides static members and constructors for Swift Foundation.NSIndexPath.
+// NSIndexPathType exposes static Swift Foundation.NSIndexPath members on a specific [Library].
 type NSIndexPathType struct {
 	lib *Library
 }
@@ -51,39 +51,39 @@ func (t NSIndexPathType) AdoptSwiftValue(owned *swiftgo.Value) (*NSIndexPath, er
 //
 // # Creating and Initializing Index Paths
 //
-// - init(index:)
-// - init(indexes:length:)
+//   - init(index:)
+//   - init(indexes:length:)
 //
 // # Using Special Node Names
 //
-// - init(forRow:inSection:)
-// - init(forItem:inSection:)
-// - section
-// - row
-// - item
+//   - init(forRow:inSection:)
+//   - init(forItem:inSection:)
+//   - section
+//   - row
+//   - item
 //
 // # Counting Nodes
 //
-// - length
+//   - length
 //
 // # Adding and Removing Nodes
 //
-// - adding(_:)
-// - removingLastIndex()
+//   - adding(_:)
+//   - removingLastIndex()
 //
 // # Comparing Index Paths
 //
-// - compare(_:)
+//   - compare(_:)
 //
 // # Working with Indexes
 //
-// - index(atPosition:)
-// - getIndexes(_:range:)
-// - getIndexes(_:)
+//   - index(atPosition:)
+//   - getIndexes(_:range:)
+//   - getIndexes(_:)
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.0.
 //

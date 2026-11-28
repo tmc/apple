@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLType provides static members and constructors for Swift Foundation.NSURL.
+// NSURLType exposes static Swift Foundation.NSURL members on a specific [Library].
 type NSURLType struct {
 	lib *Library
 }
@@ -105,133 +105,133 @@ func (t NSURLType) AdoptSwiftValue(owned *swiftgo.Value) (*NSURL, error) {
 //
 // # Creating a URL object
 //
-// - init(string:)
-// - init(string:encodingInvalidCharacters:)
-// - init(string:relativeTo:)
-// - fileURL(withPath:isDirectory:)
-// - init(fileURLWithPath:isDirectory:)
-// - fileURL(withPath:relativeTo:)
-// - init(fileURLWithPath:relativeTo:)
-// - fileURL(withPath:isDirectory:relativeTo:)
-// - init(fileURLWithPath:isDirectory:relativeTo:)
-// - fileURL(withPath:)
-// - init(fileURLWithPath:)
-// - fileURL(withPathComponents:)
-// - init(resolvingAliasFileAt:options:)
-// - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
-// - fileURL(withFileSystemRepresentation:isDirectory:relativeTo:)
-// - getFileSystemRepresentation(_:maxLength:)
-// - init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
-// - absoluteURL(withDataRepresentation:relativeTo:)
-// - init(absoluteURLWithDataRepresentation:relativeTo:)
-// - init(dataRepresentation:relativeTo:)
-// - dataRepresentation
+//   - init(string:)
+//   - init(string:encodingInvalidCharacters:)
+//   - init(string:relativeTo:)
+//   - fileURL(withPath:isDirectory:)
+//   - init(fileURLWithPath:isDirectory:)
+//   - fileURL(withPath:relativeTo:)
+//   - init(fileURLWithPath:relativeTo:)
+//   - fileURL(withPath:isDirectory:relativeTo:)
+//   - init(fileURLWithPath:isDirectory:relativeTo:)
+//   - fileURL(withPath:)
+//   - init(fileURLWithPath:)
+//   - fileURL(withPathComponents:)
+//   - init(resolvingAliasFileAt:options:)
+//   - init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
+//   - fileURL(withFileSystemRepresentation:isDirectory:relativeTo:)
+//   - getFileSystemRepresentation(_:maxLength:)
+//   - init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
+//   - absoluteURL(withDataRepresentation:relativeTo:)
+//   - init(absoluteURLWithDataRepresentation:relativeTo:)
+//   - init(dataRepresentation:relativeTo:)
+//   - dataRepresentation
 //
 // # Querying an NSURL
 //
-// - checkResourceIsReachableAndReturnError(_:)
-// - isFileReferenceURL()
-// - isFileURL
+//   - checkResourceIsReachableAndReturnError(_:)
+//   - isFileReferenceURL()
+//   - isFileURL
 //
 // # Accessing the Parts of the URL
 //
-// - absoluteString
-// - absoluteURL
-// - baseURL
-// - fileSystemRepresentation
-// - fragment
-// - host
-// - lastPathComponent
-// - parameterString
-// - password
-// - path
-// - pathComponents
-// - pathExtension
-// - port
-// - query
-// - relativePath
-// - relativeString
-// - resourceSpecifier
-// - scheme
-// - standardized
-// - user
+//   - absoluteString
+//   - absoluteURL
+//   - baseURL
+//   - fileSystemRepresentation
+//   - fragment
+//   - host
+//   - lastPathComponent
+//   - parameterString
+//   - password
+//   - path
+//   - pathComponents
+//   - pathExtension
+//   - port
+//   - query
+//   - relativePath
+//   - relativeString
+//   - resourceSpecifier
+//   - scheme
+//   - standardized
+//   - user
 //
 // # Accessing Resource Values
 //
-// - resourceValues(forKeys:)
-// - getResourceValue(_:forKey:)
-// - setResourceValue(_:forKey:)
-// - setResourceValues(_:)
-// - removeAllCachedResourceValues()
-// - removeCachedResourceValue(forKey:)
-// - setTemporaryResourceValue(_:forKey:)
-// - URLResourceKey
+//   - resourceValues(forKeys:)
+//   - getResourceValue(_:forKey:)
+//   - setResourceValue(_:forKey:)
+//   - setResourceValues(_:)
+//   - removeAllCachedResourceValues()
+//   - removeCachedResourceValue(forKey:)
+//   - setTemporaryResourceValue(_:forKey:)
+//   - URLResourceKey
 //
 // # Modifying and Converting a File URL
 //
-// - filePathURL
-// - fileReferenceURL()
-// - appendingPathComponent(_:)
-// - appendingPathComponent(_:isDirectory:)
-// - appendingPathComponent(_:conformingTo:)
-// - appendingPathExtension(_:)
-// - appendingPathExtension(for:)
-// - deletingLastPathComponent
-// - deletingPathExtension
-// - resolvingSymlinksInPath
-// - standardizingPath
-// - hasDirectoryPath
+//   - filePathURL
+//   - fileReferenceURL()
+//   - appendingPathComponent(_:)
+//   - appendingPathComponent(_:isDirectory:)
+//   - appendingPathComponent(_:conformingTo:)
+//   - appendingPathExtension(_:)
+//   - appendingPathExtension(for:)
+//   - deletingLastPathComponent
+//   - deletingPathExtension
+//   - resolvingSymlinksInPath
+//   - standardizingPath
+//   - hasDirectoryPath
 //
 // # Working with Bookmark Data
 //
-// - bookmarkData(withContentsOf:)
-// - bookmarkData(options:includingResourceValuesForKeys:relativeTo:)
-// - resourceValues(forKeys:fromBookmarkData:)
-// - writeBookmarkData(_:to:options:)
-// - startAccessingSecurityScopedResource()
-// - stopAccessingSecurityScopedResource()
-// - NSURL.BookmarkFileCreationOptions
-// - NSURL.BookmarkCreationOptions
-// - NSURL.BookmarkResolutionOptions
+//   - bookmarkData(withContentsOf:)
+//   - bookmarkData(options:includingResourceValuesForKeys:relativeTo:)
+//   - resourceValues(forKeys:fromBookmarkData:)
+//   - writeBookmarkData(_:to:options:)
+//   - startAccessingSecurityScopedResource()
+//   - stopAccessingSecurityScopedResource()
+//   - NSURL.BookmarkFileCreationOptions
+//   - NSURL.BookmarkCreationOptions
+//   - NSURL.BookmarkResolutionOptions
 //
 // # Working with Promised Items
 //
-// - checkPromisedItemIsReachableAndReturnError(_:)
-// - getPromisedItemResourceValue(_:forKey:)
-// - promisedItemResourceValues(forKeys:)
+//   - checkPromisedItemIsReachableAndReturnError(_:)
+//   - getPromisedItemResourceValue(_:forKey:)
+//   - promisedItemResourceValues(forKeys:)
 //
 // # Working with Pasteboards
 //
-// - init(fromPasteboard:)
-// - write(to:)
+//   - init(fromPasteboard:)
+//   - write(to:)
 //
 // # Using Quick Looks
 //
-// - customPlaygroundQuickLook
+//   - customPlaygroundQuickLook
 //
 // # Constants
 //
-// - NSURL Schemes
-// - NSError userInfo Dictionary Keys
+//   - NSURL Schemes
+//   - NSError userInfo Dictionary Keys
 //
 // # Deprecated
 //
-// - init(scheme:host:path:)
+//   - init(scheme:host:path:)
 //
 // # Initializers
 //
-// - init(absoluteURLWithDataRepresentation:relativeToURL:)
-// - init(byResolvingAliasFileAtURL:options:)
-// - init(byResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:)
-// - init(coder:)
-// - init(dataRepresentation:relativeToURL:)
-// - init(dataRepresentation:relativeToURL:)
-// - init(fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:)
-// - init(fileURLWithPath:isDirectory:relativeToURL:)
-// - init(fileURLWithPath:relativeToURL:)
-// - init(pasteboardPropertyList:ofType:)
-// - init(string:relativeToURL:)
-// - init(string:relativeToURL:)
+//   - init(absoluteURLWithDataRepresentation:relativeToURL:)
+//   - init(byResolvingAliasFileAtURL:options:)
+//   - init(byResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:)
+//   - init(coder:)
+//   - init(dataRepresentation:relativeToURL:)
+//   - init(dataRepresentation:relativeToURL:)
+//   - init(fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:)
+//   - init(fileURLWithPath:isDirectory:relativeToURL:)
+//   - init(fileURLWithPath:relativeToURL:)
+//   - init(pasteboardPropertyList:ofType:)
+//   - init(string:relativeToURL:)
+//   - init(string:relativeToURL:)
 //
 // Introduced in macOS 10.0.
 //

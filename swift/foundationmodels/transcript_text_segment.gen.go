@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptTextSegmentType provides static members and constructors for Swift FoundationModels.Transcript.TextSegment.
+// TranscriptTextSegmentType exposes static Swift FoundationModels.Transcript.TextSegment members on a specific [Library].
 type TranscriptTextSegmentType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t TranscriptTextSegmentType) AdoptSwiftValue(owned *swiftgo.Value) (*Trans
 //
 // # Creating a text segment
 //
-// - init(id:content:)
+//   - init(id:content:)
 //
 // # Inspecting a text segment
 //
-// - content
+//   - content
 //
 // Introduced in macOS 26.0.
 //
@@ -124,7 +124,6 @@ func (v *TranscriptTextSegment) SetID(newValue string) {
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -176,7 +175,6 @@ func (v *TranscriptTextSegment) SetContent(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -253,7 +251,6 @@ func (t TranscriptTextSegmentType) swiftgenCallNewIDContent(id string, content s
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -315,6 +312,8 @@ func (t TranscriptTextSegmentType) Equal(lhs *TranscriptTextSegment, rhs *Transc
 }
 
 // TranscriptTextSegmentEqual calls Swift Transcript.TextSegment.==(a:b:).
+//
+// Prefer [TranscriptTextSegment.Equal] when comparing an existing value.
 func TranscriptTextSegmentEqual(lhs *TranscriptTextSegment, rhs *TranscriptTextSegment) (bool, error) {
 	return Default().TranscriptTextSegment().Equal(lhs, rhs)
 }

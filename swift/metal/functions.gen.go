@@ -5,6 +5,7 @@
 package metal
 
 import (
+	"context"
 	"fmt"
 	"runtime"
 	"unsafe"
@@ -12,6 +13,7 @@ import (
 	applemetal "github.com/tmc/apple/metal"
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftarray"
+	"github.com/tmc/swiftgo/swiftasync"
 	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftstring"
 )
@@ -29,9 +31,9 @@ var planMTLBlitCommandEncoderFill = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — A buffer instance the command assigns each byte in range to value.
-// - range — A range of bytes within the buffer the command assigns value to. The range’s count property needs to be greater than 0. The range’s count, lowerBound, and upperBound properties need to be a multiple of 4 in macOS, but can be any value in iOS and tvOS.
-// - value — The value to write to each byte.
+//   - buffer: A buffer instance the command assigns each byte in range to value.
+//   - range: A range of bytes within the buffer the command assigns value to. The range’s count property needs to be greater than 0. The range’s count, lowerBound, and upperBound properties need to be a multiple of 4 in macOS, but can be any value in iOS and tvOS.
+//   - value: The value to write to each byte.
 //
 // Introduced in macOS 10.11.
 //
@@ -88,8 +90,8 @@ var planMTLBlitCommandEncoderResetCommandsInBuffer = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An indirect command buffer the command resets.
-// - range — A range of commands within buffer.
+//   - buffer: An indirect command buffer the command resets.
+//   - range: A range of commands within buffer.
 //
 // Introduced in macOS 10.14.
 //
@@ -147,10 +149,10 @@ var planMTLBlitCommandEncoderCopyIndirectCommandBuffer = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An indirect command buffer the command copies from.
-// - sourceRange — The range of commands in the source buffer to copy. The source range needs to start on a valid execution point.
-// - destination — Another indirect command buffer the command copies to.
-// - destinationIndex — An index in destination where the command copies content from source to. The destination index needs to be a valid execution point with enough remaining space in destination to accommodate sourceRange.count indexes.
+//   - buffer: An indirect command buffer the command copies from.
+//   - sourceRange: The range of commands in the source buffer to copy. The source range needs to start on a valid execution point.
+//   - destination: Another indirect command buffer the command copies to.
+//   - destinationIndex: An index in destination where the command copies content from source to. The destination index needs to be a valid execution point with enough remaining space in destination to accommodate sourceRange.count indexes.
 //
 // Introduced in macOS 10.14.
 //
@@ -217,8 +219,8 @@ var planMTLBlitCommandEncoderOptimizeIndirectCommandBuffer = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An indirect command buffer the command optimizes.
-// - range — A range of commands within indirectCommandBuffer.
+//   - buffer: An indirect command buffer the command optimizes.
+//   - range: A range of commands within indirectCommandBuffer.
 //
 // Introduced in macOS 10.14.
 //
@@ -278,10 +280,10 @@ var planMTLBlitCommandEncoderResolveCounters = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - sampleBuffer — A counter sample buffer source that contains the sample data.
-// - range — A range that indicates which of the buffer’s samples the command resolves.
-// - destinationBuffer — A destination buffer where the command stores the data it resolves.
-// - destinationOffset — A starting offset, in bytes, within destinationBuffer where the blit pass writes the first byte of the data it resolves.
+//   - sampleBuffer: A counter sample buffer source that contains the sample data.
+//   - range: A range that indicates which of the buffer’s samples the command resolves.
+//   - destinationBuffer: A destination buffer where the command stores the data it resolves.
+//   - destinationOffset: A starting offset, in bytes, within destinationBuffer where the blit pass writes the first byte of the data it resolves.
 //
 // Introduced in macOS 11.0.
 //
@@ -344,7 +346,7 @@ var planMTLBufferDidModifyRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - range — The range of bytes that have been modified.
+//   - range: The range of bytes that have been modified.
 //
 // Introduced in macOS 10.11.
 //
@@ -396,8 +398,8 @@ var planMTLBufferAddDebugMarker = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - marker — A string that identifies the marked buffer range.
-// - range — The range of bytes that you want to identify.
+//   - marker: A string that identifies the marked buffer range.
+//   - range: The range of bytes that you want to identify.
 //
 // Introduced in macOS 10.12.
 //
@@ -512,7 +514,7 @@ var planMTLCommandBufferUseResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandbuffer/useresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -584,7 +586,7 @@ var planMTLAccelerationStructureCommandEncoderUseHeaps = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - heaps — The sets of heap that contain resources to mark as used.
+//   - heaps: The sets of heap that contain resources to mark as used.
 //
 // Introduced in macOS 11.0.
 //
@@ -646,8 +648,8 @@ var planMTLVisibleFunctionTableSetFunctions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - functions — An array of function handles for the functions to be called.
-// - range — A range of indices to change in the table.
+//   - functions: An array of function handles for the functions to be called.
+//   - range: A range of indices to change in the table.
 //
 // Introduced in macOS 11.0.
 //
@@ -716,9 +718,9 @@ var planMTLIntersectionFunctionTableSetBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of buffers to insert into the table.
-// - offsets — An array of offsets to insert into the table.
-// - range — A range of indices in the function table’s buffer argument table.
+//   - buffers: An array of buffers to insert into the table.
+//   - offsets: An array of offsets to insert into the table.
+//   - range: A range of indices in the function table’s buffer argument table.
 //
 // Introduced in macOS 11.0.
 //
@@ -804,8 +806,8 @@ var planMTLIntersectionFunctionTableSetFunctions = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - functions — The new entries for the table.
-// - range — A range of indices to change in the table.
+//   - functions: The new entries for the table.
+//   - range: A range of indices to change in the table.
 //
 // Introduced in macOS 11.0.
 //
@@ -874,8 +876,8 @@ var planMTLIntersectionFunctionTableSetVisibleFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - functionTables — The function tables to insert.
-// - bufferRange — A range of indices in the function table’s buffer argument table.
+//   - functionTables: The function tables to insert.
+//   - bufferRange: A range of indices in the function table’s buffer argument table.
 //
 // Introduced in macOS 11.0.
 //
@@ -958,7 +960,7 @@ var planMTLComputeCommandEncoderUseHeaps = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - heaps — A list of MTLHeap instances, each of which contain resources used in an argument buffer.
+//   - heaps: A list of MTLHeap instances, each of which contain resources used in an argument buffer.
 //
 // Introduced in macOS 10.13.
 //
@@ -1028,9 +1030,9 @@ var planMTLComputeCommandEncoderSetBuffersOffsetsRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — The MTLBuffer instances to bind to the buffer argument table.
-// - offsets — An array of offsets, each of which specifies where the data begins, in bytes, from the start of its corresponding buffer.
-// - range — The argument table indices to bind each of the buffers to, in the order they appear.
+//   - buffers: The MTLBuffer instances to bind to the buffer argument table.
+//   - offsets: An array of offsets, each of which specifies where the data begins, in bytes, from the start of its corresponding buffer.
+//   - range: The argument table indices to bind each of the buffers to, in the order they appear.
 //
 // Introduced in macOS 10.11.
 //
@@ -1124,10 +1126,10 @@ var planMTLComputeCommandEncoderSetBuffersOffsetsAttributeStrides = swiftcall.Pl
 //
 // # Swift parameters
 //
-// - buffers — The MTLBuffer instances to bind to the buffer argument table.
-// - offsets — An array of offsets, each of which specifies where the data begins, in bytes, from the start of its corresponding buffer.
-// - attributeStrides — An array of strides, each of which specifies the number of bytes between the start of one element and the start of the next for its corresponding buffer.
-// - range — The argument table indicies to bind each of the buffers to, in the order they appear.
+//   - buffers: The MTLBuffer instances to bind to the buffer argument table.
+//   - offsets: An array of offsets, each of which specifies where the data begins, in bytes, from the start of its corresponding buffer.
+//   - attributeStrides: An array of strides, each of which specifies the number of bytes between the start of one element and the start of the next for its corresponding buffer.
+//   - range: The argument table indicies to bind each of the buffers to, in the order they appear.
 //
 // Introduced in macOS 14.0.
 //
@@ -1232,8 +1234,8 @@ var planMTLComputeCommandEncoderSetTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — A list of MTLTexture instances to bind to the texture argument table.
-// - range — The texture table indices to bind each of the textures to, in the order they appear.
+//   - textures: A list of MTLTexture instances to bind to the texture argument table.
+//   - range: The texture table indices to bind each of the textures to, in the order they appear.
 //
 // Introduced in macOS 10.11.
 //
@@ -1304,8 +1306,8 @@ var planMTLComputeCommandEncoderSetSamplerStatesRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instance to bind to the sampler argument table.
-// - range — The sampler table indicies to bind each of the samplers to, in the order they appear.
+//   - samplers: An array of MTLSamplerState instance to bind to the sampler argument table.
+//   - range: The sampler table indicies to bind each of the samplers to, in the order they appear.
 //
 // Introduced in macOS 10.11.
 //
@@ -1378,10 +1380,10 @@ var planMTLComputeCommandEncoderSetSamplerStatesLodMinClamps = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — A list of MTLSamplerState instances to bind to the sampler argument table.
-// - lodMinClamps — An array of minimum levels of detail to use for the corresponding sampler in samplers.
-// - lodMaxClamps — An array of maximum levels of detail to use for the corresponding sample in samplers.
-// - range — A range of indices in the sampler state argument table.
+//   - samplers: A list of MTLSamplerState instances to bind to the sampler argument table.
+//   - lodMinClamps: An array of minimum levels of detail to use for the corresponding sampler in samplers.
+//   - lodMaxClamps: An array of maximum levels of detail to use for the corresponding sample in samplers.
+//   - range: A range of indices in the sampler state argument table.
 //
 // Introduced in macOS 10.11.
 //
@@ -1488,7 +1490,7 @@ var planMTLComputeCommandEncoderMemoryBarrier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - resources — An array of MTLResource instances the barrier applies to.
+//   - resources: An array of MTLResource instances the barrier applies to.
 //
 // Introduced in macOS 10.14.
 //
@@ -1552,8 +1554,8 @@ var planMTLComputeCommandEncoderSetVisibleFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - visibleFunctionTables — An array of MTLVisibleFunctionTable instances to bind.
-// - bufferRange — The buffer argument table indices to bind each of the visibleFunctionTables to, in the order they appear.
+//   - visibleFunctionTables: An array of MTLVisibleFunctionTable instances to bind.
+//   - bufferRange: The buffer argument table indices to bind each of the visibleFunctionTables to, in the order they appear.
 //
 // Introduced in macOS 11.0.
 //
@@ -1624,8 +1626,8 @@ var planMTLComputeCommandEncoderSetIntersectionFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - intersectionFunctionTables — An array of MTLIntersectionFunctionTable instances to bind.
-// - bufferRange — The argument buffer table indices to bind each of the intersectionFunctionTables to, in the order they appear.
+//   - intersectionFunctionTables: An array of MTLIntersectionFunctionTable instances to bind.
+//   - bufferRange: The argument buffer table indices to bind each of the intersectionFunctionTables to, in the order they appear.
 //
 // Introduced in macOS 11.0.
 //
@@ -1699,11 +1701,15 @@ var planMTLCounterSampleBufferResolveCounterRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - range — A range that indicates which sample instances the method resolves in the counter sample buffer.
+//   - range: A range that indicates which sample instances the method resolves in the counter sample buffer.
 //
 // # Return value
 //
 // A Data instance in Swift, or an NSData instance in Objective-C, if the method successfully resolves the range of samples in the buffer; otherwise, nil.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
@@ -1782,7 +1788,7 @@ var planMTLResidencySetAddAllocations = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - allocations — An array of resource allocations, whose elements can be an arbitrarily mix of MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - allocations: An array of resource allocations, whose elements can be an arbitrarily mix of MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtlresidencyset/addallocations%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -1848,7 +1854,7 @@ var planMTLResidencySetRemoveAllocations = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - allocations — An array of resource allocations, whose elements can be an arbitrarily mix of MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - allocations: An array of resource allocations, whose elements can be an arbitrarily mix of MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtlresidencyset/removeallocations%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -1914,7 +1920,7 @@ var planMTLCommandQueueAddResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandqueue/addresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -1982,7 +1988,7 @@ var planMTLCommandQueueRemoveResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandqueue/removeresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -2046,9 +2052,9 @@ var planMTLArgumentEncoderSetBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of buffers the method encodes.
-// - offsets — An array of byte offsets for each element in buffers.
-// - range — A range of indices within the argument buffer for each element in buffers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - buffers: An array of buffers the method encodes.
+//   - offsets: An array of byte offsets for each element in buffers.
+//   - range: A range of indices within the argument buffer for each element in buffers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 10.13.
 //
@@ -2134,8 +2140,8 @@ var planMTLArgumentEncoderSetTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — An array of textures the method encodes.
-// - range — A range of indices within the argument buffer for each element in textures. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - textures: An array of textures the method encodes.
+//   - range: A range of indices within the argument buffer for each element in textures. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 10.13.
 //
@@ -2204,8 +2210,8 @@ var planMTLArgumentEncoderSetSamplerStates = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of samplers the method encodes.
-// - range — A range of indices within the argument buffer for each element in samplers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - samplers: An array of samplers the method encodes.
+//   - range: A range of indices within the argument buffer for each element in samplers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 10.13.
 //
@@ -2274,8 +2280,8 @@ var planMTLArgumentEncoderSetRenderPipelineStates = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - pipelines — An array of pipeline states the method encodes.
-// - range — A range of indices within the argument buffer for each element in pipelines. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - pipelines: An array of pipeline states the method encodes.
+//   - range: A range of indices within the argument buffer for each element in pipelines. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 10.14.
 //
@@ -2344,8 +2350,8 @@ var planMTLArgumentEncoderSetIndirectCommandBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of indirect command buffers the method encodes.
-// - range — A range of indices within the argument buffer for each element in buffers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - buffers: An array of indirect command buffers the method encodes.
+//   - range: A range of indices within the argument buffer for each element in buffers. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 10.14.
 //
@@ -2414,8 +2420,8 @@ var planMTLArgumentEncoderSetVisibleFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - visibleFunctionTables — An array of visible-function tables the method encodes.
-// - range — A range of indices within the argument buffer for each element in visibleFunctionTables. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - visibleFunctionTables: An array of visible-function tables the method encodes.
+//   - range: A range of indices within the argument buffer for each element in visibleFunctionTables. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 11.0.
 //
@@ -2484,8 +2490,8 @@ var planMTLArgumentEncoderSetIntersectionFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - intersectionFunctionTables — An array of intersection-function tables the method encodes.
-// - range — A range of indices within the argument buffer for each element in intersectionFunctionTables. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
+//   - intersectionFunctionTables: An array of intersection-function tables the method encodes.
+//   - range: A range of indices within the argument buffer for each element in intersectionFunctionTables. The values correspond to either the index IDs of declarations in Metal Shading Language (MSL) or the index property of MTLArgumentDescriptor instances.
 //
 // Introduced in macOS 11.0.
 //
@@ -2633,7 +2639,7 @@ var planMTLRenderCommandEncoderUseHeaps = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - heaps — An array of MTLHeap instances with resources that subsequent draw commands depend on.
+//   - heaps: An array of MTLHeap instances with resources that subsequent draw commands depend on.
 //
 // Introduced in macOS 10.13.
 //
@@ -2701,9 +2707,9 @@ var planMTLRenderCommandEncoderSetVertexBuffersOffsetsRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of MTLBuffer instances the command assigns to entries in the vertex shader argument table for buffers.
-// - offsets — An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the vertex shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
-// - range — A span of integers that represent the entries in the vertex shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
+//   - buffers: An array of MTLBuffer instances the command assigns to entries in the vertex shader argument table for buffers.
+//   - offsets: An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the vertex shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
+//   - range: A span of integers that represent the entries in the vertex shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
 //
 // Introduced in macOS 10.11.
 //
@@ -2890,8 +2896,8 @@ var planMTLRenderCommandEncoderSetVertexTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — An array of MTLTexture instances the command assigns to entries in the vertex shader argument table for textures.
-// - range — A span of integers that represent the entries in the vertex shader argument table for textures. Each entry stores a record of the corresponding element in textures.
+//   - textures: An array of MTLTexture instances the command assigns to entries in the vertex shader argument table for textures.
+//   - range: A span of integers that represent the entries in the vertex shader argument table for textures. Each entry stores a record of the corresponding element in textures.
 //
 // Introduced in macOS 10.11.
 //
@@ -2964,8 +2970,8 @@ var planMTLRenderCommandEncoderSetVertexSamplerStatesRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the vertex shader argument table for sampler states.
-// - range — A span of integers that represent the entries in the vertex shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the vertex shader argument table for sampler states.
+//   - range: A span of integers that represent the entries in the vertex shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 10.11.
 //
@@ -3040,10 +3046,10 @@ var planMTLRenderCommandEncoderSetVertexSamplerStatesLodMinClamps = swiftcall.Pl
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the vertex shader argument table for sampler states.
-// - lodMinClamps — An array of floating-point values. Each element is the smallest level of detail value a vertex shader can use when it samples a texture with the corresponding element in samplers.
-// - lodMaxClamps — An array of floating-point values. Each element is the largest level of detail value a vertex shader can use when it samples a texture with the corresponding element in samplers.
-// - range — A span of integers that represent the entries in the vertex shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the vertex shader argument table for sampler states.
+//   - lodMinClamps: An array of floating-point values. Each element is the smallest level of detail value a vertex shader can use when it samples a texture with the corresponding element in samplers.
+//   - lodMaxClamps: An array of floating-point values. Each element is the largest level of detail value a vertex shader can use when it samples a texture with the corresponding element in samplers.
+//   - range: A span of integers that represent the entries in the vertex shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 10.11.
 //
@@ -3150,9 +3156,9 @@ var planMTLRenderCommandEncoderSetFragmentBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of MTLBuffer instances the command assigns to entries in the fragment shader argument table for buffers.
-// - offsets — An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the fragment shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
-// - range — A span of integers that represent the entries in the fragment shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
+//   - buffers: An array of MTLBuffer instances the command assigns to entries in the fragment shader argument table for buffers.
+//   - offsets: An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the fragment shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
+//   - range: A span of integers that represent the entries in the fragment shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
 //
 // Introduced in macOS 10.11.
 //
@@ -3242,8 +3248,8 @@ var planMTLRenderCommandEncoderSetFragmentTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — An array of MTLTexture instances the command assigns to entries in the fragment shader argument table for textures.
-// - range — A span of integers that represent the entries in the fragment shader argument table for textures. Each entry stores a record of the corresponding element in textures.
+//   - textures: An array of MTLTexture instances the command assigns to entries in the fragment shader argument table for textures.
+//   - range: A span of integers that represent the entries in the fragment shader argument table for textures. Each entry stores a record of the corresponding element in textures.
 //
 // Introduced in macOS 10.11.
 //
@@ -3316,8 +3322,8 @@ var planMTLRenderCommandEncoderSetFragmentSamplerStatesRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the fragment shader argument table for sampler states.
-// - range — A span of integers that represent the entries in the fragment shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the fragment shader argument table for sampler states.
+//   - range: A span of integers that represent the entries in the fragment shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 10.11.
 //
@@ -3392,10 +3398,10 @@ var planMTLRenderCommandEncoderSetFragmentSamplerStatesLodMinClamps = swiftcall.
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the fragment shader argument table for sampler states.
-// - lodMinClamps — An array of floating-point values. Each element is the smallest level of detail value a fragment shader can use when it samples a texture with the corresponding element in samplers.
-// - lodMaxClamps — An array of floating-point values. Each element is the largest level of detail value a fragment shader can use when it samples a texture with the corresponding element in samplers.
-// - range — A span of integers that represent the entries in the fragment shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the fragment shader argument table for sampler states.
+//   - lodMinClamps: An array of floating-point values. Each element is the smallest level of detail value a fragment shader can use when it samples a texture with the corresponding element in samplers.
+//   - lodMaxClamps: An array of floating-point values. Each element is the largest level of detail value a fragment shader can use when it samples a texture with the corresponding element in samplers.
+//   - range: A span of integers that represent the entries in the fragment shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 10.11.
 //
@@ -3502,9 +3508,9 @@ var planMTLRenderCommandEncoderSetObjectBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of MTLBuffer instances the command assigns to entries in the object shader argument table for buffers.
-// - offsets — An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the object shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
-// - range — A span of integers that represent the entries in the object shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
+//   - buffers: An array of MTLBuffer instances the command assigns to entries in the object shader argument table for buffers.
+//   - offsets: An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the object shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
+//   - range: A span of integers that represent the entries in the object shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
 //
 // Introduced in macOS 13.0.
 //
@@ -3594,8 +3600,8 @@ var planMTLRenderCommandEncoderSetObjectTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — An array of MTLTexture instances the command assigns to entries in the object shader argument table for textures.
-// - range — A span of integers that represent the entries in the object shader argument table for textures. Each entry stores a record of the corresponding element in textures.
+//   - textures: An array of MTLTexture instances the command assigns to entries in the object shader argument table for textures.
+//   - range: A span of integers that represent the entries in the object shader argument table for textures. Each entry stores a record of the corresponding element in textures.
 //
 // Introduced in macOS 13.0.
 //
@@ -3668,8 +3674,8 @@ var planMTLRenderCommandEncoderSetObjectSamplerStatesRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the object shader argument table for sampler states.
-// - range — A span of integers that represent the entries in the object shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the object shader argument table for sampler states.
+//   - range: A span of integers that represent the entries in the object shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 13.0.
 //
@@ -3744,10 +3750,10 @@ var planMTLRenderCommandEncoderSetObjectSamplerStatesLodMinClamps = swiftcall.Pl
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the object shader argument table for sampler states.
-// - lodMinClamps — An array of floating-point values. Each element is the smallest level of detail value an object shader can use when it samples a texture with the corresponding element in samplers.
-// - lodMaxClamps — An array of floating-point values. Each element is the largest level of detail value an object shader can use when it samples a texture with the corresponding element in samplers.
-// - range — A span of integers that represent the entries in the object shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the object shader argument table for sampler states.
+//   - lodMinClamps: An array of floating-point values. Each element is the smallest level of detail value an object shader can use when it samples a texture with the corresponding element in samplers.
+//   - lodMaxClamps: An array of floating-point values. Each element is the largest level of detail value an object shader can use when it samples a texture with the corresponding element in samplers.
+//   - range: A span of integers that represent the entries in the object shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 13.0.
 //
@@ -3854,9 +3860,9 @@ var planMTLRenderCommandEncoderSetMeshBuffers = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffers — An array of MTLBuffer instances the command assigns to entries in the mesh shader argument table for buffers.
-// - offsets — An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the mesh shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
-// - range — A span of integers that represent the entries in the mesh shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
+//   - buffers: An array of MTLBuffer instances the command assigns to entries in the mesh shader argument table for buffers.
+//   - offsets: An array of integers. Each element represents the location, in bytes, from the start of the corresponding MTLBuffer element in buffers where the mesh shader argument data begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
+//   - range: A span of integers that represent the entries in the mesh shader argument table for buffers. Each entry stores a record of the corresponding element in buffers and offsets.
 //
 // Introduced in macOS 13.0.
 //
@@ -3946,8 +3952,8 @@ var planMTLRenderCommandEncoderSetMeshTextures = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - textures — An array of MTLTexture instances the command assigns to entries in the mesh shader argument table for textures.
-// - range — A span of integers that represent the entries in the mesh shader argument table for textures. Each entry stores a record of the corresponding element in textures.
+//   - textures: An array of MTLTexture instances the command assigns to entries in the mesh shader argument table for textures.
+//   - range: A span of integers that represent the entries in the mesh shader argument table for textures. Each entry stores a record of the corresponding element in textures.
 //
 // Introduced in macOS 13.0.
 //
@@ -4020,8 +4026,8 @@ var planMTLRenderCommandEncoderSetMeshSamplerStatesRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the mesh shader argument table for sampler states.
-// - range — A span of integers that represent the entries in the mesh shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the mesh shader argument table for sampler states.
+//   - range: A span of integers that represent the entries in the mesh shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 13.0.
 //
@@ -4096,10 +4102,10 @@ var planMTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps = swiftcall.Plan
 //
 // # Swift parameters
 //
-// - samplers — An array of MTLSamplerState instances the command assigns to entries in the mesh shader argument table for sampler states.
-// - lodMinClamps — An array of floating-point values. Each element is the smallest level of detail value a mesh shader can use when it samples a texture with the corresponding element in samplers.
-// - lodMaxClamps — An array of floating-point values. Each element is the largest level of detail value a mesh shader can use when it samples a texture with the corresponding element in samplers.
-// - range — A span of integers that represent the entries in the mesh shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
+//   - samplers: An array of MTLSamplerState instances the command assigns to entries in the mesh shader argument table for sampler states.
+//   - lodMinClamps: An array of floating-point values. Each element is the smallest level of detail value a mesh shader can use when it samples a texture with the corresponding element in samplers.
+//   - lodMaxClamps: An array of floating-point values. Each element is the largest level of detail value a mesh shader can use when it samples a texture with the corresponding element in samplers.
+//   - range: A span of integers that represent the entries in the mesh shader argument table for sampler states. Each entry stores a record of the corresponding element in samplers.
 //
 // Introduced in macOS 13.0.
 //
@@ -4202,8 +4208,8 @@ var planMTLRenderCommandEncoderExecuteCommandsInBufferRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
-// - range — A span of integers that represent the command entries in buffer the current command runs. When running on Metal devices that belong to the MTLGPUFamily.mac2 GPU family, the number of commands needs to be less than or equal to 0x4000 (16,384). Metal devices that belong to an Apple silicon family, such as MTLGPUFamily.apple10, don’t have this limitation.
+//   - buffer: An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
+//   - range: A span of integers that represent the command entries in buffer the current command runs. When running on Metal devices that belong to the MTLGPUFamily.mac2 GPU family, the number of commands needs to be less than or equal to 0x4000 (16,384). Metal devices that belong to an Apple silicon family, such as MTLGPUFamily.apple10, don’t have this limitation.
 //
 // Introduced in macOS 10.14.
 //
@@ -4259,9 +4265,9 @@ var planMTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer = swiftcall
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
-// - indirectRangeBuffer — An MTLBuffer instance with data that matches the layout of the MTLIndirectCommandBufferExecutionRange structure. When running on Metal devices that belong to the MTLGPUFamily.mac2 GPU family, the maximum value for the length property of that structure is 0x4000 (16,384). Metal devices that belong to an Apple silicon family, such as MTLGPUFamily.apple10, don’t have this limitation.
-// - offset — An integer that represents the location, in bytes, from the start of indirectRangeBuffer where the execution range structure begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
+//   - buffer: An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
+//   - indirectRangeBuffer: An MTLBuffer instance with data that matches the layout of the MTLIndirectCommandBufferExecutionRange structure. When running on Metal devices that belong to the MTLGPUFamily.mac2 GPU family, the maximum value for the length property of that structure is 0x4000 (16,384). Metal devices that belong to an Apple silicon family, such as MTLGPUFamily.apple10, don’t have this limitation.
+//   - offset: An integer that represents the location, in bytes, from the start of indirectRangeBuffer where the execution range structure begins. See the Metal feature set tables (PDF) to check for offset alignment requirements for buffers in device and constant address space.
 //
 // Introduced in macOS 10.14.
 //
@@ -4322,8 +4328,8 @@ var planMTLRenderCommandEncoderSetVertexVisibleFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLVisibleFunctionTable instances the command assigns to entries in the vertex shader argument table for visible function tables.
-// - bufferRange — A span of integers that represent the entries in the vertex shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLVisibleFunctionTable instances the command assigns to entries in the vertex shader argument table for visible function tables.
+//   - bufferRange: A span of integers that represent the entries in the vertex shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4396,8 +4402,8 @@ var planMTLRenderCommandEncoderSetFragmentVisibleFunctionTables = swiftcall.Plan
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLVisibleFunctionTable instances the command assigns to entries in the fragment shader argument table for visible function tables.
-// - bufferRange — A span of integers that represent the entries in the fragment shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLVisibleFunctionTable instances the command assigns to entries in the fragment shader argument table for visible function tables.
+//   - bufferRange: A span of integers that represent the entries in the fragment shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4470,8 +4476,8 @@ var planMTLRenderCommandEncoderSetTileVisibleFunctionTables = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLVisibleFunctionTable instances the command assigns to entries in the tile shader argument table for visible function tables.
-// - bufferRange — A span of integers that represent the entries in the tile shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLVisibleFunctionTable instances the command assigns to entries in the tile shader argument table for visible function tables.
+//   - bufferRange: A span of integers that represent the entries in the tile shader argument table for visible function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4544,8 +4550,8 @@ var planMTLRenderCommandEncoderSetVertexIntersectionFunctionTables = swiftcall.P
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLIntersectionFunctionTable instances the command assigns to entries in the vertex shader argument table for intersection function tables.
-// - bufferRange — A span of integers that represent the entries in the vertex shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLIntersectionFunctionTable instances the command assigns to entries in the vertex shader argument table for intersection function tables.
+//   - bufferRange: A span of integers that represent the entries in the vertex shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4618,8 +4624,8 @@ var planMTLRenderCommandEncoderSetFragmentIntersectionFunctionTables = swiftcall
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLIntersectionFunctionTable instances the command assigns to entries in the fragment shader argument table for intersection function tables.
-// - bufferRange — A span of integers that represent the entries in the fragment shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLIntersectionFunctionTable instances the command assigns to entries in the fragment shader argument table for intersection function tables.
+//   - bufferRange: A span of integers that represent the entries in the fragment shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4692,8 +4698,8 @@ var planMTLRenderCommandEncoderSetTileIntersectionFunctionTables = swiftcall.Pla
 //
 // # Swift parameters
 //
-// - functionTables — An array of MTLIntersectionFunctionTable instances the command assigns to entries in the tile shader argument table for intersection function tables.
-// - bufferRange — A span of integers that represent the entries in the tile shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
+//   - functionTables: An array of MTLIntersectionFunctionTable instances the command assigns to entries in the tile shader argument table for intersection function tables.
+//   - bufferRange: A span of integers that represent the entries in the tile shader argument table for intersection function tables. Each entry stores a record of the corresponding element in functionTables.
 //
 // Introduced in macOS 12.0.
 //
@@ -4762,7 +4768,7 @@ var planMTLIndirectCommandBufferReset = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - range — The range of commands to reset. The range needs to fit inside the indirect command buffer’s extents.
+//   - range: The range of commands to reset. The range needs to fit inside the indirect command buffer’s extents.
 //
 // Introduced in macOS 10.14.
 //
@@ -4816,7 +4822,7 @@ var planMTL4RenderCommandEncoderSetVertexAmplificationCount = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - count — The number of outputs to create. The maximum value is 2.
+//   - count: The number of outputs to create. The maximum value is 2.
 //
 // See https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/setvertexamplificationcount%28_:%29-85tu1 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -4867,8 +4873,8 @@ var planMTL4RenderCommandEncoderExecuteCommands = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
-// - range — A span of integers that represent the command entries in buffer the current command runs.
+//   - buffer: An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
+//   - range: A span of integers that represent the command entries in buffer the current command runs.
 //
 // See https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/executecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -4926,8 +4932,8 @@ var planMTL4ComputeCommandEncoderExecuteCommands = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
-// - range — A span of integers that represent the command entries in buffer the current command runs.
+//   - buffer: An MTLIndirectCommandBuffer instance that contains other commands the current command runs.
+//   - range: A span of integers that represent the command entries in buffer the current command runs.
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/executecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -4985,9 +4991,9 @@ var planMTL4ComputeCommandEncoderFill = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — A MTLBuffer instance the command assigns each byte in range to value.
-// - range — A range of bytes within the buffer the command assigns value to. The range’s count property needs to be greater than 0.
-// - value — The value to write to each byte.
+//   - buffer: A MTLBuffer instance the command assigns each byte in range to value.
+//   - range: A range of bytes within the buffer the command assigns value to. The range’s count property needs to be greater than 0.
+//   - value: The value to write to each byte.
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/fill%28buffer:range:value:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5046,8 +5052,8 @@ var planMTL4ComputeCommandEncoderCopyCommands = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - sourceRange — The range of commands in sourceBuffer to copy. The copy operation requires that the source range starts at a valid execution point.
-// - destinationIndex — An index in destinationBuffer into where the command copies content to. The copy operation requires that the destination index is a valid execution point with enough space left in destinationBuffer to accommodate sourceRange.count commands.
+//   - sourceRange: The range of commands in sourceBuffer to copy. The copy operation requires that the source range starts at a valid execution point.
+//   - destinationIndex: An index in destinationBuffer into where the command copies content to. The copy operation requires that the destination index is a valid execution point with enough space left in destinationBuffer to accommodate sourceRange.count commands.
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/copycommands%28sourcebuffer:sourcerange:destinationbuffer:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5110,8 +5116,8 @@ var planMTL4ComputeCommandEncoderResetCommands = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer the command resets.
-// - range — A range of commands within buffer.
+//   - buffer: An MTLIndirectCommandBuffer the command resets.
+//   - range: A range of commands within buffer.
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/resetcommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5169,8 +5175,8 @@ var planMTL4ComputeCommandEncoderOptimizeCommands = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - buffer — An MTLIndirectCommandBuffer instance that this command optimizes.
-// - range — A range of commands within indirectCommandBuffer.
+//   - buffer: An MTLIndirectCommandBuffer instance that this command optimizes.
+//   - range: A range of commands within indirectCommandBuffer.
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/optimizecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5236,8 +5242,8 @@ var planMTL4CommandQueueCommit = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - commandBuffers — A Swift array of MTL4CommandBuffers to commit.
-// - options — An instance of MTL4CommitOptions that configures the commit operation.
+//   - commandBuffers: A Swift array of MTL4CommandBuffers to commit.
+//   - options: An instance of MTL4CommitOptions that configures the commit operation.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/commit%28_:options:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5304,7 +5310,7 @@ var planMTL4CommandQueueAddResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/addresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5372,7 +5378,7 @@ var planMTL4CommandQueueRemoveResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/removeresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5438,7 +5444,7 @@ var planMTL4CommandBufferUseResidencySets = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - residencySets — An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
+//   - residencySets: An array of residency sets, each of which contains resource allocations, such as MTLBuffer, MTLTexture, and MTLHeap instances.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandbuffer/useresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5510,9 +5516,9 @@ var planMTL4CommandEncoderBarrierAfterQueueStages = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - afterQueueStages — MTLStages mask that represents the stages of work to wait for. This argument applies to work corresponding to these stages you encode in prior command encoders, and not for the current encoder.
-// - beforeStages — MTLStages mask that represents the stages of work that wait. This argument applies to work you encode in the current command encoder.
-// - visibilityOptions — MTL4VisibilityOptions of the barrier.
+//   - afterQueueStages: MTLStages mask that represents the stages of work to wait for. This argument applies to work corresponding to these stages you encode in prior command encoders, and not for the current encoder.
+//   - beforeStages: MTLStages mask that represents the stages of work that wait. This argument applies to work you encode in the current command encoder.
+//   - visibilityOptions: MTL4VisibilityOptions of the barrier.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandencoder/barrier%28afterqueuestages:beforestages:visibilityoptions:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5569,9 +5575,9 @@ var planMTL4CommandEncoderBarrierAfterStages = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - afterStages — MTLStages mask that represents the stages of work to wait for. This argument applies to work corresponding to these stages you encode in the current command encoder prior to this barrier command.
-// - beforeQueueStages — MTLStages mask that represents the stages of work that need to wait. This argument applies to subsequent encoders and not to work in the current command encoder.
-// - visibilityOptions — MTL4VisibilityOptions of the barrier, controlling cache flush behavior.
+//   - afterStages: MTLStages mask that represents the stages of work to wait for. This argument applies to work corresponding to these stages you encode in the current command encoder prior to this barrier command.
+//   - beforeQueueStages: MTLStages mask that represents the stages of work that need to wait. This argument applies to subsequent encoders and not to work in the current command encoder.
+//   - visibilityOptions: MTL4VisibilityOptions of the barrier, controlling cache flush behavior.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandencoder/barrier%28afterstages:beforequeuestages:visibilityoptions:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5628,9 +5634,9 @@ var planMTL4CommandEncoderBarrierAfterEncoderStages = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - afterEncoderStages — MTLStages mask that represents the stages of work to wait for. This argument only applies to subsequent work you encode in the current command encoder.
-// - beforeEncoderStages — MTLStages mask that represents the stages of work that wait. This argument only applies to work you encode in the current command encoder prior to this barrier.
-// - visibilityOptions — MTL4VisibilityOptions of the barrier, controlling cache flush behavior.
+//   - afterEncoderStages: MTLStages mask that represents the stages of work to wait for. This argument only applies to subsequent work you encode in the current command encoder.
+//   - beforeEncoderStages: MTLStages mask that represents the stages of work that wait. This argument only applies to work you encode in the current command encoder prior to this barrier.
+//   - visibilityOptions: MTL4VisibilityOptions of the barrier, controlling cache flush behavior.
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandencoder/barrier%28afterencoderstages:beforeencoderstages:visibilityoptions:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5670,6 +5676,735 @@ func (l *Library) MTL4CommandEncoderBarrierAfterEncoderStages(swiftgenReceiver a
 	return err
 }
 
+// MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions = swiftcall.Plan{
+	Symbol: "$sSo12MTL4CompilerP5MetalE24makeComputePipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo010MTLComputefG0_pSo0aefK0C_So0af12StageDynamicjK0CSgSo0abmN0CSgtKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+//
+// Creates a new compute pipeline state object synchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A compute pipeline state descriptor describing the pipeline this compiler creates.
+//   - compilerTaskOptions: A description of the compilation process itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A new compute pipeline state object upon success, otherwise this method throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-7dqdm for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+		swiftcall.Int(arg2),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE24makeComputePipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo010MTLComputefG0_pSo0aefK0C_So0af12StageDynamicjK0CSgSo0abmN0CSgtYaKFTu",
+	Args:      4,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, arg2, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions = swiftcall.Plan{
+	Symbol: "$sSo12MTL4CompilerP5MetalE23makeRenderPipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo09MTLRenderfG0_pSo0afK0C_So0aef7DynamicjK0CSgSo0abmN0CSgtKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+//
+// Creates a new render pipeline state synchronously.
+//
+// Use this method to build any render pipeline type, including render, tile, and mesh render pipeline states. The type of the descriptor you pass indicates the pipeline type this method builds.
+//
+// Passing in a compute pipeline descriptor to the descriptor parameter produces an error.
+//
+// # Swift parameters
+//
+//   - descriptor: A render, tile, or mesh pipeline state descriptor that describes the pipeline to create.
+//   - dynamicLinkingDescriptor: An optional parameter that provides additional configuration for linking the pipeline state object.
+//   - compilerTaskOptions: A description of the compilation process itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A render pipeline state upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-84kox for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+		swiftcall.Int(arg2),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE23makeRenderPipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo09MTLRenderfG0_pSo0afK0C_So0aef7DynamicjK0CSgSo0abmN0CSgtYaKFTu",
+	Args:      4,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, arg2, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:)
+var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline = swiftcall.Plan{
+	Symbol: "$sSo12MTL4CompilerP5MetalE39makeRenderPipelineStateBySpecialization10descriptor8pipelineSo09MTLRenderfG0_pSo0aF10DescriptorC_SoAG_ptKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:).
+//
+// Creates a new render pipeline state from another, previously unspecialized, pipeline state.
+//
+// Metal specializes the pipeline state with new state values the descriptor provides, observing the following rules:
+//
+//   - The compiler only updates properties that were originally specified as . It doesn’t modify other already-specialized properties
+//
+//   - The compiler sets to their default behavior any unspecialized properties that your passed-in descriptor doesn’t specialize
+//
+// Additionally, there are some cases where the Metal can’t specialize a pipeline:
+//
+//   - If the original pipeline state object doesn’t have any unspecialized properties
+//
+//   - You can’t re-specialize a previously specialized pipeline state object
+//
+// # Swift parameters
+//
+//   - descriptor: A render pipeline state descriptor or any type: default, tile, or mesh render pipeline descriptor.
+//   - pipeline: A render pipeline state containing unspecialized substate.
+//
+// # Return value
+//
+// A fully-specialized pipeline state object upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-2636j for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg1 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:)
+var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE39makeRenderPipelineStateBySpecialization10descriptor8pipelineSo09MTLRenderfG0_pSo0aF10DescriptorC_SoAG_ptYaKFTu",
+	Args:      3,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg1 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject, fn, receiver, arg0, arg1, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions = swiftcall.Plan{
+	Symbol: "$sSo12MTL4CompilerP5MetalE18makeBinaryFunction10descriptor19compilerTaskOptionsSo0aeF0_pSo0aeF10DescriptorC_So0abiJ0CSgtKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:).
+//
+// Creates a new binary visible or intersection function synchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A binary function descriptor to use for creating the binary function.
+//   - compilerTaskOptions: A descriptor of the compilation itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A binary function upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-5o46e for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:)
+var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE18makeBinaryFunction10descriptor19compilerTaskOptionsSo0aeF0_pSo0aeF10DescriptorC_So0abiJ0CSgtYaKFTu",
+	Args:      3,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeLibrary(descriptor:)
+var planMTL4CompilerMakeLibrary = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE11makeLibrary10descriptorSo10MTLLibrary_pSo0aE10DescriptorC_tYaKFTu",
+	Args:      2,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeLibrary calls Swift method MTL4Compiler.makeLibrary(descriptor:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeLibrary.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeLibrary, fn, receiver, arg0, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeDynamicLibrary(library:)
+var planMTL4CompilerMakeDynamicLibrary = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE18makeDynamicLibrary7librarySo010MTLDynamicF0_pSo10MTLLibrary_p_tYaKFTu",
+	Args:      2,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeDynamicLibrary calls Swift method MTL4Compiler.makeDynamicLibrary(library:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeDynamicLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeDynamicLibrary.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibrary, fn, receiver, arg0, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Archive.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:)
+var planMTL4ArchiveMakeComputePipelineState = swiftcall.Plan{
+	Symbol: "$sSo11MTL4ArchiveP5MetalE24makeComputePipelineState10descriptor24dynamicLinkingDescriptorSo010MTLComputefG0_pSo0aefK0C_So0af12StageDynamicjK0CSgtKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4ArchiveMakeComputePipelineState calls Swift method MTL4Archive.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:).
+//
+// Creates a compute pipeline state from the archive with a compute descriptor and a dynamic linking descriptor.
+//
+// # Swift parameters
+//
+//   - descriptor: A compute pipeline descriptor.
+//   - dynamicLinkingDescriptor: A descriptor that provides additional properties to link other functions with the pipeline.
+//
+// # Return value
+//
+// A compute pipeline state object upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4archive/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4ArchiveMakeComputePipelineState(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4ArchiveMakeComputePipelineState)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Archive.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:)
+var planMTL4ArchiveMakeRenderPipelineState = swiftcall.Plan{
+	Symbol: "$sSo11MTL4ArchiveP5MetalE23makeRenderPipelineState10descriptor24dynamicLinkingDescriptorSo09MTLRenderfG0_pSo0afK0C_So0aef7DynamicjK0CSgtKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4ArchiveMakeRenderPipelineState calls Swift method MTL4Archive.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:).
+//
+// Creates a render pipeline state from the archive with a render descriptor and a dynamic linking descriptor.
+//
+// You create any kind of render pipeline states with this method, including:
+//
+//   - Traditional render pipelines
+//
+//   - Mesh render pipelines
+//
+//   - Tile render pipelines
+//
+// # Swift parameters
+//
+//   - descriptor: A render pipeline descriptor.
+//   - dynamicLinkingDescriptor: A descriptor that provides additional properties to link other functions with the pipeline.
+//
+// # Return value
+//
+// A compute pipeline state object upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4archive/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4ArchiveMakeRenderPipelineState(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4ArchiveMakeRenderPipelineState)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		swiftcall.Int(arg1),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
 // MTL4CounterHeap.resolveCounterRange(_:)
 var planMTL4CounterHeapResolveCounterRange = swiftcall.Plan{
 	Symbol: "$sSo15MTL4CounterHeapP5MetalE07resolveB5Rangey10Foundation4DataVSgSnySiGKF", Self: swiftcall.SelfPointer, Throws: true,
@@ -5684,13 +6419,17 @@ var planMTL4CounterHeapResolveCounterRange = swiftcall.Plan{
 //
 // This method resolves heap data in the CPU timeline. Your app needs to ensure the GPU work has completed in order to retrieve the data correctly. You can alternatively resolve the heap data in the GPU timeline by calling MTL4CommandBuffer/resolveCounterHeap:withRange:intoBuffer:atOffset:waitFence:updateFence:.
 //
-// - Returns a newly allocated autoreleased NSData containing tightly packed resolved heap counter values.
+//   - Returns a newly allocated autoreleased NSData containing tightly packed resolved heap counter values.
 //
 // When resolving counters in the CPU timeline, signaling an instance of MTLSharedEvent after any workloads write counters (and waiting on that signal on the CPU) is sufficient to ensure synchronization.
 //
 // # Swift parameters
 //
-// - range — The range in the heap to resolve.
+//   - range: The range in the heap to resolve.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // See https://developer.apple.com/documentation/metal/mtl4counterheap/resolvecounterrange%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -5773,7 +6512,7 @@ var planMTL4CounterHeapInvalidateCounterRange = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - range — A heap index range to invalidate.
+//   - range: A heap index range to invalidate.
 //
 // See https://developer.apple.com/documentation/metal/mtl4counterheap/invalidatecounterrange%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

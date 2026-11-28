@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSRectEdgeType provides static members and constructors for Swift Foundation.NSRectEdge.
+// NSRectEdgeType exposes static Swift Foundation.NSRectEdge members on a specific [Library].
 type NSRectEdgeType struct {
 	lib *Library
 }
@@ -42,15 +42,15 @@ func (t NSRectEdgeType) AdoptSwiftValue(owned *swiftgo.Value) (*NSRectEdge, erro
 //
 // # Minimum and maximum values
 //
-// - NSRectEdge.maxX
-// - NSRectEdge.maxY
-// - NSRectEdge.minX
-// - NSRectEdge.minY
+//   - NSRectEdge.maxX
+//   - NSRectEdge.maxY
+//   - NSRectEdge.minX
+//   - NSRectEdge.minY
 //
 // # Initializers
 //
-// - init(rawValue:)
-// - init(rectEdge:)
+//   - init(rawValue:)
+//   - init(rectEdge:)
 //
 // Introduced in macOS 10.0.
 //

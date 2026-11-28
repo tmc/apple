@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringRunsType provides static members and constructors for Swift Foundation.AttributedString.Runs.
+// AttributedStringRunsType exposes static Swift Foundation.AttributedString.Runs members on a specific [Library].
 type AttributedStringRunsType struct {
 	lib *Library
 }
@@ -46,26 +46,26 @@ func (t AttributedStringRunsType) AdoptSwiftValue(owned *swiftgo.Value) (*Attrib
 //
 // # Structures
 //
-// - AttributedString.Runs.AttributesSlice1
-// - AttributedString.Runs.AttributesSlice2
-// - AttributedString.Runs.AttributesSlice3
-// - AttributedString.Runs.AttributesSlice4
-// - AttributedString.Runs.AttributesSlice5
-// - AttributedString.Runs.Run
+//   - AttributedString.Runs.AttributesSlice1
+//   - AttributedString.Runs.AttributesSlice2
+//   - AttributedString.Runs.AttributesSlice3
+//   - AttributedString.Runs.AttributesSlice4
+//   - AttributedString.Runs.AttributesSlice5
+//   - AttributedString.Runs.Run
 //
 // # Subscripts
 //
-// - subscript(_:)
-// - subscript(_:)
-// - subscript(_:)
-// - subscript(_:_:)
-// - subscript(_:_:)
-// - subscript(_:_:_:)
-// - subscript(_:_:_:)
-// - subscript(_:_:_:_:)
-// - subscript(_:_:_:_:)
-// - subscript(_:_:_:_:_:)
-// - subscript(_:_:_:_:_:)
+//   - subscript(_:)
+//   - subscript(_:)
+//   - subscript(_:)
+//   - subscript(_:_:)
+//   - subscript(_:_:)
+//   - subscript(_:_:_:)
+//   - subscript(_:_:_:)
+//   - subscript(_:_:_:_:)
+//   - subscript(_:_:_:_:)
+//   - subscript(_:_:_:_:_:)
+//   - subscript(_:_:_:_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -151,6 +151,8 @@ func (t AttributedStringRunsType) Equal(lhs *AttributedStringRuns, rhs *Attribut
 }
 
 // AttributedStringRunsEqual calls Swift AttributedString.Runs.==(lhs:rhs:).
+//
+// Prefer [AttributedStringRuns.Equal] when comparing an existing value.
 func AttributedStringRunsEqual(lhs *AttributedStringRuns, rhs *AttributedStringRuns) (bool, error) {
 	return Default().AttributedStringRuns().Equal(lhs, rhs)
 }

@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWTXTRecordType provides static members and constructors for Swift Network.NWTXTRecord.
+// NWTXTRecordType exposes static Swift Network.NWTXTRecord members on a specific [Library].
 type NWTXTRecordType struct {
 	lib *Library
 }
@@ -49,28 +49,28 @@ func (t NWTXTRecordType) AdoptSwiftValue(owned *swiftgo.Value) (*NWTXTRecord, er
 //
 // # Creating TXT Records
 //
-// - init(_:)
-// - removeEntry(key:)
-// - setEntry(_:for:)
-// - NWTXTRecord.Entry
+//   - init(_:)
+//   - removeEntry(key:)
+//   - setEntry(_:for:)
+//   - NWTXTRecord.Entry
 //
 // # Examining TXT Records
 //
-// - getEntry(for:)
-// - subscript(_:)
-// - dictionary
+//   - getEntry(for:)
+//   - subscript(_:)
+//   - dictionary
 //
 // # Initializers
 //
-// - init(_:)
-// - init(_:)
-// - init(_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - data
-// - dataDictionary
-// - entries
+//   - data
+//   - dataDictionary
+//   - entries
 //
 // Introduced in macOS 10.15.
 //
@@ -162,7 +162,6 @@ func (t NWTXTRecordType) swiftgenCallNew(dictionary map[string]string) (*NWTXTRe
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -465,7 +464,6 @@ func (v *NWTXTRecord) SetAt(newValue *string, key string) {
 		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -515,6 +513,8 @@ func (t NWTXTRecordType) Equal(lhs *NWTXTRecord, rhs *NWTXTRecord) (bool, error)
 }
 
 // NWTXTRecordEqual calls Swift NWTXTRecord.==(lhs:rhs:).
+//
+// Prefer [NWTXTRecord.Equal] when comparing an existing value.
 func NWTXTRecordEqual(lhs *NWTXTRecord, rhs *NWTXTRecord) (bool, error) {
 	return Default().NWTXTRecord().Equal(lhs, rhs)
 }

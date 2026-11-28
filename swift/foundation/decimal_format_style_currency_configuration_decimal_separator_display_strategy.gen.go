@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DecimalFormatStyleCurrencyConfigurationDecimalSeparatorDisplayStrategyType provides static members and constructors for Swift Foundation.Decimal.FormatStyle.Currency.Configuration.DecimalSeparatorDisplayStrategy.
+// DecimalFormatStyleCurrencyConfigurationDecimalSeparatorDisplayStrategyType exposes static Swift Foundation.Decimal.FormatStyle.Currency.Configuration.DecimalSeparatorDisplayStrategy members on a specific [Library].
 type DecimalFormatStyleCurrencyConfigurationDecimalSeparatorDisplayStrategyType struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t DecimalFormatStyleCurrencyConfigurationDecimalSeparatorDisplayStrategyTy
 //
 // # Decimal separator display strategies
 //
-// - always
-// - automatic
+//   - always
+//   - automatic
 //
 // Introduced in macOS 12.0.
 //

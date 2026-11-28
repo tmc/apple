@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CorecryptoCurveTypeType provides static members and constructors for Swift CryptoKit.CorecryptoCurveType.
+// CorecryptoCurveTypeType exposes static Swift CryptoKit.CorecryptoCurveType members on a specific [Library].
 type CorecryptoCurveTypeType struct {
 	lib *Library
 }

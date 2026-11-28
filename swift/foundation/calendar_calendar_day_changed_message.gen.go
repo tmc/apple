@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CalendarCalendarDayChangedMessageType provides static members and constructors for Swift Foundation.Calendar.CalendarDayChangedMessage.
+// CalendarCalendarDayChangedMessageType exposes static Swift Foundation.Calendar.CalendarDayChangedMessage members on a specific [Library].
 type CalendarCalendarDayChangedMessageType struct {
 	lib *Library
 }
@@ -56,7 +56,7 @@ func (t CalendarCalendarDayChangedMessageType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Creating a message for a calendar day change
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

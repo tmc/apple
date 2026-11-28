@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLDSA65PrivateKeyType provides static members and constructors for Swift CryptoKit.MLDSA65.PrivateKey.
+// MLDSA65PrivateKeyType exposes static Swift CryptoKit.MLDSA65.PrivateKey members on a specific [Library].
 type MLDSA65PrivateKeyType struct {
 	lib *Library
 }
@@ -200,7 +200,6 @@ func (t MLDSA65PrivateKeyType) NewSeedRepresentation[D DataProtocol](seedReprese
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -473,7 +472,6 @@ func (t MLDSA65PrivateKeyType) NewIntegrityCheckedRepresentation[D DataProtocol]
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

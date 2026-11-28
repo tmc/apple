@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// PersonNameComponentsParseStrategyType provides static members and constructors for Swift Foundation.PersonNameComponents.ParseStrategy.
+// PersonNameComponentsParseStrategyType exposes static Swift Foundation.PersonNameComponents.ParseStrategy members on a specific [Library].
 type PersonNameComponentsParseStrategyType struct {
 	lib *Library
 }
@@ -47,7 +47,7 @@ func (t PersonNameComponentsParseStrategyType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 12.0.
 //
@@ -197,6 +197,8 @@ func (t PersonNameComponentsParseStrategyType) Equal(lhs *PersonNameComponentsPa
 }
 
 // PersonNameComponentsParseStrategyEqual calls Swift PersonNameComponents.ParseStrategy.==(a:b:).
+//
+// Prefer [PersonNameComponentsParseStrategy.Equal] when comparing an existing value.
 func PersonNameComponentsParseStrategyEqual(lhs *PersonNameComponentsParseStrategy, rhs *PersonNameComponentsParseStrategy) (bool, error) {
 	return Default().PersonNameComponentsParseStrategy().Equal(lhs, rhs)
 }

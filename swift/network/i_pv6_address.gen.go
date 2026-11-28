@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// IPv6AddressType provides static members and constructors for Swift Network.IPv6Address.
+// IPv6AddressType exposes static Swift Network.IPv6Address members on a specific [Library].
 type IPv6AddressType struct {
 	lib *Library
 }
@@ -49,36 +49,36 @@ func (t IPv6AddressType) AdoptSwiftValue(owned *swiftgo.Value) (*IPv6Address, er
 //
 // # Creating Addresses
 //
-// - init(_:)
-// - init(_:_:)
-// - asIPv4
+//   - init(_:)
+//   - init(_:_:)
+//   - asIPv4
 //
 // # Inspecting Address Properties
 //
-// - rawValue
-// - interface
-// - multicastScope
-// - IPv6Address.Scope
-// - isAny
-// - is6to4
-// - isIPv4Compatabile
-// - isIPv4Mapped
-// - isLinkLocal
-// - isLoopback
-// - isMulticast
+//   - rawValue
+//   - interface
+//   - multicastScope
+//   - IPv6Address.Scope
+//   - isAny
+//   - is6to4
+//   - isIPv4Compatabile
+//   - isIPv4Mapped
+//   - isLinkLocal
+//   - isLoopback
+//   - isMulticast
 //
 // # Setting Well-Known Addresses
 //
-// - any
-// - broadcast
-// - loopback
-// - nodeLocalNodes
-// - linkLocalNodes
-// - linkLocalRouters
+//   - any
+//   - broadcast
+//   - loopback
+//   - nodeLocalNodes
+//   - linkLocalNodes
+//   - linkLocalRouters
 //
 // # Instance Properties
 //
-// - isUniqueLocal
+//   - isUniqueLocal
 //
 // Introduced in macOS 10.14.
 //
@@ -641,7 +641,6 @@ func (t IPv6AddressType) New(rawValue *Data, interfaceArg *NWInterface) (*IPv6Ad
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -667,13 +666,6 @@ func NewIPv6Address(rawValue *Data, interfaceArg *NWInterface) (*IPv6Address, er
 	return Default().IPv6Address().New(rawValue, interfaceArg)
 }
 
-// IPv6Address.init?(_:_:) with defaults
-var planIPv6AddressTypeNewDataNWInterface = swiftcall.Plan{
-	Symbol: "$s7Network11IPv6AddressVyACSg10Foundation4DataV_AA11NWInterfaceVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewDataNWInterface calls Swift IPv6Address.init?(_:_:) with defaults.
 //
 // Initializes an IPv6 address with data.
@@ -684,7 +676,7 @@ var planIPv6AddressTypeNewDataNWInterface = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/network/ipv6address/init%28_:_:%29 for the Swift documentation.
 func (t IPv6AddressType) NewDataNWInterface(rawValue *Data) (*IPv6Address, error) {
-	bp, err := t.lib.bind(planIPv6AddressTypeNewDataNWInterface)
+	bp, err := t.lib.bind(planIPv6AddressTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -717,7 +709,7 @@ func (t IPv6AddressType) NewDataNWInterface(rawValue *Data) (*IPv6Address, error
 	}()
 	defer runtime.KeepAlive(optarg1)
 	args := []swiftcall.Arg{
-		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planIPv6AddressTypeNewDataNWInterface.Args[0]),
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planIPv6AddressTypeNew.Args[0]),
 		swiftcall.Int(uintptr(optarg1.Pointer())),
 	}
 	elemType, err := t.lib.lib.TypeByAccessor("$s7Network11IPv6AddressVMa")
@@ -725,7 +717,6 @@ func (t IPv6AddressType) NewDataNWInterface(rawValue *Data) (*IPv6Address, error
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -791,7 +782,6 @@ func (t IPv6AddressType) NewString(stringArg string) (*IPv6Address, error) {
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -916,6 +906,8 @@ func (t IPv6AddressType) Equal(lhs *IPv6Address, rhs *IPv6Address) (bool, error)
 }
 
 // IPv6AddressEqual calls Swift IPv6Address.==(lhs:rhs:).
+//
+// Prefer [IPv6Address.Equal] when comparing an existing value.
 func IPv6AddressEqual(lhs *IPv6Address, rhs *IPv6Address) (bool, error) {
 	return Default().IPv6Address().Equal(lhs, rhs)
 }

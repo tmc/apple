@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FilePathType provides static members and constructors for Swift System.FilePath.
+// FilePathType exposes static Swift System.FilePath members on a specific [Library].
 type FilePathType struct {
 	lib *Library
 }
@@ -112,7 +112,6 @@ func (t FilePathType) New(url *URL) (*FilePath, error) {
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

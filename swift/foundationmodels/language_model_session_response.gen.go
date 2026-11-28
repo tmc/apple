@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionResponseType provides static members and constructors for Swift FoundationModels.LanguageModelSession.Response.
+// LanguageModelSessionResponseType exposes static Swift FoundationModels.LanguageModelSession.Response members on a specific [Library].
 type LanguageModelSessionResponseType struct {
 	lib *Library
 }
@@ -66,16 +66,16 @@ func (t LanguageModelSessionResponseType) SwiftType(typeArgs ...swiftruntime.Typ
 //
 // # Getting the response content
 //
-// - content
-// - rawContent
+//   - content
+//   - rawContent
 //
 // # Inspecting the usage tokens
 //
-// - usage
+//   - usage
 //
 // # Getting the transcript entries
 //
-// - transcriptEntries
+//   - transcriptEntries
 //
 // Introduced in macOS 26.0.
 //

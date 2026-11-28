@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateFormatStyleSymbolDayType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.Day.
+// DateFormatStyleSymbolDayType exposes static Swift Foundation.Date.FormatStyle.Symbol.Day members on a specific [Library].
 type DateFormatStyleSymbolDayType struct {
 	lib *Library
 }
@@ -56,18 +56,18 @@ func (t DateFormatStyleSymbolDayType) AdoptSwiftValue(owned *swiftgo.Value) (*Da
 //
 // # Modifying a Day Format
 //
-// - defaultDigits
-// - ordinalOfDayInMonth
-// - twoDigits
-// - julianModified(minimumLength:)
+//   - defaultDigits
+//   - ordinalOfDayInMonth
+//   - twoDigits
+//   - julianModified(minimumLength:)
 //
 // # Comparing Day Formats
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //
@@ -153,6 +153,8 @@ func (t DateFormatStyleSymbolDayType) Equal(lhs *DateFormatStyleSymbolDay, rhs *
 }
 
 // DateFormatStyleSymbolDayEqual calls Swift Date.FormatStyle.Symbol.Day.==(a:b:).
+//
+// Prefer [DateFormatStyleSymbolDay.Equal] when comparing an existing value.
 func DateFormatStyleSymbolDayEqual(lhs *DateFormatStyleSymbolDay, rhs *DateFormatStyleSymbolDay) (bool, error) {
 	return Default().DateFormatStyleSymbolDay().Equal(lhs, rhs)
 }
@@ -350,7 +352,7 @@ var planDateFormatStyleSymbolDayTypeJulianModified = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - minimumLength — Specifies the minimum number of digits.
+//   - minimumLength: Specifies the minimum number of digits.
 //
 // # Return value
 //
@@ -376,7 +378,7 @@ func (t DateFormatStyleSymbolDayType) JulianModified(minimumLength int) (*DateFo
 //
 // # Swift parameters
 //
-// - minimumLength — Specifies the minimum number of digits.
+//   - minimumLength: Specifies the minimum number of digits.
 //
 // # Return value
 //

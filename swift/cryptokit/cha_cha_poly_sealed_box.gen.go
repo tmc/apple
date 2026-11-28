@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ChaChaPolySealedBoxType provides static members and constructors for Swift CryptoKit.ChaChaPoly.SealedBox.
+// ChaChaPolySealedBoxType exposes static Swift CryptoKit.ChaChaPoly.SealedBox members on a specific [Library].
 type ChaChaPolySealedBoxType struct {
 	lib *Library
 }
@@ -195,7 +195,6 @@ func (t ChaChaPolySealedBoxType) NewCombined[D DataProtocol](combined D) (*ChaCh
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(0, 0, args, hidden...)
 	if err != nil {
 		return nil, err
@@ -316,7 +315,6 @@ func (t ChaChaPolySealedBoxType) NewNonce[C DataProtocol, T DataProtocol](nonce 
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(0, 0, args, hidden...)
 	if err != nil {

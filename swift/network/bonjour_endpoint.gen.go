@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// BonjourEndpointType provides static members and constructors for Swift Network.Bonjour.Endpoint.
+// BonjourEndpointType exposes static Swift Network.Bonjour.Endpoint members on a specific [Library].
 type BonjourEndpointType struct {
 	lib *Library
 }
@@ -49,18 +49,18 @@ func (t BonjourEndpointType) AdoptSwiftValue(owned *swiftgo.Value) (*BonjourEndp
 //
 // # Operators
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Instance Properties
 //
-// - description
-// - domain
-// - id
-// - name
-// - nwEndpoint
-// - result
-// - txtRecord
-// - type
+//   - description
+//   - domain
+//   - id
+//   - name
+//   - nwEndpoint
+//   - result
+//   - txtRecord
+//   - type
 //
 // Introduced in macOS 26.0.
 //
@@ -273,6 +273,8 @@ func (t BonjourEndpointType) Equal(lhs *BonjourEndpoint, rhs *BonjourEndpoint) (
 // Compare two endpoints for equality.
 //
 // See https://developer.apple.com/documentation/network/bonjour/endpoint/==%28_:_:%29 for the Swift documentation.
+//
+// Prefer [BonjourEndpoint.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func BonjourEndpointEqual(lhs *BonjourEndpoint, rhs *BonjourEndpoint) (bool, error) {
 	return Default().BonjourEndpoint().Equal(lhs, rhs)

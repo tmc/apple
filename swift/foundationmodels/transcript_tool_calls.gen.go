@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptToolCallsType provides static members and constructors for Swift FoundationModels.Transcript.ToolCalls.
+// TranscriptToolCallsType exposes static Swift FoundationModels.Transcript.ToolCalls members on a specific [Library].
 type TranscriptToolCallsType struct {
 	lib *Library
 }
@@ -47,7 +47,7 @@ func (t TranscriptToolCallsType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcr
 //
 // # Creating a tool calls
 //
-// - init(id:_:)
+//   - init(id:_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -118,7 +118,6 @@ func (v *TranscriptToolCalls) SetID(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -234,6 +233,8 @@ func (t TranscriptToolCallsType) Equal(lhs *TranscriptToolCalls, rhs *Transcript
 }
 
 // TranscriptToolCallsEqual calls Swift Transcript.ToolCalls.==(a:b:).
+//
+// Prefer [TranscriptToolCalls.Equal] when comparing an existing value.
 func TranscriptToolCallsEqual(lhs *TranscriptToolCalls, rhs *TranscriptToolCalls) (bool, error) {
 	return Default().TranscriptToolCalls().Equal(lhs, rhs)
 }

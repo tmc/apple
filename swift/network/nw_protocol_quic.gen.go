@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolQUICType provides static members and constructors for Swift Network.NWProtocolQUIC.
+// NWProtocolQUICType exposes static Swift Network.NWProtocolQUIC members on a specific [Library].
 type NWProtocolQUICType struct {
 	lib *Library
 }
@@ -47,16 +47,16 @@ func (t NWProtocolQUICType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProtocolQU
 //
 // # Creating QUIC Connections
 //
-// - NWProtocolQUIC.Options
-// - definition
+//   - NWProtocolQUIC.Options
+//   - definition
 //
 // # Inspecting QUIC State
 //
-// - NWProtocolQUIC.Metadata
+//   - NWProtocolQUIC.Metadata
 //
 // # Structures
 //
-// - NWProtocolQUIC.ApplicationError
+//   - NWProtocolQUIC.ApplicationError
 //
 // Introduced in macOS 12.0.
 //

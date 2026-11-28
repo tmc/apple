@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HTTPCookieStorageCookiesChangedMessageType provides static members and constructors for Swift Foundation.HTTPCookieStorage.CookiesChangedMessage.
+// HTTPCookieStorageCookiesChangedMessageType exposes static Swift Foundation.HTTPCookieStorage.CookiesChangedMessage members on a specific [Library].
 type HTTPCookieStorageCookiesChangedMessageType struct {
 	lib *Library
 }
@@ -48,7 +48,7 @@ func (t HTTPCookieStorageCookiesChangedMessageType) AdoptSwiftValue(owned *swift
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 26.0.
 //

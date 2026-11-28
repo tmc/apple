@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedNumericArgumentAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute.
+// AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedNumericArgumentAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes.LocalizedNumericArgumentAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesLocalizedStringArgumentAttributesLocalizedNumericArgumentAttributeType struct {
 	lib *Library
 }

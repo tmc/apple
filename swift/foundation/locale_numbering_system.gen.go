@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleNumberingSystemType provides static members and constructors for Swift Foundation.Locale.NumberingSystem.
+// LocaleNumberingSystemType exposes static Swift Foundation.Locale.NumberingSystem members on a specific [Library].
 type LocaleNumberingSystemType struct {
 	lib *Library
 }
@@ -49,15 +49,15 @@ func (t LocaleNumberingSystemType) AdoptSwiftValue(owned *swiftgo.Value) (*Local
 //
 // # Creating a numbering system instance
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Examining numbering system properties
 //
-// - identifier
+//   - identifier
 //
 // # Type Properties
 //
-// - availableNumberingSystems
+//   - availableNumberingSystems
 //
 // Introduced in macOS 13.0.
 //
@@ -138,7 +138,6 @@ func (t LocaleNumberingSystemType) swiftgenCallNewStringLiteral(value string) (*
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -187,7 +186,6 @@ func (v *LocaleNumberingSystem) SetIdentifier(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -248,7 +246,7 @@ var planLocaleNumberingSystemTypeNew = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The numbering system’s BCP 47 identifier, such as latn for Latin digits.
+//   - identifier: The numbering system’s BCP 47 identifier, such as latn for Latin digits.
 //
 // Introduced in macOS 13.0.
 //
@@ -283,7 +281,6 @@ func (t LocaleNumberingSystemType) swiftgenCallNew(identifier string) (*LocaleNu
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -299,7 +296,7 @@ func (t LocaleNumberingSystemType) swiftgenCallNew(identifier string) (*LocaleNu
 //
 // # Swift parameters
 //
-// - identifier — The numbering system’s BCP 47 identifier, such as latn for Latin digits.
+//   - identifier: The numbering system’s BCP 47 identifier, such as latn for Latin digits.
 //
 // Introduced in macOS 13.0.
 //
@@ -405,6 +402,8 @@ func (t LocaleNumberingSystemType) Equal(lhs *LocaleNumberingSystem, rhs *Locale
 }
 
 // LocaleNumberingSystemEqual calls Swift Locale.NumberingSystem.==(lhs:rhs:).
+//
+// Prefer [LocaleNumberingSystem.Equal] when comparing an existing value.
 func LocaleNumberingSystemEqual(lhs *LocaleNumberingSystem, rhs *LocaleNumberingSystem) (bool, error) {
 	return Default().LocaleNumberingSystem().Equal(lhs, rhs)
 }

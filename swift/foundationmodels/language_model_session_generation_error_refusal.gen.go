@@ -16,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LanguageModelSessionGenerationErrorRefusalType provides static members and constructors for Swift FoundationModels.LanguageModelSession.GenerationError.Refusal.
+// LanguageModelSessionGenerationErrorRefusalType exposes static Swift FoundationModels.LanguageModelSession.GenerationError.Refusal members on a specific [Library].
 type LanguageModelSessionGenerationErrorRefusalType struct {
 	lib *Library
 }
@@ -156,7 +156,6 @@ func (t LanguageModelSessionGenerationErrorRefusalType) swiftgenCallNewTranscrip
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr

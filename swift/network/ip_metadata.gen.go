@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// IPMetadataType provides static members and constructors for Swift Network.IP.Metadata.
+// IPMetadataType exposes static Swift Network.IP.Metadata members on a specific [Library].
 type IPMetadataType struct {
 	lib *Library
 }

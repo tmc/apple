@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value.
+// AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value members on a specific [Library].
 type AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueType struct {
 	lib *Library
 }
@@ -156,6 +156,8 @@ func (t AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueTy
 }
 
 // AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueEqual calls Swift AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value.==(a:b:).
+//
+// Prefer [AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue.Equal] when comparing an existing value.
 // Requires macOS 15 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValueEqual(lhs *AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue, rhs *AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue) (bool, error) {
 	return Default().AttributeScopesFoundationAttributesLocalizedNumberFormatAttributeValue().Equal(lhs, rhs)

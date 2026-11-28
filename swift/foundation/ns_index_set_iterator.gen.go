@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSIndexSetIteratorType provides static members and constructors for Swift Foundation.NSIndexSetIterator.
+// NSIndexSetIteratorType exposes static Swift Foundation.NSIndexSetIterator members on a specific [Library].
 type NSIndexSetIteratorType struct {
 	lib *Library
 }

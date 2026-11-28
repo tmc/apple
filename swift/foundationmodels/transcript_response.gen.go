@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptResponseType provides static members and constructors for Swift FoundationModels.Transcript.Response.
+// TranscriptResponseType exposes static Swift FoundationModels.Transcript.Response members on a specific [Library].
 type TranscriptResponseType struct {
 	lib *Library
 }
@@ -49,14 +49,14 @@ func (t TranscriptResponseType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcri
 //
 // # Creating a response
 //
-// - init(id:assetIDs:segments:)
-// - init(id:metadata:segments:)
+//   - init(id:assetIDs:segments:)
+//   - init(id:metadata:segments:)
 //
 // # Inspecting a response
 //
-// - segments
-// - assetIDs
-// - metadata
+//   - segments
+//   - assetIDs
+//   - metadata
 //
 // Introduced in macOS 26.0.
 //
@@ -127,7 +127,6 @@ func (v *TranscriptResponse) SetID(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -202,7 +201,6 @@ func (v *TranscriptResponse) SetAssetIDs(newValue []string) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -310,7 +308,6 @@ func (v *TranscriptResponse) SetSegments(newValue []*TranscriptSegment) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -482,7 +479,6 @@ func (t TranscriptResponseType) swiftgenCallNewIDAssetIDsSegments(id string, ass
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -544,6 +540,8 @@ func (t TranscriptResponseType) Equal(lhs *TranscriptResponse, rhs *TranscriptRe
 }
 
 // TranscriptResponseEqual calls Swift Transcript.Response.==(a:b:).
+//
+// Prefer [TranscriptResponse.Equal] when comparing an existing value.
 func TranscriptResponseEqual(lhs *TranscriptResponse, rhs *TranscriptResponse) (bool, error) {
 	return Default().TranscriptResponse().Equal(lhs, rhs)
 }

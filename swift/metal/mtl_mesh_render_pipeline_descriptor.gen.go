@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLMeshRenderPipelineDescriptorType provides static members and constructors for Swift Metal.MTLMeshRenderPipelineDescriptor.
+// MTLMeshRenderPipelineDescriptorType exposes static Swift Metal.MTLMeshRenderPipelineDescriptor members on a specific [Library].
 type MTLMeshRenderPipelineDescriptorType struct {
 	lib *Library
 }
@@ -43,39 +43,39 @@ func (t MTLMeshRenderPipelineDescriptorType) AdoptSwiftValue(owned *swiftgo.Valu
 //
 // # Instance Properties
 //
-// - binaryArchives
-// - colorAttachments
-// - depthAttachmentPixelFormat
-// - fragmentBuffers
-// - fragmentFunction
-// - fragmentLinkedFunctions
-// - isAlphaToCoverageEnabled
-// - isAlphaToOneEnabled
-// - isRasterizationEnabled
-// - label
-// - maxTotalThreadgroupsPerMeshGrid
-// - maxTotalThreadsPerMeshThreadgroup
-// - maxTotalThreadsPerObjectThreadgroup
-// - maxVertexAmplificationCount
-// - meshBuffers
-// - meshFunction
-// - meshLinkedFunctions
-// - meshThreadgroupSizeIsMultipleOfThreadExecutionWidth
-// - objectBuffers
-// - objectFunction
-// - objectLinkedFunctions
-// - objectThreadgroupSizeIsMultipleOfThreadExecutionWidth
-// - payloadMemoryLength
-// - rasterSampleCount
-// - requiredThreadsPerMeshThreadgroup
-// - requiredThreadsPerObjectThreadgroup
-// - shaderValidation
-// - stencilAttachmentPixelFormat
-// - supportIndirectCommandBuffers
+//   - binaryArchives
+//   - colorAttachments
+//   - depthAttachmentPixelFormat
+//   - fragmentBuffers
+//   - fragmentFunction
+//   - fragmentLinkedFunctions
+//   - isAlphaToCoverageEnabled
+//   - isAlphaToOneEnabled
+//   - isRasterizationEnabled
+//   - label
+//   - maxTotalThreadgroupsPerMeshGrid
+//   - maxTotalThreadsPerMeshThreadgroup
+//   - maxTotalThreadsPerObjectThreadgroup
+//   - maxVertexAmplificationCount
+//   - meshBuffers
+//   - meshFunction
+//   - meshLinkedFunctions
+//   - meshThreadgroupSizeIsMultipleOfThreadExecutionWidth
+//   - objectBuffers
+//   - objectFunction
+//   - objectLinkedFunctions
+//   - objectThreadgroupSizeIsMultipleOfThreadExecutionWidth
+//   - payloadMemoryLength
+//   - rasterSampleCount
+//   - requiredThreadsPerMeshThreadgroup
+//   - requiredThreadsPerObjectThreadgroup
+//   - shaderValidation
+//   - stencilAttachmentPixelFormat
+//   - supportIndirectCommandBuffers
 //
 // # Instance Methods
 //
-// - reset()
+//   - reset()
 //
 // Introduced in macOS 13.0.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesType provides static members and constructors for Swift Foundation.AttributeScopes.
+// AttributeScopesType exposes static Swift Foundation.AttributeScopes members on a specific [Library].
 type AttributeScopesType struct {
 	lib *Library
 }
@@ -47,38 +47,38 @@ func (t AttributeScopesType) AdoptSwiftValue(owned *swiftgo.Value) (*AttributeSc
 //
 // # Foundation-Defined Attributes
 //
-// - foundation
-// - AttributeScopes.FoundationAttributes
+//   - foundation
+//   - AttributeScopes.FoundationAttributes
 //
 // # SwiftUI-Defined Attributes
 //
-// - swiftUI
-// - AttributeScopes.SwiftUIAttributes
+//   - swiftUI
+//   - AttributeScopes.SwiftUIAttributes
 //
 // # UIKit-Defined Attributes
 //
-// - uiKit
-// - AttributeScopes.UIKitAttributes
+//   - uiKit
+//   - AttributeScopes.UIKitAttributes
 //
 // # AppKit-Defined Attributes
 //
-// - appKit
-// - AttributeScopes.AppKitAttributes
+//   - appKit
+//   - AttributeScopes.AppKitAttributes
 //
 // # Translation-Defined Attributes
 //
-// - translation
-// - AttributeScopes.TranslationAttributes
+//   - translation
+//   - AttributeScopes.TranslationAttributes
 //
 // # Structures
 //
-// - AttributeScopes.AccessibilityAttributes
-// - AttributeScopes.CoreTextAttributes
-// - AttributeScopes.SpeechAttributes
+//   - AttributeScopes.AccessibilityAttributes
+//   - AttributeScopes.CoreTextAttributes
+//   - AttributeScopes.SpeechAttributes
 //
 // # Instance Properties
 //
-// - accessibility
+//   - accessibility
 //
 // Introduced in macOS 12.0.
 //

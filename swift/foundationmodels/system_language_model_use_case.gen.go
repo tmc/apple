@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelUseCaseType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.UseCase.
+// SystemLanguageModelUseCaseType exposes static Swift FoundationModels.SystemLanguageModel.UseCase members on a specific [Library].
 type SystemLanguageModelUseCaseType struct {
 	lib *Library
 }
@@ -46,11 +46,11 @@ func (t SystemLanguageModelUseCaseType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Getting the general use case
 //
-// - general
+//   - general
 //
 // # Getting the content tagging use case
 //
-// - contentTagging
+//   - contentTagging
 //
 // Introduced in macOS 26.0.
 //
@@ -178,6 +178,8 @@ func (t SystemLanguageModelUseCaseType) Equal(lhs *SystemLanguageModelUseCase, r
 }
 
 // SystemLanguageModelUseCaseEqual calls Swift SystemLanguageModel.UseCase.==(a:b:).
+//
+// Prefer [SystemLanguageModelUseCase.Equal] when comparing an existing value.
 func SystemLanguageModelUseCaseEqual(lhs *SystemLanguageModelUseCase, rhs *SystemLanguageModelUseCase) (bool, error) {
 	return Default().SystemLanguageModelUseCase().Equal(lhs, rhs)
 }

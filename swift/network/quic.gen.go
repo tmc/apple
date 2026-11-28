@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// QUICType provides static members and constructors for Swift Network.QUIC.
+// QUICType exposes static Swift Network.QUIC members on a specific [Library].
 type QUICType struct {
 	lib *Library
 }
@@ -53,33 +53,33 @@ func (t QUICType) AdoptSwiftValue(owned *swiftgo.Value) (*QUIC, error) {
 //
 // # Classes
 //
-// - QUIC.Datagrams
-// - QUIC.Stream
+//   - QUIC.Datagrams
+//   - QUIC.Stream
 //
 // # Structures
 //
-// - QUIC.TLS
+//   - QUIC.TLS
 //
 // # Initializers
 //
-// - init(alpn:)
-// - init(alpn:_:)
+//   - init(alpn:)
+//   - init(alpn:_:)
 //
 // # Instance Properties
 //
-// - tls
+//   - tls
 //
 // # Instance Methods
 //
-// - idleTimeout(_:)
-// - initialMaxBidirectionalStreams(_:)
-// - initialMaxData(_:)
-// - initialMaxStreamDataBidirectionalLocal(_:)
-// - initialMaxStreamDataBidirectionalRemote(_:)
-// - initialMaxStreamDataUnidirectional(_:)
-// - initialMaxUnidirectionalStreams(_:)
-// - maxDatagramFrameSize(_:)
-// - maxUDPPayloadSize(_:)
+//   - idleTimeout(_:)
+//   - initialMaxBidirectionalStreams(_:)
+//   - initialMaxData(_:)
+//   - initialMaxStreamDataBidirectionalLocal(_:)
+//   - initialMaxStreamDataBidirectionalRemote(_:)
+//   - initialMaxStreamDataUnidirectional(_:)
+//   - initialMaxUnidirectionalStreams(_:)
+//   - maxDatagramFrameSize(_:)
+//   - maxUDPPayloadSize(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -137,7 +137,7 @@ var planQUICTypeNewAlpn = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - alpn — An array of application layer protocol tokens to use for negotiation during the QUIC handshake.
+//   - alpn: An array of application layer protocol tokens to use for negotiation during the QUIC handshake.
 //
 // See https://developer.apple.com/documentation/network/quic/init%28alpn:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -193,7 +193,6 @@ func (t QUICType) NewAlpn(alpn []string) (*QUIC, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -211,7 +210,7 @@ func (t QUICType) NewAlpn(alpn []string) (*QUIC, error) {
 //
 // # Swift parameters
 //
-// - alpn — An array of application layer protocol tokens to use for negotiation during the QUIC handshake.
+//   - alpn: An array of application layer protocol tokens to use for negotiation during the QUIC handshake.
 //
 // See https://developer.apple.com/documentation/network/quic/init%28alpn:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -234,7 +233,7 @@ var planQUICIdleTimeout = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeout — The idle timeout, in milliseconds.
+//   - timeout: The idle timeout, in milliseconds.
 //
 // See https://developer.apple.com/documentation/network/quic/idletimeout%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -265,7 +264,7 @@ var planQUICMaxUDPPayloadSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - size — The maximum length, in bytes.
+//   - size: The maximum length, in bytes.
 //
 // See https://developer.apple.com/documentation/network/quic/maxudppayloadsize%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -296,7 +295,7 @@ var planQUICInitialMaxData = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxData — The value to use for the initial_max_data transport parameter on a QUIC connection.
+//   - initialMaxData: The value to use for the initial_max_data transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxdata%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -327,7 +326,7 @@ var planQUICInitialMaxStreamDataBidirectionalRemote = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxStreamDataBidiRemote — The value to use for the initial_max_stream_data_bidi_remote transport parameter on a QUIC connection.
+//   - initialMaxStreamDataBidiRemote: The value to use for the initial_max_stream_data_bidi_remote transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxstreamdatabidirectionalremote%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -358,7 +357,7 @@ var planQUICInitialMaxStreamDataBidirectionalLocal = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxStreamDataBidiLocal — The value to use for the initial_max_stream_data_bidi_local transport parameter on a QUIC connection.
+//   - initialMaxStreamDataBidiLocal: The value to use for the initial_max_stream_data_bidi_local transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxstreamdatabidirectionallocal%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -389,7 +388,7 @@ var planQUICInitialMaxStreamDataUnidirectional = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxStreamDataUni — The value to use for the initial_max_stream_data_uni transport parameter on a QUIC connection.
+//   - initialMaxStreamDataUni: The value to use for the initial_max_stream_data_uni transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxstreamdataunidirectional%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -420,7 +419,7 @@ var planQUICInitialMaxBidirectionalStreams = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxStreamsBidi — The value to use for the initial_max_streams_bidi transport parameter on a QUIC connection.
+//   - initialMaxStreamsBidi: The value to use for the initial_max_streams_bidi transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxbidirectionalstreams%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -451,7 +450,7 @@ var planQUICInitialMaxUnidirectionalStreams = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - initialMaxStreamDataUni — The value to use for the initial_max_stream_data_uni transport parameter on a QUIC connection.
+//   - initialMaxStreamDataUni: The value to use for the initial_max_stream_data_uni transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/initialmaxunidirectionalstreams%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
@@ -482,7 +481,7 @@ var planQUICMaxDatagramFrameSize = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - size — The value to use for the max_datagram_frame_size transport parameter on a QUIC connection.
+//   - size: The value to use for the max_datagram_frame_size transport parameter on a QUIC connection.
 //
 // See https://developer.apple.com/documentation/network/quic/maxdatagramframesize%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.

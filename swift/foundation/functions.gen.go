@@ -67,7 +67,7 @@ var planSettingAttributes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - attributes — The attribute container with the attributes to apply.
+//   - attributes: The attribute container with the attributes to apply.
 //
 // # Return value
 //
@@ -110,8 +110,8 @@ var planMergingAttributes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - attributes — The attribute container with the attributes to merge.
-// - mergePolicy — A policy to use when resolving conflicts between this string’s attributes and those in attributes.
+//   - attributes: The attribute container with the attributes to merge.
+//   - mergePolicy: A policy to use when resolving conflicts between this string’s attributes and those in attributes.
 //
 // # Return value
 //
@@ -181,8 +181,8 @@ var planReplacingAttributes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - attributes — The existing attributes to replace.
-// - others — The new attributes to apply.
+//   - attributes: The existing attributes to replace.
+//   - others: The new attributes to apply.
 //
 // # Return value
 //
@@ -225,7 +225,7 @@ var planIndexAfterCharacter = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a character in the attributed string.
+//   - i: The index of a character in the attributed string.
 //
 // # Return value
 //
@@ -268,7 +268,7 @@ var planIndexBeforeCharacter = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a character in the attributed string.
+//   - i: The index of a character in the attributed string.
 //
 // # Return value
 //
@@ -311,8 +311,8 @@ var planIndexOffsetByCharacters = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a position in the string.
-// - distance — The number of charcters to advance by.
+//   - i: The index of a position in the string.
+//   - distance: The number of charcters to advance by.
 //
 // # Return value
 //
@@ -355,7 +355,7 @@ var planIndexAfterUnicodeScalar = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a Unicode scalar in the attributed string.
+//   - i: The index of a Unicode scalar in the attributed string.
 //
 // # Return value
 //
@@ -398,7 +398,7 @@ var planIndexBeforeUnicodeScalar = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a Unicode scalar in the attributed string.
+//   - i: The index of a Unicode scalar in the attributed string.
 //
 // # Return value
 //
@@ -441,8 +441,8 @@ var planIndexOffsetByUnicodeScalars = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a position in the string.
-// - distance — The number of Unicode scalars to advance by.
+//   - i: The index of a position in the string.
+//   - distance: The number of Unicode scalars to advance by.
 //
 // # Return value
 //
@@ -485,7 +485,7 @@ var planIndexAfterRun = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a run in the attributed string.
+//   - i: The index of a run in the attributed string.
 //
 // # Return value
 //
@@ -528,7 +528,7 @@ var planIndexBeforeRun = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a run in the attributed string.
+//   - i: The index of a run in the attributed string.
 //
 // # Return value
 //
@@ -571,8 +571,8 @@ var planIndexOffsetByRuns = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - i — The index of a position in the string.
-// - distance — The number of runs to advance by.
+//   - i: The index of a position in the string.
+//   - distance: The number of runs to advance by.
 //
 // # Return value
 //
@@ -617,7 +617,7 @@ var planCopyBytes = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - ptr — A pointer to the raw memory buffer you want to copy the bytes into.
+//   - ptr: A pointer to the raw memory buffer you want to copy the bytes into.
 //
 // # Return value
 //

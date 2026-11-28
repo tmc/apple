@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// TranscriptPromptType provides static members and constructors for Swift FoundationModels.Transcript.Prompt.
+// TranscriptPromptType exposes static Swift FoundationModels.Transcript.Prompt members on a specific [Library].
 type TranscriptPromptType struct {
 	lib *Library
 }
@@ -51,17 +51,17 @@ func (t TranscriptPromptType) AdoptSwiftValue(owned *swiftgo.Value) (*Transcript
 //
 // # Creating a prompt
 //
-// - init(id:segments:options:responseFormat:)
-// - init(id:metadata:segments:options:responseFormat:contextOptions:)
+//   - init(id:segments:options:responseFormat:)
+//   - init(id:metadata:segments:options:responseFormat:contextOptions:)
 //
 // # Inspecting a prompt
 //
-// - id
-// - responseFormat
-// - segments
-// - options
-// - contextOptions
-// - metadata
+//   - id
+//   - responseFormat
+//   - segments
+//   - options
+//   - contextOptions
+//   - metadata
 //
 // Introduced in macOS 26.0.
 //
@@ -132,7 +132,6 @@ func (v *TranscriptPrompt) SetID(newValue string) {
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -223,7 +222,6 @@ func (v *TranscriptPrompt) SetSegments(newValue []*TranscriptSegment) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(arrArg0.Word()),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -368,7 +366,6 @@ func (v *TranscriptPrompt) SetResponseFormat(newValue *TranscriptResponseFormat)
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
 	called = true
-	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
 		return
@@ -423,10 +420,10 @@ var planTranscriptPromptTypeNewIDSegmentsOptionsResponseFormat = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - id — A Generable type to use as the response format.
-// - segments — An array of segments that make up the prompt.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
-// - responseFormat — A response format that describes the output structure.
+//   - id: A Generable type to use as the response format.
+//   - segments: An array of segments that make up the prompt.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
+//   - responseFormat: A response format that describes the output structure.
 //
 // Introduced in macOS 26.0.
 //
@@ -539,7 +536,6 @@ func (t TranscriptPromptType) swiftgenCallNewIDSegmentsOptionsResponseFormat(id 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -555,10 +551,10 @@ func (t TranscriptPromptType) swiftgenCallNewIDSegmentsOptionsResponseFormat(id 
 //
 // # Swift parameters
 //
-// - id — A Generable type to use as the response format.
-// - segments — An array of segments that make up the prompt.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
-// - responseFormat — A response format that describes the output structure.
+//   - id: A Generable type to use as the response format.
+//   - segments: An array of segments that make up the prompt.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
+//   - responseFormat: A response format that describes the output structure.
 //
 // Introduced in macOS 26.0.
 //
@@ -567,23 +563,16 @@ func NewTranscriptPromptIDSegmentsOptionsResponseFormat(id string, segments []*T
 	return Default().TranscriptPrompt().NewIDSegmentsOptionsResponseFormat(id, segments, options, responseFormat)
 }
 
-// Transcript.Prompt.init(id:segments:options:responseFormat:) with trailing default
-var planTranscriptPromptTypeNewIDSegmentsOptions = swiftcall.Plan{
-	Symbol: "$s16FoundationModels10TranscriptV6PromptV2id8segments7options14responseFormatAESS_SayAC7SegmentOGAA17GenerationOptionsVAC08ResponseI0VSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewIDSegmentsOptions calls Swift Transcript.Prompt.init(id:segments:options:responseFormat:) with trailing default.
 //
 // Creates a prompt.
 //
 // # Swift parameters
 //
-// - id — A Generable type to use as the response format.
-// - segments — An array of segments that make up the prompt.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
-// - responseFormat — A response format that describes the output structure.
+//   - id: A Generable type to use as the response format.
+//   - segments: An array of segments that make up the prompt.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
+//   - responseFormat: A response format that describes the output structure.
 //
 // Introduced in macOS 26.0.
 //
@@ -595,7 +584,7 @@ func (t TranscriptPromptType) NewIDSegmentsOptions(id string, segments []*Transc
 }
 
 func (t TranscriptPromptType) swiftgenCallNewIDSegmentsOptions(id string, segments []*TranscriptSegment, options *GenerationOptions) (*TranscriptPrompt, error) {
-	bp, err := t.lib.bind(planTranscriptPromptTypeNewIDSegmentsOptions)
+	bp, err := t.lib.bind(planTranscriptPromptTypeNewIDSegmentsOptionsResponseFormat)
 	if err != nil {
 		return nil, err
 	}
@@ -689,7 +678,6 @@ func (t TranscriptPromptType) swiftgenCallNewIDSegmentsOptions(id string, segmen
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -705,10 +693,10 @@ func (t TranscriptPromptType) swiftgenCallNewIDSegmentsOptions(id string, segmen
 //
 // # Swift parameters
 //
-// - id — A Generable type to use as the response format.
-// - segments — An array of segments that make up the prompt.
-// - options — Options that control how tokens are sampled from the distribution the model produces.
-// - responseFormat — A response format that describes the output structure.
+//   - id: A Generable type to use as the response format.
+//   - segments: An array of segments that make up the prompt.
+//   - options: Options that control how tokens are sampled from the distribution the model produces.
+//   - responseFormat: A response format that describes the output structure.
 //
 // Introduced in macOS 26.0.
 //
@@ -760,6 +748,8 @@ func (t TranscriptPromptType) Equal(lhs *TranscriptPrompt, rhs *TranscriptPrompt
 }
 
 // TranscriptPromptEqual calls Swift Transcript.Prompt.==(a:b:).
+//
+// Prefer [TranscriptPrompt.Equal] when comparing an existing value.
 func TranscriptPromptEqual(lhs *TranscriptPrompt, rhs *TranscriptPrompt) (bool, error) {
 	return Default().TranscriptPrompt().Equal(lhs, rhs)
 }

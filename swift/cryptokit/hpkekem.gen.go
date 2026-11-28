@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HPKEKEMType provides static members and constructors for Swift CryptoKit.HPKE.KEM.
+// HPKEKEMType exposes static Swift CryptoKit.HPKE.KEM members on a specific [Library].
 type HPKEKEMType struct {
 	lib *Library
 }
@@ -174,6 +174,8 @@ func (t HPKEKEMType) Equal(lhs *HPKEKEM, rhs *HPKEKEM) (bool, error) {
 }
 
 // HPKEKEMEqual calls Swift HPKE.KEM.==(a:b:).
+//
+// Prefer [HPKEKEM.Equal] when comparing an existing value.
 func HPKEKEMEqual(lhs *HPKEKEM, rhs *HPKEKEM) (bool, error) {
 	return Default().HPKEKEM().Equal(lhs, rhs)
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserType provides static members and constructors for Swift Network.NWBrowser.
+// NWBrowserType exposes static Swift Network.NWBrowser members on a specific [Library].
 type NWBrowserType struct {
 	lib *Library
 }
@@ -48,30 +48,30 @@ func (t NWBrowserType) AdoptSwiftValue(owned *swiftgo.Value) (*NWBrowser, error)
 //
 // # Essentials
 //
-// - NSBonjourServices
-// - NSLocalNetworkUsageDescription
+//   - NSBonjourServices
+//   - NSLocalNetworkUsageDescription
 //
 // # Browsing for Services
 //
-// - init(for:using:)
-// - NWBrowser.Descriptor
-// - start(queue:)
-// - browseResultsChangedHandler
-// - NWBrowser.Result
-// - browseResults
+//   - init(for:using:)
+//   - NWBrowser.Descriptor
+//   - start(queue:)
+//   - browseResultsChangedHandler
+//   - NWBrowser.Result
+//   - browseResults
 //
 // # Managing Browsers
 //
-// - stateUpdateHandler
-// - NWBrowser.State
-// - state
-// - cancel()
+//   - stateUpdateHandler
+//   - NWBrowser.State
+//   - state
+//   - cancel()
 //
 // # Inspecting Browsers
 //
-// - descriptor
-// - parameters
-// - queue
+//   - descriptor
+//   - parameters
+//   - queue
 //
 // Introduced in macOS 10.15.
 //
@@ -349,7 +349,6 @@ func (t NWBrowserType) swiftgenCallNewForUsing(descriptor *NWBrowserDescriptor, 
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

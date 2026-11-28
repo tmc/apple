@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkJSONCoderType provides static members and constructors for Swift Network.NetworkJSONCoder.
+// NetworkJSONCoderType exposes static Swift Network.NetworkJSONCoder members on a specific [Library].
 type NetworkJSONCoderType struct {
 	lib *Library
 }
@@ -45,8 +45,8 @@ func (t NetworkJSONCoderType) AdoptSwiftValue(owned *swiftgo.Value) (*NetworkJSO
 //
 // # Instance Methods
 //
-// - makeDecoder()
-// - makeEncoder()
+//   - makeDecoder()
+//   - makeEncoder()
 //
 // Introduced in macOS 26.0.
 //

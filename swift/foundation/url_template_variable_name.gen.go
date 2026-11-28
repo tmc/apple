@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// URLTemplateVariableNameType provides static members and constructors for Swift Foundation.URL.Template.VariableName.
+// URLTemplateVariableNameType exposes static Swift Foundation.URL.Template.VariableName members on a specific [Library].
 type URLTemplateVariableNameType struct {
 	lib *Library
 }
@@ -52,7 +52,7 @@ func (t URLTemplateVariableNameType) AdoptSwiftValue(owned *swiftgo.Value) (*URL
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // Introduced in macOS 26.0.
 //
@@ -138,7 +138,6 @@ func (t URLTemplateVariableNameType) New(key string) (*URLTemplateVariableName, 
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -205,6 +204,8 @@ func (t URLTemplateVariableNameType) Equal(lhs *URLTemplateVariableName, rhs *UR
 }
 
 // URLTemplateVariableNameEqual calls Swift URL.Template.VariableName.==(a:b:).
+//
+// Prefer [URLTemplateVariableName.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func URLTemplateVariableNameEqual(lhs *URLTemplateVariableName, rhs *URLTemplateVariableName) (bool, error) {
 	return Default().URLTemplateVariableName().Equal(lhs, rhs)

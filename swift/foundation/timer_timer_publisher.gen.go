@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TimerTimerPublisherType provides static members and constructors for Swift Foundation.Timer.TimerPublisher.
+// TimerTimerPublisherType exposes static Swift Foundation.Timer.TimerPublisher members on a specific [Library].
 type TimerTimerPublisherType struct {
 	lib *Library
 }
@@ -48,15 +48,15 @@ func (t TimerTimerPublisherType) AdoptSwiftValue(owned *swiftgo.Value) (*TimerTi
 //
 // # Initializers
 //
-// - init(interval:tolerance:runLoop:mode:options:)
+//   - init(interval:tolerance:runLoop:mode:options:)
 //
 // # Instance Properties
 //
-// - interval
-// - mode
-// - options
-// - runLoop
-// - tolerance
+//   - interval
+//   - mode
+//   - options
+//   - runLoop
+//   - tolerance
 //
 // Introduced in macOS 10.15.
 //

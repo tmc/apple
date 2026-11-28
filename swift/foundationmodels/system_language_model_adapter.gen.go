@@ -17,7 +17,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// SystemLanguageModelAdapterType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Adapter.
+// SystemLanguageModelAdapterType exposes static Swift FoundationModels.SystemLanguageModel.Adapter members on a specific [Library].
 type SystemLanguageModelAdapterType struct {
 	lib *Library
 }
@@ -97,6 +97,10 @@ var planSystemLanguageModelAdapterTypeNewFileURL = swiftcall.Plan{
 //
 // An error of AssetLoadingError type when fileURL is invalid.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 26.0.
 //
 // See https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel/adapter/init%28fileurl:%29 for the Swift documentation.
@@ -126,7 +130,6 @@ func (t SystemLanguageModelAdapterType) NewFileURL(fileURL *swiftfoundation.URL)
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -141,6 +144,10 @@ func (t SystemLanguageModelAdapterType) NewFileURL(fileURL *swiftfoundation.URL)
 // Creates an adapter from the file URL.
 //
 // An error of AssetLoadingError type when fileURL is invalid.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -161,6 +168,10 @@ var planSystemLanguageModelAdapterTypeNewName = swiftcall.Plan{
 // Creates an adapter downloaded from the background assets framework.
 //
 // An error of AssetLoadingError type when there are no compatible asset packs with this adapter name downloaded.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -189,7 +200,6 @@ func (t SystemLanguageModelAdapterType) NewName(name string) (*SystemLanguageMod
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -204,6 +214,10 @@ func (t SystemLanguageModelAdapterType) NewName(name string) (*SystemLanguageMod
 // Creates an adapter downloaded from the background assets framework.
 //
 // An error of AssetLoadingError type when there are no compatible asset packs with this adapter name downloaded.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //
@@ -299,6 +313,10 @@ var planSystemLanguageModelAdapterTypeRemoveObsoleteAdapters = swiftcall.Plan{Sy
 //
 // Remove all obsolete adapters that are no longer compatible with current system models.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 26.0.
 //
 // See https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel/adapter/removeobsoleteadapters%28%29 for the Swift documentation.
@@ -317,6 +335,10 @@ func (t SystemLanguageModelAdapterType) RemoveObsoleteAdapters() error {
 // SystemLanguageModelAdapterRemoveObsoleteAdapters calls Swift method SystemLanguageModel.Adapter.removeObsoleteAdapters().
 //
 // Remove all obsolete adapters that are no longer compatible with current system models.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 26.0.
 //

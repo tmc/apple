@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P256SigningType provides static members and constructors for Swift CryptoKit.P256.Signing.
+// P256SigningType exposes static Swift CryptoKit.P256.Signing members on a specific [Library].
 type P256SigningType struct {
 	lib *Library
 }
@@ -43,12 +43,12 @@ func (t P256SigningType) AdoptSwiftValue(owned *swiftgo.Value) (*P256Signing, er
 //
 // # Using keys
 //
-// - P256.Signing.PrivateKey
-// - P256.Signing.PublicKey
+//   - P256.Signing.PrivateKey
+//   - P256.Signing.PublicKey
 //
 // # Structures
 //
-// - P256.Signing.ECDSASignature
+//   - P256.Signing.ECDSASignature
 //
 // Introduced in macOS 10.15.
 //

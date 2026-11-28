@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringFormattingOptionsType provides static members and constructors for Swift Foundation.AttributedString.FormattingOptions.
+// AttributedStringFormattingOptionsType exposes static Swift Foundation.AttributedString.FormattingOptions members on a specific [Library].
 type AttributedStringFormattingOptionsType struct {
 	lib *Library
 }
@@ -44,13 +44,13 @@ func (t AttributedStringFormattingOptionsType) AdoptSwiftValue(owned *swiftgo.Va
 //
 // # Creating Formatting Options
 //
-// - init()
-// - init(_:)
-// - init(_:)
+//   - init()
+//   - init(_:)
+//   - init(_:)
 //
 // # Using Defined Formatting Options
 //
-// - applyReplacementIndexAttribute
+//   - applyReplacementIndexAttribute
 //
 // Introduced in macOS 12.0.
 //

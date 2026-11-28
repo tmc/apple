@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InsecureType provides static members and constructors for Swift CryptoKit.Insecure.
+// InsecureType exposes static Swift CryptoKit.Insecure members on a specific [Library].
 type InsecureType struct {
 	lib *Library
 }
@@ -45,13 +45,13 @@ func (t InsecureType) AdoptSwiftValue(owned *swiftgo.Value) (*Insecure, error) {
 //
 // # Hashes
 //
-// - Insecure.MD5
-// - Insecure.SHA1
+//   - Insecure.MD5
+//   - Insecure.SHA1
 //
 // # Structures
 //
-// - Insecure.MD5Digest
-// - Insecure.SHA1Digest
+//   - Insecure.MD5Digest
+//   - Insecure.SHA1Digest
 //
 // Introduced in macOS 10.15.
 //

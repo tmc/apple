@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// KEMErrorsType provides static members and constructors for Swift CryptoKit.KEM.Errors.
+// KEMErrorsType exposes static Swift CryptoKit.KEM.Errors members on a specific [Library].
 type KEMErrorsType struct {
 	lib *Library
 }
@@ -139,6 +139,8 @@ func (t KEMErrorsType) Equal(lhs *KEMErrors, rhs *KEMErrors) (bool, error) {
 }
 
 // KEMErrorsEqual calls Swift KEM.Errors.==(a:b:).
+//
+// Prefer [KEMErrors.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func KEMErrorsEqual(lhs *KEMErrors, rhs *KEMErrors) (bool, error) {
 	return Default().KEMErrors().Equal(lhs, rhs)

@@ -5,6 +5,7 @@
 package cryptokit
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// P521SigningPrivateKeyType provides static members and constructors for Swift CryptoKit.P521.Signing.PrivateKey.
+// P521SigningPrivateKeyType exposes static Swift CryptoKit.P521.Signing.PrivateKey members on a specific [Library].
 type P521SigningPrivateKeyType struct {
 	lib *Library
 }
@@ -107,20 +108,13 @@ func NewP521SigningPrivateKeyCompactRepresentable(compactRepresentable bool) *P5
 	return Default().P521SigningPrivateKey().NewCompactRepresentable(compactRepresentable)
 }
 
-// P521.Signing.PrivateKey.init(compactRepresentable:) with defaults
-var planP521SigningPrivateKeyTypeNew = swiftcall.Plan{
-	Symbol: "$s9CryptoKit4P521O7SigningO10PrivateKeyV20compactRepresentableAGSb_tcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift P521.Signing.PrivateKey.init(compactRepresentable:) with defaults.
 func (t P521SigningPrivateKeyType) New() *P521SigningPrivateKey {
 	var _swiftDefault0 bool = true
 	if err := t.lib.ready(); err != nil {
 		return nil
 	}
-	res, err := t.lib.lib.CallIndirectValue(planP521SigningPrivateKeyTypeNew, "$s9CryptoKit4P521O7SigningO10PrivateKeyVMa", swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
+	res, err := t.lib.lib.CallIndirectValue(planP521SigningPrivateKeyTypeNewCompactRepresentable, "$s9CryptoKit4P521O7SigningO10PrivateKeyVMa", swiftgo.RawArg(swiftcall.Bool(_swiftDefault0)))
 	if err != nil {
 		t.lib.recordError(err)
 		return nil
@@ -181,7 +175,6 @@ func (t P521SigningPrivateKeyType) NewX963Representation[Bytes ContiguousBytes](
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
@@ -246,7 +239,6 @@ func (t P521SigningPrivateKeyType) NewRawRepresentation[Bytes ContiguousBytes](r
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -293,7 +285,6 @@ func (t P521SigningPrivateKeyType) NewPemRepresentation(pemRepresentation string
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -306,6 +297,90 @@ func (t P521SigningPrivateKeyType) NewPemRepresentation(pemRepresentation string
 // NewP521SigningPrivateKeyPemRepresentation calls Swift P521.Signing.PrivateKey.init(pemRepresentation:).
 func NewP521SigningPrivateKeyPemRepresentation(pemRepresentation string) (*P521SigningPrivateKey, error) {
 	return Default().P521SigningPrivateKey().NewPemRepresentation(pemRepresentation)
+}
+
+// P521.Signing.PrivateKey.init(derRepresentation:)
+var planP521SigningPrivateKeyTypeNewDerRepresentation = swiftcall.Plan{
+	Symbol: "$s9CryptoKit4P521O7SigningO10PrivateKeyV17derRepresentationAGx_tKcSkRzs5UInt8V7ElementRtzlufC", IndirectResult: true, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewDerRepresentation calls Swift P521.Signing.PrivateKey.init(derRepresentation:).
+func (t P521SigningPrivateKeyType) NewDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P521SigningPrivateKey, error) {
+	bp, err := t.lib.bind(planP521SigningPrivateKeyTypeNewDerRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	gval0 := derRepresentation.SwiftValue()
+	if gval0 == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	gcopy0, err := gval0.Clone()
+	if err != nil {
+		return nil, err
+	}
+	vptr0, err := gcopy0.Pointer()
+	if err != nil {
+		_ = gcopy0.Close()
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = gcopy0.Close()
+		} else {
+			gcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	genMeta0, err := validSwiftType(derRepresentation)
+	if err != nil {
+		return nil, err
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, genMeta0.Pointer())
+	equalityRuntime, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	equalityProjected, err := swiftgo.AssociatedMetadata(equalityRuntime, genMeta0, "$sSTMp", "$sSTTL", "$s7ElementSTTl")
+	if err != nil {
+		return nil, err
+	}
+	equalityConcrete, err := equalityRuntime.TypeBySymbol("$ss5UInt8VN")
+	if err != nil {
+		return nil, err
+	}
+	if equalityProjected.Pointer() != equalityConcrete.Pointer() {
+		return nil, fmt.Errorf("Swift associated type Element must be Swift.UInt8")
+	}
+	genWT0, err := t.lib.witnessTable(genMeta0, "$sSkMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := t.lib.lib.TypeByAccessor("$s9CryptoKit4P521O7SigningO10PrivateKeyVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &P521SigningPrivateKey{lib: t.lib, val: retVal}, nil
+}
+
+// NewP521SigningPrivateKeyDerRepresentation calls Swift P521.Signing.PrivateKey.init(derRepresentation:).
+func NewP521SigningPrivateKeyDerRepresentation[Bytes RandomAccessCollection](derRepresentation Bytes) (*P521SigningPrivateKey, error) {
+	return Default().P521SigningPrivateKey().NewDerRepresentation[Bytes](derRepresentation)
 }
 
 // P521.Signing.PrivateKey.publicKey

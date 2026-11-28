@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NetworkConnectionType provides static members and constructors for Swift Network.NetworkConnection.
+// NetworkConnectionType exposes static Swift Network.NetworkConnection members on a specific [Library].
 type NetworkConnectionType struct {
 	lib *Library
 }
@@ -73,43 +73,43 @@ func (t NetworkConnectionType) SwiftType(typeArgs ...swiftruntime.Type) (swiftru
 //
 // # Initializers
 //
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
-// - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
+//   - init(to:using:)
 //
 // # Instance Properties
 //
-// - applicationError
-// - currentPath
-// - datagrams
-// - keepalive
-// - localEndpoint
-// - negotiatedALPN
-// - remoteEndpoint
-// - remoteIdleTimeout
-// - remoteMaxStreamsBidirectional
-// - remoteMaxStreamsUnidirectional
-// - securityProtocolMetadata
-// - usableDatagramFrameSize
-// - wifiAware
+//   - applicationError
+//   - currentPath
+//   - datagrams
+//   - keepalive
+//   - localEndpoint
+//   - negotiatedALPN
+//   - remoteEndpoint
+//   - remoteIdleTimeout
+//   - remoteMaxStreamsBidirectional
+//   - remoteMaxStreamsUnidirectional
+//   - securityProtocolMetadata
+//   - usableDatagramFrameSize
+//   - wifiAware
 //
 // # Instance Methods
 //
-// - inboundStreams(_:)
-// - inboundStreams(prepending:_:)
-// - onBetterPathUpdate(_:)
-// - onPathUpdate(_:)
-// - onStateUpdate(_:)
-// - onViabilityUpdate(_:)
-// - openStream(directionality:)
-// - openStream(directionality:_:)
-// - start()
-// - tryNextEndpoint()
+//   - inboundStreams(_:)
+//   - inboundStreams(prepending:_:)
+//   - onBetterPathUpdate(_:)
+//   - onPathUpdate(_:)
+//   - onStateUpdate(_:)
+//   - onViabilityUpdate(_:)
+//   - openStream(directionality:)
+//   - openStream(directionality:_:)
+//   - start()
+//   - tryNextEndpoint()
 //
 // Introduced in macOS 26.0.
 //

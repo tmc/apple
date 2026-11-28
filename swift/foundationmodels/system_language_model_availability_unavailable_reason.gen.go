@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelAvailabilityUnavailableReasonType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Availability.UnavailableReason.
+// SystemLanguageModelAvailabilityUnavailableReasonType exposes static Swift FoundationModels.SystemLanguageModel.Availability.UnavailableReason members on a specific [Library].
 type SystemLanguageModelAvailabilityUnavailableReasonType struct {
 	lib *Library
 }
@@ -124,6 +124,8 @@ func (t SystemLanguageModelAvailabilityUnavailableReasonType) Equal(lhs *SystemL
 }
 
 // SystemLanguageModelAvailabilityUnavailableReasonEqual calls Swift SystemLanguageModel.Availability.UnavailableReason.==(a:b:).
+//
+// Prefer [SystemLanguageModelAvailabilityUnavailableReason.Equal] when comparing an existing value.
 func SystemLanguageModelAvailabilityUnavailableReasonEqual(lhs *SystemLanguageModelAvailabilityUnavailableReason, rhs *SystemLanguageModelAvailabilityUnavailableReason) (bool, error) {
 	return Default().SystemLanguageModelAvailabilityUnavailableReason().Equal(lhs, rhs)
 }

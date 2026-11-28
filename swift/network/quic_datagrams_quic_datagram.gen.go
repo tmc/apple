@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICDatagramsQUICDatagramType provides static members and constructors for Swift Network.QUIC.Datagrams<Network.QUICDatagram>.
+// QUICDatagramsQUICDatagramType exposes static Swift Network.QUIC.Datagrams<Network.QUICDatagram> members on a specific [Library].
 type QUICDatagramsQUICDatagramType struct {
 	lib *Library
 }
@@ -71,7 +71,7 @@ func (t QUICDatagramsQUICDatagramType) AdoptSwiftValue(owned *swiftgo.Value) (*Q
 //
 // # Instance Properties
 //
-// - parent
+//   - parent
 //
 // Introduced in macOS 26.0.
 //

@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLErrorNetworkUnavailableReasonType provides static members and constructors for Swift Foundation.URLError.NetworkUnavailableReason.
+// URLErrorNetworkUnavailableReasonType exposes static Swift Foundation.URLError.NetworkUnavailableReason members on a specific [Library].
 type URLErrorNetworkUnavailableReasonType struct {
 	lib *Library
 }
@@ -48,13 +48,13 @@ func (t URLErrorNetworkUnavailableReasonType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Unavailability reasons
 //
-// - URLError.NetworkUnavailableReason.cellular
-// - URLError.NetworkUnavailableReason.constrained
-// - URLError.NetworkUnavailableReason.expensive
+//   - URLError.NetworkUnavailableReason.cellular
+//   - URLError.NetworkUnavailableReason.constrained
+//   - URLError.NetworkUnavailableReason.expensive
 //
 // # Enumeration Cases
 //
-// - URLError.NetworkUnavailableReason.ultraConstrained
+//   - URLError.NetworkUnavailableReason.ultraConstrained
 //
 // Introduced in macOS 10.15.
 //

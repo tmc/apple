@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TranscriptEntryType provides static members and constructors for Swift FoundationModels.Transcript.Entry.
+// TranscriptEntryType exposes static Swift FoundationModels.Transcript.Entry members on a specific [Library].
 type TranscriptEntryType struct {
 	lib *Library
 }
@@ -50,16 +50,16 @@ func (t TranscriptEntryType) AdoptSwiftValue(owned *swiftgo.Value) (*TranscriptE
 //
 // # Entry cases
 //
-// - Transcript.Entry.instructions(_:)
-// - Transcript.Entry.prompt(_:)
-// - Transcript.Entry.response(_:)
-// - Transcript.Entry.reasoning(_:)
-// - Transcript.Response
-// - Transcript.Entry.toolCalls(_:)
-// - Transcript.ToolCalls
-// - Transcript.ToolCall
-// - Transcript.Entry.toolOutput(_:)
-// - Transcript.ToolOutput
+//   - Transcript.Entry.instructions(_:)
+//   - Transcript.Entry.prompt(_:)
+//   - Transcript.Entry.response(_:)
+//   - Transcript.Entry.reasoning(_:)
+//   - Transcript.Response
+//   - Transcript.Entry.toolCalls(_:)
+//   - Transcript.ToolCalls
+//   - Transcript.ToolCall
+//   - Transcript.Entry.toolOutput(_:)
+//   - Transcript.ToolOutput
 //
 // Introduced in macOS 26.0.
 //
@@ -779,6 +779,8 @@ func (t TranscriptEntryType) Equal(lhs *TranscriptEntry, rhs *TranscriptEntry) (
 }
 
 // TranscriptEntryEqual calls Swift Transcript.Entry.==(a:b:).
+//
+// Prefer [TranscriptEntry.Equal] when comparing an existing value.
 func TranscriptEntryEqual(lhs *TranscriptEntry, rhs *TranscriptEntry) (bool, error) {
 	return Default().TranscriptEntry().Equal(lhs, rhs)
 }

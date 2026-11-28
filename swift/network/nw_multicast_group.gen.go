@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWMulticastGroupType provides static members and constructors for Swift Network.NWMulticastGroup.
+// NWMulticastGroupType exposes static Swift Network.NWMulticastGroup members on a specific [Library].
 type NWMulticastGroupType struct {
 	lib *Library
 }
@@ -51,17 +51,17 @@ func (t NWMulticastGroupType) AdoptSwiftValue(owned *swiftgo.Value) (*NWMulticas
 //
 // # Essentials
 //
-// - com.apple.developer.networking.multicast
+//   - com.apple.developer.networking.multicast
 //
 // # Defining Multicast Groups
 //
-// - init(for:from:disableUnicast:)
+//   - init(for:from:disableUnicast:)
 //
 // # Inspecting Multicast Groups
 //
-// - members
-// - sourceFilter
-// - isUnicastDisabled
+//   - members
+//   - sourceFilter
+//   - isUnicastDisabled
 //
 // Introduced in macOS 11.0.
 //
@@ -240,9 +240,13 @@ var planNWMulticastGroupTypeNewForFromDisableUnicast = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
@@ -331,7 +335,6 @@ func (t NWMulticastGroupType) NewForFromDisableUnicast(groupAddresses []*NWEndpo
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -357,9 +360,13 @@ func (t NWMulticastGroupType) NewForFromDisableUnicast(groupAddresses []*NWEndpo
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
@@ -368,29 +375,26 @@ func NewNWMulticastGroupForFromDisableUnicast(groupAddresses []*NWEndpoint, from
 	return Default().NWMulticastGroup().NewForFromDisableUnicast(groupAddresses, from, disableUnicast)
 }
 
-// NWMulticastGroup.init(for:from:disableUnicast:) with defaults
-var planNWMulticastGroupTypeNewFor = swiftcall.Plan{
-	Symbol: "$s7Network16NWMulticastGroupC3for4from14disableUnicastACSayAA10NWEndpointOG_AHSgSbtKcfC", Self: swiftcall.SelfMetatype, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // NewFor calls Swift NWMulticastGroup.init(for:from:disableUnicast:) with defaults.
 //
 // Initializes a multicast group with a set of multicast addresses.
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/network/nwmulticastgroup/init%28for:from:disableunicast:%29 for the Swift documentation.
 func (t NWMulticastGroupType) NewFor(groupAddresses []*NWEndpoint) (*NWMulticastGroup, error) {
 	var _swiftDefault2 bool = false
-	bp, err := t.lib.bind(planNWMulticastGroupTypeNewFor)
+	bp, err := t.lib.bind(planNWMulticastGroupTypeNewForFromDisableUnicast)
 	if err != nil {
 		return nil, err
 	}
@@ -466,7 +470,6 @@ func (t NWMulticastGroupType) NewFor(groupAddresses []*NWEndpoint) (*NWMulticast
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -492,9 +495,13 @@ func (t NWMulticastGroupType) NewFor(groupAddresses []*NWEndpoint) (*NWMulticast
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
@@ -503,29 +510,26 @@ func NewNWMulticastGroupFor(groupAddresses []*NWEndpoint) (*NWMulticastGroup, er
 	return Default().NWMulticastGroup().NewFor(groupAddresses)
 }
 
-// NWMulticastGroup.init(for:from:disableUnicast:) with trailing default
-var planNWMulticastGroupTypeNewForFrom = swiftcall.Plan{
-	Symbol: "$s7Network16NWMulticastGroupC3for4from14disableUnicastACSayAA10NWEndpointOG_AHSgSbtKcfC", Self: swiftcall.SelfMetatype, Throws: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
-}
-
 // NewForFrom calls Swift NWMulticastGroup.init(for:from:disableUnicast:) with trailing default.
 //
 // Initializes a multicast group with a set of multicast addresses.
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/network/nwmulticastgroup/init%28for:from:disableunicast:%29 for the Swift documentation.
 func (t NWMulticastGroupType) NewForFrom(groupAddresses []*NWEndpoint, from *NWEndpoint) (*NWMulticastGroup, error) {
 	var _swiftDefault2 bool = false
-	bp, err := t.lib.bind(planNWMulticastGroupTypeNewForFrom)
+	bp, err := t.lib.bind(planNWMulticastGroupTypeNewForFromDisableUnicast)
 	if err != nil {
 		return nil, err
 	}
@@ -608,7 +612,6 @@ func (t NWMulticastGroupType) NewForFrom(groupAddresses []*NWEndpoint, from *NWE
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -634,9 +637,13 @@ func (t NWMulticastGroupType) NewForFrom(groupAddresses []*NWEndpoint, from *NWE
 //
 // # Swift parameters
 //
-// - groupAddresses — A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
-// - from — An optional address endpoint used to filter received multicast packets.
-// - disableUnicast — A Boolean that specifies whether the connection group rejects unicast traffic.
+//   - groupAddresses: A set of multicast address endpoints you specify to define the IP multicast groups to join. The port indicates which local port the connection group will use to receive messages.
+//   - from: An optional address endpoint used to filter received multicast packets.
+//   - disableUnicast: A Boolean that specifies whether the connection group rejects unicast traffic.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 11.0.
 //

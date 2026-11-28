@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionType provides static members and constructors for Swift Network.NWConnection.
+// NWConnectionType exposes static Swift Network.NWConnection members on a specific [Library].
 type NWConnectionType struct {
 	lib *Library
 }
@@ -48,67 +48,67 @@ func (t NWConnectionType) AdoptSwiftValue(owned *swiftgo.Value) (*NWConnection, 
 //
 // # Creating Connections
 //
-// - init(host:port:using:)
-// - init(to:using:)
-// - start(queue:)
-// - restart()
+//   - init(host:port:using:)
+//   - init(to:using:)
+//   - start(queue:)
+//   - restart()
 //
 // # Handling State Updates
 //
-// - state
-// - NWConnection.State
-// - stateUpdateHandler
+//   - state
+//   - NWConnection.State
+//   - stateUpdateHandler
 //
 // # Sending and Receiving Data
 //
-// - send(content:contentContext:isComplete:completion:)
-// - send(content:contentContext:isComplete:completion:)
-// - NWConnection.SendCompletion
-// - receive(minimumIncompleteLength:maximumLength:completion:)
-// - receiveMessage(completion:)
-// - batch(_:)
-// - NWConnection.ContentContext
-// - maximumDatagramSize
+//   - send(content:contentContext:isComplete:completion:)
+//   - send(content:contentContext:isComplete:completion:)
+//   - NWConnection.SendCompletion
+//   - receive(minimumIncompleteLength:maximumLength:completion:)
+//   - receiveMessage(completion:)
+//   - batch(_:)
+//   - NWConnection.ContentContext
+//   - maximumDatagramSize
 //
 // # Canceling Connections
 //
-// - cancel()
-// - forceCancel()
-// - cancelCurrentEndpoint()
+//   - cancel()
+//   - forceCancel()
+//   - cancelCurrentEndpoint()
 //
 // # Handling Path Updates
 //
-// - currentPath
-// - pathUpdateHandler
-// - viabilityUpdateHandler
-// - betterPathUpdateHandler
+//   - currentPath
+//   - pathUpdateHandler
+//   - viabilityUpdateHandler
+//   - betterPathUpdateHandler
 //
 // # Collecting Connection Metrics
 //
-// - Collecting Network Connection Metrics
-// - requestEstablishmentReport(queue:completion:)
-// - NWConnection.EstablishmentReport
-// - startDataTransferReport()
-// - NWConnection.PendingDataTransferReport
-// - NWConnection.DataTransferReport
+//   - Collecting Network Connection Metrics
+//   - requestEstablishmentReport(queue:completion:)
+//   - NWConnection.EstablishmentReport
+//   - startDataTransferReport()
+//   - NWConnection.PendingDataTransferReport
+//   - NWConnection.DataTransferReport
 //
 // # Inspecting Connections
 //
-// - metadata(definition:)
-// - NWProtocolMetadata
-// - endpoint
-// - parameters
-// - queue
+//   - metadata(definition:)
+//   - NWProtocolMetadata
+//   - endpoint
+//   - parameters
+//   - queue
 //
 // # Initializers
 //
-// - init(from:to:using:)
-// - init(message:)
+//   - init(from:to:using:)
+//   - init(message:)
 //
 // # Instance Methods
 //
-// - receiveDiscontiguous(minimumIncompleteLength:maximumLength:completion:)
-// - receiveMessageDiscontiguous(completion:)
+//   - receiveDiscontiguous(minimumIncompleteLength:maximumLength:completion:)
+//   - receiveMessageDiscontiguous(completion:)
 //
 // Introduced in macOS 10.14.
 //
@@ -427,7 +427,6 @@ func (t NWConnectionType) swiftgenCallNewTo(to *NWEndpoint, using *NWParameters)
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -530,7 +529,6 @@ func (t NWConnectionType) swiftgenCallNewHost(host *NWEndpointHost, port *NWEndp
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
@@ -765,10 +763,10 @@ var planNWConnectionSend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - content — The data to send on the connection. May be nil if this send marks its context as complete, such as by sending finalMessage as the context and marking the send complete to send a write-close.
-// - contentContext — The context associated with the content, which represents a logical message to be sent on the connection. All content sent within a single context will be sent as an in-order unit, up until the point that the context is marked complete. Once a context is marked complete, it may be re-used as a new logical message. Protocols like TCP that cannot send multiple independent messages at once (serial bytestreams) will only start processing a new context once the prior context has been marked complete. Defaults to defaultMessage.
-// - isComplete — A flag indicating if the caller’s sending context (logical message) is now complete. Until a context is marked complete, content sent for other contexts may not be sent immediately (if the protocol requires sending bytes serially, like TCP). For datagram protocols, like UDP, this flag indicates that the content represents a complete datagram. When sending using streaming protocols like TCP, this flag can be used to mark the end of a single message on the stream, of which there may be many. However, it can also indicate that the connection should send a “write close” (a TCP FIN) if the sending context is the final context on the connection. Specifically, to send a “write close”, pass finalMessage or defaultStream for the context (or create a custom context and set isFinal), and mark the send as complete.
-// - completion — A completion handler (NWConnection.SendCompletion.contentProcessed(_:)) to notify the caller when content has been processed by the connection, or a marker that this data is idempotent (NWConnection.SendCompletion.idempotent) and may be sent multiple times as fast open data if allowFastOpen is set.
+//   - content: The data to send on the connection. May be nil if this send marks its context as complete, such as by sending finalMessage as the context and marking the send complete to send a write-close.
+//   - contentContext: The context associated with the content, which represents a logical message to be sent on the connection. All content sent within a single context will be sent as an in-order unit, up until the point that the context is marked complete. Once a context is marked complete, it may be re-used as a new logical message. Protocols like TCP that cannot send multiple independent messages at once (serial bytestreams) will only start processing a new context once the prior context has been marked complete. Defaults to defaultMessage.
+//   - isComplete: A flag indicating if the caller’s sending context (logical message) is now complete. Until a context is marked complete, content sent for other contexts may not be sent immediately (if the protocol requires sending bytes serially, like TCP). For datagram protocols, like UDP, this flag indicates that the content represents a complete datagram. When sending using streaming protocols like TCP, this flag can be used to mark the end of a single message on the stream, of which there may be many. However, it can also indicate that the connection should send a “write close” (a TCP FIN) if the sending context is the final context on the connection. Specifically, to send a “write close”, pass finalMessage or defaultStream for the context (or create a custom context and set isFinal), and mark the send as complete.
+//   - completion: A completion handler (NWConnection.SendCompletion.contentProcessed(_:)) to notify the caller when content has been processed by the connection, or a marker that this data is idempotent (NWConnection.SendCompletion.idempotent) and may be sent multiple times as fast open data if allowFastOpen is set.
 //
 // Introduced in macOS 10.15.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementAttributedStyleType provides static members and constructors for Swift Foundation.Measurement.AttributedStyle.
+// MeasurementAttributedStyleType exposes static Swift Foundation.Measurement.AttributedStyle members on a specific [Library].
 type MeasurementAttributedStyleType struct {
 	lib *Library
 }
@@ -29,16 +29,16 @@ func (l *Library) MeasurementAttributedStyle() MeasurementAttributedStyleType {
 //
 // # Comparing Measurement Attributed Styles
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Structures
 //
-// - Measurement.AttributedStyle.ByteCount
+//   - Measurement.AttributedStyle.ByteCount
 //
 // # Subscripts
 //
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 12.0.
 //

@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// StringIndexType provides static members and constructors for Swift Swift.String.Index.
+// StringIndexType exposes static Swift Swift.String.Index members on a specific [Library].
 type StringIndexType struct {
 	lib *Library
 }

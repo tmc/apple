@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SystemLanguageModelAdapterAssetErrorType provides static members and constructors for Swift FoundationModels.SystemLanguageModel.Adapter.AssetError.
+// SystemLanguageModelAdapterAssetErrorType exposes static Swift FoundationModels.SystemLanguageModel.Adapter.AssetError members on a specific [Library].
 type SystemLanguageModelAdapterAssetErrorType struct {
 	lib *Library
 }

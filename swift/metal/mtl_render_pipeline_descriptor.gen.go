@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLRenderPipelineDescriptorType provides static members and constructors for Swift Metal.MTLRenderPipelineDescriptor.
+// MTLRenderPipelineDescriptorType exposes static Swift Metal.MTLRenderPipelineDescriptor members on a specific [Library].
 type MTLRenderPipelineDescriptorType struct {
 	lib *Library
 }
@@ -51,11 +51,11 @@ func (t MTLRenderPipelineDescriptorType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // If a color attachment supports multisampling (essentially, the attachment is an MTLTextureType.type2DMultisample type color texture), you can create multiple samples per fragment, and the following rendering pipeline descriptor properties determine coverage:
 //
-// - rasterSampleCount is the number of samples for each pixel.
+//   - rasterSampleCount is the number of samples for each pixel.
 //
-// - If isAlphaToCoverageEnabled is true, the GPU uses the alpha channel fragment output for colorAttachments to compute a coverage mask that affects the values the GPU writes to all attachments (color, depth, and stencil).
+//   - If isAlphaToCoverageEnabled is true, the GPU uses the alpha channel fragment output for colorAttachments to compute a coverage mask that affects the values the GPU writes to all attachments (color, depth, and stencil).
 //
-// - If isAlphaToOneEnabled is true, the GPU changes alpha channel fragment values for colorAttachments to 1.0, which is the largest representable value.
+//   - If isAlphaToOneEnabled is true, the GPU changes alpha channel fragment values for colorAttachments to 1.0, which is the largest representable value.
 //
 // If isAlphaToCoverageEnabled is true, an implementation-defined coverageToMask function uses the alpha channel fragment output from colorAttachments to create an intermediate coverage mask, which sets a number of bits in its output proportionally to the value of the floating-point input. For example, if the input is 0.0f, the function sets the output to 0x0. If the input is 1.0f, the function sets all output bits (in effect, ~0x0). If the input is 0.5f, the function sets half of the bits, according to the implementation, which often uses dither patterns.
 //
@@ -63,82 +63,82 @@ func (t MTLRenderPipelineDescriptorType) AdoptSwiftValue(owned *swiftgo.Value) (
 //
 // # Identifying the render pipeline state object
 //
-// - label
+//   - label
 //
 // # Specifying graphics functions and associated data
 //
-// - vertexFunction
-// - fragmentFunction
-// - maxVertexCallStackDepth
-// - maxFragmentCallStackDepth
+//   - vertexFunction
+//   - fragmentFunction
+//   - maxVertexCallStackDepth
+//   - maxFragmentCallStackDepth
 //
 // # Specifying buffer layouts and fetch behavior
 //
-// - vertexDescriptor
+//   - vertexDescriptor
 //
 // # Specifying buffer mutability
 //
-// - vertexBuffers
-// - fragmentBuffers
+//   - vertexBuffers
+//   - fragmentBuffers
 //
 // # Specifying rendering pipeline state
 //
-// - reset()
-// - colorAttachments
-// - depthAttachmentPixelFormat
-// - stencilAttachmentPixelFormat
+//   - reset()
+//   - colorAttachments
+//   - depthAttachmentPixelFormat
+//   - stencilAttachmentPixelFormat
 //
 // # Specifying rasterization and visibility state
 //
-// - isAlphaToCoverageEnabled
-// - isAlphaToOneEnabled
-// - isRasterizationEnabled
-// - inputPrimitiveTopology
-// - rasterSampleCount
-// - MTLPrimitiveTopologyClass
-// - sampleCount
+//   - isAlphaToCoverageEnabled
+//   - isAlphaToOneEnabled
+//   - isRasterizationEnabled
+//   - inputPrimitiveTopology
+//   - rasterSampleCount
+//   - MTLPrimitiveTopologyClass
+//   - sampleCount
 //
 // # Specifying tessellation state
 //
-// - maxTessellationFactor
-// - isTessellationFactorScaleEnabled
-// - tessellationFactorFormat
-// - tessellationControlPointIndexType
-// - tessellationFactorStepFunction
-// - tessellationOutputWindingOrder
-// - tessellationPartitionMode
-// - MTLTessellationFactorFormat
-// - MTLTessellationControlPointIndexType
-// - MTLTessellationFactorStepFunction
-// - MTLTessellationPartitionMode
+//   - maxTessellationFactor
+//   - isTessellationFactorScaleEnabled
+//   - tessellationFactorFormat
+//   - tessellationControlPointIndexType
+//   - tessellationFactorStepFunction
+//   - tessellationOutputWindingOrder
+//   - tessellationPartitionMode
+//   - MTLTessellationFactorFormat
+//   - MTLTessellationControlPointIndexType
+//   - MTLTessellationFactorStepFunction
+//   - MTLTessellationPartitionMode
 //
 // # Specifying indirect command buffers usage
 //
-// - supportIndirectCommandBuffers
+//   - supportIndirectCommandBuffers
 //
 // # Specifying the maximum vertex amplification count
 //
-// - maxVertexAmplificationCount
+//   - maxVertexAmplificationCount
 //
 // # Specifying precompiled shader binaries
 //
-// - supportAddingVertexBinaryFunctions
-// - supportAddingFragmentBinaryFunctions
-// - binaryArchives
+//   - supportAddingVertexBinaryFunctions
+//   - supportAddingFragmentBinaryFunctions
+//   - binaryArchives
 //
 // # Specifying callable functions for the pipeline
 //
-// - vertexLinkedFunctions
-// - fragmentLinkedFunctions
+//   - vertexLinkedFunctions
+//   - fragmentLinkedFunctions
 //
 // # Specifying shader validation
 //
-// - shaderValidation
+//   - shaderValidation
 //
 // # Instance Properties
 //
-// - fragmentPreloadedLibraries
-// - vertexPreloadedLibraries
+//   - fragmentPreloadedLibraries
+//   - vertexPreloadedLibraries
 //
 // Introduced in macOS 10.11.
 //

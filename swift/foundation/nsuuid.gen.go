@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSUUIDType provides static members and constructors for Swift Foundation.NSUUID.
+// NSUUIDType exposes static Swift Foundation.NSUUID members on a specific [Library].
 type NSUUIDType struct {
 	lib *Library
 }
@@ -53,24 +53,24 @@ func (t NSUUIDType) AdoptSwiftValue(owned *swiftgo.Value) (*NSUUID, error) {
 //
 // # Creating UUIDs
 //
-// - init()
-// - init(uuidString:)
-// - init(uuidBytes:)
+//   - init()
+//   - init(uuidString:)
+//   - init(uuidBytes:)
 //
 // # Get UUID Values
 //
-// - getBytes(_:)
-// - uuidString
+//   - getBytes(_:)
+//   - uuidString
 //
 // # Initializers
 //
-// - init(UUIDBytes:)
-// - init(UUIDString:)
-// - init(coder:)
+//   - init(UUIDBytes:)
+//   - init(UUIDString:)
+//   - init(coder:)
 //
 // # Instance Methods
 //
-// - compare(_:)
+//   - compare(_:)
 //
 // Introduced in macOS 10.8.
 //

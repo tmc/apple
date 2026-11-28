@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DateIntervalFormatStyleSymbolMonthType provides static members and constructors for Swift Foundation.Date.IntervalFormatStyle.Symbol.Month.
+// DateIntervalFormatStyleSymbolMonthType exposes static Swift Foundation.Date.IntervalFormatStyle.Symbol.Month members on a specific [Library].
 type DateIntervalFormatStyleSymbolMonthType struct {
 	lib *Library
 }
@@ -51,19 +51,19 @@ func (t DateIntervalFormatStyleSymbolMonthType) AdoptSwiftValue(owned *swiftgo.V
 //
 // # Modifying a Month
 //
-// - abbreviated
-// - defaultDigits
-// - narrow
-// - twoDigits
-// - wide
+//   - abbreviated
+//   - defaultDigits
+//   - narrow
+//   - twoDigits
+//   - wide
 //
 // # Comparing a Month
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Type Properties
 //
-// - omitted
+//   - omitted
 //
 // Introduced in macOS 12.0.
 //

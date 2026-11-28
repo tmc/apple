@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// CalendarType provides static members and constructors for Swift Foundation.Calendar.
+// CalendarType exposes static Swift Foundation.Calendar members on a specific [Library].
 type CalendarType struct {
 	lib *Library
 }
@@ -51,127 +51,127 @@ func (t CalendarType) AdoptSwiftValue(owned *swiftgo.Value) (*Calendar, error) {
 //
 // # Creating a Calendar
 //
-// - Calendar.Identifier
+//   - Calendar.Identifier
 //
 // # Getting the User’s Calendar
 //
-// - autoupdatingCurrent
-// - current
+//   - autoupdatingCurrent
+//   - current
 //
 // # Extracting Components
 //
-// - date(_:matchesComponents:)
-// - component(_:from:)
-// - dateComponents(_:from:)
-// - dateComponents(_:from:to:)
-// - dateComponents(_:from:to:)
-// - dateComponents(in:from:)
-// - Calendar.Component
+//   - date(_:matchesComponents:)
+//   - component(_:from:)
+//   - dateComponents(_:from:)
+//   - dateComponents(_:from:to:)
+//   - dateComponents(_:from:to:)
+//   - dateComponents(in:from:)
+//   - Calendar.Component
 //
 // # Getting Calendar Information
 //
-// - identifier
-// - locale
-// - firstWeekday
-// - minimumDaysInFirstWeek
-// - timeZone
-// - maximumRange(of:)
-// - minimumRange(of:)
-// - ordinality(of:in:for:)
-// - range(of:in:for:)
+//   - identifier
+//   - locale
+//   - firstWeekday
+//   - minimumDaysInFirstWeek
+//   - timeZone
+//   - maximumRange(of:)
+//   - minimumRange(of:)
+//   - ordinality(of:in:for:)
+//   - range(of:in:for:)
 //
 // # Scanning Dates
 //
-// - startOfDay(for:)
-// - enumerateDates(startingAfter:matching:matchingPolicy:repeatedTimePolicy:direction:using:)
-// - nextDate(after:matching:matchingPolicy:repeatedTimePolicy:direction:)
-// - Calendar.MatchingPolicy
-// - Calendar.RepeatedTimePolicy
+//   - startOfDay(for:)
+//   - enumerateDates(startingAfter:matching:matchingPolicy:repeatedTimePolicy:direction:using:)
+//   - nextDate(after:matching:matchingPolicy:repeatedTimePolicy:direction:)
+//   - Calendar.MatchingPolicy
+//   - Calendar.RepeatedTimePolicy
 //
 // # Calculating Dates from Components
 //
-// - date(from:)
-// - date(byAdding:to:wrappingComponents:)
-// - date(byAdding:value:to:wrappingComponents:)
-// - date(bySetting:value:of:)
-// - date(bySettingHour:minute:second:of:matchingPolicy:repeatedTimePolicy:direction:)
+//   - date(from:)
+//   - date(byAdding:to:wrappingComponents:)
+//   - date(byAdding:value:to:wrappingComponents:)
+//   - date(bySetting:value:of:)
+//   - date(bySettingHour:minute:second:of:matchingPolicy:repeatedTimePolicy:direction:)
 //
 // # Calculating Intervals
 //
-// - dateInterval(of:for:)
-// - dateInterval(of:start:interval:for:)
-// - dateIntervalOfWeekend(containing:)
-// - dateIntervalOfWeekend(containing:start:interval:)
-// - nextWeekend(startingAfter:direction:)
-// - nextWeekend(startingAfter:start:interval:direction:)
-// - Calendar.SearchDirection
+//   - dateInterval(of:for:)
+//   - dateInterval(of:start:interval:for:)
+//   - dateIntervalOfWeekend(containing:)
+//   - dateIntervalOfWeekend(containing:start:interval:)
+//   - nextWeekend(startingAfter:direction:)
+//   - nextWeekend(startingAfter:start:interval:direction:)
+//   - Calendar.SearchDirection
 //
 // # Comparing Dates
 //
-// - compare(_:to:toGranularity:)
-// - isDate(_:equalTo:toGranularity:)
-// - isDate(_:inSameDayAs:)
-// - isDateInToday(_:)
-// - isDateInTomorrow(_:)
-// - isDateInYesterday(_:)
-// - isDateInWeekend(_:)
+//   - compare(_:to:toGranularity:)
+//   - isDate(_:equalTo:toGranularity:)
+//   - isDate(_:inSameDayAs:)
+//   - isDateInToday(_:)
+//   - isDateInTomorrow(_:)
+//   - isDateInYesterday(_:)
+//   - isDateInWeekend(_:)
 //
 // # Getting AM and PM symbols
 //
-// - amSymbol
-// - pmSymbol
+//   - amSymbol
+//   - pmSymbol
 //
 // # Getting Weekday Symbols
 //
-// - weekdaySymbols
-// - shortWeekdaySymbols
-// - veryShortWeekdaySymbols
-// - standaloneWeekdaySymbols
-// - shortStandaloneWeekdaySymbols
-// - veryShortStandaloneWeekdaySymbols
+//   - weekdaySymbols
+//   - shortWeekdaySymbols
+//   - veryShortWeekdaySymbols
+//   - standaloneWeekdaySymbols
+//   - shortStandaloneWeekdaySymbols
+//   - veryShortStandaloneWeekdaySymbols
 //
 // # Getting Month Symbols
 //
-// - monthSymbols
-// - shortMonthSymbols
-// - veryShortMonthSymbols
-// - standaloneMonthSymbols
-// - shortStandaloneMonthSymbols
-// - veryShortStandaloneMonthSymbols
+//   - monthSymbols
+//   - shortMonthSymbols
+//   - veryShortMonthSymbols
+//   - standaloneMonthSymbols
+//   - shortStandaloneMonthSymbols
+//   - veryShortStandaloneMonthSymbols
 //
 // # Getting Quarter Symbols
 //
-// - quarterSymbols
-// - shortQuarterSymbols
-// - standaloneQuarterSymbols
-// - shortStandaloneQuarterSymbols
+//   - quarterSymbols
+//   - shortQuarterSymbols
+//   - standaloneQuarterSymbols
+//   - shortStandaloneQuarterSymbols
 //
 // # Getting Era Symbols
 //
-// - eraSymbols
-// - longEraSymbols
+//   - eraSymbols
+//   - longEraSymbols
 //
 // # Working with notification messages
 //
-// - Calendar.CalendarDayChangedMessage
+//   - Calendar.CalendarDayChangedMessage
 //
 // # Using Reference Types
 //
-// - NSCalendar
+//   - NSCalendar
 //
 // # Structures
 //
-// - Calendar.RecurrenceRule
+//   - Calendar.RecurrenceRule
 //
 // # Initializers
 //
-// - init(identifier:)
+//   - init(identifier:)
 //
 // # Instance Methods
 //
-// - dates(byAdding:startingAt:in:wrappingComponents:)
-// - dates(byAdding:value:startingAt:in:wrappingComponents:)
-// - dates(byMatching:startingAt:in:matchingPolicy:repeatedTimePolicy:direction:)
+//   - dates(byAdding:startingAt:in:wrappingComponents:)
+//   - dates(byAdding:value:startingAt:in:wrappingComponents:)
+//   - dates(byMatching:startingAt:in:matchingPolicy:repeatedTimePolicy:direction:)
 //
 // Introduced in macOS 10.10.
 //
@@ -305,7 +305,7 @@ var planCalendarTypeNewIdentifier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — The kind of calendar to use.
+//   - identifier: The kind of calendar to use.
 //
 // Introduced in macOS 10.10.
 //
@@ -328,7 +328,7 @@ func (t CalendarType) NewIdentifier(identifier *CalendarIdentifier) *Calendar {
 //
 // # Swift parameters
 //
-// - identifier — The kind of calendar to use.
+//   - identifier: The kind of calendar to use.
 //
 // Introduced in macOS 10.10.
 //
@@ -405,7 +405,6 @@ func (v *Calendar) SetLocale(newValue *Locale) {
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(optarg0.Pointer())),
 	}
-	called = true
 	called = true
 	_, err = bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
@@ -591,8 +590,8 @@ var planCalendarDateInterval = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A calendar component.
-// - date — The specified date.
+//   - component: A calendar component.
+//   - date: The specified date.
 //
 // # Return value
 //
@@ -657,9 +656,9 @@ var planCalendarOrdinality = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - smaller — The smaller calendar component.
-// - larger — The larger calendar component.
-// - date — The absolute time for which the calculation is performed.
+//   - smaller: The smaller calendar component.
+//   - larger: The larger calendar component.
+//   - date: The absolute time for which the calculation is performed.
 //
 // # Return value
 //
@@ -719,9 +718,9 @@ var planCalendarDateByAddingTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - components — A set of values to add to the date.
-// - date — The starting date.
-// - wrappingComponents — If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
+//   - components: A set of values to add to the date.
+//   - date: The starting date.
+//   - wrappingComponents: If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
 //
 // # Return value
 //
@@ -770,22 +769,15 @@ func (v *Calendar) DateByAddingTo(components *DateComponents, date *Date, wrappi
 	return &Date{lib: v.lib, val: retVal}
 }
 
-// Calendar.date(byAdding:to:wrappingComponents:) with defaults
-var planCalendarDateDefaultByAddingTo = swiftcall.Plan{
-	Symbol: "$s10Foundation8CalendarV4date8byAdding2to18wrappingComponentsAA4DateVSgAA0iH0V_AISbtF", Self: swiftcall.SelfPointer, IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 2, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DateDefaultByAddingTo calls Swift method Calendar.date(byAdding:to:wrappingComponents:) with defaults.
 //
 // Returns a new Date representing the date calculated by adding components to a given date.
 //
 // # Swift parameters
 //
-// - components — A set of values to add to the date.
-// - date — The starting date.
-// - wrappingComponents — If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
+//   - components: A set of values to add to the date.
+//   - date: The starting date.
+//   - wrappingComponents: If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
 //
 // # Return value
 //
@@ -799,7 +791,7 @@ func (v *Calendar) DateDefaultByAddingTo(components *DateComponents, date *Date)
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planCalendarDateDefaultByAddingTo)
+	bp, err := v.lib.bind(planCalendarDateByAddingTo)
 	if err != nil {
 		return nil
 	}
@@ -848,10 +840,10 @@ var planCalendarDateByAddingValue = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — A single component to add.
-// - value — The value of the specified component to add.
-// - date — The starting date.
-// - wrappingComponents — If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
+//   - component: A single component to add.
+//   - value: The value of the specified component to add.
+//   - date: The starting date.
+//   - wrappingComponents: If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
 //
 // # Return value
 //
@@ -901,23 +893,16 @@ func (v *Calendar) DateByAddingValue(component *CalendarComponent, value int, da
 	return &Date{lib: v.lib, val: retVal}
 }
 
-// Calendar.date(byAdding:value:to:wrappingComponents:) with defaults
-var planCalendarDateDefaultByAddingValue = swiftcall.Plan{
-	Symbol: "$s10Foundation8CalendarV4date8byAdding5value2to18wrappingComponentsAA4DateVSgAC9ComponentO_SiAJSbtF", Self: swiftcall.SelfPointer, IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 3, Stack: -1}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // DateDefaultByAddingValue calls Swift method Calendar.date(byAdding:value:to:wrappingComponents:) with defaults.
 //
 // Returns a new Date representing the date calculated by adding an amount of a specific component to a given date.
 //
 // # Swift parameters
 //
-// - component — A single component to add.
-// - value — The value of the specified component to add.
-// - date — The starting date.
-// - wrappingComponents — If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
+//   - component: A single component to add.
+//   - value: The value of the specified component to add.
+//   - date: The starting date.
+//   - wrappingComponents: If true, the component should be incremented and wrap around to zero/one on overflow, and should not cause higher components to be incremented. The default value is false.
 //
 // # Return value
 //
@@ -931,7 +916,7 @@ func (v *Calendar) DateDefaultByAddingValue(component *CalendarComponent, value 
 	if v == nil || v.val == nil {
 		return nil
 	}
-	bp, err := v.lib.bind(planCalendarDateDefaultByAddingValue)
+	bp, err := v.lib.bind(planCalendarDateByAddingValue)
 	if err != nil {
 		return nil
 	}
@@ -981,7 +966,7 @@ var planCalendarDateFrom = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - components — Used as input to the search algorithm for finding a corresponding date.
+//   - components: Used as input to the search algorithm for finding a corresponding date.
 //
 // # Return value
 //
@@ -1040,8 +1025,8 @@ var planCalendarDateComponents = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - timeZone — The TimeZone to use.
-// - date — The Date to use.
+//   - timeZone: The TimeZone to use.
+//   - date: The Date to use.
 //
 // # Return value
 //
@@ -1073,8 +1058,8 @@ var planCalendarComponent = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - component — The component to calculate.
-// - date — The date to use.
+//   - component: The component to calculate.
+//   - date: The date to use.
 //
 // # Return value
 //
@@ -1109,7 +1094,7 @@ var planCalendarStartOfDay = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date to search.
+//   - date: The date to search.
 //
 // # Return value
 //
@@ -1141,9 +1126,9 @@ var planCalendarCompare = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date1 — A date to compare.
-// - date2 — A date to compare.
-// - component — A granularity to compare. For example, pass .hour to check if two dates are in the same hour.
+//   - date1: A date to compare.
+//   - date2: A date to compare.
+//   - component: A granularity to compare. For example, pass .hour to check if two dates are in the same hour.
 //
 // # Return value
 //
@@ -1175,9 +1160,9 @@ var planCalendarIsDateEqualTo = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date1 — A date to compare.
-// - date2 — A date to compare.
-// - component — A granularity to compare. For example, pass .hour to check if two dates are in the same hour.
+//   - date1: A date to compare.
+//   - date2: A date to compare.
+//   - component: A granularity to compare. For example, pass .hour to check if two dates are in the same hour.
 //
 // # Return value
 //
@@ -1210,8 +1195,8 @@ var planCalendarIsDateInSameDayAs = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date1 — A date to check for containment.
-// - date2 — A date to check for containment.
+//   - date1: A date to check for containment.
+//   - date2: A date to check for containment.
 //
 // # Return value
 //
@@ -1244,7 +1229,7 @@ var planCalendarIsDateInToday = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The specified date.
+//   - date: The specified date.
 //
 // # Return value
 //
@@ -1277,7 +1262,7 @@ var planCalendarIsDateInYesterday = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The specified date.
+//   - date: The specified date.
 //
 // # Return value
 //
@@ -1310,7 +1295,7 @@ var planCalendarIsDateInTomorrow = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The specified date.
+//   - date: The specified date.
 //
 // # Return value
 //
@@ -1343,7 +1328,7 @@ var planCalendarIsDateInWeekend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The specified date.
+//   - date: The specified date.
 //
 // # Return value
 //
@@ -1376,7 +1361,7 @@ var planCalendarDateIntervalOfWeekend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date contained in the weekend.
+//   - date: The date contained in the weekend.
 //
 // # Return value
 //
@@ -1435,8 +1420,8 @@ var planCalendarNextWeekend = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The date at which to begin the search.
-// - direction — Which direction in time to search. The default value is .forward.
+//   - date: The date at which to begin the search.
+//   - direction: Which direction in time to search. The default value is .forward.
 //
 // # Return value
 //
@@ -1511,11 +1496,11 @@ var planCalendarNextDate = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - date — The starting date.
-// - components — The components to search for.
-// - matchingPolicy — Specifies the technique the search algorithm uses to find results. Default value is .nextTime.
-// - repeatedTimePolicy — Specifies the behavior when multiple matches are found. Default value is .first.
-// - direction — Specifies the direction in time to search. Default is .forward.
+//   - date: The starting date.
+//   - components: The components to search for.
+//   - matchingPolicy: Specifies the technique the search algorithm uses to find results. Default value is .nextTime.
+//   - repeatedTimePolicy: Specifies the behavior when multiple matches are found. Default value is .first.
+//   - direction: Specifies the direction in time to search. Default is .forward.
 //
 // # Return value
 //
@@ -1688,13 +1673,13 @@ var planCalendarDateBySettingHour = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - hour — A specified hour.
-// - minute — A specified minute.
-// - second — A specified second.
-// - date — The date to start calculation with.
-// - matchingPolicy — Specifies the technique the search algorithm uses to find results. Default value is .nextTime.
-// - repeatedTimePolicy — Specifies the behavior when multiple matches are found. Default value is .first.
-// - direction — Specifies the direction in time to search. Default is .forward.
+//   - hour: A specified hour.
+//   - minute: A specified minute.
+//   - second: A specified second.
+//   - date: The date to start calculation with.
+//   - matchingPolicy: Specifies the technique the search algorithm uses to find results. Default value is .nextTime.
+//   - repeatedTimePolicy: Specifies the behavior when multiple matches are found. Default value is .first.
+//   - direction: Specifies the direction in time to search. Default is .forward.
 //
 // # Return value
 //
@@ -1921,6 +1906,8 @@ func (t CalendarType) Equal(lhs *Calendar, rhs *Calendar) (bool, error) {
 }
 
 // CalendarEqual calls Swift Calendar.==(lhs:rhs:).
+//
+// Prefer [Calendar.Equal] when comparing an existing value.
 func CalendarEqual(lhs *Calendar, rhs *Calendar) (bool, error) {
 	return Default().Calendar().Equal(lhs, rhs)
 }

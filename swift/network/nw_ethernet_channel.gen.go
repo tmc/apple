@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWEthernetChannelType provides static members and constructors for Swift Network.NWEthernetChannel.
+// NWEthernetChannelType exposes static Swift Network.NWEthernetChannel members on a specific [Library].
 type NWEthernetChannelType struct {
 	lib *Library
 }
@@ -52,35 +52,35 @@ func (t NWEthernetChannelType) AdoptSwiftValue(owned *swiftgo.Value) (*NWEtherne
 //
 // # Managing Ethernet Channels
 //
-// - init(on:etherType:)
-// - start(queue:)
-// - cancel()
+//   - init(on:etherType:)
+//   - start(queue:)
+//   - cancel()
 //
 // # Handling State Updates
 //
-// - state
-// - NWEthernetChannel.State
-// - stateUpdateHandler
+//   - state
+//   - NWEthernetChannel.State
+//   - stateUpdateHandler
 //
 // # Sending and Receiving Ethernet Frames
 //
-// - send(content:to:vlanTag:completion:)
-// - receiveHandler
-// - NWEthernetChannel.EthernetAddress
+//   - send(content:to:vlanTag:completion:)
+//   - receiveHandler
+//   - NWEthernetChannel.EthernetAddress
 //
 // # Inspecting Ethernet Channels
 //
-// - etherType
-// - interface
-// - queue
+//   - etherType
+//   - interface
+//   - queue
 //
 // # Initializers
 //
-// - init(on:etherType:parameters:)
+//   - init(on:etherType:parameters:)
 //
 // # Instance Properties
 //
-// - maximumPayloadSize
+//   - maximumPayloadSize
 //
 // Introduced in macOS 10.15.
 //
@@ -265,8 +265,8 @@ var planNWEthernetChannelTypeNewOnEtherType = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - interface — The interface on which to send and receive Ethernet frames.
-// - etherType — The custom Ethernet frame type to register for this channel, in host-byte order.
+//   - interface: The interface on which to send and receive Ethernet frames.
+//   - etherType: The custom Ethernet frame type to register for this channel, in host-byte order.
 //
 // Introduced in macOS 10.15.
 //
@@ -307,7 +307,6 @@ func (t NWEthernetChannelType) swiftgenCallNewOnEtherType(interfaceArg *NWInterf
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -333,8 +332,8 @@ func (t NWEthernetChannelType) swiftgenCallNewOnEtherType(interfaceArg *NWInterf
 //
 // # Swift parameters
 //
-// - interface — The interface on which to send and receive Ethernet frames.
-// - etherType — The custom Ethernet frame type to register for this channel, in host-byte order.
+//   - interface: The interface on which to send and receive Ethernet frames.
+//   - etherType: The custom Ethernet frame type to register for this channel, in host-byte order.
 //
 // Introduced in macOS 10.15.
 //
@@ -402,7 +401,6 @@ func (t NWEthernetChannelType) swiftgenCallNewOnEtherTypeParameters(interfaceArg
 	if err != nil {
 		return nil, err
 	}
-	called = true
 	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// ByteCountFormatStyleUnitsType provides static members and constructors for Swift Foundation.ByteCountFormatStyle.Units.
+// ByteCountFormatStyleUnitsType exposes static Swift Foundation.ByteCountFormatStyle.Units members on a specific [Library].
 type ByteCountFormatStyleUnitsType struct {
 	lib *Library
 }
@@ -44,17 +44,17 @@ func (t ByteCountFormatStyleUnitsType) AdoptSwiftValue(owned *swiftgo.Value) (*B
 //
 // # Units
 //
-// - default
-// - all
-// - bytes
-// - kb
-// - mb
-// - gb
-// - tb
-// - pb
-// - eb
-// - zb
-// - ybOrHigher
+//   - default
+//   - all
+//   - bytes
+//   - kb
+//   - mb
+//   - gb
+//   - tb
+//   - pb
+//   - eb
+//   - zb
+//   - ybOrHigher
 //
 // Introduced in macOS 12.0.
 //

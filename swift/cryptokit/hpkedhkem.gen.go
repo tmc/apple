@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HPKEDHKEMType provides static members and constructors for Swift CryptoKit.HPKE.DHKEM.
+// HPKEDHKEMType exposes static Swift CryptoKit.HPKE.DHKEM members on a specific [Library].
 type HPKEDHKEMType struct {
 	lib *Library
 }

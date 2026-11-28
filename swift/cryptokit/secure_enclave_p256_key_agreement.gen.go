@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveP256KeyAgreementType provides static members and constructors for Swift CryptoKit.SecureEnclave.P256.KeyAgreement.
+// SecureEnclaveP256KeyAgreementType exposes static Swift CryptoKit.SecureEnclave.P256.KeyAgreement members on a specific [Library].
 type SecureEnclaveP256KeyAgreementType struct {
 	lib *Library
 }

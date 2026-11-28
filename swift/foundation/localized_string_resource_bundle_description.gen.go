@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// LocalizedStringResourceBundleDescriptionType provides static members and constructors for Swift Foundation.LocalizedStringResource.BundleDescription.
+// LocalizedStringResourceBundleDescriptionType exposes static Swift Foundation.LocalizedStringResource.BundleDescription members on a specific [Library].
 type LocalizedStringResourceBundleDescriptionType struct {
 	lib *Library
 }
@@ -46,9 +46,9 @@ func (t LocalizedStringResourceBundleDescriptionType) AdoptSwiftValue(owned *swi
 //
 // # Bundle descriptions
 //
-// - LocalizedStringResource.BundleDescription.main
-// - LocalizedStringResource.BundleDescription.atURL(_:)
-// - LocalizedStringResource.BundleDescription.forClass(_:)
+//   - LocalizedStringResource.BundleDescription.main
+//   - LocalizedStringResource.BundleDescription.atURL(_:)
+//   - LocalizedStringResource.BundleDescription.forClass(_:)
 //
 // Introduced in macOS 13.0.
 //
@@ -213,7 +213,7 @@ func (l *Library) tagLocalizedStringResourceBundleDescriptionAtURL() (uint32, er
 //
 // # Swift parameters
 //
-// - atURL — The file URL that contains the bundle.
+//   - atURL: The file URL that contains the bundle.
 //
 // Introduced in macOS 13.0.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// AttributedStringAttributeMergePolicyType provides static members and constructors for Swift Foundation.AttributedString.AttributeMergePolicy.
+// AttributedStringAttributeMergePolicyType exposes static Swift Foundation.AttributedString.AttributeMergePolicy members on a specific [Library].
 type AttributedStringAttributeMergePolicyType struct {
 	lib *Library
 }
@@ -32,8 +32,8 @@ func (l *Library) AttributedStringAttributeMergePolicy() AttributedStringAttribu
 //
 // # Merge Policies
 //
-// - AttributedString.AttributeMergePolicy.keepCurrent
-// - AttributedString.AttributeMergePolicy.keepNew
+//   - AttributedString.AttributeMergePolicy.keepCurrent
+//   - AttributedString.AttributeMergePolicy.keepNew
 //
 // Introduced in macOS 12.0.
 //
@@ -85,7 +85,7 @@ func (l *Library) enumTagAttributedStringAttributeMergePolicy(e AttributedString
 	}
 }
 
-// ByteCountFormatStyleStyleType provides static members and constructors for Swift Foundation.ByteCountFormatStyle.Style.
+// ByteCountFormatStyleStyleType exposes static Swift Foundation.ByteCountFormatStyle.Style members on a specific [Library].
 type ByteCountFormatStyleStyleType struct {
 	lib *Library
 }
@@ -101,10 +101,10 @@ func (l *Library) ByteCountFormatStyleStyle() ByteCountFormatStyleStyleType {
 //
 // # Byte count styles
 //
-// - ByteCountFormatStyle.Style.binary
-// - ByteCountFormatStyle.Style.decimal
-// - ByteCountFormatStyle.Style.file
-// - ByteCountFormatStyle.Style.memory
+//   - ByteCountFormatStyle.Style.binary
+//   - ByteCountFormatStyle.Style.decimal
+//   - ByteCountFormatStyle.Style.file
+//   - ByteCountFormatStyle.Style.memory
 //
 // Introduced in macOS 12.0.
 //
@@ -180,7 +180,7 @@ func (l *Library) enumTagByteCountFormatStyleStyle(e ByteCountFormatStyleStyle) 
 	}
 }
 
-// CalendarMatchingPolicyType provides static members and constructors for Swift Foundation.Calendar.MatchingPolicy.
+// CalendarMatchingPolicyType exposes static Swift Foundation.Calendar.MatchingPolicy members on a specific [Library].
 type CalendarMatchingPolicyType struct {
 	lib *Library
 }
@@ -196,10 +196,10 @@ func (l *Library) CalendarMatchingPolicy() CalendarMatchingPolicyType {
 //
 // # Enumeration Cases
 //
-// - Calendar.MatchingPolicy.nextTime
-// - Calendar.MatchingPolicy.nextTimePreservingSmallerComponents
-// - Calendar.MatchingPolicy.previousTimePreservingSmallerComponents
-// - Calendar.MatchingPolicy.strict
+//   - Calendar.MatchingPolicy.nextTime
+//   - Calendar.MatchingPolicy.nextTimePreservingSmallerComponents
+//   - Calendar.MatchingPolicy.previousTimePreservingSmallerComponents
+//   - Calendar.MatchingPolicy.strict
 //
 // Introduced in macOS 10.10.
 //
@@ -283,7 +283,7 @@ func (l *Library) enumTagCalendarMatchingPolicy(e CalendarMatchingPolicy) (uint3
 	}
 }
 
-// CalendarRepeatedTimePolicyType provides static members and constructors for Swift Foundation.Calendar.RepeatedTimePolicy.
+// CalendarRepeatedTimePolicyType exposes static Swift Foundation.Calendar.RepeatedTimePolicy members on a specific [Library].
 type CalendarRepeatedTimePolicyType struct {
 	lib *Library
 }
@@ -299,8 +299,8 @@ func (l *Library) CalendarRepeatedTimePolicy() CalendarRepeatedTimePolicyType {
 //
 // # Enumeration Cases
 //
-// - Calendar.RepeatedTimePolicy.first
-// - Calendar.RepeatedTimePolicy.last
+//   - Calendar.RepeatedTimePolicy.first
+//   - Calendar.RepeatedTimePolicy.last
 //
 // Introduced in macOS 10.10.
 //
@@ -352,7 +352,7 @@ func (l *Library) enumTagCalendarRepeatedTimePolicy(e CalendarRepeatedTimePolicy
 	}
 }
 
-// CalendarSearchDirectionType provides static members and constructors for Swift Foundation.Calendar.SearchDirection.
+// CalendarSearchDirectionType exposes static Swift Foundation.Calendar.SearchDirection members on a specific [Library].
 type CalendarSearchDirectionType struct {
 	lib *Library
 }
@@ -368,8 +368,8 @@ func (l *Library) CalendarSearchDirection() CalendarSearchDirectionType {
 //
 // # Enumeration Cases
 //
-// - Calendar.SearchDirection.backward
-// - Calendar.SearchDirection.forward
+//   - Calendar.SearchDirection.backward
+//   - Calendar.SearchDirection.forward
 //
 // Introduced in macOS 10.10.
 //
@@ -421,7 +421,7 @@ func (l *Library) enumTagCalendarSearchDirection(e CalendarSearchDirection) (uin
 	}
 }
 
-// DateFormatStyleSymbolDayPeriodWidthType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.DayPeriod.Width.
+// DateFormatStyleSymbolDayPeriodWidthType exposes static Swift Foundation.Date.FormatStyle.Symbol.DayPeriod.Width members on a specific [Library].
 type DateFormatStyleSymbolDayPeriodWidthType struct {
 	lib *Library
 }
@@ -439,13 +439,13 @@ func (l *Library) DateFormatStyleSymbolDayPeriodWidth() DateFormatStyleSymbolDay
 //
 // # Modifying a Day Period Width
 //
-// - Date.FormatStyle.Symbol.DayPeriod.Width.abbreviated
-// - Date.FormatStyle.Symbol.DayPeriod.Width.narrow
-// - Date.FormatStyle.Symbol.DayPeriod.Width.wide
+//   - Date.FormatStyle.Symbol.DayPeriod.Width.abbreviated
+//   - Date.FormatStyle.Symbol.DayPeriod.Width.narrow
+//   - Date.FormatStyle.Symbol.DayPeriod.Width.wide
 //
 // # Comparing Day Period Widths
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -509,7 +509,7 @@ func (l *Library) enumTagDateFormatStyleSymbolDayPeriodWidth(e DateFormatStyleSy
 	}
 }
 
-// DateFormatStyleSymbolTimeZoneWidthType provides static members and constructors for Swift Foundation.Date.FormatStyle.Symbol.TimeZone.Width.
+// DateFormatStyleSymbolTimeZoneWidthType exposes static Swift Foundation.Date.FormatStyle.Symbol.TimeZone.Width members on a specific [Library].
 type DateFormatStyleSymbolTimeZoneWidthType struct {
 	lib *Library
 }
@@ -527,12 +527,12 @@ func (l *Library) DateFormatStyleSymbolTimeZoneWidth() DateFormatStyleSymbolTime
 //
 // # Modifying Time Zones
 //
-// - Date.FormatStyle.Symbol.TimeZone.Width.short
-// - Date.FormatStyle.Symbol.TimeZone.Width.long
+//   - Date.FormatStyle.Symbol.TimeZone.Width.short
+//   - Date.FormatStyle.Symbol.TimeZone.Width.long
 //
 // # Comparing Time Zones
 //
-// - ==(_:_:)
+//   - ==(_:_:)
 //
 // Introduced in macOS 12.0.
 //
@@ -584,7 +584,7 @@ func (l *Library) enumTagDateFormatStyleSymbolTimeZoneWidth(e DateFormatStyleSym
 	}
 }
 
-// JSONDecoderDataDecodingStrategyType provides static members and constructors for Swift Foundation.JSONDecoder.DataDecodingStrategy.
+// JSONDecoderDataDecodingStrategyType exposes static Swift Foundation.JSONDecoder.DataDecodingStrategy members on a specific [Library].
 type JSONDecoderDataDecodingStrategyType struct {
 	lib *Library
 }
@@ -600,15 +600,15 @@ func (l *Library) JSONDecoderDataDecodingStrategy() JSONDecoderDataDecodingStrat
 //
 // # Base64 Decoding
 //
-// - JSONDecoder.DataDecodingStrategy.base64
+//   - JSONDecoder.DataDecodingStrategy.base64
 //
 // # Custom Decoding
 //
-// - JSONDecoder.DataDecodingStrategy.custom(_:)
+//   - JSONDecoder.DataDecodingStrategy.custom(_:)
 //
 // # Data Decoding
 //
-// - JSONDecoder.DataDecodingStrategy.deferredToData
+//   - JSONDecoder.DataDecodingStrategy.deferredToData
 //
 // Introduced in macOS 10.10.
 //
@@ -660,7 +660,7 @@ func (l *Library) enumTagJSONDecoderDataDecodingStrategy(e JSONDecoderDataDecodi
 	}
 }
 
-// JSONDecoderKeyDecodingStrategyType provides static members and constructors for Swift Foundation.JSONDecoder.KeyDecodingStrategy.
+// JSONDecoderKeyDecodingStrategyType exposes static Swift Foundation.JSONDecoder.KeyDecodingStrategy members on a specific [Library].
 type JSONDecoderKeyDecodingStrategyType struct {
 	lib *Library
 }
@@ -678,12 +678,12 @@ func (l *Library) JSONDecoderKeyDecodingStrategy() JSONDecoderKeyDecodingStrateg
 //
 // # Built-in Decoding
 //
-// - JSONDecoder.KeyDecodingStrategy.convertFromSnakeCase
-// - JSONDecoder.KeyDecodingStrategy.useDefaultKeys
+//   - JSONDecoder.KeyDecodingStrategy.convertFromSnakeCase
+//   - JSONDecoder.KeyDecodingStrategy.useDefaultKeys
 //
 // # Custom Decoding
 //
-// - JSONDecoder.KeyDecodingStrategy.custom(_:)
+//   - JSONDecoder.KeyDecodingStrategy.custom(_:)
 //
 // Introduced in macOS 10.10.
 //
@@ -711,11 +711,11 @@ const (
 	//
 	// This strategy follows these steps to convert JSON keys to camel-case:
 	//
-	// - Capitalize each word that follows an underscore.
+	//   - Capitalize each word that follows an underscore.
 	//
-	// - Remove all underscores that aren’t at the very start or end of the string.
+	//   - Remove all underscores that aren’t at the very start or end of the string.
 	//
-	// - Combine the words into a single string.
+	//   - Combine the words into a single string.
 	//
 	// The following examples show the result of applying this strategy:
 	//
@@ -755,7 +755,7 @@ func (l *Library) enumTagJSONDecoderKeyDecodingStrategy(e JSONDecoderKeyDecoding
 	}
 }
 
-// JSONEncoderDataEncodingStrategyType provides static members and constructors for Swift Foundation.JSONEncoder.DataEncodingStrategy.
+// JSONEncoderDataEncodingStrategyType exposes static Swift Foundation.JSONEncoder.DataEncodingStrategy members on a specific [Library].
 type JSONEncoderDataEncodingStrategyType struct {
 	lib *Library
 }
@@ -771,15 +771,15 @@ func (l *Library) JSONEncoderDataEncodingStrategy() JSONEncoderDataEncodingStrat
 //
 // # Base64 Encoding
 //
-// - JSONEncoder.DataEncodingStrategy.base64
+//   - JSONEncoder.DataEncodingStrategy.base64
 //
 // # Custom Encoding
 //
-// - JSONEncoder.DataEncodingStrategy.custom(_:)
+//   - JSONEncoder.DataEncodingStrategy.custom(_:)
 //
 // # Data Encoding
 //
-// - JSONEncoder.DataEncodingStrategy.deferredToData
+//   - JSONEncoder.DataEncodingStrategy.deferredToData
 //
 // Introduced in macOS 10.10.
 //
@@ -831,7 +831,7 @@ func (l *Library) enumTagJSONEncoderDataEncodingStrategy(e JSONEncoderDataEncodi
 	}
 }
 
-// JSONEncoderKeyEncodingStrategyType provides static members and constructors for Swift Foundation.JSONEncoder.KeyEncodingStrategy.
+// JSONEncoderKeyEncodingStrategyType exposes static Swift Foundation.JSONEncoder.KeyEncodingStrategy members on a specific [Library].
 type JSONEncoderKeyEncodingStrategyType struct {
 	lib *Library
 }
@@ -849,12 +849,12 @@ func (l *Library) JSONEncoderKeyEncodingStrategy() JSONEncoderKeyEncodingStrateg
 //
 // # Built-in Encoding
 //
-// - JSONEncoder.KeyEncodingStrategy.convertToSnakeCase
-// - JSONEncoder.KeyEncodingStrategy.useDefaultKeys
+//   - JSONEncoder.KeyEncodingStrategy.convertToSnakeCase
+//   - JSONEncoder.KeyEncodingStrategy.useDefaultKeys
 //
 // # Custom Encoding
 //
-// - JSONEncoder.KeyEncodingStrategy.custom(_:)
+//   - JSONEncoder.KeyEncodingStrategy.custom(_:)
 //
 // Introduced in macOS 10.10.
 //
@@ -884,11 +884,11 @@ const (
 	//
 	// This strategy follows these steps to convert key names to snake-case:
 	//
-	// - Split the name into words, preserving leading or trailing underscores.
+	//   - Split the name into words, preserving leading or trailing underscores.
 	//
-	// - Insert an underscore between each word.
+	//   - Insert an underscore between each word.
 	//
-	// - Convert the resulting string to lowercase.
+	//   - Convert the resulting string to lowercase.
 	//
 	// The following examples show the result of applying this strategy:
 	//
@@ -926,7 +926,7 @@ func (l *Library) enumTagJSONEncoderKeyEncodingStrategy(e JSONEncoderKeyEncoding
 	}
 }
 
-// LocaleHourCycleType provides static members and constructors for Swift Foundation.Locale.HourCycle.
+// LocaleHourCycleType exposes static Swift Foundation.Locale.HourCycle members on a specific [Library].
 type LocaleHourCycleType struct {
 	lib *Library
 }
@@ -942,10 +942,10 @@ func (l *Library) LocaleHourCycle() LocaleHourCycleType {
 //
 // # Using defined hour cycles
 //
-// - Locale.HourCycle.zeroToEleven
-// - Locale.HourCycle.oneToTwelve
-// - Locale.HourCycle.zeroToTwentyThree
-// - Locale.HourCycle.oneToTwentyFour
+//   - Locale.HourCycle.zeroToEleven
+//   - Locale.HourCycle.oneToTwelve
+//   - Locale.HourCycle.zeroToTwentyThree
+//   - Locale.HourCycle.oneToTwentyFour
 //
 // Introduced in macOS 13.0.
 //
@@ -1021,7 +1021,7 @@ func (l *Library) enumTagLocaleHourCycle(e LocaleHourCycle) (uint32, error) {
 	}
 }
 
-// LocaleIdentifierTypeType provides static members and constructors for Swift Foundation.Locale.IdentifierType.
+// LocaleIdentifierTypeType exposes static Swift Foundation.Locale.IdentifierType members on a specific [Library].
 type LocaleIdentifierTypeType struct {
 	lib *Library
 }
@@ -1037,9 +1037,9 @@ func (l *Library) LocaleIdentifierType() LocaleIdentifierTypeType {
 //
 // # Standard Identifier Types
 //
-// - Locale.IdentifierType.icu
-// - Locale.IdentifierType.cldr
-// - Locale.IdentifierType.bcp47
+//   - Locale.IdentifierType.icu
+//   - Locale.IdentifierType.cldr
+//   - Locale.IdentifierType.bcp47
 //
 // Introduced in macOS 13.0.
 //
@@ -1109,7 +1109,7 @@ func (l *Library) enumTagLocaleIdentifierType(e LocaleIdentifierType) (uint32, e
 	}
 }
 
-// LocaleWeekdayType provides static members and constructors for Swift Foundation.Locale.Weekday.
+// LocaleWeekdayType exposes static Swift Foundation.Locale.Weekday members on a specific [Library].
 type LocaleWeekdayType struct {
 	lib *Library
 }
@@ -1125,13 +1125,13 @@ func (l *Library) LocaleWeekday() LocaleWeekdayType {
 //
 // # Using defined weekdays
 //
-// - Locale.Weekday.monday
-// - Locale.Weekday.tuesday
-// - Locale.Weekday.wednesday
-// - Locale.Weekday.thursday
-// - Locale.Weekday.friday
-// - Locale.Weekday.saturday
-// - Locale.Weekday.sunday
+//   - Locale.Weekday.monday
+//   - Locale.Weekday.tuesday
+//   - Locale.Weekday.wednesday
+//   - Locale.Weekday.thursday
+//   - Locale.Weekday.friday
+//   - Locale.Weekday.saturday
+//   - Locale.Weekday.sunday
 //
 // Introduced in macOS 13.0.
 //
@@ -1243,7 +1243,7 @@ func (l *Library) enumTagLocaleWeekday(e LocaleWeekday) (uint32, error) {
 	}
 }
 
-// MorphologyDefinitenessType provides static members and constructors for Swift Foundation.Morphology.Definiteness.
+// MorphologyDefinitenessType exposes static Swift Foundation.Morphology.Definiteness members on a specific [Library].
 type MorphologyDefinitenessType struct {
 	lib *Library
 }
@@ -1257,8 +1257,8 @@ func (l *Library) MorphologyDefiniteness() MorphologyDefinitenessType {
 //
 // # Enumeration Cases
 //
-// - Morphology.Definiteness.definite
-// - Morphology.Definiteness.indefinite
+//   - Morphology.Definiteness.definite
+//   - Morphology.Definiteness.indefinite
 //
 // Introduced in macOS 14.0.
 //
@@ -1306,7 +1306,7 @@ func (l *Library) enumTagMorphologyDefiniteness(e MorphologyDefiniteness) (uint3
 	}
 }
 
-// MorphologyDeterminationType provides static members and constructors for Swift Foundation.Morphology.Determination.
+// MorphologyDeterminationType exposes static Swift Foundation.Morphology.Determination members on a specific [Library].
 type MorphologyDeterminationType struct {
 	lib *Library
 }
@@ -1320,8 +1320,8 @@ func (l *Library) MorphologyDetermination() MorphologyDeterminationType {
 //
 // # Enumeration Cases
 //
-// - Morphology.Determination.dependent
-// - Morphology.Determination.independent
+//   - Morphology.Determination.dependent
+//   - Morphology.Determination.independent
 //
 // Introduced in macOS 14.0.
 //
@@ -1369,7 +1369,7 @@ func (l *Library) enumTagMorphologyDetermination(e MorphologyDetermination) (uin
 	}
 }
 
-// MorphologyGrammaticalCaseType provides static members and constructors for Swift Foundation.Morphology.GrammaticalCase.
+// MorphologyGrammaticalCaseType exposes static Swift Foundation.Morphology.GrammaticalCase members on a specific [Library].
 type MorphologyGrammaticalCaseType struct {
 	lib *Library
 }
@@ -1383,20 +1383,20 @@ func (l *Library) MorphologyGrammaticalCase() MorphologyGrammaticalCaseType {
 //
 // # Enumeration Cases
 //
-// - Morphology.GrammaticalCase.ablative
-// - Morphology.GrammaticalCase.accusative
-// - Morphology.GrammaticalCase.adessive
-// - Morphology.GrammaticalCase.allative
-// - Morphology.GrammaticalCase.dative
-// - Morphology.GrammaticalCase.elative
-// - Morphology.GrammaticalCase.essive
-// - Morphology.GrammaticalCase.genitive
-// - Morphology.GrammaticalCase.illative
-// - Morphology.GrammaticalCase.inessive
-// - Morphology.GrammaticalCase.locative
-// - Morphology.GrammaticalCase.nominative
-// - Morphology.GrammaticalCase.prepositional
-// - Morphology.GrammaticalCase.translative
+//   - Morphology.GrammaticalCase.ablative
+//   - Morphology.GrammaticalCase.accusative
+//   - Morphology.GrammaticalCase.adessive
+//   - Morphology.GrammaticalCase.allative
+//   - Morphology.GrammaticalCase.dative
+//   - Morphology.GrammaticalCase.elative
+//   - Morphology.GrammaticalCase.essive
+//   - Morphology.GrammaticalCase.genitive
+//   - Morphology.GrammaticalCase.illative
+//   - Morphology.GrammaticalCase.inessive
+//   - Morphology.GrammaticalCase.locative
+//   - Morphology.GrammaticalCase.nominative
+//   - Morphology.GrammaticalCase.prepositional
+//   - Morphology.GrammaticalCase.translative
 //
 // Introduced in macOS 14.0.
 //
@@ -1564,7 +1564,7 @@ func (l *Library) enumTagMorphologyGrammaticalCase(e MorphologyGrammaticalCase) 
 	}
 }
 
-// MorphologyGrammaticalGenderType provides static members and constructors for Swift Foundation.Morphology.GrammaticalGender.
+// MorphologyGrammaticalGenderType exposes static Swift Foundation.Morphology.GrammaticalGender members on a specific [Library].
 type MorphologyGrammaticalGenderType struct {
 	lib *Library
 }
@@ -1580,9 +1580,9 @@ func (l *Library) MorphologyGrammaticalGender() MorphologyGrammaticalGenderType 
 //
 // # Determining Grammatical Gender
 //
-// - Morphology.GrammaticalGender.feminine
-// - Morphology.GrammaticalGender.masculine
-// - Morphology.GrammaticalGender.neuter
+//   - Morphology.GrammaticalGender.feminine
+//   - Morphology.GrammaticalGender.masculine
+//   - Morphology.GrammaticalGender.neuter
 //
 // Introduced in macOS 12.0.
 //
@@ -1646,7 +1646,7 @@ func (l *Library) enumTagMorphologyGrammaticalGender(e MorphologyGrammaticalGend
 	}
 }
 
-// MorphologyGrammaticalNumberType provides static members and constructors for Swift Foundation.Morphology.GrammaticalNumber.
+// MorphologyGrammaticalNumberType exposes static Swift Foundation.Morphology.GrammaticalNumber members on a specific [Library].
 type MorphologyGrammaticalNumberType struct {
 	lib *Library
 }
@@ -1662,12 +1662,12 @@ func (l *Library) MorphologyGrammaticalNumber() MorphologyGrammaticalNumberType 
 //
 // # Determining Grammatical Number
 //
-// - Morphology.GrammaticalNumber.zero
-// - Morphology.GrammaticalNumber.singular
-// - Morphology.GrammaticalNumber.plural
-// - Morphology.GrammaticalNumber.pluralTwo
-// - Morphology.GrammaticalNumber.pluralFew
-// - Morphology.GrammaticalNumber.pluralMany
+//   - Morphology.GrammaticalNumber.zero
+//   - Morphology.GrammaticalNumber.singular
+//   - Morphology.GrammaticalNumber.plural
+//   - Morphology.GrammaticalNumber.pluralTwo
+//   - Morphology.GrammaticalNumber.pluralFew
+//   - Morphology.GrammaticalNumber.pluralMany
 //
 // Introduced in macOS 12.0.
 //
@@ -1767,7 +1767,7 @@ func (l *Library) enumTagMorphologyGrammaticalNumber(e MorphologyGrammaticalNumb
 	}
 }
 
-// MorphologyGrammaticalPersonType provides static members and constructors for Swift Foundation.Morphology.GrammaticalPerson.
+// MorphologyGrammaticalPersonType exposes static Swift Foundation.Morphology.GrammaticalPerson members on a specific [Library].
 type MorphologyGrammaticalPersonType struct {
 	lib *Library
 }
@@ -1781,9 +1781,9 @@ func (l *Library) MorphologyGrammaticalPerson() MorphologyGrammaticalPersonType 
 //
 // # Enumeration Cases
 //
-// - Morphology.GrammaticalPerson.first
-// - Morphology.GrammaticalPerson.second
-// - Morphology.GrammaticalPerson.third
+//   - Morphology.GrammaticalPerson.first
+//   - Morphology.GrammaticalPerson.second
+//   - Morphology.GrammaticalPerson.third
 //
 // Introduced in macOS 14.0.
 //
@@ -1841,7 +1841,7 @@ func (l *Library) enumTagMorphologyGrammaticalPerson(e MorphologyGrammaticalPers
 	}
 }
 
-// MorphologyPartOfSpeechType provides static members and constructors for Swift Foundation.Morphology.PartOfSpeech.
+// MorphologyPartOfSpeechType exposes static Swift Foundation.Morphology.PartOfSpeech members on a specific [Library].
 type MorphologyPartOfSpeechType struct {
 	lib *Library
 }
@@ -1857,20 +1857,20 @@ func (l *Library) MorphologyPartOfSpeech() MorphologyPartOfSpeechType {
 //
 // # Determining Part of Speech
 //
-// - Morphology.PartOfSpeech.determiner
-// - Morphology.PartOfSpeech.pronoun
-// - Morphology.PartOfSpeech.letter
-// - Morphology.PartOfSpeech.adverb
-// - Morphology.PartOfSpeech.particle
-// - Morphology.PartOfSpeech.adjective
-// - Morphology.PartOfSpeech.adposition
-// - Morphology.PartOfSpeech.verb
-// - Morphology.PartOfSpeech.noun
-// - Morphology.PartOfSpeech.conjunction
-// - Morphology.PartOfSpeech.numeral
-// - Morphology.PartOfSpeech.interjection
-// - Morphology.PartOfSpeech.preposition
-// - Morphology.PartOfSpeech.abbreviation
+//   - Morphology.PartOfSpeech.determiner
+//   - Morphology.PartOfSpeech.pronoun
+//   - Morphology.PartOfSpeech.letter
+//   - Morphology.PartOfSpeech.adverb
+//   - Morphology.PartOfSpeech.particle
+//   - Morphology.PartOfSpeech.adjective
+//   - Morphology.PartOfSpeech.adposition
+//   - Morphology.PartOfSpeech.verb
+//   - Morphology.PartOfSpeech.noun
+//   - Morphology.PartOfSpeech.conjunction
+//   - Morphology.PartOfSpeech.numeral
+//   - Morphology.PartOfSpeech.interjection
+//   - Morphology.PartOfSpeech.preposition
+//   - Morphology.PartOfSpeech.abbreviation
 //
 // Introduced in macOS 12.0.
 //
@@ -2066,7 +2066,7 @@ func (l *Library) enumTagMorphologyPartOfSpeech(e MorphologyPartOfSpeech) (uint3
 	}
 }
 
-// MorphologyPronounType2Type provides static members and constructors for Swift Foundation.Morphology.PronounType.
+// MorphologyPronounType2Type exposes static Swift Foundation.Morphology.PronounType members on a specific [Library].
 type MorphologyPronounType2Type struct {
 	lib *Library
 }
@@ -2080,9 +2080,9 @@ func (l *Library) MorphologyPronounType2() MorphologyPronounType2Type {
 //
 // # Enumeration Cases
 //
-// - Morphology.PronounType.personal
-// - Morphology.PronounType.possessive
-// - Morphology.PronounType.reflexive
+//   - Morphology.PronounType.personal
+//   - Morphology.PronounType.possessive
+//   - Morphology.PronounType.reflexive
 //
 // Introduced in macOS 14.0.
 //
@@ -2140,7 +2140,7 @@ func (l *Library) enumTagMorphologyPronounType2(e MorphologyPronounType2) (uint3
 	}
 }
 
-// PredicateExpressionsArithmeticOperatorType provides static members and constructors for Swift Foundation.PredicateExpressions.ArithmeticOperator.
+// PredicateExpressionsArithmeticOperatorType exposes static Swift Foundation.PredicateExpressions.ArithmeticOperator members on a specific [Library].
 type PredicateExpressionsArithmeticOperatorType struct {
 	lib *Library
 }
@@ -2154,9 +2154,9 @@ func (l *Library) PredicateExpressionsArithmeticOperator() PredicateExpressionsA
 //
 // # Enumeration Cases
 //
-// - PredicateExpressions.ArithmeticOperator.add
-// - PredicateExpressions.ArithmeticOperator.multiply
-// - PredicateExpressions.ArithmeticOperator.subtract
+//   - PredicateExpressions.ArithmeticOperator.add
+//   - PredicateExpressions.ArithmeticOperator.multiply
+//   - PredicateExpressions.ArithmeticOperator.subtract
 //
 // Introduced in macOS 14.0.
 //
@@ -2214,7 +2214,7 @@ func (l *Library) enumTagPredicateExpressionsArithmeticOperator(e PredicateExpre
 	}
 }
 
-// PredicateExpressionsComparisonOperatorType provides static members and constructors for Swift Foundation.PredicateExpressions.ComparisonOperator.
+// PredicateExpressionsComparisonOperatorType exposes static Swift Foundation.PredicateExpressions.ComparisonOperator members on a specific [Library].
 type PredicateExpressionsComparisonOperatorType struct {
 	lib *Library
 }
@@ -2228,10 +2228,10 @@ func (l *Library) PredicateExpressionsComparisonOperator() PredicateExpressionsC
 //
 // # Enumeration Cases
 //
-// - PredicateExpressions.ComparisonOperator.greaterThan
-// - PredicateExpressions.ComparisonOperator.greaterThanOrEqual
-// - PredicateExpressions.ComparisonOperator.lessThan
-// - PredicateExpressions.ComparisonOperator.lessThanOrEqual
+//   - PredicateExpressions.ComparisonOperator.greaterThan
+//   - PredicateExpressions.ComparisonOperator.greaterThanOrEqual
+//   - PredicateExpressions.ComparisonOperator.lessThan
+//   - PredicateExpressions.ComparisonOperator.lessThanOrEqual
 //
 // Introduced in macOS 14.0.
 //
@@ -2299,7 +2299,7 @@ func (l *Library) enumTagPredicateExpressionsComparisonOperator(e PredicateExpre
 	}
 }
 
-// PresentationIntentTableColumnAlignmentType provides static members and constructors for Swift Foundation.PresentationIntent.TableColumn.Alignment.
+// PresentationIntentTableColumnAlignmentType exposes static Swift Foundation.PresentationIntent.TableColumn.Alignment members on a specific [Library].
 type PresentationIntentTableColumnAlignmentType struct {
 	lib *Library
 }
@@ -2313,9 +2313,9 @@ func (l *Library) PresentationIntentTableColumnAlignment() PresentationIntentTab
 //
 // # Enumeration Cases
 //
-// - PresentationIntent.TableColumn.Alignment.center
-// - PresentationIntent.TableColumn.Alignment.left
-// - PresentationIntent.TableColumn.Alignment.right
+//   - PresentationIntent.TableColumn.Alignment.center
+//   - PresentationIntent.TableColumn.Alignment.left
+//   - PresentationIntent.TableColumn.Alignment.right
 //
 // Introduced in macOS 12.0.
 //
@@ -2373,7 +2373,7 @@ func (l *Library) enumTagPresentationIntentTableColumnAlignment(e PresentationIn
 	}
 }
 
-// ScannerNumberRepresentationType provides static members and constructors for Swift Foundation.Scanner.NumberRepresentation.
+// ScannerNumberRepresentationType exposes static Swift Foundation.Scanner.NumberRepresentation members on a specific [Library].
 type ScannerNumberRepresentationType struct {
 	lib *Library
 }
@@ -2387,8 +2387,8 @@ func (l *Library) ScannerNumberRepresentation() ScannerNumberRepresentationType 
 //
 // # Enumeration Cases
 //
-// - Scanner.NumberRepresentation.decimal
-// - Scanner.NumberRepresentation.hexadecimal
+//   - Scanner.NumberRepresentation.decimal
+//   - Scanner.NumberRepresentation.hexadecimal
 //
 // Introduced in macOS 10.15.
 //
@@ -2436,7 +2436,7 @@ func (l *Library) enumTagScannerNumberRepresentation(e ScannerNumberRepresentati
 	}
 }
 
-// SortOrderType provides static members and constructors for Swift Foundation.SortOrder.
+// SortOrderType exposes static Swift Foundation.SortOrder members on a specific [Library].
 type SortOrderType struct {
 	lib *Library
 }
@@ -2452,8 +2452,8 @@ func (l *Library) SortOrder() SortOrderType {
 //
 // # Using Sort Orders
 //
-// - SortOrder.forward
-// - SortOrder.reverse
+//   - SortOrder.forward
+//   - SortOrder.reverse
 //
 // Introduced in macOS 12.0.
 //
@@ -2509,7 +2509,7 @@ func (l *Library) enumTagSortOrder(e SortOrder) (uint32, error) {
 	}
 }
 
-// URLDirectoryHintType provides static members and constructors for Swift Foundation.URL.DirectoryHint.
+// URLDirectoryHintType exposes static Swift Foundation.URL.DirectoryHint members on a specific [Library].
 type URLDirectoryHintType struct {
 	lib *Library
 }
@@ -2525,10 +2525,10 @@ func (l *Library) URLDirectoryHint() URLDirectoryHintType {
 //
 // # Hints
 //
-// - URL.DirectoryHint.isDirectory
-// - URL.DirectoryHint.notDirectory
-// - URL.DirectoryHint.checkFileSystem
-// - URL.DirectoryHint.inferFromPath
+//   - URL.DirectoryHint.isDirectory
+//   - URL.DirectoryHint.notDirectory
+//   - URL.DirectoryHint.checkFileSystem
+//   - URL.DirectoryHint.inferFromPath
 //
 // Introduced in macOS 13.0.
 //
@@ -2604,7 +2604,7 @@ func (l *Library) enumTagURLDirectoryHint(e URLDirectoryHint) (uint32, error) {
 	}
 }
 
-// URLFormatStyleComponentType provides static members and constructors for Swift Foundation.URL.FormatStyle.Component.
+// URLFormatStyleComponentType exposes static Swift Foundation.URL.FormatStyle.Component members on a specific [Library].
 type URLFormatStyleComponentType struct {
 	lib *Library
 }
@@ -2622,14 +2622,14 @@ func (l *Library) URLFormatStyleComponent() URLFormatStyleComponentType {
 //
 // # URL format style components
 //
-// - URL.FormatStyle.Component.scheme
-// - URL.FormatStyle.Component.host
-// - URL.FormatStyle.Component.port
-// - URL.FormatStyle.Component.user
-// - URL.FormatStyle.Component.password
-// - URL.FormatStyle.Component.path
-// - URL.FormatStyle.Component.query
-// - URL.FormatStyle.Component.fragment
+//   - URL.FormatStyle.Component.scheme
+//   - URL.FormatStyle.Component.host
+//   - URL.FormatStyle.Component.port
+//   - URL.FormatStyle.Component.user
+//   - URL.FormatStyle.Component.password
+//   - URL.FormatStyle.Component.path
+//   - URL.FormatStyle.Component.query
+//   - URL.FormatStyle.Component.fragment
 //
 // Introduced in macOS 13.0.
 //
@@ -2753,7 +2753,7 @@ func (l *Library) enumTagURLFormatStyleComponent(e URLFormatStyleComponent) (uin
 	}
 }
 
-// URLErrorBackgroundTaskCancelledReasonType provides static members and constructors for Swift Foundation.URLError.BackgroundTaskCancelledReason.
+// URLErrorBackgroundTaskCancelledReasonType exposes static Swift Foundation.URLError.BackgroundTaskCancelledReason members on a specific [Library].
 type URLErrorBackgroundTaskCancelledReasonType struct {
 	lib *Library
 }
@@ -2769,9 +2769,9 @@ func (l *Library) URLErrorBackgroundTaskCancelledReason() URLErrorBackgroundTask
 //
 // # Cancellation reasons
 //
-// - URLError.BackgroundTaskCancelledReason.backgroundUpdatesDisabled
-// - URLError.BackgroundTaskCancelledReason.insufficientSystemResources
-// - URLError.BackgroundTaskCancelledReason.userForceQuitApplication
+//   - URLError.BackgroundTaskCancelledReason.backgroundUpdatesDisabled
+//   - URLError.BackgroundTaskCancelledReason.insufficientSystemResources
+//   - URLError.BackgroundTaskCancelledReason.userForceQuitApplication
 //
 // Introduced in macOS 10.15.
 //
@@ -3165,7 +3165,6 @@ func (t LocaleHourCycleType) NewRawValue(rawValue string) (*LocaleHourCycle, err
 	}
 	enumValue, present, err := t.lib.lib.NewOptionalValue(enumType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, err = bp.Execute(0, uintptr(dst), args)
 		return err
 	})
@@ -3303,7 +3302,6 @@ func (t LocaleWeekdayType) NewRawValue(rawValue string) (*LocaleWeekday, error) 
 		return nil, err
 	}
 	enumValue, present, err := t.lib.lib.NewOptionalValue(enumType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, err = bp.Execute(0, uintptr(dst), args)
 		return err

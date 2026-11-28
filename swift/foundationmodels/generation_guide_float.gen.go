@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationGuideFloatType provides static members and constructors for Swift FoundationModels.GenerationGuide<Swift.Float>.
+// GenerationGuideFloatType exposes static Swift FoundationModels.GenerationGuide<Swift.Float> members on a specific [Library].
 type GenerationGuideFloatType struct {
 	lib *Library
 }
@@ -62,34 +62,34 @@ func (t GenerationGuideFloatType) AdoptSwiftValue(owned *swiftgo.Value) (*Genera
 //
 // # Getting the pattern
 //
-// - pattern(_:)
+//   - pattern(_:)
 //
 // # Getting the element
 //
-// - element(_:)
+//   - element(_:)
 //
 // # Getting the count
 //
-// - count(_:)
+//   - count(_:)
 //
 // # Getting the constant
 //
-// - constant(_:)
-// - anyOf(_:)
+//   - constant(_:)
+//   - anyOf(_:)
 //
 // # Getting a range
 //
-// - range(_:)
+//   - range(_:)
 //
 // # Getting the minimum value
 //
-// - minimum(_:)
-// - minimumCount(_:)
+//   - minimum(_:)
+//   - minimumCount(_:)
 //
 // # Getting the maximum value
 //
-// - maximum(_:)
-// - maximumCount(_:)
+//   - maximum(_:)
+//   - maximumCount(_:)
 //
 // Introduced in macOS 26.0.
 //

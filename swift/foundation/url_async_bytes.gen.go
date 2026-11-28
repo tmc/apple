@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLAsyncBytesType provides static members and constructors for Swift Foundation.URL.AsyncBytes.
+// URLAsyncBytesType exposes static Swift Foundation.URL.AsyncBytes members on a specific [Library].
 type URLAsyncBytesType struct {
 	lib *Library
 }
@@ -44,7 +44,7 @@ func (t URLAsyncBytesType) AdoptSwiftValue(owned *swiftgo.Value) (*URLAsyncBytes
 //
 // # Adapting Textual Sequences
 //
-// - lines
+//   - lines
 //
 // Introduced in macOS 12.0.
 //

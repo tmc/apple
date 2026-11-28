@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributedStringWritingDirectionType provides static members and constructors for Swift Foundation.AttributedString.WritingDirection.
+// AttributedStringWritingDirectionType exposes static Swift Foundation.AttributedString.WritingDirection members on a specific [Library].
 type AttributedStringWritingDirectionType struct {
 	lib *Library
 }
@@ -60,8 +60,8 @@ func (t AttributedStringWritingDirectionType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Enumeration Cases
 //
-// - AttributedString.WritingDirection.leftToRight
-// - AttributedString.WritingDirection.rightToLeft
+//   - AttributedString.WritingDirection.leftToRight
+//   - AttributedString.WritingDirection.rightToLeft
 //
 // Introduced in macOS 26.0.
 //
@@ -151,6 +151,8 @@ func (t AttributedStringWritingDirectionType) Equal(lhs *AttributedStringWriting
 }
 
 // AttributedStringWritingDirectionEqual calls Swift AttributedString.WritingDirection.==(a:b:).
+//
+// Prefer [AttributedStringWritingDirection.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func AttributedStringWritingDirectionEqual(lhs *AttributedStringWritingDirection, rhs *AttributedStringWritingDirection) (bool, error) {
 	return Default().AttributedStringWritingDirection().Equal(lhs, rhs)

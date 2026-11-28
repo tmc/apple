@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// GenerationGuideType provides static members and constructors for Swift FoundationModels.GenerationGuide.
+// GenerationGuideType exposes static Swift FoundationModels.GenerationGuide members on a specific [Library].
 type GenerationGuideType struct {
 	lib *Library
 }
@@ -56,34 +56,34 @@ func (t GenerationGuideType) SwiftType(typeArgs ...swiftruntime.Type) (swiftrunt
 //
 // # Getting the pattern
 //
-// - pattern(_:)
+//   - pattern(_:)
 //
 // # Getting the element
 //
-// - element(_:)
+//   - element(_:)
 //
 // # Getting the count
 //
-// - count(_:)
+//   - count(_:)
 //
 // # Getting the constant
 //
-// - constant(_:)
-// - anyOf(_:)
+//   - constant(_:)
+//   - anyOf(_:)
 //
 // # Getting a range
 //
-// - range(_:)
+//   - range(_:)
 //
 // # Getting the minimum value
 //
-// - minimum(_:)
-// - minimumCount(_:)
+//   - minimum(_:)
+//   - minimumCount(_:)
 //
 // # Getting the maximum value
 //
-// - maximum(_:)
-// - maximumCount(_:)
+//   - maximum(_:)
+//   - maximumCount(_:)
 //
 // Introduced in macOS 26.0.
 //

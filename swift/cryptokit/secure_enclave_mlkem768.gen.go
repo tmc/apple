@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// SecureEnclaveMLKEM768Type provides static members and constructors for Swift CryptoKit.SecureEnclave.MLKEM768.
+// SecureEnclaveMLKEM768Type exposes static Swift CryptoKit.SecureEnclave.MLKEM768 members on a specific [Library].
 type SecureEnclaveMLKEM768Type struct {
 	lib *Library
 }

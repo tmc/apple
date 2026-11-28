@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLBookmarkResolutionOptionsType provides static members and constructors for Swift Foundation.NSURL.BookmarkResolutionOptions.
+// NSURLBookmarkResolutionOptionsType exposes static Swift Foundation.NSURL.BookmarkResolutionOptions members on a specific [Library].
 type NSURLBookmarkResolutionOptionsType struct {
 	lib *Library
 }
@@ -47,14 +47,14 @@ func (t NSURLBookmarkResolutionOptionsType) AdoptSwiftValue(owned *swiftgo.Value
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Constants
 //
-// - withoutUI
-// - withoutMounting
-// - withSecurityScope
-// - withoutImplicitStartAccessing
+//   - withoutUI
+//   - withoutMounting
+//   - withSecurityScope
+//   - withoutImplicitStartAccessing
 //
 // Introduced in macOS 10.6.
 //

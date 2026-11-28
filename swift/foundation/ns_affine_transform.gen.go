@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSAffineTransformType provides static members and constructors for Swift Foundation.NSAffineTransform.
+// NSAffineTransformType exposes static Swift Foundation.NSAffineTransform members on a specific [Library].
 type NSAffineTransformType struct {
 	lib *Library
 }
@@ -53,39 +53,39 @@ func (t NSAffineTransformType) AdoptSwiftValue(owned *swiftgo.Value) (*NSAffineT
 //
 // # Creating an Affine Transform
 //
-// - init()
-// - init(transform:)
+//   - init()
+//   - init(transform:)
 //
 // # Accumulating Transformations
 //
-// - rotate(byDegrees:)
-// - rotate(byRadians:)
-// - scale(by:)
-// - scaleX(by:yBy:)
-// - translateX(by:yBy:)
-// - append(_:)
-// - prepend(_:)
-// - invert()
+//   - rotate(byDegrees:)
+//   - rotate(byRadians:)
+//   - scale(by:)
+//   - scaleX(by:yBy:)
+//   - translateX(by:yBy:)
+//   - append(_:)
+//   - prepend(_:)
+//   - invert()
 //
 // # Transforming Data and Objects
 //
-// - transform(_:)
-// - transform(_:)
-// - transform(_:)
+//   - transform(_:)
+//   - transform(_:)
+//   - transform(_:)
 //
 // # Accessing the Transformation Matrix
 //
-// - transformStruct
-// - NSAffineTransformStruct
+//   - transformStruct
+//   - NSAffineTransformStruct
 //
 // # Setting and Building the Current Transformation Matrix
 //
-// - set()
-// - concat()
+//   - set()
+//   - concat()
 //
 // # Initializers
 //
-// - init(coder:)
+//   - init(coder:)
 //
 // Introduced in macOS 10.0.
 //

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InflectionConceptType provides static members and constructors for Swift Foundation.InflectionConcept.
+// InflectionConceptType exposes static Swift Foundation.InflectionConcept members on a specific [Library].
 type InflectionConceptType struct {
 	lib *Library
 }
@@ -50,14 +50,14 @@ func (t InflectionConceptType) AdoptSwiftValue(owned *swiftgo.Value) (*Inflectio
 //
 // For examples of how to use inflection concepts, see:
 //
-// - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
+//   - AttributeScopes.FoundationAttributes.ReferentConceptAttribute
 //
-// - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
+//   - AttributeScopes.FoundationAttributes.AgreementConceptAttribute
 //
 // # Using inflection concepts
 //
-// - InflectionConcept.termsOfAddress(_:)
-// - InflectionConcept.localizedPhrase(_:)
+//   - InflectionConcept.termsOfAddress(_:)
+//   - InflectionConcept.localizedPhrase(_:)
 //
 // Introduced in macOS 14.0.
 //
@@ -143,6 +143,8 @@ func (t InflectionConceptType) Equal(lhs *InflectionConcept, rhs *InflectionConc
 }
 
 // InflectionConceptEqual calls Swift InflectionConcept.==(a:b:).
+//
+// Prefer [InflectionConcept.Equal] when comparing an existing value.
 func InflectionConceptEqual(lhs *InflectionConcept, rhs *InflectionConcept) (bool, error) {
 	return Default().InflectionConcept().Equal(lhs, rhs)
 }

@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLDSA87PublicKeyType provides static members and constructors for Swift CryptoKit.MLDSA87.PublicKey.
+// MLDSA87PublicKeyType exposes static Swift CryptoKit.MLDSA87.PublicKey members on a specific [Library].
 type MLDSA87PublicKeyType struct {
 	lib *Library
 }
@@ -139,7 +139,6 @@ func (t MLDSA87PublicKeyType) NewRawRepresentation[D DataProtocol](rawRepresenta
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

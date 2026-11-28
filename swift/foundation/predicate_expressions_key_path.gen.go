@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsKeyPathType provides static members and constructors for Swift Foundation.PredicateExpressions.KeyPath.
+// PredicateExpressionsKeyPathType exposes static Swift Foundation.PredicateExpressions.KeyPath members on a specific [Library].
 type PredicateExpressionsKeyPathType struct {
 	lib *Library
 }
@@ -65,17 +65,17 @@ func (t PredicateExpressionsKeyPathType) SwiftType(typeArgs ...swiftruntime.Type
 //
 // # Initializers
 //
-// - init(root:keyPath:)
+//   - init(root:keyPath:)
 //
 // # Instance Properties
 //
-// - keyPath
-// - kind
-// - root
+//   - keyPath
+//   - kind
+//   - root
 //
 // # Enumerations
 //
-// - PredicateExpressions.KeyPath.CommonKeyPathKind
+//   - PredicateExpressions.KeyPath.CommonKeyPathKind
 //
 // Introduced in macOS 14.0.
 //

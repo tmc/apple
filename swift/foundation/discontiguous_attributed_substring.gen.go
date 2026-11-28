@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// DiscontiguousAttributedSubstringType provides static members and constructors for Swift Foundation.DiscontiguousAttributedSubstring.
+// DiscontiguousAttributedSubstringType exposes static Swift Foundation.DiscontiguousAttributedSubstring members on a specific [Library].
 type DiscontiguousAttributedSubstringType struct {
 	lib *Library
 }
@@ -51,18 +51,18 @@ func (t DiscontiguousAttributedSubstringType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Instance Properties
 //
-// - base
-// - characters
-// - runs
-// - unicodeScalars
+//   - base
+//   - characters
+//   - runs
+//   - unicodeScalars
 //
 // # Subscripts
 //
-// - subscript(_:)
-// - subscript(_:)
-// - subscript(_:)
-// - subscript(dynamicMember:)
-// - subscript(dynamicMember:)
+//   - subscript(_:)
+//   - subscript(_:)
+//   - subscript(_:)
+//   - subscript(dynamicMember:)
+//   - subscript(dynamicMember:)
 //
 // Introduced in macOS 26.0.
 //
@@ -196,6 +196,8 @@ func (t DiscontiguousAttributedSubstringType) Equal(lhs *DiscontiguousAttributed
 }
 
 // DiscontiguousAttributedSubstringEqual calls Swift DiscontiguousAttributedSubstring.==(lhs:rhs:).
+//
+// Prefer [DiscontiguousAttributedSubstring.Equal] when comparing an existing value.
 // Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func DiscontiguousAttributedSubstringEqual(lhs *DiscontiguousAttributedSubstring, rhs *DiscontiguousAttributedSubstring) (bool, error) {
 	return Default().DiscontiguousAttributedSubstring().Equal(lhs, rhs)

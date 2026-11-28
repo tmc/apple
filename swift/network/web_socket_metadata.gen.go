@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// WebSocketMetadataType provides static members and constructors for Swift Network.WebSocket.Metadata.
+// WebSocketMetadataType exposes static Swift Network.WebSocket.Metadata members on a specific [Library].
 type WebSocketMetadataType struct {
 	lib *Library
 }

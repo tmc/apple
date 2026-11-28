@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWListenerStateType provides static members and constructors for Swift Network.NWListener.State.
+// NWListenerStateType exposes static Swift Network.NWListener.State members on a specific [Library].
 type NWListenerStateType struct {
 	lib *Library
 }
@@ -48,11 +48,11 @@ func (t NWListenerStateType) AdoptSwiftValue(owned *swiftgo.Value) (*NWListenerS
 //
 // # States
 //
-// - NWListener.State.setup
-// - NWListener.State.waiting(_:)
-// - NWListener.State.ready
-// - NWListener.State.failed(_:)
-// - NWListener.State.cancelled
+//   - NWListener.State.setup
+//   - NWListener.State.waiting(_:)
+//   - NWListener.State.ready
+//   - NWListener.State.failed(_:)
+//   - NWListener.State.cancelled
 //
 // Introduced in macOS 10.14.
 //
@@ -572,6 +572,8 @@ func (t NWListenerStateType) Equal(lhs *NWListenerState, rhs *NWListenerState) (
 }
 
 // NWListenerStateEqual calls Swift NWListener.State.==(a:b:).
+//
+// Prefer [NWListenerState.Equal] when comparing an existing value.
 func NWListenerStateEqual(lhs *NWListenerState, rhs *NWListenerState) (bool, error) {
 	return Default().NWListenerState().Equal(lhs, rhs)
 }

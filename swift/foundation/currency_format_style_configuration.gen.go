@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// CurrencyFormatStyleConfigurationType provides static members and constructors for Swift Foundation.CurrencyFormatStyleConfiguration.
+// CurrencyFormatStyleConfigurationType exposes static Swift Foundation.CurrencyFormatStyleConfiguration members on a specific [Library].
 type CurrencyFormatStyleConfigurationType struct {
 	lib *Library
 }
@@ -43,16 +43,16 @@ func (t CurrencyFormatStyleConfigurationType) AdoptSwiftValue(owned *swiftgo.Val
 //
 // # Specifying Configuration
 //
-// - CurrencyFormatStyleConfiguration.Grouping
-// - CurrencyFormatStyleConfiguration.Precision
-// - CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy
-// - CurrencyFormatStyleConfiguration.RoundingRule
-// - CurrencyFormatStyleConfiguration.SignDisplayStrategy
-// - CurrencyFormatStyleConfiguration.Presentation
+//   - CurrencyFormatStyleConfiguration.Grouping
+//   - CurrencyFormatStyleConfiguration.Precision
+//   - CurrencyFormatStyleConfiguration.DecimalSeparatorDisplayStrategy
+//   - CurrencyFormatStyleConfiguration.RoundingRule
+//   - CurrencyFormatStyleConfiguration.SignDisplayStrategy
+//   - CurrencyFormatStyleConfiguration.Presentation
 //
 // # Type Aliases
 //
-// - CurrencyFormatStyleConfiguration.Notation
+//   - CurrencyFormatStyleConfiguration.Notation
 //
 // Introduced in macOS 12.0.
 //

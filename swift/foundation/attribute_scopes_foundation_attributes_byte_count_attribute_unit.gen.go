@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesByteCountAttributeUnitType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.
+// AttributeScopesFoundationAttributesByteCountAttributeUnitType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit members on a specific [Library].
 type AttributeScopesFoundationAttributesByteCountAttributeUnitType struct {
 	lib *Library
 }
@@ -46,15 +46,15 @@ func (t AttributeScopesFoundationAttributesByteCountAttributeUnitType) AdoptSwif
 //
 // # Enumeration Cases
 //
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.byte
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.eb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.gb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.kb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.mb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.pb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.tb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.yb
-// - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.zb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.byte
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.eb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.gb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.kb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.mb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.pb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.tb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.yb
+//   - AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.zb
 //
 // Introduced in macOS 12.0.
 //
@@ -140,6 +140,8 @@ func (t AttributeScopesFoundationAttributesByteCountAttributeUnitType) Equal(lhs
 }
 
 // AttributeScopesFoundationAttributesByteCountAttributeUnitEqual calls Swift AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit.==(a:b:).
+//
+// Prefer [AttributeScopesFoundationAttributesByteCountAttributeUnit.Equal] when comparing an existing value.
 func AttributeScopesFoundationAttributesByteCountAttributeUnitEqual(lhs *AttributeScopesFoundationAttributesByteCountAttributeUnit, rhs *AttributeScopesFoundationAttributesByteCountAttributeUnit) (bool, error) {
 	return Default().AttributeScopesFoundationAttributesByteCountAttributeUnit().Equal(lhs, rhs)
 }

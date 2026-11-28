@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSObjectType provides static members and constructors for Swift ObjectiveC.NSObject.
+// NSObjectType exposes static Swift ObjectiveC.NSObject members on a specific [Library].
 type NSObjectType struct {
 	lib *Library
 }

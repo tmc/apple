@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWBrowserResultChangeFlagsType provides static members and constructors for Swift Network.NWBrowser.Result.Change.Flags.
+// NWBrowserResultChangeFlagsType exposes static Swift Network.NWBrowser.Result.Change.Flags members on a specific [Library].
 type NWBrowserResultChangeFlagsType struct {
 	lib *Library
 }
@@ -44,10 +44,10 @@ func (t NWBrowserResultChangeFlagsType) AdoptSwiftValue(owned *swiftgo.Value) (*
 //
 // # Change Flags
 //
-// - identical
-// - interfaceAdded
-// - interfaceRemoved
-// - metadataChanged
+//   - identical
+//   - interfaceAdded
+//   - interfaceRemoved
+//   - metadataChanged
 //
 // Introduced in macOS 10.15.
 //

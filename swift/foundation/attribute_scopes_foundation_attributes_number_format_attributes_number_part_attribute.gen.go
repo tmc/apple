@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesNumberFormatAttributesNumberPartAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.
+// AttributeScopesFoundationAttributesNumberFormatAttributesNumberPartAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesNumberFormatAttributesNumberPartAttributeType struct {
 	lib *Library
 }
@@ -42,7 +42,7 @@ func (t AttributeScopesFoundationAttributesNumberFormatAttributesNumberPartAttri
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart
 //
 // Introduced in macOS 12.0.
 //

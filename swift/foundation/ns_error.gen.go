@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSErrorType provides static members and constructors for Swift Foundation.NSError.
+// NSErrorType exposes static Swift Foundation.NSError members on a specific [Library].
 type NSErrorType struct {
 	lib *Library
 }
@@ -51,75 +51,75 @@ func (t NSErrorType) AdoptSwiftValue(owned *swiftgo.Value) (*NSError, error) {
 //
 // # Creating Error Objects
 //
-// - init(domain:code:userInfo:)
+//   - init(domain:code:userInfo:)
 //
 // # Getting Error Properties
 //
-// - code
-// - domain
-// - userInfo
+//   - code
+//   - domain
+//   - userInfo
 //
 // # Getting a Localized Error Description
 //
-// - localizedDescription
-// - localizedRecoveryOptions
-// - localizedRecoverySuggestion
-// - localizedFailureReason
+//   - localizedDescription
+//   - localizedRecoveryOptions
+//   - localizedRecoverySuggestion
+//   - localizedFailureReason
 //
 // # Providing Error User Info
 //
-// - setUserInfoValueProvider(forDomain:provider:)
-// - userInfoValueProvider(forDomain:)
-// - ErrorUserInfoKey
-// - NSError.UserInfoKey
+//   - setUserInfoValueProvider(forDomain:provider:)
+//   - userInfoValueProvider(forDomain:)
+//   - ErrorUserInfoKey
+//   - NSError.UserInfoKey
 //
 // # Getting the Error Recovery Attempter
 //
-// - recoveryAttempter
-// - NSErrorRecoveryAttempting
+//   - recoveryAttempter
+//   - NSErrorRecoveryAttempting
 //
 // # Displaying a Help Anchor
 //
-// - helpAnchor
+//   - helpAnchor
 //
 // # Supporting Types
 //
-// - ErrorPointer
-// - NSErrorPointer
-// - NSErrorDomain
+//   - ErrorPointer
+//   - NSErrorPointer
+//   - NSErrorDomain
 //
 // # Error Domains
 //
-// - NSCocoaErrorDomain
-// - NSPOSIXErrorDomain
-// - NSOSStatusErrorDomain
-// - NSMachErrorDomain
-// - NSURLErrorDomain
-// - NSStreamSOCKSErrorDomain
-// - NSStreamSocketSSLErrorDomain
+//   - NSCocoaErrorDomain
+//   - NSPOSIXErrorDomain
+//   - NSOSStatusErrorDomain
+//   - NSMachErrorDomain
+//   - NSURLErrorDomain
+//   - NSStreamSOCKSErrorDomain
+//   - NSStreamSocketSSLErrorDomain
 //
 // # Error Codes
 //
-// - CocoaError
-// - MachError
-// - POSIXError
-// - NSError Codes
+//   - CocoaError
+//   - MachError
+//   - POSIXError
+//   - NSError Codes
 //
 // # Initializers
 //
-// - init()
-// - init(coder:)
+//   - init()
+//   - init(coder:)
 //
 // # Instance Properties
 //
-// - underlyingErrors
+//   - underlyingErrors
 //
 // # Type Methods
 //
-// - fileProviderErrorForCollision(with:)
-// - fileProviderErrorForNonExistentItem(withIdentifier:)
-// - fileProviderErrorForRejectedDeletion(of:)
-// - new()
+//   - fileProviderErrorForCollision(with:)
+//   - fileProviderErrorForNonExistentItem(withIdentifier:)
+//   - fileProviderErrorForRejectedDeletion(of:)
+//   - new()
 //
 // Introduced in macOS 10.0.
 //

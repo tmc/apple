@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MLKEM1024PrivateKeyType provides static members and constructors for Swift CryptoKit.MLKEM1024.PrivateKey.
+// MLKEM1024PrivateKeyType exposes static Swift CryptoKit.MLKEM1024.PrivateKey members on a specific [Library].
 type MLKEM1024PrivateKeyType struct {
 	lib *Library
 }
@@ -233,7 +233,6 @@ func (t MLKEM1024PrivateKeyType) NewSeedRepresentation[D DataProtocol](seedRepre
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -396,7 +395,6 @@ func (t MLKEM1024PrivateKeyType) NewIntegrityCheckedRepresentation[D DataProtoco
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

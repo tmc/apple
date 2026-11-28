@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLRequestCachePolicyType provides static members and constructors for Swift Foundation.NSURLRequest.CachePolicy.
+// NSURLRequestCachePolicyType exposes static Swift Foundation.NSURLRequest.CachePolicy members on a specific [Library].
 type NSURLRequestCachePolicyType struct {
 	lib *Library
 }

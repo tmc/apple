@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MTLResourceIDType provides static members and constructors for Swift Metal.MTLResourceID.
+// MTLResourceIDType exposes static Swift Metal.MTLResourceID members on a specific [Library].
 type MTLResourceIDType struct {
 	lib *Library
 }
@@ -41,7 +41,7 @@ func (t MTLResourceIDType) AdoptSwiftValue(owned *swiftgo.Value) (*MTLResourceID
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 13.0.
 //

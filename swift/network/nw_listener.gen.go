@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// NWListenerType provides static members and constructors for Swift Network.NWListener.
+// NWListenerType exposes static Swift Network.NWListener members on a specific [Library].
 type NWListenerType struct {
 	lib *Library
 }
@@ -49,44 +49,44 @@ func (t NWListenerType) AdoptSwiftValue(owned *swiftgo.Value) (*NWListener, erro
 //
 // # Creating Listeners
 //
-// - init(using:on:)
-// - start(queue:)
-// - stateUpdateHandler
-// - NWListener.State
-// - port
-// - cancel()
+//   - init(using:on:)
+//   - start(queue:)
+//   - stateUpdateHandler
+//   - NWListener.State
+//   - port
+//   - cancel()
 //
 // # Receiving Connections
 //
-// - newConnectionHandler
-// - newConnectionLimit
-// - InfiniteConnectionLimit
+//   - newConnectionHandler
+//   - newConnectionLimit
+//   - InfiniteConnectionLimit
 //
 // # Advertising Bonjour Services
 //
-// - NSBonjourServices
-// - NSLocalNetworkUsageDescription
-// - service
-// - NWListener.Service
-// - serviceRegistrationUpdateHandler
-// - NWListener.ServiceRegistrationChange
+//   - NSBonjourServices
+//   - NSLocalNetworkUsageDescription
+//   - service
+//   - NWListener.Service
+//   - serviceRegistrationUpdateHandler
+//   - NWListener.ServiceRegistrationChange
 //
 // # Inspecting Listeners
 //
-// - parameters
-// - queue
+//   - parameters
+//   - queue
 //
 // # Initializers
 //
-// - init(applicationService:using:)
-// - init(launchd:using:)
-// - init(launchdSocketKey:parameters:)
-// - init(service:using:)
+//   - init(applicationService:using:)
+//   - init(launchd:using:)
+//   - init(launchdSocketKey:parameters:)
+//   - init(service:using:)
 //
 // # Instance Properties
 //
-// - newConnectionGroupHandler
-// - state
+//   - newConnectionGroupHandler
+//   - state
 //
 // Introduced in macOS 10.14.
 //
@@ -287,7 +287,6 @@ func (v *NWListener) SetService(newValue *NWListenerService) {
 	if err != nil {
 		return
 	}
-	called = true
 	called = true
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
 	runtime.KeepAlive(v.val)
@@ -505,6 +504,10 @@ var planNWListenerTypeNewUsing = swiftcall.Plan{
 //
 // Initializes a network listener, with an optional local port.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/network/nwlistener/init%28using:on:%29 for the Swift documentation.
@@ -549,7 +552,6 @@ func (t NWListenerType) NewUsing(using *NWParameters, on *NWEndpointPort) (*NWLi
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -573,6 +575,10 @@ func (t NWListenerType) NewUsing(using *NWParameters, on *NWEndpointPort) (*NWLi
 //
 // Initializes a network listener, with an optional local port.
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/network/nwlistener/init%28using:on:%29 for the Swift documentation.
@@ -588,6 +594,10 @@ var planNWListenerTypeNewApplicationService = swiftcall.Plan{
 }
 
 // NewApplicationService calls Swift NWListener.init(applicationService:using:).
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 13.0.
 //
@@ -631,7 +641,6 @@ func (t NWListenerType) NewApplicationService(name string, parameters *NWParamet
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -653,6 +662,10 @@ func (t NWListenerType) NewApplicationService(name string, parameters *NWParamet
 
 // NewNWListenerApplicationService calls Swift NWListener.init(applicationService:using:).
 //
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/network/nwlistener/init%28applicationservice:using:%29 for the Swift documentation.
@@ -668,6 +681,10 @@ var planNWListenerTypeNewService = swiftcall.Plan{
 }
 
 // NewService calls Swift NWListener.init(service:using:).
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 13.0.
 //
@@ -713,7 +730,6 @@ func (t NWListenerType) NewService(service *NWListenerService, parameters *NWPar
 		return nil, err
 	}
 	called = true
-	called = true
 	res, err := bp.Execute(selfMeta.Pointer(), 0, args)
 	if err != nil {
 		return nil, err
@@ -734,6 +750,10 @@ func (t NWListenerType) NewService(service *NWListenerService, parameters *NWPar
 }
 
 // NewNWListenerService calls Swift NWListener.init(service:using:).
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
 //
 // Introduced in macOS 13.0.
 //

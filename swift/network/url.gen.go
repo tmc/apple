@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// URLType provides static members and constructors for Swift Foundation.URL.
+// URLType exposes static Swift Foundation.URL members on a specific [Library].
 type URLType struct {
 	lib *Library
 }

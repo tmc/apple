@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HPKEType provides static members and constructors for Swift CryptoKit.HPKE.
+// HPKEType exposes static Swift CryptoKit.HPKE members on a specific [Library].
 type HPKEType struct {
 	lib *Library
 }

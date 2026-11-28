@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// MeasurementType provides static members and constructors for Swift Foundation.Measurement.
+// MeasurementType exposes static Swift Foundation.Measurement members on a specific [Library].
 type MeasurementType struct {
 	lib *Library
 }
@@ -49,58 +49,58 @@ func (t MeasurementType) AdoptSwiftValue(owned *swiftgo.Value) (*Measurement, er
 //
 // # Creating a Measurement
 //
-// - init(value:unit:)
+//   - init(value:unit:)
 //
 // # Accessing the Value and Units
 //
-// - unit
-// - value
+//   - unit
+//   - value
 //
 // # Converting to Other Units
 //
-// - convert(to:)
-// - converted(to:)
+//   - convert(to:)
+//   - converted(to:)
 //
 // # Operating on a Measurement
 //
-// - *(_:_:)
-// - *(_:_:)
-// - +(_:_:)
-// - +(_:_:)
-// - -(_:_:)
-// - -(_:_:)
-// - /(_:_:)
-// - /(_:_:)
+//   - *(_:_:)
+//   - *(_:_:)
+//   - +(_:_:)
+//   - +(_:_:)
+//   - -(_:_:)
+//   - -(_:_:)
+//   - /(_:_:)
+//   - /(_:_:)
 //
 // # Formatting a Measurement
 //
-// - formatted()
-// - formatted(_:)
-// - Measurement.FormatStyle
-// - Measurement.AttributedStyle
+//   - formatted()
+//   - formatted(_:)
+//   - Measurement.FormatStyle
+//   - Measurement.AttributedStyle
 //
 // # Comparing Measurements
 //
-// - <(_:_:)
+//   - <(_:_:)
 //
 // # Using Reference Types
 //
-// - NSMeasurement
+//   - NSMeasurement
 //
 // # Type Aliases
 //
-// - Measurement.Specification
-// - Measurement.UnwrappedType
-// - Measurement.ValueType
+//   - Measurement.Specification
+//   - Measurement.UnwrappedType
+//   - Measurement.ValueType
 //
 // # Type Properties
 //
-// - defaultResolverSpecification
+//   - defaultResolverSpecification
 //
 // # Default Implementations
 //
-// - Comparable Implementations
-// - Equatable Implementations
+//   - Comparable Implementations
+//   - Equatable Implementations
 //
 // Introduced in macOS 10.12.
 //

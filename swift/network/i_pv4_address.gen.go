@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// IPv4AddressType provides static members and constructors for Swift Network.IPv4Address.
+// IPv4AddressType exposes static Swift Network.IPv4Address members on a specific [Library].
 type IPv4AddressType struct {
 	lib *Library
 }
@@ -49,26 +49,26 @@ func (t IPv4AddressType) AdoptSwiftValue(owned *swiftgo.Value) (*IPv4Address, er
 //
 // # Creating Addresses
 //
-// - init(_:)
-// - init(_:_:)
+//   - init(_:)
+//   - init(_:_:)
 //
 // # Inspecting Address Properties
 //
-// - rawValue
-// - interface
-// - isLinkLocal
-// - isLoopback
-// - isMulticast
+//   - rawValue
+//   - interface
+//   - isLinkLocal
+//   - isLoopback
+//   - isMulticast
 //
 // # Setting Well-Known Addresses
 //
-// - any
-// - broadcast
-// - loopback
-// - allHostsGroup
-// - allRoutersGroup
-// - allReportsGroup
-// - mdnsGroup
+//   - any
+//   - broadcast
+//   - loopback
+//   - allHostsGroup
+//   - allRoutersGroup
+//   - allReportsGroup
+//   - mdnsGroup
 //
 // Introduced in macOS 10.14.
 //
@@ -491,7 +491,6 @@ func (t IPv4AddressType) New(rawValue *Data, interfaceArg *NWInterface) (*IPv4Ad
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -517,13 +516,6 @@ func NewIPv4Address(rawValue *Data, interfaceArg *NWInterface) (*IPv4Address, er
 	return Default().IPv4Address().New(rawValue, interfaceArg)
 }
 
-// IPv4Address.init?(_:_:) with defaults
-var planIPv4AddressTypeNewDataNWInterface = swiftcall.Plan{
-	Symbol: "$s7Network11IPv4AddressVyACSg10Foundation4DataV_AA11NWInterfaceVSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewDataNWInterface calls Swift IPv4Address.init?(_:_:) with defaults.
 //
 // Initializes an IPv4 address with data.
@@ -534,7 +526,7 @@ var planIPv4AddressTypeNewDataNWInterface = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/network/ipv4address/init%28_:_:%29 for the Swift documentation.
 func (t IPv4AddressType) NewDataNWInterface(rawValue *Data) (*IPv4Address, error) {
-	bp, err := t.lib.bind(planIPv4AddressTypeNewDataNWInterface)
+	bp, err := t.lib.bind(planIPv4AddressTypeNew)
 	if err != nil {
 		return nil, err
 	}
@@ -567,7 +559,7 @@ func (t IPv4AddressType) NewDataNWInterface(rawValue *Data) (*IPv4Address, error
 	}()
 	defer runtime.KeepAlive(optarg1)
 	args := []swiftcall.Arg{
-		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planIPv4AddressTypeNewDataNWInterface.Args[0]),
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planIPv4AddressTypeNew.Args[0]),
 		swiftcall.Int(uintptr(optarg1.Pointer())),
 	}
 	elemType, err := t.lib.lib.TypeByAccessor("$s7Network11IPv4AddressVMa")
@@ -575,7 +567,6 @@ func (t IPv4AddressType) NewDataNWInterface(rawValue *Data) (*IPv4Address, error
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -641,7 +632,6 @@ func (t IPv4AddressType) NewString(stringArg string) (*IPv4Address, error) {
 		return nil, err
 	}
 	retVal, ok, err := t.lib.lib.NewOptionalValue(elemType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
@@ -746,6 +736,8 @@ func (t IPv4AddressType) Equal(lhs *IPv4Address, rhs *IPv4Address) (bool, error)
 }
 
 // IPv4AddressEqual calls Swift IPv4Address.==(lhs:rhs:).
+//
+// Prefer [IPv4Address.Equal] when comparing an existing value.
 func IPv4AddressEqual(lhs *IPv4Address, rhs *IPv4Address) (bool, error) {
 	return Default().IPv4Address().Equal(lhs, rhs)
 }

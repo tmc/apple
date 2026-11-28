@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NumberFormatStyleConfigurationSignDisplayStrategyType provides static members and constructors for Swift Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy.
+// NumberFormatStyleConfigurationSignDisplayStrategyType exposes static Swift Foundation.NumberFormatStyleConfiguration.SignDisplayStrategy members on a specific [Library].
 type NumberFormatStyleConfigurationSignDisplayStrategyType struct {
 	lib *Library
 }
@@ -48,9 +48,9 @@ func (t NumberFormatStyleConfigurationSignDisplayStrategyType) AdoptSwiftValue(o
 //
 // # Sign display strategies
 //
-// - automatic
-// - always(includingZero:)
-// - never
+//   - automatic
+//   - always(includingZero:)
+//   - never
 //
 // Introduced in macOS 12.0.
 //
@@ -172,7 +172,7 @@ var planNumberFormatStyleConfigurationSignDisplayStrategyTypeAlways = swiftcall.
 //
 // # Swift parameters
 //
-// - includingZero — A Boolean value that determines whether the format style should apply sign characters to zero values. Defaults to true.
+//   - includingZero: A Boolean value that determines whether the format style should apply sign characters to zero values. Defaults to true.
 //
 // # Return value
 //
@@ -198,7 +198,7 @@ func (t NumberFormatStyleConfigurationSignDisplayStrategyType) Always(includingZ
 //
 // # Swift parameters
 //
-// - includingZero — A Boolean value that determines whether the format style should apply sign characters to zero values. Defaults to true.
+//   - includingZero: A Boolean value that determines whether the format style should apply sign characters to zero values. Defaults to true.
 //
 // # Return value
 //
@@ -271,6 +271,8 @@ func (t NumberFormatStyleConfigurationSignDisplayStrategyType) Equal(lhs *Number
 }
 
 // NumberFormatStyleConfigurationSignDisplayStrategyEqual calls Swift NumberFormatStyleConfiguration.SignDisplayStrategy.==(a:b:).
+//
+// Prefer [NumberFormatStyleConfigurationSignDisplayStrategy.Equal] when comparing an existing value.
 func NumberFormatStyleConfigurationSignDisplayStrategyEqual(lhs *NumberFormatStyleConfigurationSignDisplayStrategy, rhs *NumberFormatStyleConfigurationSignDisplayStrategy) (bool, error) {
 	return Default().NumberFormatStyleConfigurationSignDisplayStrategy().Equal(lhs, rhs)
 }

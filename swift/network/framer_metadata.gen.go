@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FramerMetadataType provides static members and constructors for Swift Network.Framer.Metadata.
+// FramerMetadataType exposes static Swift Network.Framer.Metadata members on a specific [Library].
 type FramerMetadataType struct {
 	lib *Library
 }

@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesListItemDelimiterAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute.
+// AttributeScopesFoundationAttributesListItemDelimiterAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesListItemDelimiterAttributeType struct {
 	lib *Library
 }

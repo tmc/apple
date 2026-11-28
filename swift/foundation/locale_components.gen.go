@@ -15,7 +15,7 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// LocaleComponentsType provides static members and constructors for Swift Foundation.Locale.Components.
+// LocaleComponentsType exposes static Swift Foundation.Locale.Components members on a specific [Library].
 type LocaleComponentsType struct {
 	lib *Library
 }
@@ -55,47 +55,47 @@ func (t LocaleComponentsType) AdoptSwiftValue(owned *swiftgo.Value) (*LocaleComp
 //
 // # Creating a locale components instance
 //
-// - init(identifier:)
-// - init(languageCode:script:languageRegion:)
-// - init(locale:)
+//   - init(identifier:)
+//   - init(languageCode:script:languageRegion:)
+//   - init(locale:)
 //
 // # Specifying language components
 //
-// - languageComponents
-// - Locale.Language.Components
+//   - languageComponents
+//   - Locale.Language.Components
 //
 // # Specifying date and time components
 //
-// - calendar
-// - Calendar.Identifier
-// - firstDayOfWeek
-// - Locale.Weekday
-// - hourCycle
-// - Locale.HourCycle
-// - timeZone
+//   - calendar
+//   - Calendar.Identifier
+//   - firstDayOfWeek
+//   - Locale.Weekday
+//   - hourCycle
+//   - Locale.HourCycle
+//   - timeZone
 //
 // # Specifiying measurement and counting components
 //
-// - currency
-// - Locale.Currency
-// - measurementSystem
-// - Locale.MeasurementSystem
-// - numberingSystem
-// - Locale.NumberingSystem
+//   - currency
+//   - Locale.Currency
+//   - measurementSystem
+//   - Locale.MeasurementSystem
+//   - numberingSystem
+//   - Locale.NumberingSystem
 //
 // # Specifying region components
 //
-// - region
-// - Locale.Region
-// - subdivision
-// - Locale.Subdivision
-// - variant
-// - Locale.Variant
+//   - region
+//   - Locale.Region
+//   - subdivision
+//   - Locale.Subdivision
+//   - variant
+//   - Locale.Variant
 //
 // # Specifying ordering components
 //
-// - collation
-// - Locale.Collation
+//   - collation
+//   - Locale.Collation
 //
 // Introduced in macOS 13.0.
 //
@@ -642,9 +642,9 @@ var planLocaleComponentsTypeNewLanguageCodeScriptLanguageRegion = swiftcall.Plan
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -741,7 +741,6 @@ func (t LocaleComponentsType) swiftgenCallNewLanguageCodeScriptLanguageRegion(la
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -757,9 +756,9 @@ func (t LocaleComponentsType) swiftgenCallNewLanguageCodeScriptLanguageRegion(la
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -768,22 +767,15 @@ func NewLocaleComponentsLanguageCodeScriptLanguageRegion(languageCode *LocaleLan
 	return Default().LocaleComponents().NewLanguageCodeScriptLanguageRegion(languageCode, script, languageRegion)
 }
 
-// Locale.Components.init(languageCode:script:languageRegion:) with defaults
-var planLocaleComponentsTypeNew = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV10ComponentsV12languageCode6script0D6RegionAeC08LanguageE0VSg_AC6ScriptVSgAC0G0VSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // New calls Swift Locale.Components.init(languageCode:script:languageRegion:) with defaults.
 //
 // Creates a locale components instance with the specified language code, script, and region identifier.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -795,7 +787,7 @@ func (t LocaleComponentsType) New() *LocaleComponents {
 }
 
 func (t LocaleComponentsType) swiftgenCallNew() (*LocaleComponents, error) {
-	bp, err := t.lib.bind(planLocaleComponentsTypeNew)
+	bp, err := t.lib.bind(planLocaleComponentsTypeNewLanguageCodeScriptLanguageRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -859,7 +851,6 @@ func (t LocaleComponentsType) swiftgenCallNew() (*LocaleComponents, error) {
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -869,22 +860,15 @@ func (t LocaleComponentsType) swiftgenCallNew() (*LocaleComponents, error) {
 	return &LocaleComponents{lib: t.lib, val: retVal}, nil
 }
 
-// Locale.Components.init(languageCode:script:languageRegion:) with trailing default
-var planLocaleComponentsTypeNewLanguageCodeScript = swiftcall.Plan{
-	Symbol: "$s10Foundation6LocaleV10ComponentsV12languageCode6script0D6RegionAeC08LanguageE0VSg_AC6ScriptVSgAC0G0VSgtcfC", IndirectResult: true,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipTake}},
-	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
-}
-
 // NewLanguageCodeScript calls Swift Locale.Components.init(languageCode:script:languageRegion:) with trailing default.
 //
 // Creates a locale components instance with the specified language code, script, and region identifier.
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -896,7 +880,7 @@ func (t LocaleComponentsType) NewLanguageCodeScript(languageCode *LocaleLanguage
 }
 
 func (t LocaleComponentsType) swiftgenCallNewLanguageCodeScript(languageCode *LocaleLanguageCode, script *LocaleScript) (*LocaleComponents, error) {
-	bp, err := t.lib.bind(planLocaleComponentsTypeNewLanguageCodeScript)
+	bp, err := t.lib.bind(planLocaleComponentsTypeNewLanguageCodeScriptLanguageRegion)
 	if err != nil {
 		return nil, err
 	}
@@ -974,7 +958,6 @@ func (t LocaleComponentsType) swiftgenCallNewLanguageCodeScript(languageCode *Lo
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -990,9 +973,9 @@ func (t LocaleComponentsType) swiftgenCallNewLanguageCodeScript(languageCode *Lo
 //
 // # Swift parameters
 //
-// - languageCode — A language code, typically created from a two- or three-letter language code specified by ISO 639.
-// - script — The script to use for the new locale components instance.
-// - languageRegion — A language region, typically created from a two-letter BCP 47 region subtag like US.
+//   - languageCode: A language code, typically created from a two- or three-letter language code specified by ISO 639.
+//   - script: The script to use for the new locale components instance.
+//   - languageRegion: A language region, typically created from a two-letter BCP 47 region subtag like US.
 //
 // Introduced in macOS 13.0.
 //
@@ -1044,6 +1027,8 @@ func (t LocaleComponentsType) Equal(lhs *LocaleComponents, rhs *LocaleComponents
 }
 
 // LocaleComponentsEqual calls Swift Locale.Components.==(a:b:).
+//
+// Prefer [LocaleComponents.Equal] when comparing an existing value.
 func LocaleComponentsEqual(lhs *LocaleComponents, rhs *LocaleComponents) (bool, error) {
 	return Default().LocaleComponents().Equal(lhs, rhs)
 }
@@ -1130,7 +1115,7 @@ var planLocaleComponentsTypeNewIdentifier = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - identifier — A BCP-47 language identifier such as en-u-nu-thai-ca-buddhist or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
+//   - identifier: A BCP-47 language identifier such as en-u-nu-thai-ca-buddhist or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
 //
 // Introduced in macOS 13.0.
 //
@@ -1165,7 +1150,6 @@ func (t LocaleComponentsType) swiftgenCallNewIdentifier(identifier string) (*Loc
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -1181,7 +1165,7 @@ func (t LocaleComponentsType) swiftgenCallNewIdentifier(identifier string) (*Loc
 //
 // # Swift parameters
 //
-// - identifier — A BCP-47 language identifier such as en-u-nu-thai-ca-buddhist or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
+//   - identifier: A BCP-47 language identifier such as en-u-nu-thai-ca-buddhist or an ICU-style identifier such as en@calendar=buddhist;numbers=thai.
 //
 // Introduced in macOS 13.0.
 //
@@ -1203,7 +1187,7 @@ var planLocaleComponentsTypeNewLocale = swiftcall.Plan{
 //
 // # Swift parameters
 //
-// - locale — A locale from which to copy component values.
+//   - locale: A locale from which to copy component values.
 //
 // Introduced in macOS 13.0.
 //
@@ -1255,7 +1239,7 @@ func (t LocaleComponentsType) swiftgenCallNewLocale(locale *Locale) (*LocaleComp
 //
 // # Swift parameters
 //
-// - locale — A locale from which to copy component values.
+//   - locale: A locale from which to copy component values.
 //
 // Introduced in macOS 13.0.
 //

@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// TimeZoneSystemTimeZoneDidChangeMessageType provides static members and constructors for Swift Foundation.TimeZone.SystemTimeZoneDidChangeMessage.
+// TimeZoneSystemTimeZoneDidChangeMessageType exposes static Swift Foundation.TimeZone.SystemTimeZoneDidChangeMessage members on a specific [Library].
 type TimeZoneSystemTimeZoneDidChangeMessageType struct {
 	lib *Library
 }
@@ -54,11 +54,11 @@ func (t TimeZoneSystemTimeZoneDidChangeMessageType) AdoptSwiftValue(owned *swift
 //
 // # Creating a message for a system time zone change
 //
-// - init(previousTimeZone:)
+//   - init(previousTimeZone:)
 //
 // # Accessing message properties
 //
-// - previousTimeZone
+//   - previousTimeZone
 //
 // Introduced in macOS 26.0.
 //
@@ -153,7 +153,7 @@ var planTimeZoneSystemTimeZoneDidChangeMessageTypeNewPreviousTimeZone = swiftcal
 //
 // # Swift parameters
 //
-// - previousTimeZone — The system’s time zone prior to the change.
+//   - previousTimeZone: The system’s time zone prior to the change.
 //
 // Introduced in macOS 26.0.
 //
@@ -203,7 +203,6 @@ func (t TimeZoneSystemTimeZoneDidChangeMessageType) NewPreviousTimeZone(previous
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args)
 		return callErr
 	})
@@ -219,7 +218,7 @@ func (t TimeZoneSystemTimeZoneDidChangeMessageType) NewPreviousTimeZone(previous
 //
 // # Swift parameters
 //
-// - previousTimeZone — The system’s time zone prior to the change.
+//   - previousTimeZone: The system’s time zone prior to the change.
 //
 // Introduced in macOS 26.0.
 //

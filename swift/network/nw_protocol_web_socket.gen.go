@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolWebSocketType provides static members and constructors for Swift Network.NWProtocolWebSocket.
+// NWProtocolWebSocketType exposes static Swift Network.NWProtocolWebSocket members on a specific [Library].
 type NWProtocolWebSocketType struct {
 	lib *Library
 }
@@ -47,22 +47,22 @@ func (t NWProtocolWebSocketType) AdoptSwiftValue(owned *swiftgo.Value) (*NWProto
 //
 // # Creating WebSocket Connections
 //
-// - NWProtocolWebSocket.Options
-// - definition
+//   - NWProtocolWebSocket.Options
+//   - definition
 //
 // # Handling WebSocket Messages
 //
-// - NWProtocolWebSocket.Metadata
+//   - NWProtocolWebSocket.Metadata
 //
 // # Structures
 //
-// - NWProtocolWebSocket.Response
+//   - NWProtocolWebSocket.Response
 //
 // # Enumerations
 //
-// - NWProtocolWebSocket.CloseCode
-// - NWProtocolWebSocket.Opcode
-// - NWProtocolWebSocket.Version
+//   - NWProtocolWebSocket.CloseCode
+//   - NWProtocolWebSocket.Opcode
+//   - NWProtocolWebSocket.Version
 //
 // Introduced in macOS 10.15.
 //

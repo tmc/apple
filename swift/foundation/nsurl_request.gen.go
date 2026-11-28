@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLRequestType provides static members and constructors for Swift Foundation.NSURLRequest.
+// NSURLRequestType exposes static Swift Foundation.NSURLRequest members on a specific [Library].
 type NSURLRequestType struct {
 	lib *Library
 }
@@ -53,86 +53,86 @@ func (t NSURLRequestType) AdoptSwiftValue(owned *swiftgo.Value) (*NSURLRequest, 
 //
 // The URL Loading System handles various aspects of the HTTP protocol for you (HTTP 1.1 persistent connections, proxies, authentication, and so on). As part of this support, the URL Loading System takes responsibility for certain HTTP headers:
 //
-// - Content-Length
+//   - Content-Length
 //
-// - Authorization
+//   - Authorization
 //
-// - Connection
+//   - Connection
 //
-// - Host
+//   - Host
 //
-// - Proxy-Authenticate
+//   - Proxy-Authenticate
 //
-// - Proxy-Authorization
+//   - Proxy-Authorization
 //
-// - WWW-Authenticate
+//   - WWW-Authenticate
 //
 // If you set a value for one of these reserved headers, the system may ignore the value you set, or overwrite it with its own value, or simply not send it. Moreover, the exact behavior may change over time. To avoid confusing problems like this, do not set these headers directly.
 //
 // The URL Loading System sets the Content-Length header based on whether the request body has a known length:
 //
-// - If so, it uses the identity transfer encoding and sets the Content-Length header to that known length. You see this when you set the request body to a data object.
+//   - If so, it uses the identity transfer encoding and sets the Content-Length header to that known length. You see this when you set the request body to a data object.
 //
-// - If not, it uses the chunked transfer encoding and omits the Content-Length header. You see this when you set the request body to a stream.
+//   - If not, it uses the chunked transfer encoding and omits the Content-Length header. You see this when you set the request body to a stream.
 //
 // If you implement a custom URL protocol by subclassing URLProtocol, and it needs protocol-specific properties, extend NSURLRequest with accessor methods for those custom properties. In your accessor methods, call property(forKey:in:) and setProperty(_:forKey:in:) to associate property values with the request.
 //
 // # Creating requests
 //
-// - init(url:)
-// - init(url:cachePolicy:timeoutInterval:)
+//   - init(url:)
+//   - init(url:cachePolicy:timeoutInterval:)
 //
 // # Working with a cache policy
 //
-// - cachePolicy
-// - NSURLRequest.CachePolicy
+//   - cachePolicy
+//   - NSURLRequest.CachePolicy
 //
 // # Accessing request components
 //
-// - httpMethod
-// - url
-// - httpBody
-// - httpBodyStream
-// - mainDocumentURL
+//   - httpMethod
+//   - url
+//   - httpBody
+//   - httpBodyStream
+//   - mainDocumentURL
 //
 // # Getting header fields
 //
-// - allHTTPHeaderFields
-// - value(forHTTPHeaderField:)
+//   - allHTTPHeaderFields
+//   - value(forHTTPHeaderField:)
 //
 // # Controlling request behavior
 //
-// - timeoutInterval
-// - httpShouldHandleCookies
-// - httpShouldUsePipelining
-// - allowsCellularAccess
+//   - timeoutInterval
+//   - httpShouldHandleCookies
+//   - httpShouldUsePipelining
+//   - allowsCellularAccess
 //
 // # Supporting limited modes
 //
-// - allowsConstrainedNetworkAccess
-// - allowsExpensiveNetworkAccess
+//   - allowsConstrainedNetworkAccess
+//   - allowsExpensiveNetworkAccess
 //
 // # Accessing the service type
 //
-// - networkServiceType
-// - NSURLRequest.NetworkServiceType
+//   - networkServiceType
+//   - NSURLRequest.NetworkServiceType
 //
 // # Supporting secure coding
 //
-// - supportsSecureCoding
+//   - supportsSecureCoding
 //
 // # Indicating the source of the request
 //
-// - attribution
-// - NSURLRequest.Attribution
+//   - attribution
+//   - NSURLRequest.Attribution
 //
 // # Instance Properties
 //
-// - allowsPersistentDNS
-// - allowsUltraConstrainedNetworkAccess
-// - assumesHTTP3Capable
-// - cookiePartitionIdentifier
-// - requiresDNSSECValidation
+//   - allowsPersistentDNS
+//   - allowsUltraConstrainedNetworkAccess
+//   - assumesHTTP3Capable
+//   - cookiePartitionIdentifier
+//   - requiresDNSSECValidation
 //
 // Introduced in macOS 10.2.
 //

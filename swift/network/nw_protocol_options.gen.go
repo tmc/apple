@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWProtocolOptionsType provides static members and constructors for Swift Network.NWProtocolOptions.
+// NWProtocolOptionsType exposes static Swift Network.NWProtocolOptions members on a specific [Library].
 type NWProtocolOptionsType struct {
 	lib *Library
 }

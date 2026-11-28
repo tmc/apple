@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AESGCMSealedBoxType provides static members and constructors for Swift CryptoKit.AES.GCM.SealedBox.
+// AESGCMSealedBoxType exposes static Swift CryptoKit.AES.GCM.SealedBox members on a specific [Library].
 type AESGCMSealedBoxType struct {
 	lib *Library
 }
@@ -231,7 +231,6 @@ func (t AESGCMSealedBoxType) NewCombined[D DataProtocol](combined D) (*AESGCMSea
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
 		called = true
-		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr
 	})
@@ -343,7 +342,6 @@ func (t AESGCMSealedBoxType) NewNonce[C DataProtocol, T DataProtocol](nonce *AES
 		return nil, err
 	}
 	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		called = true
 		called = true
 		_, callErr := bp.Execute(0, uintptr(dst), args, hidden...)
 		return callErr

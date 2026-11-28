@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWConnectionGroupType provides static members and constructors for Swift Network.NWConnectionGroup.
+// NWConnectionGroupType exposes static Swift Network.NWConnectionGroup members on a specific [Library].
 type NWConnectionGroupType struct {
 	lib *Library
 }
@@ -47,39 +47,39 @@ func (t NWConnectionGroupType) AdoptSwiftValue(owned *swiftgo.Value) (*NWConnect
 //
 // # Establishing Group Connectivity
 //
-// - init(with:using:)
-// - NWMulticastGroup
-// - NWGroupDescriptor
-// - start(queue:)
+//   - init(with:using:)
+//   - NWMulticastGroup
+//   - NWGroupDescriptor
+//   - start(queue:)
 //
 // # Sending and Receiving Group Messages
 //
-// - setReceiveHandler(maximumMessageSize:rejectOversizedMessages:handler:)
-// - send(content:to:message:completion:)
-// - NWConnectionGroup.Message
+//   - setReceiveHandler(maximumMessageSize:rejectOversizedMessages:handler:)
+//   - send(content:to:message:completion:)
+//   - NWConnectionGroup.Message
 //
 // # Managing Groups
 //
-// - stateUpdateHandler
-// - NWConnectionGroup.State
-// - state
-// - cancel()
+//   - stateUpdateHandler
+//   - NWConnectionGroup.State
+//   - state
+//   - cancel()
 //
 // # Inspecting Groups
 //
-// - descriptor
-// - parameters
-// - queue
+//   - descriptor
+//   - parameters
+//   - queue
 //
 // # Instance Properties
 //
-// - newConnectionHandler
+//   - newConnectionHandler
 //
 // # Instance Methods
 //
-// - extract(connectionTo:using:)
-// - metadata(definition:)
-// - reinsert(connection:)
+//   - extract(connectionTo:using:)
+//   - metadata(definition:)
+//   - reinsert(connection:)
 //
 // Introduced in macOS 11.0.
 //

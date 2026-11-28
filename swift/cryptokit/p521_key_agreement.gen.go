@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P521KeyAgreementType provides static members and constructors for Swift CryptoKit.P521.KeyAgreement.
+// P521KeyAgreementType exposes static Swift CryptoKit.P521.KeyAgreement members on a specific [Library].
 type P521KeyAgreementType struct {
 	lib *Library
 }

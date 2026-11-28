@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// FloatingPointSignType provides static members and constructors for Swift Swift.FloatingPointSign.
+// FloatingPointSignType exposes static Swift Swift.FloatingPointSign members on a specific [Library].
 type FloatingPointSignType struct {
 	lib *Library
 }

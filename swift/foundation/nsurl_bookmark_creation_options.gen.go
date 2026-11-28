@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSURLBookmarkCreationOptionsType provides static members and constructors for Swift Foundation.NSURL.BookmarkCreationOptions.
+// NSURLBookmarkCreationOptionsType exposes static Swift Foundation.NSURL.BookmarkCreationOptions members on a specific [Library].
 type NSURLBookmarkCreationOptionsType struct {
 	lib *Library
 }
@@ -47,16 +47,16 @@ func (t NSURLBookmarkCreationOptionsType) AdoptSwiftValue(owned *swiftgo.Value) 
 //
 // # Creating a bookmark creation option
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // # Options
 //
-// - minimalBookmark
-// - suitableForBookmarkFile
-// - withSecurityScope
-// - securityScopeAllowOnlyReadAccess
-// - withoutImplicitSecurityScope
-// - preferFileIDResolution
+//   - minimalBookmark
+//   - suitableForBookmarkFile
+//   - withSecurityScope
+//   - securityScopeAllowOnlyReadAccess
+//   - withoutImplicitSecurityScope
+//   - preferFileIDResolution
 //
 // Introduced in macOS 10.6.
 //

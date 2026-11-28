@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.
+// AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttributeType struct {
 	lib *Library
 }
@@ -42,7 +42,7 @@ func (t AttributeScopesFoundationAttributesNumberFormatAttributesSymbolAttribute
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol
 //
 // Introduced in macOS 12.0.
 //

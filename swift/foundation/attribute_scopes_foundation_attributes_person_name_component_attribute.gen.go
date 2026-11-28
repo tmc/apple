@@ -10,7 +10,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesPersonNameComponentAttributeType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.
+// AttributeScopesFoundationAttributesPersonNameComponentAttributeType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.PersonNameComponentAttribute members on a specific [Library].
 type AttributeScopesFoundationAttributesPersonNameComponentAttributeType struct {
 	lib *Library
 }
@@ -44,7 +44,7 @@ func (t AttributeScopesFoundationAttributesPersonNameComponentAttributeType) Ado
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component
+//   - AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component
 //
 // Introduced in macOS 12.0.
 //

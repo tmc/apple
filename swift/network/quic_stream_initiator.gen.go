@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// QUICStreamInitiatorType provides static members and constructors for Swift Network.QUICStream.Initiator.
+// QUICStreamInitiatorType exposes static Swift Network.QUICStream.Initiator members on a specific [Library].
 type QUICStreamInitiatorType struct {
 	lib *Library
 }
@@ -49,8 +49,8 @@ func (t QUICStreamInitiatorType) AdoptSwiftValue(owned *swiftgo.Value) (*QUICStr
 //
 // # Enumeration Cases
 //
-// - QUICStream.Initiator.client
-// - QUICStream.Initiator.server
+//   - QUICStream.Initiator.client
+//   - QUICStream.Initiator.server
 //
 // Introduced in macOS 26.0.
 //
@@ -140,6 +140,8 @@ func (t QUICStreamInitiatorType) Equal(lhs *QUICStreamInitiator, rhs *QUICStream
 }
 
 // QUICStreamInitiatorEqual calls Swift QUICStream.Initiator.==(a:b:).
+//
+// Prefer [QUICStreamInitiator.Equal] when comparing an existing value.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
 func QUICStreamInitiatorEqual(lhs *QUICStreamInitiator, rhs *QUICStreamInitiator) (bool, error) {
 	return Default().QUICStreamInitiator().Equal(lhs, rhs)

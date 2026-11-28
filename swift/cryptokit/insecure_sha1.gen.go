@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// InsecureSHA1Type provides static members and constructors for Swift CryptoKit.Insecure.SHA1.
+// InsecureSHA1Type exposes static Swift CryptoKit.Insecure.SHA1 members on a specific [Library].
 type InsecureSHA1Type struct {
 	lib *Library
 }

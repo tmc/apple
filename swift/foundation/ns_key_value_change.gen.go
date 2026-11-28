@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSKeyValueChangeType provides static members and constructors for Swift Foundation.NSKeyValueChange.
+// NSKeyValueChangeType exposes static Swift Foundation.NSKeyValueChange members on a specific [Library].
 type NSKeyValueChangeType struct {
 	lib *Library
 }
@@ -45,14 +45,14 @@ func (t NSKeyValueChangeType) AdoptSwiftValue(owned *swiftgo.Value) (*NSKeyValue
 //
 // # Constants
 //
-// - NSKeyValueChange.setting
-// - NSKeyValueChange.insertion
-// - NSKeyValueChange.removal
-// - NSKeyValueChange.replacement
+//   - NSKeyValueChange.setting
+//   - NSKeyValueChange.insertion
+//   - NSKeyValueChange.removal
+//   - NSKeyValueChange.replacement
 //
 // # Initializers
 //
-// - init(rawValue:)
+//   - init(rawValue:)
 //
 // Introduced in macOS 10.0.
 //

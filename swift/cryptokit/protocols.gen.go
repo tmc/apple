@@ -34,7 +34,7 @@ func (l *Library) HashFunctionProtocol() (swiftruntime.Protocol, error) {
 //
 // # Instance Methods
 //
-// - encapsulate()
+//   - encapsulate()
 //
 // Introduced in macOS 14.0.
 //
@@ -55,19 +55,19 @@ func (l *Library) KEMPublicKeyProtocol() (swiftruntime.Protocol, error) {
 //
 // # Associated Types
 //
-// - PublicKey
+//   - PublicKey
 //
 // # Instance Properties
 //
-// - publicKey
+//   - publicKey
 //
 // # Instance Methods
 //
-// - decapsulate(_:)
+//   - decapsulate(_:)
 //
 // # Type Methods
 //
-// - generate()
+//   - generate()
 //
 // Introduced in macOS 14.0.
 //
@@ -187,16 +187,16 @@ func (l *Library) DiffieHellmanKeyAgreementProtocol() (swiftruntime.Protocol, er
 //
 // # Retrieving the code length
 //
-// - byteCount
+//   - byteCount
 //
 // # Comparing codes
 //
-// - ==(_:_:)
-// - ==(_:_:)
+//   - ==(_:_:)
+//   - ==(_:_:)
 //
 // # Default Implementations
 //
-// - CustomStringConvertible Implementations
+//   - CustomStringConvertible Implementations
 //
 // Introduced in macOS 10.15.
 //
@@ -214,9 +214,16 @@ func (l *Library) MessageAuthenticationCodeProtocol() (swiftruntime.Protocol, er
 // DataProtocol is the Go constraint interface for Swift Foundation.DataProtocol conformers.
 type DataProtocol = foundation.DataProtocol
 
-// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
-func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+// DataProtocolDescriptor returns the Swift protocol descriptor for Foundation.DataProtocol.
+func (l *Library) DataProtocolDescriptor() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation12DataProtocolMp")
+}
+
+// DataProtocolProtocol returns the Swift protocol descriptor for Foundation.DataProtocol.
+//
+// Deprecated: Use [Library.DataProtocolDescriptor].
+func (l *Library) DataProtocolProtocol() (swiftruntime.Protocol, error) {
+	return l.DataProtocolDescriptor()
 }
 
 // ContiguousBytes is the Go constraint interface for Swift Foundation.ContiguousBytes conformers.
@@ -225,4 +232,15 @@ type ContiguousBytes = foundation.ContiguousBytes
 // ContiguousBytesProtocol returns the Swift protocol descriptor for Foundation.ContiguousBytes.
 func (l *Library) ContiguousBytesProtocol() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s10Foundation15ContiguousBytesMp")
+}
+
+// RandomAccessCollection is the Go constraint interface for Swift Swift.RandomAccessCollection conformers.
+type RandomAccessCollection interface {
+	SwiftValue() *swiftgo.Value
+	SwiftType() (swiftruntime.Type, error)
+}
+
+// RandomAccessCollectionProtocol returns the Swift protocol descriptor for Swift.RandomAccessCollection.
+func (l *Library) RandomAccessCollectionProtocol() (swiftruntime.Protocol, error) {
+	return l.Protocol("$sSkMp")
 }

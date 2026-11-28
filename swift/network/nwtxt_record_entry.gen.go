@@ -14,7 +14,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NWTXTRecordEntryType provides static members and constructors for Swift Network.NWTXTRecord.Entry.
+// NWTXTRecordEntryType exposes static Swift Network.NWTXTRecord.Entry members on a specific [Library].
 type NWTXTRecordEntryType struct {
 	lib *Library
 }
@@ -48,21 +48,21 @@ func (t NWTXTRecordEntryType) AdoptSwiftValue(owned *swiftgo.Value) (*NWTXTRecor
 //
 // # Entry Types
 //
-// - NWTXTRecord.Entry.none
-// - NWTXTRecord.Entry.empty
-// - NWTXTRecord.Entry.string(_:)
+//   - NWTXTRecord.Entry.none
+//   - NWTXTRecord.Entry.empty
+//   - NWTXTRecord.Entry.string(_:)
 //
 // # Enumeration Cases
 //
-// - NWTXTRecord.Entry.data(_:)
+//   - NWTXTRecord.Entry.data(_:)
 //
 // # Initializers
 //
-// - init(_:)
+//   - init(_:)
 //
 // # Instance Properties
 //
-// - data
+//   - data
 //
 // Introduced in macOS 10.15.
 //
@@ -510,6 +510,8 @@ func (t NWTXTRecordEntryType) Equal(lhs *NWTXTRecordEntry, rhs *NWTXTRecordEntry
 }
 
 // NWTXTRecordEntryEqual calls Swift NWTXTRecord.Entry.==(lhs:rhs:).
+//
+// Prefer [NWTXTRecordEntry.Equal] when comparing an existing value.
 func NWTXTRecordEntryEqual(lhs *NWTXTRecordEntry, rhs *NWTXTRecordEntry) (bool, error) {
 	return Default().NWTXTRecordEntry().Equal(lhs, rhs)
 }

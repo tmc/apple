@@ -11,7 +11,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// PredicateExpressionsNilLiteralType provides static members and constructors for Swift Foundation.PredicateExpressions.NilLiteral.
+// PredicateExpressionsNilLiteralType exposes static Swift Foundation.PredicateExpressions.NilLiteral members on a specific [Library].
 type PredicateExpressionsNilLiteralType struct {
 	lib *Library
 }
@@ -54,7 +54,7 @@ func (t PredicateExpressionsNilLiteralType) SwiftType(typeArgs ...swiftruntime.T
 //
 // # Initializers
 //
-// - init()
+//   - init()
 //
 // Introduced in macOS 14.0.
 //

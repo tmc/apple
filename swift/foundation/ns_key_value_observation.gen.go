@@ -12,7 +12,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// NSKeyValueObservationType provides static members and constructors for Swift Foundation.NSKeyValueObservation.
+// NSKeyValueObservationType exposes static Swift Foundation.NSKeyValueObservation members on a specific [Library].
 type NSKeyValueObservationType struct {
 	lib *Library
 }
@@ -44,7 +44,7 @@ func (t NSKeyValueObservationType) AdoptSwiftValue(owned *swiftgo.Value) (*NSKey
 //
 // # Instance Methods
 //
-// - invalidate()
+//   - invalidate()
 //
 // Introduced in macOS 10.10.
 //

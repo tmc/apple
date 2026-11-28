@@ -13,7 +13,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// HashedAuthenticationCodeType provides static members and constructors for Swift CryptoKit.HashedAuthenticationCode.
+// HashedAuthenticationCodeType exposes static Swift CryptoKit.HashedAuthenticationCode members on a specific [Library].
 type HashedAuthenticationCodeType struct {
 	lib *Library
 }

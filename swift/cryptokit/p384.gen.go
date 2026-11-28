@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// P384Type provides static members and constructors for Swift CryptoKit.P384.
+// P384Type exposes static Swift CryptoKit.P384 members on a specific [Library].
 type P384Type struct {
 	lib *Library
 }
@@ -43,8 +43,8 @@ func (t P384Type) AdoptSwiftValue(owned *swiftgo.Value) (*P384, error) {
 //
 // # Performing operations
 //
-// - P384.KeyAgreement
-// - P384.Signing
+//   - P384.KeyAgreement
+//   - P384.Signing
 //
 // Introduced in macOS 10.15.
 //

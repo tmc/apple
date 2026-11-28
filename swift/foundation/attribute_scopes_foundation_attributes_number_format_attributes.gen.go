@@ -9,7 +9,7 @@ import (
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
-// AttributeScopesFoundationAttributesNumberFormatAttributesType provides static members and constructors for Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes.
+// AttributeScopesFoundationAttributesNumberFormatAttributesType exposes static Swift Foundation.AttributeScopes.FoundationAttributes.NumberFormatAttributes members on a specific [Library].
 type AttributeScopesFoundationAttributesNumberFormatAttributesType struct {
 	lib *Library
 }
@@ -43,13 +43,13 @@ func (t AttributeScopesFoundationAttributesNumberFormatAttributesType) AdoptSwif
 //
 // # Instance Properties
 //
-// - numberPart
-// - numberSymbol
+//   - numberPart
+//   - numberSymbol
 //
 // # Enumerations
 //
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute
-// - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute
+//   - AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute
 //
 // Introduced in macOS 12.0.
 //
