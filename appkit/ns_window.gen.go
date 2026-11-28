@@ -207,6 +207,7 @@ func (nc NSWindowClass) Alloc() NSWindow {
 //   - [NSWindow.SetFrameUsingName]: Sets the window’s frame rectangle by reading the rectangle data stored under a given name from the defaults system.
 //   - [NSWindow.SetFrameUsingNameForce]: Sets the window’s frame rectangle by reading the rectangle data stored under a given name from the defaults system. Can operate on non-resizable windows.
 //   - [NSWindow.SaveFrameUsingName]: Saves the window’s frame rectangle in the user defaults system under a given name.
+//   - [NSWindow.SetFrameAutosaveName]: Sets the name AppKit uses to automatically save the window’s frame rectangle data in the defaults system.
 //   - [NSWindow.FrameAutosaveName]: The name used to automatically save the window’s frame rectangle data in the defaults system.
 //   - [NSWindow.StringWithSavedFrame]: A string representation of the window’s frame rectangle.
 //   - [NSWindow.SetFrameFromString]: Sets the window’s frame rectangle from a given string representation.
@@ -689,6 +690,7 @@ func NSWindowFromID(id objc.ID) NSWindow {
 //   - [INSWindow.SetFrameUsingName]: Sets the window’s frame rectangle by reading the rectangle data stored under a given name from the defaults system.
 //   - [INSWindow.SetFrameUsingNameForce]: Sets the window’s frame rectangle by reading the rectangle data stored under a given name from the defaults system. Can operate on non-resizable windows.
 //   - [INSWindow.SaveFrameUsingName]: Saves the window’s frame rectangle in the user defaults system under a given name.
+//   - [INSWindow.SetFrameAutosaveName]: Sets the name AppKit uses to automatically save the window’s frame rectangle data in the defaults system.
 //   - [INSWindow.FrameAutosaveName]: The name used to automatically save the window’s frame rectangle data in the defaults system.
 //   - [INSWindow.StringWithSavedFrame]: A string representation of the window’s frame rectangle.
 //   - [INSWindow.SetFrameFromString]: Sets the window’s frame rectangle from a given string representation.
@@ -1240,6 +1242,8 @@ type INSWindow interface {
 	SetFrameUsingNameForce(name NSWindowFrameAutosaveName, force bool) bool
 	// Saves the window’s frame rectangle in the user defaults system under a given name.
 	SaveFrameUsingName(name NSWindowFrameAutosaveName)
+	// Sets the name AppKit uses to automatically save the window’s frame rectangle data in the defaults system.
+	SetFrameAutosaveName(name NSWindowFrameAutosaveName) bool
 	// The name used to automatically save the window’s frame rectangle data in the defaults system.
 	FrameAutosaveName() NSWindowFrameAutosaveName
 	// A string representation of the window’s frame rectangle.
@@ -3191,6 +3195,22 @@ func (w NSWindow) SetFrameUsingNameForce(name NSWindowFrameAutosaveName, force b
 // [UserDefaults]: https://developer.apple.com/documentation/Foundation/UserDefaults
 func (w NSWindow) SaveFrameUsingName(name NSWindowFrameAutosaveName) {
 	objc.Send[objc.ID](w.ID, objc.Sel("saveFrameUsingName:"), objc.String(string(name)))
+}
+
+// Sets the name AppKit uses to automatically save the window’s frame
+// rectangle data in the defaults system.
+//
+// name: The name to use for the window’s frame rectangle.
+//
+// # Return Value
+//
+// true if the specified name is acceptable and another window isn’t already
+// using it; otherwise, false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSWindow/setFrameAutosaveName(_:)
+func (w NSWindow) SetFrameAutosaveName(name NSWindowFrameAutosaveName) bool {
+	rv := objc.Send[bool](w.ID, objc.Sel("setFrameAutosaveName:"), objc.String(string(name)))
+	return rv
 }
 
 // Sets the window’s frame rectangle from a given string representation.
