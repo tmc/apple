@@ -30,8 +30,8 @@ or install with `go build -o ...` until they are aliased or migrated.
 | [`ui/`](ui/) | `ax-space-inspector` (`x/axuiautomation` + `x/skylight`) |
 | [`coregraphics/`](coregraphics/) | `displays` |
 | [`coretext/`](coretext/) | `glyphruns` |
-| [`spritekit/`](spritekit/) | `bounce` |
-| [`webkit/`](webkit/) | `minibrowser` |
+| [`spritekit/`](spritekit/) | `bounce`, `spritekit-sound-physics` |
+| [`webkit/`](webkit/) | `minibrowser`, `webkit-pdf-snap` |
 | [`usernotifications/`](usernotifications/) | `notify` |
 
 ### Audio, Video & Media
@@ -41,7 +41,7 @@ or install with `go build -o ...` until they are aliased or migrated.
 | [`avfaudio/`](avfaudio/) | `audiosay`, `inputtap`, `speechbuffers` |
 | [`avfoundation/`](avfoundation/) | `audiomix` |
 | [`coreaudio/`](coreaudio/) | `systap`, `voltap`, `switchaudio`, `blackhole` |
-| [`coremidi/`](coremidi/) | `midimon` |
+| [`coremidi/`](coremidi/) | `coremidi-dls-synth`, `midimon` |
 | [`media/`](media/) | `duplex-voice-loop`, `screen-vlm-stream`, `vt-metal-vlm` |
 | [`screencapturekit/`](screencapturekit/) | `screenshot`, `streamframes`, `windowlist`, `gpucompute` |
 | [`soundanalysis/`](soundanalysis/) | `listen` |
@@ -52,12 +52,12 @@ or install with `go build -o ...` until they are aliased or migrated.
 | --- | --- |
 | [`accelerate/`](accelerate/) | `bnns-amx-draft`, `matmul` |
 | [`ane/`](ane/) | `e5rtprobe`, `e5rtdispatch`, `surfaceffn`, `modelchain`, `slotgauge`, `statecache` |
-| [`compute/`](compute/) | `ane_fwtofw`, `threeaccel` |
+| [`compute/`](compute/) | `ane_fwtofw`, `threeaccel`, `zerocopy-handoff` |
 | [`coreml/`](coreml/) | `coreml-inspect`, `gomodel`, `multiarray-bytes` |
 | [`espresso/`](espresso/) | `espresso-infer` |
 | [`gpu/`](gpu/) | `iogpucensus`, `unified-trace` |
 | [`iosurface/`](iosurface/) | `ane-metal-pingpong`, `tensorshare` |
-| [`metal/`](metal/) | `icb-decode-graph`, `metal4-ml-compute`, `metal4-ml-network`, `metal4-triangle`, `dispatch-profiler`, `surfacecompute` |
+| [`metal/`](metal/) | `icb-decode-graph`, `metal-energy-roofline`, `metal4-ml-compute`, `metal4-ml-network`, `metal4-triangle`, `dispatch-profiler`, `surfacecompute` |
 | [`metalperformanceshaders/`](metalperformanceshaders/) | `copyallocator`, `imagefilter`, `matrixmultiply` |
 | [`metalperformanceshadersgraph/`](metalperformanceshadersgraph/) | `flash-sdpa-bench`, `mnistdraw`, `mnisttrain`, `mpsgraph` |
 | [`rdma/`](rdma/) | `metal-rdma-allreduce`, `rdmainfo`, `rdmaperf` |
@@ -65,7 +65,7 @@ or install with `go build -o ...` until they are aliased or migrated.
 ### Vision, Speech, Search & NLP
 | Domain | Highlights |
 | --- | --- |
-| [`vision/`](vision/) | `face-detect`, `ocr`, `redact`, `screenctx`, `vlm-ocr-prefilter`, `vndetect`, `vnocr` |
+| [`vision/`](vision/) | `face-detect`, `ocr`, `redact`, `screenctx`, `vision-subject-cutout`, `vlm-ocr-prefilter`, `vndetect`, `vnocr` |
 | [`speech/`](speech/) | `live-dictation` |
 | [`naturallanguage/`](naturallanguage/) | `embedding`, `ngrep`, `nlp`, `nsort` |
 | [`corespotlight/`](corespotlight/) | `index`, `semantic-index` |
@@ -76,12 +76,12 @@ or install with `go build -o ...` until they are aliased or migrated.
 ### System, Kernel, Virtualization & IPC
 | Domain | Highlights |
 | --- | --- |
-| [`kernel/`](kernel/) | `apfs-weight-clone`, `kv-vm-snapshot`, `machexc`, `machportkevent`, `purgeable-kv-pool`, `searchfs`, `vmremap` |
+| [`kernel/`](kernel/) | `apfs-cow-timemachine`, `apfs-weight-clone`, `kv-vm-snapshot`, `machexc`, `machportkevent`, `purgeable-kv-pool`, `searchfs`, `vmremap` |
 | [`mach/`](mach/) | `modelservice` |
 | [`hypervisor/`](hypervisor/) | `hvinfo` |
 | [`virtualization/`](virtualization/) | `agent-microvm`, `vminfo` |
 | [`dispatch/`](dispatch/) | `memorysqueeze`, `parallel-work`, `queues` |
-| [`os/`](os/) | `daemon-activity`, `shm-tensor-ring`, `signpostweb`, `thermal-governor`, `workgroup-decode` |
+| [`os/`](os/) | `daemon-activity`, `os-silicon-top`, `shm-tensor-ring`, `signpostweb`, `thermal-governor`, `workgroup-decode` |
 | [`oslog/`](oslog/) | `logread` |
 | [`xpc/`](xpc/) | `addclient`, `addservice`, `machdemo`, `swiftinterop`, `tensor-broker` |
 | [`diskarbitration/`](diskarbitration/) | `lsdisks` |
@@ -91,7 +91,7 @@ or install with `go build -o ...` until they are aliased or migrated.
 | --- | --- |
 | [`network/`](network/) | `cluster-discovery`, `netperfbench`, `plaintcp`, `txtrecord`, `udpbatchbench` |
 | [`networkextension/`](networkextension/) | `networkextension-*-demo` (10 demos) |
-| [`security/`](security/) | `auth-dialog`, `enclave-model-seal`, `keychain` |
+| [`security/`](security/) | `auth-dialog`, `enclave-model-seal`, `keychain`, `security-gpu-attest` |
 | [`localauthentication/`](localauthentication/) | `authcheck` |
 | [`coreservices/`](coreservices/) | `fsevents`, `workspace-watch` |
 | [`corebluetooth/`](corebluetooth/) | `blescan` |
