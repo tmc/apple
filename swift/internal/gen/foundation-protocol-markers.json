@@ -1,0 +1,15 @@
+[
+  {
+    "swiftName": "Foundation.ContiguousBytes",
+    "conformers": [
+      "Foundation.Data"
+    ]
+  },
+  {
+    "swiftName": "Foundation.DataProtocol",
+    "conformers": [
+      "Foundation.Data",
+      "Foundation.NSData"
+    ]
+  }
+]

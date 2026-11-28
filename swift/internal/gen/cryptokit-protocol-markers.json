@@ -1,0 +1,28 @@
+[
+  {
+    "swiftName": "Foundation.ContiguousBytes",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "conformers": [
+      "CryptoKit.AES.GCM.Nonce",
+      "CryptoKit.ChaChaPoly.Nonce",
+      "CryptoKit.HashedAuthenticationCode",
+      "CryptoKit.Insecure.MD5Digest",
+      "CryptoKit.Insecure.SHA1Digest",
+      "CryptoKit.P256.Signing.ECDSASignature",
+      "CryptoKit.P384.Signing.ECDSASignature",
+      "CryptoKit.P521.Signing.ECDSASignature",
+      "CryptoKit.SHA256Digest",
+      "CryptoKit.SHA384Digest",
+      "CryptoKit.SHA3_256Digest",
+      "CryptoKit.SHA3_384Digest",
+      "CryptoKit.SHA3_512Digest",
+      "CryptoKit.SHA512Digest",
+      "CryptoKit.SharedSecret",
+      "CryptoKit.SymmetricKey"
+    ]
+  },
+  {
+    "swiftName": "Foundation.DataProtocol",
+    "importPath": "github.com/tmc/apple/swift/foundation"
+  }
+]
