@@ -111,7 +111,7 @@ func NewMTLBinaryArchiveDescriptor() MTLBinaryArchiveDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLBinaryArchiveDescriptor/url
 func (b MTLBinaryArchiveDescriptor) Url() foundation.NSURL {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("URL"))
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (b MTLBinaryArchiveDescriptor) SetUrl(value foundation.NSURL) {
