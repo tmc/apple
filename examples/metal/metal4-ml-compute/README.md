@@ -73,7 +73,7 @@ Recorded on **Apple M4 Max**, **macOS 26.6.2 (Build 25G83)**, **Go 1.27.0 (`darw
 | Metal 3 (pipelined) | 68.8 µs | 72.7 µs | 72.7 µs | 72.7 µs | 72.7 µs |
 | Metal 4 (pipelined, 3-alloc ring) | 50.1 µs | 71.5 µs | 71.5 µs | 71.5 µs | 71.5 µs |
 
-Key observations for `mlx-go` decode loops:
+Key observations for GPU decode loops:
 
 - **Synchronous decode step (single-token wait)**: Metal 4 is **1.64x faster at p50**
   (`206.1 µs` vs `337.4 µs`) and cuts p99 tail latency by **1.71x** (`348.8 µs` vs

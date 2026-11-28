@@ -26,7 +26,7 @@ type Browser struct {
 }
 
 // Browse starts browsing for Bonjour services of type serviceType (for example,
-// "_mlxmesh._tcp") on the local network and peer-to-peer links.
+// "_meshdisc._tcp") on the local network and peer-to-peer links.
 //
 // Discovered peers are delivered as [Event] values on [Browser.Events] and can
 // be queried at any time via [Browser.Snapshot]. Cancelling ctx or calling

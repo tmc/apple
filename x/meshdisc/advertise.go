@@ -28,7 +28,7 @@ type Advertiser struct {
 }
 
 // Advertise starts a Network.framework TCP listener and advertises info as a
-// Bonjour service of type serviceType (for example, "_mlxmesh._tcp").
+// Bonjour service of type serviceType (for example, "_meshdisc._tcp").
 //
 // If info.Port is 0, the operating system assigns an ephemeral port, which is
 // reported by [Advertiser.Port] and propagated into the advertised TXT record.

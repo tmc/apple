@@ -42,11 +42,11 @@ func TestNormalizeServiceType(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
-		{in: "_mlxmesh._tcp", want: "_mlxmesh._tcp"},
-		{in: "_mlxmesh._tcp.", want: "_mlxmesh._tcp"},
+		{in: "_meshdisc._tcp", want: "_meshdisc._tcp"},
+		{in: "_meshdisc._tcp.", want: "_meshdisc._tcp"},
 		{in: "_mesh._udp", want: "_mesh._udp"},
 		{in: "", wantErr: true},
-		{in: "mlxmesh", wantErr: true},
+		{in: "meshdisc", wantErr: true},
 	}
 	for _, tc := range cases {
 		got, err := normalizeServiceType(tc.in)

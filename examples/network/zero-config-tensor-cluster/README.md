@@ -6,7 +6,7 @@ Zero-configuration Bonjour + QUIC distributed Metal 4 tensor allreduce cluster d
 
 1. **`github.com/tmc/apple/x/meshdisc`**:
    - Inspects local Thunderbolt, Ethernet, Wi-Fi, and loopback interfaces via `meshdisc.LocalLinks()` (`net.Interfaces`, `nw_path_monitor`, and `/dev/rdma*` probing).
-   - Advertises `_mlxtensor._tcp` (or `_mlxtensor._udp` via `-service`) with each rank's dynamically assigned QUIC UDP port (`quic_port`) and 65-byte ANSI X9.63 P-256 public key (`pub`) in the Bonjour TXT record — no hardcoded ports.
+   - Advertises `_tensormesh._tcp` (or `_tensormesh._udp` via `-service`) with each rank's dynamically assigned QUIC UDP port (`quic_port`) and 65-byte ANSI X9.63 P-256 public key (`pub`) in the Bonjour TXT record — no hardcoded ports.
    - Browses for cluster peers via `meshdisc.Browse` and computes a deterministic coordinator and rank plan with `meshdisc.BuildRendezvousConfig`.
 2. **`github.com/tmc/apple/x/enclave`**:
    - Probes Secure Enclave availability via `enclave.Probe()` and generates P-256 node identity keys via `enclave.Generate` (hardware Secure Enclave when available, with automatic ephemeral software `SecKey` fallback).
@@ -42,7 +42,7 @@ Both Macs bind an ephemeral QUIC UDP port on their preferred Thunderbolt/LAN int
 ### Flags
 
 - `-role` (default `loopback`): `loopback` (2-rank self-contained) or `node` (multi-Mac LAN)
-- `-service` (default `_mlxtensor._tcp`): Bonjour service type (`_mlxtensor._tcp` or `_mlxtensor._udp`)
+- `-service` (default `_tensormesh._tcp`): Bonjour service type (`_tensormesh._tcp` or `_tensormesh._udp`)
 - `-cluster`: cluster session name (auto-generated in loopback mode)
 - `-psk`: pre-shared key secret for headless TLS 1.3 QUIC
 - `-name`: node name in `-role=node` mode (default: hostname)
@@ -65,11 +65,11 @@ CGO_ENABLED=0 go run ./examples/network/zero-config-tensor-cluster
 From `CGO_ENABLED=0 go run ./examples/network/zero-config-tensor-cluster` (16 MiB / 4,194,304 `float32`s per rank, 32 MiB bidirectional across 4 QUIC streams):
 
 ```text
-Zero-Config Tensor Cluster Allreduce (_mlxtensor._tcp, zctc-11280-953000)
+Zero-Config Tensor Cluster Allreduce (_tensormesh._tcp, zctc-11280-953000)
   GPU            : Apple M4 Max (Metal 4 compute)
   Enclave P-256  : hardware Secure Enclave active
   Local links    : bridge0(thunderbolt+tb,mtu=1500), lo0(loopback,mtu=16384), en3(ethernet,mtu=1500), en0(wifi,mtu=1500), utun6(other,mtu=1280), en31(ethernet,mtu=1500)
-  Discovery      : Bonjour _mlxtensor._tcp -> 127.0.0.1:62984 in 1.015553s (world_size=2 backend=jaccl tb_mesh=true)
+  Discovery      : Bonjour _tensormesh._tcp -> 127.0.0.1:62984 in 1.015553s (world_size=2 backend=jaccl tb_mesh=true)
   Attestation    : mutual P-256 ECDSA-SHA256 OK (rank0->rank1=eb6e70bedb06ca5f in 104.143ms, rank1->rank0=e0794a7e0f48e8e7 in 77.99ms)
   Tensor         : 16.00 MiB (4194304 float32s) per rank across 4 bidirectional QUIC streams (IDs=[8 12 16 20])
   QUIC exchange  : 32.00 MiB bidirectional in 704.899ms (45.40 MiB/s aggregate)

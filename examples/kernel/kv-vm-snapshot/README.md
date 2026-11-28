@@ -1,7 +1,7 @@
 # kv-vm-snapshot
 
 Prototype of macOS virtual-memory primitives for LLM KV-cache prefix sharing and
-memory-pressure shedding (targeting `mlxlm/kvcache`), using zero cgo (`purego`
+memory-pressure shedding (for KV-cache prefix branching), using zero cgo (`purego`
 bindings from `github.com/tmc/apple` + Go stdlib only).
 
 ## What it demonstrates
@@ -121,7 +121,7 @@ PASS
 ok  	github.com/tmc/apple/examples/kernel/kv-vm-snapshot	0.504s
 ```
 
-## Notes for `mlxlm/kvcache`
+## Notes for KV-cache integration
 
 - **CoW fork vs. same-task read ledgering**: `mach_vm_remap(copy=true)` avoids
   copying physical pages on fork (~70–815 µs for 64 MiB–1 GiB) and isolates

@@ -7,10 +7,10 @@
 // nw_browser, nw_txt_record, nw_path_monitor) through purego bindings with
 // CGO_ENABLED=0, combined with local interface and Thunderbolt link probing.
 //
-// Nodes advertise a Bonjour service type such as "_mlxmesh._tcp" with
+// Nodes advertise a Bonjour service type such as "_meshdisc._tcp" with
 // hardware and transport metadata in the TXT record:
 //
-//	adv, err := meshdisc.Advertise(ctx, "_mlxmesh._tcp", meshdisc.PeerInfo{
+//	adv, err := meshdisc.Advertise(ctx, "_meshdisc._tcp", meshdisc.PeerInfo{
 //		ID:       "node-a",
 //		Name:     "mac-studio-a",
 //		Hardware: "Apple M3 Ultra 256GB",
@@ -24,7 +24,7 @@
 // Peers browse for the same service type and assemble a deterministic
 // coordinator and rank plan with [BuildRendezvousConfig]:
 //
-//	browser, err := meshdisc.Browse(ctx, "_mlxmesh._tcp")
+//	browser, err := meshdisc.Browse(ctx, "_meshdisc._tcp")
 //	if err != nil {
 //		return err
 //	}

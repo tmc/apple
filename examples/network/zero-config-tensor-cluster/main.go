@@ -40,7 +40,7 @@ import (
 )
 
 const (
-	defaultServiceType = "_mlxtensor._tcp"
+	defaultServiceType = "_tensormesh._tcp"
 	defaultALPN        = "zctc-v1"
 )
 
@@ -586,7 +586,7 @@ func printLoopbackReport(res clusterResult) {
 func main() {
 	var cfg clusterConfig
 	flag.StringVar(&cfg.Role, "role", "loopback", "execution mode: loopback (2-rank self-contained) or node (multi-Mac LAN)")
-	flag.StringVar(&cfg.ServiceType, "service", defaultServiceType, "Bonjour service type (_mlxtensor._tcp or _mlxtensor._udp)")
+	flag.StringVar(&cfg.ServiceType, "service", defaultServiceType, "Bonjour service type (_tensormesh._tcp or _tensormesh._udp)")
 	flag.StringVar(&cfg.Cluster, "cluster", "", "cluster session name (auto-generated in loopback mode)")
 	flag.StringVar(&cfg.PSK, "psk", "zero-config-tensor-cluster-demo-psk", "pre-shared key secret for headless TLS 1.3 QUIC")
 	flag.StringVar(&cfg.NodeName, "name", "", "node name in -role=node mode (default: hostname)")

@@ -18,7 +18,7 @@
 // NSProcessInfo latency-critical activity and an IOKit sleep assertion under
 // a single [Guard]:
 //
-//	g, err := daemon.AcquireLatencyCritical("lmserve inference loop")
+//	g, err := daemon.AcquireLatencyCritical("inference server loop")
 //	if err != nil {
 //		log.Fatal(err)
 //	}

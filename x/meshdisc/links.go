@@ -286,7 +286,7 @@ type RankAssignment struct {
 }
 
 // RendezvousConfig is a deterministic coordinator and rank plan derived from
-// discovered peers, suitable for bootstrapping mlx-go-mesh or x/jaccl clusters.
+// discovered peers, suitable for bootstrapping compute mesh or x/jaccl clusters.
 type RendezvousConfig struct {
 	Coordinator     string           `json:"coordinator"`
 	CoordinatorID   string           `json:"coordinator_id"`

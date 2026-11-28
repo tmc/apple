@@ -18,7 +18,7 @@ import (
 
 const (
 	// DefaultServiceType is the default Bonjour service type for mesh discovery.
-	DefaultServiceType = "_mlxmesh._tcp"
+	DefaultServiceType = "_meshdisc._tcp"
 
 	// DefaultDomain is the default Bonjour browse and advertise domain.
 	DefaultDomain = "local."

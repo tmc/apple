@@ -5,8 +5,8 @@ Zero-configuration Bonjour peer discovery, local Thunderbolt/LAN link inspection
 ## What It Does
 
 1. Inspects local network interfaces via `meshdisc.LocalLinks()` (`net.Interfaces`, `nw_path_monitor`, Thunderbolt bridge detection, and `/dev/rdma*` probe).
-2. Advertises the local Mac as an `_mlxmesh._tcp` Bonjour service using `nw_listener`, `nw_advertise_descriptor`, and `nw_txt_record`, attaching hardware (`machdep.cpu.brand_string` + RAM), CPU count, architecture, and Thunderbolt link metadata.
-3. Browses for `_mlxmesh._tcp` peers on the local host and LAN using `nw_browser`, resolving peer endpoints and TXT records.
+2. Advertises the local Mac as an `_meshdisc._tcp` Bonjour service using `nw_listener`, `nw_advertise_descriptor`, and `nw_txt_record`, attaching hardware (`machdep.cpu.brand_string` + RAM), CPU count, architecture, and Thunderbolt link metadata.
+3. Browses for `_meshdisc._tcp` peers on the local host and LAN using `nw_browser`, resolving peer endpoints and TXT records.
 4. Builds a deterministic coordinator and rank assignment table via `meshdisc.BuildRendezvousConfig`.
 
 ## Usage
@@ -17,7 +17,7 @@ CGO_ENABLED=0 go run ./examples/network/cluster-discovery
 
 Optional flags:
 
-- `-service`: Bonjour service type (default `_mlxmesh._tcp`)
+- `-service`: Bonjour service type (default `_meshdisc._tcp`)
 - `-name`: Bonjour instance name (default hostname)
 - `-id`: node identifier (default instance name)
 - `-rank`: optional explicit rank hint in TXT record
@@ -34,7 +34,7 @@ CGO_ENABLED=0 go test -v -count=1 ./x/meshdisc ./examples/network/cluster-discov
 ## Measured Output (Apple M4 Max, 128 GB, macOS)
 
 ```text
-Cluster Discovery (_mlxmesh._tcp)
+Cluster Discovery (_meshdisc._tcp)
   Local node : m4max (id=m4max)
   Hardware   : Apple M4 Max (128GB)
   Endpoint   : 10.0.28.201:51453 (domain=local.)
