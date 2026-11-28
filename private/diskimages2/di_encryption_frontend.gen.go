@@ -309,7 +309,7 @@ func (d DIEncryptionFrontend) ConsoleAskForPassphraseWithUseStdinUsageError(stdi
 
 }
 func (d DIEncryptionFrontend) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIEncryptionFrontend) GenerateAuthTableWithError() (unsafe.Pointer, error) {
 	var errorPtr objc.ID

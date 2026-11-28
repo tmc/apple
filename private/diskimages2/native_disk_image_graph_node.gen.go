@@ -47,6 +47,7 @@ func (nc NativeDiskImageGraphNodeClass) Alloc() NativeDiskImageGraphNode {
 // # Methods
 //
 //   - [NativeDiskImageGraphNode.FilePath]
+//   - [NativeDiskImageGraphNode.SetFilePath]
 //   - [NativeDiskImageGraphNode.InitWithURLTagUUIDParentNodeMetadataIsCache]
 type NativeDiskImageGraphNode struct {
 	DiskImageGraphNode
@@ -65,6 +66,7 @@ var _ INativeDiskImageGraphNode = NativeDiskImageGraphNode{}
 // # Methods
 //
 //   - [INativeDiskImageGraphNode.FilePath]
+//   - [INativeDiskImageGraphNode.SetFilePath]
 //   - [INativeDiskImageGraphNode.InitWithURLTagUUIDParentNodeMetadataIsCache]
 type INativeDiskImageGraphNode interface {
 	IDiskImageGraphNode
@@ -72,6 +74,7 @@ type INativeDiskImageGraphNode interface {
 	// Topic: Methods
 
 	FilePath() foundation.NSURL
+	SetFilePath(path objectivec.IObject)
 	InitWithURLTagUUIDParentNodeMetadataIsCache(url foundation.NSURL, tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) NativeDiskImageGraphNode
 }
 
@@ -120,6 +123,9 @@ func NewNativeDiskImageGraphNodeWithURLTagUUIDParentNodeMetadataIsCache(url foun
 	return NativeDiskImageGraphNodeFromID(rv)
 }
 
+func (n NativeDiskImageGraphNode) SetFilePath(path objectivec.IObject) {
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setFilePath:"), path)
+}
 func (n NativeDiskImageGraphNode) InitWithURLTagUUIDParentNodeMetadataIsCache(url foundation.NSURL, tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) NativeDiskImageGraphNode {
 	rv := objc.SendIfResponds[NativeDiskImageGraphNode](n.ID, objc.Sel("initWithURL:tag:UUID:parentNode:metadata:isCache:"), url, tag, uid, node, metadata, cache)
 	return rv

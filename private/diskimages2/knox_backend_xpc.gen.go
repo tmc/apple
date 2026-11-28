@@ -48,7 +48,6 @@ func (kc KNOXBackendXPCClass) Alloc() KNOXBackendXPC {
 //
 //   - [KNOXBackendXPC.URL]
 //   - [KNOXBackendXPC.SetURL]
-//   - [KNOXBackendXPC.Key]
 //   - [KNOXBackendXPC.InitWithURLKey]
 type KNOXBackendXPC struct {
 	BackendXPC
@@ -68,7 +67,6 @@ var _ IKNOXBackendXPC = KNOXBackendXPC{}
 //
 //   - [IKNOXBackendXPC.URL]
 //   - [IKNOXBackendXPC.SetURL]
-//   - [IKNOXBackendXPC.Key]
 //   - [IKNOXBackendXPC.InitWithURLKey]
 type IKNOXBackendXPC interface {
 	IBackendXPC
@@ -77,7 +75,6 @@ type IKNOXBackendXPC interface {
 
 	URL() IDIURL
 	SetURL(value IDIURL)
-	Key() unsafe.Pointer
 	InitWithURLKey(url foundation.NSURL, key unsafe.Pointer) KNOXBackendXPC
 }
 
@@ -123,8 +120,4 @@ func (k KNOXBackendXPC) URL() IDIURL {
 }
 func (k KNOXBackendXPC) SetURL(value IDIURL) {
 	objc.SendIfResponds[struct{}](k.ID, objc.Sel("setURL:"), value)
-}
-func (k KNOXBackendXPC) Key() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](k.ID, objc.Sel("key"))
-	return rv
 }

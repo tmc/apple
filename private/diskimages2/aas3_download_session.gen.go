@@ -176,21 +176,21 @@ func NewAAS3DownloadSessionWithURLStreamBaseMaxAttemptsPauseIntervalMaxRequestsI
 }
 
 func (a AAS3DownloadSession) AddBytesDownloaded(downloaded uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("addBytesDownloaded:"), downloaded)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("addBytesDownloaded:"), downloaded)
 }
 func (a AAS3DownloadSession) AddRequest(request objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("addRequest:"), request)
 	return rv
 }
 func (a AAS3DownloadSession) CacheDocument(document objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("cacheDocument:"), document)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cacheDocument:"), document)
 }
 func (a AAS3DownloadSession) EnqueueRequestWithSizeAtOffsetDestinationBufferDestinationStreamCompletionSemaphore(size uint64, offset int64, buffer string, stream *AAAsyncByteStreamImpl, semaphore objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enqueueRequestWithSize:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), stream, semaphore)
 	return objectivec.Object{ID: rv}
 }
 func (a AAS3DownloadSession) InvalidateAndCancel() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("invalidateAndCancel"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("invalidateAndCancel"))
 }
 func (a AAS3DownloadSession) IsCancelled() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("isCancelled"))
@@ -205,7 +205,7 @@ func (a AAS3DownloadSession) ReadToBufferSizeAtOffset(buffer unsafe.Pointer, siz
 	return rv
 }
 func (a AAS3DownloadSession) RemoveRequest(request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("removeRequest:"), request)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("removeRequest:"), request)
 }
 func (a AAS3DownloadSession) SyncRequests() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("syncRequests"))
@@ -217,7 +217,7 @@ func (a AAS3DownloadSession) InitWithURLStreamBaseMaxAttemptsPauseIntervalMaxReq
 }
 
 func (_AAS3DownloadSessionClass AAS3DownloadSessionClass) CompleteRequestDataResponseError(request objectivec.IObject, data objectivec.IObject, response objectivec.IObject, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AAS3DownloadSessionClass.class), objc.Sel("completeRequest:data:response:error:"), request, data, response, error_)
+	objc.SendIfResponds[struct{}](objc.ID(_AAS3DownloadSessionClass.class), objc.Sel("completeRequest:data:response:error:"), request, data, response, error_)
 }
 
 func (a AAS3DownloadSession) BytesDownloaded() uint64 {
@@ -274,7 +274,7 @@ func (a AAS3DownloadSession) StreamBase() unsafe.Pointer {
 	return rv
 }
 func (a AAS3DownloadSession) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("URL"))
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AAS3DownloadSession) UrlSession() foundation.URLSession {

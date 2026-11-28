@@ -130,10 +130,10 @@ func NewDIShadowNodeWithURLIsCache(url foundation.NSURL, cache bool) DIShadowNod
 }
 
 func (d DIShadowNode) CreateBackendWithFlags(flags int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createBackendWithFlags:"), flags)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("createBackendWithFlags:"), flags)
 }
 func (d DIShadowNode) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIShadowNode) InitWithCoder(coder foundation.INSCoder) DIShadowNode {
 	rv := objc.SendIfResponds[DIShadowNode](d.ID, objc.Sel("initWithCoder:"), coder)

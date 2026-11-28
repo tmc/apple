@@ -56,7 +56,6 @@ func (dc DiskImageParamsXPCClass) Alloc() DiskImageParamsXPC {
 //   - [DiskImageParamsXPC.SetCacheBackendXPC]
 //   - [DiskImageParamsXPC.CacheURL]
 //   - [DiskImageParamsXPC.SetCacheURL]
-//   - [DiskImageParamsXPC.CreateShadowDiskImageWithBackendNumBlocksSinkDiskImageCache_onlyStack_size]
 //   - [DiskImageParamsXPC.EncodeWithCoder]
 //   - [DiskImageParamsXPC.InstanceID]
 //   - [DiskImageParamsXPC.SetInstanceID]
@@ -65,7 +64,6 @@ func (dc DiskImageParamsXPCClass) Alloc() DiskImageParamsXPC {
 //   - [DiskImageParamsXPC.LockBackendsWithError]
 //   - [DiskImageParamsXPC.LockBackendsWithWritableOnlyError]
 //   - [DiskImageParamsXPC.LockWritableBackendsWithError]
-//   - [DiskImageParamsXPC.LockableResources]
 //   - [DiskImageParamsXPC.MountedOnAPFS]
 //   - [DiskImageParamsXPC.NumBlocks]
 //   - [DiskImageParamsXPC.SetBlockSizeError]
@@ -100,7 +98,6 @@ var _ IDiskImageParamsXPC = DiskImageParamsXPC{}
 //   - [IDiskImageParamsXPC.SetCacheBackendXPC]
 //   - [IDiskImageParamsXPC.CacheURL]
 //   - [IDiskImageParamsXPC.SetCacheURL]
-//   - [IDiskImageParamsXPC.CreateShadowDiskImageWithBackendNumBlocksSinkDiskImageCache_onlyStack_size]
 //   - [IDiskImageParamsXPC.EncodeWithCoder]
 //   - [IDiskImageParamsXPC.InstanceID]
 //   - [IDiskImageParamsXPC.SetInstanceID]
@@ -109,7 +106,6 @@ var _ IDiskImageParamsXPC = DiskImageParamsXPC{}
 //   - [IDiskImageParamsXPC.LockBackendsWithError]
 //   - [IDiskImageParamsXPC.LockBackendsWithWritableOnlyError]
 //   - [IDiskImageParamsXPC.LockWritableBackendsWithError]
-//   - [IDiskImageParamsXPC.LockableResources]
 //   - [IDiskImageParamsXPC.MountedOnAPFS]
 //   - [IDiskImageParamsXPC.NumBlocks]
 //   - [IDiskImageParamsXPC.SetBlockSizeError]
@@ -133,7 +129,6 @@ type IDiskImageParamsXPC interface {
 	SetCacheBackendXPC(value IBackendXPC)
 	CacheURL() foundation.NSURL
 	SetCacheURL(value foundation.NSURL)
-	CreateShadowDiskImageWithBackendNumBlocksSinkDiskImageCache_onlyStack_size(backend unsafe.Pointer, blocks uint64, image unsafe.Pointer, cache_only bool, stack_size uint64) unsafe.Pointer
 	EncodeWithCoder(coder foundation.INSCoder)
 	InstanceID() foundation.NSUUID
 	SetInstanceID(value foundation.NSUUID)
@@ -142,7 +137,6 @@ type IDiskImageParamsXPC interface {
 	LockBackendsWithError() (bool, error)
 	LockBackendsWithWritableOnlyError(only bool) (bool, error)
 	LockWritableBackendsWithError() (bool, error)
-	LockableResources() unsafe.Pointer
 	MountedOnAPFS() bool
 	NumBlocks() uint64
 	SetBlockSizeError(size uint64) (bool, error)
@@ -195,12 +189,8 @@ func (d DiskImageParamsXPC) AllowOnDiskCacheWithSinkDiskImage(image unsafe.Point
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("allowOnDiskCacheWithSinkDiskImage:"), image)
 	return rv
 }
-func (d DiskImageParamsXPC) CreateShadowDiskImageWithBackendNumBlocksSinkDiskImageCache_onlyStack_size(backend unsafe.Pointer, blocks uint64, image unsafe.Pointer, cache_only bool, stack_size uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createShadowDiskImageWithBackend:numBlocks:sinkDiskImage:cache_only:stack_size:"), backend, blocks, image, cache_only, stack_size)
-	return rv
-}
 func (d DiskImageParamsXPC) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DiskImageParamsXPC) LockBackendsWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -321,7 +311,7 @@ func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithBackendXPCError(x
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithURLFileOpenFlagsError(url foundation.NSURL, flags int) (objectivec.IObject, error) {
+func (_DiskImageParamsXPCClass DiskImageParamsXPCClass) NewWithURLFileOpenFlagsError(url foundation.NSURL, flags int32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_DiskImageParamsXPCClass.class), objc.Sel("newWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -400,10 +390,6 @@ func (d DiskImageParamsXPC) IsSparseFormat() bool {
 }
 func (d DiskImageParamsXPC) IsWritableFormat() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isWritableFormat"))
-	return rv
-}
-func (d DiskImageParamsXPC) LockableResources() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("lockableResources"))
 	return rv
 }
 func (d DiskImageParamsXPC) NumBlocks() uint64 {

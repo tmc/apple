@@ -47,10 +47,11 @@ func (dc DIAttachedDeviceInfoClass) Alloc() DIAttachedDeviceInfo {
 
 // # Methods
 //
+//   - [DIAttachedDeviceInfo.ToDictionary]
+//   - [DIAttachedDeviceInfo.CopyEntitiesList]
 //   - [DIAttachedDeviceInfo.BSDName]
 //   - [DIAttachedDeviceInfo.BlockSize]
 //   - [DIAttachedDeviceInfo.CacheURL]
-//   - [DIAttachedDeviceInfo.CopyEntitiesList]
 //   - [DIAttachedDeviceInfo.FillDI1InfoWithDeviceError]
 //   - [DIAttachedDeviceInfo.FillDI2InfoWithDeviceError]
 //   - [DIAttachedDeviceInfo.FrameworkNum]
@@ -62,7 +63,6 @@ func (dc DIAttachedDeviceInfoClass) Alloc() DIAttachedDeviceInfo {
 //   - [DIAttachedDeviceInfo.Pid]
 //   - [DIAttachedDeviceInfo.SetDI2PIDWithDeviceError]
 //   - [DIAttachedDeviceInfo.ShadowURL]
-//   - [DIAttachedDeviceInfo.ToDictionary]
 //   - [DIAttachedDeviceInfo.InitWithBSDNameError]
 //   - [DIAttachedDeviceInfo.InitWithDeviceError]
 type DIAttachedDeviceInfo struct {
@@ -81,10 +81,11 @@ var _ IDIAttachedDeviceInfo = DIAttachedDeviceInfo{}
 //
 // # Methods
 //
+//   - [IDIAttachedDeviceInfo.ToDictionary]
+//   - [IDIAttachedDeviceInfo.CopyEntitiesList]
 //   - [IDIAttachedDeviceInfo.BSDName]
 //   - [IDIAttachedDeviceInfo.BlockSize]
 //   - [IDIAttachedDeviceInfo.CacheURL]
-//   - [IDIAttachedDeviceInfo.CopyEntitiesList]
 //   - [IDIAttachedDeviceInfo.FillDI1InfoWithDeviceError]
 //   - [IDIAttachedDeviceInfo.FillDI2InfoWithDeviceError]
 //   - [IDIAttachedDeviceInfo.FrameworkNum]
@@ -96,7 +97,6 @@ var _ IDIAttachedDeviceInfo = DIAttachedDeviceInfo{}
 //   - [IDIAttachedDeviceInfo.Pid]
 //   - [IDIAttachedDeviceInfo.SetDI2PIDWithDeviceError]
 //   - [IDIAttachedDeviceInfo.ShadowURL]
-//   - [IDIAttachedDeviceInfo.ToDictionary]
 //   - [IDIAttachedDeviceInfo.InitWithBSDNameError]
 //   - [IDIAttachedDeviceInfo.InitWithDeviceError]
 type IDIAttachedDeviceInfo interface {
@@ -104,10 +104,11 @@ type IDIAttachedDeviceInfo interface {
 
 	// Topic: Methods
 
+	ToDictionary() foundation.INSDictionary
+	CopyEntitiesList() foundation.INSArray
 	BSDName() string
 	BlockSize() foundation.NSNumber
 	CacheURL() foundation.NSURL
-	CopyEntitiesList() objectivec.IObject
 	FillDI1InfoWithDeviceError(device objectivec.IObject) (bool, error)
 	FillDI2InfoWithDeviceError(device objectivec.IObject) (bool, error)
 	FrameworkNum() int64
@@ -119,8 +120,7 @@ type IDIAttachedDeviceInfo interface {
 	Pid() foundation.NSNumber
 	SetDI2PIDWithDeviceError(device objectivec.IObject) (bool, error)
 	ShadowURL() foundation.NSURL
-	ToDictionary() objectivec.IObject
-	InitWithBSDNameError(bSDName objectivec.IObject) (DIAttachedDeviceInfo, error)
+	InitWithBSDNameError(bsdName string) (DIAttachedDeviceInfo, error)
 	InitWithDeviceError(device objectivec.IObject) (DIAttachedDeviceInfo, error)
 }
 
@@ -143,10 +143,10 @@ func NewDIAttachedDeviceInfo() DIAttachedDeviceInfo {
 	return rv
 }
 
-func NewDIAttachedDeviceInfoWithBSDNameError(bSDName objectivec.IObject) (DIAttachedDeviceInfo, error) {
+func NewDIAttachedDeviceInfoWithBSDNameError(bsdName string) (DIAttachedDeviceInfo, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachedDeviceInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:error:"), objc.String(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -171,9 +171,13 @@ func NewDIAttachedDeviceInfoWithDeviceError(device objectivec.IObject) (DIAttach
 	return DIAttachedDeviceInfoFromID(rv), nil
 }
 
-func (d DIAttachedDeviceInfo) CopyEntitiesList() objectivec.IObject {
+func (d DIAttachedDeviceInfo) ToDictionary() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("toDictionary"))
+	return foundation.NSDictionaryFromID(rv)
+}
+func (d DIAttachedDeviceInfo) CopyEntitiesList() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyEntitiesList"))
-	return objectivec.Object{ID: rv}
+	return foundation.NSArrayFromID(rv)
 }
 func (d DIAttachedDeviceInfo) FillDI1InfoWithDeviceError(device objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -214,13 +218,9 @@ func (d DIAttachedDeviceInfo) SetDI2PIDWithDeviceError(device objectivec.IObject
 	return rv, nil
 
 }
-func (d DIAttachedDeviceInfo) ToDictionary() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("toDictionary"))
-	return objectivec.Object{ID: rv}
-}
-func (d DIAttachedDeviceInfo) InitWithBSDNameError(bSDName objectivec.IObject) (DIAttachedDeviceInfo, error) {
+func (d DIAttachedDeviceInfo) InitWithBSDNameError(bsdName string) (DIAttachedDeviceInfo, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithBSDName:error:"), objc.String(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -239,6 +239,42 @@ func (d DIAttachedDeviceInfo) InitWithDeviceError(device objectivec.IObject) (DI
 
 }
 
+func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDevicesArrayWithError() ([]DIAttachedDeviceInfo, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
+		return DIAttachedDeviceInfoFromID(id)
+	}), nil
+
+}
+func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI1DevicesArrayWithError() ([]DIAttachedDeviceInfo, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI1DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
+		return DIAttachedDeviceInfoFromID(id)
+	}), nil
+
+}
+func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI2DevicesArrayWithError() ([]DIAttachedDeviceInfo, error) {
+	var errorPtr objc.ID
+	rv := objc.Send[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI2DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
+		return DIAttachedDeviceInfoFromID(id)
+	}), nil
+
+}
 func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) DI1URLWithDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("DI1URLWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -252,36 +288,6 @@ func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) DI1URLWithDataError(
 func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) CopyAllMountPoints() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("copyAllMountPoints"))
 	return objectivec.Object{ID: rv}
-}
-func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI1DevicesArrayWithError() (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI1DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI2DevicesArrayWithError() (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI2DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDevicesArrayWithError() (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
 }
 func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewEntityDictWithIOMediaMountPoints(iOMedia objectivec.IObject, points objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newEntityDictWithIOMedia:mountPoints:"), iOMedia, points)

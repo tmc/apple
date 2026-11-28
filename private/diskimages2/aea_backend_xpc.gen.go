@@ -4,7 +4,6 @@ package diskimages2
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,8 +45,6 @@ func (ac AEABackendXPCClass) Alloc() AEABackendXPC {
 // # Methods
 //
 //   - [AEABackendXPC.BaseBackendXPC]
-//   - [AEABackendXPC.Key]
-//   - [AEABackendXPC.InitWithBackendKey]
 type AEABackendXPC struct {
 	BackendXPC
 }
@@ -65,16 +62,12 @@ var _ IAEABackendXPC = AEABackendXPC{}
 // # Methods
 //
 //   - [IAEABackendXPC.BaseBackendXPC]
-//   - [IAEABackendXPC.Key]
-//   - [IAEABackendXPC.InitWithBackendKey]
 type IAEABackendXPC interface {
 	IBackendXPC
 
 	// Topic: Methods
 
 	BaseBackendXPC() IBackendXPC
-	Key() unsafe.Pointer
-	InitWithBackendKey(backend objectivec.IObject, key unsafe.Pointer) AEABackendXPC
 }
 
 // Init initializes the instance.
@@ -96,28 +89,13 @@ func NewAEABackendXPC() AEABackendXPC {
 	return rv
 }
 
-func NewAEABackendXPCWithBackendKey(backend objectivec.IObject, key unsafe.Pointer) AEABackendXPC {
-	instance := getAEABackendXPCClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackend:key:"), backend, key)
-	return AEABackendXPCFromID(rv)
-}
-
 func NewAEABackendXPCWithCoder(coder objectivec.IObject) AEABackendXPC {
 	instance := getAEABackendXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AEABackendXPCFromID(rv)
 }
 
-func (a AEABackendXPC) InitWithBackendKey(backend objectivec.IObject, key unsafe.Pointer) AEABackendXPC {
-	rv := objc.SendIfResponds[AEABackendXPC](a.ID, objc.Sel("initWithBackend:key:"), backend, key)
-	return rv
-}
-
 func (a AEABackendXPC) BaseBackendXPC() IBackendXPC {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("baseBackendXPC"))
 	return BackendXPCFromID(objc.ID(rv))
-}
-func (a AEABackendXPC) Key() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("key"))
-	return rv
 }

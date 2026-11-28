@@ -48,7 +48,6 @@ func (dc DIBaseParamsClass) Alloc() DIBaseParams {
 // # Methods
 //
 //   - [DIBaseParams.RAMdisk]
-//   - [DIBaseParams.Backend]
 //   - [DIBaseParams.BlockSize]
 //   - [DIBaseParams.SetBlockSize]
 //   - [DIBaseParams.CryptoHeader]
@@ -99,7 +98,6 @@ var _ IDIBaseParams = DIBaseParams{}
 // # Methods
 //
 //   - [IDIBaseParams.RAMdisk]
-//   - [IDIBaseParams.Backend]
 //   - [IDIBaseParams.BlockSize]
 //   - [IDIBaseParams.SetBlockSize]
 //   - [IDIBaseParams.CryptoHeader]
@@ -139,7 +137,6 @@ type IDIBaseParams interface {
 	// Topic: Methods
 
 	RAMdisk() bool
-	Backend() unsafe.Pointer
 	BlockSize() uint32
 	SetBlockSize(value uint32)
 	CryptoHeader() unsafe.Pointer
@@ -157,7 +154,7 @@ type IDIBaseParams interface {
 	IsPstack() bool
 	MutableSymmetricKey() foundation.NSMutableData
 	OpenExistingImageWithError() (bool, error)
-	OpenExistingImageWithFlagsError(flags int) (bool, error)
+	OpenExistingImageWithFlagsError(flags int32) (bool, error)
 	OverrideBlockSize() foundation.NSNumber
 	PrepareImageWithXpcHandlerFileModeError(handler objectivec.IObject, mode int64) (bool, error)
 	ReadPassphraseFlags() uint64
@@ -168,7 +165,7 @@ type IDIBaseParams interface {
 	SupportsPstack() bool
 	SymmetricKey() foundation.NSData
 	SetSymmetricKey(value foundation.NSData)
-	TryResolvePstackChain(chain []objectivec.IObject) bool
+	TryResolvePstackChain(chain *objc.ID) bool
 	UnlockWithPassphraseError(passphrase string) (bool, error)
 	ValidateDeserializationWithError() (bool, error)
 	InitWithCoder(coder foundation.INSCoder) DIBaseParams
@@ -215,10 +212,10 @@ func NewDIBaseParamsWithURLError(url foundation.NSURL) (DIBaseParams, error) {
 }
 
 func (d DIBaseParams) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIBaseParams) Invalidate() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("invalidate"))
 }
 func (d DIBaseParams) OpenExistingImageWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -233,7 +230,7 @@ func (d DIBaseParams) OpenExistingImageWithError() (bool, error) {
 	return rv, nil
 
 }
-func (d DIBaseParams) OpenExistingImageWithFlagsError(flags int) (bool, error) {
+func (d DIBaseParams) OpenExistingImageWithFlagsError(flags int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("openExistingImageWithFlags:error:"), flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -276,8 +273,8 @@ func (d DIBaseParams) SupportsPstack() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("supportsPstack"))
 	return rv
 }
-func (d DIBaseParams) TryResolvePstackChain(chain []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("tryResolvePstackChain:"), objectivec.IObjectSliceToNSArray(chain))
+func (d DIBaseParams) TryResolvePstackChain(chain *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("tryResolvePstackChain:"), unsafe.Pointer(chain))
 	return rv
 }
 func (d DIBaseParams) UnlockWithPassphraseError(passphrase string) (bool, error) {
@@ -328,10 +325,6 @@ func (_DIBaseParamsClass DIBaseParamsClass) SupportsSecureCoding() bool {
 
 func (d DIBaseParams) RAMdisk() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("RAMdisk"))
-	return rv
-}
-func (d DIBaseParams) Backend() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("backend"))
 	return rv
 }
 func (d DIBaseParams) BlockSize() uint32 {

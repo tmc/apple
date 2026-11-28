@@ -290,7 +290,7 @@ func (b BaseDiskImageCreator) PartitionDiskWithError() (bool, error) {
 
 }
 func (b BaseDiskImageCreator) SetPassphraseEncryptionMethod(passphrase string, method uint64) {
-	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("setPassphrase:encryptionMethod:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), method)
+	objc.SendIfResponds[struct{}](b.ID, objc.Sel("setPassphrase:encryptionMethod:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), method)
 }
 func (b BaseDiskImageCreator) InitWithURLDefaultFormatError(url foundation.NSURL, format int64) (BaseDiskImageCreator, error) {
 	var errorPtr objc.ID
@@ -312,10 +312,10 @@ func (_BaseDiskImageCreatorClass BaseDiskImageCreatorClass) ForwardLogs() bool {
 	return rv
 }
 func (_BaseDiskImageCreatorClass BaseDiskImageCreatorClass) SetDebugLogsEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_BaseDiskImageCreatorClass.class), objc.Sel("setDebugLogsEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](objc.ID(_BaseDiskImageCreatorClass.class), objc.Sel("setDebugLogsEnabled:"), enabled)
 }
 func (_BaseDiskImageCreatorClass BaseDiskImageCreatorClass) SetForwardLogs(logs bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_BaseDiskImageCreatorClass.class), objc.Sel("setForwardLogs:"), logs)
+	objc.SendIfResponds[struct{}](objc.ID(_BaseDiskImageCreatorClass.class), objc.Sel("setForwardLogs:"), logs)
 }
 
 func (b BaseDiskImageCreator) URL() foundation.NSURL {

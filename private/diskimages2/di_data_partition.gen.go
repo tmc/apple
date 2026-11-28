@@ -112,7 +112,7 @@ type IDIDataPartition interface {
 	FindPartitionWithDeviceBSDNameError(bSDName objectivec.IObject) (bool, error)
 	FindVolumeBSDNameWithError() (bool, error)
 	FormatWithVolumeNameError(name objectivec.IObject) (bool, error)
-	GetFileSystemMinimalBlocks(blocks []objectivec.IObject) uint64
+	GetFileSystemMinimalBlocks(blocks *objc.ID) uint64
 	IoMedia() IDIIOMedia
 	SetIoMedia(value IDIIOMedia)
 	IoMediaUUID() string
@@ -185,8 +185,8 @@ func (d DIDataPartition) FormatWithVolumeNameError(name objectivec.IObject) (boo
 	return rv, nil
 
 }
-func (d DIDataPartition) GetFileSystemMinimalBlocks(blocks []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("getFileSystemMinimalBlocks:"), objectivec.IObjectSliceToNSArray(blocks))
+func (d DIDataPartition) GetFileSystemMinimalBlocks(blocks *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("getFileSystemMinimalBlocks:"), unsafe.Pointer(blocks))
 	return rv
 }
 func (d DIDataPartition) NewMountVolumeWithDiskArbError(arb objectivec.IObject) (objectivec.IObject, error) {

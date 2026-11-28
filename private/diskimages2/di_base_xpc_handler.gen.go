@@ -144,7 +144,7 @@ func NewDIBaseXPCHandler() DIBaseXPCHandler {
 }
 
 func (d DIBaseXPCHandler) CloseConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("closeConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("closeConnection"))
 }
 func (d DIBaseXPCHandler) CompleteCommandWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -173,7 +173,7 @@ func (d DIBaseXPCHandler) ConnectWithError() (bool, error) {
 
 }
 func (d DIBaseXPCHandler) CreateConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("createConnection"))
 }
 func (d DIBaseXPCHandler) DupStderrWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -197,7 +197,7 @@ func (d DIBaseXPCHandler) ServiceName() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DIBaseXPCHandler) SignalCommandCompletedWithXpcError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("signalCommandCompletedWithXpcError:"), error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("signalCommandCompletedWithXpcError:"), error_)
 }
 
 func (d DIBaseXPCHandler) Connection() foundation.NSXPCConnection {

@@ -53,7 +53,6 @@ func (qc QuarantineFileHandlerClass) Alloc() QuarantineFileHandler {
 //   - [QuarantineFileHandler.IsQuarantined]
 //   - [QuarantineFileHandler.QtFile]
 //   - [QuarantineFileHandler.SetQtFile]
-//   - [QuarantineFileHandler.InitWithBackendError]
 //   - [QuarantineFileHandler.InitWithFDError]
 //   - [QuarantineFileHandler.InitWithFlagError]
 type QuarantineFileHandler struct {
@@ -78,7 +77,6 @@ var _ IQuarantineFileHandler = QuarantineFileHandler{}
 //   - [IQuarantineFileHandler.IsQuarantined]
 //   - [IQuarantineFileHandler.QtFile]
 //   - [IQuarantineFileHandler.SetQtFile]
-//   - [IQuarantineFileHandler.InitWithBackendError]
 //   - [IQuarantineFileHandler.InitWithFDError]
 //   - [IQuarantineFileHandler.InitWithFlagError]
 type IQuarantineFileHandler interface {
@@ -87,13 +85,12 @@ type IQuarantineFileHandler interface {
 	// Topic: Methods
 
 	ApplyMountPointsWithBSDNameError(bSDName objectivec.IObject) (bool, error)
-	CheckErrorWithQtnInitResultError(result int) (bool, error)
+	CheckErrorWithQtnInitResultError(result int32) (bool, error)
 	GetFileInfoWithError() (objectivec.IObject, error)
 	IsQuarantined() bool
 	QtFile() QtnFileRef
 	SetQtFile(value QtnFileRef)
-	InitWithBackendError(backend unsafe.Pointer) (QuarantineFileHandler, error)
-	InitWithFDError(fd int) (QuarantineFileHandler, error)
+	InitWithFDError(fd int32) (QuarantineFileHandler, error)
 	InitWithFlagError(flag uint32) (QuarantineFileHandler, error)
 }
 
@@ -116,21 +113,7 @@ func NewQuarantineFileHandler() QuarantineFileHandler {
 	return rv
 }
 
-func NewQuarantineFileHandlerWithBackendError(backend unsafe.Pointer) (QuarantineFileHandler, error) {
-	var errorPtr objc.ID
-	instance := getQuarantineFileHandlerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackend:error:"), backend, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return QuarantineFileHandler{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return QuarantineFileHandler{}, objc.ErrInitFailed
-	}
-	return QuarantineFileHandlerFromID(rv), nil
-}
-
-func NewQuarantineFileHandlerWithFDError(fd int) (QuarantineFileHandler, error) {
+func NewQuarantineFileHandlerWithFDError(fd int32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	instance := getQuarantineFileHandlerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFD:error:"), fd, unsafe.Pointer(&errorPtr))
@@ -171,7 +154,7 @@ func (q QuarantineFileHandler) ApplyMountPointsWithBSDNameError(bSDName objectiv
 	return rv, nil
 
 }
-func (q QuarantineFileHandler) CheckErrorWithQtnInitResultError(result int) (bool, error) {
+func (q QuarantineFileHandler) CheckErrorWithQtnInitResultError(result int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](q.ID, objc.Sel("checkErrorWithQtnInitResult:error:"), result, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -194,17 +177,7 @@ func (q QuarantineFileHandler) GetFileInfoWithError() (objectivec.IObject, error
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (q QuarantineFileHandler) InitWithBackendError(backend unsafe.Pointer) (QuarantineFileHandler, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](q.ID, objc.Sel("initWithBackend:error:"), backend, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return QuarantineFileHandler{}, foundation.NSErrorFrom(errorPtr)
-	}
-	return QuarantineFileHandlerFromID(rv), nil
-
-}
-func (q QuarantineFileHandler) InitWithFDError(fd int) (QuarantineFileHandler, error) {
+func (q QuarantineFileHandler) InitWithFDError(fd int32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](q.ID, objc.Sel("initWithFD:error:"), fd, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

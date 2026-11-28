@@ -178,7 +178,7 @@ func (_DIErrorClass DIErrorClass) FailWithInErrorOutError(error_ objectivec.IObj
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithOSStatusDescriptionError(oSStatus int, description objectivec.IObject) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithOSStatusDescriptionError(oSStatus int32, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:description:error:"), oSStatus, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -191,7 +191,7 @@ func (_DIErrorClass DIErrorClass) FailWithOSStatusDescriptionError(oSStatus int,
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithOSStatusVerboseInfoError(oSStatus int, info objectivec.IObject) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithOSStatusVerboseInfoError(oSStatus int32, info objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -204,7 +204,7 @@ func (_DIErrorClass DIErrorClass) FailWithOSStatusVerboseInfoError(oSStatus int,
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeDescriptionError(pOSIXCode int, description objectivec.IObject) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeDescriptionError(pOSIXCode int32, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -217,7 +217,7 @@ func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeDescriptionError(pOSIXCode in
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeError(pOSIXCode int) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeError(pOSIXCode int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:error:"), pOSIXCode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -230,7 +230,7 @@ func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeError(pOSIXCode int) (bool, e
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeVerboseInfoError(pOSIXCode int, info objectivec.IObject) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithPOSIXCodeVerboseInfoError(pOSIXCode int32, info objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -300,7 +300,7 @@ func (_DIErrorClass DIErrorClass) NilWithEnumValueVerboseInfoError(value int64, 
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DIErrorClass DIErrorClass) NilWithOSStatusVerboseInfoError(oSStatus int, info objectivec.IObject) (objectivec.IObject, error) {
+func (_DIErrorClass DIErrorClass) NilWithOSStatusVerboseInfoError(oSStatus int32, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithOSStatus:verboseInfo:error:"), oSStatus, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -310,7 +310,7 @@ func (_DIErrorClass DIErrorClass) NilWithOSStatusVerboseInfoError(oSStatus int, 
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeDescriptionError(pOSIXCode int, description objectivec.IObject) (objectivec.IObject, error) {
+func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeDescriptionError(pOSIXCode int32, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:description:error:"), pOSIXCode, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -320,7 +320,7 @@ func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeDescriptionError(pOSIXCode int
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeVerboseInfoError(pOSIXCode int, info objectivec.IObject) (objectivec.IObject, error) {
+func (_DIErrorClass DIErrorClass) NilWithPOSIXCodeVerboseInfoError(pOSIXCode int32, info objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_DIErrorClass.class), objc.Sel("nilWithPOSIXCode:verboseInfo:error:"), pOSIXCode, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

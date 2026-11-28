@@ -299,7 +299,8 @@ func NewDIConvertParamsWithURLError(url foundation.NSURL) (DIConvertParams, erro
 }
 
 func (d DIConvertParams) ConvertWithCompletionBlock(block VoidHandler) objectivec.IObject {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("convertWithCompletionBlock:"), _block0)
 	return objectivec.Object{ID: rv}
 }

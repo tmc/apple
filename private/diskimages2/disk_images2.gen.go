@@ -82,7 +82,7 @@ func NewDiskImages2() DiskImages2 {
 	return rv
 }
 
-func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
+func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDIAttachParams, handle *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("attachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -95,7 +95,7 @@ func (_DiskImages2Class DiskImages2Class) AttachWithParamsHandleError(params IDI
 	return rv, nil
 
 }
-func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(params IDIAttachParams, handle *DIDeviceHandle) (bool, error) {
+func (_DiskImages2Class DiskImages2Class) ManagedAttachWithParamsHandleError(params IDIAttachParams, handle *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_DiskImages2Class.class), objc.Sel("managedAttachWithParams:handle:error:"), params, unsafe.Pointer(handle), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -241,13 +241,14 @@ func (_DiskImages2Class DiskImages2Class) ForwardLogs() bool {
 	return rv
 }
 func (_DiskImages2Class DiskImages2Class) SetDebugLogsEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("setDebugLogsEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](objc.ID(_DiskImages2Class.class), objc.Sel("setDebugLogsEnabled:"), enabled)
 }
 func (_DiskImages2Class DiskImages2Class) SetForwardLogs(forwardLogs bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("setForwardLogs:"), forwardLogs)
+	objc.SendIfResponds[struct{}](objc.ID(_DiskImages2Class.class), objc.Sel("setForwardLogs:"), forwardLogs)
 }
 func (_DiskImages2Class DiskImages2Class) ConvertWithParamsCompletionBlock(params objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("convertWithParams:completionBlock:"), params, _block1)
 	return objectivec.Object{ID: rv}
 }
