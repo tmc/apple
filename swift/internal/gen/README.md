@@ -7,12 +7,22 @@ the clean SwiftGen revision recorded in `../swiftgate/baseline.json`.
 scratch=$(mktemp -d)
 trap 'find "$scratch" -depth -delete' EXIT
 GOWORK=off CGO_ENABLED=0 go -C "$swiftgen_source" build -o "$scratch/swiftgen" ./cmd/swiftgen
-SWIFTGEN="$scratch/swiftgen" SWIFTGEN_DOC_CACHE="$docc_cache" GOWORK=off go generate
+SWIFTGEN="$scratch/swiftgen" GOWORK=off go generate
 ```
 
-Run from the Swift module directory. Set `docc_cache` to the local Apple
-DocC JSON cache, such as
+Run from the Swift module directory. The recipe uses the `swiftgen` on
+`PATH` unless `SWIFTGEN` is set. The DocC cache defaults to
 `~/.appledocs/cache/developer.apple.com/tutorials/data/documentation`.
+Set `SWIFTGEN_DOC_CACHE` to select a different cache. The recipe applies
+the framework's checked-in type mappings and runs census, ledger, and
+binding checks against staged output before installing it.
+
+Regenerate a single framework with the same checks and leave the other
+frameworks' baseline entries intact.
+
+```sh
+SWIFTGEN="$scratch/swiftgen" GOWORK=off bash internal/gen/generate.sh --framework Metal
+```
 Set `SWIFTGEN_RECEIPTS` to preserve the full census, generation and ledger
 reports. The compact receipts ship beside the bindings. Use the same DocC
 cache snapshot to reproduce comments.
