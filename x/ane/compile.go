@@ -3,6 +3,7 @@
 package ane
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path"
@@ -253,6 +254,22 @@ func cleanWeightPath(p string) (string, error) {
 	return cleaned, nil
 }
 
+// validatePackageBundle rejects .mlmodelc bundles that contain model.mil
+// without an Espresso IR network (model.espresso.net). _ANEEspressoIRTranslator
+// requires an Espresso IR net for package-backed models; MIL-only bundles
+// produced by pure-Go mlprogram compilation fail to load on the ANE package
+// path and must instead use ModelTypeMIL or an Espresso-backed bundle.
+func validatePackageBundle(packagePath string) error {
+	info, err := os.Stat(filepath.Join(packagePath, "model.mil"))
+	if err != nil || info.IsDir() {
+		return nil
+	}
+	if _, err := os.Stat(filepath.Join(packagePath, "model.espresso.net")); errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("package %s contains model.mil without model.espresso.net: ModelTypePackage requires an Espresso IR bundle; use ModelTypeMIL for in-memory MIL compilation or compile a NeuralNetwork model with x/coremlcompiler/nnproto and coremlcompiler.CompileMLModelAtURL", packagePath)
+	}
+	return nil
+}
+
 func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 	// Objects from +classWith... factories are autoreleased, and a Go process
 	// has no pool of its own, so without this one they would live until exit
@@ -264,6 +281,9 @@ func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 
 	if opts.PackagePath == "" {
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("PackagePath is required for ModelTypePackage")}
+	}
+	if err := validatePackageBundle(opts.PackagePath); err != nil {
+		return nil, &ANEError{Op: "compile", Err: err}
 	}
 
 	modelKey := opts.ModelKey
@@ -888,6 +908,9 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 
 	if opts.PackagePath == "" {
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("PackagePath is required for ModelTypePackage")}
+	}
+	if err := validatePackageBundle(opts.PackagePath); err != nil {
+		return nil, &ANEError{Op: "compile", Err: err}
 	}
 
 	modelKey := opts.ModelKey

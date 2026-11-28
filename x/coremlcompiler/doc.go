@@ -8,8 +8,12 @@
 //
 // The compilation path converts mlprogram models: the protobuf-encoded
 // MIL program is serialized to MIL text, weights are copied byte-for-byte,
-// and a coremldata.bin header is generated. The result can be loaded
-// directly by CoreML, the ANE runtime, or x/ane.
+// and a coremldata.bin header is generated. The resulting .mlmodelc bundle
+// can be loaded directly by CoreML, but it contains model.mil without an
+// Espresso IR network (model.espresso.net) and is not accepted by x/ane's
+// ModelTypePackage loader. For direct ANE execution via x/ane, pass MIL text
+// with ModelTypeMIL or compile a NeuralNetwork protobuf with
+// x/coremlcompiler/nnproto and [CompileMLModelAtURL].
 //
 // Three entry points cover different use cases:
 //
