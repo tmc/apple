@@ -11,6 +11,37 @@ import (
 	"github.com/tmc/apple/objc"
 )
 
+// AUAudioUnitErrorHandler handles The block called when instantiation has completed.
+//   - audioUnit: An initialized audio unit if the operation succeeded, or `nil` if it failed.
+//   - error: An error if the operation failed, or `nil` if it succeeded.
+//
+// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
+//
+// Used by:
+//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
+type AUAudioUnitErrorHandler = func(*AUAudioUnit, error)
+
+// NewAUAudioUnitErrorBlock wraps a Go [AUAudioUnitErrorHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
+func NewAUAudioUnitErrorBlock(handler AUAudioUnitErrorHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, errID objc.ID) {
+		var result *AUAudioUnit
+		if resultID != 0 {
+			objc.Send[objc.ID](resultID, objc.Sel("retain"))
+			v := AUAudioUnitFromID(resultID)
+			result = &v
+		}
+		handler(result, foundation.SafeErrorFrom(errID))
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // AUEventListenerBlock handles completion with primitive and object results.
 
 // NewAUEventListenerBlock wraps a Go [AUEventListenerBlock] as an Objective-C block.
@@ -230,32 +261,6 @@ func NewAUVoiceIOMutedSpeechActivityEventListenerBlock(handler AUVoiceIOMutedSpe
 	}
 	block := objc.NewBlock(func(b objc.Block, primitiveVal AUVoiceIOSpeechActivityEvent) {
 		handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
-// AudioComponentInstanceErrorHandler handles The block called when instantiation has completed.
-//   - audioUnit: An initialized audio unit if the operation succeeded, or `nil` if it failed.
-//   - error: An error if the operation failed, or `nil` if it succeeded.
-//
-// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
-//
-// Used by:
-//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
-type AudioComponentInstanceErrorHandler = func(AudioComponentInstance, error)
-
-// NewAudioComponentInstanceErrorBlock wraps a Go [AudioComponentInstanceErrorHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler]
-func NewAudioComponentInstanceErrorBlock(handler AudioComponentInstanceErrorHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, errID objc.ID) {
-		var result AudioComponentInstance = AudioComponentInstance(resultID)
-		handler(result, foundation.SafeErrorFrom(errID))
 	})
 	return objc.ID(block), func() { block.Release() }
 }

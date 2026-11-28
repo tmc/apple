@@ -45,14 +45,14 @@ func (gc GTTelemetryStatisticsClass) Alloc() GTTelemetryStatistics {
 
 // # Methods
 //
-//   - [GTTelemetryStatistics.EncodeWithCoder]
-//   - [GTTelemetryStatistics.InitWithCoder]
 //   - [GTTelemetryStatistics.Devices]
 //   - [GTTelemetryStatistics.SetDevices]
-//   - [GTTelemetryStatistics.Queues]
-//   - [GTTelemetryStatistics.SetQueues]
+//   - [GTTelemetryStatistics.EncodeWithCoder]
 //   - [GTTelemetryStatistics.Layers]
 //   - [GTTelemetryStatistics.SetLayers]
+//   - [GTTelemetryStatistics.Queues]
+//   - [GTTelemetryStatistics.SetQueues]
+//   - [GTTelemetryStatistics.InitWithCoder]
 type GTTelemetryStatistics struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTTelemetryStatistics = GTTelemetryStatistics{}
 //
 // # Methods
 //
-//   - [IGTTelemetryStatistics.EncodeWithCoder]
-//   - [IGTTelemetryStatistics.InitWithCoder]
 //   - [IGTTelemetryStatistics.Devices]
 //   - [IGTTelemetryStatistics.SetDevices]
-//   - [IGTTelemetryStatistics.Queues]
-//   - [IGTTelemetryStatistics.SetQueues]
+//   - [IGTTelemetryStatistics.EncodeWithCoder]
 //   - [IGTTelemetryStatistics.Layers]
 //   - [IGTTelemetryStatistics.SetLayers]
+//   - [IGTTelemetryStatistics.Queues]
+//   - [IGTTelemetryStatistics.SetQueues]
+//   - [IGTTelemetryStatistics.InitWithCoder]
 type IGTTelemetryStatistics interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryStatistics
 	Devices() foundation.INSArray
 	SetDevices(value foundation.INSArray)
-	Queues() foundation.INSArray
-	SetQueues(value foundation.INSArray)
+	EncodeWithCoder(coder foundation.INSCoder)
 	Layers() foundation.INSArray
 	SetLayers(value foundation.INSArray)
+	Queues() foundation.INSArray
+	SetQueues(value foundation.INSArray)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryStatistics
 }
 
 // Init initializes the instance.
@@ -137,17 +137,17 @@ func (g GTTelemetryStatistics) Devices() foundation.INSArray {
 func (g GTTelemetryStatistics) SetDevices(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevices:"), value)
 }
-func (g GTTelemetryStatistics) Queues() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("queues"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTTelemetryStatistics) SetQueues(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueues:"), value)
-}
 func (g GTTelemetryStatistics) Layers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("layers"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (g GTTelemetryStatistics) SetLayers(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLayers:"), value)
+}
+func (g GTTelemetryStatistics) Queues() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("queues"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTTelemetryStatistics) SetQueues(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueues:"), value)
 }

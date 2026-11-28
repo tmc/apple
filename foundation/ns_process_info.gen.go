@@ -733,6 +733,15 @@ func (p ProcessInfo) IsiOSAppOnVision() bool {
 	return rv
 }
 
+// IsiOSAppOnVisionChecked calls IsiOSAppOnVision if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p ProcessInfo) IsiOSAppOnVisionChecked() (bool, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("isiOSAppOnVision")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isiOSAppOnVision"}
+	}
+	return p.IsiOSAppOnVision(), nil
+}
+
 // The identifier of the process (often called process ID).
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/processIdentifier

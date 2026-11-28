@@ -45,14 +45,14 @@ func (pc PLActivityCriterionClass) Alloc() PLActivityCriterion {
 
 // # Methods
 //
-//   - [PLActivityCriterion.DidEnableActivity]
-//   - [PLActivityCriterion.DidDisableActivity]
-//   - [PLActivityCriterion.DidInterruptActivity]
-//   - [PLActivityCriterion.DidCompleteActivity]
-//   - [PLActivityCriterion.Satisfied]
-//   - [PLActivityCriterion.SetSatisfied]
 //   - [PLActivityCriterion.Delegate]
 //   - [PLActivityCriterion.SetDelegate]
+//   - [PLActivityCriterion.DidCompleteActivity]
+//   - [PLActivityCriterion.DidDisableActivity]
+//   - [PLActivityCriterion.DidEnableActivity]
+//   - [PLActivityCriterion.DidInterruptActivity]
+//   - [PLActivityCriterion.Satisfied]
+//   - [PLActivityCriterion.SetSatisfied]
 type PLActivityCriterion struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IPLActivityCriterion = PLActivityCriterion{}
 //
 // # Methods
 //
-//   - [IPLActivityCriterion.DidEnableActivity]
-//   - [IPLActivityCriterion.DidDisableActivity]
-//   - [IPLActivityCriterion.DidInterruptActivity]
-//   - [IPLActivityCriterion.DidCompleteActivity]
-//   - [IPLActivityCriterion.Satisfied]
-//   - [IPLActivityCriterion.SetSatisfied]
 //   - [IPLActivityCriterion.Delegate]
 //   - [IPLActivityCriterion.SetDelegate]
+//   - [IPLActivityCriterion.DidCompleteActivity]
+//   - [IPLActivityCriterion.DidDisableActivity]
+//   - [IPLActivityCriterion.DidEnableActivity]
+//   - [IPLActivityCriterion.DidInterruptActivity]
+//   - [IPLActivityCriterion.Satisfied]
+//   - [IPLActivityCriterion.SetSatisfied]
 type IPLActivityCriterion interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DidEnableActivity(activity objectivec.IObject)
-	DidDisableActivity(activity objectivec.IObject)
-	DidInterruptActivity(activity objectivec.IObject)
-	DidCompleteActivity(activity objectivec.IObject)
-	Satisfied() bool
-	SetSatisfied(value bool)
 	Delegate() unsafe.Pointer
 	SetDelegate(value unsafe.Pointer)
+	DidCompleteActivity(activity objectivec.IObject)
+	DidDisableActivity(activity objectivec.IObject)
+	DidEnableActivity(activity objectivec.IObject)
+	DidInterruptActivity(activity objectivec.IObject)
+	Satisfied() bool
+	SetSatisfied(value bool)
 }
 
 // Init initializes the instance.
@@ -111,30 +111,30 @@ func NewPLActivityCriterion() PLActivityCriterion {
 	return rv
 }
 
-func (p PLActivityCriterion) DidEnableActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didEnableActivity:"), activity)
+func (p PLActivityCriterion) DidCompleteActivity(activity objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didCompleteActivity:"), activity)
 }
 func (p PLActivityCriterion) DidDisableActivity(activity objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didDisableActivity:"), activity)
 }
+func (p PLActivityCriterion) DidEnableActivity(activity objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didEnableActivity:"), activity)
+}
 func (p PLActivityCriterion) DidInterruptActivity(activity objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didInterruptActivity:"), activity)
 }
-func (p PLActivityCriterion) DidCompleteActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didCompleteActivity:"), activity)
-}
 
-func (p PLActivityCriterion) Satisfied() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("satisfied"))
-	return rv
-}
-func (p PLActivityCriterion) SetSatisfied(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSatisfied:"), value)
-}
 func (p PLActivityCriterion) Delegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("delegate"))
 	return rv
 }
 func (p PLActivityCriterion) SetDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setDelegate:"), value)
+}
+func (p PLActivityCriterion) Satisfied() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("satisfied"))
+	return rv
+}
+func (p PLActivityCriterion) SetSatisfied(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSatisfied:"), value)
 }

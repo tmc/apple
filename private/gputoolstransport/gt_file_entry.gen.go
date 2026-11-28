@@ -45,13 +45,13 @@ func (gc GTFileEntryClass) Alloc() GTFileEntry {
 
 // # Methods
 //
+//   - [GTFileEntry.Destination]
 //   - [GTFileEntry.EncodeWithCoder]
+//   - [GTFileEntry.FileSize]
+//   - [GTFileEntry.Path]
 //   - [GTFileEntry.InitWithCoder]
 //   - [GTFileEntry.InitWithLinkDestination]
 //   - [GTFileEntry.InitWithPathFileSize]
-//   - [GTFileEntry.Path]
-//   - [GTFileEntry.Destination]
-//   - [GTFileEntry.FileSize]
 type GTFileEntry struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ IGTFileEntry = GTFileEntry{}
 //
 // # Methods
 //
+//   - [IGTFileEntry.Destination]
 //   - [IGTFileEntry.EncodeWithCoder]
+//   - [IGTFileEntry.FileSize]
+//   - [IGTFileEntry.Path]
 //   - [IGTFileEntry.InitWithCoder]
 //   - [IGTFileEntry.InitWithLinkDestination]
 //   - [IGTFileEntry.InitWithPathFileSize]
-//   - [IGTFileEntry.Path]
-//   - [IGTFileEntry.Destination]
-//   - [IGTFileEntry.FileSize]
 type IGTFileEntry interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Destination() string
 	EncodeWithCoder(coder foundation.INSCoder)
+	FileSize() uint64
+	Path() string
 	InitWithCoder(coder foundation.INSCoder) GTFileEntry
 	InitWithLinkDestination(link objectivec.IObject, destination objectivec.IObject) GTFileEntry
 	InitWithPathFileSize(path objectivec.IObject, size uint64) GTFileEntry
-	Path() string
-	Destination() string
-	FileSize() uint64
 }
 
 // Init initializes the instance.
@@ -147,10 +147,6 @@ func (_GTFileEntryClass GTFileEntryClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (g GTFileEntry) Path() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (g GTFileEntry) Destination() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("destination"))
 	return foundation.NSStringFromID(rv).String()
@@ -158,4 +154,8 @@ func (g GTFileEntry) Destination() string {
 func (g GTFileEntry) FileSize() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("fileSize"))
 	return rv
+}
+func (g GTFileEntry) Path() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
+	return foundation.NSStringFromID(rv).String()
 }

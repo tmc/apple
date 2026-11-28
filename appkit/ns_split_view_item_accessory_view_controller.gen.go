@@ -310,8 +310,27 @@ func (s NSSplitViewItemAccessoryViewController) PreferredScrollEdgeEffectStyle()
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("preferredScrollEdgeEffectStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
 }
+
+// PreferredScrollEdgeEffectStyleChecked calls PreferredScrollEdgeEffectStyle if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (s NSSplitViewItemAccessoryViewController) PreferredScrollEdgeEffectStyleChecked() (INSScrollEdgeEffectStyle, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("preferredScrollEdgeEffectStyle")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "preferredScrollEdgeEffectStyle"}
+	}
+	return s.PreferredScrollEdgeEffectStyle(), nil
+}
 func (s NSSplitViewItemAccessoryViewController) SetPreferredScrollEdgeEffectStyle(value INSScrollEdgeEffectStyle) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:"), value)
+}
+
+// SetPreferredScrollEdgeEffectStyleChecked calls SetPreferredScrollEdgeEffectStyle if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (s NSSplitViewItemAccessoryViewController) SetPreferredScrollEdgeEffectStyleChecked(value INSScrollEdgeEffectStyle) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setPreferredScrollEdgeEffectStyle:"}
+	}
+	s.SetPreferredScrollEdgeEffectStyle(value)
+	return nil
 }
 
 // Whether or not standard content insets should be applied to the view.

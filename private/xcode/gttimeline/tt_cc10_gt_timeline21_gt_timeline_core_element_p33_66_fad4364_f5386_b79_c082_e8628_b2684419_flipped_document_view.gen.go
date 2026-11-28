@@ -4,9 +4,9 @@ package gttimeline
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/appkit"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -44,9 +44,6 @@ func (fc FlippedDocumentViewClass) Alloc() FlippedDocumentView {
 	return rv
 }
 
-// # Methods
-//
-//   - [FlippedDocumentView.Flipped]
 type FlippedDocumentView struct {
 	appkit.NSView
 }
@@ -60,16 +57,8 @@ func FlippedDocumentViewFromID(id objc.ID) FlippedDocumentView {
 var _ IFlippedDocumentView = FlippedDocumentView{}
 
 // An interface definition for the [FlippedDocumentView] class.
-//
-// # Methods
-//
-//   - [IFlippedDocumentView.Flipped]
 type IFlippedDocumentView interface {
 	appkit.INSView
-
-	// Topic: Methods
-
-	Flipped() bool
 }
 
 // Init initializes the instance.
@@ -91,19 +80,14 @@ func NewFlippedDocumentView() FlippedDocumentView {
 	return rv
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684419FlippedDocumentViewWithCoder(coder objectivec.IObject) FlippedDocumentView {
+func NewFlippedDocumentViewWithCoder(coder objectivec.IObject) FlippedDocumentView {
 	instance := getFlippedDocumentViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FlippedDocumentViewFromID(rv)
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684419FlippedDocumentViewWithFrame(frame unsafe.Pointer) FlippedDocumentView {
+func NewFlippedDocumentViewWithFrame(frame corefoundation.CGRect) FlippedDocumentView {
 	instance := getFlippedDocumentViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return FlippedDocumentViewFromID(rv)
-}
-
-func (f FlippedDocumentView) Flipped() bool {
-	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("flipped"))
-	return rv
 }

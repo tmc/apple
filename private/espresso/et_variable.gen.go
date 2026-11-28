@@ -163,7 +163,7 @@ func (e ETVariable) SwapWithOpaqueCopy(copy_ objectivec.IObject) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (e ETVariable) UpdateWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("updateWithData:"), data)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("updateWithData:"), data)
 }
 func (e ETVariable) InitWithModelDef(def objectivec.IObject) ETVariable {
 	rv := objc.SendIfResponds[ETVariable](e.ID, objc.Sel("initWithModelDef:"), def)

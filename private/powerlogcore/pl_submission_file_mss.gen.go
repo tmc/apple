@@ -44,12 +44,12 @@ func (pc PLSubmissionFileMSSClass) Alloc() PLSubmissionFileMSS {
 
 // # Methods
 //
-//   - [PLSubmissionFileMSS.MssTextFilePath]
 //   - [PLSubmissionFileMSS.CollectMSS]
 //   - [PLSubmissionFileMSS.CopyAndPrepareLog]
 //   - [PLSubmissionFileMSS.FlushMicrostackshots]
 //   - [PLSubmissionFileMSS.GenerateMSS]
 //   - [PLSubmissionFileMSS.GetFileList]
+//   - [PLSubmissionFileMSS.MssTextFilePath]
 //   - [PLSubmissionFileMSS.PackageDirectoryTo]
 type PLSubmissionFileMSS struct {
 	PLSubmissionFile
@@ -67,24 +67,24 @@ var _ IPLSubmissionFileMSS = PLSubmissionFileMSS{}
 //
 // # Methods
 //
-//   - [IPLSubmissionFileMSS.MssTextFilePath]
 //   - [IPLSubmissionFileMSS.CollectMSS]
 //   - [IPLSubmissionFileMSS.CopyAndPrepareLog]
 //   - [IPLSubmissionFileMSS.FlushMicrostackshots]
 //   - [IPLSubmissionFileMSS.GenerateMSS]
 //   - [IPLSubmissionFileMSS.GetFileList]
+//   - [IPLSubmissionFileMSS.MssTextFilePath]
 //   - [IPLSubmissionFileMSS.PackageDirectoryTo]
 type IPLSubmissionFileMSS interface {
 	IPLSubmissionFile
 
 	// Topic: Methods
 
-	MssTextFilePath() objectivec.IObject
 	CollectMSS() bool
 	CopyAndPrepareLog() bool
 	FlushMicrostackshots() bool
 	GenerateMSS() bool
 	GetFileList() objectivec.IObject
+	MssTextFilePath() objectivec.IObject
 	PackageDirectoryTo(directory objectivec.IObject, to objectivec.IObject) bool
 }
 
@@ -113,10 +113,6 @@ func NewPLSubmissionFileMSSWithConfig(config objectivec.IObject) PLSubmissionFil
 	return PLSubmissionFileMSSFromID(rv)
 }
 
-func (p PLSubmissionFileMSS) MssTextFilePath() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("mssTextFilePath"))
-	return objectivec.Object{ID: rv}
-}
 func (p PLSubmissionFileMSS) CollectMSS() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("collectMSS"))
 	return rv
@@ -135,6 +131,10 @@ func (p PLSubmissionFileMSS) GenerateMSS() bool {
 }
 func (p PLSubmissionFileMSS) GetFileList() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getFileList"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLSubmissionFileMSS) MssTextFilePath() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("mssTextFilePath"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionFileMSS) PackageDirectoryTo(directory objectivec.IObject, to objectivec.IObject) bool {

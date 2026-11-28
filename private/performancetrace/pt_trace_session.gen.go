@@ -3,6 +3,7 @@
 package performancetrace
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,24 +47,24 @@ func (pc PTTraceSessionClass) Alloc() PTTraceSession {
 
 // # Methods
 //
-//   - [PTTraceSession._initConnection]
 //   - [PTTraceSession._didPingService]
 //   - [PTTraceSession._getRemoteObjectProxy]
+//   - [PTTraceSession._initConnection]
 //   - [PTTraceSession._invalidateSession]
 //   - [PTTraceSession._ping]
+//   - [PTTraceSession.Config]
+//   - [PTTraceSession.SetConfig]
+//   - [PTTraceSession.Connection]
+//   - [PTTraceSession.SetConnection]
+//   - [PTTraceSession.Delegate]
+//   - [PTTraceSession.SetDelegate]
 //   - [PTTraceSession.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler]
+//   - [PTTraceSession.IsValid]
 //   - [PTTraceSession.PerformanceTraceDidCompleteWithTokenWithError]
 //   - [PTTraceSession.PerformanceTraceDidStart]
 //   - [PTTraceSession.PerformanceTraceDidStop]
 //   - [PTTraceSession.StartPerformanceTrace]
 //   - [PTTraceSession.StopPerformanceTrace]
-//   - [PTTraceSession.Connection]
-//   - [PTTraceSession.SetConnection]
-//   - [PTTraceSession.Config]
-//   - [PTTraceSession.SetConfig]
-//   - [PTTraceSession.Delegate]
-//   - [PTTraceSession.SetDelegate]
-//   - [PTTraceSession.IsValid]
 type PTTraceSession struct {
 	objectivec.Object
 }
@@ -80,47 +81,47 @@ var _ IPTTraceSession = PTTraceSession{}
 //
 // # Methods
 //
-//   - [IPTTraceSession._initConnection]
 //   - [IPTTraceSession._didPingService]
 //   - [IPTTraceSession._getRemoteObjectProxy]
+//   - [IPTTraceSession._initConnection]
 //   - [IPTTraceSession._invalidateSession]
 //   - [IPTTraceSession._ping]
+//   - [IPTTraceSession.Config]
+//   - [IPTTraceSession.SetConfig]
+//   - [IPTTraceSession.Connection]
+//   - [IPTTraceSession.SetConnection]
+//   - [IPTTraceSession.Delegate]
+//   - [IPTTraceSession.SetDelegate]
 //   - [IPTTraceSession.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler]
+//   - [IPTTraceSession.IsValid]
 //   - [IPTTraceSession.PerformanceTraceDidCompleteWithTokenWithError]
 //   - [IPTTraceSession.PerformanceTraceDidStart]
 //   - [IPTTraceSession.PerformanceTraceDidStop]
 //   - [IPTTraceSession.StartPerformanceTrace]
 //   - [IPTTraceSession.StopPerformanceTrace]
-//   - [IPTTraceSession.Connection]
-//   - [IPTTraceSession.SetConnection]
-//   - [IPTTraceSession.Config]
-//   - [IPTTraceSession.SetConfig]
-//   - [IPTTraceSession.Delegate]
-//   - [IPTTraceSession.SetDelegate]
-//   - [IPTTraceSession.IsValid]
 type IPTTraceSession interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_initConnection()
 	_didPingService(service objectivec.IObject)
 	_getRemoteObjectProxy() objectivec.IObject
+	_initConnection()
 	_invalidateSession()
 	_ping(_ping objectivec.IObject)
-	DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler unsafe.Pointer)
+	Config() IPTTraceConfig
+	SetConfig(value IPTTraceConfig)
+	Connection() foundation.NSXPCConnection
+	SetConnection(value foundation.NSXPCConnection)
+	Delegate() unsafe.Pointer
+	SetDelegate(value unsafe.Pointer)
+	DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler ErrorHandler)
+	IsValid() bool
 	PerformanceTraceDidCompleteWithTokenWithError(complete objectivec.IObject, token objectivec.IObject, error_ objectivec.IObject)
 	PerformanceTraceDidStart(start objectivec.IObject)
 	PerformanceTraceDidStop(stop objectivec.IObject)
 	StartPerformanceTrace()
 	StopPerformanceTrace()
-	Connection() foundation.NSXPCConnection
-	SetConnection(value foundation.NSXPCConnection)
-	Config() IPTTraceConfig
-	SetConfig(value IPTTraceConfig)
-	Delegate() unsafe.Pointer
-	SetDelegate(value unsafe.Pointer)
-	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -142,24 +143,6 @@ func NewPTTraceSession() PTTraceSession {
 	return rv
 }
 
-func (p PTTraceSession) _initConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_initConnection"))
-}
-
-// InitConnection is an exported wrapper for the private method _initConnection.
-func (p PTTraceSession) InitConnection() error {
-	if !objc.RespondsToSelector(p.ID, objc.Sel("_initConnection")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_initConnection"}
-		return err
-	}
-	p._initConnection()
-	return nil
-}
-
-// CanInitConnection reports whether the receiver responds to the private selector _initConnection.
-func (p PTTraceSession) CanInitConnection() bool {
-	return objc.RespondsToSelector(p.ID, objc.Sel("_initConnection"))
-}
 func (p PTTraceSession) _didPingService(service objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_didPingService:"), service)
 }
@@ -195,6 +178,24 @@ func (p PTTraceSession) GetRemoteObjectProxy() (objectivec.IObject, error) {
 // CanGetRemoteObjectProxy reports whether the receiver responds to the private selector _getRemoteObjectProxy.
 func (p PTTraceSession) CanGetRemoteObjectProxy() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy"))
+}
+func (p PTTraceSession) _initConnection() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_initConnection"))
+}
+
+// InitConnection is an exported wrapper for the private method _initConnection.
+func (p PTTraceSession) InitConnection() error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("_initConnection")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_initConnection"}
+		return err
+	}
+	p._initConnection()
+	return nil
+}
+
+// CanInitConnection reports whether the receiver responds to the private selector _initConnection.
+func (p PTTraceSession) CanInitConnection() bool {
+	return objc.RespondsToSelector(p.ID, objc.Sel("_initConnection"))
 }
 func (p PTTraceSession) _invalidateSession() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_invalidateSession"))
@@ -232,8 +233,9 @@ func (p PTTraceSession) Ping(_ping objectivec.IObject) error {
 func (p PTTraceSession) CanPing() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_ping:"))
 }
-func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("displayTraceCompletedAlertWithTraceFileURL:additionalInfo:notificationTimeoutSecs:completionHandler:"), url, info, secs, handler)
+func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler ErrorHandler) {
+	_block3, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("displayTraceCompletedAlertWithTraceFileURL:additionalInfo:notificationTimeoutSecs:completionHandler:"), url, info, secs, _block3)
 }
 func (p PTTraceSession) PerformanceTraceDidCompleteWithTokenWithError(complete objectivec.IObject, token objectivec.IObject, error_ objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("performanceTraceDidComplete:withToken:withError:"), complete, token, error_)
@@ -256,19 +258,19 @@ func (_PTTraceSessionClass PTTraceSessionClass) InitWithConfig(config objectivec
 	return rv
 }
 
-func (p PTTraceSession) Connection() foundation.NSXPCConnection {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connection"))
-	return foundation.NSXPCConnectionFromID(objc.ID(rv))
-}
-func (p PTTraceSession) SetConnection(value foundation.NSXPCConnection) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConnection:"), value)
-}
 func (p PTTraceSession) Config() IPTTraceConfig {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("config"))
 	return PTTraceConfigFromID(objc.ID(rv))
 }
 func (p PTTraceSession) SetConfig(value IPTTraceConfig) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConfig:"), value)
+}
+func (p PTTraceSession) Connection() foundation.NSXPCConnection {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connection"))
+	return foundation.NSXPCConnectionFromID(objc.ID(rv))
+}
+func (p PTTraceSession) SetConnection(value foundation.NSXPCConnection) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConnection:"), value)
 }
 func (p PTTraceSession) Delegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("delegate"))
@@ -280,4 +282,19 @@ func (p PTTraceSession) SetDelegate(value unsafe.Pointer) {
 func (p PTTraceSession) IsValid() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isValid"))
 	return rv
+}
+
+// DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecs is a synchronous wrapper around [PTTraceSession.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecs(ctx context.Context, url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject) error {
+	done := make(chan error, 1)
+	p.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url, info, secs, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -46,6 +46,7 @@ func (mc MLMultiFunctionProgramContainerClass) Alloc() MLMultiFunctionProgramCon
 
 // # Methods
 //
+//   - [MLMultiFunctionProgramContainer.SetActiveFunction]
 //   - [MLMultiFunctionProgramContainer.FunctionNameToInputLayersNames]
 //   - [MLMultiFunctionProgramContainer.SetFunctionNameToInputLayersNames]
 //   - [MLMultiFunctionProgramContainer.FunctionNameToOutputLayersNames]
@@ -67,6 +68,7 @@ var _ IMLMultiFunctionProgramContainer = MLMultiFunctionProgramContainer{}
 //
 // # Methods
 //
+//   - [IMLMultiFunctionProgramContainer.SetActiveFunction]
 //   - [IMLMultiFunctionProgramContainer.FunctionNameToInputLayersNames]
 //   - [IMLMultiFunctionProgramContainer.SetFunctionNameToInputLayersNames]
 //   - [IMLMultiFunctionProgramContainer.FunctionNameToOutputLayersNames]
@@ -77,6 +79,7 @@ type IMLMultiFunctionProgramContainer interface {
 
 	// Topic: Methods
 
+	SetActiveFunction(value string)
 	FunctionNameToInputLayersNames() foundation.INSDictionary
 	SetFunctionNameToInputLayersNames(value foundation.INSDictionary)
 	FunctionNameToOutputLayersNames() foundation.INSDictionary
@@ -146,6 +149,12 @@ func (m MLMultiFunctionProgramContainer) InitWithContainerProgramError(container
 
 }
 
+// SetActiveFunction sets the activeFunction property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/CoreML/MLMultiFunctionProgramContainer/activeFunction
+func (m MLMultiFunctionProgramContainer) SetActiveFunction(value string) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setActiveFunction:"), objc.String(value))
+}
 func (m MLMultiFunctionProgramContainer) FunctionNameToInputLayersNames() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionNameToInputLayersNames"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))

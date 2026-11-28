@@ -45,11 +45,10 @@ func (gc GPURawCounterSourceTriggerClass) Alloc() GPURawCounterSourceTrigger {
 
 // # Methods
 //
-//   - [GPURawCounterSourceTrigger.Dealloc]
-//   - [GPURawCounterSourceTrigger.InitWithNameDescriptionOptions]
 //   - [GPURawCounterSourceTrigger.Name]
-//   - [GPURawCounterSourceTrigger.Description]
 //   - [GPURawCounterSourceTrigger.Options]
+//   - [GPURawCounterSourceTrigger.InitWithNameDescriptionOptions]
+//   - [GPURawCounterSourceTrigger.Description]
 type GPURawCounterSourceTrigger struct {
 	objectivec.Object
 }
@@ -66,21 +65,19 @@ var _ IGPURawCounterSourceTrigger = GPURawCounterSourceTrigger{}
 //
 // # Methods
 //
-//   - [IGPURawCounterSourceTrigger.Dealloc]
-//   - [IGPURawCounterSourceTrigger.InitWithNameDescriptionOptions]
 //   - [IGPURawCounterSourceTrigger.Name]
-//   - [IGPURawCounterSourceTrigger.Description]
 //   - [IGPURawCounterSourceTrigger.Options]
+//   - [IGPURawCounterSourceTrigger.InitWithNameDescriptionOptions]
+//   - [IGPURawCounterSourceTrigger.Description]
 type IGPURawCounterSourceTrigger interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithNameDescriptionOptions(name objectivec.IObject, description objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTrigger
 	Name() string
-	Description() string
 	Options() foundation.INSDictionary
+	InitWithNameDescriptionOptions(name objectivec.IObject, description objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTrigger
+	Description() string
 }
 
 // Init initializes the instance.
@@ -108,20 +105,17 @@ func NewGPURawCounterSourceTriggerWithNameDescriptionOptions(name objectivec.IOb
 	return GPURawCounterSourceTriggerFromID(rv)
 }
 
-func (g GPURawCounterSourceTrigger) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GPURawCounterSourceTrigger) InitWithNameDescriptionOptions(name objectivec.IObject, description objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTrigger {
 	rv := objc.SendIfResponds[GPURawCounterSourceTrigger](g.ID, objc.Sel("initWithName:description:options:"), name, description, options)
 	return rv
 }
 
-func (g GPURawCounterSourceTrigger) Name() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (g GPURawCounterSourceTrigger) Description() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GPURawCounterSourceTrigger) Name() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (g GPURawCounterSourceTrigger) Options() foundation.INSDictionary {

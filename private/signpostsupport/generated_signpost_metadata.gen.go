@@ -45,20 +45,20 @@ func (gc GeneratedSignpostMetadataClass) Alloc() GeneratedSignpostMetadata {
 
 // # Methods
 //
-//   - [GeneratedSignpostMetadata.InitWithName]
+//   - [GeneratedSignpostMetadata.BaseMct]
+//   - [GeneratedSignpostMetadata.SetBaseMct]
+//   - [GeneratedSignpostMetadata.BeginMct]
+//   - [GeneratedSignpostMetadata.SetBeginMct]
+//   - [GeneratedSignpostMetadata.EmitMct]
+//   - [GeneratedSignpostMetadata.SetEmitMct]
+//   - [GeneratedSignpostMetadata.EndMct]
+//   - [GeneratedSignpostMetadata.SetEndMct]
+//   - [GeneratedSignpostMetadata.HasRelativeMcts]
+//   - [GeneratedSignpostMetadata.SetHasRelativeMcts]
 //   - [GeneratedSignpostMetadata.Name]
 //   - [GeneratedSignpostMetadata.SignpostId]
 //   - [GeneratedSignpostMetadata.SetSignpostId]
-//   - [GeneratedSignpostMetadata.BeginMct]
-//   - [GeneratedSignpostMetadata.SetBeginMct]
-//   - [GeneratedSignpostMetadata.EndMct]
-//   - [GeneratedSignpostMetadata.SetEndMct]
-//   - [GeneratedSignpostMetadata.EmitMct]
-//   - [GeneratedSignpostMetadata.SetEmitMct]
-//   - [GeneratedSignpostMetadata.BaseMct]
-//   - [GeneratedSignpostMetadata.SetBaseMct]
-//   - [GeneratedSignpostMetadata.HasRelativeMcts]
-//   - [GeneratedSignpostMetadata.SetHasRelativeMcts]
+//   - [GeneratedSignpostMetadata.InitWithName]
 type GeneratedSignpostMetadata struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ IGeneratedSignpostMetadata = GeneratedSignpostMetadata{}
 //
 // # Methods
 //
-//   - [IGeneratedSignpostMetadata.InitWithName]
+//   - [IGeneratedSignpostMetadata.BaseMct]
+//   - [IGeneratedSignpostMetadata.SetBaseMct]
+//   - [IGeneratedSignpostMetadata.BeginMct]
+//   - [IGeneratedSignpostMetadata.SetBeginMct]
+//   - [IGeneratedSignpostMetadata.EmitMct]
+//   - [IGeneratedSignpostMetadata.SetEmitMct]
+//   - [IGeneratedSignpostMetadata.EndMct]
+//   - [IGeneratedSignpostMetadata.SetEndMct]
+//   - [IGeneratedSignpostMetadata.HasRelativeMcts]
+//   - [IGeneratedSignpostMetadata.SetHasRelativeMcts]
 //   - [IGeneratedSignpostMetadata.Name]
 //   - [IGeneratedSignpostMetadata.SignpostId]
 //   - [IGeneratedSignpostMetadata.SetSignpostId]
-//   - [IGeneratedSignpostMetadata.BeginMct]
-//   - [IGeneratedSignpostMetadata.SetBeginMct]
-//   - [IGeneratedSignpostMetadata.EndMct]
-//   - [IGeneratedSignpostMetadata.SetEndMct]
-//   - [IGeneratedSignpostMetadata.EmitMct]
-//   - [IGeneratedSignpostMetadata.SetEmitMct]
-//   - [IGeneratedSignpostMetadata.BaseMct]
-//   - [IGeneratedSignpostMetadata.SetBaseMct]
-//   - [IGeneratedSignpostMetadata.HasRelativeMcts]
-//   - [IGeneratedSignpostMetadata.SetHasRelativeMcts]
+//   - [IGeneratedSignpostMetadata.InitWithName]
 type IGeneratedSignpostMetadata interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithName(name objectivec.IObject) GeneratedSignpostMetadata
+	BaseMct() foundation.NSNumber
+	SetBaseMct(value foundation.NSNumber)
+	BeginMct() foundation.NSNumber
+	SetBeginMct(value foundation.NSNumber)
+	EmitMct() foundation.NSNumber
+	SetEmitMct(value foundation.NSNumber)
+	EndMct() foundation.NSNumber
+	SetEndMct(value foundation.NSNumber)
+	HasRelativeMcts() bool
+	SetHasRelativeMcts(value bool)
 	Name() string
 	SignpostId() foundation.NSNumber
 	SetSignpostId(value foundation.NSNumber)
-	BeginMct() foundation.NSNumber
-	SetBeginMct(value foundation.NSNumber)
-	EndMct() foundation.NSNumber
-	SetEndMct(value foundation.NSNumber)
-	EmitMct() foundation.NSNumber
-	SetEmitMct(value foundation.NSNumber)
-	BaseMct() foundation.NSNumber
-	SetBaseMct(value foundation.NSNumber)
-	HasRelativeMcts() bool
-	SetHasRelativeMcts(value bool)
+	InitWithName(name objectivec.IObject) GeneratedSignpostMetadata
 }
 
 // Init initializes the instance.
@@ -140,6 +140,41 @@ func (g GeneratedSignpostMetadata) InitWithName(name objectivec.IObject) Generat
 	return rv
 }
 
+func (g GeneratedSignpostMetadata) BaseMct() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("baseMct"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (g GeneratedSignpostMetadata) SetBaseMct(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBaseMct:"), value)
+}
+func (g GeneratedSignpostMetadata) BeginMct() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("beginMct"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (g GeneratedSignpostMetadata) SetBeginMct(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBeginMct:"), value)
+}
+func (g GeneratedSignpostMetadata) EmitMct() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("emitMct"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (g GeneratedSignpostMetadata) SetEmitMct(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEmitMct:"), value)
+}
+func (g GeneratedSignpostMetadata) EndMct() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("endMct"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (g GeneratedSignpostMetadata) SetEndMct(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEndMct:"), value)
+}
+func (g GeneratedSignpostMetadata) HasRelativeMcts() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("hasRelativeMcts"))
+	return rv
+}
+func (g GeneratedSignpostMetadata) SetHasRelativeMcts(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHasRelativeMcts:"), value)
+}
 func (g GeneratedSignpostMetadata) Name() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
@@ -150,39 +185,4 @@ func (g GeneratedSignpostMetadata) SignpostId() foundation.NSNumber {
 }
 func (g GeneratedSignpostMetadata) SetSignpostId(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSignpostId:"), value)
-}
-func (g GeneratedSignpostMetadata) BeginMct() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("beginMct"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (g GeneratedSignpostMetadata) SetBeginMct(value foundation.NSNumber) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBeginMct:"), value)
-}
-func (g GeneratedSignpostMetadata) EndMct() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("endMct"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (g GeneratedSignpostMetadata) SetEndMct(value foundation.NSNumber) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEndMct:"), value)
-}
-func (g GeneratedSignpostMetadata) EmitMct() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("emitMct"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (g GeneratedSignpostMetadata) SetEmitMct(value foundation.NSNumber) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEmitMct:"), value)
-}
-func (g GeneratedSignpostMetadata) BaseMct() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("baseMct"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (g GeneratedSignpostMetadata) SetBaseMct(value foundation.NSNumber) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBaseMct:"), value)
-}
-func (g GeneratedSignpostMetadata) HasRelativeMcts() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("hasRelativeMcts"))
-	return rv
-}
-func (g GeneratedSignpostMetadata) SetHasRelativeMcts(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHasRelativeMcts:"), value)
 }

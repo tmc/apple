@@ -310,15 +310,6 @@ func NewAudioUnitMIDIInstrumentWithImpl(impl unsafe.Pointer) AVAudioUnitMIDIInst
 	return NewAVAudioUnitMIDIInstrumentWithImpl(impl)
 }
 
-// NewAudioUnitSamplerWithImpl is the pre-v0.6.19 name of NewAVAudioUnitSamplerWithImpl.
-//
-// Deprecated: use NewAVAudioUnitSamplerWithImpl.
-//
-//go:fix inline
-func NewAudioUnitSamplerWithImpl(impl unsafe.Pointer) AVAudioUnitSampler {
-	return NewAVAudioUnitSamplerWithImpl(impl)
-}
-
 // NewAudioUnitSplitterWithAudioComponentDescription is the pre-v0.6.19 name of NewAVAudioUnitSplitterWithAudioComponentDescription.
 //
 // Deprecated: use NewAVAudioUnitSplitterWithAudioComponentDescription.

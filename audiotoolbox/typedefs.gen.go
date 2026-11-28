@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/coremidi"
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 )
 
 // AUAudioChannelCount is a number of audio channels.
@@ -473,7 +472,7 @@ type AudioQueuePropertyListenerProc = func(inUserData unsafe.Pointer, inAQ Audio
 // AudioQueueRef is defines an opaque data type that represents an audio queue.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioQueueRef
-type AudioQueueRef = kernel.Pointer
+type AudioQueueRef uintptr
 
 // AudioQueueTimelineRef is defines an opaque data type that represents an audio queue timeline object.
 //
@@ -717,7 +716,7 @@ type MusicDeviceSysExProc = func(unsafe.Pointer, *byte, uint32) int32
 // MusicEventIterator is a music event iterator sequentially handles events on a music track.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicEventIterator
-type MusicEventIterator = kernel.Pointer
+type MusicEventIterator = uintptr
 
 // MusicEventType is mIDI and other music event types, used by music event iterator functions.
 //

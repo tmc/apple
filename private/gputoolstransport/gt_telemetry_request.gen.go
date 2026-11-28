@@ -46,10 +46,10 @@ func (gc GTTelemetryRequestClass) Alloc() GTTelemetryRequest {
 // # Methods
 //
 //   - [GTTelemetryRequest.EncodeWithCoder]
-//   - [GTTelemetryRequest.InitWithCoder]
-//   - [GTTelemetryRequest.InitNoRequestID]
 //   - [GTTelemetryRequest.RequestID]
 //   - [GTTelemetryRequest.SetRequestID]
+//   - [GTTelemetryRequest.InitNoRequestID]
+//   - [GTTelemetryRequest.InitWithCoder]
 type GTTelemetryRequest struct {
 	objectivec.Object
 }
@@ -67,20 +67,20 @@ var _ IGTTelemetryRequest = GTTelemetryRequest{}
 // # Methods
 //
 //   - [IGTTelemetryRequest.EncodeWithCoder]
-//   - [IGTTelemetryRequest.InitWithCoder]
-//   - [IGTTelemetryRequest.InitNoRequestID]
 //   - [IGTTelemetryRequest.RequestID]
 //   - [IGTTelemetryRequest.SetRequestID]
+//   - [IGTTelemetryRequest.InitNoRequestID]
+//   - [IGTTelemetryRequest.InitWithCoder]
 type IGTTelemetryRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryRequest
-	InitNoRequestID() GTTelemetryRequest
 	RequestID() uint64
 	SetRequestID(value uint64)
+	InitNoRequestID() GTTelemetryRequest
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryRequest
 }
 
 // Init initializes the instance.
@@ -117,12 +117,12 @@ func NewGTTelemetryRequestWithCoder(coder objectivec.IObject) GTTelemetryRequest
 func (g GTTelemetryRequest) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (g GTTelemetryRequest) InitWithCoder(coder foundation.INSCoder) GTTelemetryRequest {
-	rv := objc.SendIfResponds[GTTelemetryRequest](g.ID, objc.Sel("initWithCoder:"), coder)
-	return rv
-}
 func (g GTTelemetryRequest) InitNoRequestID() GTTelemetryRequest {
 	rv := objc.SendIfResponds[GTTelemetryRequest](g.ID, objc.Sel("initNoRequestID"))
+	return rv
+}
+func (g GTTelemetryRequest) InitWithCoder(coder foundation.INSCoder) GTTelemetryRequest {
+	rv := objc.SendIfResponds[GTTelemetryRequest](g.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 

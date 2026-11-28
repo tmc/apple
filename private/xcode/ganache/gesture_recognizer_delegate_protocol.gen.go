@@ -14,8 +14,11 @@ type NSGestureRecognizerDelegate interface {
 	// GestureRecognizerShouldAttemptToRecognizeWithEvent protocol.
 	GestureRecognizerShouldAttemptToRecognizeWithEvent(recognizer objectivec.IObject, event objectivec.IObject) bool
 
-	// GestureRecognizerShouldBegin protocol.
-	GestureRecognizerShouldBegin(begin objectivec.IObject) bool
+	// GestureRecognizerShouldBeRequiredToFailByGestureRecognizer protocol.
+	GestureRecognizerShouldBeRequiredToFailByGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool
+
+	// GestureRecognizerShouldReceiveTouch protocol.
+	GestureRecognizerShouldReceiveTouch(recognizer objectivec.IObject, touch objectivec.IObject) bool
 
 	// GestureRecognizerShouldRecognizeSimultaneouslyWithGestureRecognizer protocol.
 	GestureRecognizerShouldRecognizeSimultaneouslyWithGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool
@@ -23,11 +26,8 @@ type NSGestureRecognizerDelegate interface {
 	// GestureRecognizerShouldRequireFailureOfGestureRecognizer protocol.
 	GestureRecognizerShouldRequireFailureOfGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool
 
-	// GestureRecognizerShouldBeRequiredToFailByGestureRecognizer protocol.
-	GestureRecognizerShouldBeRequiredToFailByGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool
-
-	// GestureRecognizerShouldReceiveTouch protocol.
-	GestureRecognizerShouldReceiveTouch(recognizer objectivec.IObject, touch objectivec.IObject) bool
+	// GestureRecognizerShouldBegin protocol.
+	GestureRecognizerShouldBegin(begin objectivec.IObject) bool
 }
 
 // NSGestureRecognizerDelegateObject wraps an existing Objective-C object that conforms to the NSGestureRecognizerDelegate protocol.
@@ -51,8 +51,12 @@ func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldAttemptToRecog
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldAttemptToRecognizeWithEvent:"), recognizer, event)
 	return rv
 }
-func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldBegin(begin objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizerShouldBegin:"), begin)
+func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldBeRequiredToFailByGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:"), recognizer, recognizer2)
+	return rv
+}
+func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldReceiveTouch(recognizer objectivec.IObject, touch objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldReceiveTouch:"), recognizer, touch)
 	return rv
 }
 func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldRecognizeSimultaneouslyWithGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool {
@@ -63,11 +67,7 @@ func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldRequireFailure
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldRequireFailureOfGestureRecognizer:"), recognizer, recognizer2)
 	return rv
 }
-func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldBeRequiredToFailByGestureRecognizer(recognizer objectivec.IObject, recognizer2 objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldBeRequiredToFailByGestureRecognizer:"), recognizer, recognizer2)
-	return rv
-}
-func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldReceiveTouch(recognizer objectivec.IObject, touch objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizer:shouldReceiveTouch:"), recognizer, touch)
+func (o NSGestureRecognizerDelegateObject) GestureRecognizerShouldBegin(begin objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("gestureRecognizerShouldBegin:"), begin)
 	return rv
 }

@@ -3,6 +3,7 @@
 package gputoolstransport
 
 import (
+	"context"
 	"errors"
 	"sync"
 	"unsafe"
@@ -82,9 +83,9 @@ type IGTLaunchServiceXPCProxy interface {
 
 	ForegroundServiceError(service uint64) (bool, error)
 	LaunchReplayServiceError(service objectivec.IObject) (bool, error)
-	ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	ProcessStateForServiceCompletionHandler(service uint64, handler ErrorHandler)
 	ResumeServiceError(service uint64) (bool, error)
-	SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	SymbolicatorForServiceCompletionHandler(service uint64, handler ErrorHandler)
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy
 }
 
@@ -115,7 +116,7 @@ func NewGTLaunchServiceXPCProxyWithConnectionRemoteProperties(connection objecti
 
 func (g GTLaunchServiceXPCProxy) ForegroundServiceError(service uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("foregroundService:error:"), service, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("foregroundService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -128,7 +129,7 @@ func (g GTLaunchServiceXPCProxy) ForegroundServiceError(service uint64) (bool, e
 }
 func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("launchReplayService:error:"), service, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("launchReplayService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -139,12 +140,13 @@ func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IOb
 	return rv, nil
 
 }
-func (g GTLaunchServiceXPCProxy) ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStateForService:completionHandler:"), service, handler)
+func (g GTLaunchServiceXPCProxy) ProcessStateForServiceCompletionHandler(service uint64, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("resumeService:error:"), service, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resumeService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -155,10 +157,41 @@ func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error
 	return rv, nil
 
 }
-func (g GTLaunchServiceXPCProxy) SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, handler)
+func (g GTLaunchServiceXPCProxy) SymbolicatorForServiceCompletionHandler(service uint64, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy {
 	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// ProcessStateForService is a synchronous wrapper around [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLaunchServiceXPCProxy) ProcessStateForService(ctx context.Context, service uint64) error {
+	done := make(chan error, 1)
+	g.ProcessStateForServiceCompletionHandler(service, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SymbolicatorForService is a synchronous wrapper around [GTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLaunchServiceXPCProxy) SymbolicatorForService(ctx context.Context, service uint64) error {
+	done := make(chan error, 1)
+	g.SymbolicatorForServiceCompletionHandler(service, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

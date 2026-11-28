@@ -6,13 +6,13 @@
 //
 //   - [VMUObjectIdentifier]
 //   - [VMUTaskMemoryScanner]
-//   - [VMUKernelCoreMemoryScanner]
 //   - [VMUProcessObjectGraph]
+//   - [VMUKernelCoreMemoryScanner]
 //   - [VMUClassInfo]
+//   - [VMULeakDetector]
 //   - [VMUDirectedGraph]
 //   - [VMUCallTreeNode]
 //   - [VMUProcessDescription]
-//   - [VMUVMRegion]
 //   - [VMUSampler]
 package symbolication
 

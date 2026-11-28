@@ -45,30 +45,30 @@ func (sc SSCAMLDurationStatsClass) Alloc() SSCAMLDurationStats {
 
 // # Methods
 //
+//   - [SSCAMLDurationStats.AverageMs]
+//   - [SSCAMLDurationStats.AverageNs]
+//   - [SSCAMLDurationStats.AverageSec]
 //   - [SSCAMLDurationStats.DictionaryRepresentation]
+//   - [SSCAMLDurationStats.DurationCount]
 //   - [SSCAMLDurationStats.JsonDescription]
+//   - [SSCAMLDurationStats.MaxMs]
+//   - [SSCAMLDurationStats.MaxNs]
+//   - [SSCAMLDurationStats.MaxSec]
+//   - [SSCAMLDurationStats.MinMs]
+//   - [SSCAMLDurationStats.MinNs]
+//   - [SSCAMLDurationStats.MinSec]
+//   - [SSCAMLDurationStats.StddevMs]
+//   - [SSCAMLDurationStats.StddevNs]
+//   - [SSCAMLDurationStats.StddevSec]
+//   - [SSCAMLDurationStats.TotalMs]
+//   - [SSCAMLDurationStats.TotalNs]
+//   - [SSCAMLDurationStats.TotalSec]
 //   - [SSCAMLDurationStats.InitWithCountTotalMsMinMsMaxMsStddevMs]
 //   - [SSCAMLDurationStats.InitWithMeasuredValue]
-//   - [SSCAMLDurationStats.DurationCount]
-//   - [SSCAMLDurationStats.AverageMs]
-//   - [SSCAMLDurationStats.TotalMs]
-//   - [SSCAMLDurationStats.MinMs]
-//   - [SSCAMLDurationStats.MaxMs]
-//   - [SSCAMLDurationStats.StddevMs]
-//   - [SSCAMLDurationStats.AverageSec]
-//   - [SSCAMLDurationStats.TotalSec]
-//   - [SSCAMLDurationStats.MinSec]
-//   - [SSCAMLDurationStats.MaxSec]
-//   - [SSCAMLDurationStats.StddevSec]
-//   - [SSCAMLDurationStats.AverageNs]
-//   - [SSCAMLDurationStats.TotalNs]
-//   - [SSCAMLDurationStats.MinNs]
-//   - [SSCAMLDurationStats.MaxNs]
-//   - [SSCAMLDurationStats.StddevNs]
+//   - [SSCAMLDurationStats.DebugDescription]
+//   - [SSCAMLDurationStats.Description]
 //   - [SSCAMLDurationStats.Hash]
 //   - [SSCAMLDurationStats.Superclass]
-//   - [SSCAMLDurationStats.Description]
-//   - [SSCAMLDurationStats.DebugDescription]
 type SSCAMLDurationStats struct {
 	objectivec.Object
 }
@@ -85,59 +85,59 @@ var _ ISSCAMLDurationStats = SSCAMLDurationStats{}
 //
 // # Methods
 //
+//   - [ISSCAMLDurationStats.AverageMs]
+//   - [ISSCAMLDurationStats.AverageNs]
+//   - [ISSCAMLDurationStats.AverageSec]
 //   - [ISSCAMLDurationStats.DictionaryRepresentation]
+//   - [ISSCAMLDurationStats.DurationCount]
 //   - [ISSCAMLDurationStats.JsonDescription]
+//   - [ISSCAMLDurationStats.MaxMs]
+//   - [ISSCAMLDurationStats.MaxNs]
+//   - [ISSCAMLDurationStats.MaxSec]
+//   - [ISSCAMLDurationStats.MinMs]
+//   - [ISSCAMLDurationStats.MinNs]
+//   - [ISSCAMLDurationStats.MinSec]
+//   - [ISSCAMLDurationStats.StddevMs]
+//   - [ISSCAMLDurationStats.StddevNs]
+//   - [ISSCAMLDurationStats.StddevSec]
+//   - [ISSCAMLDurationStats.TotalMs]
+//   - [ISSCAMLDurationStats.TotalNs]
+//   - [ISSCAMLDurationStats.TotalSec]
 //   - [ISSCAMLDurationStats.InitWithCountTotalMsMinMsMaxMsStddevMs]
 //   - [ISSCAMLDurationStats.InitWithMeasuredValue]
-//   - [ISSCAMLDurationStats.DurationCount]
-//   - [ISSCAMLDurationStats.AverageMs]
-//   - [ISSCAMLDurationStats.TotalMs]
-//   - [ISSCAMLDurationStats.MinMs]
-//   - [ISSCAMLDurationStats.MaxMs]
-//   - [ISSCAMLDurationStats.StddevMs]
-//   - [ISSCAMLDurationStats.AverageSec]
-//   - [ISSCAMLDurationStats.TotalSec]
-//   - [ISSCAMLDurationStats.MinSec]
-//   - [ISSCAMLDurationStats.MaxSec]
-//   - [ISSCAMLDurationStats.StddevSec]
-//   - [ISSCAMLDurationStats.AverageNs]
-//   - [ISSCAMLDurationStats.TotalNs]
-//   - [ISSCAMLDurationStats.MinNs]
-//   - [ISSCAMLDurationStats.MaxNs]
-//   - [ISSCAMLDurationStats.StddevNs]
+//   - [ISSCAMLDurationStats.DebugDescription]
+//   - [ISSCAMLDurationStats.Description]
 //   - [ISSCAMLDurationStats.Hash]
 //   - [ISSCAMLDurationStats.Superclass]
-//   - [ISSCAMLDurationStats.Description]
-//   - [ISSCAMLDurationStats.DebugDescription]
 type ISSCAMLDurationStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AverageMs() float64
+	AverageNs() float64
+	AverageSec() float64
 	DictionaryRepresentation() objectivec.IObject
+	DurationCount() uint64
 	JsonDescription(description uint64) objectivec.IObject
+	MaxMs() float64
+	MaxNs() float64
+	MaxSec() float64
+	MinMs() float64
+	MinNs() float64
+	MinSec() float64
+	StddevMs() float64
+	StddevNs() float64
+	StddevSec() float64
+	TotalMs() float64
+	TotalNs() float64
+	TotalSec() float64
 	InitWithCountTotalMsMinMsMaxMsStddevMs(count uint64, ms float64, ms2 float64, ms3 float64, ms4 float64) SSCAMLDurationStats
 	InitWithMeasuredValue(value objectivec.IObject) SSCAMLDurationStats
-	DurationCount() uint64
-	AverageMs() float64
-	TotalMs() float64
-	MinMs() float64
-	MaxMs() float64
-	StddevMs() float64
-	AverageSec() float64
-	TotalSec() float64
-	MinSec() float64
-	MaxSec() float64
-	StddevSec() float64
-	AverageNs() float64
-	TotalNs() float64
-	MinNs() float64
-	MaxNs() float64
-	StddevNs() float64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -188,83 +188,83 @@ func (s SSCAMLDurationStats) InitWithMeasuredValue(value objectivec.IObject) SSC
 	return rv
 }
 
-func (s SSCAMLDurationStats) DurationCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationCount"))
-	return rv
-}
 func (s SSCAMLDurationStats) AverageMs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageMs"))
-	return rv
-}
-func (s SSCAMLDurationStats) TotalMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalMs"))
-	return rv
-}
-func (s SSCAMLDurationStats) MinMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minMs"))
-	return rv
-}
-func (s SSCAMLDurationStats) MaxMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxMs"))
-	return rv
-}
-func (s SSCAMLDurationStats) StddevMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevMs"))
-	return rv
-}
-func (s SSCAMLDurationStats) AverageSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageSec"))
-	return rv
-}
-func (s SSCAMLDurationStats) TotalSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalSec"))
-	return rv
-}
-func (s SSCAMLDurationStats) MinSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minSec"))
-	return rv
-}
-func (s SSCAMLDurationStats) MaxSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxSec"))
-	return rv
-}
-func (s SSCAMLDurationStats) StddevSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevSec"))
 	return rv
 }
 func (s SSCAMLDurationStats) AverageNs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageNs"))
 	return rv
 }
-func (s SSCAMLDurationStats) TotalNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalNs"))
+func (s SSCAMLDurationStats) AverageSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageSec"))
 	return rv
 }
-func (s SSCAMLDurationStats) MinNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minNs"))
-	return rv
+func (s SSCAMLDurationStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSCAMLDurationStats) MaxNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxNs"))
-	return rv
+func (s SSCAMLDurationStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSCAMLDurationStats) StddevNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevNs"))
+func (s SSCAMLDurationStats) DurationCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationCount"))
 	return rv
 }
 func (s SSCAMLDurationStats) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SSCAMLDurationStats) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SSCAMLDurationStats) MaxMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxMs"))
+	return rv
 }
-func (s SSCAMLDurationStats) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMLDurationStats) MaxNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxNs"))
+	return rv
 }
-func (s SSCAMLDurationStats) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMLDurationStats) MaxSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("maxSec"))
+	return rv
+}
+func (s SSCAMLDurationStats) MinMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minMs"))
+	return rv
+}
+func (s SSCAMLDurationStats) MinNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minNs"))
+	return rv
+}
+func (s SSCAMLDurationStats) MinSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("minSec"))
+	return rv
+}
+func (s SSCAMLDurationStats) StddevMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevMs"))
+	return rv
+}
+func (s SSCAMLDurationStats) StddevNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevNs"))
+	return rv
+}
+func (s SSCAMLDurationStats) StddevSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddevSec"))
+	return rv
+}
+func (s SSCAMLDurationStats) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SSCAMLDurationStats) TotalMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalMs"))
+	return rv
+}
+func (s SSCAMLDurationStats) TotalNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalNs"))
+	return rv
+}
+func (s SSCAMLDurationStats) TotalSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalSec"))
+	return rv
 }

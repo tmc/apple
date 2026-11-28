@@ -8,8 +8,8 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [IOUSBHostInterface] class.
@@ -109,9 +109,9 @@ type IIOUSBHostInterface interface {
 	// Topic: Retrieving Function Descriptors
 
 	// The configuration descriptor for the interface.
-	ConfigurationDescriptor() objectivec.IObject
+	ConfigurationDescriptor() *kernel.IOUSBConfigurationDescriptor
 	// The descriptor for the interface.
-	InterfaceDescriptor() objectivec.IObject
+	InterfaceDescriptor() *kernel.IOUSBInterfaceDescriptor
 
 	// Topic: Managing Pipes
 
@@ -123,7 +123,7 @@ type IIOUSBHostInterface interface {
 	// Topic: Enabling Power Savings
 
 	// The current idle suspend timeout.
-	IdleTimeout() foundation.TimeInterval
+	IdleTimeout() foundation.NSTimeInterval
 	// Sets the desired idle suspend timeout for the interface.
 	SetIdleTimeoutError(idleTimeout foundation.NSTimeInterval) (bool, error)
 }
@@ -237,9 +237,9 @@ func (u IOUSBHostInterface) SetIdleTimeoutError(idleTimeout foundation.NSTimeInt
 // A pointer to the device’s configuration descriptor.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostInterface/configurationDescriptor
-func (u IOUSBHostInterface) ConfigurationDescriptor() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("configurationDescriptor"))
-	return objectivec.Object{ID: rv}
+func (u IOUSBHostInterface) ConfigurationDescriptor() *kernel.IOUSBConfigurationDescriptor {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("configurationDescriptor"))
+	return (*kernel.IOUSBConfigurationDescriptor)(rv)
 }
 
 // The descriptor for the interface.
@@ -249,9 +249,9 @@ func (u IOUSBHostInterface) ConfigurationDescriptor() objectivec.IObject {
 // A pointer to the interface’s descriptor.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostInterface/interfaceDescriptor
-func (u IOUSBHostInterface) InterfaceDescriptor() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("interfaceDescriptor"))
-	return objectivec.Object{ID: rv}
+func (u IOUSBHostInterface) InterfaceDescriptor() *kernel.IOUSBInterfaceDescriptor {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("interfaceDescriptor"))
+	return (*kernel.IOUSBInterfaceDescriptor)(rv)
 }
 
 // The current idle suspend timeout.
@@ -262,7 +262,7 @@ func (u IOUSBHostInterface) InterfaceDescriptor() objectivec.IObject {
 // device.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostInterface/idleTimeout
-func (u IOUSBHostInterface) IdleTimeout() foundation.TimeInterval {
+func (u IOUSBHostInterface) IdleTimeout() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("idleTimeout"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }

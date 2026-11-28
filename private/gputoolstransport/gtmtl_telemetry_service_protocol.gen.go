@@ -11,11 +11,11 @@ import (
 type GTMTLTelemetryService interface {
 	objectivec.IObject
 
-	// Update protocol.
-	Update(update objectivec.IObject) objectivec.IObject
-
 	// Query protocol.
 	Query(query objectivec.IObject) objectivec.IObject
+
+	// Update protocol.
+	Update(update objectivec.IObject) objectivec.IObject
 }
 
 // GTMTLTelemetryServiceObject wraps an existing Objective-C object that conforms to the GTMTLTelemetryService protocol.
@@ -35,11 +35,11 @@ func GTMTLTelemetryServiceObjectFromID(id objc.ID) GTMTLTelemetryServiceObject {
 	}
 }
 
-func (o GTMTLTelemetryServiceObject) Update(update objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("update:"), update)
-	return objectivec.Object{ID: rv}
-}
 func (o GTMTLTelemetryServiceObject) Query(query objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("query:"), query)
+	return objectivec.Object{ID: rv}
+}
+func (o GTMTLTelemetryServiceObject) Update(update objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("update:"), update)
 	return objectivec.Object{ID: rv}
 }

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,14 +44,14 @@ func (gc GTReplayShaderDebugFragmentClass) Alloc() GTReplayShaderDebugFragment {
 
 // # Methods
 //
-//   - [GTReplayShaderDebugFragment.MinPixelPosition]
-//   - [GTReplayShaderDebugFragment.SetMinPixelPosition]
 //   - [GTReplayShaderDebugFragment.MaxPixelPosition]
 //   - [GTReplayShaderDebugFragment.SetMaxPixelPosition]
-//   - [GTReplayShaderDebugFragment.MinSampleID]
-//   - [GTReplayShaderDebugFragment.SetMinSampleID]
 //   - [GTReplayShaderDebugFragment.MaxSampleID]
 //   - [GTReplayShaderDebugFragment.SetMaxSampleID]
+//   - [GTReplayShaderDebugFragment.MinPixelPosition]
+//   - [GTReplayShaderDebugFragment.SetMinPixelPosition]
+//   - [GTReplayShaderDebugFragment.MinSampleID]
+//   - [GTReplayShaderDebugFragment.SetMinSampleID]
 //   - [GTReplayShaderDebugFragment.RenderTargetArrayIndex]
 //   - [GTReplayShaderDebugFragment.SetRenderTargetArrayIndex]
 type GTReplayShaderDebugFragment struct {
@@ -71,14 +70,14 @@ var _ IGTReplayShaderDebugFragment = GTReplayShaderDebugFragment{}
 //
 // # Methods
 //
-//   - [IGTReplayShaderDebugFragment.MinPixelPosition]
-//   - [IGTReplayShaderDebugFragment.SetMinPixelPosition]
 //   - [IGTReplayShaderDebugFragment.MaxPixelPosition]
 //   - [IGTReplayShaderDebugFragment.SetMaxPixelPosition]
-//   - [IGTReplayShaderDebugFragment.MinSampleID]
-//   - [IGTReplayShaderDebugFragment.SetMinSampleID]
 //   - [IGTReplayShaderDebugFragment.MaxSampleID]
 //   - [IGTReplayShaderDebugFragment.SetMaxSampleID]
+//   - [IGTReplayShaderDebugFragment.MinPixelPosition]
+//   - [IGTReplayShaderDebugFragment.SetMinPixelPosition]
+//   - [IGTReplayShaderDebugFragment.MinSampleID]
+//   - [IGTReplayShaderDebugFragment.SetMinSampleID]
 //   - [IGTReplayShaderDebugFragment.RenderTargetArrayIndex]
 //   - [IGTReplayShaderDebugFragment.SetRenderTargetArrayIndex]
 type IGTReplayShaderDebugFragment interface {
@@ -86,14 +85,14 @@ type IGTReplayShaderDebugFragment interface {
 
 	// Topic: Methods
 
-	MinPixelPosition() unsafe.Pointer
-	SetMinPixelPosition(value unsafe.Pointer)
-	MaxPixelPosition() unsafe.Pointer
-	SetMaxPixelPosition(value unsafe.Pointer)
-	MinSampleID() uint32
-	SetMinSampleID(value uint32)
+	MaxPixelPosition() GTPoint2D
+	SetMaxPixelPosition(value GTPoint2D)
 	MaxSampleID() uint32
 	SetMaxSampleID(value uint32)
+	MinPixelPosition() GTPoint2D
+	SetMinPixelPosition(value GTPoint2D)
+	MinSampleID() uint32
+	SetMinSampleID(value uint32)
 	RenderTargetArrayIndex() uint32
 	SetRenderTargetArrayIndex(value uint32)
 }
@@ -129,26 +128,12 @@ func NewGTReplayShaderDebugFragmentWithCoder(coder objectivec.IObject) GTReplayS
 	return GTReplayShaderDebugFragmentFromID(rv)
 }
 
-func (g GTReplayShaderDebugFragment) MinPixelPosition() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("minPixelPosition"))
-	return rv
+func (g GTReplayShaderDebugFragment) MaxPixelPosition() GTPoint2D {
+	rv := objc.SendIfResponds[GTPoint2D](g.ID, objc.Sel("maxPixelPosition"))
+	return GTPoint2D(rv)
 }
-func (g GTReplayShaderDebugFragment) SetMinPixelPosition(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinPixelPosition:"), value)
-}
-func (g GTReplayShaderDebugFragment) MaxPixelPosition() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("maxPixelPosition"))
-	return rv
-}
-func (g GTReplayShaderDebugFragment) SetMaxPixelPosition(value unsafe.Pointer) {
+func (g GTReplayShaderDebugFragment) SetMaxPixelPosition(value GTPoint2D) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxPixelPosition:"), value)
-}
-func (g GTReplayShaderDebugFragment) MinSampleID() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("minSampleID"))
-	return rv
-}
-func (g GTReplayShaderDebugFragment) SetMinSampleID(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinSampleID:"), value)
 }
 func (g GTReplayShaderDebugFragment) MaxSampleID() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("maxSampleID"))
@@ -156,6 +141,20 @@ func (g GTReplayShaderDebugFragment) MaxSampleID() uint32 {
 }
 func (g GTReplayShaderDebugFragment) SetMaxSampleID(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxSampleID:"), value)
+}
+func (g GTReplayShaderDebugFragment) MinPixelPosition() GTPoint2D {
+	rv := objc.SendIfResponds[GTPoint2D](g.ID, objc.Sel("minPixelPosition"))
+	return GTPoint2D(rv)
+}
+func (g GTReplayShaderDebugFragment) SetMinPixelPosition(value GTPoint2D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinPixelPosition:"), value)
+}
+func (g GTReplayShaderDebugFragment) MinSampleID() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("minSampleID"))
+	return rv
+}
+func (g GTReplayShaderDebugFragment) SetMinSampleID(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinSampleID:"), value)
 }
 func (g GTReplayShaderDebugFragment) RenderTargetArrayIndex() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("renderTargetArrayIndex"))

@@ -9855,27 +9855,6 @@ func (e NSViewControllerTransitionOptions) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/AppKit/NSView/ExclusiveGestureBehavior-swift.enum
-type NSViewExclusiveGestureBehavior int
-
-const (
-	// NSViewExclusiveGestureBehaviorExclusive: This view and its subviews have exclusive gestures
-	NSViewExclusiveGestureBehaviorExclusive NSViewExclusiveGestureBehavior = 0
-	// NSViewExclusiveGestureBehaviorInherit: Inherit from superview
-	NSViewExclusiveGestureBehaviorInherit NSViewExclusiveGestureBehavior = 0
-	// NSViewExclusiveGestureBehaviorNotExclusive: This view and its subviews do not have exclusive gestures
-	NSViewExclusiveGestureBehaviorNotExclusive NSViewExclusiveGestureBehavior = 0
-)
-
-func (e NSViewExclusiveGestureBehavior) String() string {
-	switch e {
-	case NSViewExclusiveGestureBehaviorExclusive:
-		return "NSViewExclusiveGestureBehaviorExclusive"
-	default:
-		return fmt.Sprintf("NSViewExclusiveGestureBehavior(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/AppKit/NSView/LayerContentsPlacement-swift.enum
 type NSViewLayerContentsPlacement int
 

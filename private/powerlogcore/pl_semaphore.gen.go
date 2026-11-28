@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,24 +46,24 @@ func (pc PLSemaphoreClass) Alloc() PLSemaphore {
 
 // # Methods
 //
-//   - [PLSemaphore.WaitWithBlockSync]
-//   - [PLSemaphore.SignalDoneByObject]
-//   - [PLSemaphore.WaitWithBlock]
-//   - [PLSemaphore.SignalNonInterestByObject]
-//   - [PLSemaphore.SignalInterestByObject]
-//   - [PLSemaphore.SignalStartListening]
-//   - [PLSemaphore.InitWithKey]
-//   - [PLSemaphore.PendingObjectsLock]
-//   - [PLSemaphore.SetPendingObjectsLock]
-//   - [PLSemaphore.Timeout]
-//   - [PLSemaphore.SetTimeout]
 //   - [PLSemaphore.InterestedObjects]
 //   - [PLSemaphore.SetInterestedObjects]
-//   - [PLSemaphore.PendingDoneObjects]
-//   - [PLSemaphore.SetPendingDoneObjects]
+//   - [PLSemaphore.IsActive]
 //   - [PLSemaphore.Key]
 //   - [PLSemaphore.SetKey]
-//   - [PLSemaphore.IsActive]
+//   - [PLSemaphore.PendingDoneObjects]
+//   - [PLSemaphore.SetPendingDoneObjects]
+//   - [PLSemaphore.PendingObjectsLock]
+//   - [PLSemaphore.SetPendingObjectsLock]
+//   - [PLSemaphore.SignalDoneByObject]
+//   - [PLSemaphore.SignalInterestByObject]
+//   - [PLSemaphore.SignalNonInterestByObject]
+//   - [PLSemaphore.SignalStartListening]
+//   - [PLSemaphore.Timeout]
+//   - [PLSemaphore.SetTimeout]
+//   - [PLSemaphore.WaitWithBlock]
+//   - [PLSemaphore.WaitWithBlockSync]
+//   - [PLSemaphore.InitWithKey]
 type PLSemaphore struct {
 	objectivec.Object
 }
@@ -80,47 +80,47 @@ var _ IPLSemaphore = PLSemaphore{}
 //
 // # Methods
 //
-//   - [IPLSemaphore.WaitWithBlockSync]
-//   - [IPLSemaphore.SignalDoneByObject]
-//   - [IPLSemaphore.WaitWithBlock]
-//   - [IPLSemaphore.SignalNonInterestByObject]
-//   - [IPLSemaphore.SignalInterestByObject]
-//   - [IPLSemaphore.SignalStartListening]
-//   - [IPLSemaphore.InitWithKey]
-//   - [IPLSemaphore.PendingObjectsLock]
-//   - [IPLSemaphore.SetPendingObjectsLock]
-//   - [IPLSemaphore.Timeout]
-//   - [IPLSemaphore.SetTimeout]
 //   - [IPLSemaphore.InterestedObjects]
 //   - [IPLSemaphore.SetInterestedObjects]
-//   - [IPLSemaphore.PendingDoneObjects]
-//   - [IPLSemaphore.SetPendingDoneObjects]
+//   - [IPLSemaphore.IsActive]
 //   - [IPLSemaphore.Key]
 //   - [IPLSemaphore.SetKey]
-//   - [IPLSemaphore.IsActive]
+//   - [IPLSemaphore.PendingDoneObjects]
+//   - [IPLSemaphore.SetPendingDoneObjects]
+//   - [IPLSemaphore.PendingObjectsLock]
+//   - [IPLSemaphore.SetPendingObjectsLock]
+//   - [IPLSemaphore.SignalDoneByObject]
+//   - [IPLSemaphore.SignalInterestByObject]
+//   - [IPLSemaphore.SignalNonInterestByObject]
+//   - [IPLSemaphore.SignalStartListening]
+//   - [IPLSemaphore.Timeout]
+//   - [IPLSemaphore.SetTimeout]
+//   - [IPLSemaphore.WaitWithBlock]
+//   - [IPLSemaphore.WaitWithBlockSync]
+//   - [IPLSemaphore.InitWithKey]
 type IPLSemaphore interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	WaitWithBlockSync(sync unsafe.Pointer)
-	SignalDoneByObject(object objectivec.IObject)
-	WaitWithBlock(block unsafe.Pointer)
-	SignalNonInterestByObject(object objectivec.IObject)
-	SignalInterestByObject(object objectivec.IObject)
-	SignalStartListening()
-	InitWithKey(key objectivec.IObject) PLSemaphore
-	PendingObjectsLock() foundation.NSCondition
-	SetPendingObjectsLock(value foundation.NSCondition)
-	Timeout() float64
-	SetTimeout(value float64)
 	InterestedObjects() foundation.INSSet
 	SetInterestedObjects(value foundation.INSSet)
-	PendingDoneObjects() foundation.INSSet
-	SetPendingDoneObjects(value foundation.INSSet)
+	IsActive() bool
 	Key() string
 	SetKey(value string)
-	IsActive() bool
+	PendingDoneObjects() foundation.INSSet
+	SetPendingDoneObjects(value foundation.INSSet)
+	PendingObjectsLock() foundation.NSCondition
+	SetPendingObjectsLock(value foundation.NSCondition)
+	SignalDoneByObject(object objectivec.IObject)
+	SignalInterestByObject(object objectivec.IObject)
+	SignalNonInterestByObject(object objectivec.IObject)
+	SignalStartListening()
+	Timeout() float64
+	SetTimeout(value float64)
+	WaitWithBlock(block VoidHandler)
+	WaitWithBlockSync(sync VoidHandler)
+	InitWithKey(key objectivec.IObject) PLSemaphore
 }
 
 // Init initializes the instance.
@@ -148,23 +148,25 @@ func NewPLSemaphoreWithKey(key objectivec.IObject) PLSemaphore {
 	return PLSemaphoreFromID(rv)
 }
 
-func (p PLSemaphore) WaitWithBlockSync(sync unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlockSync:"), sync)
-}
 func (p PLSemaphore) SignalDoneByObject(object objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalDoneByObject:"), object)
-}
-func (p PLSemaphore) WaitWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlock:"), block)
-}
-func (p PLSemaphore) SignalNonInterestByObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalNonInterestByObject:"), object)
 }
 func (p PLSemaphore) SignalInterestByObject(object objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalInterestByObject:"), object)
 }
+func (p PLSemaphore) SignalNonInterestByObject(object objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalNonInterestByObject:"), object)
+}
 func (p PLSemaphore) SignalStartListening() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalStartListening"))
+}
+func (p PLSemaphore) WaitWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlock:"), _block0)
+}
+func (p PLSemaphore) WaitWithBlockSync(sync VoidHandler) {
+	_block0, _ := NewVoidBlock(sync)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlockSync:"), _block0)
 }
 func (p PLSemaphore) InitWithKey(key objectivec.IObject) PLSemaphore {
 	rv := objc.SendIfResponds[PLSemaphore](p.ID, objc.Sel("initWithKey:"), key)
@@ -176,6 +178,31 @@ func (_PLSemaphoreClass PLSemaphoreClass) SharedSemaphoreForKey(key objectivec.I
 	return objectivec.Object{ID: rv}
 }
 
+func (p PLSemaphore) InterestedObjects() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("interestedObjects"))
+	return foundation.NSSetFromID(objc.ID(rv))
+}
+func (p PLSemaphore) SetInterestedObjects(value foundation.INSSet) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterestedObjects:"), value)
+}
+func (p PLSemaphore) IsActive() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isActive"))
+	return rv
+}
+func (p PLSemaphore) Key() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("key"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLSemaphore) SetKey(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKey:"), objc.String(value))
+}
+func (p PLSemaphore) PendingDoneObjects() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pendingDoneObjects"))
+	return foundation.NSSetFromID(objc.ID(rv))
+}
+func (p PLSemaphore) SetPendingDoneObjects(value foundation.INSSet) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPendingDoneObjects:"), value)
+}
 func (p PLSemaphore) PendingObjectsLock() foundation.NSCondition {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pendingObjectsLock"))
 	return foundation.NSConditionFromID(objc.ID(rv))
@@ -190,28 +217,33 @@ func (p PLSemaphore) Timeout() float64 {
 func (p PLSemaphore) SetTimeout(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimeout:"), value)
 }
-func (p PLSemaphore) InterestedObjects() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("interestedObjects"))
-	return foundation.NSSetFromID(objc.ID(rv))
+
+// WaitWithBlockSyncSync is a synchronous wrapper around [PLSemaphore.WaitWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLSemaphore) WaitWithBlockSyncSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.WaitWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLSemaphore) SetInterestedObjects(value foundation.INSSet) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterestedObjects:"), value)
-}
-func (p PLSemaphore) PendingDoneObjects() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pendingDoneObjects"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
-func (p PLSemaphore) SetPendingDoneObjects(value foundation.INSSet) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPendingDoneObjects:"), value)
-}
-func (p PLSemaphore) Key() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("key"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PLSemaphore) SetKey(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKey:"), objc.String(value))
-}
-func (p PLSemaphore) IsActive() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isActive"))
-	return rv
+
+// WaitWithBlockSyncSyncSync is a synchronous wrapper around [PLSemaphore.WaitWithBlockSync].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLSemaphore) WaitWithBlockSyncSyncSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.WaitWithBlockSync(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

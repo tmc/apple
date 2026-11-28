@@ -3,8 +3,8 @@
 package performancetrace
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,11 +46,10 @@ func (pc PTGlobalStateChangeMonitorClass) Alloc() PTGlobalStateChangeMonitor {
 
 // # Methods
 //
-//   - [PTGlobalStateChangeMonitor.Dealloc]
-//   - [PTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
-//   - [PTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [PTGlobalStateChangeMonitor.Notify_token]
+//   - [PTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [PTGlobalStateChangeMonitor.TargetQueue]
+//   - [PTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
 type PTGlobalStateChangeMonitor struct {
 	objectivec.Object
 }
@@ -67,21 +66,19 @@ var _ IPTGlobalStateChangeMonitor = PTGlobalStateChangeMonitor{}
 //
 // # Methods
 //
-//   - [IPTGlobalStateChangeMonitor.Dealloc]
-//   - [IPTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
-//   - [IPTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [IPTGlobalStateChangeMonitor.Notify_token]
+//   - [IPTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [IPTGlobalStateChangeMonitor.TargetQueue]
+//   - [IPTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
 type IPTGlobalStateChangeMonitor interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithQueueStateChangeBlock(queue objectivec.IObject, block unsafe.Pointer) PTGlobalStateChangeMonitor
-	StateChangeBlock() unsafe.Pointer
 	Notify_token() foundation.NSNumber
+	StateChangeBlock() VoidHandler
 	TargetQueue() objectivec.Object
+	InitWithQueueStateChangeBlock(queue objectivec.IObject, block VoidHandler) PTGlobalStateChangeMonitor
 }
 
 // Init initializes the instance.
@@ -103,29 +100,37 @@ func NewPTGlobalStateChangeMonitor() PTGlobalStateChangeMonitor {
 	return rv
 }
 
-func NewPTGlobalStateChangeMonitorWithQueueStateChangeBlock(queue objectivec.IObject, block unsafe.Pointer) PTGlobalStateChangeMonitor {
-	instance := getPTGlobalStateChangeMonitorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:stateChangeBlock:"), queue, block)
-	return PTGlobalStateChangeMonitorFromID(rv)
-}
-
-func (p PTGlobalStateChangeMonitor) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
-func (p PTGlobalStateChangeMonitor) InitWithQueueStateChangeBlock(queue objectivec.IObject, block unsafe.Pointer) PTGlobalStateChangeMonitor {
-	rv := objc.SendIfResponds[PTGlobalStateChangeMonitor](p.ID, objc.Sel("initWithQueue:stateChangeBlock:"), queue, block)
+func (p PTGlobalStateChangeMonitor) InitWithQueueStateChangeBlock(queue objectivec.IObject, block VoidHandler) PTGlobalStateChangeMonitor {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PTGlobalStateChangeMonitor](p.ID, objc.Sel("initWithQueue:stateChangeBlock:"), queue, _block1)
 	return rv
 }
 
-func (p PTGlobalStateChangeMonitor) StateChangeBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("stateChangeBlock"))
-	return rv
-}
 func (p PTGlobalStateChangeMonitor) Notify_token() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notify_token"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+func (p PTGlobalStateChangeMonitor) StateChangeBlock() VoidHandler {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateChangeBlock"))
+	_ = rv
+	return nil
+}
 func (p PTGlobalStateChangeMonitor) TargetQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("targetQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
+}
+
+// InitWithQueueStateChangeBlockSync is a synchronous wrapper around [PTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PTGlobalStateChangeMonitor) InitWithQueueStateChangeBlockSync(ctx context.Context, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithQueueStateChangeBlock(queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

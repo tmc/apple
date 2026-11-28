@@ -98,9 +98,9 @@ type IGCRacingWheelInputState interface {
 	// The physical device that this profile represents.
 	Device() GCDevice
 	// The time in seconds between the last event and the current time.
-	LastEventLatency() foundation.TimeInterval
+	LastEventLatency() foundation.NSTimeInterval
 	// The time of the most recent event.
-	LastEventTimestamp() foundation.TimeInterval
+	LastEventTimestamp() foundation.NSTimeInterval
 	// Returns the element that the key specifies.
 	ObjectForKeyedSubscript(key string) GCPhysicalInputElement
 }
@@ -135,17 +135,17 @@ func (g GCRacingWheelInputState) Device() GCDevice {
 // The time in seconds between the last event and the current time.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventLatency
-func (g GCRacingWheelInputState) LastEventLatency() foundation.TimeInterval {
+func (g GCRacingWheelInputState) LastEventLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](g.ID, objc.Sel("lastEventLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time of the most recent event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventTimestamp
-func (g GCRacingWheelInputState) LastEventTimestamp() foundation.TimeInterval {
+func (g GCRacingWheelInputState) LastEventTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](g.ID, objc.Sel("lastEventTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // Returns the element that the key specifies.

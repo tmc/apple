@@ -47,17 +47,17 @@ func (pc PLThreadInfoClass) Alloc() PLThreadInfo {
 //
 //   - [PLThreadInfo.DiffSinceBaseline]
 //   - [PLThreadInfo.IsEqualToThreadInfo]
-//   - [PLThreadInfo.InitWithThreadInProcess]
+//   - [PLThreadInfo.IsNamed]
+//   - [PLThreadInfo.SetIsNamed]
 //   - [PLThreadInfo.SystemTime]
 //   - [PLThreadInfo.SetSystemTime]
-//   - [PLThreadInfo.UserTime]
-//   - [PLThreadInfo.SetUserTime]
 //   - [PLThreadInfo.ThreadID]
 //   - [PLThreadInfo.SetThreadID]
 //   - [PLThreadInfo.ThreadName]
 //   - [PLThreadInfo.SetThreadName]
-//   - [PLThreadInfo.IsNamed]
-//   - [PLThreadInfo.SetIsNamed]
+//   - [PLThreadInfo.UserTime]
+//   - [PLThreadInfo.SetUserTime]
+//   - [PLThreadInfo.InitWithThreadInProcess]
 type PLThreadInfo struct {
 	objectivec.Object
 }
@@ -76,17 +76,17 @@ var _ IPLThreadInfo = PLThreadInfo{}
 //
 //   - [IPLThreadInfo.DiffSinceBaseline]
 //   - [IPLThreadInfo.IsEqualToThreadInfo]
-//   - [IPLThreadInfo.InitWithThreadInProcess]
+//   - [IPLThreadInfo.IsNamed]
+//   - [IPLThreadInfo.SetIsNamed]
 //   - [IPLThreadInfo.SystemTime]
 //   - [IPLThreadInfo.SetSystemTime]
-//   - [IPLThreadInfo.UserTime]
-//   - [IPLThreadInfo.SetUserTime]
 //   - [IPLThreadInfo.ThreadID]
 //   - [IPLThreadInfo.SetThreadID]
 //   - [IPLThreadInfo.ThreadName]
 //   - [IPLThreadInfo.SetThreadName]
-//   - [IPLThreadInfo.IsNamed]
-//   - [IPLThreadInfo.SetIsNamed]
+//   - [IPLThreadInfo.UserTime]
+//   - [IPLThreadInfo.SetUserTime]
+//   - [IPLThreadInfo.InitWithThreadInProcess]
 type IPLThreadInfo interface {
 	objectivec.IObject
 
@@ -94,17 +94,17 @@ type IPLThreadInfo interface {
 
 	DiffSinceBaseline(baseline objectivec.IObject) objectivec.IObject
 	IsEqualToThreadInfo(info objectivec.IObject) bool
-	InitWithThreadInProcess(thread uint64, process int) PLThreadInfo
+	IsNamed() bool
+	SetIsNamed(value bool)
 	SystemTime() float64
 	SetSystemTime(value float64)
-	UserTime() float64
-	SetUserTime(value float64)
 	ThreadID() uint64
 	SetThreadID(value uint64)
 	ThreadName() string
 	SetThreadName(value string)
-	IsNamed() bool
-	SetIsNamed(value bool)
+	UserTime() float64
+	SetUserTime(value float64)
+	InitWithThreadInProcess(thread uint64, process int32) PLThreadInfo
 }
 
 // Init initializes the instance.
@@ -126,7 +126,7 @@ func NewPLThreadInfo() PLThreadInfo {
 	return rv
 }
 
-func NewPLThreadInfoWithThreadInProcess(thread uint64, process int) PLThreadInfo {
+func NewPLThreadInfoWithThreadInProcess(thread uint64, process int32) PLThreadInfo {
 	instance := getPLThreadInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithThread:inProcess:"), thread, process)
 	return PLThreadInfoFromID(rv)
@@ -140,24 +140,24 @@ func (p PLThreadInfo) IsEqualToThreadInfo(info objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isEqualToThreadInfo:"), info)
 	return rv
 }
-func (p PLThreadInfo) InitWithThreadInProcess(thread uint64, process int) PLThreadInfo {
+func (p PLThreadInfo) InitWithThreadInProcess(thread uint64, process int32) PLThreadInfo {
 	rv := objc.SendIfResponds[PLThreadInfo](p.ID, objc.Sel("initWithThread:inProcess:"), thread, process)
 	return rv
 }
 
+func (p PLThreadInfo) IsNamed() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isNamed"))
+	return rv
+}
+func (p PLThreadInfo) SetIsNamed(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIsNamed:"), value)
+}
 func (p PLThreadInfo) SystemTime() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("systemTime"))
 	return rv
 }
 func (p PLThreadInfo) SetSystemTime(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSystemTime:"), value)
-}
-func (p PLThreadInfo) UserTime() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("userTime"))
-	return rv
-}
-func (p PLThreadInfo) SetUserTime(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUserTime:"), value)
 }
 func (p PLThreadInfo) ThreadID() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("threadID"))
@@ -173,10 +173,10 @@ func (p PLThreadInfo) ThreadName() string {
 func (p PLThreadInfo) SetThreadName(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setThreadName:"), objc.String(value))
 }
-func (p PLThreadInfo) IsNamed() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isNamed"))
+func (p PLThreadInfo) UserTime() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("userTime"))
 	return rv
 }
-func (p PLThreadInfo) SetIsNamed(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIsNamed:"), value)
+func (p PLThreadInfo) SetUserTime(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUserTime:"), value)
 }

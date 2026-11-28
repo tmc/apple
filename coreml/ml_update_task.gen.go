@@ -188,7 +188,7 @@ func NewUpdateTaskForModelAtURLTrainingDataProgressHandlersError(modelURL founda
 //
 // See: https://developer.apple.com/documentation/CoreML/MLUpdateTask/resume(withParameters:)
 func (u MLUpdateTask) ResumeWithParameters(updateParameters foundation.INSDictionary) {
-	objc.Send[objc.ID](u.ID, objc.Sel("resumeWithParameters:"), updateParameters)
+	objc.Send[struct{}](u.ID, objc.Sel("resumeWithParameters:"), updateParameters)
 }
 
 // Creates a task that updates the model at the URL with the training data,

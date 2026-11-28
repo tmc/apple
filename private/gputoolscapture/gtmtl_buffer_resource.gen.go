@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,10 +45,10 @@ func (gc GTMTLBufferResourceClass) Alloc() GTMTLBufferResource {
 
 // # Methods
 //
-//   - [GTMTLBufferResource.GetObject]
-//   - [GTMTLBufferResource.SetGetObject]
 //   - [GTMTLBufferResource.InUse]
 //   - [GTMTLBufferResource.SetInUse]
+//   - [GTMTLBufferResource.GetObject]
+//   - [GTMTLBufferResource.SetGetObject]
 type GTMTLBufferResource struct {
 	objectivec.Object
 }
@@ -64,19 +65,19 @@ var _ IGTMTLBufferResource = GTMTLBufferResource{}
 //
 // # Methods
 //
-//   - [IGTMTLBufferResource.GetObject]
-//   - [IGTMTLBufferResource.SetGetObject]
 //   - [IGTMTLBufferResource.InUse]
 //   - [IGTMTLBufferResource.SetInUse]
+//   - [IGTMTLBufferResource.GetObject]
+//   - [IGTMTLBufferResource.SetGetObject]
 type IGTMTLBufferResource interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	GetObject() objectivec.IObject
-	SetGetObject(value objectivec.IObject)
 	InUse() bool
 	SetInUse(value bool)
+	GetObject() unsafe.Pointer
+	SetGetObject(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -98,17 +99,17 @@ func NewGTMTLBufferResource() GTMTLBufferResource {
 	return rv
 }
 
-func (g GTMTLBufferResource) GetObject() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("object"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLBufferResource) SetGetObject(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:"), value)
-}
 func (g GTMTLBufferResource) InUse() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("inUse"))
 	return rv
 }
 func (g GTMTLBufferResource) SetInUse(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInUse:"), value)
+}
+func (g GTMTLBufferResource) GetObject() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("object"))
+	return rv
+}
+func (g GTMTLBufferResource) SetGetObject(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:"), value)
 }

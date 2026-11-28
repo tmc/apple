@@ -45,14 +45,14 @@ func (gc GTTelemetryRecordObjectClass) Alloc() GTTelemetryRecordObject {
 
 // # Methods
 //
-//   - [GTTelemetryRecordObject.EncodeWithCoder]
-//   - [GTTelemetryRecordObject.InitWithCoder]
-//   - [GTTelemetryRecordObject.Min]
-//   - [GTTelemetryRecordObject.SetMin]
-//   - [GTTelemetryRecordObject.Max]
-//   - [GTTelemetryRecordObject.SetMax]
 //   - [GTTelemetryRecordObject.Average]
 //   - [GTTelemetryRecordObject.SetAverage]
+//   - [GTTelemetryRecordObject.EncodeWithCoder]
+//   - [GTTelemetryRecordObject.Max]
+//   - [GTTelemetryRecordObject.SetMax]
+//   - [GTTelemetryRecordObject.Min]
+//   - [GTTelemetryRecordObject.SetMin]
+//   - [GTTelemetryRecordObject.InitWithCoder]
 type GTTelemetryRecordObject struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTTelemetryRecordObject = GTTelemetryRecordObject{}
 //
 // # Methods
 //
-//   - [IGTTelemetryRecordObject.EncodeWithCoder]
-//   - [IGTTelemetryRecordObject.InitWithCoder]
-//   - [IGTTelemetryRecordObject.Min]
-//   - [IGTTelemetryRecordObject.SetMin]
-//   - [IGTTelemetryRecordObject.Max]
-//   - [IGTTelemetryRecordObject.SetMax]
 //   - [IGTTelemetryRecordObject.Average]
 //   - [IGTTelemetryRecordObject.SetAverage]
+//   - [IGTTelemetryRecordObject.EncodeWithCoder]
+//   - [IGTTelemetryRecordObject.Max]
+//   - [IGTTelemetryRecordObject.SetMax]
+//   - [IGTTelemetryRecordObject.Min]
+//   - [IGTTelemetryRecordObject.SetMin]
+//   - [IGTTelemetryRecordObject.InitWithCoder]
 type IGTTelemetryRecordObject interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryRecordObject
-	Min() float32
-	SetMin(value float32)
-	Max() float32
-	SetMax(value float32)
 	Average() float32
 	SetAverage(value float32)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Max() float32
+	SetMax(value float32)
+	Min() float32
+	SetMin(value float32)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryRecordObject
 }
 
 // Init initializes the instance.
@@ -130,12 +130,12 @@ func (_GTTelemetryRecordObjectClass GTTelemetryRecordObjectClass) SupportsSecure
 	return rv
 }
 
-func (g GTTelemetryRecordObject) Min() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("min"))
+func (g GTTelemetryRecordObject) Average() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("average"))
 	return rv
 }
-func (g GTTelemetryRecordObject) SetMin(value float32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMin:"), value)
+func (g GTTelemetryRecordObject) SetAverage(value float32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAverage:"), value)
 }
 func (g GTTelemetryRecordObject) Max() float32 {
 	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("max"))
@@ -144,10 +144,10 @@ func (g GTTelemetryRecordObject) Max() float32 {
 func (g GTTelemetryRecordObject) SetMax(value float32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMax:"), value)
 }
-func (g GTTelemetryRecordObject) Average() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("average"))
+func (g GTTelemetryRecordObject) Min() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("min"))
 	return rv
 }
-func (g GTTelemetryRecordObject) SetAverage(value float32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAverage:"), value)
+func (g GTTelemetryRecordObject) SetMin(value float32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMin:"), value)
 }

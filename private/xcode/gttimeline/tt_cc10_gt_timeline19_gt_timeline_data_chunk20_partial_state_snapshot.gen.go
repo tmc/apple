@@ -51,29 +51,16 @@ func PartialStateSnapshotFromID(id objc.ID) PartialStateSnapshot {
 	return PartialStateSnapshot{objectivec.Object{ID: id}}
 }
 
-// NOTE: PartialStateSnapshot struct embeds objectivec.Object (parent type unavailable) but
-// IPartialStateSnapshot embeds the parent interface; skip compile-time assertion.
+// Ensure PartialStateSnapshot implements IPartialStateSnapshot.
+var _ IPartialStateSnapshot = PartialStateSnapshot{}
 
 // An interface definition for the [PartialStateSnapshot] class.
 type IPartialStateSnapshot interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (p PartialStateSnapshot) Init() PartialStateSnapshot {
-	rv := objc.SendIfResponds[PartialStateSnapshot](p.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (p PartialStateSnapshot) Autorelease() PartialStateSnapshot {
 	rv := objc.SendIfResponds[PartialStateSnapshot](p.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewPartialStateSnapshot creates a new PartialStateSnapshot instance.
-func NewPartialStateSnapshot() PartialStateSnapshot {
-	class := getPartialStateSnapshotClass()
-	rv := objc.SendIfResponds[PartialStateSnapshot](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

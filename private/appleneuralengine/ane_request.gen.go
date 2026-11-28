@@ -168,7 +168,7 @@ func (a ANERequest) IoSurfacesCount() uint64 {
 // not add parameters without new evidence.
 func (a ANERequest) SetCompletionHandler(handler BoolHandler) {
 	_block0, _ := NewBoolBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (a ANERequest) Validate() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("validate"))

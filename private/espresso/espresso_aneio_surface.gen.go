@@ -159,14 +159,14 @@ func (e EspressoANEIOSurface) CheckIfMatchesIOSurface(iOSurface iosurface.IOSurf
 	return rv
 }
 func (e EspressoANEIOSurface) Cleanup() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("cleanup"))
 }
 func (e EspressoANEIOSurface) CreateIOSurfaceWithExtraProperties(properties objectivec.IObject) iosurface.IOSurfaceRef {
 	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](e.ID, objc.Sel("createIOSurfaceWithExtraProperties:"), properties)
 	return iosurface.IOSurfaceRef(rv)
 }
 func (e EspressoANEIOSurface) DoNonLazyAllocation(allocation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("doNonLazyAllocation:"), allocation)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("doNonLazyAllocation:"), allocation)
 }
 func (e EspressoANEIOSurface) IoSurfaceForMultiBufferFrame(frame uint64) iosurface.IOSurfaceRef {
 	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](e.ID, objc.Sel("ioSurfaceForMultiBufferFrame:"), frame)
@@ -177,7 +177,7 @@ func (e EspressoANEIOSurface) IoSurfaceForMultiBufferFrameNoLazyForTesting(testi
 	return iosurface.IOSurfaceRef(rv)
 }
 func (e EspressoANEIOSurface) LazilyAutoCreateSurfaceForFrame(frame uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("lazilyAutoCreateSurfaceForFrame:"), frame)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("lazilyAutoCreateSurfaceForFrame:"), frame)
 }
 func (e EspressoANEIOSurface) MetalBufferWithDeviceMultiBufferFrame(device objectivec.IObject, frame uint64) metal.MTLBuffer {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("metalBufferWithDevice:multiBufferFrame:"), device, frame)
@@ -188,16 +188,16 @@ func (e EspressoANEIOSurface) NFrames() uint64 {
 	return rv
 }
 func (e EspressoANEIOSurface) ResizeForMultipleAsyncBuffers(buffers uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("resizeForMultipleAsyncBuffers:"), buffers)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("resizeForMultipleAsyncBuffers:"), buffers)
 }
 func (e EspressoANEIOSurface) RestoreInternalStorage(storage uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("restoreInternalStorage:"), storage)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("restoreInternalStorage:"), storage)
 }
 func (e EspressoANEIOSurface) RestoreInternalStorageForAllMultiBufferFrames() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("restoreInternalStorageForAllMultiBufferFrames"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("restoreInternalStorageForAllMultiBufferFrames"))
 }
 func (e EspressoANEIOSurface) SetExternalStorageIoSurface(storage uint64, surface iosurface.IOSurfaceRef) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setExternalStorage:ioSurface:"), storage, surface)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setExternalStorage:ioSurface:"), storage, surface)
 }
 func (e EspressoANEIOSurface) InitWithIOSurfacePropertiesAndPixelFormats(properties objectivec.IObject, formats objectivec.IObject) EspressoANEIOSurface {
 	rv := objc.SendIfResponds[EspressoANEIOSurface](e.ID, objc.Sel("initWithIOSurfaceProperties:andPixelFormats:"), properties, formats)

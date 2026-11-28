@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +45,16 @@ func (gc GTCaptureResponseClass) Alloc() GTCaptureResponse {
 
 // # Methods
 //
+//   - [GTCaptureResponse.Data]
+//   - [GTCaptureResponse.SetData]
 //   - [GTCaptureResponse.EncodeWithCoder]
+//   - [GTCaptureResponse.Error]
+//   - [GTCaptureResponse.SetError]
+//   - [GTCaptureResponse.RequestID]
+//   - [GTCaptureResponse.SetRequestID]
 //   - [GTCaptureResponse.InitWithCoder]
 //   - [GTCaptureResponse.Version]
 //   - [GTCaptureResponse.SetVersion]
-//   - [GTCaptureResponse.RequestID]
-//   - [GTCaptureResponse.SetRequestID]
-//   - [GTCaptureResponse.Data]
-//   - [GTCaptureResponse.SetData]
-//   - [GTCaptureResponse.Error]
-//   - [GTCaptureResponse.SetError]
 type GTCaptureResponse struct {
 	objectivec.Object
 }
@@ -72,31 +71,31 @@ var _ IGTCaptureResponse = GTCaptureResponse{}
 //
 // # Methods
 //
+//   - [IGTCaptureResponse.Data]
+//   - [IGTCaptureResponse.SetData]
 //   - [IGTCaptureResponse.EncodeWithCoder]
+//   - [IGTCaptureResponse.Error]
+//   - [IGTCaptureResponse.SetError]
+//   - [IGTCaptureResponse.RequestID]
+//   - [IGTCaptureResponse.SetRequestID]
 //   - [IGTCaptureResponse.InitWithCoder]
 //   - [IGTCaptureResponse.Version]
 //   - [IGTCaptureResponse.SetVersion]
-//   - [IGTCaptureResponse.RequestID]
-//   - [IGTCaptureResponse.SetRequestID]
-//   - [IGTCaptureResponse.Data]
-//   - [IGTCaptureResponse.SetData]
-//   - [IGTCaptureResponse.Error]
-//   - [IGTCaptureResponse.SetError]
 type IGTCaptureResponse interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureResponse
-	Version() unsafe.Pointer
-	SetVersion(value unsafe.Pointer)
-	RequestID() uint64
-	SetRequestID(value uint64)
 	Data() foundation.NSData
 	SetData(value foundation.NSData)
+	EncodeWithCoder(coder foundation.INSCoder)
 	Error() foundation.NSError
 	SetError(value foundation.NSError)
+	RequestID() uint64
+	SetRequestID(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureResponse
+	Version() GTDataVersion
+	SetVersion(value GTDataVersion)
 }
 
 // Init initializes the instance.
@@ -137,20 +136,6 @@ func (_GTCaptureResponseClass GTCaptureResponseClass) SupportsSecureCoding() boo
 	return rv
 }
 
-func (g GTCaptureResponse) Version() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("version"))
-	return rv
-}
-func (g GTCaptureResponse) SetVersion(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
-}
-func (g GTCaptureResponse) RequestID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
-	return rv
-}
-func (g GTCaptureResponse) SetRequestID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
-}
 func (g GTCaptureResponse) Data() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
@@ -164,4 +149,18 @@ func (g GTCaptureResponse) Error() foundation.NSError {
 }
 func (g GTCaptureResponse) SetError(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+func (g GTCaptureResponse) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTCaptureResponse) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
+}
+func (g GTCaptureResponse) Version() GTDataVersion {
+	rv := objc.SendIfResponds[GTDataVersion](g.ID, objc.Sel("version"))
+	return GTDataVersion(rv)
+}
+func (g GTCaptureResponse) SetVersion(value GTDataVersion) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
 }

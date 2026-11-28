@@ -44,10 +44,10 @@ func (gc GTReplayProfileTimelineClass) Alloc() GTReplayProfileTimeline {
 
 // # Methods
 //
-//   - [GTReplayProfileTimeline.ShaderProfiling]
-//   - [GTReplayProfileTimeline.SetShaderProfiling]
 //   - [GTReplayProfileTimeline.SaveProfilerRaw]
 //   - [GTReplayProfileTimeline.SetSaveProfilerRaw]
+//   - [GTReplayProfileTimeline.ShaderProfiling]
+//   - [GTReplayProfileTimeline.SetShaderProfiling]
 type GTReplayProfileTimeline struct {
 	GTReplayProfileRequest
 }
@@ -64,19 +64,19 @@ var _ IGTReplayProfileTimeline = GTReplayProfileTimeline{}
 //
 // # Methods
 //
-//   - [IGTReplayProfileTimeline.ShaderProfiling]
-//   - [IGTReplayProfileTimeline.SetShaderProfiling]
 //   - [IGTReplayProfileTimeline.SaveProfilerRaw]
 //   - [IGTReplayProfileTimeline.SetSaveProfilerRaw]
+//   - [IGTReplayProfileTimeline.ShaderProfiling]
+//   - [IGTReplayProfileTimeline.SetShaderProfiling]
 type IGTReplayProfileTimeline interface {
 	IGTReplayProfileRequest
 
 	// Topic: Methods
 
-	ShaderProfiling() bool
-	SetShaderProfiling(value bool)
 	SaveProfilerRaw() bool
 	SetSaveProfilerRaw(value bool)
+	ShaderProfiling() bool
+	SetShaderProfiling(value bool)
 }
 
 // Init initializes the instance.
@@ -110,17 +110,17 @@ func NewGTReplayProfileTimelineWithCoder(coder objectivec.IObject) GTReplayProfi
 	return GTReplayProfileTimelineFromID(rv)
 }
 
-func (g GTReplayProfileTimeline) ShaderProfiling() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("shaderProfiling"))
-	return rv
-}
-func (g GTReplayProfileTimeline) SetShaderProfiling(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderProfiling:"), value)
-}
 func (g GTReplayProfileTimeline) SaveProfilerRaw() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("saveProfilerRaw"))
 	return rv
 }
 func (g GTReplayProfileTimeline) SetSaveProfilerRaw(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSaveProfilerRaw:"), value)
+}
+func (g GTReplayProfileTimeline) ShaderProfiling() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("shaderProfiling"))
+	return rv
+}
+func (g GTReplayProfileTimeline) SetShaderProfiling(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderProfiling:"), value)
 }

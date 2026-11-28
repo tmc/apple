@@ -219,7 +219,7 @@ func (f MLFeatureDescription) InitWithCoder(coder foundation.INSCoder) MLFeature
 	return rv
 }
 func (f MLFeatureDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of this feature.

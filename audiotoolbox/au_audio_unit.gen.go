@@ -508,9 +508,9 @@ type IAUAudioUnit interface {
 	// Topic: Optimizing Performance
 
 	// The audio unit’s processing latency, in seconds.
-	Latency() foundation.TimeInterval
+	Latency() foundation.NSTimeInterval
 	// The audio unit’s tail time, in seconds.
-	TailTime() foundation.TimeInterval
+	TailTime() foundation.NSTimeInterval
 	// Provides a trade-off between rendering quality and CPU load.
 	RenderQuality() int
 	SetRenderQuality(value int)
@@ -574,9 +574,9 @@ type IAUAudioUnit interface {
 	OutputProvider() IntAudioUnitRenderActionFlagsHandler
 	SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler)
 	// The audio device’s input latency, in seconds.
-	DeviceInputLatency() foundation.TimeInterval
+	DeviceInputLatency() foundation.NSTimeInterval
 	// The audio devic’s output latency, in seconds.
-	DeviceOutputLatency() foundation.TimeInterval
+	DeviceOutputLatency() foundation.NSTimeInterval
 	// Starts the audio hardware.
 	StartHardwareAndReturnError() (bool, error)
 	// Stops the audio hardware.
@@ -1117,8 +1117,8 @@ func (a AUAudioUnit) SelectViewConfiguration(viewConfiguration objectivec.IObjec
 // version 3 units with a view.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/instantiate(with:options:completionHandler:)
-func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AudioComponentInstanceErrorHandler) {
-	_block2, _ := NewAudioComponentInstanceErrorBlock(completionHandler)
+func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AUAudioUnitErrorHandler) {
+	_block2, _ := NewAUAudioUnitErrorBlock(completionHandler)
 	objc.Send[objc.ID](objc.ID(_AUAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), componentDescription, options, _block2)
 }
 
@@ -1573,9 +1573,9 @@ func (a AUAudioUnit) SetMaximumFramesToRender(value AUAudioFrameCount) {
 // `kAudioUnitProperty_Latency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/latency
-func (a AUAudioUnit) Latency() foundation.TimeInterval {
+func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The audio unit’s tail time, in seconds.
@@ -1591,9 +1591,9 @@ func (a AUAudioUnit) Latency() foundation.TimeInterval {
 // `kAudioUnitProperty_TailTime` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/tailTime
-func (a AUAudioUnit) TailTime() foundation.TimeInterval {
+func (a AUAudioUnit) TailTime() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("tailTime"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // Provides a trade-off between rendering quality and CPU load.
@@ -1896,17 +1896,17 @@ func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandle
 // The audio device’s input latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceInputLatency
-func (a AUAudioUnit) DeviceInputLatency() foundation.TimeInterval {
+func (a AUAudioUnit) DeviceInputLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceInputLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The audio devic’s output latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceOutputLatency
-func (a AUAudioUnit) DeviceOutputLatency() foundation.TimeInterval {
+func (a AUAudioUnit) DeviceOutputLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceOutputLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // A Boolean that indicates whether the audio unit provides a user interface,
@@ -2007,19 +2007,19 @@ func (a AUAudioUnit) RenderContextObserver() conststructAudioUnitRenderContextHa
 
 // InstantiateWithComponentDescriptionOptions is a synchronous wrapper around [AUAudioUnit.InstantiateWithComponentDescriptionOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (AudioComponentInstance, error) {
+func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx context.Context, componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions) (*AUAudioUnit, error) {
 	type result struct {
-		val AudioComponentInstance
+		val *AUAudioUnit
 		err error
 	}
 	done := make(chan result, 1)
-	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val AudioComponentInstance, err error) {
+	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val *AUAudioUnit, err error) {
 		done <- result{val, err}
 	})
 	select {
 	case r := <-done:
 		return r.val, r.err
 	case <-ctx.Done():
-		return *new(AudioComponentInstance), ctx.Err()
+		return nil, ctx.Err()
 	}
 }

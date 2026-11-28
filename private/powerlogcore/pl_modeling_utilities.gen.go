@@ -78,56 +78,12 @@ func NewPLModelingUtilities() PLModelingUtilities {
 	return rv
 }
 
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsWatch() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isWatch"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsMac() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isMac"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPod() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPod"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsAppleTV() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isAppleTV"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPad() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPad"))
-	return rv
-}
 func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) CarrierBuild() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("carrierBuild"))
 	return rv
 }
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsHomePod() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isHomePod"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPhone() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPhone"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsAppleVision() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isAppleVision"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsTVOS() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isTVOS"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) InternalBuild() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("internalBuild"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsARMMac() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isARMMac"))
-	return rv
-}
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) CriticalBatteryLevel() int {
-	rv := objc.SendIfResponds[int](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("criticalBatteryLevel"))
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) CriticalBatteryLevel() int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("criticalBatteryLevel"))
 	return rv
 }
 func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) DefaultBatteryEnergyCapacity() float64 {
@@ -142,12 +98,36 @@ func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) FallbackDefaultBattery
 	rv := objc.SendIfResponds[float64](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("fallbackDefaultBatteryEnergyCapacity"))
 	return rv
 }
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) InternalBuild() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("internalBuild"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsARMMac() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isARMMac"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsAppleTV() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isAppleTV"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsAppleVision() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isAppleVision"))
+	return rv
+}
 func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsHeySiriAlwaysOn() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isHeySiriAlwaysOn"))
 	return rv
 }
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsHomePod() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isHomePod"))
+	return rv
+}
 func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsLowPowerModeSupported() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isLowPowerModeSupported"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsMac() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isMac"))
 	return rv
 }
 func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsNarrowScreen() bool {
@@ -158,7 +138,27 @@ func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsPercentageSupported(
 	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isPercentageSupported"))
 	return rv
 }
-func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) NetworkingEnergyWithBytesWithDuration(bytes int, duration float64) float64 {
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsTVOS() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isTVOS"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsWatch() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isWatch"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPad() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPad"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPhone() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPhone"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) IsiPod() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("isiPod"))
+	return rv
+}
+func (_PLModelingUtilitiesClass PLModelingUtilitiesClass) NetworkingEnergyWithBytesWithDuration(bytes int32, duration float64) float64 {
 	rv := objc.SendIfResponds[float64](objc.ID(_PLModelingUtilitiesClass.class), objc.Sel("networkingEnergyWithBytes:withDuration:"), bytes, duration)
 	return rv
 }

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayFetchMLGraphClass) Alloc() GTReplayFetchMLGraph {
 
 // # Methods
 //
-//   - [GTReplayFetchMLGraph.DispatchUID]
-//   - [GTReplayFetchMLGraph.SetDispatchUID]
 //   - [GTReplayFetchMLGraph.PipelineRef]
 //   - [GTReplayFetchMLGraph.SetPipelineRef]
 type GTReplayFetchMLGraph struct {
@@ -65,8 +62,6 @@ var _ IGTReplayFetchMLGraph = GTReplayFetchMLGraph{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchMLGraph.DispatchUID]
-//   - [IGTReplayFetchMLGraph.SetDispatchUID]
 //   - [IGTReplayFetchMLGraph.PipelineRef]
 //   - [IGTReplayFetchMLGraph.SetPipelineRef]
 type IGTReplayFetchMLGraph interface {
@@ -74,8 +69,6 @@ type IGTReplayFetchMLGraph interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	PipelineRef() uint64
 	SetPipelineRef(value uint64)
 }
@@ -111,13 +104,6 @@ func NewGTReplayFetchMLGraphWithCoder(coder objectivec.IObject) GTReplayFetchMLG
 	return GTReplayFetchMLGraphFromID(rv)
 }
 
-func (g GTReplayFetchMLGraph) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchMLGraph) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchMLGraph) PipelineRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineRef"))
 	return rv

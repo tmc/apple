@@ -275,8 +275,8 @@ func (_DTConditionInducerServiceClass DTConditionInducerServiceClass) RegisterCa
 }
 
 func (d DTConditionInducerService) ConnectionToService() foundation.NSXPCConnection {
-	rv := objc.SendIfResponds[foundation.NSXPCConnection](d.ID, objc.Sel("connectionToService"))
-	return foundation.NSXPCConnection(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("connectionToService"))
+	return foundation.NSXPCConnectionFromID(objc.ID(rv))
 }
 func (d DTConditionInducerService) SetConnectionToService(value foundation.NSXPCConnection) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setConnectionToService:"), value)

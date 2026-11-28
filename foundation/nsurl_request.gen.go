@@ -761,6 +761,15 @@ func (u NSURLRequest) AllowsUltraConstrainedNetworkAccess() bool {
 	return rv
 }
 
+// AllowsUltraConstrainedNetworkAccessChecked calls AllowsUltraConstrainedNetworkAccess if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (u NSURLRequest) AllowsUltraConstrainedNetworkAccessChecked() (bool, error) {
+	if !objc.RespondsToSelector(u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "allowsUltraConstrainedNetworkAccess"}
+	}
+	return u.AllowsUltraConstrainedNetworkAccess(), nil
+}
+
 // # Return Value
 //
 // YES if server endpoint is known to support HTTP/3. Defaults to NO. The

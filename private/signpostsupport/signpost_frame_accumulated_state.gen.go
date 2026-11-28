@@ -46,18 +46,18 @@ func (sc SignpostFrameAccumulatedStateClass) Alloc() SignpostFrameAccumulatedSta
 // # Methods
 //
 //   - [SignpostFrameAccumulatedState._addSkippedRender]
-//   - [SignpostFrameAccumulatedState.InitWithFrameSeed]
-//   - [SignpostFrameAccumulatedState.FrameSeed]
 //   - [SignpostFrameAccumulatedState.ContextIDtoContextInfoDict]
 //   - [SignpostFrameAccumulatedState.SetContextIDtoContextInfoDict]
-//   - [SignpostFrameAccumulatedState.RenderInterval]
-//   - [SignpostFrameAccumulatedState.SetRenderInterval]
+//   - [SignpostFrameAccumulatedState.FrameLatency]
+//   - [SignpostFrameAccumulatedState.SetFrameLatency]
+//   - [SignpostFrameAccumulatedState.FrameSeed]
 //   - [SignpostFrameAccumulatedState.FrameSeedToSkippedRenderIntervals]
 //   - [SignpostFrameAccumulatedState.SetFrameSeedToSkippedRenderIntervals]
 //   - [SignpostFrameAccumulatedState.HidLatency]
 //   - [SignpostFrameAccumulatedState.SetHidLatency]
-//   - [SignpostFrameAccumulatedState.FrameLatency]
-//   - [SignpostFrameAccumulatedState.SetFrameLatency]
+//   - [SignpostFrameAccumulatedState.RenderInterval]
+//   - [SignpostFrameAccumulatedState.SetRenderInterval]
+//   - [SignpostFrameAccumulatedState.InitWithFrameSeed]
 type SignpostFrameAccumulatedState struct {
 	objectivec.Object
 }
@@ -75,36 +75,36 @@ var _ ISignpostFrameAccumulatedState = SignpostFrameAccumulatedState{}
 // # Methods
 //
 //   - [ISignpostFrameAccumulatedState._addSkippedRender]
-//   - [ISignpostFrameAccumulatedState.InitWithFrameSeed]
-//   - [ISignpostFrameAccumulatedState.FrameSeed]
 //   - [ISignpostFrameAccumulatedState.ContextIDtoContextInfoDict]
 //   - [ISignpostFrameAccumulatedState.SetContextIDtoContextInfoDict]
-//   - [ISignpostFrameAccumulatedState.RenderInterval]
-//   - [ISignpostFrameAccumulatedState.SetRenderInterval]
+//   - [ISignpostFrameAccumulatedState.FrameLatency]
+//   - [ISignpostFrameAccumulatedState.SetFrameLatency]
+//   - [ISignpostFrameAccumulatedState.FrameSeed]
 //   - [ISignpostFrameAccumulatedState.FrameSeedToSkippedRenderIntervals]
 //   - [ISignpostFrameAccumulatedState.SetFrameSeedToSkippedRenderIntervals]
 //   - [ISignpostFrameAccumulatedState.HidLatency]
 //   - [ISignpostFrameAccumulatedState.SetHidLatency]
-//   - [ISignpostFrameAccumulatedState.FrameLatency]
-//   - [ISignpostFrameAccumulatedState.SetFrameLatency]
+//   - [ISignpostFrameAccumulatedState.RenderInterval]
+//   - [ISignpostFrameAccumulatedState.SetRenderInterval]
+//   - [ISignpostFrameAccumulatedState.InitWithFrameSeed]
 type ISignpostFrameAccumulatedState interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	_addSkippedRender(render objectivec.IObject)
-	InitWithFrameSeed(seed uint32) SignpostFrameAccumulatedState
-	FrameSeed() uint32
 	ContextIDtoContextInfoDict() foundation.INSDictionary
 	SetContextIDtoContextInfoDict(value foundation.INSDictionary)
-	RenderInterval() ISignpostRenderServerRenderInterval
-	SetRenderInterval(value ISignpostRenderServerRenderInterval)
+	FrameLatency() ISignpostFrameLatencyInterval
+	SetFrameLatency(value ISignpostFrameLatencyInterval)
+	FrameSeed() uint32
 	FrameSeedToSkippedRenderIntervals() foundation.INSDictionary
 	SetFrameSeedToSkippedRenderIntervals(value foundation.INSDictionary)
 	HidLatency() ISignpostHIDLatencyInterval
 	SetHidLatency(value ISignpostHIDLatencyInterval)
-	FrameLatency() ISignpostFrameLatencyInterval
-	SetFrameLatency(value ISignpostFrameLatencyInterval)
+	RenderInterval() ISignpostRenderServerRenderInterval
+	SetRenderInterval(value ISignpostRenderServerRenderInterval)
+	InitWithFrameSeed(seed uint32) SignpostFrameAccumulatedState
 }
 
 // Init initializes the instance.
@@ -155,10 +155,6 @@ func (s SignpostFrameAccumulatedState) InitWithFrameSeed(seed uint32) SignpostFr
 	return rv
 }
 
-func (s SignpostFrameAccumulatedState) FrameSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
-	return rv
-}
 func (s SignpostFrameAccumulatedState) ContextIDtoContextInfoDict() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contextIDtoContextInfoDict"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -166,12 +162,16 @@ func (s SignpostFrameAccumulatedState) ContextIDtoContextInfoDict() foundation.I
 func (s SignpostFrameAccumulatedState) SetContextIDtoContextInfoDict(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContextIDtoContextInfoDict:"), value)
 }
-func (s SignpostFrameAccumulatedState) RenderInterval() ISignpostRenderServerRenderInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderInterval"))
-	return SignpostRenderServerRenderIntervalFromID(objc.ID(rv))
+func (s SignpostFrameAccumulatedState) FrameLatency() ISignpostFrameLatencyInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLatency"))
+	return SignpostFrameLatencyIntervalFromID(objc.ID(rv))
 }
-func (s SignpostFrameAccumulatedState) SetRenderInterval(value ISignpostRenderServerRenderInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRenderInterval:"), value)
+func (s SignpostFrameAccumulatedState) SetFrameLatency(value ISignpostFrameLatencyInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatency:"), value)
+}
+func (s SignpostFrameAccumulatedState) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+	return rv
 }
 func (s SignpostFrameAccumulatedState) FrameSeedToSkippedRenderIntervals() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameSeedToSkippedRenderIntervals"))
@@ -187,10 +187,10 @@ func (s SignpostFrameAccumulatedState) HidLatency() ISignpostHIDLatencyInterval 
 func (s SignpostFrameAccumulatedState) SetHidLatency(value ISignpostHIDLatencyInterval) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHidLatency:"), value)
 }
-func (s SignpostFrameAccumulatedState) FrameLatency() ISignpostFrameLatencyInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLatency"))
-	return SignpostFrameLatencyIntervalFromID(objc.ID(rv))
+func (s SignpostFrameAccumulatedState) RenderInterval() ISignpostRenderServerRenderInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderInterval"))
+	return SignpostRenderServerRenderIntervalFromID(objc.ID(rv))
 }
-func (s SignpostFrameAccumulatedState) SetFrameLatency(value ISignpostFrameLatencyInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatency:"), value)
+func (s SignpostFrameAccumulatedState) SetRenderInterval(value ISignpostRenderServerRenderInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRenderInterval:"), value)
 }

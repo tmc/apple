@@ -45,22 +45,22 @@ func (dc DYGTMTLCaptureScopeInfoClass) Alloc() DYGTMTLCaptureScopeInfo {
 
 // # Methods
 //
-//   - [DYGTMTLCaptureScopeInfo.EncodeWithCoder]
-//   - [DYGTMTLCaptureScopeInfo.InitWithCoder]
+//   - [DYGTMTLCaptureScopeInfo.CommandQueueStreamRef]
+//   - [DYGTMTLCaptureScopeInfo.SetCommandQueueStreamRef]
 //   - [DYGTMTLCaptureScopeInfo.DeviceAddress]
 //   - [DYGTMTLCaptureScopeInfo.SetDeviceAddress]
 //   - [DYGTMTLCaptureScopeInfo.DeviceStreamRef]
 //   - [DYGTMTLCaptureScopeInfo.SetDeviceStreamRef]
-//   - [DYGTMTLCaptureScopeInfo.CommandQueueStreamRef]
-//   - [DYGTMTLCaptureScopeInfo.SetCommandQueueStreamRef]
+//   - [DYGTMTLCaptureScopeInfo.EncodeWithCoder]
+//   - [DYGTMTLCaptureScopeInfo.IsDefaultCapturable]
+//   - [DYGTMTLCaptureScopeInfo.SetIsDefaultCapturable]
+//   - [DYGTMTLCaptureScopeInfo.Label]
+//   - [DYGTMTLCaptureScopeInfo.SetLabel]
 //   - [DYGTMTLCaptureScopeInfo.ScopeAddress]
 //   - [DYGTMTLCaptureScopeInfo.SetScopeAddress]
 //   - [DYGTMTLCaptureScopeInfo.ScopeStreamRef]
 //   - [DYGTMTLCaptureScopeInfo.SetScopeStreamRef]
-//   - [DYGTMTLCaptureScopeInfo.Label]
-//   - [DYGTMTLCaptureScopeInfo.SetLabel]
-//   - [DYGTMTLCaptureScopeInfo.IsDefaultCapturable]
-//   - [DYGTMTLCaptureScopeInfo.SetIsDefaultCapturable]
+//   - [DYGTMTLCaptureScopeInfo.InitWithCoder]
 type DYGTMTLCaptureScopeInfo struct {
 	objectivec.Object
 }
@@ -77,43 +77,43 @@ var _ IDYGTMTLCaptureScopeInfo = DYGTMTLCaptureScopeInfo{}
 //
 // # Methods
 //
-//   - [IDYGTMTLCaptureScopeInfo.EncodeWithCoder]
-//   - [IDYGTMTLCaptureScopeInfo.InitWithCoder]
+//   - [IDYGTMTLCaptureScopeInfo.CommandQueueStreamRef]
+//   - [IDYGTMTLCaptureScopeInfo.SetCommandQueueStreamRef]
 //   - [IDYGTMTLCaptureScopeInfo.DeviceAddress]
 //   - [IDYGTMTLCaptureScopeInfo.SetDeviceAddress]
 //   - [IDYGTMTLCaptureScopeInfo.DeviceStreamRef]
 //   - [IDYGTMTLCaptureScopeInfo.SetDeviceStreamRef]
-//   - [IDYGTMTLCaptureScopeInfo.CommandQueueStreamRef]
-//   - [IDYGTMTLCaptureScopeInfo.SetCommandQueueStreamRef]
+//   - [IDYGTMTLCaptureScopeInfo.EncodeWithCoder]
+//   - [IDYGTMTLCaptureScopeInfo.IsDefaultCapturable]
+//   - [IDYGTMTLCaptureScopeInfo.SetIsDefaultCapturable]
+//   - [IDYGTMTLCaptureScopeInfo.Label]
+//   - [IDYGTMTLCaptureScopeInfo.SetLabel]
 //   - [IDYGTMTLCaptureScopeInfo.ScopeAddress]
 //   - [IDYGTMTLCaptureScopeInfo.SetScopeAddress]
 //   - [IDYGTMTLCaptureScopeInfo.ScopeStreamRef]
 //   - [IDYGTMTLCaptureScopeInfo.SetScopeStreamRef]
-//   - [IDYGTMTLCaptureScopeInfo.Label]
-//   - [IDYGTMTLCaptureScopeInfo.SetLabel]
-//   - [IDYGTMTLCaptureScopeInfo.IsDefaultCapturable]
-//   - [IDYGTMTLCaptureScopeInfo.SetIsDefaultCapturable]
+//   - [IDYGTMTLCaptureScopeInfo.InitWithCoder]
 type IDYGTMTLCaptureScopeInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTMTLCaptureScopeInfo
+	CommandQueueStreamRef() uint64
+	SetCommandQueueStreamRef(value uint64)
 	DeviceAddress() uint64
 	SetDeviceAddress(value uint64)
 	DeviceStreamRef() uint64
 	SetDeviceStreamRef(value uint64)
-	CommandQueueStreamRef() uint64
-	SetCommandQueueStreamRef(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	IsDefaultCapturable() bool
+	SetIsDefaultCapturable(value bool)
+	Label() string
+	SetLabel(value string)
 	ScopeAddress() uint64
 	SetScopeAddress(value uint64)
 	ScopeStreamRef() uint64
 	SetScopeStreamRef(value uint64)
-	Label() string
-	SetLabel(value string)
-	IsDefaultCapturable() bool
-	SetIsDefaultCapturable(value bool)
+	InitWithCoder(coder foundation.INSCoder) DYGTMTLCaptureScopeInfo
 }
 
 // Init initializes the instance.
@@ -154,6 +154,13 @@ func (_DYGTMTLCaptureScopeInfoClass DYGTMTLCaptureScopeInfoClass) SupportsSecure
 	return rv
 }
 
+func (d DYGTMTLCaptureScopeInfo) CommandQueueStreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("commandQueueStreamRef"))
+	return rv
+}
+func (d DYGTMTLCaptureScopeInfo) SetCommandQueueStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCommandQueueStreamRef:"), value)
+}
 func (d DYGTMTLCaptureScopeInfo) DeviceAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("deviceAddress"))
 	return rv
@@ -168,12 +175,19 @@ func (d DYGTMTLCaptureScopeInfo) DeviceStreamRef() uint64 {
 func (d DYGTMTLCaptureScopeInfo) SetDeviceStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDeviceStreamRef:"), value)
 }
-func (d DYGTMTLCaptureScopeInfo) CommandQueueStreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("commandQueueStreamRef"))
+func (d DYGTMTLCaptureScopeInfo) IsDefaultCapturable() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDefaultCapturable"))
 	return rv
 }
-func (d DYGTMTLCaptureScopeInfo) SetCommandQueueStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCommandQueueStreamRef:"), value)
+func (d DYGTMTLCaptureScopeInfo) SetIsDefaultCapturable(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsDefaultCapturable:"), value)
+}
+func (d DYGTMTLCaptureScopeInfo) Label() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("label"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTMTLCaptureScopeInfo) SetLabel(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLabel:"), objc.String(value))
 }
 func (d DYGTMTLCaptureScopeInfo) ScopeAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("scopeAddress"))
@@ -188,18 +202,4 @@ func (d DYGTMTLCaptureScopeInfo) ScopeStreamRef() uint64 {
 }
 func (d DYGTMTLCaptureScopeInfo) SetScopeStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setScopeStreamRef:"), value)
-}
-func (d DYGTMTLCaptureScopeInfo) Label() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("label"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTMTLCaptureScopeInfo) SetLabel(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLabel:"), objc.String(value))
-}
-func (d DYGTMTLCaptureScopeInfo) IsDefaultCapturable() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDefaultCapturable"))
-	return rv
-}
-func (d DYGTMTLCaptureScopeInfo) SetIsDefaultCapturable(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsDefaultCapturable:"), value)
 }

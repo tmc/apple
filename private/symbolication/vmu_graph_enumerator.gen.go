@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -45,16 +46,16 @@ func (vc VMUGraphEnumeratorClass) Alloc() VMUGraphEnumerator {
 
 // # Methods
 //
-//   - [VMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock]
 //   - [VMUGraphEnumerator.BuildReversePostOrderWithRoots]
 //   - [VMUGraphEnumerator.DestinationsOfGroup]
 //   - [VMUGraphEnumerator.DestinationsOfNodes]
 //   - [VMUGraphEnumerator.EnumerateDestinationsOfGroupGroupedByWithBlock]
 //   - [VMUGraphEnumerator.EnumerateDestinationsOfNodeGroupedByWithBlock]
 //   - [VMUGraphEnumerator.EnumerateDestinationsOfNodesGroupedByWithBlock]
+//   - [VMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock]
+//   - [VMUGraphEnumerator.Graph]
 //   - [VMUGraphEnumerator.StatusDisplayDescription]
 //   - [VMUGraphEnumerator.InitWithGraph]
-//   - [VMUGraphEnumerator.Graph]
 type VMUGraphEnumerator struct {
 	objectivec.Object
 }
@@ -71,31 +72,31 @@ var _ IVMUGraphEnumerator = VMUGraphEnumerator{}
 //
 // # Methods
 //
-//   - [IVMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock]
 //   - [IVMUGraphEnumerator.BuildReversePostOrderWithRoots]
 //   - [IVMUGraphEnumerator.DestinationsOfGroup]
 //   - [IVMUGraphEnumerator.DestinationsOfNodes]
 //   - [IVMUGraphEnumerator.EnumerateDestinationsOfGroupGroupedByWithBlock]
 //   - [IVMUGraphEnumerator.EnumerateDestinationsOfNodeGroupedByWithBlock]
 //   - [IVMUGraphEnumerator.EnumerateDestinationsOfNodesGroupedByWithBlock]
+//   - [IVMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock]
+//   - [IVMUGraphEnumerator.Graph]
 //   - [IVMUGraphEnumerator.StatusDisplayDescription]
 //   - [IVMUGraphEnumerator.InitWithGraph]
-//   - [IVMUGraphEnumerator.Graph]
 type IVMUGraphEnumerator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer)
 	BuildReversePostOrderWithRoots(roots unsafe.Pointer) unsafe.Pointer
 	DestinationsOfGroup(group objectivec.IObject) unsafe.Pointer
 	DestinationsOfNodes(nodes unsafe.Pointer) unsafe.Pointer
-	EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block unsafe.Pointer)
-	EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block unsafe.Pointer)
-	EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block unsafe.Pointer)
+	EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block VoidHandler)
+	EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block VoidHandler)
+	EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block VoidHandler)
+	EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler)
+	Graph() IVMUProcessObjectGraph
 	StatusDisplayDescription() objectivec.IObject
 	InitWithGraph(graph objectivec.IObject) VMUGraphEnumerator
-	Graph() IVMUProcessObjectGraph
 }
 
 // Init initializes the instance.
@@ -123,9 +124,6 @@ func NewVMUGraphEnumeratorWithGraph(graph objectivec.IObject) VMUGraphEnumerator
 	return VMUGraphEnumeratorFromID(rv)
 }
 
-func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, block)
-}
 func (v VMUGraphEnumerator) BuildReversePostOrderWithRoots(roots unsafe.Pointer) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("buildReversePostOrderWithRoots:"), roots)
 	return rv
@@ -138,14 +136,21 @@ func (v VMUGraphEnumerator) DestinationsOfNodes(nodes unsafe.Pointer) unsafe.Poi
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("destinationsOfNodes:"), nodes)
 	return rv
 }
-func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, block)
+func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, _block2)
 }
-func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, block)
+func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, _block2)
 }
-func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, block)
+func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, _block2)
+}
+func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
 }
 func (v VMUGraphEnumerator) StatusDisplayDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("statusDisplayDescription"))
@@ -159,4 +164,64 @@ func (v VMUGraphEnumerator) InitWithGraph(graph objectivec.IObject) VMUGraphEnum
 func (v VMUGraphEnumerator) Graph() IVMUProcessObjectGraph {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("graph"))
 	return VMUProcessObjectGraphFromID(objc.ID(rv))
+}
+
+// EnumerateDestinationsOfGroupGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfGroupGroupedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlockSync(ctx context.Context, group objectivec.IObject, by objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateDestinationsOfGroupGroupedByWithBlock(group, by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateDestinationsOfNodeGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfNodeGroupedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlockSync(ctx context.Context, node uint32, by objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateDestinationsOfNodeGroupedByWithBlock(node, by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateDestinationsOfNodesGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfNodesGroupedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlockSync(ctx context.Context, nodes unsafe.Pointer, by objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateDestinationsOfNodesGroupedByWithBlock(nodes, by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateEdgesOfNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -45,12 +45,12 @@ func (gc GanacheBufferViewerFilterTokenPredicateClass) Alloc() GanacheBufferView
 
 // # Methods
 //
+//   - [GanacheBufferViewerFilterTokenPredicate.GlobalOperator]
+//   - [GanacheBufferViewerFilterTokenPredicate.IsMatchWithBoolean]
 //   - [GanacheBufferViewerFilterTokenPredicate.IsMatchWithNumber]
 //   - [GanacheBufferViewerFilterTokenPredicate.IsMatchWithString]
-//   - [GanacheBufferViewerFilterTokenPredicate.IsMatchWithBoolean]
-//   - [GanacheBufferViewerFilterTokenPredicate.InitWithTokensGlobalOperator]
 //   - [GanacheBufferViewerFilterTokenPredicate.Tokens]
-//   - [GanacheBufferViewerFilterTokenPredicate.GlobalOperator]
+//   - [GanacheBufferViewerFilterTokenPredicate.InitWithTokensGlobalOperator]
 type GanacheBufferViewerFilterTokenPredicate struct {
 	objectivec.Object
 }
@@ -67,23 +67,23 @@ var _ IGanacheBufferViewerFilterTokenPredicate = GanacheBufferViewerFilterTokenP
 //
 // # Methods
 //
+//   - [IGanacheBufferViewerFilterTokenPredicate.GlobalOperator]
+//   - [IGanacheBufferViewerFilterTokenPredicate.IsMatchWithBoolean]
 //   - [IGanacheBufferViewerFilterTokenPredicate.IsMatchWithNumber]
 //   - [IGanacheBufferViewerFilterTokenPredicate.IsMatchWithString]
-//   - [IGanacheBufferViewerFilterTokenPredicate.IsMatchWithBoolean]
-//   - [IGanacheBufferViewerFilterTokenPredicate.InitWithTokensGlobalOperator]
 //   - [IGanacheBufferViewerFilterTokenPredicate.Tokens]
-//   - [IGanacheBufferViewerFilterTokenPredicate.GlobalOperator]
+//   - [IGanacheBufferViewerFilterTokenPredicate.InitWithTokensGlobalOperator]
 type IGanacheBufferViewerFilterTokenPredicate interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	GlobalOperator() int64
+	IsMatchWithBoolean(boolean bool) bool
 	IsMatchWithNumber(number objectivec.IObject) bool
 	IsMatchWithString(string_ objectivec.IObject) bool
-	IsMatchWithBoolean(boolean bool) bool
-	InitWithTokensGlobalOperator(tokens objectivec.IObject, _operator int64) GanacheBufferViewerFilterTokenPredicate
 	Tokens() foundation.INSArray
-	GlobalOperator() int64
+	InitWithTokensGlobalOperator(tokens objectivec.IObject, operator int64) GanacheBufferViewerFilterTokenPredicate
 }
 
 // Init initializes the instance.
@@ -105,12 +105,16 @@ func NewGanacheBufferViewerFilterTokenPredicate() GanacheBufferViewerFilterToken
 	return rv
 }
 
-func NewGanacheBufferViewerFilterTokenPredicateWithTokensGlobalOperator(tokens objectivec.IObject, _operator int64) GanacheBufferViewerFilterTokenPredicate {
+func NewGanacheBufferViewerFilterTokenPredicateWithTokensGlobalOperator(tokens objectivec.IObject, operator int64) GanacheBufferViewerFilterTokenPredicate {
 	instance := getGanacheBufferViewerFilterTokenPredicateClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTokens:globalOperator:"), tokens, _operator)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTokens:globalOperator:"), tokens, operator)
 	return GanacheBufferViewerFilterTokenPredicateFromID(rv)
 }
 
+func (g GanacheBufferViewerFilterTokenPredicate) IsMatchWithBoolean(boolean bool) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithBoolean:"), boolean)
+	return rv
+}
 func (g GanacheBufferViewerFilterTokenPredicate) IsMatchWithNumber(number objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithNumber:"), number)
 	return rv
@@ -119,20 +123,16 @@ func (g GanacheBufferViewerFilterTokenPredicate) IsMatchWithString(string_ objec
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithString:"), string_)
 	return rv
 }
-func (g GanacheBufferViewerFilterTokenPredicate) IsMatchWithBoolean(boolean bool) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithBoolean:"), boolean)
-	return rv
-}
-func (g GanacheBufferViewerFilterTokenPredicate) InitWithTokensGlobalOperator(tokens objectivec.IObject, _operator int64) GanacheBufferViewerFilterTokenPredicate {
-	rv := objc.SendIfResponds[GanacheBufferViewerFilterTokenPredicate](g.ID, objc.Sel("initWithTokens:globalOperator:"), tokens, _operator)
+func (g GanacheBufferViewerFilterTokenPredicate) InitWithTokensGlobalOperator(tokens objectivec.IObject, operator int64) GanacheBufferViewerFilterTokenPredicate {
+	rv := objc.SendIfResponds[GanacheBufferViewerFilterTokenPredicate](g.ID, objc.Sel("initWithTokens:globalOperator:"), tokens, operator)
 	return rv
 }
 
-func (g GanacheBufferViewerFilterTokenPredicate) Tokens() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("tokens"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
 func (g GanacheBufferViewerFilterTokenPredicate) GlobalOperator() int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("globalOperator"))
 	return rv
+}
+func (g GanacheBufferViewerFilterTokenPredicate) Tokens() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("tokens"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

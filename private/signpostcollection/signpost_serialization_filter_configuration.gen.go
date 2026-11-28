@@ -45,14 +45,14 @@ func (sc SignpostSerializationFilterConfigurationClass) Alloc() SignpostSerializ
 
 // # Methods
 //
-//   - [SignpostSerializationFilterConfiguration.SubsystemCategoryFilter]
-//   - [SignpostSerializationFilterConfiguration.SetSubsystemCategoryFilter]
 //   - [SignpostSerializationFilterConfiguration.PidFilter]
 //   - [SignpostSerializationFilterConfiguration.SetPidFilter]
-//   - [SignpostSerializationFilterConfiguration.UniquePidFilter]
-//   - [SignpostSerializationFilterConfiguration.SetUniquePidFilter]
 //   - [SignpostSerializationFilterConfiguration.ProcessNameFilter]
 //   - [SignpostSerializationFilterConfiguration.SetProcessNameFilter]
+//   - [SignpostSerializationFilterConfiguration.SubsystemCategoryFilter]
+//   - [SignpostSerializationFilterConfiguration.SetSubsystemCategoryFilter]
+//   - [SignpostSerializationFilterConfiguration.UniquePidFilter]
+//   - [SignpostSerializationFilterConfiguration.SetUniquePidFilter]
 type SignpostSerializationFilterConfiguration struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ ISignpostSerializationFilterConfiguration = SignpostSerializationFilterCon
 //
 // # Methods
 //
-//   - [ISignpostSerializationFilterConfiguration.SubsystemCategoryFilter]
-//   - [ISignpostSerializationFilterConfiguration.SetSubsystemCategoryFilter]
 //   - [ISignpostSerializationFilterConfiguration.PidFilter]
 //   - [ISignpostSerializationFilterConfiguration.SetPidFilter]
-//   - [ISignpostSerializationFilterConfiguration.UniquePidFilter]
-//   - [ISignpostSerializationFilterConfiguration.SetUniquePidFilter]
 //   - [ISignpostSerializationFilterConfiguration.ProcessNameFilter]
 //   - [ISignpostSerializationFilterConfiguration.SetProcessNameFilter]
+//   - [ISignpostSerializationFilterConfiguration.SubsystemCategoryFilter]
+//   - [ISignpostSerializationFilterConfiguration.SetSubsystemCategoryFilter]
+//   - [ISignpostSerializationFilterConfiguration.UniquePidFilter]
+//   - [ISignpostSerializationFilterConfiguration.SetUniquePidFilter]
 type ISignpostSerializationFilterConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SubsystemCategoryFilter() signpostsupport.SignpostSupportSubsystemCategoryFilter
-	SetSubsystemCategoryFilter(value signpostsupport.SignpostSupportSubsystemCategoryFilter)
 	PidFilter() signpostsupport.SignpostSupportPIDFilter
 	SetPidFilter(value signpostsupport.SignpostSupportPIDFilter)
-	UniquePidFilter() signpostsupport.SignpostSupportUniquePIDFilter
-	SetUniquePidFilter(value signpostsupport.SignpostSupportUniquePIDFilter)
 	ProcessNameFilter() signpostsupport.SignpostSupportExactProcessNameFilter
 	SetProcessNameFilter(value signpostsupport.SignpostSupportExactProcessNameFilter)
+	SubsystemCategoryFilter() signpostsupport.SignpostSupportSubsystemCategoryFilter
+	SetSubsystemCategoryFilter(value signpostsupport.SignpostSupportSubsystemCategoryFilter)
+	UniquePidFilter() signpostsupport.SignpostSupportUniquePIDFilter
+	SetUniquePidFilter(value signpostsupport.SignpostSupportUniquePIDFilter)
 }
 
 // Init initializes the instance.
@@ -111,13 +111,6 @@ func NewSignpostSerializationFilterConfiguration() SignpostSerializationFilterCo
 	return rv
 }
 
-func (s SignpostSerializationFilterConfiguration) SubsystemCategoryFilter() signpostsupport.SignpostSupportSubsystemCategoryFilter {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystemCategoryFilter"))
-	return signpostsupport.SignpostSupportSubsystemCategoryFilterFromID(objc.ID(rv))
-}
-func (s SignpostSerializationFilterConfiguration) SetSubsystemCategoryFilter(value signpostsupport.SignpostSupportSubsystemCategoryFilter) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSubsystemCategoryFilter:"), value)
-}
 func (s SignpostSerializationFilterConfiguration) PidFilter() signpostsupport.SignpostSupportPIDFilter {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pidFilter"))
 	return signpostsupport.SignpostSupportPIDFilterFromID(objc.ID(rv))
@@ -125,17 +118,24 @@ func (s SignpostSerializationFilterConfiguration) PidFilter() signpostsupport.Si
 func (s SignpostSerializationFilterConfiguration) SetPidFilter(value signpostsupport.SignpostSupportPIDFilter) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPidFilter:"), value)
 }
-func (s SignpostSerializationFilterConfiguration) UniquePidFilter() signpostsupport.SignpostSupportUniquePIDFilter {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uniquePidFilter"))
-	return signpostsupport.SignpostSupportUniquePIDFilterFromID(objc.ID(rv))
-}
-func (s SignpostSerializationFilterConfiguration) SetUniquePidFilter(value signpostsupport.SignpostSupportUniquePIDFilter) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUniquePidFilter:"), value)
-}
 func (s SignpostSerializationFilterConfiguration) ProcessNameFilter() signpostsupport.SignpostSupportExactProcessNameFilter {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameFilter"))
 	return signpostsupport.SignpostSupportExactProcessNameFilterFromID(objc.ID(rv))
 }
 func (s SignpostSerializationFilterConfiguration) SetProcessNameFilter(value signpostsupport.SignpostSupportExactProcessNameFilter) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessNameFilter:"), value)
+}
+func (s SignpostSerializationFilterConfiguration) SubsystemCategoryFilter() signpostsupport.SignpostSupportSubsystemCategoryFilter {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystemCategoryFilter"))
+	return signpostsupport.SignpostSupportSubsystemCategoryFilterFromID(objc.ID(rv))
+}
+func (s SignpostSerializationFilterConfiguration) SetSubsystemCategoryFilter(value signpostsupport.SignpostSupportSubsystemCategoryFilter) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSubsystemCategoryFilter:"), value)
+}
+func (s SignpostSerializationFilterConfiguration) UniquePidFilter() signpostsupport.SignpostSupportUniquePIDFilter {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uniquePidFilter"))
+	return signpostsupport.SignpostSupportUniquePIDFilterFromID(objc.ID(rv))
+}
+func (s SignpostSerializationFilterConfiguration) SetUniquePidFilter(value signpostsupport.SignpostSupportUniquePIDFilter) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUniquePidFilter:"), value)
 }

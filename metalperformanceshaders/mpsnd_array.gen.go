@@ -267,7 +267,7 @@ func (n MPSNDArray) ArrayViewWithCommandBufferDescriptorAliasing(cmdBuf metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/arrayView(withDimensionCount:dimensionSizes:strides:)
 func (n MPSNDArray) ArrayViewWithDimensionCountDimensionSizesStrides(numberOfDimensions uint, dimensionSizes *uint, dimStrides *uint) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("arrayViewWithDimensionCount:dimensionSizes:strides:"), numberOfDimensions, unsafe.Pointer(dimensionSizes), unsafe.Pointer(dimStrides))
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("arrayViewWithDimensionCount:dimensionSizes:strides:"), numberOfDimensions, dimensionSizes, dimStrides)
 	return MPSNDArrayFromID(rv)
 }
 

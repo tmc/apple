@@ -121,11 +121,11 @@ type ICKOperationConfiguration interface {
 	QualityOfService() foundation.QualityOfService
 	SetQualityOfService(value foundation.QualityOfService)
 	// The maximum amount of time that a request can take.
-	TimeoutIntervalForRequest() foundation.TimeInterval
-	SetTimeoutIntervalForRequest(value foundation.TimeInterval)
+	TimeoutIntervalForRequest() foundation.NSTimeInterval
+	SetTimeoutIntervalForRequest(value foundation.NSTimeInterval)
 	// The maximum amount of time that a resource request can take.
-	TimeoutIntervalForResource() foundation.TimeInterval
-	SetTimeoutIntervalForResource(value foundation.TimeInterval)
+	TimeoutIntervalForResource() foundation.NSTimeInterval
+	SetTimeoutIntervalForResource(value foundation.NSTimeInterval)
 }
 
 // Init initializes the instance.
@@ -202,21 +202,21 @@ func (c CKOperationConfiguration) SetQualityOfService(value foundation.QualityOf
 // The maximum amount of time that a request can take.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation/Configuration-swift.class/timeoutIntervalForRequest
-func (c CKOperationConfiguration) TimeoutIntervalForRequest() foundation.TimeInterval {
+func (c CKOperationConfiguration) TimeoutIntervalForRequest() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForRequest"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (c CKOperationConfiguration) SetTimeoutIntervalForRequest(value foundation.TimeInterval) {
+func (c CKOperationConfiguration) SetTimeoutIntervalForRequest(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForRequest:"), value)
 }
 
 // The maximum amount of time that a resource request can take.
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKOperation/Configuration-swift.class/timeoutIntervalForResource
-func (c CKOperationConfiguration) TimeoutIntervalForResource() foundation.TimeInterval {
+func (c CKOperationConfiguration) TimeoutIntervalForResource() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForResource"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (c CKOperationConfiguration) SetTimeoutIntervalForResource(value foundation.TimeInterval) {
+func (c CKOperationConfiguration) SetTimeoutIntervalForResource(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForResource:"), value)
 }

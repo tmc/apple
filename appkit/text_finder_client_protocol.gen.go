@@ -32,7 +32,7 @@ type NSTextFinderClient interface {
 	// Returns the currently selected range.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextFinderClient/firstSelectedRange
-	FirstSelectedRange() foundation.Range
+	FirstSelectedRange() foundation.NSRange
 
 	// Returns an array of selected ranges.
 	//
@@ -291,9 +291,9 @@ func (o NSTextFinderClientObject) AllowsMultipleSelection() bool {
 // insertion point if there is no selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinderClient/firstSelectedRange
-func (o NSTextFinderClientObject) FirstSelectedRange() foundation.Range {
+func (o NSTextFinderClientObject) FirstSelectedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("firstSelectedRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns an array of selected ranges.

@@ -45,20 +45,20 @@ func (sc SignpostSupportMetadataSegmentClass) Alloc() SignpostSupportMetadataSeg
 
 // # Methods
 //
-//   - [SignpostSupportMetadataSegment.MatchesPlaceholderTokenKeyValue]
-//   - [SignpostSupportMetadataSegment._scalarTypeForArgumentObjectScalarTypeNumber]
-//   - [SignpostSupportMetadataSegment.PlaceholderTokensForKey]
-//   - [SignpostSupportMetadataSegment.HasPlaceholderToken]
 //   - [SignpostSupportMetadataSegment._dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut]
-//   - [SignpostSupportMetadataSegment.InitWithDictionary]
-//   - [SignpostSupportMetadataSegment.InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy]
-//   - [SignpostSupportMetadataSegment.IsGenerator]
-//   - [SignpostSupportMetadataSegment.ScalarType]
-//   - [SignpostSupportMetadataSegment.TypeNamespace]
-//   - [SignpostSupportMetadataSegment.Type]
-//   - [SignpostSupportMetadataSegment.PlaceholderTokens]
-//   - [SignpostSupportMetadataSegment.StringPrefix]
+//   - [SignpostSupportMetadataSegment._scalarTypeForArgumentObjectScalarTypeNumber]
 //   - [SignpostSupportMetadataSegment.Argument]
+//   - [SignpostSupportMetadataSegment.HasPlaceholderToken]
+//   - [SignpostSupportMetadataSegment.IsGenerator]
+//   - [SignpostSupportMetadataSegment.MatchesPlaceholderTokenKeyValue]
+//   - [SignpostSupportMetadataSegment.PlaceholderTokens]
+//   - [SignpostSupportMetadataSegment.PlaceholderTokensForKey]
+//   - [SignpostSupportMetadataSegment.ScalarType]
+//   - [SignpostSupportMetadataSegment.StringPrefix]
+//   - [SignpostSupportMetadataSegment.Type]
+//   - [SignpostSupportMetadataSegment.TypeNamespace]
+//   - [SignpostSupportMetadataSegment.InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy]
+//   - [SignpostSupportMetadataSegment.InitWithDictionary]
 type SignpostSupportMetadataSegment struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ ISignpostSupportMetadataSegment = SignpostSupportMetadataSegment{}
 //
 // # Methods
 //
-//   - [ISignpostSupportMetadataSegment.MatchesPlaceholderTokenKeyValue]
-//   - [ISignpostSupportMetadataSegment._scalarTypeForArgumentObjectScalarTypeNumber]
-//   - [ISignpostSupportMetadataSegment.PlaceholderTokensForKey]
-//   - [ISignpostSupportMetadataSegment.HasPlaceholderToken]
 //   - [ISignpostSupportMetadataSegment._dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut]
-//   - [ISignpostSupportMetadataSegment.InitWithDictionary]
-//   - [ISignpostSupportMetadataSegment.InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy]
-//   - [ISignpostSupportMetadataSegment.IsGenerator]
-//   - [ISignpostSupportMetadataSegment.ScalarType]
-//   - [ISignpostSupportMetadataSegment.TypeNamespace]
-//   - [ISignpostSupportMetadataSegment.Type]
-//   - [ISignpostSupportMetadataSegment.PlaceholderTokens]
-//   - [ISignpostSupportMetadataSegment.StringPrefix]
+//   - [ISignpostSupportMetadataSegment._scalarTypeForArgumentObjectScalarTypeNumber]
 //   - [ISignpostSupportMetadataSegment.Argument]
+//   - [ISignpostSupportMetadataSegment.HasPlaceholderToken]
+//   - [ISignpostSupportMetadataSegment.IsGenerator]
+//   - [ISignpostSupportMetadataSegment.MatchesPlaceholderTokenKeyValue]
+//   - [ISignpostSupportMetadataSegment.PlaceholderTokens]
+//   - [ISignpostSupportMetadataSegment.PlaceholderTokensForKey]
+//   - [ISignpostSupportMetadataSegment.ScalarType]
+//   - [ISignpostSupportMetadataSegment.StringPrefix]
+//   - [ISignpostSupportMetadataSegment.Type]
+//   - [ISignpostSupportMetadataSegment.TypeNamespace]
+//   - [ISignpostSupportMetadataSegment.InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy]
+//   - [ISignpostSupportMetadataSegment.InitWithDictionary]
 type ISignpostSupportMetadataSegment interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	MatchesPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) bool
-	_scalarTypeForArgumentObjectScalarTypeNumber(object objectivec.IObject, number objectivec.IObject) uint64
-	PlaceholderTokensForKey(key objectivec.IObject) objectivec.IObject
-	HasPlaceholderToken(token objectivec.IObject) bool
 	_dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable bool, redact bool, out *bool) objectivec.IObject
-	InitWithDictionary(dictionary objectivec.IObject) SignpostSupportMetadataSegment
-	InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, _namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment
-	IsGenerator() bool
-	ScalarType() uint64
-	TypeNamespace() string
-	Type() string
-	PlaceholderTokens() foundation.INSArray
-	StringPrefix() string
+	_scalarTypeForArgumentObjectScalarTypeNumber(object objectivec.IObject, number objectivec.IObject) uint64
 	Argument() ISignpostSupportMessageArgument
+	HasPlaceholderToken(token objectivec.IObject) bool
+	IsGenerator() bool
+	MatchesPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) bool
+	PlaceholderTokens() foundation.INSArray
+	PlaceholderTokensForKey(key objectivec.IObject) objectivec.IObject
+	ScalarType() uint64
+	StringPrefix() string
+	Type() string
+	TypeNamespace() string
+	InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment
+	InitWithDictionary(dictionary objectivec.IObject) SignpostSupportMetadataSegment
 }
 
 // Init initializes the instance.
@@ -129,9 +129,9 @@ func NewSignpostSupportMetadataSegment() SignpostSupportMetadataSegment {
 	return rv
 }
 
-func NewSignpostSupportMetadataSegmentWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, _namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment {
+func NewSignpostSupportMetadataSegmentWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment {
 	instance := getSignpostSupportMetadataSegmentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:"), object, type_, _namespace, type_2, tokens, prefix, privacy)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:"), object, type_, namespace, type_2, tokens, prefix, privacy)
 	return SignpostSupportMetadataSegmentFromID(rv)
 }
 
@@ -141,9 +141,23 @@ func NewSignpostSupportMetadataSegmentWithDictionary(dictionary objectivec.IObje
 	return SignpostSupportMetadataSegmentFromID(rv)
 }
 
-func (s SignpostSupportMetadataSegment) MatchesPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("matchesPlaceholderTokenKey:value:"), key, value)
-	return rv
+func (s SignpostSupportMetadataSegment) _dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable bool, redact bool, out *bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"), readable, redact, out)
+	return objectivec.Object{ID: rv}
+}
+
+// DictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut is an exported wrapper for the private method _dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut.
+func (s SignpostSupportMetadataSegment) DictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable bool, redact bool, out *bool) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"}
+		return nil, err
+	}
+	return s._dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable, redact, out), nil
+}
+
+// CanDictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut reports whether the receiver responds to the private selector _dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:.
+func (s SignpostSupportMetadataSegment) CanDictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"))
 }
 func (s SignpostSupportMetadataSegment) _scalarTypeForArgumentObjectScalarTypeNumber(object objectivec.IObject, number objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_scalarTypeForArgumentObject:scalarTypeNumber:"), object, number)
@@ -163,66 +177,52 @@ func (s SignpostSupportMetadataSegment) ScalarTypeForArgumentObjectScalarTypeNum
 func (s SignpostSupportMetadataSegment) CanScalarTypeForArgumentObjectScalarTypeNumber() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_scalarTypeForArgumentObject:scalarTypeNumber:"))
 }
-func (s SignpostSupportMetadataSegment) PlaceholderTokensForKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokensForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostSupportMetadataSegment) HasPlaceholderToken(token objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasPlaceholderToken:"), token)
 	return rv
 }
-func (s SignpostSupportMetadataSegment) _dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable bool, redact bool, out *bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"), readable, redact, out)
+func (s SignpostSupportMetadataSegment) MatchesPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("matchesPlaceholderTokenKey:value:"), key, value)
+	return rv
+}
+func (s SignpostSupportMetadataSegment) PlaceholderTokensForKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokensForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-
-// DictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut is an exported wrapper for the private method _dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut.
-func (s SignpostSupportMetadataSegment) DictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable bool, redact bool, out *bool) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"}
-		return nil, err
-	}
-	return s._dictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut(readable, redact, out), nil
-}
-
-// CanDictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut reports whether the receiver responds to the private selector _dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:.
-func (s SignpostSupportMetadataSegment) CanDictionaryRepresentationWithIsHumanReadableShouldRedactDidRedactOut() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentationWithIsHumanReadable:shouldRedact:didRedactOut:"))
+func (s SignpostSupportMetadataSegment) InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment {
+	rv := objc.SendIfResponds[SignpostSupportMetadataSegment](s.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:"), object, type_, namespace, type_2, tokens, prefix, privacy)
+	return rv
 }
 func (s SignpostSupportMetadataSegment) InitWithDictionary(dictionary objectivec.IObject) SignpostSupportMetadataSegment {
 	rv := objc.SendIfResponds[SignpostSupportMetadataSegment](s.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return rv
 }
-func (s SignpostSupportMetadataSegment) InitWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, _namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment {
-	rv := objc.SendIfResponds[SignpostSupportMetadataSegment](s.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:"), object, type_, _namespace, type_2, tokens, prefix, privacy)
-	return rv
-}
 
+func (s SignpostSupportMetadataSegment) Argument() ISignpostSupportMessageArgument {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("argument"))
+	return SignpostSupportMessageArgumentFromID(objc.ID(rv))
+}
 func (s SignpostSupportMetadataSegment) IsGenerator() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGenerator"))
 	return rv
+}
+func (s SignpostSupportMetadataSegment) PlaceholderTokens() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokens"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (s SignpostSupportMetadataSegment) ScalarType() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("scalarType"))
 	return rv
 }
-func (s SignpostSupportMetadataSegment) TypeNamespace() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("typeNamespace"))
+func (s SignpostSupportMetadataSegment) StringPrefix() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stringPrefix"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostSupportMetadataSegment) Type() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostSupportMetadataSegment) PlaceholderTokens() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokens"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostSupportMetadataSegment) StringPrefix() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stringPrefix"))
+func (s SignpostSupportMetadataSegment) TypeNamespace() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("typeNamespace"))
 	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostSupportMetadataSegment) Argument() ISignpostSupportMessageArgument {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("argument"))
-	return SignpostSupportMessageArgumentFromID(objc.ID(rv))
 }

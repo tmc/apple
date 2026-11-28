@@ -46,11 +46,11 @@ func (rc ResourceUsageLocationClass) Alloc() ResourceUsageLocation {
 // # Methods
 //
 //   - [ResourceUsageLocation.EncodeWithCoder]
-//   - [ResourceUsageLocation.InitWithCoder]
 //   - [ResourceUsageLocation.FunctionIndex]
 //   - [ResourceUsageLocation.SetFunctionIndex]
 //   - [ResourceUsageLocation.SubCommandIndex]
 //   - [ResourceUsageLocation.SetSubCommandIndex]
+//   - [ResourceUsageLocation.InitWithCoder]
 type ResourceUsageLocation struct {
 	objectivec.Object
 }
@@ -68,22 +68,22 @@ var _ IResourceUsageLocation = ResourceUsageLocation{}
 // # Methods
 //
 //   - [IResourceUsageLocation.EncodeWithCoder]
-//   - [IResourceUsageLocation.InitWithCoder]
 //   - [IResourceUsageLocation.FunctionIndex]
 //   - [IResourceUsageLocation.SetFunctionIndex]
 //   - [IResourceUsageLocation.SubCommandIndex]
 //   - [IResourceUsageLocation.SetSubCommandIndex]
+//   - [IResourceUsageLocation.InitWithCoder]
 type IResourceUsageLocation interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) ResourceUsageLocation
 	FunctionIndex() uint64
 	SetFunctionIndex(value uint64)
 	SubCommandIndex() int64
 	SetSubCommandIndex(value int64)
+	InitWithCoder(coder foundation.INSCoder) ResourceUsageLocation
 }
 
 // Init initializes the instance.

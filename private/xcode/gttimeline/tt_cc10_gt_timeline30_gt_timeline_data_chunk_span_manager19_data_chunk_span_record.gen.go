@@ -51,29 +51,16 @@ func DataChunkSpanRecordFromID(id objc.ID) DataChunkSpanRecord {
 	return DataChunkSpanRecord{objectivec.Object{ID: id}}
 }
 
-// NOTE: DataChunkSpanRecord struct embeds objectivec.Object (parent type unavailable) but
-// IDataChunkSpanRecord embeds the parent interface; skip compile-time assertion.
+// Ensure DataChunkSpanRecord implements IDataChunkSpanRecord.
+var _ IDataChunkSpanRecord = DataChunkSpanRecord{}
 
 // An interface definition for the [DataChunkSpanRecord] class.
 type IDataChunkSpanRecord interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (d DataChunkSpanRecord) Init() DataChunkSpanRecord {
-	rv := objc.SendIfResponds[DataChunkSpanRecord](d.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (d DataChunkSpanRecord) Autorelease() DataChunkSpanRecord {
 	rv := objc.SendIfResponds[DataChunkSpanRecord](d.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewDataChunkSpanRecord creates a new DataChunkSpanRecord instance.
-func NewDataChunkSpanRecord() DataChunkSpanRecord {
-	class := getDataChunkSpanRecordClass()
-	rv := objc.SendIfResponds[DataChunkSpanRecord](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

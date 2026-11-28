@@ -4,7 +4,6 @@ package symbolication
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,8 @@ func (vc VMUSourceInfoClass) Alloc() VMUSourceInfo {
 
 // # Methods
 //
-//   - [VMUSourceInfo.LineNumber]
 //   - [VMUSourceInfo.FileName]
+//   - [VMUSourceInfo.LineNumber]
 //   - [VMUSourceInfo.Path]
 //   - [VMUSourceInfo.InitWithSymbolicatorAddress]
 type VMUSourceInfo struct {
@@ -65,8 +64,8 @@ var _ IVMUSourceInfo = VMUSourceInfo{}
 //
 // # Methods
 //
-//   - [IVMUSourceInfo.LineNumber]
 //   - [IVMUSourceInfo.FileName]
+//   - [IVMUSourceInfo.LineNumber]
 //   - [IVMUSourceInfo.Path]
 //   - [IVMUSourceInfo.InitWithSymbolicatorAddress]
 type IVMUSourceInfo interface {
@@ -74,10 +73,10 @@ type IVMUSourceInfo interface {
 
 	// Topic: Methods
 
-	LineNumber() uint32
 	FileName() objectivec.IObject
+	LineNumber() uint32
 	Path() objectivec.IObject
-	InitWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSourceInfo
+	InitWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSourceInfo
 }
 
 // Init initializes the instance.
@@ -99,25 +98,25 @@ func NewVMUSourceInfo() VMUSourceInfo {
 	return rv
 }
 
-func NewVMUSourceInfoWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSourceInfo {
+func NewVMUSourceInfoWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSourceInfo {
 	instance := getVMUSourceInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return VMUSourceInfoFromID(rv)
 }
 
-func (v VMUSourceInfo) LineNumber() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("lineNumber"))
-	return rv
-}
 func (v VMUSourceInfo) FileName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fileName"))
 	return objectivec.Object{ID: rv}
+}
+func (v VMUSourceInfo) LineNumber() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("lineNumber"))
+	return rv
 }
 func (v VMUSourceInfo) Path() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("path"))
 	return objectivec.Object{ID: rv}
 }
-func (v VMUSourceInfo) InitWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSourceInfo {
+func (v VMUSourceInfo) InitWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSourceInfo {
 	rv := objc.SendIfResponds[VMUSourceInfo](v.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return rv
 }

@@ -3,8 +3,8 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,42 +46,40 @@ func (dc DvtVMUStackLogReaderBaseClass) Alloc() DvtVMUStackLogReaderBase {
 
 // # Methods
 //
-//   - [DvtVMUStackLogReaderBase.SymbolicatedBacktraceForNodeNodeDetailsIsLiteZoneOptions]
-//   - [DvtVMUStackLogReaderBase.SymbolicatedBacktraceForStackIDOptions]
-//   - [DvtVMUStackLogReaderBase.IdentifierForBinaryImagePath]
-//   - [DvtVMUStackLogReaderBase.SymbolicatedBacktraceForFramesFrameCountOptions]
-//   - [DvtVMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads]
-//   - [DvtVMUStackLogReaderBase.GetFramesForNodeInLiteZoneStackFramesBuffer]
-//   - [DvtVMUStackLogReaderBase.GetFramesForAddressSizeInLiteZoneStackFramesBuffer]
-//   - [DvtVMUStackLogReaderBase.GetFramesForStackIDStackFramesBuffer]
+//   - [DvtVMUStackLogReaderBase._allocationTypeNameForStackIDReturnedBinaryPath]
 //   - [DvtVMUStackLogReaderBase.BinaryImagePathForPCaddress]
 //   - [DvtVMUStackLogReaderBase.BinaryImageRangeForPCaddress]
-//   - [DvtVMUStackLogReaderBase.FunctionNameForPCaddress]
-//   - [DvtVMUStackLogReaderBase.FunctionRangeContainingPCaddress]
-//   - [DvtVMUStackLogReaderBase.SourcePathForPCaddress]
-//   - [DvtVMUStackLogReaderBase.SourceFileNameForPCaddress]
-//   - [DvtVMUStackLogReaderBase.SourceLineNumberForPCaddress]
-//   - [DvtVMUStackLogReaderBase.VmuVMRegionForAddress]
-//   - [DvtVMUStackLogReaderBase.SourceFileNameAndLineNumberForPCaddressFullPath]
-//   - [DvtVMUStackLogReaderBase.ShouldIgnoreSymbolWithNameBinaryPath]
-//   - [DvtVMUStackLogReaderBase._allocationTypeNameForStackIDReturnedBinaryPath]
-//   - [DvtVMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock]
-//   - [DvtVMUStackLogReaderBase.VmuTask]
-//   - [DvtVMUStackLogReaderBase.Task]
-//   - [DvtVMUStackLogReaderBase.Is64bit]
-//   - [DvtVMUStackLogReaderBase.InspectingLiveProcess]
-//   - [DvtVMUStackLogReaderBase.UsesLiteMode]
-//   - [DvtVMUStackLogReaderBase.UsesCoreFile]
 //   - [DvtVMUStackLogReaderBase.ColdestFrameIsNotThreadId]
-//   - [DvtVMUStackLogReaderBase.RegionTracker]
-//   - [DvtVMUStackLogReaderBase.Symbolicator]
+//   - [DvtVMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads]
 //   - [DvtVMUStackLogReaderBase.ExcludedFrames]
 //   - [DvtVMUStackLogReaderBase.SetExcludedFrames]
-//   - [DvtVMUStackLogReaderBase.NodesInUniquingTable]
+//   - [DvtVMUStackLogReaderBase.FunctionNameForPCaddress]
+//   - [DvtVMUStackLogReaderBase.FunctionRangeContainingPCaddress]
+//   - [DvtVMUStackLogReaderBase.GetFramesForAddressSizeInLiteZoneStackFramesBuffer]
+//   - [DvtVMUStackLogReaderBase.GetFramesForNodeInLiteZoneStackFramesBuffer]
+//   - [DvtVMUStackLogReaderBase.GetFramesForStackIDStackFramesBuffer]
+//   - [DvtVMUStackLogReaderBase.IdentifierForBinaryImagePath]
+//   - [DvtVMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock]
+//   - [DvtVMUStackLogReaderBase.InspectingLiveProcess]
+//   - [DvtVMUStackLogReaderBase.Is64bit]
+//   - [DvtVMUStackLogReaderBase.RegionTracker]
+//   - [DvtVMUStackLogReaderBase.ShouldIgnoreSymbolWithNameBinaryPath]
+//   - [DvtVMUStackLogReaderBase.SourceFileNameAndLineNumberForPCaddressFullPath]
+//   - [DvtVMUStackLogReaderBase.SourceFileNameForPCaddress]
+//   - [DvtVMUStackLogReaderBase.SourceLineNumberForPCaddress]
+//   - [DvtVMUStackLogReaderBase.SourcePathForPCaddress]
+//   - [DvtVMUStackLogReaderBase.SymbolicatedBacktraceForFramesFrameCountOptions]
+//   - [DvtVMUStackLogReaderBase.SymbolicatedBacktraceForStackIDOptions]
+//   - [DvtVMUStackLogReaderBase.Symbolicator]
+//   - [DvtVMUStackLogReaderBase.Task]
+//   - [DvtVMUStackLogReaderBase.UsesCoreFile]
+//   - [DvtVMUStackLogReaderBase.UsesLiteMode]
+//   - [DvtVMUStackLogReaderBase.VmuTask]
+//   - [DvtVMUStackLogReaderBase.VmuVMRegionForAddress]
+//   - [DvtVMUStackLogReaderBase.DebugDescription]
+//   - [DvtVMUStackLogReaderBase.Description]
 //   - [DvtVMUStackLogReaderBase.Hash]
 //   - [DvtVMUStackLogReaderBase.Superclass]
-//   - [DvtVMUStackLogReaderBase.Description]
-//   - [DvtVMUStackLogReaderBase.DebugDescription]
 type DvtVMUStackLogReaderBase struct {
 	objectivec.Object
 }
@@ -103,83 +101,79 @@ var _ IDvtVMUStackLogReaderBase = DvtVMUStackLogReaderBase{}
 //
 // # Methods
 //
-//   - [IDvtVMUStackLogReaderBase.SymbolicatedBacktraceForNodeNodeDetailsIsLiteZoneOptions]
-//   - [IDvtVMUStackLogReaderBase.SymbolicatedBacktraceForStackIDOptions]
-//   - [IDvtVMUStackLogReaderBase.IdentifierForBinaryImagePath]
-//   - [IDvtVMUStackLogReaderBase.SymbolicatedBacktraceForFramesFrameCountOptions]
-//   - [IDvtVMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads]
-//   - [IDvtVMUStackLogReaderBase.GetFramesForNodeInLiteZoneStackFramesBuffer]
-//   - [IDvtVMUStackLogReaderBase.GetFramesForAddressSizeInLiteZoneStackFramesBuffer]
-//   - [IDvtVMUStackLogReaderBase.GetFramesForStackIDStackFramesBuffer]
+//   - [IDvtVMUStackLogReaderBase._allocationTypeNameForStackIDReturnedBinaryPath]
 //   - [IDvtVMUStackLogReaderBase.BinaryImagePathForPCaddress]
 //   - [IDvtVMUStackLogReaderBase.BinaryImageRangeForPCaddress]
-//   - [IDvtVMUStackLogReaderBase.FunctionNameForPCaddress]
-//   - [IDvtVMUStackLogReaderBase.FunctionRangeContainingPCaddress]
-//   - [IDvtVMUStackLogReaderBase.SourcePathForPCaddress]
-//   - [IDvtVMUStackLogReaderBase.SourceFileNameForPCaddress]
-//   - [IDvtVMUStackLogReaderBase.SourceLineNumberForPCaddress]
-//   - [IDvtVMUStackLogReaderBase.VmuVMRegionForAddress]
-//   - [IDvtVMUStackLogReaderBase.SourceFileNameAndLineNumberForPCaddressFullPath]
-//   - [IDvtVMUStackLogReaderBase.ShouldIgnoreSymbolWithNameBinaryPath]
-//   - [IDvtVMUStackLogReaderBase._allocationTypeNameForStackIDReturnedBinaryPath]
-//   - [IDvtVMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock]
-//   - [IDvtVMUStackLogReaderBase.VmuTask]
-//   - [IDvtVMUStackLogReaderBase.Task]
-//   - [IDvtVMUStackLogReaderBase.Is64bit]
-//   - [IDvtVMUStackLogReaderBase.InspectingLiveProcess]
-//   - [IDvtVMUStackLogReaderBase.UsesLiteMode]
-//   - [IDvtVMUStackLogReaderBase.UsesCoreFile]
 //   - [IDvtVMUStackLogReaderBase.ColdestFrameIsNotThreadId]
-//   - [IDvtVMUStackLogReaderBase.RegionTracker]
-//   - [IDvtVMUStackLogReaderBase.Symbolicator]
+//   - [IDvtVMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads]
 //   - [IDvtVMUStackLogReaderBase.ExcludedFrames]
 //   - [IDvtVMUStackLogReaderBase.SetExcludedFrames]
-//   - [IDvtVMUStackLogReaderBase.NodesInUniquingTable]
+//   - [IDvtVMUStackLogReaderBase.FunctionNameForPCaddress]
+//   - [IDvtVMUStackLogReaderBase.FunctionRangeContainingPCaddress]
+//   - [IDvtVMUStackLogReaderBase.GetFramesForAddressSizeInLiteZoneStackFramesBuffer]
+//   - [IDvtVMUStackLogReaderBase.GetFramesForNodeInLiteZoneStackFramesBuffer]
+//   - [IDvtVMUStackLogReaderBase.GetFramesForStackIDStackFramesBuffer]
+//   - [IDvtVMUStackLogReaderBase.IdentifierForBinaryImagePath]
+//   - [IDvtVMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock]
+//   - [IDvtVMUStackLogReaderBase.InspectingLiveProcess]
+//   - [IDvtVMUStackLogReaderBase.Is64bit]
+//   - [IDvtVMUStackLogReaderBase.RegionTracker]
+//   - [IDvtVMUStackLogReaderBase.ShouldIgnoreSymbolWithNameBinaryPath]
+//   - [IDvtVMUStackLogReaderBase.SourceFileNameAndLineNumberForPCaddressFullPath]
+//   - [IDvtVMUStackLogReaderBase.SourceFileNameForPCaddress]
+//   - [IDvtVMUStackLogReaderBase.SourceLineNumberForPCaddress]
+//   - [IDvtVMUStackLogReaderBase.SourcePathForPCaddress]
+//   - [IDvtVMUStackLogReaderBase.SymbolicatedBacktraceForFramesFrameCountOptions]
+//   - [IDvtVMUStackLogReaderBase.SymbolicatedBacktraceForStackIDOptions]
+//   - [IDvtVMUStackLogReaderBase.Symbolicator]
+//   - [IDvtVMUStackLogReaderBase.Task]
+//   - [IDvtVMUStackLogReaderBase.UsesCoreFile]
+//   - [IDvtVMUStackLogReaderBase.UsesLiteMode]
+//   - [IDvtVMUStackLogReaderBase.VmuTask]
+//   - [IDvtVMUStackLogReaderBase.VmuVMRegionForAddress]
+//   - [IDvtVMUStackLogReaderBase.DebugDescription]
+//   - [IDvtVMUStackLogReaderBase.Description]
 //   - [IDvtVMUStackLogReaderBase.Hash]
 //   - [IDvtVMUStackLogReaderBase.Superclass]
-//   - [IDvtVMUStackLogReaderBase.Description]
-//   - [IDvtVMUStackLogReaderBase.DebugDescription]
 type IDvtVMUStackLogReaderBase interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SymbolicatedBacktraceForNodeNodeDetailsIsLiteZoneOptions(node uint32, details unsafe.Pointer, zone bool, options uint64) objectivec.IObject
-	SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject
-	IdentifierForBinaryImagePath(path objectivec.IObject) objectivec.IObject
-	SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject
-	EnumerateMSLRecordsAndPayloads(payloads unsafe.Pointer) int
-	GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64
-	GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64
-	GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64
-	BinaryImagePathForPCaddress(pcaddress uint64) objectivec.IObject
-	BinaryImageRangeForPCaddress(pcaddress uint64) unsafe.Pointer
-	FunctionNameForPCaddress(pcaddress uint64) objectivec.IObject
-	FunctionRangeContainingPCaddress(pcaddress uint64) unsafe.Pointer
-	SourcePathForPCaddress(pcaddress uint64) objectivec.IObject
-	SourceFileNameForPCaddress(pcaddress uint64) objectivec.IObject
-	SourceLineNumberForPCaddress(pcaddress uint64) uint32
-	VmuVMRegionForAddress(address uint64) objectivec.IObject
-	SourceFileNameAndLineNumberForPCaddressFullPath(pcaddress uint64, path bool) objectivec.IObject
-	ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool
 	_allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path []objectivec.IObject) objectivec.IObject
-	IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block unsafe.Pointer)
-	VmuTask() IDvtVMUTask
-	Task() uint32
-	Is64bit() bool
-	InspectingLiveProcess() bool
-	UsesLiteMode() bool
-	UsesCoreFile() bool
+	BinaryImagePathForPCaddress(pCaddress uint64) objectivec.IObject
+	BinaryImageRangeForPCaddress(pCaddress uint64) VMURange
 	ColdestFrameIsNotThreadId() bool
-	RegionTracker() IDvtVMUVMRegionTracker
-	Symbolicator() unsafe.Pointer
+	EnumerateMSLRecordsAndPayloads(payloads VoidHandler) int32
 	ExcludedFrames() foundation.INSSet
 	SetExcludedFrames(value foundation.INSSet)
-	NodesInUniquingTable() uint64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	FunctionNameForPCaddress(pCaddress uint64) objectivec.IObject
+	FunctionRangeContainingPCaddress(pCaddress uint64) VMURange
+	GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64
+	GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64
+	GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64
+	IdentifierForBinaryImagePath(path objectivec.IObject) objectivec.IObject
+	IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block VoidHandler)
+	InspectingLiveProcess() bool
+	Is64bit() bool
+	RegionTracker() IDvtVMUVMRegionTracker
+	ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool
+	SourceFileNameAndLineNumberForPCaddressFullPath(pCaddress uint64, path bool) objectivec.IObject
+	SourceFileNameForPCaddress(pCaddress uint64) objectivec.IObject
+	SourceLineNumberForPCaddress(pCaddress uint64) uint32
+	SourcePathForPCaddress(pCaddress uint64) objectivec.IObject
+	SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject
+	SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject
+	Symbolicator() CSTypeRef
+	Task() uint32
+	UsesCoreFile() bool
+	UsesLiteMode() bool
+	VmuTask() IDvtVMUTask
+	VmuVMRegionForAddress(address uint64) objectivec.IObject
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -201,78 +195,6 @@ func NewDvtVMUStackLogReaderBase() DvtVMUStackLogReaderBase {
 	return rv
 }
 
-func (d DvtVMUStackLogReaderBase) SymbolicatedBacktraceForNodeNodeDetailsIsLiteZoneOptions(node uint32, details unsafe.Pointer, zone bool, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("symbolicatedBacktraceForNode:nodeDetails:isLiteZone:options:"), node, details, zone, options)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("symbolicatedBacktraceForStackID:options:"), id, options)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) IdentifierForBinaryImagePath(path objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifierForBinaryImagePath:"), path)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), unsafe.Pointer(frames), count, options)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) EnumerateMSLRecordsAndPayloads(payloads unsafe.Pointer) int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("enumerateMSLRecordsAndPayloads:"), payloads)
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, unsafe.Pointer(buffer))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, unsafe.Pointer(buffer))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, unsafe.Pointer(buffer))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) BinaryImagePathForPCaddress(pcaddress uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("binaryImagePathForPCaddress:"), pcaddress)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) BinaryImageRangeForPCaddress(pcaddress uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("binaryImageRangeForPCaddress:"), pcaddress)
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) FunctionNameForPCaddress(pcaddress uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("functionNameForPCaddress:"), pcaddress)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) FunctionRangeContainingPCaddress(pcaddress uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("functionRangeContainingPCaddress:"), pcaddress)
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) SourcePathForPCaddress(pcaddress uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourcePathForPCaddress:"), pcaddress)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) SourceFileNameForPCaddress(pcaddress uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourceFileNameForPCaddress:"), pcaddress)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) SourceLineNumberForPCaddress(pcaddress uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sourceLineNumberForPCaddress:"), pcaddress)
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) VmuVMRegionForAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("vmuVMRegionForAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) SourceFileNameAndLineNumberForPCaddressFullPath(pcaddress uint64, path bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourceFileNameAndLineNumberForPCaddress:fullPath:"), pcaddress, path)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUStackLogReaderBase) ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("shouldIgnoreSymbolWithName:binaryPath:"), name, path)
-	return rv
-}
 func (d DvtVMUStackLogReaderBase) _allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path []objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_allocationTypeNameForStackID:returnedBinaryPath:"), id, objectivec.IObjectSliceToNSArray(path))
 	return objectivec.Object{ID: rv}
@@ -291,45 +213,91 @@ func (d DvtVMUStackLogReaderBase) AllocationTypeNameForStackIDReturnedBinaryPath
 func (d DvtVMUStackLogReaderBase) CanAllocationTypeNameForStackIDReturnedBinaryPath() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_allocationTypeNameForStackID:returnedBinaryPath:"))
 }
-func (d DvtVMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifyNonObjectsUsingStackBacktraces:classInfoMap:classInfoSetterBlock:"), backtraces, map_, block)
+func (d DvtVMUStackLogReaderBase) BinaryImagePathForPCaddress(pCaddress uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("binaryImagePathForPCaddress:"), pCaddress)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) BinaryImageRangeForPCaddress(pCaddress uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("binaryImageRangeForPCaddress:"), pCaddress)
+	return VMURange(rv)
+}
+func (d DvtVMUStackLogReaderBase) EnumerateMSLRecordsAndPayloads(payloads VoidHandler) int32 {
+	_block0, _ := NewVoidBlock(payloads)
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("enumerateMSLRecordsAndPayloads:"), _block0)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) FunctionNameForPCaddress(pCaddress uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("functionNameForPCaddress:"), pCaddress)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) FunctionRangeContainingPCaddress(pCaddress uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("functionRangeContainingPCaddress:"), pCaddress)
+	return VMURange(rv)
+}
+func (d DvtVMUStackLogReaderBase) GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64 {
+	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, buffer)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64 {
+	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, buffer)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64 {
+	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, buffer)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) IdentifierForBinaryImagePath(path objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifierForBinaryImagePath:"), path)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifyNonObjectsUsingStackBacktraces:classInfoMap:classInfoSetterBlock:"), backtraces, map_, _block2)
+}
+func (d DvtVMUStackLogReaderBase) ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("shouldIgnoreSymbolWithName:binaryPath:"), name, path)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) SourceFileNameAndLineNumberForPCaddressFullPath(pCaddress uint64, path bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourceFileNameAndLineNumberForPCaddress:fullPath:"), pCaddress, path)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) SourceFileNameForPCaddress(pCaddress uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourceFileNameForPCaddress:"), pCaddress)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) SourceLineNumberForPCaddress(pCaddress uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sourceLineNumberForPCaddress:"), pCaddress)
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) SourcePathForPCaddress(pCaddress uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sourcePathForPCaddress:"), pCaddress)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), frames, count, options)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("symbolicatedBacktraceForStackID:options:"), id, options)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUStackLogReaderBase) VmuVMRegionForAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("vmuVMRegionForAddress:"), address)
+	return objectivec.Object{ID: rv}
 }
 
-func (d DvtVMUStackLogReaderBase) VmuTask() IDvtVMUTask {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("vmuTask"))
-	return DvtVMUTaskFromID(objc.ID(rv))
-}
-func (d DvtVMUStackLogReaderBase) Task() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("task"))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) Is64bit() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("is64bit"))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) InspectingLiveProcess() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("inspectingLiveProcess"))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) UsesLiteMode() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usesLiteMode"))
-	return rv
-}
-func (d DvtVMUStackLogReaderBase) UsesCoreFile() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usesCoreFile"))
-	return rv
-}
 func (d DvtVMUStackLogReaderBase) ColdestFrameIsNotThreadId() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("coldestFrameIsNotThreadId"))
 	return rv
 }
-func (d DvtVMUStackLogReaderBase) RegionTracker() IDvtVMUVMRegionTracker {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("regionTracker"))
-	return DvtVMUVMRegionTrackerFromID(objc.ID(rv))
+func (d DvtVMUStackLogReaderBase) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (d DvtVMUStackLogReaderBase) Symbolicator() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("symbolicator"))
-	return rv
+func (d DvtVMUStackLogReaderBase) Description() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (d DvtVMUStackLogReaderBase) ExcludedFrames() foundation.INSSet {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("excludedFrames"))
@@ -338,23 +306,73 @@ func (d DvtVMUStackLogReaderBase) ExcludedFrames() foundation.INSSet {
 func (d DvtVMUStackLogReaderBase) SetExcludedFrames(value foundation.INSSet) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExcludedFrames:"), value)
 }
-func (d DvtVMUStackLogReaderBase) NodesInUniquingTable() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("nodesInUniquingTable"))
-	return rv
-}
 func (d DvtVMUStackLogReaderBase) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("hash"))
 	return rv
 }
-func (d DvtVMUStackLogReaderBase) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](d.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (d DvtVMUStackLogReaderBase) InspectingLiveProcess() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("inspectingLiveProcess"))
+	return rv
 }
-func (d DvtVMUStackLogReaderBase) Description() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (d DvtVMUStackLogReaderBase) Is64bit() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("is64bit"))
+	return rv
 }
-func (d DvtVMUStackLogReaderBase) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (d DvtVMUStackLogReaderBase) RegionTracker() IDvtVMUVMRegionTracker {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("regionTracker"))
+	return DvtVMUVMRegionTrackerFromID(objc.ID(rv))
+}
+func (d DvtVMUStackLogReaderBase) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](d.ID, objc.Sel("superclass"))
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) Symbolicator() CSTypeRef {
+	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("symbolicator"))
+	return CSTypeRef(rv)
+}
+func (d DvtVMUStackLogReaderBase) Task() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("task"))
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) UsesCoreFile() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usesCoreFile"))
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) UsesLiteMode() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usesLiteMode"))
+	return rv
+}
+func (d DvtVMUStackLogReaderBase) VmuTask() IDvtVMUTask {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("vmuTask"))
+	return DvtVMUTaskFromID(objc.ID(rv))
+}
+
+// EnumerateMSLRecordsAndPayloadsSync is a synchronous wrapper around [DvtVMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUStackLogReaderBase) EnumerateMSLRecordsAndPayloadsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateMSLRecordsAndPayloads(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlockSync is a synchronous wrapper around [DvtVMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlockSync(ctx context.Context, backtraces objectivec.IObject, map_ objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	d.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces, map_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

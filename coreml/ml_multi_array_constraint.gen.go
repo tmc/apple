@@ -137,7 +137,7 @@ func (m MLMultiArrayConstraint) InitWithCoder(coder foundation.INSCoder) MLMulti
 	return rv
 }
 func (m MLMultiArrayConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The shape of the multi array.

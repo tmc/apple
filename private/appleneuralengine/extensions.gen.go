@@ -27,7 +27,7 @@ func (b *CompletionHandlerBinding) Release() {
 	}
 	b.once.Do(func() {
 		if b.requestID != 0 {
-			objc.SendIfResponds[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
+			objc.Send[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
 			objectivec.Objc_setAssociatedObject(
 				objectivec.Object{ID: b.requestID},
 				unsafe.Pointer(&completionHandlerAssocKey),
@@ -62,7 +62,7 @@ func (a ANERequest) SetCompletionHandlerRetained(handler BoolHandler) *Completio
 		return nil
 	}
 	blockID, blockCleanup := NewBoolBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setCompletionHandler:"), blockID)
+	objc.Send[struct{}](a.ID, objc.Sel("setCompletionHandler:"), blockID)
 	objectivec.Objc_setAssociatedObject(
 		objectivec.Object{ID: a.ID},
 		unsafe.Pointer(&completionHandlerAssocKey),
@@ -111,4 +111,17 @@ func (a ANEVirtualClient) DoEvaluateWithModelLegacyOptionsRequestQosCompletionEv
 		return ok, nil, err
 	}
 	return ok, blockCleanup, nil
+}
+
+// ModelWithMILTextWeightsOptionsPlistIsMILModel calls
+// modelWithMILText:weights:optionsPlist:isMILModel: when available, and falls
+// back to alloc/initWithNetworkText:weights:optionsPlist:isMILModel: when the
+// class factory selector is absent.
+func (_ANEInMemoryModelDescriptorClass ANEInMemoryModelDescriptorClass) ModelWithMILTextWeightsOptionsPlistIsMILModel(mILText objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, isMILModel bool) objectivec.IObject {
+	sel := objc.Sel("modelWithMILText:weights:optionsPlist:isMILModel:")
+	if objc.RespondsToSelector(objc.ID(_ANEInMemoryModelDescriptorClass.class), sel) {
+		rv := objc.Send[objc.ID](objc.ID(_ANEInMemoryModelDescriptorClass.class), sel, mILText, weights, plist, isMILModel)
+		return objectivec.Object{ID: rv}
+	}
+	return NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel(mILText, weights, plist, isMILModel).Autorelease()
 }

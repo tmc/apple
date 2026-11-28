@@ -22,12 +22,12 @@ type GCPressedStateInput interface {
 	// The time of the most recent press state change.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCPressedStateInput/lastPressedStateTimestamp
-	LastPressedStateTimestamp() foundation.TimeInterval
+	LastPressedStateTimestamp() foundation.NSTimeInterval
 
 	// The time in seconds between the last press state change and the current time.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCPressedStateInput/lastPressedStateLatency
-	LastPressedStateLatency() foundation.TimeInterval
+	LastPressedStateLatency() foundation.NSTimeInterval
 
 	// One or more physical actions the user performs to manipulate the input.
 	//
@@ -68,9 +68,9 @@ func (o GCPressedStateInputObject) IsPressed() bool {
 // between changes, subtract a previous value from the current value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCPressedStateInput/lastPressedStateTimestamp
-func (o GCPressedStateInputObject) LastPressedStateTimestamp() foundation.TimeInterval {
+func (o GCPressedStateInputObject) LastPressedStateTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastPressedStateTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time in seconds between the last press state change and the current
@@ -82,9 +82,9 @@ func (o GCPressedStateInputObject) LastPressedStateTimestamp() foundation.TimeIn
 // that accrues on the device or when it transmits the event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCPressedStateInput/lastPressedStateLatency
-func (o GCPressedStateInputObject) LastPressedStateLatency() foundation.TimeInterval {
+func (o GCPressedStateInputObject) LastPressedStateLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastPressedStateLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // One or more physical actions the user performs to manipulate the input.

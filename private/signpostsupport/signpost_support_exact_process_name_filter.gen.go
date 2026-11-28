@@ -45,13 +45,13 @@ func (sc SignpostSupportExactProcessNameFilterClass) Alloc() SignpostSupportExac
 
 // # Methods
 //
+//   - [SignpostSupportExactProcessNameFilter._compoundPredicateType]
+//   - [SignpostSupportExactProcessNameFilter._wantsNotEqual]
 //   - [SignpostSupportExactProcessNameFilter.AddProcessName]
 //   - [SignpostSupportExactProcessNameFilter.AddProcessNameSet]
 //   - [SignpostSupportExactProcessNameFilter.PassesProcessName]
-//   - [SignpostSupportExactProcessNameFilter._compoundPredicateType]
-//   - [SignpostSupportExactProcessNameFilter._wantsNotEqual]
-//   - [SignpostSupportExactProcessNameFilter.ProcessNameSet]
 //   - [SignpostSupportExactProcessNameFilter.PredicateEquivalent]
+//   - [SignpostSupportExactProcessNameFilter.ProcessNameSet]
 type SignpostSupportExactProcessNameFilter struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ ISignpostSupportExactProcessNameFilter = SignpostSupportExactProcessNameFi
 //
 // # Methods
 //
+//   - [ISignpostSupportExactProcessNameFilter._compoundPredicateType]
+//   - [ISignpostSupportExactProcessNameFilter._wantsNotEqual]
 //   - [ISignpostSupportExactProcessNameFilter.AddProcessName]
 //   - [ISignpostSupportExactProcessNameFilter.AddProcessNameSet]
 //   - [ISignpostSupportExactProcessNameFilter.PassesProcessName]
-//   - [ISignpostSupportExactProcessNameFilter._compoundPredicateType]
-//   - [ISignpostSupportExactProcessNameFilter._wantsNotEqual]
-//   - [ISignpostSupportExactProcessNameFilter.ProcessNameSet]
 //   - [ISignpostSupportExactProcessNameFilter.PredicateEquivalent]
+//   - [ISignpostSupportExactProcessNameFilter.ProcessNameSet]
 type ISignpostSupportExactProcessNameFilter interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	_compoundPredicateType() uint64
+	_wantsNotEqual() bool
 	AddProcessName(name objectivec.IObject)
 	AddProcessNameSet(set objectivec.IObject)
 	PassesProcessName(name objectivec.IObject) bool
-	_compoundPredicateType() uint64
-	_wantsNotEqual() bool
-	ProcessNameSet() foundation.INSSet
 	PredicateEquivalent() foundation.NSPredicate
+	ProcessNameSet() foundation.INSSet
 }
 
 // Init initializes the instance.
@@ -153,11 +153,11 @@ func (s SignpostSupportExactProcessNameFilter) WantsNotEqual() (bool, error) {
 	}
 	return s._wantsNotEqual(), nil
 }
-func (s SignpostSupportExactProcessNameFilter) ProcessNameSet() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameSet"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
 func (s SignpostSupportExactProcessNameFilter) PredicateEquivalent() foundation.NSPredicate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("predicateEquivalent"))
 	return foundation.NSPredicateFromID(objc.ID(rv))
+}
+func (s SignpostSupportExactProcessNameFilter) ProcessNameSet() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameSet"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }

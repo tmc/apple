@@ -5,8 +5,10 @@ package ane
 import (
 	"fmt"
 	"math"
+	"sync"
 	"unsafe"
 
+	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/iosurface"
@@ -80,7 +82,7 @@ func createSurfaceForLayout(layout TensorLayout) (coregraphics.IOSurfaceRef, err
 	alloc := layout.AllocSize()
 	// IOSurface treats the surface as a 2D plane; we flatten C*H into Height.
 	surfHeight := layout.Channels * layout.Height
-	keys := [6]unsafe.Pointer{
+	keys := [6]corefoundation.CFStringRef{
 		cfString("IOSurfaceWidth"),
 		cfString("IOSurfaceHeight"),
 		cfString("IOSurfaceBytesPerElement"),
@@ -88,7 +90,7 @@ func createSurfaceForLayout(layout TensorLayout) (coregraphics.IOSurfaceRef, err
 		cfString("IOSurfaceAllocSize"),
 		cfString("IOSurfacePixelFormat"),
 	}
-	values := [6]unsafe.Pointer{
+	values := [6]corefoundation.CFNumberRef{
 		cfInt(layout.Width),
 		cfInt(surfHeight),
 		cfInt(layout.ElemSize),
@@ -108,10 +110,10 @@ func createSurfaceForLayout(layout TensorLayout) (coregraphics.IOSurfaceRef, err
 
 	// Release the dictionary and all keys/values. CFDictionaryCreate with nil
 	// callbacks does not retain, so these are still at +1 from creation.
-	corefoundation.CFRelease(corefoundation.CFTypeRef(dict))
+	cfRelease(uintptr(dict))
 	for i := range keys {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(keys[i])))
-		corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(values[i])))
+		cfRelease(uintptr(keys[i]))
+		cfRelease(uintptr(values[i]))
 	}
 
 	if ref == 0 {
@@ -127,23 +129,52 @@ func pageAlign(n int) int {
 	return (n + pageSize - 1) &^ (pageSize - 1)
 }
 
+var (
+	cfOnce      sync.Once
+	cfReleaseFn func(uintptr)
+	cfRetainFn  func(uintptr) uintptr
+)
+
+func initCF() {
+	cfOnce.Do(func() {
+		lib, err := purego.Dlopen("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
+		if err != nil {
+			return
+		}
+		purego.RegisterLibFunc(&cfReleaseFn, lib, "CFRelease")
+		purego.RegisterLibFunc(&cfRetainFn, lib, "CFRetain")
+	})
+}
+
+func cfRelease(ref uintptr) {
+	if ref == 0 {
+		return
+	}
+	initCF()
+	if cfReleaseFn != nil {
+		cfReleaseFn(ref)
+	}
+}
+
+func cfRetain(ref uintptr) {
+	if ref == 0 {
+		return
+	}
+	initCF()
+	if cfRetainFn != nil {
+		cfRetainFn(ref)
+	}
+}
+
 // cfString creates a CFString from a Go string.
-//
-//go:nosplit
-func cfString(s string) unsafe.Pointer {
-	ref := corefoundation.CFStringCreateWithCString(0, s, 0x08000100) // kCFStringEncodingUTF8
-	p := uintptr(ref)
-	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
+func cfString(s string) corefoundation.CFStringRef {
+	return corefoundation.CFStringCreateWithCString(0, s, 0x08000100) // kCFStringEncodingUTF8
 }
 
 // cfInt creates a CFNumber from an int.
-//
-//go:nosplit
-func cfInt(v int) unsafe.Pointer {
+func cfInt(v int) corefoundation.CFNumberRef {
 	val := int64(v)
-	ref := corefoundation.CFNumberCreate(0, corefoundation.KCFNumberSInt64Type, unsafe.Pointer(&val))
-	p := uintptr(ref)
-	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
+	return corefoundation.CFNumberCreate(0, corefoundation.KCFNumberSInt64Type, unsafe.Pointer(&val))
 }
 
 // writeSurface copies data from src into the IOSurface.

@@ -176,9 +176,9 @@ type INLTagger interface {
 	// Finds an array of linguistic tags and token ranges for a given string range and linguistic unit.
 	TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, tokenRanges *foundation.NSArray) []string
 	// Returns the range of the linguistic unit containing the specified character index.
-	TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.Range
+	TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.NSRange
 	// Finds the entire range of all tokens of the specified linguistic unit contained completely or partially within the specified range.
-	TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.Range
+	TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.NSRange
 }
 
 // Init initializes the instance.
@@ -491,9 +491,9 @@ func (t NLTagger) TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRa
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/tokenRangeAtIndex:unit:
 //
 // [NLTokenUnit]: https://developer.apple.com/documentation/NaturalLanguage/NLTokenUnit
-func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.Range {
+func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeAtIndex:unit:"), characterIndex, unit)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Finds the entire range of all tokens of the specified linguistic unit
@@ -514,9 +514,9 @@ func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) f
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/tokenRangeForRange:unit:
 //
 // [NLTokenUnit]: https://developer.apple.com/documentation/NaturalLanguage/NLTokenUnit
-func (t NLTagger) TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.Range {
+func (t NLTagger) TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeForRange:unit:"), range_, unit)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Retrieves the tag schemes available for a particular unit (like word or

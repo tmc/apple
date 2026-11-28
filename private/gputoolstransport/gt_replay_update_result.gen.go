@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +45,12 @@ func (gc GTReplayUpdateResultClass) Alloc() GTReplayUpdateResult {
 
 // # Methods
 //
-//   - [GTReplayUpdateResult.DispatchUID]
-//   - [GTReplayUpdateResult.SetDispatchUID]
+//   - [GTReplayUpdateResult.Error]
+//   - [GTReplayUpdateResult.SetError]
 //   - [GTReplayUpdateResult.StreamRef]
 //   - [GTReplayUpdateResult.SetStreamRef]
 //   - [GTReplayUpdateResult.UpdatePipelines]
 //   - [GTReplayUpdateResult.SetUpdatePipelines]
-//   - [GTReplayUpdateResult.Error]
-//   - [GTReplayUpdateResult.SetError]
 type GTReplayUpdateResult struct {
 	GTReplayRequest
 }
@@ -70,27 +67,23 @@ var _ IGTReplayUpdateResult = GTReplayUpdateResult{}
 //
 // # Methods
 //
-//   - [IGTReplayUpdateResult.DispatchUID]
-//   - [IGTReplayUpdateResult.SetDispatchUID]
+//   - [IGTReplayUpdateResult.Error]
+//   - [IGTReplayUpdateResult.SetError]
 //   - [IGTReplayUpdateResult.StreamRef]
 //   - [IGTReplayUpdateResult.SetStreamRef]
 //   - [IGTReplayUpdateResult.UpdatePipelines]
 //   - [IGTReplayUpdateResult.SetUpdatePipelines]
-//   - [IGTReplayUpdateResult.Error]
-//   - [IGTReplayUpdateResult.SetError]
 type IGTReplayUpdateResult interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
+	Error() foundation.NSError
+	SetError(value foundation.NSError)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
 	UpdatePipelines() foundation.INSDictionary
 	SetUpdatePipelines(value foundation.INSDictionary)
-	Error() foundation.NSError
-	SetError(value foundation.NSError)
 }
 
 // Init initializes the instance.
@@ -124,12 +117,12 @@ func NewGTReplayUpdateResultWithCoder(coder objectivec.IObject) GTReplayUpdateRe
 	return GTReplayUpdateResultFromID(rv)
 }
 
-func (g GTReplayUpdateResult) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayUpdateResult) Error() foundation.NSError {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("error"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
-func (g GTReplayUpdateResult) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayUpdateResult) SetError(value foundation.NSError) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
 }
 func (g GTReplayUpdateResult) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
@@ -144,11 +137,4 @@ func (g GTReplayUpdateResult) UpdatePipelines() foundation.INSDictionary {
 }
 func (g GTReplayUpdateResult) SetUpdatePipelines(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUpdatePipelines:"), value)
-}
-func (g GTReplayUpdateResult) Error() foundation.NSError {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
-}
-func (g GTReplayUpdateResult) SetError(value foundation.NSError) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
 }

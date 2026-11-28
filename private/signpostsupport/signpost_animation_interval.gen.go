@@ -45,73 +45,73 @@ func (sc SignpostAnimationIntervalClass) Alloc() SignpostAnimationInterval {
 
 // # Methods
 //
-//   - [SignpostAnimationInterval.ContributingPidsForProcessName]
-//   - [SignpostAnimationInterval._statsStringForTimeIntervalsLabel]
-//   - [SignpostAnimationInterval.DurationToFirstEndSeconds]
 //   - [SignpostAnimationInterval._animationStatsDescription]
-//   - [SignpostAnimationInterval.OverrunIntervals]
-//   - [SignpostAnimationInterval.DurationToFirstBeginMachContinuousTime]
-//   - [SignpostAnimationInterval._durationInSecondsFromDurationInMCTTimebaseRatio]
-//   - [SignpostAnimationInterval.OverrunIntervalsOfTypeClassContributingPID]
-//   - [SignpostAnimationInterval.DurationToFirstEndMachContinuousTime]
-//   - [SignpostAnimationInterval.FrameStatisticsForDisplayID]
-//   - [SignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments]
-//   - [SignpostAnimationInterval._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments]
-//   - [SignpostAnimationInterval.DurationToFirstBeginSeconds]
 //   - [SignpostAnimationInterval._detailedFrameDescription]
-//   - [SignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments]
+//   - [SignpostAnimationInterval._durationInSecondsFromDurationInMCTTimebaseRatio]
 //   - [SignpostAnimationInterval._frameDescription]
 //   - [SignpostAnimationInterval._poorPerfFrameDescription]
-//   - [SignpostAnimationInterval.InitWithFirstAnimatonIntervalSecondAnimationInterval]
-//   - [SignpostAnimationInterval.InitWithFrameLifetimes]
-//   - [SignpostAnimationInterval.InitWithBeginEventEndEventAccumulatedState]
+//   - [SignpostAnimationInterval._statsStringForTimeIntervalsLabel]
+//   - [SignpostAnimationInterval._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments]
+//   - [SignpostAnimationInterval.AllClientDrawables]
+//   - [SignpostAnimationInterval.AllCommits]
+//   - [SignpostAnimationInterval.AllContributedFrameLatencies]
+//   - [SignpostAnimationInterval.AllContributedFrameLifetimes]
+//   - [SignpostAnimationInterval.AllDisplayIDs]
+//   - [SignpostAnimationInterval.AllFrameLatencies]
+//   - [SignpostAnimationInterval.AllFrameLifetimes]
+//   - [SignpostAnimationInterval.AllHIDLatencies]
+//   - [SignpostAnimationInterval.AllRenderServerRenders]
+//   - [SignpostAnimationInterval.AllSystemwideClientDrawables]
+//   - [SignpostAnimationInterval.AllSystemwideCommits]
+//   - [SignpostAnimationInterval.AllTransactionLifetimes]
+//   - [SignpostAnimationInterval.AnimationType]
 //   - [SignpostAnimationInterval.CompositeIntervals]
 //   - [SignpostAnimationInterval.SetCompositeIntervals]
-//   - [SignpostAnimationInterval.FirstFrameLifetimes]
-//   - [SignpostAnimationInterval.FirstFrameGraceTimeMs]
-//   - [SignpostAnimationInterval.AnimationType]
-//   - [SignpostAnimationInterval.AllCommits]
-//   - [SignpostAnimationInterval.LongCommits]
-//   - [SignpostAnimationInterval.AllSystemwideCommits]
-//   - [SignpostAnimationInterval.LongSystemwideCommits]
-//   - [SignpostAnimationInterval.AllClientDrawables]
-//   - [SignpostAnimationInterval.LongClientDrawables]
-//   - [SignpostAnimationInterval.AllSystemwideClientDrawables]
-//   - [SignpostAnimationInterval.LongSystemwideClientDrawables]
-//   - [SignpostAnimationInterval.FrameRate]
-//   - [SignpostAnimationInterval.FrameCount]
-//   - [SignpostAnimationInterval.AllTransactionLifetimes]
-//   - [SignpostAnimationInterval.LongTransactionLifetimes]
-//   - [SignpostAnimationInterval.AllFrameLatencies]
-//   - [SignpostAnimationInterval.AllContributedFrameLatencies]
-//   - [SignpostAnimationInterval.LongFrameLatencies]
-//   - [SignpostAnimationInterval.ContributedLongFrameLatencies]
-//   - [SignpostAnimationInterval.AllFrameLifetimes]
-//   - [SignpostAnimationInterval.AllContributedFrameLifetimes]
-//   - [SignpostAnimationInterval.LongFrameLifetimes]
-//   - [SignpostAnimationInterval.LongContributedFrameLifetimes]
-//   - [SignpostAnimationInterval.AllHIDLatencies]
-//   - [SignpostAnimationInterval.LongHIDLatencies]
-//   - [SignpostAnimationInterval.AllRenderServerRenders]
-//   - [SignpostAnimationInterval.LongRenderServerRenders]
-//   - [SignpostAnimationInterval.AllDisplayIDs]
-//   - [SignpostAnimationInterval.Glitches]
-//   - [SignpostAnimationInterval.ContributedGlitches]
-//   - [SignpostAnimationInterval.GlitchTimeRatio]
-//   - [SignpostAnimationInterval.GlitchTimeRatioMsPerS]
-//   - [SignpostAnimationInterval.GlitchTimeRatioAdjusted]
-//   - [SignpostAnimationInterval.GlitchTimeRatioAdjustedMsPerS]
-//   - [SignpostAnimationInterval.FirstFrameGlitches]
 //   - [SignpostAnimationInterval.ContributedFirstFrameGlitches]
+//   - [SignpostAnimationInterval.ContributedGlitches]
+//   - [SignpostAnimationInterval.ContributedLongFrameLatencies]
+//   - [SignpostAnimationInterval.ContributedNonFirstFrameGlitches]
+//   - [SignpostAnimationInterval.ContributingPidsForProcessName]
+//   - [SignpostAnimationInterval.DurationToFirstBeginMachContinuousTime]
+//   - [SignpostAnimationInterval.DurationToFirstBeginSeconds]
+//   - [SignpostAnimationInterval.DurationToFirstEndMachContinuousTime]
+//   - [SignpostAnimationInterval.DurationToFirstEndSeconds]
 //   - [SignpostAnimationInterval.FirstFrameGlitchTimeRatio]
 //   - [SignpostAnimationInterval.FirstFrameGlitchTimeRatioMsPerS]
-//   - [SignpostAnimationInterval.NonFirstFrameGlitches]
-//   - [SignpostAnimationInterval.ContributedNonFirstFrameGlitches]
+//   - [SignpostAnimationInterval.FirstFrameGlitches]
+//   - [SignpostAnimationInterval.FirstFrameGraceTimeMs]
+//   - [SignpostAnimationInterval.FirstFrameLifetimes]
+//   - [SignpostAnimationInterval.FrameCount]
+//   - [SignpostAnimationInterval.FrameRate]
+//   - [SignpostAnimationInterval.FrameStatisticsForDisplayID]
+//   - [SignpostAnimationInterval.GlitchTimeRatio]
+//   - [SignpostAnimationInterval.GlitchTimeRatioAdjusted]
+//   - [SignpostAnimationInterval.GlitchTimeRatioAdjustedMsPerS]
+//   - [SignpostAnimationInterval.GlitchTimeRatioMsPerS]
+//   - [SignpostAnimationInterval.Glitches]
+//   - [SignpostAnimationInterval.LongClientDrawables]
+//   - [SignpostAnimationInterval.LongCommits]
+//   - [SignpostAnimationInterval.LongContributedFrameLifetimes]
+//   - [SignpostAnimationInterval.LongFrameLatencies]
+//   - [SignpostAnimationInterval.LongFrameLifetimes]
+//   - [SignpostAnimationInterval.LongHIDLatencies]
+//   - [SignpostAnimationInterval.LongRenderServerRenders]
+//   - [SignpostAnimationInterval.LongSystemwideClientDrawables]
+//   - [SignpostAnimationInterval.LongSystemwideCommits]
+//   - [SignpostAnimationInterval.LongTransactionLifetimes]
+//   - [SignpostAnimationInterval.NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS]
 //   - [SignpostAnimationInterval.NonFirstFrameGlitchTimeRatio]
-//   - [SignpostAnimationInterval.NonFirstFrameGlitchTimeRatioMsPerS]
 //   - [SignpostAnimationInterval.NonFirstFrameGlitchTimeRatioAdjusted]
 //   - [SignpostAnimationInterval.NonFirstFrameGlitchTimeRatioAdjustedMsPerS]
-//   - [SignpostAnimationInterval.NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS]
+//   - [SignpostAnimationInterval.NonFirstFrameGlitchTimeRatioMsPerS]
+//   - [SignpostAnimationInterval.NonFirstFrameGlitches]
+//   - [SignpostAnimationInterval.OverrunIntervals]
+//   - [SignpostAnimationInterval.OverrunIntervalsOfTypeClassContributingPID]
+//   - [SignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments]
+//   - [SignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments]
+//   - [SignpostAnimationInterval.InitWithBeginEventEndEventAccumulatedState]
+//   - [SignpostAnimationInterval.InitWithFirstAnimatonIntervalSecondAnimationInterval]
+//   - [SignpostAnimationInterval.InitWithFrameLifetimes]
 type SignpostAnimationInterval struct {
 	SignpostInterval
 }
@@ -128,145 +128,145 @@ var _ ISignpostAnimationInterval = SignpostAnimationInterval{}
 //
 // # Methods
 //
-//   - [ISignpostAnimationInterval.ContributingPidsForProcessName]
-//   - [ISignpostAnimationInterval._statsStringForTimeIntervalsLabel]
-//   - [ISignpostAnimationInterval.DurationToFirstEndSeconds]
 //   - [ISignpostAnimationInterval._animationStatsDescription]
-//   - [ISignpostAnimationInterval.OverrunIntervals]
-//   - [ISignpostAnimationInterval.DurationToFirstBeginMachContinuousTime]
-//   - [ISignpostAnimationInterval._durationInSecondsFromDurationInMCTTimebaseRatio]
-//   - [ISignpostAnimationInterval.OverrunIntervalsOfTypeClassContributingPID]
-//   - [ISignpostAnimationInterval.DurationToFirstEndMachContinuousTime]
-//   - [ISignpostAnimationInterval.FrameStatisticsForDisplayID]
-//   - [ISignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments]
-//   - [ISignpostAnimationInterval._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments]
-//   - [ISignpostAnimationInterval.DurationToFirstBeginSeconds]
 //   - [ISignpostAnimationInterval._detailedFrameDescription]
-//   - [ISignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments]
+//   - [ISignpostAnimationInterval._durationInSecondsFromDurationInMCTTimebaseRatio]
 //   - [ISignpostAnimationInterval._frameDescription]
 //   - [ISignpostAnimationInterval._poorPerfFrameDescription]
-//   - [ISignpostAnimationInterval.InitWithFirstAnimatonIntervalSecondAnimationInterval]
-//   - [ISignpostAnimationInterval.InitWithFrameLifetimes]
-//   - [ISignpostAnimationInterval.InitWithBeginEventEndEventAccumulatedState]
+//   - [ISignpostAnimationInterval._statsStringForTimeIntervalsLabel]
+//   - [ISignpostAnimationInterval._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments]
+//   - [ISignpostAnimationInterval.AllClientDrawables]
+//   - [ISignpostAnimationInterval.AllCommits]
+//   - [ISignpostAnimationInterval.AllContributedFrameLatencies]
+//   - [ISignpostAnimationInterval.AllContributedFrameLifetimes]
+//   - [ISignpostAnimationInterval.AllDisplayIDs]
+//   - [ISignpostAnimationInterval.AllFrameLatencies]
+//   - [ISignpostAnimationInterval.AllFrameLifetimes]
+//   - [ISignpostAnimationInterval.AllHIDLatencies]
+//   - [ISignpostAnimationInterval.AllRenderServerRenders]
+//   - [ISignpostAnimationInterval.AllSystemwideClientDrawables]
+//   - [ISignpostAnimationInterval.AllSystemwideCommits]
+//   - [ISignpostAnimationInterval.AllTransactionLifetimes]
+//   - [ISignpostAnimationInterval.AnimationType]
 //   - [ISignpostAnimationInterval.CompositeIntervals]
 //   - [ISignpostAnimationInterval.SetCompositeIntervals]
-//   - [ISignpostAnimationInterval.FirstFrameLifetimes]
-//   - [ISignpostAnimationInterval.FirstFrameGraceTimeMs]
-//   - [ISignpostAnimationInterval.AnimationType]
-//   - [ISignpostAnimationInterval.AllCommits]
-//   - [ISignpostAnimationInterval.LongCommits]
-//   - [ISignpostAnimationInterval.AllSystemwideCommits]
-//   - [ISignpostAnimationInterval.LongSystemwideCommits]
-//   - [ISignpostAnimationInterval.AllClientDrawables]
-//   - [ISignpostAnimationInterval.LongClientDrawables]
-//   - [ISignpostAnimationInterval.AllSystemwideClientDrawables]
-//   - [ISignpostAnimationInterval.LongSystemwideClientDrawables]
-//   - [ISignpostAnimationInterval.FrameRate]
-//   - [ISignpostAnimationInterval.FrameCount]
-//   - [ISignpostAnimationInterval.AllTransactionLifetimes]
-//   - [ISignpostAnimationInterval.LongTransactionLifetimes]
-//   - [ISignpostAnimationInterval.AllFrameLatencies]
-//   - [ISignpostAnimationInterval.AllContributedFrameLatencies]
-//   - [ISignpostAnimationInterval.LongFrameLatencies]
-//   - [ISignpostAnimationInterval.ContributedLongFrameLatencies]
-//   - [ISignpostAnimationInterval.AllFrameLifetimes]
-//   - [ISignpostAnimationInterval.AllContributedFrameLifetimes]
-//   - [ISignpostAnimationInterval.LongFrameLifetimes]
-//   - [ISignpostAnimationInterval.LongContributedFrameLifetimes]
-//   - [ISignpostAnimationInterval.AllHIDLatencies]
-//   - [ISignpostAnimationInterval.LongHIDLatencies]
-//   - [ISignpostAnimationInterval.AllRenderServerRenders]
-//   - [ISignpostAnimationInterval.LongRenderServerRenders]
-//   - [ISignpostAnimationInterval.AllDisplayIDs]
-//   - [ISignpostAnimationInterval.Glitches]
-//   - [ISignpostAnimationInterval.ContributedGlitches]
-//   - [ISignpostAnimationInterval.GlitchTimeRatio]
-//   - [ISignpostAnimationInterval.GlitchTimeRatioMsPerS]
-//   - [ISignpostAnimationInterval.GlitchTimeRatioAdjusted]
-//   - [ISignpostAnimationInterval.GlitchTimeRatioAdjustedMsPerS]
-//   - [ISignpostAnimationInterval.FirstFrameGlitches]
 //   - [ISignpostAnimationInterval.ContributedFirstFrameGlitches]
+//   - [ISignpostAnimationInterval.ContributedGlitches]
+//   - [ISignpostAnimationInterval.ContributedLongFrameLatencies]
+//   - [ISignpostAnimationInterval.ContributedNonFirstFrameGlitches]
+//   - [ISignpostAnimationInterval.ContributingPidsForProcessName]
+//   - [ISignpostAnimationInterval.DurationToFirstBeginMachContinuousTime]
+//   - [ISignpostAnimationInterval.DurationToFirstBeginSeconds]
+//   - [ISignpostAnimationInterval.DurationToFirstEndMachContinuousTime]
+//   - [ISignpostAnimationInterval.DurationToFirstEndSeconds]
 //   - [ISignpostAnimationInterval.FirstFrameGlitchTimeRatio]
 //   - [ISignpostAnimationInterval.FirstFrameGlitchTimeRatioMsPerS]
-//   - [ISignpostAnimationInterval.NonFirstFrameGlitches]
-//   - [ISignpostAnimationInterval.ContributedNonFirstFrameGlitches]
+//   - [ISignpostAnimationInterval.FirstFrameGlitches]
+//   - [ISignpostAnimationInterval.FirstFrameGraceTimeMs]
+//   - [ISignpostAnimationInterval.FirstFrameLifetimes]
+//   - [ISignpostAnimationInterval.FrameCount]
+//   - [ISignpostAnimationInterval.FrameRate]
+//   - [ISignpostAnimationInterval.FrameStatisticsForDisplayID]
+//   - [ISignpostAnimationInterval.GlitchTimeRatio]
+//   - [ISignpostAnimationInterval.GlitchTimeRatioAdjusted]
+//   - [ISignpostAnimationInterval.GlitchTimeRatioAdjustedMsPerS]
+//   - [ISignpostAnimationInterval.GlitchTimeRatioMsPerS]
+//   - [ISignpostAnimationInterval.Glitches]
+//   - [ISignpostAnimationInterval.LongClientDrawables]
+//   - [ISignpostAnimationInterval.LongCommits]
+//   - [ISignpostAnimationInterval.LongContributedFrameLifetimes]
+//   - [ISignpostAnimationInterval.LongFrameLatencies]
+//   - [ISignpostAnimationInterval.LongFrameLifetimes]
+//   - [ISignpostAnimationInterval.LongHIDLatencies]
+//   - [ISignpostAnimationInterval.LongRenderServerRenders]
+//   - [ISignpostAnimationInterval.LongSystemwideClientDrawables]
+//   - [ISignpostAnimationInterval.LongSystemwideCommits]
+//   - [ISignpostAnimationInterval.LongTransactionLifetimes]
+//   - [ISignpostAnimationInterval.NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS]
 //   - [ISignpostAnimationInterval.NonFirstFrameGlitchTimeRatio]
-//   - [ISignpostAnimationInterval.NonFirstFrameGlitchTimeRatioMsPerS]
 //   - [ISignpostAnimationInterval.NonFirstFrameGlitchTimeRatioAdjusted]
 //   - [ISignpostAnimationInterval.NonFirstFrameGlitchTimeRatioAdjustedMsPerS]
-//   - [ISignpostAnimationInterval.NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS]
+//   - [ISignpostAnimationInterval.NonFirstFrameGlitchTimeRatioMsPerS]
+//   - [ISignpostAnimationInterval.NonFirstFrameGlitches]
+//   - [ISignpostAnimationInterval.OverrunIntervals]
+//   - [ISignpostAnimationInterval.OverrunIntervalsOfTypeClassContributingPID]
+//   - [ISignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments]
+//   - [ISignpostAnimationInterval.TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments]
+//   - [ISignpostAnimationInterval.InitWithBeginEventEndEventAccumulatedState]
+//   - [ISignpostAnimationInterval.InitWithFirstAnimatonIntervalSecondAnimationInterval]
+//   - [ISignpostAnimationInterval.InitWithFrameLifetimes]
 type ISignpostAnimationInterval interface {
 	ISignpostInterval
 
 	// Topic: Methods
 
-	ContributingPidsForProcessName(name objectivec.IObject) objectivec.IObject
-	_statsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) objectivec.IObject
-	DurationToFirstEndSeconds(seconds objectivec.IObject) float64
 	_animationStatsDescription() objectivec.IObject
-	OverrunIntervals(intervals objectivec.IObject) objectivec.IObject
-	DurationToFirstBeginMachContinuousTime(time objectivec.IObject) uint64
-	_durationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) float32
-	OverrunIntervalsOfTypeClassContributingPID(type_ uint64, _class uint64, pid objectivec.IObject) objectivec.IObject
-	DurationToFirstEndMachContinuousTime(time objectivec.IObject) uint64
-	FrameStatisticsForDisplayID(id objectivec.IObject) objectivec.IObject
-	TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments(type_ uint64, _class uint64, pid objectivec.IObject, adjustments uint64) float64
-	_timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) float64
-	DurationToFirstBeginSeconds(seconds objectivec.IObject) float64
 	_detailedFrameDescription() objectivec.IObject
-	TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments(intervals objectivec.IObject, adjustments uint64) float64
+	_durationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) float32
 	_frameDescription() objectivec.IObject
 	_poorPerfFrameDescription() objectivec.IObject
-	InitWithFirstAnimatonIntervalSecondAnimationInterval(interval objectivec.IObject, interval2 objectivec.IObject) SignpostAnimationInterval
-	InitWithFrameLifetimes(lifetimes objectivec.IObject) SignpostAnimationInterval
-	InitWithBeginEventEndEventAccumulatedState(event objectivec.IObject, event2 objectivec.IObject, state objectivec.IObject) SignpostAnimationInterval
+	_statsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) objectivec.IObject
+	_timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) float64
+	AllClientDrawables() foundation.INSArray
+	AllCommits() foundation.INSArray
+	AllContributedFrameLatencies() foundation.INSArray
+	AllContributedFrameLifetimes() foundation.INSArray
+	AllDisplayIDs() foundation.NSIndexSet
+	AllFrameLatencies() foundation.INSArray
+	AllFrameLifetimes() foundation.INSArray
+	AllHIDLatencies() foundation.INSArray
+	AllRenderServerRenders() foundation.INSArray
+	AllSystemwideClientDrawables() foundation.INSArray
+	AllSystemwideCommits() foundation.INSArray
+	AllTransactionLifetimes() foundation.INSArray
+	AnimationType() uint64
 	CompositeIntervals() foundation.INSArray
 	SetCompositeIntervals(value foundation.INSArray)
-	FirstFrameLifetimes() foundation.INSArray
-	FirstFrameGraceTimeMs() uint64
-	AnimationType() uint64
-	AllCommits() foundation.INSArray
-	LongCommits() foundation.INSArray
-	AllSystemwideCommits() foundation.INSArray
-	LongSystemwideCommits() foundation.INSArray
-	AllClientDrawables() foundation.INSArray
-	LongClientDrawables() foundation.INSArray
-	AllSystemwideClientDrawables() foundation.INSArray
-	LongSystemwideClientDrawables() foundation.INSArray
-	FrameRate() float32
-	FrameCount() uint64
-	AllTransactionLifetimes() foundation.INSArray
-	LongTransactionLifetimes() foundation.INSArray
-	AllFrameLatencies() foundation.INSArray
-	AllContributedFrameLatencies() foundation.INSArray
-	LongFrameLatencies() foundation.INSArray
-	ContributedLongFrameLatencies() foundation.INSArray
-	AllFrameLifetimes() foundation.INSArray
-	AllContributedFrameLifetimes() foundation.INSArray
-	LongFrameLifetimes() foundation.INSArray
-	LongContributedFrameLifetimes() foundation.INSArray
-	AllHIDLatencies() foundation.INSArray
-	LongHIDLatencies() foundation.INSArray
-	AllRenderServerRenders() foundation.INSArray
-	LongRenderServerRenders() foundation.INSArray
-	AllDisplayIDs() foundation.NSIndexSet
-	Glitches() foundation.INSArray
-	ContributedGlitches() foundation.INSArray
-	GlitchTimeRatio() float64
-	GlitchTimeRatioMsPerS() float64
-	GlitchTimeRatioAdjusted() float64
-	GlitchTimeRatioAdjustedMsPerS() float64
-	FirstFrameGlitches() foundation.INSArray
 	ContributedFirstFrameGlitches() foundation.INSArray
+	ContributedGlitches() foundation.INSArray
+	ContributedLongFrameLatencies() foundation.INSArray
+	ContributedNonFirstFrameGlitches() foundation.INSArray
+	ContributingPidsForProcessName(name objectivec.IObject) objectivec.IObject
+	DurationToFirstBeginMachContinuousTime(time objectivec.IObject) uint64
+	DurationToFirstBeginSeconds(seconds objectivec.IObject) float64
+	DurationToFirstEndMachContinuousTime(time objectivec.IObject) uint64
+	DurationToFirstEndSeconds(seconds objectivec.IObject) float64
 	FirstFrameGlitchTimeRatio() float64
 	FirstFrameGlitchTimeRatioMsPerS() float64
-	NonFirstFrameGlitches() foundation.INSArray
-	ContributedNonFirstFrameGlitches() foundation.INSArray
+	FirstFrameGlitches() foundation.INSArray
+	FirstFrameGraceTimeMs() uint64
+	FirstFrameLifetimes() foundation.INSArray
+	FrameCount() uint64
+	FrameRate() float32
+	FrameStatisticsForDisplayID(id objectivec.IObject) objectivec.IObject
+	GlitchTimeRatio() float64
+	GlitchTimeRatioAdjusted() float64
+	GlitchTimeRatioAdjustedMsPerS() float64
+	GlitchTimeRatioMsPerS() float64
+	Glitches() foundation.INSArray
+	LongClientDrawables() foundation.INSArray
+	LongCommits() foundation.INSArray
+	LongContributedFrameLifetimes() foundation.INSArray
+	LongFrameLatencies() foundation.INSArray
+	LongFrameLifetimes() foundation.INSArray
+	LongHIDLatencies() foundation.INSArray
+	LongRenderServerRenders() foundation.INSArray
+	LongSystemwideClientDrawables() foundation.INSArray
+	LongSystemwideCommits() foundation.INSArray
+	LongTransactionLifetimes() foundation.INSArray
+	NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS() float64
 	NonFirstFrameGlitchTimeRatio() float64
-	NonFirstFrameGlitchTimeRatioMsPerS() float64
 	NonFirstFrameGlitchTimeRatioAdjusted() float64
 	NonFirstFrameGlitchTimeRatioAdjustedMsPerS() float64
-	NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS() float64
+	NonFirstFrameGlitchTimeRatioMsPerS() float64
+	NonFirstFrameGlitches() foundation.INSArray
+	OverrunIntervals(intervals objectivec.IObject) objectivec.IObject
+	OverrunIntervalsOfTypeClassContributingPID(type_ uint64, class uint64, pid objectivec.IObject) objectivec.IObject
+	TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments(intervals objectivec.IObject, adjustments uint64) float64
+	TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments(type_ uint64, class uint64, pid objectivec.IObject, adjustments uint64) float64
+	InitWithBeginEventEndEventAccumulatedState(event objectivec.IObject, event2 objectivec.IObject, state objectivec.IObject) SignpostAnimationInterval
+	InitWithFirstAnimatonIntervalSecondAnimationInterval(interval objectivec.IObject, interval2 objectivec.IObject) SignpostAnimationInterval
+	InitWithFrameLifetimes(lifetimes objectivec.IObject) SignpostAnimationInterval
 }
 
 // Init initializes the instance.
@@ -330,32 +330,6 @@ func NewSignpostAnimationIntervalWithSubsystemCategoryTimebaseRatio(subsystem ob
 	return SignpostAnimationIntervalFromID(rv)
 }
 
-func (s SignpostAnimationInterval) ContributingPidsForProcessName(name objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPidsForProcessName:"), name)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAnimationInterval) _statsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_statsStringForTimeIntervals:label:"), intervals, label)
-	return objectivec.Object{ID: rv}
-}
-
-// StatsStringForTimeIntervalsLabel is an exported wrapper for the private method _statsStringForTimeIntervalsLabel.
-func (s SignpostAnimationInterval) StatsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_statsStringForTimeIntervals:label:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_statsStringForTimeIntervals:label:"}
-		return nil, err
-	}
-	return s._statsStringForTimeIntervalsLabel(intervals, label), nil
-}
-
-// CanStatsStringForTimeIntervalsLabel reports whether the receiver responds to the private selector _statsStringForTimeIntervals:label:.
-func (s SignpostAnimationInterval) CanStatsStringForTimeIntervalsLabel() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_statsStringForTimeIntervals:label:"))
-}
-func (s SignpostAnimationInterval) DurationToFirstEndSeconds(seconds objectivec.IObject) float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationToFirstEndSeconds:"), seconds)
-	return rv
-}
 func (s SignpostAnimationInterval) _animationStatsDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_animationStatsDescription"))
 	return objectivec.Object{ID: rv}
@@ -373,70 +347,6 @@ func (s SignpostAnimationInterval) AnimationStatsDescription() (objectivec.IObje
 // CanAnimationStatsDescription reports whether the receiver responds to the private selector _animationStatsDescription.
 func (s SignpostAnimationInterval) CanAnimationStatsDescription() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_animationStatsDescription"))
-}
-func (s SignpostAnimationInterval) OverrunIntervals(intervals objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervals:"), intervals)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAnimationInterval) DurationToFirstBeginMachContinuousTime(time objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationToFirstBeginMachContinuousTime:"), time)
-	return rv
-}
-func (s SignpostAnimationInterval) _durationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:"), mct, ratio)
-	return rv
-}
-
-// DurationInSecondsFromDurationInMCTTimebaseRatio is an exported wrapper for the private method _durationInSecondsFromDurationInMCTTimebaseRatio.
-func (s SignpostAnimationInterval) DurationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) (float32, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_durationInSecondsFromDurationInMCT:timebaseRatio:"}
-		return 0.0, err
-	}
-	return s._durationInSecondsFromDurationInMCTTimebaseRatio(mct, ratio), nil
-}
-
-// CanDurationInSecondsFromDurationInMCTTimebaseRatio reports whether the receiver responds to the private selector _durationInSecondsFromDurationInMCT:timebaseRatio:.
-func (s SignpostAnimationInterval) CanDurationInSecondsFromDurationInMCTTimebaseRatio() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:"))
-}
-func (s SignpostAnimationInterval) OverrunIntervalsOfTypeClassContributingPID(type_ uint64, _class uint64, pid objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervalsOfType:class:contributingPID:"), type_, _class, pid)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAnimationInterval) DurationToFirstEndMachContinuousTime(time objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationToFirstEndMachContinuousTime:"), time)
-	return rv
-}
-func (s SignpostAnimationInterval) FrameStatisticsForDisplayID(id objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameStatisticsForDisplayID:"), id)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAnimationInterval) TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments(type_ uint64, _class uint64, pid objectivec.IObject, adjustments uint64) float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timeRatioMSPerSForOverrunIntervalsOfType:class:contributingPID:applyPerceptionAdjustments:"), type_, _class, pid, adjustments)
-	return rv
-}
-func (s SignpostAnimationInterval) _timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"), array, adjustments)
-	return rv
-}
-
-// TimeRatioForTimeIntervalArrayApplyPerceptionAdjustments is an exported wrapper for the private method _timeRatioForTimeIntervalArrayApplyPerceptionAdjustments.
-func (s SignpostAnimationInterval) TimeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) (float64, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"}
-		return 0.0, err
-	}
-	return s._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array, adjustments), nil
-}
-
-// CanTimeRatioForTimeIntervalArrayApplyPerceptionAdjustments reports whether the receiver responds to the private selector _timeRatioForTimeIntervalArray:applyPerceptionAdjustments:.
-func (s SignpostAnimationInterval) CanTimeRatioForTimeIntervalArrayApplyPerceptionAdjustments() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"))
-}
-func (s SignpostAnimationInterval) DurationToFirstBeginSeconds(seconds objectivec.IObject) float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationToFirstBeginSeconds:"), seconds)
-	return rv
 }
 func (s SignpostAnimationInterval) _detailedFrameDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_detailedFrameDescription"))
@@ -456,9 +366,23 @@ func (s SignpostAnimationInterval) DetailedFrameDescription() (objectivec.IObjec
 func (s SignpostAnimationInterval) CanDetailedFrameDescription() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_detailedFrameDescription"))
 }
-func (s SignpostAnimationInterval) TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments(intervals objectivec.IObject, adjustments uint64) float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timeRatioMSPerSForOverrunIntervals:applyPerceptionAdjustments:"), intervals, adjustments)
+func (s SignpostAnimationInterval) _durationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:"), mct, ratio)
 	return rv
+}
+
+// DurationInSecondsFromDurationInMCTTimebaseRatio is an exported wrapper for the private method _durationInSecondsFromDurationInMCTTimebaseRatio.
+func (s SignpostAnimationInterval) DurationInSecondsFromDurationInMCTTimebaseRatio(mct uint64, ratio float64) (float32, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_durationInSecondsFromDurationInMCT:timebaseRatio:"}
+		return 0.0, err
+	}
+	return s._durationInSecondsFromDurationInMCTTimebaseRatio(mct, ratio), nil
+}
+
+// CanDurationInSecondsFromDurationInMCTTimebaseRatio reports whether the receiver responds to the private selector _durationInSecondsFromDurationInMCT:timebaseRatio:.
+func (s SignpostAnimationInterval) CanDurationInSecondsFromDurationInMCTTimebaseRatio() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_durationInSecondsFromDurationInMCT:timebaseRatio:"))
 }
 func (s SignpostAnimationInterval) _frameDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_frameDescription"))
@@ -496,16 +420,92 @@ func (s SignpostAnimationInterval) PoorPerfFrameDescription() (objectivec.IObjec
 func (s SignpostAnimationInterval) CanPoorPerfFrameDescription() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_poorPerfFrameDescription"))
 }
+func (s SignpostAnimationInterval) _statsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_statsStringForTimeIntervals:label:"), intervals, label)
+	return objectivec.Object{ID: rv}
+}
+
+// StatsStringForTimeIntervalsLabel is an exported wrapper for the private method _statsStringForTimeIntervalsLabel.
+func (s SignpostAnimationInterval) StatsStringForTimeIntervalsLabel(intervals objectivec.IObject, label objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_statsStringForTimeIntervals:label:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_statsStringForTimeIntervals:label:"}
+		return nil, err
+	}
+	return s._statsStringForTimeIntervalsLabel(intervals, label), nil
+}
+
+// CanStatsStringForTimeIntervalsLabel reports whether the receiver responds to the private selector _statsStringForTimeIntervals:label:.
+func (s SignpostAnimationInterval) CanStatsStringForTimeIntervalsLabel() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_statsStringForTimeIntervals:label:"))
+}
+func (s SignpostAnimationInterval) _timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"), array, adjustments)
+	return rv
+}
+
+// TimeRatioForTimeIntervalArrayApplyPerceptionAdjustments is an exported wrapper for the private method _timeRatioForTimeIntervalArrayApplyPerceptionAdjustments.
+func (s SignpostAnimationInterval) TimeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array objectivec.IObject, adjustments uint64) (float64, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"}
+		return 0.0, err
+	}
+	return s._timeRatioForTimeIntervalArrayApplyPerceptionAdjustments(array, adjustments), nil
+}
+
+// CanTimeRatioForTimeIntervalArrayApplyPerceptionAdjustments reports whether the receiver responds to the private selector _timeRatioForTimeIntervalArray:applyPerceptionAdjustments:.
+func (s SignpostAnimationInterval) CanTimeRatioForTimeIntervalArrayApplyPerceptionAdjustments() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_timeRatioForTimeIntervalArray:applyPerceptionAdjustments:"))
+}
+func (s SignpostAnimationInterval) ContributingPidsForProcessName(name objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPidsForProcessName:"), name)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAnimationInterval) DurationToFirstBeginMachContinuousTime(time objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationToFirstBeginMachContinuousTime:"), time)
+	return rv
+}
+func (s SignpostAnimationInterval) DurationToFirstBeginSeconds(seconds objectivec.IObject) float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationToFirstBeginSeconds:"), seconds)
+	return rv
+}
+func (s SignpostAnimationInterval) DurationToFirstEndMachContinuousTime(time objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationToFirstEndMachContinuousTime:"), time)
+	return rv
+}
+func (s SignpostAnimationInterval) DurationToFirstEndSeconds(seconds objectivec.IObject) float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationToFirstEndSeconds:"), seconds)
+	return rv
+}
+func (s SignpostAnimationInterval) FrameStatisticsForDisplayID(id objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameStatisticsForDisplayID:"), id)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAnimationInterval) OverrunIntervals(intervals objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervals:"), intervals)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAnimationInterval) OverrunIntervalsOfTypeClassContributingPID(type_ uint64, class uint64, pid objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervalsOfType:class:contributingPID:"), type_, class, pid)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAnimationInterval) TimeRatioMSPerSForOverrunIntervalsApplyPerceptionAdjustments(intervals objectivec.IObject, adjustments uint64) float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timeRatioMSPerSForOverrunIntervals:applyPerceptionAdjustments:"), intervals, adjustments)
+	return rv
+}
+func (s SignpostAnimationInterval) TimeRatioMSPerSForOverrunIntervalsOfTypeClassContributingPIDApplyPerceptionAdjustments(type_ uint64, class uint64, pid objectivec.IObject, adjustments uint64) float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timeRatioMSPerSForOverrunIntervalsOfType:class:contributingPID:applyPerceptionAdjustments:"), type_, class, pid, adjustments)
+	return rv
+}
+func (s SignpostAnimationInterval) InitWithBeginEventEndEventAccumulatedState(event objectivec.IObject, event2 objectivec.IObject, state objectivec.IObject) SignpostAnimationInterval {
+	rv := objc.SendIfResponds[SignpostAnimationInterval](s.ID, objc.Sel("initWithBeginEvent:endEvent:accumulatedState:"), event, event2, state)
+	return rv
+}
 func (s SignpostAnimationInterval) InitWithFirstAnimatonIntervalSecondAnimationInterval(interval objectivec.IObject, interval2 objectivec.IObject) SignpostAnimationInterval {
 	rv := objc.SendIfResponds[SignpostAnimationInterval](s.ID, objc.Sel("initWithFirstAnimatonInterval:secondAnimationInterval:"), interval, interval2)
 	return rv
 }
 func (s SignpostAnimationInterval) InitWithFrameLifetimes(lifetimes objectivec.IObject) SignpostAnimationInterval {
 	rv := objc.SendIfResponds[SignpostAnimationInterval](s.ID, objc.Sel("initWithFrameLifetimes:"), lifetimes)
-	return rv
-}
-func (s SignpostAnimationInterval) InitWithBeginEventEndEventAccumulatedState(event objectivec.IObject, event2 objectivec.IObject, state objectivec.IObject) SignpostAnimationInterval {
-	rv := objc.SendIfResponds[SignpostAnimationInterval](s.ID, objc.Sel("initWithBeginEvent:endEvent:accumulatedState:"), event, event2, state)
 	return rv
 }
 
@@ -570,6 +570,58 @@ func (_SignpostAnimationIntervalClass SignpostAnimationIntervalClass) UnionOfAni
 	return objectivec.Object{ID: rv}
 }
 
+func (s SignpostAnimationInterval) AllClientDrawables() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allClientDrawables"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllCommits() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allCommits"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllContributedFrameLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allContributedFrameLatencies"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllContributedFrameLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allContributedFrameLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllDisplayIDs() foundation.NSIndexSet {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allDisplayIDs"))
+	return foundation.NSIndexSetFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllFrameLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allFrameLatencies"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllFrameLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allFrameLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllHIDLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allHIDLatencies"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllRenderServerRenders() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allRenderServerRenders"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllSystemwideClientDrawables() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allSystemwideClientDrawables"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllSystemwideCommits() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allSystemwideCommits"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AllTransactionLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allTransactionLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) AnimationType() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("animationType"))
+	return rv
+}
 func (s SignpostAnimationInterval) CompositeIntervals() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("compositeIntervals"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -577,148 +629,20 @@ func (s SignpostAnimationInterval) CompositeIntervals() foundation.INSArray {
 func (s SignpostAnimationInterval) SetCompositeIntervals(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCompositeIntervals:"), value)
 }
-func (s SignpostAnimationInterval) FirstFrameLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) FirstFrameGraceTimeMs() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("firstFrameGraceTimeMs"))
-	return rv
-}
-func (s SignpostAnimationInterval) AnimationType() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("animationType"))
-	return rv
-}
-func (s SignpostAnimationInterval) AllCommits() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allCommits"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongCommits() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longCommits"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllSystemwideCommits() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allSystemwideCommits"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongSystemwideCommits() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longSystemwideCommits"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllClientDrawables() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allClientDrawables"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongClientDrawables() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longClientDrawables"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllSystemwideClientDrawables() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allSystemwideClientDrawables"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongSystemwideClientDrawables() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longSystemwideClientDrawables"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) FrameRate() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("frameRate"))
-	return rv
-}
-func (s SignpostAnimationInterval) FrameCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("frameCount"))
-	return rv
-}
-func (s SignpostAnimationInterval) AllTransactionLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allTransactionLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongTransactionLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longTransactionLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllFrameLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allFrameLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllContributedFrameLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allContributedFrameLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongFrameLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) ContributedLongFrameLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedLongFrameLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllFrameLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allFrameLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllContributedFrameLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allContributedFrameLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongFrameLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongContributedFrameLifetimes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longContributedFrameLifetimes"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllHIDLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allHIDLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongHIDLatencies() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longHIDLatencies"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllRenderServerRenders() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allRenderServerRenders"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) LongRenderServerRenders() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longRenderServerRenders"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) AllDisplayIDs() foundation.NSIndexSet {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allDisplayIDs"))
-	return foundation.NSIndexSetFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) Glitches() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("glitches"))
+func (s SignpostAnimationInterval) ContributedFirstFrameGlitches() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedFirstFrameGlitches"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (s SignpostAnimationInterval) ContributedGlitches() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedGlitches"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostAnimationInterval) GlitchTimeRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatio"))
-	return rv
-}
-func (s SignpostAnimationInterval) GlitchTimeRatioMsPerS() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioMsPerS"))
-	return rv
-}
-func (s SignpostAnimationInterval) GlitchTimeRatioAdjusted() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioAdjusted"))
-	return rv
-}
-func (s SignpostAnimationInterval) GlitchTimeRatioAdjustedMsPerS() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioAdjustedMsPerS"))
-	return rv
-}
-func (s SignpostAnimationInterval) FirstFrameGlitches() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameGlitches"))
+func (s SignpostAnimationInterval) ContributedLongFrameLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedLongFrameLatencies"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostAnimationInterval) ContributedFirstFrameGlitches() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedFirstFrameGlitches"))
+func (s SignpostAnimationInterval) ContributedNonFirstFrameGlitches() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedNonFirstFrameGlitches"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (s SignpostAnimationInterval) FirstFrameGlitchTimeRatio() float64 {
@@ -729,20 +653,92 @@ func (s SignpostAnimationInterval) FirstFrameGlitchTimeRatioMsPerS() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("firstFrameGlitchTimeRatioMsPerS"))
 	return rv
 }
-func (s SignpostAnimationInterval) NonFirstFrameGlitches() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("nonFirstFrameGlitches"))
+func (s SignpostAnimationInterval) FirstFrameGlitches() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameGlitches"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostAnimationInterval) ContributedNonFirstFrameGlitches() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributedNonFirstFrameGlitches"))
+func (s SignpostAnimationInterval) FirstFrameGraceTimeMs() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("firstFrameGraceTimeMs"))
+	return rv
+}
+func (s SignpostAnimationInterval) FirstFrameLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameLifetimes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) FrameCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("frameCount"))
+	return rv
+}
+func (s SignpostAnimationInterval) FrameRate() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("frameRate"))
+	return rv
+}
+func (s SignpostAnimationInterval) GlitchTimeRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatio"))
+	return rv
+}
+func (s SignpostAnimationInterval) GlitchTimeRatioAdjusted() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioAdjusted"))
+	return rv
+}
+func (s SignpostAnimationInterval) GlitchTimeRatioAdjustedMsPerS() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioAdjustedMsPerS"))
+	return rv
+}
+func (s SignpostAnimationInterval) GlitchTimeRatioMsPerS() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("glitchTimeRatioMsPerS"))
+	return rv
+}
+func (s SignpostAnimationInterval) Glitches() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("glitches"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongClientDrawables() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longClientDrawables"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongCommits() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longCommits"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongContributedFrameLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longContributedFrameLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongFrameLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLatencies"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongFrameLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongHIDLatencies() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longHIDLatencies"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongRenderServerRenders() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longRenderServerRenders"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongSystemwideClientDrawables() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longSystemwideClientDrawables"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongSystemwideCommits() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longSystemwideCommits"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) LongTransactionLifetimes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longTransactionLifetimes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAnimationInterval) NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS"))
+	return rv
 }
 func (s SignpostAnimationInterval) NonFirstFrameGlitchTimeRatio() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameGlitchTimeRatio"))
-	return rv
-}
-func (s SignpostAnimationInterval) NonFirstFrameGlitchTimeRatioMsPerS() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameGlitchTimeRatioMsPerS"))
 	return rv
 }
 func (s SignpostAnimationInterval) NonFirstFrameGlitchTimeRatioAdjusted() float64 {
@@ -753,7 +749,11 @@ func (s SignpostAnimationInterval) NonFirstFrameGlitchTimeRatioAdjustedMsPerS() 
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameGlitchTimeRatioAdjustedMsPerS"))
 	return rv
 }
-func (s SignpostAnimationInterval) NonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameContributedGlitchTimeRatioAdjustedMsPerS"))
+func (s SignpostAnimationInterval) NonFirstFrameGlitchTimeRatioMsPerS() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("nonFirstFrameGlitchTimeRatioMsPerS"))
 	return rv
+}
+func (s SignpostAnimationInterval) NonFirstFrameGlitches() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("nonFirstFrameGlitches"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

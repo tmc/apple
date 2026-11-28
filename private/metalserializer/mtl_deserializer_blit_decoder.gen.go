@@ -46,11 +46,6 @@ func (mc MTLDeserializerBlitDecoderClass) Alloc() MTLDeserializerBlitDecoder {
 
 // # Methods
 //
-//   - [MTLDeserializerBlitDecoder.Dealloc]
-//   - [MTLDeserializerBlitDecoder.Fault]
-//   - [MTLDeserializerBlitDecoder.DecodeWithHeaderWithIterator]
-//   - [MTLDeserializerBlitDecoder.GetBufferForReferenceNonNull]
-//   - [MTLDeserializerBlitDecoder.GetTextureForReferenceNonNull]
 //   - [MTLDeserializerBlitDecoder.DecodeBlitUpdateFenceWithIterator]
 //   - [MTLDeserializerBlitDecoder.DecodeBlitWaitForFenceWithIterator]
 //   - [MTLDeserializerBlitDecoder.DecodeCopyFromBufferToBufferWithIterator]
@@ -65,13 +60,17 @@ func (mc MTLDeserializerBlitDecoderClass) Alloc() MTLDeserializerBlitDecoder {
 //   - [MTLDeserializerBlitDecoder.DecodeOptimizeImageWithIterator]
 //   - [MTLDeserializerBlitDecoder.DecodeSynchronizeResourceWithIterator]
 //   - [MTLDeserializerBlitDecoder.DecodeSynchronizeTextureImageWithIterator]
+//   - [MTLDeserializerBlitDecoder.DecodeWithHeaderWithIterator]
+//   - [MTLDeserializerBlitDecoder.Fault]
+//   - [MTLDeserializerBlitDecoder.GetBufferForReferenceNonNull]
+//   - [MTLDeserializerBlitDecoder.GetTextureForReferenceNonNull]
 //   - [MTLDeserializerBlitDecoder.ReadCommandWithIteratorExpectedSizeInto]
-//   - [MTLDeserializerBlitDecoder.InitWithDeserializerCommandBuffer]
 //   - [MTLDeserializerBlitDecoder.Type]
+//   - [MTLDeserializerBlitDecoder.InitWithDeserializerCommandBuffer]
+//   - [MTLDeserializerBlitDecoder.DebugDescription]
+//   - [MTLDeserializerBlitDecoder.Description]
 //   - [MTLDeserializerBlitDecoder.Hash]
 //   - [MTLDeserializerBlitDecoder.Superclass]
-//   - [MTLDeserializerBlitDecoder.Description]
-//   - [MTLDeserializerBlitDecoder.DebugDescription]
 type MTLDeserializerBlitDecoder struct {
 	objectivec.Object
 }
@@ -88,11 +87,6 @@ var _ IMTLDeserializerBlitDecoder = MTLDeserializerBlitDecoder{}
 //
 // # Methods
 //
-//   - [IMTLDeserializerBlitDecoder.Dealloc]
-//   - [IMTLDeserializerBlitDecoder.Fault]
-//   - [IMTLDeserializerBlitDecoder.DecodeWithHeaderWithIterator]
-//   - [IMTLDeserializerBlitDecoder.GetBufferForReferenceNonNull]
-//   - [IMTLDeserializerBlitDecoder.GetTextureForReferenceNonNull]
 //   - [IMTLDeserializerBlitDecoder.DecodeBlitUpdateFenceWithIterator]
 //   - [IMTLDeserializerBlitDecoder.DecodeBlitWaitForFenceWithIterator]
 //   - [IMTLDeserializerBlitDecoder.DecodeCopyFromBufferToBufferWithIterator]
@@ -107,23 +101,22 @@ var _ IMTLDeserializerBlitDecoder = MTLDeserializerBlitDecoder{}
 //   - [IMTLDeserializerBlitDecoder.DecodeOptimizeImageWithIterator]
 //   - [IMTLDeserializerBlitDecoder.DecodeSynchronizeResourceWithIterator]
 //   - [IMTLDeserializerBlitDecoder.DecodeSynchronizeTextureImageWithIterator]
+//   - [IMTLDeserializerBlitDecoder.DecodeWithHeaderWithIterator]
+//   - [IMTLDeserializerBlitDecoder.Fault]
+//   - [IMTLDeserializerBlitDecoder.GetBufferForReferenceNonNull]
+//   - [IMTLDeserializerBlitDecoder.GetTextureForReferenceNonNull]
 //   - [IMTLDeserializerBlitDecoder.ReadCommandWithIteratorExpectedSizeInto]
-//   - [IMTLDeserializerBlitDecoder.InitWithDeserializerCommandBuffer]
 //   - [IMTLDeserializerBlitDecoder.Type]
+//   - [IMTLDeserializerBlitDecoder.InitWithDeserializerCommandBuffer]
+//   - [IMTLDeserializerBlitDecoder.DebugDescription]
+//   - [IMTLDeserializerBlitDecoder.Description]
 //   - [IMTLDeserializerBlitDecoder.Hash]
 //   - [IMTLDeserializerBlitDecoder.Superclass]
-//   - [IMTLDeserializerBlitDecoder.Description]
-//   - [IMTLDeserializerBlitDecoder.DebugDescription]
 type IMTLDeserializerBlitDecoder interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	Fault()
-	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
-	GetBufferForReferenceNonNull(null uint32) objectivec.IObject
-	GetTextureForReferenceNonNull(null uint32) objectivec.IObject
 	DecodeBlitUpdateFenceWithIterator(fence unsafe.Pointer, iterator objectivec.IObject)
 	DecodeBlitWaitForFenceWithIterator(fence unsafe.Pointer, iterator objectivec.IObject)
 	DecodeCopyFromBufferToBufferWithIterator(buffer unsafe.Pointer, iterator objectivec.IObject)
@@ -138,13 +131,17 @@ type IMTLDeserializerBlitDecoder interface {
 	DecodeOptimizeImageWithIterator(image unsafe.Pointer, iterator objectivec.IObject)
 	DecodeSynchronizeResourceWithIterator(resource unsafe.Pointer, iterator objectivec.IObject)
 	DecodeSynchronizeTextureImageWithIterator(image unsafe.Pointer, iterator objectivec.IObject)
+	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
+	Fault()
+	GetBufferForReferenceNonNull(null uint32) objectivec.IObject
+	GetTextureForReferenceNonNull(null uint32) objectivec.IObject
 	ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer)
-	InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerBlitDecoder
 	Type() byte
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerBlitDecoder
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -166,29 +163,12 @@ func NewMTLDeserializerBlitDecoder() MTLDeserializerBlitDecoder {
 	return rv
 }
 
-func NewDeserializerBlitDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerBlitDecoder {
+func NewMTLDeserializerBlitDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerBlitDecoder {
 	instance := getMTLDeserializerBlitDecoderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)
 	return MTLDeserializerBlitDecoderFromID(rv)
 }
 
-func (m MTLDeserializerBlitDecoder) Dealloc() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dealloc"))
-}
-func (m MTLDeserializerBlitDecoder) Fault() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
-}
-func (m MTLDeserializerBlitDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
-}
-func (m MTLDeserializerBlitDecoder) GetBufferForReferenceNonNull(null uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBufferForReferenceNonNull:"), null)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializerBlitDecoder) GetTextureForReferenceNonNull(null uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getTextureForReferenceNonNull:"), null)
-	return objectivec.Object{ID: rv}
-}
 func (m MTLDeserializerBlitDecoder) DecodeBlitUpdateFenceWithIterator(fence unsafe.Pointer, iterator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeBlitUpdateFence:withIterator:"), fence, iterator)
 }
@@ -231,6 +211,20 @@ func (m MTLDeserializerBlitDecoder) DecodeSynchronizeResourceWithIterator(resour
 func (m MTLDeserializerBlitDecoder) DecodeSynchronizeTextureImageWithIterator(image unsafe.Pointer, iterator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSynchronizeTextureImage:withIterator:"), image, iterator)
 }
+func (m MTLDeserializerBlitDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+}
+func (m MTLDeserializerBlitDecoder) Fault() {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
+}
+func (m MTLDeserializerBlitDecoder) GetBufferForReferenceNonNull(null uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBufferForReferenceNonNull:"), null)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializerBlitDecoder) GetTextureForReferenceNonNull(null uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getTextureForReferenceNonNull:"), null)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializerBlitDecoder) ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
 }
@@ -239,23 +233,23 @@ func (m MTLDeserializerBlitDecoder) InitWithDeserializerCommandBuffer(deserializ
 	return rv
 }
 
-func (m MTLDeserializerBlitDecoder) Type() byte {
-	rv := objc.SendIfResponds[byte](m.ID, objc.Sel("type"))
-	return rv
-}
-func (m MTLDeserializerBlitDecoder) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
-	return rv
-}
-func (m MTLDeserializerBlitDecoder) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MTLDeserializerBlitDecoder) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (m MTLDeserializerBlitDecoder) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MTLDeserializerBlitDecoder) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (m MTLDeserializerBlitDecoder) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
+	return rv
+}
+func (m MTLDeserializerBlitDecoder) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
+}
+func (m MTLDeserializerBlitDecoder) Type() byte {
+	rv := objc.SendIfResponds[byte](m.ID, objc.Sel("type"))
+	return rv
 }

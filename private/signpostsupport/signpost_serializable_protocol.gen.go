@@ -11,14 +11,14 @@ import (
 type SignpostSerializable interface {
 	objectivec.IObject
 
-	// SerializationTypeNumber protocol.
-	SerializationTypeNumber() objectivec.IObject
+	// HumanReadableDictionaryRepresentation protocol.
+	HumanReadableDictionaryRepresentation() objectivec.IObject
 
 	// HumanReadableType protocol.
 	HumanReadableType() objectivec.IObject
 
-	// HumanReadableDictionaryRepresentation protocol.
-	HumanReadableDictionaryRepresentation() objectivec.IObject
+	// SerializationTypeNumber protocol.
+	SerializationTypeNumber() objectivec.IObject
 
 	// SerializeableDictionaryWithShouldRedact protocol.
 	SerializeableDictionaryWithShouldRedact(redact bool) objectivec.IObject
@@ -41,16 +41,16 @@ func SignpostSerializableObjectFromID(id objc.ID) SignpostSerializableObject {
 	}
 }
 
-func (o SignpostSerializableObject) SerializationTypeNumber() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("serializationTypeNumber"))
+func (o SignpostSerializableObject) HumanReadableDictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("humanReadableDictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
 func (o SignpostSerializableObject) HumanReadableType() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("humanReadableType"))
 	return objectivec.Object{ID: rv}
 }
-func (o SignpostSerializableObject) HumanReadableDictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("humanReadableDictionaryRepresentation"))
+func (o SignpostSerializableObject) SerializationTypeNumber() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("serializationTypeNumber"))
 	return objectivec.Object{ID: rv}
 }
 func (o SignpostSerializableObject) SerializeableDictionaryWithShouldRedact(redact bool) objectivec.IObject {

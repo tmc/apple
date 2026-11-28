@@ -292,11 +292,11 @@ func (g GTMioEncoderQuadData) BuildEncoderFunctionIndexCliqueFilter(build object
 	return rv
 }
 func (g GTMioEncoderQuadData) CliqueIndexesForQuadCount(quad []GTMioQuadLocation, count *uint32) *GTMioUSCCliqueIndex {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuad:count:"), objc.CArray(quad), unsafe.Pointer(count))
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuad:count:"), objc.CArray(quad), count)
 	return (*GTMioUSCCliqueIndex)(rv)
 }
 func (g GTMioEncoderQuadData) CliqueIndexesForQuadLocationCount(location uint64, count *uint32) *GTMioUSCCliqueIndex {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuadLocation:count:"), location, unsafe.Pointer(count))
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuadLocation:count:"), location, count)
 	return (*GTMioUSCCliqueIndex)(rv)
 }
 func (g GTMioEncoderQuadData) ContainsDraw(draw uint32) bool {
@@ -324,7 +324,7 @@ func (g GTMioEncoderQuadData) EnumerateOrderedQuads(quads VoidHandler) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateOrderedQuads:"), _block0)
 }
 func (g GTMioEncoderQuadData) InstructionsExecutedForQuadLocationThreadInstructionsExectuedActiveThreadInstructionsExecutedTotalInstructionsExectuedNumActiveThreads(location uint64, exectued *uint64, executed *uint64, exectued2 *uint64, threads *uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("instructionsExecutedForQuadLocation:threadInstructionsExectued:activeThreadInstructionsExecuted:totalInstructionsExectued:numActiveThreads:"), location, unsafe.Pointer(exectued), unsafe.Pointer(executed), unsafe.Pointer(exectued2), unsafe.Pointer(threads))
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("instructionsExecutedForQuadLocation:threadInstructionsExectued:activeThreadInstructionsExecuted:totalInstructionsExectued:numActiveThreads:"), location, exectued, executed, exectued2, threads)
 }
 func (g GTMioEncoderQuadData) QuadIndexForQuad(quad *GTMioQuadLocation) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("quadIndexForQuad:"), unsafe.Pointer(quad))

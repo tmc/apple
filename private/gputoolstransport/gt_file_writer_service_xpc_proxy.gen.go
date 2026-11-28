@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +45,8 @@ func (gc GTFileWriterServiceXPCProxyClass) Alloc() GTFileWriterServiceXPCProxy {
 
 // # Methods
 //
-//   - [GTFileWriterServiceXPCProxy.InitiateTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [GTFileWriterServiceXPCProxy.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler]
+//   - [GTFileWriterServiceXPCProxy.InitiateTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [GTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [GTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler]
 //   - [GTFileWriterServiceXPCProxy.WriteFileDataSessionIDCompletionHandler]
@@ -67,8 +67,8 @@ var _ IGTFileWriterServiceXPCProxy = GTFileWriterServiceXPCProxy{}
 //
 // # Methods
 //
-//   - [IGTFileWriterServiceXPCProxy.InitiateTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [IGTFileWriterServiceXPCProxy.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler]
+//   - [IGTFileWriterServiceXPCProxy.InitiateTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [IGTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceOptionsCompletionHandler]
 //   - [IGTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler]
 //   - [IGTFileWriterServiceXPCProxy.WriteFileDataSessionIDCompletionHandler]
@@ -78,11 +78,11 @@ type IGTFileWriterServiceXPCProxy interface {
 
 	// Topic: Methods
 
-	InitiateTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer) GTFileWriterServiceXPCProxy
-	BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler(entries objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, id uint64, handler unsafe.Pointer)
-	StartTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer)
-	StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer)
-	WriteFileDataSessionIDCompletionHandler(data objectivec.IObject, id uint64, handler unsafe.Pointer)
+	BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler(entries objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, id uint64, handler ErrorHandler)
+	InitiateTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler ErrorHandler)
+	StartTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler ErrorHandler)
+	StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, options objectivec.IObject, handler ErrorHandler)
+	WriteFileDataSessionIDCompletionHandler(data objectivec.IObject, id uint64, handler ErrorHandler)
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTFileWriterServiceXPCProxy
 }
 
@@ -111,23 +111,102 @@ func NewGTFileWriterServiceXPCProxyWithConnectionRemoteProperties(connection obj
 	return GTFileWriterServiceXPCProxyFromID(rv)
 }
 
-func (g GTFileWriterServiceXPCProxy) InitiateTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer) GTFileWriterServiceXPCProxy {
-	rv := objc.SendIfResponds[GTFileWriterServiceXPCProxy](g.ID, objc.Sel("initiateTransfer:basePath:fromDevice:options:completionHandler:"), transfer, path, device, options, handler)
-	return rv
+func (g GTFileWriterServiceXPCProxy) BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler(entries objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, id uint64, handler ErrorHandler) {
+	_block5, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("beginTransferSessionWithFileEntries:basePath:toDevice:options:sessionID:completionHandler:"), entries, path, device, options, id, _block5)
 }
-func (g GTFileWriterServiceXPCProxy) BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler(entries objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, id uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("beginTransferSessionWithFileEntries:basePath:toDevice:options:sessionID:completionHandler:"), entries, path, device, options, id, handler)
+func (g GTFileWriterServiceXPCProxy) InitiateTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
+	_block4, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initiateTransfer:basePath:fromDevice:options:completionHandler:"), transfer, path, device, options, _block4)
 }
-func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startTransfer:basePath:fromDevice:options:completionHandler:"), transfer, path, device, options, handler)
+func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
+	_block4, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startTransfer:basePath:fromDevice:options:completionHandler:"), transfer, path, device, options, _block4)
 }
-func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, options objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startTransfer:basePath:fromDevice:toDirectory:options:completionHandler:"), transfer, path, device, directory, options, handler)
+func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler(transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
+	_block5, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startTransfer:basePath:fromDevice:toDirectory:options:completionHandler:"), transfer, path, device, directory, options, _block5)
 }
-func (g GTFileWriterServiceXPCProxy) WriteFileDataSessionIDCompletionHandler(data objectivec.IObject, id uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("writeFileData:sessionID:completionHandler:"), data, id, handler)
+func (g GTFileWriterServiceXPCProxy) WriteFileDataSessionIDCompletionHandler(data objectivec.IObject, id uint64, handler ErrorHandler) {
+	_block2, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("writeFileData:sessionID:completionHandler:"), data, id, _block2)
 }
 func (g GTFileWriterServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTFileWriterServiceXPCProxy {
 	rv := objc.SendIfResponds[GTFileWriterServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionID is a synchronous wrapper around [GTFileWriterServiceXPCProxy.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTFileWriterServiceXPCProxy) BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionID(ctx context.Context, entries objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject, id uint64) error {
+	done := make(chan error, 1)
+	g.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler(entries, path, device, options, id, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitiateTransferBasePathFromDeviceOptions is a synchronous wrapper around [GTFileWriterServiceXPCProxy.InitiateTransferBasePathFromDeviceOptionsCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTFileWriterServiceXPCProxy) InitiateTransferBasePathFromDeviceOptions(ctx context.Context, transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.InitiateTransferBasePathFromDeviceOptionsCompletionHandler(transfer, path, device, options, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StartTransferBasePathFromDeviceOptions is a synchronous wrapper around [GTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceOptionsCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceOptions(ctx context.Context, transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, options objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.StartTransferBasePathFromDeviceOptionsCompletionHandler(transfer, path, device, options, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StartTransferBasePathFromDeviceToDirectoryOptions is a synchronous wrapper around [GTFileWriterServiceXPCProxy.StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTFileWriterServiceXPCProxy) StartTransferBasePathFromDeviceToDirectoryOptions(ctx context.Context, transfer objectivec.IObject, path objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, options objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.StartTransferBasePathFromDeviceToDirectoryOptionsCompletionHandler(transfer, path, device, directory, options, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// WriteFileDataSessionID is a synchronous wrapper around [GTFileWriterServiceXPCProxy.WriteFileDataSessionIDCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTFileWriterServiceXPCProxy) WriteFileDataSessionID(ctx context.Context, data objectivec.IObject, id uint64) error {
+	done := make(chan error, 1)
+	g.WriteFileDataSessionIDCompletionHandler(data, id, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

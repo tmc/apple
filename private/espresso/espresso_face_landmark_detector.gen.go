@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
@@ -100,12 +99,6 @@ func NewEspressoFaceLandmarkDetector() EspressoFaceLandmarkDetector {
 func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextObjCPlatformComputePath(path objectivec.IObject, c objectivec.IObject, platform int32, path2 int32) EspressoFaceLandmarkDetector {
 	instance := getEspressoFaceLandmarkDetectorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkAtPath:contextObjC:platform:computePath:"), path, c, platform, path2)
-	return EspressoFaceLandmarkDetectorFromID(rv)
-}
-
-func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextPlatformComputePath(path objectivec.IObject, context unsafe.Pointer, platform int32, path2 int32) EspressoFaceLandmarkDetector {
-	instance := getEspressoFaceLandmarkDetectorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkAtPath:context:platform:computePath:"), path, context, platform, path2)
 	return EspressoFaceLandmarkDetectorFromID(rv)
 }
 

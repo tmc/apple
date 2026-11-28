@@ -45,23 +45,23 @@ func (sc SignpostSupportMachTimeTranslatorClass) Alloc() SignpostSupportMachTime
 
 // # Methods
 //
-//   - [SignpostSupportMachTimeTranslator.DataRepresentation]
 //   - [SignpostSupportMachTimeTranslator.AddTimestampPairWithMachAbsoluteTimeMachContinuousTime]
-//   - [SignpostSupportMachTimeTranslator.MachAbsoluteTimeForMachContinuousTime]
-//   - [SignpostSupportMachTimeTranslator.MachContinuousTimeForMachAbsoluteTime]
-//   - [SignpostSupportMachTimeTranslator.SerializableDictionaryRepresentation]
-//   - [SignpostSupportMachTimeTranslator.InitWithDictionaryRepresentation]
-//   - [SignpostSupportMachTimeTranslator.InitWithDataRepresentation]
-//   - [SignpostSupportMachTimeTranslator.TranslationRanges]
-//   - [SignpostSupportMachTimeTranslator.StartMachAbsoluteTimes]
-//   - [SignpostSupportMachTimeTranslator.StartMachContinuousTimes]
-//   - [SignpostSupportMachTimeTranslator.MaxEntries]
-//   - [SignpostSupportMachTimeTranslator.SetMaxEntries]
-//   - [SignpostSupportMachTimeTranslator.SynchronizationQueue]
-//   - [SignpostSupportMachTimeTranslator.SetSynchronizationQueue]
+//   - [SignpostSupportMachTimeTranslator.ContainsContinuousTimeJumps]
+//   - [SignpostSupportMachTimeTranslator.DataRepresentation]
 //   - [SignpostSupportMachTimeTranslator.IsMonitoringSleepWake]
 //   - [SignpostSupportMachTimeTranslator.SetIsMonitoringSleepWake]
-//   - [SignpostSupportMachTimeTranslator.ContainsContinuousTimeJumps]
+//   - [SignpostSupportMachTimeTranslator.MachAbsoluteTimeForMachContinuousTime]
+//   - [SignpostSupportMachTimeTranslator.MachContinuousTimeForMachAbsoluteTime]
+//   - [SignpostSupportMachTimeTranslator.MaxEntries]
+//   - [SignpostSupportMachTimeTranslator.SetMaxEntries]
+//   - [SignpostSupportMachTimeTranslator.SerializableDictionaryRepresentation]
+//   - [SignpostSupportMachTimeTranslator.StartMachAbsoluteTimes]
+//   - [SignpostSupportMachTimeTranslator.StartMachContinuousTimes]
+//   - [SignpostSupportMachTimeTranslator.SynchronizationQueue]
+//   - [SignpostSupportMachTimeTranslator.SetSynchronizationQueue]
+//   - [SignpostSupportMachTimeTranslator.TranslationRanges]
+//   - [SignpostSupportMachTimeTranslator.InitWithDataRepresentation]
+//   - [SignpostSupportMachTimeTranslator.InitWithDictionaryRepresentation]
 type SignpostSupportMachTimeTranslator struct {
 	objectivec.Object
 }
@@ -78,45 +78,45 @@ var _ ISignpostSupportMachTimeTranslator = SignpostSupportMachTimeTranslator{}
 //
 // # Methods
 //
-//   - [ISignpostSupportMachTimeTranslator.DataRepresentation]
 //   - [ISignpostSupportMachTimeTranslator.AddTimestampPairWithMachAbsoluteTimeMachContinuousTime]
-//   - [ISignpostSupportMachTimeTranslator.MachAbsoluteTimeForMachContinuousTime]
-//   - [ISignpostSupportMachTimeTranslator.MachContinuousTimeForMachAbsoluteTime]
-//   - [ISignpostSupportMachTimeTranslator.SerializableDictionaryRepresentation]
-//   - [ISignpostSupportMachTimeTranslator.InitWithDictionaryRepresentation]
-//   - [ISignpostSupportMachTimeTranslator.InitWithDataRepresentation]
-//   - [ISignpostSupportMachTimeTranslator.TranslationRanges]
-//   - [ISignpostSupportMachTimeTranslator.StartMachAbsoluteTimes]
-//   - [ISignpostSupportMachTimeTranslator.StartMachContinuousTimes]
-//   - [ISignpostSupportMachTimeTranslator.MaxEntries]
-//   - [ISignpostSupportMachTimeTranslator.SetMaxEntries]
-//   - [ISignpostSupportMachTimeTranslator.SynchronizationQueue]
-//   - [ISignpostSupportMachTimeTranslator.SetSynchronizationQueue]
+//   - [ISignpostSupportMachTimeTranslator.ContainsContinuousTimeJumps]
+//   - [ISignpostSupportMachTimeTranslator.DataRepresentation]
 //   - [ISignpostSupportMachTimeTranslator.IsMonitoringSleepWake]
 //   - [ISignpostSupportMachTimeTranslator.SetIsMonitoringSleepWake]
-//   - [ISignpostSupportMachTimeTranslator.ContainsContinuousTimeJumps]
+//   - [ISignpostSupportMachTimeTranslator.MachAbsoluteTimeForMachContinuousTime]
+//   - [ISignpostSupportMachTimeTranslator.MachContinuousTimeForMachAbsoluteTime]
+//   - [ISignpostSupportMachTimeTranslator.MaxEntries]
+//   - [ISignpostSupportMachTimeTranslator.SetMaxEntries]
+//   - [ISignpostSupportMachTimeTranslator.SerializableDictionaryRepresentation]
+//   - [ISignpostSupportMachTimeTranslator.StartMachAbsoluteTimes]
+//   - [ISignpostSupportMachTimeTranslator.StartMachContinuousTimes]
+//   - [ISignpostSupportMachTimeTranslator.SynchronizationQueue]
+//   - [ISignpostSupportMachTimeTranslator.SetSynchronizationQueue]
+//   - [ISignpostSupportMachTimeTranslator.TranslationRanges]
+//   - [ISignpostSupportMachTimeTranslator.InitWithDataRepresentation]
+//   - [ISignpostSupportMachTimeTranslator.InitWithDictionaryRepresentation]
 type ISignpostSupportMachTimeTranslator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DataRepresentation() objectivec.IObject
 	AddTimestampPairWithMachAbsoluteTimeMachContinuousTime(time uint64, time2 uint64)
-	MachAbsoluteTimeForMachContinuousTime(time uint64) uint64
-	MachContinuousTimeForMachAbsoluteTime(time uint64) uint64
-	SerializableDictionaryRepresentation() objectivec.IObject
-	InitWithDictionaryRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator
-	InitWithDataRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator
-	TranslationRanges() foundation.INSArray
-	StartMachAbsoluteTimes() foundation.INSArray
-	StartMachContinuousTimes() foundation.INSArray
-	MaxEntries() uint64
-	SetMaxEntries(value uint64)
-	SynchronizationQueue() objectivec.Object
-	SetSynchronizationQueue(value objectivec.Object)
+	ContainsContinuousTimeJumps() bool
+	DataRepresentation() objectivec.IObject
 	IsMonitoringSleepWake() bool
 	SetIsMonitoringSleepWake(value bool)
-	ContainsContinuousTimeJumps() bool
+	MachAbsoluteTimeForMachContinuousTime(time uint64) uint64
+	MachContinuousTimeForMachAbsoluteTime(time uint64) uint64
+	MaxEntries() uint64
+	SetMaxEntries(value uint64)
+	SerializableDictionaryRepresentation() objectivec.IObject
+	StartMachAbsoluteTimes() foundation.INSArray
+	StartMachContinuousTimes() foundation.INSArray
+	SynchronizationQueue() objectivec.Object
+	SetSynchronizationQueue(value objectivec.Object)
+	TranslationRanges() foundation.INSArray
+	InitWithDataRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator
+	InitWithDictionaryRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator
 }
 
 // Init initializes the instance.
@@ -150,12 +150,12 @@ func NewSignpostSupportMachTimeTranslatorWithDictionaryRepresentation(representa
 	return SignpostSupportMachTimeTranslatorFromID(rv)
 }
 
+func (s SignpostSupportMachTimeTranslator) AddTimestampPairWithMachAbsoluteTimeMachContinuousTime(time uint64, time2 uint64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addTimestampPairWithMachAbsoluteTime:machContinuousTime:"), time, time2)
+}
 func (s SignpostSupportMachTimeTranslator) DataRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dataRepresentation"))
 	return objectivec.Object{ID: rv}
-}
-func (s SignpostSupportMachTimeTranslator) AddTimestampPairWithMachAbsoluteTimeMachContinuousTime(time uint64, time2 uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addTimestampPairWithMachAbsoluteTime:machContinuousTime:"), time, time2)
 }
 func (s SignpostSupportMachTimeTranslator) MachAbsoluteTimeForMachContinuousTime(time uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("machAbsoluteTimeForMachContinuousTime:"), time)
@@ -169,18 +169,32 @@ func (s SignpostSupportMachTimeTranslator) SerializableDictionaryRepresentation(
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("serializableDictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostSupportMachTimeTranslator) InitWithDictionaryRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator {
-	rv := objc.SendIfResponds[SignpostSupportMachTimeTranslator](s.ID, objc.Sel("initWithDictionaryRepresentation:"), representation)
-	return rv
-}
 func (s SignpostSupportMachTimeTranslator) InitWithDataRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator {
 	rv := objc.SendIfResponds[SignpostSupportMachTimeTranslator](s.ID, objc.Sel("initWithDataRepresentation:"), representation)
 	return rv
 }
+func (s SignpostSupportMachTimeTranslator) InitWithDictionaryRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator {
+	rv := objc.SendIfResponds[SignpostSupportMachTimeTranslator](s.ID, objc.Sel("initWithDictionaryRepresentation:"), representation)
+	return rv
+}
 
-func (s SignpostSupportMachTimeTranslator) TranslationRanges() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("translationRanges"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (s SignpostSupportMachTimeTranslator) ContainsContinuousTimeJumps() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("containsContinuousTimeJumps"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslator) IsMonitoringSleepWake() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMonitoringSleepWake"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslator) SetIsMonitoringSleepWake(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsMonitoringSleepWake:"), value)
+}
+func (s SignpostSupportMachTimeTranslator) MaxEntries() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("maxEntries"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslator) SetMaxEntries(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMaxEntries:"), value)
 }
 func (s SignpostSupportMachTimeTranslator) StartMachAbsoluteTimes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startMachAbsoluteTimes"))
@@ -190,13 +204,6 @@ func (s SignpostSupportMachTimeTranslator) StartMachContinuousTimes() foundation
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startMachContinuousTimes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostSupportMachTimeTranslator) MaxEntries() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("maxEntries"))
-	return rv
-}
-func (s SignpostSupportMachTimeTranslator) SetMaxEntries(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMaxEntries:"), value)
-}
 func (s SignpostSupportMachTimeTranslator) SynchronizationQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("synchronizationQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
@@ -204,14 +211,7 @@ func (s SignpostSupportMachTimeTranslator) SynchronizationQueue() objectivec.Obj
 func (s SignpostSupportMachTimeTranslator) SetSynchronizationQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSynchronizationQueue:"), value)
 }
-func (s SignpostSupportMachTimeTranslator) IsMonitoringSleepWake() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMonitoringSleepWake"))
-	return rv
-}
-func (s SignpostSupportMachTimeTranslator) SetIsMonitoringSleepWake(value bool) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsMonitoringSleepWake:"), value)
-}
-func (s SignpostSupportMachTimeTranslator) ContainsContinuousTimeJumps() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("containsContinuousTimeJumps"))
-	return rv
+func (s SignpostSupportMachTimeTranslator) TranslationRanges() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("translationRanges"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

@@ -177,19 +177,19 @@ func NewMLDelegateUpdatableModelWithNameInputDescriptionOutputDescriptionOrdered
 }
 
 func (m MLDelegateUpdatableModel) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
 func (m MLDelegateUpdatableModel) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLDelegateUpdatableModel) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLDelegateUpdatableModel) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLDelegateUpdatableModel) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLDelegateUpdatableModel) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID

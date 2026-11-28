@@ -122,7 +122,7 @@ func NewMLStreamingInputDataSourceWithBatchSize(size uint64) MLStreamingInputDat
 }
 
 func (m MLStreamingInputDataSource) AppendBatchedTensorsNumberOfTensors(tensors objectivec.IObject, tensors2 uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("appendBatchedTensors:numberOfTensors:"), tensors, tensors2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("appendBatchedTensors:numberOfTensors:"), tensors, tensors2)
 }
 func (m MLStreamingInputDataSource) BatchAtIndexError(index uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID

@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,12 +48,11 @@ func (gc GTReplayProfileRequestClass) Alloc() GTReplayProfileRequest {
 //
 //   - [GTReplayProfileRequest.Priority]
 //   - [GTReplayProfileRequest.SetPriority]
-//   - [GTReplayProfileRequest.StreamHandler]
-//   - [GTReplayProfileRequest.SetStreamHandler]
-//   - [GTReplayProfileRequest.ProfileDataVersion]
-//   - [GTReplayProfileRequest.SetProfileDataVersion]
 //   - [GTReplayProfileRequest.ProfileData]
 //   - [GTReplayProfileRequest.SetProfileData]
+//   - [GTReplayProfileRequest.ProfileDataVersion]
+//   - [GTReplayProfileRequest.SetProfileDataVersion]
+//   - [GTReplayProfileRequest.SetStreamHandler]
 type GTReplayProfileRequest struct {
 	GTReplayRequest
 }
@@ -72,12 +71,11 @@ var _ IGTReplayProfileRequest = GTReplayProfileRequest{}
 //
 //   - [IGTReplayProfileRequest.Priority]
 //   - [IGTReplayProfileRequest.SetPriority]
-//   - [IGTReplayProfileRequest.StreamHandler]
-//   - [IGTReplayProfileRequest.SetStreamHandler]
-//   - [IGTReplayProfileRequest.ProfileDataVersion]
-//   - [IGTReplayProfileRequest.SetProfileDataVersion]
 //   - [IGTReplayProfileRequest.ProfileData]
 //   - [IGTReplayProfileRequest.SetProfileData]
+//   - [IGTReplayProfileRequest.ProfileDataVersion]
+//   - [IGTReplayProfileRequest.SetProfileDataVersion]
+//   - [IGTReplayProfileRequest.SetStreamHandler]
 type IGTReplayProfileRequest interface {
 	IGTReplayRequest
 
@@ -85,12 +83,11 @@ type IGTReplayProfileRequest interface {
 
 	Priority() uint32
 	SetPriority(value uint32)
-	StreamHandler() unsafe.Pointer
-	SetStreamHandler(value unsafe.Pointer)
-	ProfileDataVersion() int
-	SetProfileDataVersion(value int)
 	ProfileData() foundation.NSData
 	SetProfileData(value foundation.NSData)
+	ProfileDataVersion() int32
+	SetProfileDataVersion(value int32)
+	SetStreamHandler(handler VoidHandler)
 }
 
 // Init initializes the instance.
@@ -124,6 +121,11 @@ func NewGTReplayProfileRequestWithCoder(coder objectivec.IObject) GTReplayProfil
 	return GTReplayProfileRequestFromID(rv)
 }
 
+func (g GTReplayProfileRequest) SetStreamHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setStreamHandler:"), _block0)
+}
+
 func (g GTReplayProfileRequest) Priority() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("priority"))
 	return rv
@@ -131,24 +133,32 @@ func (g GTReplayProfileRequest) Priority() uint32 {
 func (g GTReplayProfileRequest) SetPriority(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPriority:"), value)
 }
-func (g GTReplayProfileRequest) StreamHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("streamHandler"))
-	return rv
-}
-func (g GTReplayProfileRequest) SetStreamHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamHandler:"), value)
-}
-func (g GTReplayProfileRequest) ProfileDataVersion() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("profileDataVersion"))
-	return rv
-}
-func (g GTReplayProfileRequest) SetProfileDataVersion(value int) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfileDataVersion:"), value)
-}
 func (g GTReplayProfileRequest) ProfileData() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("profileData"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (g GTReplayProfileRequest) SetProfileData(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfileData:"), value)
+}
+func (g GTReplayProfileRequest) ProfileDataVersion() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("profileDataVersion"))
+	return rv
+}
+func (g GTReplayProfileRequest) SetProfileDataVersion(value int32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfileDataVersion:"), value)
+}
+
+// SetStreamHandlerSync is a synchronous wrapper around [GTReplayProfileRequest.SetStreamHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTReplayProfileRequest) SetStreamHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetStreamHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

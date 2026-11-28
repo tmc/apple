@@ -41,6 +41,10 @@ func (cc CPXMutableEventDeferringPolicyClass) Alloc() CPXMutableEventDeferringPo
 	return rv
 }
 
+// # Methods
+//
+//   - [CPXMutableEventDeferringPolicy.SetAdvicePolicy]
+//   - [CPXMutableEventDeferringPolicy.SetFrontmostProcess]
 type CPXMutableEventDeferringPolicy struct {
 	CPXEventDeferringPolicy
 }
@@ -54,8 +58,18 @@ func CPXMutableEventDeferringPolicyFromID(id objc.ID) CPXMutableEventDeferringPo
 var _ ICPXMutableEventDeferringPolicy = CPXMutableEventDeferringPolicy{}
 
 // An interface definition for the [CPXMutableEventDeferringPolicy] class.
+//
+// # Methods
+//
+//   - [ICPXMutableEventDeferringPolicy.SetAdvicePolicy]
+//   - [ICPXMutableEventDeferringPolicy.SetFrontmostProcess]
 type ICPXMutableEventDeferringPolicy interface {
 	ICPXEventDeferringPolicy
+
+	// Topic: Methods
+
+	SetAdvicePolicy(value int64)
+	SetFrontmostProcess(value *CPSProcessRec)
 }
 
 // Init initializes the instance.
@@ -75,4 +89,18 @@ func NewCPXMutableEventDeferringPolicy() CPXMutableEventDeferringPolicy {
 	class := getCPXMutableEventDeferringPolicyClass()
 	rv := objc.SendIfResponds[CPXMutableEventDeferringPolicy](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// SetAdvicePolicy sets the advicePolicy property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SkyLight/CPXMutableEventDeferringPolicy/advicePolicy
+func (c CPXMutableEventDeferringPolicy) SetAdvicePolicy(value int64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setAdvicePolicy:"), value)
+}
+
+// SetFrontmostProcess sets the frontmostProcess property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SkyLight/CPXMutableEventDeferringPolicy/frontmostProcess
+func (c CPXMutableEventDeferringPolicy) SetFrontmostProcess(value *CPSProcessRec) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFrontmostProcess:"), value)
 }

@@ -118,7 +118,7 @@ func NewMLArrayDictionaryFeatureProviderWithDictionaryFeatureProviderArray(array
 }
 
 func (m MLArrayDictionaryFeatureProvider) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLArrayDictionaryFeatureProvider) FeaturesAtIndex(index int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featuresAtIndex:"), index)

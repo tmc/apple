@@ -155,7 +155,7 @@ func NewTTSRegexWithPerlPattern(pattern objectivec.IObject) TTSRegex {
 }
 
 func (t TTSRegex) _matchFromOvectorMatchesStringLength(ovector *uint64, matches int32, string_ string, length uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_matchFromOvector:matches:string:length:"), unsafe.Pointer(ovector), matches, unsafe.Pointer(unsafe.StringData(string_+"\x00")), length)
+	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_matchFromOvector:matches:string:length:"), ovector, matches, unsafe.Pointer(unsafe.StringData(string_+"\x00")), length)
 	return objectivec.Object{ID: rv}
 }
 

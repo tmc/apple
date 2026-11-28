@@ -4,6 +4,7 @@ package virtualization
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -103,22 +104,22 @@ func NewVZSocketSerialPortAttachment() VZSocketSerialPortAttachment {
 
 func NewVZSocketSerialPortAttachmentWithModeAddress(mode int64, address *Sockaddr) VZSocketSerialPortAttachment {
 	instance := getVZSocketSerialPortAttachmentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:address:"), mode, address)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:address:"), mode, unsafe.Pointer(address))
 	return VZSocketSerialPortAttachmentFromID(rv)
 }
 
 func NewVZSocketSerialPortAttachmentWithModeUnixSocketAddress(mode int64, address *SockaddrUn) VZSocketSerialPortAttachment {
 	instance := getVZSocketSerialPortAttachmentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:unixSocketAddress:"), mode, address)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:unixSocketAddress:"), mode, unsafe.Pointer(address))
 	return VZSocketSerialPortAttachmentFromID(rv)
 }
 
 func (v VZSocketSerialPortAttachment) InitWithModeAddress(mode int64, address *Sockaddr) VZSocketSerialPortAttachment {
-	rv := objc.SendIfResponds[VZSocketSerialPortAttachment](v.ID, objc.Sel("initWithMode:address:"), mode, address)
+	rv := objc.SendIfResponds[VZSocketSerialPortAttachment](v.ID, objc.Sel("initWithMode:address:"), mode, unsafe.Pointer(address))
 	return rv
 }
 func (v VZSocketSerialPortAttachment) InitWithModeUnixSocketAddress(mode int64, address *SockaddrUn) VZSocketSerialPortAttachment {
-	rv := objc.SendIfResponds[VZSocketSerialPortAttachment](v.ID, objc.Sel("initWithMode:unixSocketAddress:"), mode, address)
+	rv := objc.SendIfResponds[VZSocketSerialPortAttachment](v.ID, objc.Sel("initWithMode:unixSocketAddress:"), mode, unsafe.Pointer(address))
 	return rv
 }
 

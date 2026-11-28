@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,12 +45,9 @@ func (gc GTReplayRaytraceRequestClass) Alloc() GTReplayRaytraceRequest {
 
 // # Methods
 //
-//   - [GTReplayRaytraceRequest.DispatchUID]
-//   - [GTReplayRaytraceRequest.SetDispatchUID]
+//   - [GTReplayRaytraceRequest.SetStreamHandler]
 //   - [GTReplayRaytraceRequest.StreamRef]
 //   - [GTReplayRaytraceRequest.SetStreamRef]
-//   - [GTReplayRaytraceRequest.StreamHandler]
-//   - [GTReplayRaytraceRequest.SetStreamHandler]
 type GTReplayRaytraceRequest struct {
 	GTReplayRequest
 }
@@ -67,23 +64,17 @@ var _ IGTReplayRaytraceRequest = GTReplayRaytraceRequest{}
 //
 // # Methods
 //
-//   - [IGTReplayRaytraceRequest.DispatchUID]
-//   - [IGTReplayRaytraceRequest.SetDispatchUID]
+//   - [IGTReplayRaytraceRequest.SetStreamHandler]
 //   - [IGTReplayRaytraceRequest.StreamRef]
 //   - [IGTReplayRaytraceRequest.SetStreamRef]
-//   - [IGTReplayRaytraceRequest.StreamHandler]
-//   - [IGTReplayRaytraceRequest.SetStreamHandler]
 type IGTReplayRaytraceRequest interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
+	SetStreamHandler(handler VoidHandler)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
-	StreamHandler() unsafe.Pointer
-	SetStreamHandler(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -117,13 +108,11 @@ func NewGTReplayRaytraceRequestWithCoder(coder objectivec.IObject) GTReplayRaytr
 	return GTReplayRaytraceRequestFromID(rv)
 }
 
-func (g GTReplayRaytraceRequest) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayRaytraceRequest) SetStreamHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setStreamHandler:"), _block0)
 }
-func (g GTReplayRaytraceRequest) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
+
 func (g GTReplayRaytraceRequest) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv
@@ -131,10 +120,18 @@ func (g GTReplayRaytraceRequest) StreamRef() uint64 {
 func (g GTReplayRaytraceRequest) SetStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }
-func (g GTReplayRaytraceRequest) StreamHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("streamHandler"))
-	return rv
-}
-func (g GTReplayRaytraceRequest) SetStreamHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamHandler:"), value)
+
+// SetStreamHandlerSync is a synchronous wrapper around [GTReplayRaytraceRequest.SetStreamHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTReplayRaytraceRequest) SetStreamHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetStreamHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

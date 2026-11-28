@@ -44,10 +44,10 @@ func (gc GTReplayUpdateTerminationClass) Alloc() GTReplayUpdateTermination {
 
 // # Methods
 //
-//   - [GTReplayUpdateTermination.Path]
-//   - [GTReplayUpdateTermination.SetPath]
 //   - [GTReplayUpdateTermination.Connection]
 //   - [GTReplayUpdateTermination.SetConnection]
+//   - [GTReplayUpdateTermination.Path]
+//   - [GTReplayUpdateTermination.SetPath]
 type GTReplayUpdateTermination struct {
 	GTReplayRequest
 }
@@ -64,19 +64,19 @@ var _ IGTReplayUpdateTermination = GTReplayUpdateTermination{}
 //
 // # Methods
 //
-//   - [IGTReplayUpdateTermination.Path]
-//   - [IGTReplayUpdateTermination.SetPath]
 //   - [IGTReplayUpdateTermination.Connection]
 //   - [IGTReplayUpdateTermination.SetConnection]
+//   - [IGTReplayUpdateTermination.Path]
+//   - [IGTReplayUpdateTermination.SetPath]
 type IGTReplayUpdateTermination interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	Path() objectivec.Object
-	SetPath(value objectivec.Object)
 	Connection() objectivec.Object
 	SetConnection(value objectivec.Object)
+	Path() objectivec.Object
+	SetPath(value objectivec.Object)
 }
 
 // Init initializes the instance.
@@ -110,17 +110,17 @@ func NewGTReplayUpdateTerminationWithCoder(coder objectivec.IObject) GTReplayUpd
 	return GTReplayUpdateTerminationFromID(rv)
 }
 
-func (g GTReplayUpdateTermination) Path() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (g GTReplayUpdateTermination) SetPath(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPath:"), value)
-}
 func (g GTReplayUpdateTermination) Connection() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connection"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 func (g GTReplayUpdateTermination) SetConnection(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setConnection:"), value)
+}
+func (g GTReplayUpdateTermination) Path() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (g GTReplayUpdateTermination) SetPath(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPath:"), value)
 }

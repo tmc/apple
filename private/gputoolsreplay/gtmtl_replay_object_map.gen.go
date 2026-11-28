@@ -3,11 +3,12 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,53 +48,24 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 
 // # Methods
 //
-//   - [GTMTLReplayObjectMap.ContentRect]
-//   - [GTMTLReplayObjectMap.InterfaceOrientation]
-//   - [GTMTLReplayObjectMap.Resources]
-//   - [GTMTLReplayObjectMap.DynamicLibraries]
-//   - [GTMTLReplayObjectMap.SetInterfaceOrientation]
-//   - [GTMTLReplayObjectMap.Libraries]
-//   - [GTMTLReplayObjectMap.ResourceForKey]
-//   - [GTMTLReplayObjectMap.EventForKey]
-//   - [GTMTLReplayObjectMap.WindowRect]
-//   - [GTMTLReplayObjectMap.LayerForKey]
-//   - [GTMTLReplayObjectMap.SetLayerForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalCNNPoolingMaxForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalCNNConvolutionForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalCNNDilatedPoolingMaxForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalCNNPoolingAverageForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalCNNUnaryForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalMatrixMultiplicationForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalNDArrayBinaryGradientForKey]
-//   - [GTMTLReplayObjectMap.MPSMatrixPluginForKey]
-//   - [GTMTLReplayObjectMap.MPSNeuralNetworkPluginForKey]
-//   - [GTMTLReplayObjectMap.FunctionForKey]
-//   - [GTMTLReplayObjectMap.MotionEstimationPipelineForKey]
-//   - [GTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
-//   - [GTMTLReplayObjectMap.SetComputePipelineStateForKey]
-//   - [GTMTLReplayObjectMap.SetMTL4CommandAllocatorForKey]
-//   - [GTMTLReplayObjectMap.SetObjectPayloadBindingForKey]
-//   - [GTMTLReplayObjectMap.SetVisibleFunctionTableForKey]
-//   - [GTMTLReplayObjectMap.MPSExternalNDArrayBinaryForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalCNNBinaryForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalCNNConvolutionForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalCNNConvolutionGradientForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalCNNDilatedPoolingMaxForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalCNNNeuronForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalCNNPoolingAverageForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalCNNPoolingMaxForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalCNNSoftMaxForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalCNNUnaryForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalMatrixFullyConnectedForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalMatrixMultiplicationForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalMatrixVectorMultiplicationForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalNDArrayBinaryForKey]
+//   - [GTMTLReplayObjectMap.MPSExternalNDArrayBinaryGradientForKey]
 //   - [GTMTLReplayObjectMap.MPSExternalNDArrayConvolution2DGradientForKey]
+//   - [GTMTLReplayObjectMap.MPSMatrixPluginForKey]
 //   - [GTMTLReplayObjectMap.MPSNDArrayPluginForKey]
-//   - [GTMTLReplayObjectMap.DrawableForKey]
-//   - [GTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
-//   - [GTMTLReplayObjectMap.GlobalTraceIdForEncoderOfType]
-//   - [GTMTLReplayObjectMap.IoScratchBufferAllocatorForKey]
-//   - [GTMTLReplayObjectMap.LogStateForKey]
-//   - [GTMTLReplayObjectMap.RemoveBlitCommandEncoderForKey]
-//   - [GTMTLReplayObjectMap.SetHeapForKey]
-//   - [GTMTLReplayObjectMap.SetMTL4FXTemporalScalerForKey]
-//   - [GTMTLReplayObjectMap.SetRasterizationRateMapForKey]
-//   - [GTMTLReplayObjectMap.SetRenderCommandEncoderForKey]
-//   - [GTMTLReplayObjectMap.SetTextureViewPoolEntryForKey]
+//   - [GTMTLReplayObjectMap.MPSNeuralNetworkPluginForKey]
 //   - [GTMTLReplayObjectMap.AccelerationStructureCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.AccelerationStructureForKey]
 //   - [GTMTLReplayObjectMap.AccelerationStructurePassDescriptorMap]
@@ -118,29 +90,53 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.ComputePassDescriptorMap]
 //   - [GTMTLReplayObjectMap.ComputePipelineDescriptorMap]
 //   - [GTMTLReplayObjectMap.ComputePipelineStateForKey]
+//   - [GTMTLReplayObjectMap.ContentRect]
 //   - [GTMTLReplayObjectMap.CounterSampleBufferForKey]
+//   - [GTMTLReplayObjectMap.DefaultCommandQueue]
+//   - [GTMTLReplayObjectMap.SetDefaultCommandQueue]
+//   - [GTMTLReplayObjectMap.DefaultCommandQueue4]
+//   - [GTMTLReplayObjectMap.SetDefaultCommandQueue4]
+//   - [GTMTLReplayObjectMap.DefaultCompiler]
+//   - [GTMTLReplayObjectMap.SetDefaultCompiler]
+//   - [GTMTLReplayObjectMap.DefaultDevice]
 //   - [GTMTLReplayObjectMap.DepthStencilStateForKey]
 //   - [GTMTLReplayObjectMap.DeviceForKey]
+//   - [GTMTLReplayObjectMap.DrawableForKey]
+//   - [GTMTLReplayObjectMap.DynamicLibraries]
 //   - [GTMTLReplayObjectMap.DynamicLibraryForKey]
+//   - [GTMTLReplayObjectMap.EncodedCommandBuffers]
+//   - [GTMTLReplayObjectMap.SetEncodedCommandBuffers]
 //   - [GTMTLReplayObjectMap.EncoderForKeyOfType]
+//   - [GTMTLReplayObjectMap.EventForKey]
+//   - [GTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
 //   - [GTMTLReplayObjectMap.FenceForKey]
 //   - [GTMTLReplayObjectMap.FrameInterpolatorForKey]
+//   - [GTMTLReplayObjectMap.FunctionForKey]
 //   - [GTMTLReplayObjectMap.FunctionHandleForKey]
 //   - [GTMTLReplayObjectMap.FunctionMap]
 //   - [GTMTLReplayObjectMap.FunctionPointerHandleForKey]
 //   - [GTMTLReplayObjectMap.FunctionPrivateArgumentForKey]
+//   - [GTMTLReplayObjectMap.GlobalResourceResidencySet]
+//   - [GTMTLReplayObjectMap.SetGlobalResourceResidencySet]
+//   - [GTMTLReplayObjectMap.GlobalTraceIdForEncoderOfType]
 //   - [GTMTLReplayObjectMap.HeapForKey]
 //   - [GTMTLReplayObjectMap.IndirectCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.IndirectComputeCommandForKey]
 //   - [GTMTLReplayObjectMap.IndirectRenderCommandForKey]
+//   - [GTMTLReplayObjectMap.InterfaceOrientation]
 //   - [GTMTLReplayObjectMap.IntersectionFunctionTableForKey]
 //   - [GTMTLReplayObjectMap.IoCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.IoCommandQueueForKey]
+//   - [GTMTLReplayObjectMap.IoScratchBufferAllocatorForKey]
 //   - [GTMTLReplayObjectMap.IoScratchBufferForKey]
 //   - [GTMTLReplayObjectMap.IosurfaceForProperties]
 //   - [GTMTLReplayObjectMap.LateEvalEventForKey]
+//   - [GTMTLReplayObjectMap.LayerForKey]
+//   - [GTMTLReplayObjectMap.Libraries]
 //   - [GTMTLReplayObjectMap.LibraryForKey]
+//   - [GTMTLReplayObjectMap.LogStateForKey]
 //   - [GTMTLReplayObjectMap.LogStateMap]
+//   - [GTMTLReplayObjectMap.MotionEstimationPipelineForKey]
 //   - [GTMTLReplayObjectMap.Mtl4ArchiveForKey]
 //   - [GTMTLReplayObjectMap.Mtl4ArgumentTableForKey]
 //   - [GTMTLReplayObjectMap.Mtl4BinaryFunctionForKey]
@@ -152,6 +148,7 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.Mtl4MachineLearningCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.Mtl4MachineLearningPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.Mtl4OpenCommandBufferForKey]
+//   - [GTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.Mtl4TemporalDenoisedScalerMap]
 //   - [GTMTLReplayObjectMap.Mtl4TemporalScalerMap]
 //   - [GTMTLReplayObjectMap.Mtl4fxFrameInterpolatorForKey]
@@ -170,6 +167,7 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.RemoveArgumentEncoderForKey]
 //   - [GTMTLReplayObjectMap.RemoveBinaryArchiveForKey]
 //   - [GTMTLReplayObjectMap.RemoveBinaryLibraryForKey]
+//   - [GTMTLReplayObjectMap.RemoveBlitCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.RemoveBufferForHeapKey]
 //   - [GTMTLReplayObjectMap.RemoveBufferForKey]
 //   - [GTMTLReplayObjectMap.RemoveCommandBufferForKey]
@@ -246,10 +244,12 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.RenderPipelineDescriptorMap]
 //   - [GTMTLReplayObjectMap.RenderPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.ResidencySetForKey]
+//   - [GTMTLReplayObjectMap.ResourceForKey]
 //   - [GTMTLReplayObjectMap.ResourceGroupSPIForKey]
 //   - [GTMTLReplayObjectMap.ResourceStateCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.ResourceStatePassDescriptorMap]
 //   - [GTMTLReplayObjectMap.ResourceViewPoolForKey]
+//   - [GTMTLReplayObjectMap.Resources]
 //   - [GTMTLReplayObjectMap.RestoreIndirectCommandBufferDataMap]
 //   - [GTMTLReplayObjectMap.SamplerStateForKey]
 //   - [GTMTLReplayObjectMap.SetAccelerationStructureForKey]
@@ -261,6 +261,7 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.SetCommandQueueForKey]
 //   - [GTMTLReplayObjectMap.SetComputeCommandEncoderForKey]
+//   - [GTMTLReplayObjectMap.SetComputePipelineStateForKey]
 //   - [GTMTLReplayObjectMap.SetContentRectWindowRectProperties]
 //   - [GTMTLReplayObjectMap.SetCounterSampleBufferForKey]
 //   - [GTMTLReplayObjectMap.SetDeadlineProfileForKey]
@@ -277,6 +278,7 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetFunctionHandleForKey]
 //   - [GTMTLReplayObjectMap.SetFunctionPointerHandleForKey]
 //   - [GTMTLReplayObjectMap.SetFunctionPrivateArgumentForKey]
+//   - [GTMTLReplayObjectMap.SetHeapForKey]
 //   - [GTMTLReplayObjectMap.SetIOCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.SetIOCommandQueueForKey]
 //   - [GTMTLReplayObjectMap.SetIOScratchBufferForKey]
@@ -284,14 +286,17 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetIndirectCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.SetIndirectComputeCommandForKey]
 //   - [GTMTLReplayObjectMap.SetIndirectRenderCommandForKey]
+//   - [GTMTLReplayObjectMap.SetInterfaceOrientation]
 //   - [GTMTLReplayObjectMap.SetIntersectionFunctionTableForKey]
 //   - [GTMTLReplayObjectMap.SetLateEvalEventForKey]
+//   - [GTMTLReplayObjectMap.SetLayerForKey]
 //   - [GTMTLReplayObjectMap.SetLibraryForKey]
 //   - [GTMTLReplayObjectMap.SetLogStateForKey]
 //   - [GTMTLReplayObjectMap.SetMPSExternalPluginBaseForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4ArchiveForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4ArgumentTableForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4BinaryFunctionForKey]
+//   - [GTMTLReplayObjectMap.SetMTL4CommandAllocatorForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4CommandBufferForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4CommandQueueForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4CompilerForKey]
@@ -299,13 +304,17 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetMTL4FXFrameInterpolatorForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4FXSpatialScalerForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4FXTemporalDenoisedScalerForKey]
+//   - [GTMTLReplayObjectMap.SetMTL4FXTemporalScalerForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4MachineLearningCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4MachineLearningPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4OpenCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.SetMTL4RenderCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.SetMotionEstimationPipelineForKey]
+//   - [GTMTLReplayObjectMap.SetObjectPayloadBindingForKey]
 //   - [GTMTLReplayObjectMap.SetParallelRenderCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.SetPipelineLibrarySPIForKey]
+//   - [GTMTLReplayObjectMap.SetRasterizationRateMapForKey]
+//   - [GTMTLReplayObjectMap.SetRenderCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.SetRenderPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.SetResidencySetForKey]
 //   - [GTMTLReplayObjectMap.SetResourceGroupSPIForKey]
@@ -319,7 +328,9 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetTensorForKey]
 //   - [GTMTLReplayObjectMap.SetTextureForKey]
 //   - [GTMTLReplayObjectMap.SetTextureViewPoolForKey]
+//   - [GTMTLReplayObjectMap.SetTextureViewPoolEntryForKey]
 //   - [GTMTLReplayObjectMap.SetVideoCommandEncoderForKey]
+//   - [GTMTLReplayObjectMap.SetVisibleFunctionTableForKey]
 //   - [GTMTLReplayObjectMap.SharedEventForKey]
 //   - [GTMTLReplayObjectMap.SharedEventHandleForKey]
 //   - [GTMTLReplayObjectMap.SpatialScalerForKey]
@@ -336,18 +347,8 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.VideoCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.VisibleFunctionTableForKey]
 //   - [GTMTLReplayObjectMap.WindowProperties]
+//   - [GTMTLReplayObjectMap.WindowRect]
 //   - [GTMTLReplayObjectMap.InitWithDevice]
-//   - [GTMTLReplayObjectMap.DefaultDevice]
-//   - [GTMTLReplayObjectMap.DefaultCompiler]
-//   - [GTMTLReplayObjectMap.SetDefaultCompiler]
-//   - [GTMTLReplayObjectMap.DefaultCommandQueue]
-//   - [GTMTLReplayObjectMap.SetDefaultCommandQueue]
-//   - [GTMTLReplayObjectMap.DefaultCommandQueue4]
-//   - [GTMTLReplayObjectMap.SetDefaultCommandQueue4]
-//   - [GTMTLReplayObjectMap.GlobalResourceResidencySet]
-//   - [GTMTLReplayObjectMap.SetGlobalResourceResidencySet]
-//   - [GTMTLReplayObjectMap.EncodedCommandBuffers]
-//   - [GTMTLReplayObjectMap.SetEncodedCommandBuffers]
 type GTMTLReplayObjectMap struct {
 	objectivec.Object
 }
@@ -364,53 +365,24 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //
 // # Methods
 //
-//   - [IGTMTLReplayObjectMap.ContentRect]
-//   - [IGTMTLReplayObjectMap.InterfaceOrientation]
-//   - [IGTMTLReplayObjectMap.Resources]
-//   - [IGTMTLReplayObjectMap.DynamicLibraries]
-//   - [IGTMTLReplayObjectMap.SetInterfaceOrientation]
-//   - [IGTMTLReplayObjectMap.Libraries]
-//   - [IGTMTLReplayObjectMap.ResourceForKey]
-//   - [IGTMTLReplayObjectMap.EventForKey]
-//   - [IGTMTLReplayObjectMap.WindowRect]
-//   - [IGTMTLReplayObjectMap.LayerForKey]
-//   - [IGTMTLReplayObjectMap.SetLayerForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalCNNPoolingMaxForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalCNNConvolutionForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalCNNDilatedPoolingMaxForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalCNNPoolingAverageForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalCNNUnaryForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalMatrixMultiplicationForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalNDArrayBinaryGradientForKey]
-//   - [IGTMTLReplayObjectMap.MPSMatrixPluginForKey]
-//   - [IGTMTLReplayObjectMap.MPSNeuralNetworkPluginForKey]
-//   - [IGTMTLReplayObjectMap.FunctionForKey]
-//   - [IGTMTLReplayObjectMap.MotionEstimationPipelineForKey]
-//   - [IGTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
-//   - [IGTMTLReplayObjectMap.SetComputePipelineStateForKey]
-//   - [IGTMTLReplayObjectMap.SetMTL4CommandAllocatorForKey]
-//   - [IGTMTLReplayObjectMap.SetObjectPayloadBindingForKey]
-//   - [IGTMTLReplayObjectMap.SetVisibleFunctionTableForKey]
-//   - [IGTMTLReplayObjectMap.MPSExternalNDArrayBinaryForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalCNNBinaryForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalCNNConvolutionForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalCNNConvolutionGradientForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalCNNDilatedPoolingMaxForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalCNNNeuronForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalCNNPoolingAverageForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalCNNPoolingMaxForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalCNNSoftMaxForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalCNNUnaryForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalMatrixFullyConnectedForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalMatrixMultiplicationForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalMatrixVectorMultiplicationForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalNDArrayBinaryForKey]
+//   - [IGTMTLReplayObjectMap.MPSExternalNDArrayBinaryGradientForKey]
 //   - [IGTMTLReplayObjectMap.MPSExternalNDArrayConvolution2DGradientForKey]
+//   - [IGTMTLReplayObjectMap.MPSMatrixPluginForKey]
 //   - [IGTMTLReplayObjectMap.MPSNDArrayPluginForKey]
-//   - [IGTMTLReplayObjectMap.DrawableForKey]
-//   - [IGTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
-//   - [IGTMTLReplayObjectMap.GlobalTraceIdForEncoderOfType]
-//   - [IGTMTLReplayObjectMap.IoScratchBufferAllocatorForKey]
-//   - [IGTMTLReplayObjectMap.LogStateForKey]
-//   - [IGTMTLReplayObjectMap.RemoveBlitCommandEncoderForKey]
-//   - [IGTMTLReplayObjectMap.SetHeapForKey]
-//   - [IGTMTLReplayObjectMap.SetMTL4FXTemporalScalerForKey]
-//   - [IGTMTLReplayObjectMap.SetRasterizationRateMapForKey]
-//   - [IGTMTLReplayObjectMap.SetRenderCommandEncoderForKey]
-//   - [IGTMTLReplayObjectMap.SetTextureViewPoolEntryForKey]
+//   - [IGTMTLReplayObjectMap.MPSNeuralNetworkPluginForKey]
 //   - [IGTMTLReplayObjectMap.AccelerationStructureCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.AccelerationStructureForKey]
 //   - [IGTMTLReplayObjectMap.AccelerationStructurePassDescriptorMap]
@@ -435,29 +407,53 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.ComputePassDescriptorMap]
 //   - [IGTMTLReplayObjectMap.ComputePipelineDescriptorMap]
 //   - [IGTMTLReplayObjectMap.ComputePipelineStateForKey]
+//   - [IGTMTLReplayObjectMap.ContentRect]
 //   - [IGTMTLReplayObjectMap.CounterSampleBufferForKey]
+//   - [IGTMTLReplayObjectMap.DefaultCommandQueue]
+//   - [IGTMTLReplayObjectMap.SetDefaultCommandQueue]
+//   - [IGTMTLReplayObjectMap.DefaultCommandQueue4]
+//   - [IGTMTLReplayObjectMap.SetDefaultCommandQueue4]
+//   - [IGTMTLReplayObjectMap.DefaultCompiler]
+//   - [IGTMTLReplayObjectMap.SetDefaultCompiler]
+//   - [IGTMTLReplayObjectMap.DefaultDevice]
 //   - [IGTMTLReplayObjectMap.DepthStencilStateForKey]
 //   - [IGTMTLReplayObjectMap.DeviceForKey]
+//   - [IGTMTLReplayObjectMap.DrawableForKey]
+//   - [IGTMTLReplayObjectMap.DynamicLibraries]
 //   - [IGTMTLReplayObjectMap.DynamicLibraryForKey]
+//   - [IGTMTLReplayObjectMap.EncodedCommandBuffers]
+//   - [IGTMTLReplayObjectMap.SetEncodedCommandBuffers]
 //   - [IGTMTLReplayObjectMap.EncoderForKeyOfType]
+//   - [IGTMTLReplayObjectMap.EventForKey]
+//   - [IGTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
 //   - [IGTMTLReplayObjectMap.FenceForKey]
 //   - [IGTMTLReplayObjectMap.FrameInterpolatorForKey]
+//   - [IGTMTLReplayObjectMap.FunctionForKey]
 //   - [IGTMTLReplayObjectMap.FunctionHandleForKey]
 //   - [IGTMTLReplayObjectMap.FunctionMap]
 //   - [IGTMTLReplayObjectMap.FunctionPointerHandleForKey]
 //   - [IGTMTLReplayObjectMap.FunctionPrivateArgumentForKey]
+//   - [IGTMTLReplayObjectMap.GlobalResourceResidencySet]
+//   - [IGTMTLReplayObjectMap.SetGlobalResourceResidencySet]
+//   - [IGTMTLReplayObjectMap.GlobalTraceIdForEncoderOfType]
 //   - [IGTMTLReplayObjectMap.HeapForKey]
 //   - [IGTMTLReplayObjectMap.IndirectCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.IndirectComputeCommandForKey]
 //   - [IGTMTLReplayObjectMap.IndirectRenderCommandForKey]
+//   - [IGTMTLReplayObjectMap.InterfaceOrientation]
 //   - [IGTMTLReplayObjectMap.IntersectionFunctionTableForKey]
 //   - [IGTMTLReplayObjectMap.IoCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.IoCommandQueueForKey]
+//   - [IGTMTLReplayObjectMap.IoScratchBufferAllocatorForKey]
 //   - [IGTMTLReplayObjectMap.IoScratchBufferForKey]
 //   - [IGTMTLReplayObjectMap.IosurfaceForProperties]
 //   - [IGTMTLReplayObjectMap.LateEvalEventForKey]
+//   - [IGTMTLReplayObjectMap.LayerForKey]
+//   - [IGTMTLReplayObjectMap.Libraries]
 //   - [IGTMTLReplayObjectMap.LibraryForKey]
+//   - [IGTMTLReplayObjectMap.LogStateForKey]
 //   - [IGTMTLReplayObjectMap.LogStateMap]
+//   - [IGTMTLReplayObjectMap.MotionEstimationPipelineForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4ArchiveForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4ArgumentTableForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4BinaryFunctionForKey]
@@ -469,6 +465,7 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.Mtl4MachineLearningCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4MachineLearningPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4OpenCommandBufferForKey]
+//   - [IGTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4TemporalDenoisedScalerMap]
 //   - [IGTMTLReplayObjectMap.Mtl4TemporalScalerMap]
 //   - [IGTMTLReplayObjectMap.Mtl4fxFrameInterpolatorForKey]
@@ -487,6 +484,7 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.RemoveArgumentEncoderForKey]
 //   - [IGTMTLReplayObjectMap.RemoveBinaryArchiveForKey]
 //   - [IGTMTLReplayObjectMap.RemoveBinaryLibraryForKey]
+//   - [IGTMTLReplayObjectMap.RemoveBlitCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.RemoveBufferForHeapKey]
 //   - [IGTMTLReplayObjectMap.RemoveBufferForKey]
 //   - [IGTMTLReplayObjectMap.RemoveCommandBufferForKey]
@@ -563,10 +561,12 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.RenderPipelineDescriptorMap]
 //   - [IGTMTLReplayObjectMap.RenderPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.ResidencySetForKey]
+//   - [IGTMTLReplayObjectMap.ResourceForKey]
 //   - [IGTMTLReplayObjectMap.ResourceGroupSPIForKey]
 //   - [IGTMTLReplayObjectMap.ResourceStateCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.ResourceStatePassDescriptorMap]
 //   - [IGTMTLReplayObjectMap.ResourceViewPoolForKey]
+//   - [IGTMTLReplayObjectMap.Resources]
 //   - [IGTMTLReplayObjectMap.RestoreIndirectCommandBufferDataMap]
 //   - [IGTMTLReplayObjectMap.SamplerStateForKey]
 //   - [IGTMTLReplayObjectMap.SetAccelerationStructureForKey]
@@ -578,6 +578,7 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetCommandQueueForKey]
 //   - [IGTMTLReplayObjectMap.SetComputeCommandEncoderForKey]
+//   - [IGTMTLReplayObjectMap.SetComputePipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.SetContentRectWindowRectProperties]
 //   - [IGTMTLReplayObjectMap.SetCounterSampleBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetDeadlineProfileForKey]
@@ -594,6 +595,7 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetFunctionHandleForKey]
 //   - [IGTMTLReplayObjectMap.SetFunctionPointerHandleForKey]
 //   - [IGTMTLReplayObjectMap.SetFunctionPrivateArgumentForKey]
+//   - [IGTMTLReplayObjectMap.SetHeapForKey]
 //   - [IGTMTLReplayObjectMap.SetIOCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetIOCommandQueueForKey]
 //   - [IGTMTLReplayObjectMap.SetIOScratchBufferForKey]
@@ -601,14 +603,17 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetIndirectCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetIndirectComputeCommandForKey]
 //   - [IGTMTLReplayObjectMap.SetIndirectRenderCommandForKey]
+//   - [IGTMTLReplayObjectMap.SetInterfaceOrientation]
 //   - [IGTMTLReplayObjectMap.SetIntersectionFunctionTableForKey]
 //   - [IGTMTLReplayObjectMap.SetLateEvalEventForKey]
+//   - [IGTMTLReplayObjectMap.SetLayerForKey]
 //   - [IGTMTLReplayObjectMap.SetLibraryForKey]
 //   - [IGTMTLReplayObjectMap.SetLogStateForKey]
 //   - [IGTMTLReplayObjectMap.SetMPSExternalPluginBaseForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4ArchiveForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4ArgumentTableForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4BinaryFunctionForKey]
+//   - [IGTMTLReplayObjectMap.SetMTL4CommandAllocatorForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4CommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4CommandQueueForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4CompilerForKey]
@@ -616,13 +621,17 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetMTL4FXFrameInterpolatorForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4FXSpatialScalerForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4FXTemporalDenoisedScalerForKey]
+//   - [IGTMTLReplayObjectMap.SetMTL4FXTemporalScalerForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4MachineLearningCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4MachineLearningPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4OpenCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.SetMTL4RenderCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.SetMotionEstimationPipelineForKey]
+//   - [IGTMTLReplayObjectMap.SetObjectPayloadBindingForKey]
 //   - [IGTMTLReplayObjectMap.SetParallelRenderCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.SetPipelineLibrarySPIForKey]
+//   - [IGTMTLReplayObjectMap.SetRasterizationRateMapForKey]
+//   - [IGTMTLReplayObjectMap.SetRenderCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.SetRenderPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.SetResidencySetForKey]
 //   - [IGTMTLReplayObjectMap.SetResourceGroupSPIForKey]
@@ -636,7 +645,9 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetTensorForKey]
 //   - [IGTMTLReplayObjectMap.SetTextureForKey]
 //   - [IGTMTLReplayObjectMap.SetTextureViewPoolForKey]
+//   - [IGTMTLReplayObjectMap.SetTextureViewPoolEntryForKey]
 //   - [IGTMTLReplayObjectMap.SetVideoCommandEncoderForKey]
+//   - [IGTMTLReplayObjectMap.SetVisibleFunctionTableForKey]
 //   - [IGTMTLReplayObjectMap.SharedEventForKey]
 //   - [IGTMTLReplayObjectMap.SharedEventHandleForKey]
 //   - [IGTMTLReplayObjectMap.SpatialScalerForKey]
@@ -653,74 +664,35 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.VideoCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.VisibleFunctionTableForKey]
 //   - [IGTMTLReplayObjectMap.WindowProperties]
+//   - [IGTMTLReplayObjectMap.WindowRect]
 //   - [IGTMTLReplayObjectMap.InitWithDevice]
-//   - [IGTMTLReplayObjectMap.DefaultDevice]
-//   - [IGTMTLReplayObjectMap.DefaultCompiler]
-//   - [IGTMTLReplayObjectMap.SetDefaultCompiler]
-//   - [IGTMTLReplayObjectMap.DefaultCommandQueue]
-//   - [IGTMTLReplayObjectMap.SetDefaultCommandQueue]
-//   - [IGTMTLReplayObjectMap.DefaultCommandQueue4]
-//   - [IGTMTLReplayObjectMap.SetDefaultCommandQueue4]
-//   - [IGTMTLReplayObjectMap.GlobalResourceResidencySet]
-//   - [IGTMTLReplayObjectMap.SetGlobalResourceResidencySet]
-//   - [IGTMTLReplayObjectMap.EncodedCommandBuffers]
-//   - [IGTMTLReplayObjectMap.SetEncodedCommandBuffers]
 type IGTMTLReplayObjectMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ContentRect() unsafe.Pointer
-	InterfaceOrientation() int64
-	Resources() objectivec.IObject
-	DynamicLibraries() objectivec.IObject
-	SetInterfaceOrientation(orientation int64)
-	Libraries() objectivec.IObject
-	ResourceForKey(key uint64) objectivec.IObject
-	EventForKey(key uint64) objectivec.IObject
-	WindowRect() unsafe.Pointer
-	LayerForKey(key uint64) objectivec.IObject
-	SetLayerForKey(layer objectivec.IObject, key uint64)
-	MPSExternalCNNPoolingMaxForKey(key uint64) objectivec.IObject
-	MPSExternalCNNConvolutionForKey(key uint64) objectivec.IObject
-	MPSExternalCNNDilatedPoolingMaxForKey(key uint64) objectivec.IObject
-	MPSExternalCNNPoolingAverageForKey(key uint64) objectivec.IObject
-	MPSExternalCNNUnaryForKey(key uint64) objectivec.IObject
-	MPSExternalMatrixMultiplicationForKey(key uint64) objectivec.IObject
-	MPSExternalNDArrayBinaryGradientForKey(key uint64) objectivec.IObject
-	MPSMatrixPluginForKey(key uint64) objectivec.IObject
-	MPSNeuralNetworkPluginForKey(key uint64) objectivec.IObject
-	FunctionForKey(key uint64) objectivec.IObject
-	MotionEstimationPipelineForKey(key uint64) objectivec.IObject
-	Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject
-	SetComputePipelineStateForKey(state objectivec.IObject, key uint64)
-	SetMTL4CommandAllocatorForKey(allocator objectivec.IObject, key uint64)
-	SetObjectPayloadBindingForKey(binding objectivec.IObject, key uint64)
-	SetVisibleFunctionTableForKey(table objectivec.IObject, key uint64)
-	MPSExternalNDArrayBinaryForKey(key uint64) objectivec.IObject
 	MPSExternalCNNBinaryForKey(key uint64) objectivec.IObject
+	MPSExternalCNNConvolutionForKey(key uint64) objectivec.IObject
 	MPSExternalCNNConvolutionGradientForKey(key uint64) objectivec.IObject
+	MPSExternalCNNDilatedPoolingMaxForKey(key uint64) objectivec.IObject
 	MPSExternalCNNNeuronForKey(key uint64) objectivec.IObject
+	MPSExternalCNNPoolingAverageForKey(key uint64) objectivec.IObject
+	MPSExternalCNNPoolingMaxForKey(key uint64) objectivec.IObject
 	MPSExternalCNNSoftMaxForKey(key uint64) objectivec.IObject
+	MPSExternalCNNUnaryForKey(key uint64) objectivec.IObject
 	MPSExternalMatrixFullyConnectedForKey(key uint64) objectivec.IObject
+	MPSExternalMatrixMultiplicationForKey(key uint64) objectivec.IObject
 	MPSExternalMatrixVectorMultiplicationForKey(key uint64) objectivec.IObject
+	MPSExternalNDArrayBinaryForKey(key uint64) objectivec.IObject
+	MPSExternalNDArrayBinaryGradientForKey(key uint64) objectivec.IObject
 	MPSExternalNDArrayConvolution2DGradientForKey(key uint64) objectivec.IObject
+	MPSMatrixPluginForKey(key uint64) objectivec.IObject
 	MPSNDArrayPluginForKey(key uint64) objectivec.IObject
-	DrawableForKey(key uint64) objectivec.IObject
-	ExecuteIndirectCommandBufferMap() objectivec.IObject
-	GlobalTraceIdForEncoderOfType(encoder uint64, type_ bool) uint32
-	IoScratchBufferAllocatorForKey(key uint64) objectivec.IObject
-	LogStateForKey(key uint64) objectivec.IObject
-	RemoveBlitCommandEncoderForKey(key uint64)
-	SetHeapForKey(heap objectivec.IObject, key uint64)
-	SetMTL4FXTemporalScalerForKey(scaler objectivec.IObject, key uint64)
-	SetRasterizationRateMapForKey(map_ objectivec.IObject, key uint64)
-	SetRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64)
-	SetTextureViewPoolEntryForKey(entry objectivec.IObject, key uint64)
+	MPSNeuralNetworkPluginForKey(key uint64) objectivec.IObject
 	AccelerationStructureCommandEncoderForKey(key uint64) objectivec.IObject
 	AccelerationStructureForKey(key uint64) objectivec.IObject
 	AccelerationStructurePassDescriptorMap() objectivec.IObject
-	AddGlobalResidencySetToMTL4Queue(queue objectivec.IObject)
+	AddGlobalResidencySetToMTL4Queue(mTL4Queue objectivec.IObject)
 	AddGlobalResidencySetToQueue(queue objectivec.IObject)
 	AddToGlobalResidencySet(set objectivec.IObject)
 	AddUnusedResourceKey(key uint64)
@@ -735,35 +707,59 @@ type IGTMTLReplayObjectMap interface {
 	CleanUpResidencySet(set objectivec.IObject)
 	CommandBufferForKey(key uint64) objectivec.IObject
 	CommandQueueForKey(key uint64) objectivec.IObject
-	CommitCommandBuffers(buffers *kernel.ID)
-	CommitCommandBuffersMtl4CompletionHandler(buffers *kernel.ID, handler unsafe.Pointer)
+	CommitCommandBuffers(buffers *GTMTLReplayController)
+	CommitCommandBuffersMtl4CompletionHandler(buffers *GTMTLReplayController, handler ErrorHandler)
 	ComputeCommandEncoderForKey(key uint64) objectivec.IObject
 	ComputePassDescriptorMap() objectivec.IObject
 	ComputePipelineDescriptorMap() objectivec.IObject
 	ComputePipelineStateForKey(key uint64) objectivec.IObject
+	ContentRect() corefoundation.CGRect
 	CounterSampleBufferForKey(key uint64) objectivec.IObject
+	DefaultCommandQueue() unsafe.Pointer
+	SetDefaultCommandQueue(value unsafe.Pointer)
+	DefaultCommandQueue4() unsafe.Pointer
+	SetDefaultCommandQueue4(value unsafe.Pointer)
+	DefaultCompiler() unsafe.Pointer
+	SetDefaultCompiler(value unsafe.Pointer)
+	DefaultDevice() unsafe.Pointer
 	DepthStencilStateForKey(key uint64) objectivec.IObject
 	DeviceForKey(key uint64) objectivec.IObject
+	DrawableForKey(key uint64) objectivec.IObject
+	DynamicLibraries() objectivec.IObject
 	DynamicLibraryForKey(key uint64) objectivec.IObject
+	EncodedCommandBuffers() foundation.INSArray
+	SetEncodedCommandBuffers(value foundation.INSArray)
 	EncoderForKeyOfType(key uint64, type_ uint32) objectivec.IObject
+	EventForKey(key uint64) objectivec.IObject
+	ExecuteIndirectCommandBufferMap() objectivec.IObject
 	FenceForKey(key uint64) objectivec.IObject
 	FrameInterpolatorForKey(key uint64) objectivec.IObject
+	FunctionForKey(key uint64) objectivec.IObject
 	FunctionHandleForKey(key uint64) objectivec.IObject
 	FunctionMap() objectivec.IObject
 	FunctionPointerHandleForKey(key uint64) objectivec.IObject
 	FunctionPrivateArgumentForKey(key uint64) objectivec.IObject
+	GlobalResourceResidencySet() unsafe.Pointer
+	SetGlobalResourceResidencySet(value unsafe.Pointer)
+	GlobalTraceIdForEncoderOfType(encoder uint64, type_ bool) uint32
 	HeapForKey(key uint64) objectivec.IObject
 	IndirectCommandBufferForKey(key uint64) objectivec.IObject
 	IndirectComputeCommandForKey(key uint64) objectivec.IObject
 	IndirectRenderCommandForKey(key uint64) objectivec.IObject
+	InterfaceOrientation() int64
 	IntersectionFunctionTableForKey(key uint64) objectivec.IObject
 	IoCommandBufferForKey(key uint64) objectivec.IObject
 	IoCommandQueueForKey(key uint64) objectivec.IObject
+	IoScratchBufferAllocatorForKey(key uint64) objectivec.IObject
 	IoScratchBufferForKey(key uint64) objectivec.IObject
 	IosurfaceForProperties(properties objectivec.IObject) objectivec.IObject
 	LateEvalEventForKey(key uint64) objectivec.IObject
+	LayerForKey(key uint64) objectivec.IObject
+	Libraries() objectivec.IObject
 	LibraryForKey(key uint64) objectivec.IObject
+	LogStateForKey(key uint64) objectivec.IObject
 	LogStateMap() objectivec.IObject
+	MotionEstimationPipelineForKey(key uint64) objectivec.IObject
 	Mtl4ArchiveForKey(key uint64) objectivec.IObject
 	Mtl4ArgumentTableForKey(key uint64) objectivec.IObject
 	Mtl4BinaryFunctionForKey(key uint64) objectivec.IObject
@@ -775,6 +771,7 @@ type IGTMTLReplayObjectMap interface {
 	Mtl4MachineLearningCommandEncoderForKey(key uint64) objectivec.IObject
 	Mtl4MachineLearningPipelineStateForKey(key uint64) objectivec.IObject
 	Mtl4OpenCommandBufferForKey(key uint64) objectivec.IObject
+	Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject
 	Mtl4TemporalDenoisedScalerMap() objectivec.IObject
 	Mtl4TemporalScalerMap() objectivec.IObject
 	Mtl4fxFrameInterpolatorForKey(key uint64) objectivec.IObject
@@ -793,6 +790,7 @@ type IGTMTLReplayObjectMap interface {
 	RemoveArgumentEncoderForKey(key uint64)
 	RemoveBinaryArchiveForKey(key uint64)
 	RemoveBinaryLibraryForKey(key uint64)
+	RemoveBlitCommandEncoderForKey(key uint64)
 	RemoveBufferForHeapKey(key uint64)
 	RemoveBufferForKey(key uint64)
 	RemoveCommandBufferForKey(key uint64)
@@ -869,10 +867,12 @@ type IGTMTLReplayObjectMap interface {
 	RenderPipelineDescriptorMap() objectivec.IObject
 	RenderPipelineStateForKey(key uint64) objectivec.IObject
 	ResidencySetForKey(key uint64) objectivec.IObject
+	ResourceForKey(key uint64) objectivec.IObject
 	ResourceGroupSPIForKey(key uint64) objectivec.IObject
 	ResourceStateCommandEncoderForKey(key uint64) objectivec.IObject
 	ResourceStatePassDescriptorMap() objectivec.IObject
 	ResourceViewPoolForKey(key uint64) objectivec.IObject
+	Resources() objectivec.IObject
 	RestoreIndirectCommandBufferDataMap() objectivec.IObject
 	SamplerStateForKey(key uint64) objectivec.IObject
 	SetAccelerationStructureForKey(structure objectivec.IObject, key uint64)
@@ -884,7 +884,8 @@ type IGTMTLReplayObjectMap interface {
 	SetCommandBufferForKey(buffer objectivec.IObject, key uint64)
 	SetCommandQueueForKey(queue objectivec.IObject, key uint64)
 	SetComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64)
-	SetContentRectWindowRectProperties(rect unsafe.Pointer, rect2 unsafe.Pointer, properties objectivec.IObject)
+	SetComputePipelineStateForKey(state objectivec.IObject, key uint64)
+	SetContentRectWindowRectProperties(rect corefoundation.CGRect, rect2 corefoundation.CGRect, properties objectivec.IObject)
 	SetCounterSampleBufferForKey(buffer objectivec.IObject, key uint64)
 	SetDeadlineProfileForKey(profile objectivec.IObject, key uint64)
 	SetDebugCommandEncoderForKey(encoder objectivec.IObject, key uint64)
@@ -900,6 +901,7 @@ type IGTMTLReplayObjectMap interface {
 	SetFunctionHandleForKey(handle objectivec.IObject, key uint64)
 	SetFunctionPointerHandleForKey(handle objectivec.IObject, key uint64)
 	SetFunctionPrivateArgumentForKey(argument objectivec.IObject, key uint64)
+	SetHeapForKey(heap objectivec.IObject, key uint64)
 	SetIOCommandBufferForKey(buffer objectivec.IObject, key uint64)
 	SetIOCommandQueueForKey(queue objectivec.IObject, key uint64)
 	SetIOScratchBufferForKey(buffer objectivec.IObject, key uint64)
@@ -907,28 +909,35 @@ type IGTMTLReplayObjectMap interface {
 	SetIndirectCommandBufferForKey(buffer objectivec.IObject, key uint64)
 	SetIndirectComputeCommandForKey(command objectivec.IObject, key uint64)
 	SetIndirectRenderCommandForKey(command objectivec.IObject, key uint64)
+	SetInterfaceOrientation(orientation int64)
 	SetIntersectionFunctionTableForKey(table objectivec.IObject, key uint64)
 	SetLateEvalEventForKey(event objectivec.IObject, key uint64)
+	SetLayerForKey(layer objectivec.IObject, key uint64)
 	SetLibraryForKey(library objectivec.IObject, key uint64)
 	SetLogStateForKey(state objectivec.IObject, key uint64)
 	SetMPSExternalPluginBaseForKey(base objectivec.IObject, key uint64)
-	SetMTL4ArchiveForKey(archive objectivec.IObject, key uint64)
+	SetMTL4ArchiveForKey(mTL4Archive objectivec.IObject, key uint64)
 	SetMTL4ArgumentTableForKey(table objectivec.IObject, key uint64)
 	SetMTL4BinaryFunctionForKey(function objectivec.IObject, key uint64)
+	SetMTL4CommandAllocatorForKey(allocator objectivec.IObject, key uint64)
 	SetMTL4CommandBufferForKey(buffer objectivec.IObject, key uint64)
 	SetMTL4CommandQueueForKey(queue objectivec.IObject, key uint64)
-	SetMTL4CompilerForKey(compiler objectivec.IObject, key uint64)
+	SetMTL4CompilerForKey(mTL4Compiler objectivec.IObject, key uint64)
 	SetMTL4ComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64)
 	SetMTL4FXFrameInterpolatorForKey(interpolator objectivec.IObject, key uint64)
 	SetMTL4FXSpatialScalerForKey(scaler objectivec.IObject, key uint64)
 	SetMTL4FXTemporalDenoisedScalerForKey(scaler objectivec.IObject, key uint64)
+	SetMTL4FXTemporalScalerForKey(scaler objectivec.IObject, key uint64)
 	SetMTL4MachineLearningCommandEncoderForKey(encoder objectivec.IObject, key uint64)
 	SetMTL4MachineLearningPipelineStateForKey(state objectivec.IObject, key uint64)
 	SetMTL4OpenCommandBufferForKey(buffer objectivec.IObject, key uint64)
 	SetMTL4RenderCommandEncoderForKey(encoder objectivec.IObject, key uint64)
 	SetMotionEstimationPipelineForKey(pipeline objectivec.IObject, key uint64)
+	SetObjectPayloadBindingForKey(binding objectivec.IObject, key uint64)
 	SetParallelRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64)
 	SetPipelineLibrarySPIForKey(spi objectivec.IObject, key uint64)
+	SetRasterizationRateMapForKey(map_ objectivec.IObject, key uint64)
+	SetRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64)
 	SetRenderPipelineStateForKey(state objectivec.IObject, key uint64)
 	SetResidencySetForKey(set objectivec.IObject, key uint64)
 	SetResourceGroupSPIForKey(spi objectivec.IObject, key uint64)
@@ -942,7 +951,9 @@ type IGTMTLReplayObjectMap interface {
 	SetTensorForKey(tensor objectivec.IObject, key uint64)
 	SetTextureForKey(texture objectivec.IObject, key uint64)
 	SetTextureViewPoolForKey(pool objectivec.IObject, key uint64)
+	SetTextureViewPoolEntryForKey(entry objectivec.IObject, key uint64)
 	SetVideoCommandEncoderForKey(encoder objectivec.IObject, key uint64)
+	SetVisibleFunctionTableForKey(table objectivec.IObject, key uint64)
 	SharedEventForKey(key uint64) objectivec.IObject
 	SharedEventHandleForKey(key uint64) objectivec.IObject
 	SpatialScalerForKey(key uint64) objectivec.IObject
@@ -959,18 +970,8 @@ type IGTMTLReplayObjectMap interface {
 	VideoCommandEncoderForKey(key uint64) objectivec.IObject
 	VisibleFunctionTableForKey(key uint64) objectivec.IObject
 	WindowProperties() objectivec.IObject
+	WindowRect() corefoundation.CGRect
 	InitWithDevice(device objectivec.IObject) GTMTLReplayObjectMap
-	DefaultDevice() unsafe.Pointer
-	DefaultCompiler() unsafe.Pointer
-	SetDefaultCompiler(value unsafe.Pointer)
-	DefaultCommandQueue() unsafe.Pointer
-	SetDefaultCommandQueue(value unsafe.Pointer)
-	DefaultCommandQueue4() unsafe.Pointer
-	SetDefaultCommandQueue4(value unsafe.Pointer)
-	GlobalResourceResidencySet() unsafe.Pointer
-	SetGlobalResourceResidencySet(value unsafe.Pointer)
-	EncodedCommandBuffers() foundation.INSArray
-	SetEncodedCommandBuffers(value foundation.INSArray)
 }
 
 // Init initializes the instance.
@@ -998,181 +999,77 @@ func NewGTMTLReplayObjectMapWithDevice(device objectivec.IObject) GTMTLReplayObj
 	return GTMTLReplayObjectMapFromID(rv)
 }
 
-func (g GTMTLReplayObjectMap) ContentRect() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("contentRect"))
-	return rv
-}
-func (g GTMTLReplayObjectMap) InterfaceOrientation() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("interfaceOrientation"))
-	return rv
-}
-func (g GTMTLReplayObjectMap) Resources() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resources"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) DynamicLibraries() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dynamicLibraries"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) SetInterfaceOrientation(orientation int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setInterfaceOrientation:"), orientation)
-}
-func (g GTMTLReplayObjectMap) Libraries() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraries"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) ResourceForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) EventForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("eventForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) WindowRect() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("windowRect"))
-	return rv
-}
-func (g GTMTLReplayObjectMap) LayerForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("layerForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) SetLayerForKey(layer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLayer:forKey:"), layer, key)
-}
-func (g GTMTLReplayObjectMap) MPSExternalCNNPoolingMaxForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNPoolingMaxForKey:"), key)
+func (g GTMTLReplayObjectMap) MPSExternalCNNBinaryForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNBinaryForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) MPSExternalCNNConvolutionForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNConvolutionForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayObjectMap) MPSExternalCNNDilatedPoolingMaxForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNDilatedPoolingMaxForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSExternalCNNPoolingAverageForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNPoolingAverageForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSExternalCNNUnaryForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNUnaryForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSExternalMatrixMultiplicationForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalMatrixMultiplicationForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSExternalNDArrayBinaryGradientForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalNDArrayBinaryGradientForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSMatrixPluginForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSMatrixPluginForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSNeuralNetworkPluginForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSNeuralNetworkPluginForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) FunctionForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MotionEstimationPipelineForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("motionEstimationPipelineForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4RenderCommandEncoderForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) SetComputePipelineStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setComputePipelineState:forKey:"), state, key)
-}
-func (g GTMTLReplayObjectMap) SetMTL4CommandAllocatorForKey(allocator objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandAllocator:forKey:"), allocator, key)
-}
-func (g GTMTLReplayObjectMap) SetObjectPayloadBindingForKey(binding objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setObjectPayloadBinding:forKey:"), binding, key)
-}
-func (g GTMTLReplayObjectMap) SetVisibleFunctionTableForKey(table objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVisibleFunctionTable:forKey:"), table, key)
-}
-func (g GTMTLReplayObjectMap) MPSExternalNDArrayBinaryForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalNDArrayBinaryForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) MPSExternalCNNBinaryForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNBinaryForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
 func (g GTMTLReplayObjectMap) MPSExternalCNNConvolutionGradientForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNConvolutionGradientForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MPSExternalCNNDilatedPoolingMaxForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNDilatedPoolingMaxForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) MPSExternalCNNNeuronForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNNeuronForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) MPSExternalCNNPoolingAverageForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNPoolingAverageForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MPSExternalCNNPoolingMaxForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNPoolingMaxForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) MPSExternalCNNSoftMaxForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNSoftMaxForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MPSExternalCNNUnaryForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalCNNUnaryForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) MPSExternalMatrixFullyConnectedForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalMatrixFullyConnectedForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) MPSExternalMatrixMultiplicationForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalMatrixMultiplicationForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) MPSExternalMatrixVectorMultiplicationForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalMatrixVectorMultiplicationForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MPSExternalNDArrayBinaryForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalNDArrayBinaryForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MPSExternalNDArrayBinaryGradientForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalNDArrayBinaryGradientForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) MPSExternalNDArrayConvolution2DGradientForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSExternalNDArrayConvolution2DGradientForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) MPSMatrixPluginForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSMatrixPluginForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) MPSNDArrayPluginForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSNDArrayPluginForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayObjectMap) DrawableForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawableForKey:"), key)
+func (g GTMTLReplayObjectMap) MPSNeuralNetworkPluginForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("MPSNeuralNetworkPluginForKey:"), key)
 	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) ExecuteIndirectCommandBufferMap() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executeIndirectCommandBufferMap"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) GlobalTraceIdForEncoderOfType(encoder uint64, type_ bool) uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("globalTraceIdForEncoder:ofType:"), encoder, type_)
-	return rv
-}
-func (g GTMTLReplayObjectMap) IoScratchBufferAllocatorForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("ioScratchBufferAllocatorForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) LogStateForKey(key uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logStateForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) RemoveBlitCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBlitCommandEncoderForKey:"), key)
-}
-func (g GTMTLReplayObjectMap) SetHeapForKey(heap objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setHeap:forKey:"), heap, key)
-}
-func (g GTMTLReplayObjectMap) SetMTL4FXTemporalScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXTemporalScaler:forKey:"), scaler, key)
-}
-func (g GTMTLReplayObjectMap) SetRasterizationRateMapForKey(map_ objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRasterizationRateMap:forKey:"), map_, key)
-}
-func (g GTMTLReplayObjectMap) SetRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRenderCommandEncoder:forKey:"), encoder, key)
-}
-func (g GTMTLReplayObjectMap) SetTextureViewPoolEntryForKey(entry objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTextureViewPoolEntry:forKey:"), entry, key)
 }
 func (g GTMTLReplayObjectMap) AccelerationStructureCommandEncoderForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructureCommandEncoderForKey:"), key)
@@ -1186,8 +1083,8 @@ func (g GTMTLReplayObjectMap) AccelerationStructurePassDescriptorMap() objective
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructurePassDescriptorMap"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayObjectMap) AddGlobalResidencySetToMTL4Queue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGlobalResidencySetToMTL4Queue:"), queue)
+func (g GTMTLReplayObjectMap) AddGlobalResidencySetToMTL4Queue(mTL4Queue objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGlobalResidencySetToMTL4Queue:"), mTL4Queue)
 }
 func (g GTMTLReplayObjectMap) AddGlobalResidencySetToQueue(queue objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGlobalResidencySetToQueue:"), queue)
@@ -1241,11 +1138,12 @@ func (g GTMTLReplayObjectMap) CommandQueueForKey(key uint64) objectivec.IObject 
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandQueueForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayObjectMap) CommitCommandBuffers(buffers *kernel.ID) {
+func (g GTMTLReplayObjectMap) CommitCommandBuffers(buffers *GTMTLReplayController) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBuffers:"), unsafe.Pointer(buffers))
 }
-func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4CompletionHandler(buffers *kernel.ID, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBuffers:mtl4CompletionHandler:"), unsafe.Pointer(buffers), handler)
+func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4CompletionHandler(buffers *GTMTLReplayController, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBuffers:mtl4CompletionHandler:"), buffers, _block1)
 }
 func (g GTMTLReplayObjectMap) ComputeCommandEncoderForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("computeCommandEncoderForKey:"), key)
@@ -1263,6 +1161,10 @@ func (g GTMTLReplayObjectMap) ComputePipelineStateForKey(key uint64) objectivec.
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("computePipelineStateForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) ContentRect() corefoundation.CGRect {
+	rv := objc.SendIfResponds[corefoundation.CGRect](g.ID, objc.Sel("contentRect"))
+	return corefoundation.CGRect(rv)
+}
 func (g GTMTLReplayObjectMap) CounterSampleBufferForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("counterSampleBufferForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1275,6 +1177,14 @@ func (g GTMTLReplayObjectMap) DeviceForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) DrawableForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawableForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) DynamicLibraries() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dynamicLibraries"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) DynamicLibraryForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dynamicLibraryForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1283,12 +1193,24 @@ func (g GTMTLReplayObjectMap) EncoderForKeyOfType(key uint64, type_ uint32) obje
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderForKey:ofType:"), key, type_)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) EventForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("eventForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) ExecuteIndirectCommandBufferMap() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executeIndirectCommandBufferMap"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) FenceForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fenceForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) FrameInterpolatorForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("frameInterpolatorForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) FunctionForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) FunctionHandleForKey(key uint64) objectivec.IObject {
@@ -1307,6 +1229,10 @@ func (g GTMTLReplayObjectMap) FunctionPrivateArgumentForKey(key uint64) objectiv
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionPrivateArgumentForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) GlobalTraceIdForEncoderOfType(encoder uint64, type_ bool) uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("globalTraceIdForEncoder:ofType:"), encoder, type_)
+	return rv
+}
 func (g GTMTLReplayObjectMap) HeapForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1323,6 +1249,10 @@ func (g GTMTLReplayObjectMap) IndirectRenderCommandForKey(key uint64) objectivec
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("indirectRenderCommandForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) InterfaceOrientation() int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("interfaceOrientation"))
+	return rv
+}
 func (g GTMTLReplayObjectMap) IntersectionFunctionTableForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("intersectionFunctionTableForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1333,6 +1263,10 @@ func (g GTMTLReplayObjectMap) IoCommandBufferForKey(key uint64) objectivec.IObje
 }
 func (g GTMTLReplayObjectMap) IoCommandQueueForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("ioCommandQueueForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) IoScratchBufferAllocatorForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("ioScratchBufferAllocatorForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) IoScratchBufferForKey(key uint64) objectivec.IObject {
@@ -1347,12 +1281,28 @@ func (g GTMTLReplayObjectMap) LateEvalEventForKey(key uint64) objectivec.IObject
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("lateEvalEventForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) LayerForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("layerForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) Libraries() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraries"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) LibraryForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) LogStateForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logStateForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) LogStateMap() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logStateMap"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) MotionEstimationPipelineForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("motionEstimationPipelineForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) Mtl4ArchiveForKey(key uint64) objectivec.IObject {
@@ -1397,6 +1347,10 @@ func (g GTMTLReplayObjectMap) Mtl4MachineLearningPipelineStateForKey(key uint64)
 }
 func (g GTMTLReplayObjectMap) Mtl4OpenCommandBufferForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4OpenCommandBufferForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4RenderCommandEncoderForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) Mtl4TemporalDenoisedScalerMap() objectivec.IObject {
@@ -1463,6 +1417,9 @@ func (g GTMTLReplayObjectMap) RemoveBinaryArchiveForKey(key uint64) {
 }
 func (g GTMTLReplayObjectMap) RemoveBinaryLibraryForKey(key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBinaryLibraryForKey:"), key)
+}
+func (g GTMTLReplayObjectMap) RemoveBlitCommandEncoderForKey(key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBlitCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBufferForHeapKey(key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBufferForHeapKey:"), key)
@@ -1698,6 +1655,10 @@ func (g GTMTLReplayObjectMap) ResidencySetForKey(key uint64) objectivec.IObject 
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("residencySetForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) ResourceForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) ResourceGroupSPIForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceGroupSPIForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1712,6 +1673,10 @@ func (g GTMTLReplayObjectMap) ResourceStatePassDescriptorMap() objectivec.IObjec
 }
 func (g GTMTLReplayObjectMap) ResourceViewPoolForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceViewPoolForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) Resources() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resources"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) RestoreIndirectCommandBufferDataMap() objectivec.IObject {
@@ -1749,7 +1714,10 @@ func (g GTMTLReplayObjectMap) SetCommandQueueForKey(queue objectivec.IObject, ke
 func (g GTMTLReplayObjectMap) SetComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setComputeCommandEncoder:forKey:"), encoder, key)
 }
-func (g GTMTLReplayObjectMap) SetContentRectWindowRectProperties(rect unsafe.Pointer, rect2 unsafe.Pointer, properties objectivec.IObject) {
+func (g GTMTLReplayObjectMap) SetComputePipelineStateForKey(state objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setComputePipelineState:forKey:"), state, key)
+}
+func (g GTMTLReplayObjectMap) SetContentRectWindowRectProperties(rect corefoundation.CGRect, rect2 corefoundation.CGRect, properties objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setContentRect:windowRect:properties:"), rect, rect2, properties)
 }
 func (g GTMTLReplayObjectMap) SetCounterSampleBufferForKey(buffer objectivec.IObject, key uint64) {
@@ -1797,6 +1765,9 @@ func (g GTMTLReplayObjectMap) SetFunctionPointerHandleForKey(handle objectivec.I
 func (g GTMTLReplayObjectMap) SetFunctionPrivateArgumentForKey(argument objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFunctionPrivateArgument:forKey:"), argument, key)
 }
+func (g GTMTLReplayObjectMap) SetHeapForKey(heap objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setHeap:forKey:"), heap, key)
+}
 func (g GTMTLReplayObjectMap) SetIOCommandBufferForKey(buffer objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIOCommandBuffer:forKey:"), buffer, key)
 }
@@ -1818,11 +1789,17 @@ func (g GTMTLReplayObjectMap) SetIndirectComputeCommandForKey(command objectivec
 func (g GTMTLReplayObjectMap) SetIndirectRenderCommandForKey(command objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIndirectRenderCommand:forKey:"), command, key)
 }
+func (g GTMTLReplayObjectMap) SetInterfaceOrientation(orientation int64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setInterfaceOrientation:"), orientation)
+}
 func (g GTMTLReplayObjectMap) SetIntersectionFunctionTableForKey(table objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIntersectionFunctionTable:forKey:"), table, key)
 }
 func (g GTMTLReplayObjectMap) SetLateEvalEventForKey(event objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLateEvalEvent:forKey:"), event, key)
+}
+func (g GTMTLReplayObjectMap) SetLayerForKey(layer objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLayer:forKey:"), layer, key)
 }
 func (g GTMTLReplayObjectMap) SetLibraryForKey(library objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLibrary:forKey:"), library, key)
@@ -1833,8 +1810,8 @@ func (g GTMTLReplayObjectMap) SetLogStateForKey(state objectivec.IObject, key ui
 func (g GTMTLReplayObjectMap) SetMPSExternalPluginBaseForKey(base objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMPSExternalPluginBase:forKey:"), base, key)
 }
-func (g GTMTLReplayObjectMap) SetMTL4ArchiveForKey(archive objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Archive:forKey:"), archive, key)
+func (g GTMTLReplayObjectMap) SetMTL4ArchiveForKey(mTL4Archive objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Archive:forKey:"), mTL4Archive, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4ArgumentTableForKey(table objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4ArgumentTable:forKey:"), table, key)
@@ -1842,14 +1819,17 @@ func (g GTMTLReplayObjectMap) SetMTL4ArgumentTableForKey(table objectivec.IObjec
 func (g GTMTLReplayObjectMap) SetMTL4BinaryFunctionForKey(function objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4BinaryFunction:forKey:"), function, key)
 }
+func (g GTMTLReplayObjectMap) SetMTL4CommandAllocatorForKey(allocator objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandAllocator:forKey:"), allocator, key)
+}
 func (g GTMTLReplayObjectMap) SetMTL4CommandBufferForKey(buffer objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4CommandQueueForKey(queue objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandQueue:forKey:"), queue, key)
 }
-func (g GTMTLReplayObjectMap) SetMTL4CompilerForKey(compiler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Compiler:forKey:"), compiler, key)
+func (g GTMTLReplayObjectMap) SetMTL4CompilerForKey(mTL4Compiler objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Compiler:forKey:"), mTL4Compiler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4ComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4ComputeCommandEncoder:forKey:"), encoder, key)
@@ -1862,6 +1842,9 @@ func (g GTMTLReplayObjectMap) SetMTL4FXSpatialScalerForKey(scaler objectivec.IOb
 }
 func (g GTMTLReplayObjectMap) SetMTL4FXTemporalDenoisedScalerForKey(scaler objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXTemporalDenoisedScaler:forKey:"), scaler, key)
+}
+func (g GTMTLReplayObjectMap) SetMTL4FXTemporalScalerForKey(scaler objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXTemporalScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4MachineLearningCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4MachineLearningCommandEncoder:forKey:"), encoder, key)
@@ -1878,11 +1861,20 @@ func (g GTMTLReplayObjectMap) SetMTL4RenderCommandEncoderForKey(encoder objectiv
 func (g GTMTLReplayObjectMap) SetMotionEstimationPipelineForKey(pipeline objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMotionEstimationPipeline:forKey:"), pipeline, key)
 }
+func (g GTMTLReplayObjectMap) SetObjectPayloadBindingForKey(binding objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setObjectPayloadBinding:forKey:"), binding, key)
+}
 func (g GTMTLReplayObjectMap) SetParallelRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setParallelRenderCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetPipelineLibrarySPIForKey(spi objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setPipelineLibrarySPI:forKey:"), spi, key)
+}
+func (g GTMTLReplayObjectMap) SetRasterizationRateMapForKey(map_ objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRasterizationRateMap:forKey:"), map_, key)
+}
+func (g GTMTLReplayObjectMap) SetRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRenderCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetRenderPipelineStateForKey(state objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRenderPipelineState:forKey:"), state, key)
@@ -1923,8 +1915,14 @@ func (g GTMTLReplayObjectMap) SetTextureForKey(texture objectivec.IObject, key u
 func (g GTMTLReplayObjectMap) SetTextureViewPoolForKey(pool objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTextureViewPool:forKey:"), pool, key)
 }
+func (g GTMTLReplayObjectMap) SetTextureViewPoolEntryForKey(entry objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTextureViewPoolEntry:forKey:"), entry, key)
+}
 func (g GTMTLReplayObjectMap) SetVideoCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVideoCommandEncoder:forKey:"), encoder, key)
+}
+func (g GTMTLReplayObjectMap) SetVisibleFunctionTableForKey(table objectivec.IObject, key uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVisibleFunctionTable:forKey:"), table, key)
 }
 func (g GTMTLReplayObjectMap) SharedEventForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sharedEventForKey:"), key)
@@ -1990,22 +1988,15 @@ func (g GTMTLReplayObjectMap) WindowProperties() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowProperties"))
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) WindowRect() corefoundation.CGRect {
+	rv := objc.SendIfResponds[corefoundation.CGRect](g.ID, objc.Sel("windowRect"))
+	return corefoundation.CGRect(rv)
+}
 func (g GTMTLReplayObjectMap) InitWithDevice(device objectivec.IObject) GTMTLReplayObjectMap {
 	rv := objc.SendIfResponds[GTMTLReplayObjectMap](g.ID, objc.Sel("initWithDevice:"), device)
 	return rv
 }
 
-func (g GTMTLReplayObjectMap) DefaultDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("defaultDevice"))
-	return rv
-}
-func (g GTMTLReplayObjectMap) DefaultCompiler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("defaultCompiler"))
-	return rv
-}
-func (g GTMTLReplayObjectMap) SetDefaultCompiler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDefaultCompiler:"), value)
-}
 func (g GTMTLReplayObjectMap) DefaultCommandQueue() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("defaultCommandQueue"))
 	return rv
@@ -2020,12 +2011,16 @@ func (g GTMTLReplayObjectMap) DefaultCommandQueue4() unsafe.Pointer {
 func (g GTMTLReplayObjectMap) SetDefaultCommandQueue4(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDefaultCommandQueue4:"), value)
 }
-func (g GTMTLReplayObjectMap) GlobalResourceResidencySet() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("globalResourceResidencySet"))
+func (g GTMTLReplayObjectMap) DefaultCompiler() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("defaultCompiler"))
 	return rv
 }
-func (g GTMTLReplayObjectMap) SetGlobalResourceResidencySet(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGlobalResourceResidencySet:"), value)
+func (g GTMTLReplayObjectMap) SetDefaultCompiler(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDefaultCompiler:"), value)
+}
+func (g GTMTLReplayObjectMap) DefaultDevice() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("defaultDevice"))
+	return rv
 }
 func (g GTMTLReplayObjectMap) EncodedCommandBuffers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodedCommandBuffers"))
@@ -2033,4 +2028,26 @@ func (g GTMTLReplayObjectMap) EncodedCommandBuffers() foundation.INSArray {
 }
 func (g GTMTLReplayObjectMap) SetEncodedCommandBuffers(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEncodedCommandBuffers:"), value)
+}
+func (g GTMTLReplayObjectMap) GlobalResourceResidencySet() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("globalResourceResidencySet"))
+	return rv
+}
+func (g GTMTLReplayObjectMap) SetGlobalResourceResidencySet(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGlobalResourceResidencySet:"), value)
+}
+
+// CommitCommandBuffersMtl4 is a synchronous wrapper around [GTMTLReplayObjectMap.CommitCommandBuffersMtl4CompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4(ctx context.Context, buffers *GTMTLReplayController) error {
+	done := make(chan error, 1)
+	g.CommitCommandBuffersMtl4CompletionHandler(buffers, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

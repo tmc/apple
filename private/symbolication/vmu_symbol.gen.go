@@ -4,7 +4,6 @@ package symbolication
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -74,7 +73,7 @@ type IVMUSymbol interface {
 
 	Name() objectivec.IObject
 	SourceInfoForAddress(address uint64) objectivec.IObject
-	InitWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSymbol
+	InitWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSymbol
 }
 
 // Init initializes the instance.
@@ -96,7 +95,7 @@ func NewVMUSymbol() VMUSymbol {
 	return rv
 }
 
-func NewVMUSymbolWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSymbol {
+func NewVMUSymbolWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSymbol {
 	instance := getVMUSymbolClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return VMUSymbolFromID(rv)
@@ -110,7 +109,7 @@ func (v VMUSymbol) SourceInfoForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sourceInfoForAddress:"), address)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUSymbol) InitWithSymbolicatorAddress(symbolicator unsafe.Pointer, address uint64) VMUSymbol {
+func (v VMUSymbol) InitWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSymbol {
 	rv := objc.SendIfResponds[VMUSymbol](v.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return rv
 }

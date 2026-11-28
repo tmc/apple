@@ -52,7 +52,6 @@
 //   - [MPSGraphTensorData]: The representation of a compute data type.
 //   - [MPSGraphType]: The base type class for types on tensors.
 //   - [MPSGraphVariableOp]: The class that defines the parameters for a variable.
-//   - [MPSGraphSDPADescriptor]: A descriptor that configures a scaled dot product attention (SDPA) operation.
 //
 // # Type Aliases
 //

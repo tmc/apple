@@ -97,8 +97,8 @@ type IAVAudioUnitDelay interface {
 	// Topic: Getting and setting the delay values
 
 	// The time for the input signal to reach the output.
-	DelayTime() foundation.TimeInterval
-	SetDelayTime(value foundation.TimeInterval)
+	DelayTime() foundation.NSTimeInterval
+	SetDelayTime(value foundation.NSTimeInterval)
 	// The amount of the output signal that feeds back into the delay line.
 	Feedback() float32
 	SetFeedback(value float32)
@@ -171,11 +171,11 @@ func NewAudioUnitDelayWithAudioComponentDescription(audioComponentDescription au
 // of values is `0` to `2` seconds.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitDelay/delayTime
-func (a AVAudioUnitDelay) DelayTime() foundation.TimeInterval {
+func (a AVAudioUnitDelay) DelayTime() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("delayTime"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (a AVAudioUnitDelay) SetDelayTime(value foundation.TimeInterval) {
+func (a AVAudioUnitDelay) SetDelayTime(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDelayTime:"), value)
 }
 

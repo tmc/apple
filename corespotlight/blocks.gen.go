@@ -10,9 +10,7 @@ import (
 // CSSearchableItemArrayHandler handles A method the framework calls that provides an array of CSSearchableItem objects.
 //
 // Used by:
-//   - [CSIndexExtensionRequestHandler.SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler]
 //   - [CSIndexExtensionRequestHandler.SearchableItemsForIdentifiersSearchableItemsHandler]
-//   - [CSSearchableIndexDelegate.SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler]
 //   - [CSSearchableIndexDelegate.SearchableItemsForIdentifiersSearchableItemsHandler]
 type CSSearchableItemArrayHandler = func(*[]CSSearchableItem)
 
@@ -20,9 +18,7 @@ type CSSearchableItemArrayHandler = func(*[]CSSearchableItem)
 // The caller must defer the returned cleanup function.
 //
 // Used by:
-//   - [CSIndexExtensionRequestHandler.SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler]
 //   - [CSIndexExtensionRequestHandler.SearchableItemsForIdentifiersSearchableItemsHandler]
-//   - [CSSearchableIndexDelegate.SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler]
 //   - [CSSearchableIndexDelegate.SearchableItemsForIdentifiersSearchableItemsHandler]
 func NewCSSearchableItemArrayBlock(handler CSSearchableItemArrayHandler) (objc.ID, func()) {
 	if handler == nil {

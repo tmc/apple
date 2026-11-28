@@ -1621,9 +1621,6 @@ type IMPSGraph interface {
 	VarianceOfTensorAxesName(tensor IMPSGraphTensor, axes []foundation.NSNumber, name string) IMPSGraphTensor
 	// Returns the variance of the first input along the specified axes when the mean has been precomputed.
 	VarianceOfTensorMeanTensorAxesName(tensor IMPSGraphTensor, meanTensor IMPSGraphTensor, axes []foundation.NSNumber, name string) IMPSGraphTensor
-
-	// Creates a scaled dot product attention (SDPA) operation using a descriptor and returns the result tensor.
-	ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorName(queryTensor IMPSGraphTensor, keyTensor IMPSGraphTensor, valueTensor IMPSGraphTensor, descriptor IMPSGraphSDPADescriptor, name string) IMPSGraphTensor
 }
 
 // Init initializes the instance.
@@ -12023,36 +12020,6 @@ func (g MPSGraph) VarianceOfTensorAxesName(tensor IMPSGraphTensor, axes []founda
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraph/variance(of:mean:axes:name:)
 func (g MPSGraph) VarianceOfTensorMeanTensorAxesName(tensor IMPSGraphTensor, meanTensor IMPSGraphTensor, axes []foundation.NSNumber, name string) IMPSGraphTensor {
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("varianceOfTensor:meanTensor:axes:name:"), tensor, meanTensor, objectivec.IObjectSliceToNSArray(axes), objc.String(name))
-	return MPSGraphTensorFromID(rv)
-}
-
-// Creates a scaled dot product attention (SDPA) operation using a descriptor
-// and returns the result tensor.
-//
-// queryTensor: A tensor that represents the query projection.
-//
-// keyTensor: A tensor that represents the key projection.
-//
-// valueTensor: A tensor that represents the value projection.
-//
-// descriptor: A descriptor specifying scale and optional features (mask, isCausal,
-// sinks).
-//
-// name: The name for the operation.
-//
-// # Return Value
-//
-// A valid MPSGraphTensor object.
-//
-// # Discussion
-//
-// The descriptor allows configuring an optional attention mask, causal
-// masking, and attention sinks without requiring a separate API method for
-// each combination of features.
-//
-// See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraph/scaledDotProductAttention(query:key:value:descriptor:name:)
-func (g MPSGraph) ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorName(queryTensor IMPSGraphTensor, keyTensor IMPSGraphTensor, valueTensor IMPSGraphTensor, descriptor IMPSGraphSDPADescriptor, name string) IMPSGraphTensor {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("scaledDotProductAttentionWithQueryTensor:keyTensor:valueTensor:descriptor:name:"), queryTensor, keyTensor, valueTensor, descriptor, objc.String(name))
 	return MPSGraphTensorFromID(rv)
 }
 

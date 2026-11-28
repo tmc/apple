@@ -496,7 +496,7 @@ func (m MLMultiArray) InitWithPixelBufferShape(pixelBuffer corevideo.CVImageBuff
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/transfer(to:)
 func (m MLMultiArray) TransferToMultiArray(destinationMultiArray IMLMultiArray) {
-	objc.Send[objc.ID](m.ID, objc.Sel("transferToMultiArray:"), destinationMultiArray)
+	objc.Send[struct{}](m.ID, objc.Sel("transferToMultiArray:"), destinationMultiArray)
 }
 
 // Accesses the multiarray by using a linear offset.
@@ -573,7 +573,7 @@ func (m MLMultiArray) ObjectForKeyedSubscript(key []foundation.NSNumber) foundat
 func (m MLMultiArray) GetBytesWithHandler(handler UnsafePointerIntHandler) {
 	_block0, _cleanup0 := NewUnsafePointerIntBlock(handler)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("getBytesWithHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("getBytesWithHandler:"), _block0)
 }
 
 // Get the underlying buffer pointer to mutate.
@@ -596,7 +596,7 @@ func (m MLMultiArray) GetBytesWithHandler(handler UnsafePointerIntHandler) {
 func (m MLMultiArray) GetMutableBytesWithHandler(handler UnsafePointerIntNumberArrayHandler) {
 	_block0, _cleanup0 := NewUnsafePointerIntNumberArrayBlock(handler)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("getMutableBytesWithHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("getMutableBytesWithHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(coder:)
@@ -636,7 +636,7 @@ func (m MLMultiArray) InitWithShapeDataTypeStrides(shape []foundation.NSNumber, 
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 func (m MLMultiArray) SetObjectAtIndexedSubscript(obj foundation.NSNumber, idx int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
 }
 
 // Assigns a number to the multiarray’s element at the location that the
@@ -659,10 +659,10 @@ func (m MLMultiArray) SetObjectAtIndexedSubscript(obj foundation.NSNumber, idx i
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 func (m MLMultiArray) SetObjectForKeyedSubscript(obj foundation.NSNumber, key []foundation.NSNumber) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, objectivec.IObjectSliceToNSArray(key))
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, objectivec.IObjectSliceToNSArray(key))
 }
 func (m MLMultiArray) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The total number of elements in the multiarray.

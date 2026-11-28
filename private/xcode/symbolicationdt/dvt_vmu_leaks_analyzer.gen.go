@@ -81,7 +81,7 @@ func NewDvtVMULeaksAnalyzer() DvtVMULeaksAnalyzer {
 	return rv
 }
 
-func NewDVT_VMULeaksAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMULeaksAnalyzer {
+func NewDvtVMULeaksAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMULeaksAnalyzer {
 	instance := getDvtVMULeaksAnalyzerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMULeaksAnalyzerFromID(rv)

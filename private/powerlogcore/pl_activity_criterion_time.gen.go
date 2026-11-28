@@ -44,14 +44,13 @@ func (pc PLActivityCriterionTimeClass) Alloc() PLActivityCriterionTime {
 
 // # Methods
 //
-//   - [PLActivityCriterionTime.Dealloc]
-//   - [PLActivityCriterionTime.InitWithInterval]
 //   - [PLActivityCriterionTime.Interval]
 //   - [PLActivityCriterionTime.SetInterval]
 //   - [PLActivityCriterionTime.RescheduleDelay]
 //   - [PLActivityCriterionTime.SetRescheduleDelay]
 //   - [PLActivityCriterionTime.Timer]
 //   - [PLActivityCriterionTime.SetTimer]
+//   - [PLActivityCriterionTime.InitWithInterval]
 type PLActivityCriterionTime struct {
 	PLActivityCriterion
 }
@@ -68,27 +67,25 @@ var _ IPLActivityCriterionTime = PLActivityCriterionTime{}
 //
 // # Methods
 //
-//   - [IPLActivityCriterionTime.Dealloc]
-//   - [IPLActivityCriterionTime.InitWithInterval]
 //   - [IPLActivityCriterionTime.Interval]
 //   - [IPLActivityCriterionTime.SetInterval]
 //   - [IPLActivityCriterionTime.RescheduleDelay]
 //   - [IPLActivityCriterionTime.SetRescheduleDelay]
 //   - [IPLActivityCriterionTime.Timer]
 //   - [IPLActivityCriterionTime.SetTimer]
+//   - [IPLActivityCriterionTime.InitWithInterval]
 type IPLActivityCriterionTime interface {
 	IPLActivityCriterion
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithInterval(interval float64) PLActivityCriterionTime
 	Interval() float64
 	SetInterval(value float64)
 	RescheduleDelay() float64
 	SetRescheduleDelay(value float64)
 	Timer() IPLMonotonicTimer
 	SetTimer(value IPLMonotonicTimer)
+	InitWithInterval(interval float64) PLActivityCriterionTime
 }
 
 // Init initializes the instance.
@@ -116,9 +113,6 @@ func NewPLActivityCriterionTimeWithInterval(interval float64) PLActivityCriterio
 	return PLActivityCriterionTimeFromID(rv)
 }
 
-func (p PLActivityCriterionTime) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
 func (p PLActivityCriterionTime) InitWithInterval(interval float64) PLActivityCriterionTime {
 	rv := objc.SendIfResponds[PLActivityCriterionTime](p.ID, objc.Sel("initWithInterval:"), interval)
 	return rv

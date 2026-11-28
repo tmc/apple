@@ -34,10 +34,10 @@ func Load(path string, cfg *coremlconfig.Config) (*Model, error) {
 		raw coreml.MLModel
 		err error
 	)
-	if cfg != nil {
-		raw, err = coreml.NewModelWithContentsOfURLConfigurationError(url, cfg.Raw())
+	if cfg != nil && cfg.Raw().ID != 0 {
+		raw, err = coreml.NewMLModelWithContentsOfURLConfigurationError(url, cfg.Raw())
 	} else {
-		raw, err = coreml.NewModelWithContentsOfURLError(url)
+		raw, err = coreml.NewMLModelWithContentsOfURLError(url)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("coremlruntime: load model: %w", err)
@@ -71,9 +71,20 @@ func (m *Model) priv() privatecoreml.MLModel {
 	return privatecoreml.MLModelFromID(m.raw.ID)
 }
 
+func (m *Model) engine() privatecoreml.MLModel {
+	if m == nil || m.raw.ID == 0 {
+		return privatecoreml.MLModel{}
+	}
+	eng := m.priv().InternalEngine()
+	if eng == nil || eng.GetID() == 0 {
+		return privatecoreml.MLModel{}
+	}
+	return privatecoreml.MLModelFromID(eng.GetID())
+}
+
 // NewState allocates a new CoreML state handle for a stateful model.
 func (m *Model) NewState() coreml.MLState {
-	if m == nil {
+	if m == nil || m.raw.ID == 0 {
 		return coreml.MLState{}
 	}
 	return coreml.MLStateFromID(m.raw.NewState().GetID())
@@ -82,27 +93,30 @@ func (m *Model) NewState() coreml.MLState {
 // NewStateWithClientBuffers allocates a new CoreML state handle backed by
 // client-supplied buffers.
 func (m *Model) NewStateWithClientBuffers(buffers objectivec.IObject) coreml.MLState {
-	if m == nil || buffers == nil || buffers.GetID() == 0 {
+	if m == nil || m.raw.ID == 0 || buffers == nil || buffers.GetID() == 0 {
 		return coreml.MLState{}
 	}
 	return coreml.MLStateFromID(m.priv().NewStateWithClientBuffers(buffers).GetID())
 }
 
-// PrepareWithConcurrencyHint forwards the private preparation hint to the model.
+// PrepareWithConcurrencyHint forwards the private preparation hint to the
+// model's internal engine when it advertises concurrent submission support.
 func (m *Model) PrepareWithConcurrencyHint(hint int64) {
-	if m == nil {
+	eng := m.engine()
+	if eng.ID == 0 || !eng.SupportsConcurrentSubmissions() {
 		return
 	}
-	m.priv().PrepareWithConcurrencyHint(hint)
+	eng.PrepareWithConcurrencyHint(hint)
 }
 
-// SupportsConcurrentSubmissions reports whether the model runtime advertises
-// concurrent submission support.
+// SupportsConcurrentSubmissions reports whether the model's internal engine
+// advertises concurrent submission support.
 func (m *Model) SupportsConcurrentSubmissions() bool {
-	if m == nil {
+	eng := m.engine()
+	if eng.ID == 0 {
 		return false
 	}
-	return m.priv().SupportsConcurrentSubmissions()
+	return eng.SupportsConcurrentSubmissions()
 }
 
 // PredictProvider runs inference using a caller-supplied feature provider.
@@ -173,7 +187,7 @@ func NewFeatureProvider(values map[string]coreml.MLFeatureValue) (coreml.MLDicti
 		vals = append(vals, value)
 	}
 	dict := foundation.GetNSDictionaryClass().DictionaryWithObjectsForKeys(vals, keys)
-	provider, err := coreml.NewDictionaryFeatureProviderWithDictionaryError(dict)
+	provider, err := coreml.NewMLDictionaryFeatureProviderWithDictionaryError(dict)
 	if err != nil {
 		return coreml.MLDictionaryFeatureProvider{}, fmt.Errorf("coremlruntime: feature provider: %w", err)
 	}

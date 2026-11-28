@@ -47,8 +47,8 @@ func (sc SignpostCAStallAggregationClass) Alloc() SignpostCAStallAggregation {
 //
 //   - [SignpostCAStallAggregation._addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem]
 //   - [SignpostCAStallAggregation._addSystemDurationOfType]
-//   - [SignpostCAStallAggregation.SystemAggregation]
 //   - [SignpostCAStallAggregation.ExecutablePathToStallAggregation]
+//   - [SignpostCAStallAggregation.SystemAggregation]
 type SignpostCAStallAggregation struct {
 	objectivec.Object
 }
@@ -67,17 +67,17 @@ var _ ISignpostCAStallAggregation = SignpostCAStallAggregation{}
 //
 //   - [ISignpostCAStallAggregation._addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem]
 //   - [ISignpostCAStallAggregation._addSystemDurationOfType]
-//   - [ISignpostCAStallAggregation.SystemAggregation]
 //   - [ISignpostCAStallAggregation.ExecutablePathToStallAggregation]
+//   - [ISignpostCAStallAggregation.SystemAggregation]
 type ISignpostCAStallAggregation interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int, system bool)
+	_addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int32, system bool)
 	_addSystemDurationOfType(duration uint64, type_ byte)
-	SystemAggregation() ISignpostCAProcessStallAggregation
 	ExecutablePathToStallAggregation() foundation.INSDictionary
+	SystemAggregation() ISignpostCAProcessStallAggregation
 }
 
 // Init initializes the instance.
@@ -99,12 +99,12 @@ func NewSignpostCAStallAggregation() SignpostCAStallAggregation {
 	return rv
 }
 
-func (s SignpostCAStallAggregation) _addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int, system bool) {
+func (s SignpostCAStallAggregation) _addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int32, system bool) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:"), duration, type_, path, pid, system)
 }
 
 // AddDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem is an exported wrapper for the private method _addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem.
-func (s SignpostCAStallAggregation) AddDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int, system bool) error {
+func (s SignpostCAStallAggregation) AddDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int32, system bool) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:"}
 		return err
@@ -136,11 +136,11 @@ func (s SignpostCAStallAggregation) CanAddSystemDurationOfType() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_addSystemDuration:ofType:"))
 }
 
-func (s SignpostCAStallAggregation) SystemAggregation() ISignpostCAProcessStallAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("systemAggregation"))
-	return SignpostCAProcessStallAggregationFromID(objc.ID(rv))
-}
 func (s SignpostCAStallAggregation) ExecutablePathToStallAggregation() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePathToStallAggregation"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (s SignpostCAStallAggregation) SystemAggregation() ISignpostCAProcessStallAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("systemAggregation"))
+	return SignpostCAProcessStallAggregationFromID(objc.ID(rv))
 }

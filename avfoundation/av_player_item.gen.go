@@ -684,8 +684,8 @@ type IAVPlayerItem interface {
 	PreferredPeakBitRate() float64
 	SetPreferredPeakBitRate(value float64)
 	// The duration the player should buffer media from the network ahead of the playhead to guard against playback disruption.
-	PreferredForwardBufferDuration() foundation.TimeInterval
-	SetPreferredForwardBufferDuration(value foundation.TimeInterval)
+	PreferredForwardBufferDuration() foundation.NSTimeInterval
+	SetPreferredForwardBufferDuration(value foundation.NSTimeInterval)
 	// A Boolean value that indicates whether the player item can use network resources to keep the playback state up to date while paused.
 	CanUseNetworkResourcesForLiveStreamingWhilePaused() bool
 	SetCanUseNetworkResourcesForLiveStreamingWhilePaused(value bool)
@@ -2226,11 +2226,11 @@ func (p AVPlayerItem) SetPreferredPeakBitRate(value float64) {
 // will increase demand on system resources.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/preferredForwardBufferDuration
-func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.TimeInterval {
+func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("preferredForwardBufferDuration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.TimeInterval) {
+func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPreferredForwardBufferDuration:"), value)
 }
 
@@ -2375,6 +2375,15 @@ func (p AVPlayerItem) AutomaticallyLoadedAssetKeys() []string {
 func (p AVPlayerItem) InterstitialEventIdentifier() string {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("interstitialEventIdentifier"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// InterstitialEventIdentifierChecked calls InterstitialEventIdentifier if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerItem) InterstitialEventIdentifierChecked() (string, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("interstitialEventIdentifier")) {
+		return "", &objc.UnrecognizedSelectorError{Selector: "interstitialEventIdentifier"}
+	}
+	return p.InterstitialEventIdentifier(), nil
 }
 
 // An array of the most recently encountered timed metadata.

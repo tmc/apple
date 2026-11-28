@@ -231,7 +231,7 @@ type IICCameraDevice interface {
 	// Topic: Synchronizing the Clock
 
 	// The time offset, in seconds, between the camera’s clock and the computer’s clock.
-	TimeOffset() foundation.TimeInterval
+	TimeOffset() foundation.NSTimeInterval
 	// Synchronizes the camera’s clock with the computer’s clock.
 	RequestSyncClock()
 
@@ -516,9 +516,9 @@ func (c ICCameraDevice) BatteryLevel() uint {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/timeOffset
 //
 // [cameraDeviceCanSyncClock]: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceCapability/cameraDeviceCanSyncClock
-func (c ICCameraDevice) TimeOffset() foundation.TimeInterval {
+func (c ICCameraDevice) TimeOffset() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeOffset"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // A Boolean value indicating whether the device is an Apple device,

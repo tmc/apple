@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -23,7 +21,7 @@ type GTServiceProvider interface {
 	RegisterServiceForProcess(service objectivec.IObject, process objectivec.IObject)
 
 	// WaitForServiceCompletionHandler protocol.
-	WaitForServiceCompletionHandler(service objectivec.IObject, handler unsafe.Pointer)
+	WaitForServiceCompletionHandler(service objectivec.IObject, handler ErrorHandler)
 
 	// WaitForServiceError protocol.
 	WaitForServiceError(service objectivec.IObject) (bool, error)
@@ -56,8 +54,9 @@ func (o GTServiceProviderObject) DeregisterService(service uint64) {
 func (o GTServiceProviderObject) RegisterServiceForProcess(service objectivec.IObject, process objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("registerService:forProcess:"), service, process)
 }
-func (o GTServiceProviderObject) WaitForServiceCompletionHandler(service objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("waitForService:completionHandler:"), service, handler)
+func (o GTServiceProviderObject) WaitForServiceCompletionHandler(service objectivec.IObject, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("waitForService:completionHandler:"), service, _block1)
 }
 func (o GTServiceProviderObject) WaitForServiceError(service objectivec.IObject) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("waitForService:error:"), service)

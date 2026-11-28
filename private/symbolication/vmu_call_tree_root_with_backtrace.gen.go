@@ -120,7 +120,7 @@ func NewVMUCallTreeRootWithBacktraceWithNameAddressCountNumBytes(name objectivec
 	return VMUCallTreeRootWithBacktraceFromID(rv)
 }
 
-func NewVMUCallTreeRootWithBacktraceWithSymbolicatorSamplerOptions(symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) VMUCallTreeRootWithBacktrace {
+func NewVMUCallTreeRootWithBacktraceWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) VMUCallTreeRootWithBacktrace {
 	instance := getVMUCallTreeRootWithBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:sampler:options:"), symbolicator, sampler, options)
 	return VMUCallTreeRootWithBacktraceFromID(rv)

@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -48,15 +47,12 @@ func (vc VMUClassPatternMatcherClass) Alloc() VMUClassPatternMatcher {
 
 // # Methods
 //
-//   - [VMUClassPatternMatcher.Dealloc]
 //   - [VMUClassPatternMatcher._matchesClassInfo]
 //   - [VMUClassPatternMatcher._parseMallocSizePatternError]
 //   - [VMUClassPatternMatcher._regexMatchesName]
-//   - [VMUClassPatternMatcher.IsMatchingKindOfClass]
-//   - [VMUClassPatternMatcher.MatchesNodeDetailsOrNodeDescription]
 //   - [VMUClassPatternMatcher.ResetCachedMatches]
 //   - [VMUClassPatternMatcher.InitWithPatternForArgumentError]
-//   - [VMUClassPatternMatcher.MatchingKindOfClass]
+//   - [VMUClassPatternMatcher.IsMatchingKindOfClass]
 //   - [VMUClassPatternMatcher.SetMatchingKindOfClass]
 type VMUClassPatternMatcher struct {
 	objectivec.Object
@@ -74,30 +70,24 @@ var _ IVMUClassPatternMatcher = VMUClassPatternMatcher{}
 //
 // # Methods
 //
-//   - [IVMUClassPatternMatcher.Dealloc]
 //   - [IVMUClassPatternMatcher._matchesClassInfo]
 //   - [IVMUClassPatternMatcher._parseMallocSizePatternError]
 //   - [IVMUClassPatternMatcher._regexMatchesName]
-//   - [IVMUClassPatternMatcher.IsMatchingKindOfClass]
-//   - [IVMUClassPatternMatcher.MatchesNodeDetailsOrNodeDescription]
 //   - [IVMUClassPatternMatcher.ResetCachedMatches]
 //   - [IVMUClassPatternMatcher.InitWithPatternForArgumentError]
-//   - [IVMUClassPatternMatcher.MatchingKindOfClass]
+//   - [IVMUClassPatternMatcher.IsMatchingKindOfClass]
 //   - [IVMUClassPatternMatcher.SetMatchingKindOfClass]
 type IVMUClassPatternMatcher interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
 	_matchesClassInfo(info objectivec.IObject) bool
 	_parseMallocSizePatternError(pattern objectivec.IObject) (bool, error)
-	_regexMatchesName(_regex *kernel.ID, name objectivec.IObject) bool
-	IsMatchingKindOfClass() bool
-	MatchesNodeDetailsOrNodeDescription(details unsafe.Pointer, description objectivec.IObject) bool
+	_regexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) bool
 	ResetCachedMatches()
 	InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (VMUClassPatternMatcher, error)
-	MatchingKindOfClass() bool
+	IsMatchingKindOfClass() bool
 	SetMatchingKindOfClass(value bool)
 }
 
@@ -134,9 +124,6 @@ func NewVMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IOb
 	return VMUClassPatternMatcherFromID(rv), nil
 }
 
-func (v VMUClassPatternMatcher) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUClassPatternMatcher) _matchesClassInfo(info objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_matchesClassInfo:"), info)
 	return rv
@@ -157,7 +144,7 @@ func (v VMUClassPatternMatcher) CanMatchesClassInfo() bool {
 }
 func (v VMUClassPatternMatcher) _parseMallocSizePatternError(pattern objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -182,13 +169,13 @@ func (v VMUClassPatternMatcher) ParseMallocSizePatternError(pattern objectivec.I
 func (v VMUClassPatternMatcher) CanParseMallocSizePatternError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_parseMallocSizePattern:error:"))
 }
-func (v VMUClassPatternMatcher) _regexMatchesName(_regex *kernel.ID, name objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_regex:matchesName:"), unsafe.Pointer(_regex), name)
+func (v VMUClassPatternMatcher) _regexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_regex:matchesName:"), _regex, name)
 	return rv
 }
 
 // RegexMatchesName is an exported wrapper for the private method _regexMatchesName.
-func (v VMUClassPatternMatcher) RegexMatchesName(_regex *kernel.ID, name objectivec.IObject) (bool, error) {
+func (v VMUClassPatternMatcher) RegexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_regex:matchesName:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_regex:matchesName:"}
 		return false, err
@@ -200,20 +187,12 @@ func (v VMUClassPatternMatcher) RegexMatchesName(_regex *kernel.ID, name objecti
 func (v VMUClassPatternMatcher) CanRegexMatchesName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_regex:matchesName:"))
 }
-func (v VMUClassPatternMatcher) IsMatchingKindOfClass() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isMatchingKindOfClass"))
-	return rv
-}
-func (v VMUClassPatternMatcher) MatchesNodeDetailsOrNodeDescription(details unsafe.Pointer, description objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("matchesNodeDetails:orNodeDescription:"), details, description)
-	return rv
-}
 func (v VMUClassPatternMatcher) ResetCachedMatches() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resetCachedMatches"))
 }
 func (v VMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (VMUClassPatternMatcher, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUClassPatternMatcher{}, foundation.NSErrorFrom(errorPtr)
@@ -222,8 +201,8 @@ func (v VMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectiv
 
 }
 
-func (v VMUClassPatternMatcher) MatchingKindOfClass() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("matchingKindOfClass"))
+func (v VMUClassPatternMatcher) IsMatchingKindOfClass() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isMatchingKindOfClass"))
 	return rv
 }
 func (v VMUClassPatternMatcher) SetMatchingKindOfClass(value bool) {

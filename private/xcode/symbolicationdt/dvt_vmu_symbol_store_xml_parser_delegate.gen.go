@@ -45,14 +45,14 @@ func (dc DvtVMUSymbolStoreXMLParserDelegateClass) Alloc() DvtVMUSymbolStoreXMLPa
 
 // # Methods
 //
+//   - [DvtVMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [DvtVMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
 //   - [DvtVMUSymbolStoreXMLParserDelegate.ParserDidStartElementNamespaceURIQualifiedNameAttributes]
 //   - [DvtVMUSymbolStoreXMLParserDelegate.ParserFoundCharacters]
-//   - [DvtVMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
-//   - [DvtVMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [DvtVMUSymbolStoreXMLParserDelegate.DebugDescription]
+//   - [DvtVMUSymbolStoreXMLParserDelegate.Description]
 //   - [DvtVMUSymbolStoreXMLParserDelegate.Hash]
 //   - [DvtVMUSymbolStoreXMLParserDelegate.Superclass]
-//   - [DvtVMUSymbolStoreXMLParserDelegate.Description]
-//   - [DvtVMUSymbolStoreXMLParserDelegate.DebugDescription]
 type DvtVMUSymbolStoreXMLParserDelegate struct {
 	objectivec.Object
 }
@@ -74,27 +74,27 @@ var _ IDvtVMUSymbolStoreXMLParserDelegate = DvtVMUSymbolStoreXMLParserDelegate{}
 //
 // # Methods
 //
+//   - [IDvtVMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [IDvtVMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
 //   - [IDvtVMUSymbolStoreXMLParserDelegate.ParserDidStartElementNamespaceURIQualifiedNameAttributes]
 //   - [IDvtVMUSymbolStoreXMLParserDelegate.ParserFoundCharacters]
-//   - [IDvtVMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
-//   - [IDvtVMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [IDvtVMUSymbolStoreXMLParserDelegate.DebugDescription]
+//   - [IDvtVMUSymbolStoreXMLParserDelegate.Description]
 //   - [IDvtVMUSymbolStoreXMLParserDelegate.Hash]
 //   - [IDvtVMUSymbolStoreXMLParserDelegate.Superclass]
-//   - [IDvtVMUSymbolStoreXMLParserDelegate.Description]
-//   - [IDvtVMUSymbolStoreXMLParserDelegate.DebugDescription]
 type IDvtVMUSymbolStoreXMLParserDelegate interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ParsedResult() string
+	ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject)
 	ParserDidStartElementNamespaceURIQualifiedNameAttributes(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject, attributes objectivec.IObject)
 	ParserFoundCharacters(parser objectivec.IObject, characters objectivec.IObject)
-	ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject)
-	ParsedResult() string
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -116,33 +116,33 @@ func NewDvtVMUSymbolStoreXMLParserDelegate() DvtVMUSymbolStoreXMLParserDelegate 
 	return rv
 }
 
+func (d DvtVMUSymbolStoreXMLParserDelegate) ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:didEndElement:namespaceURI:qualifiedName:"), parser, element, uri, name)
+}
 func (d DvtVMUSymbolStoreXMLParserDelegate) ParserDidStartElementNamespaceURIQualifiedNameAttributes(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject, attributes objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:didStartElement:namespaceURI:qualifiedName:attributes:"), parser, element, uri, name, attributes)
 }
 func (d DvtVMUSymbolStoreXMLParserDelegate) ParserFoundCharacters(parser objectivec.IObject, characters objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:foundCharacters:"), parser, characters)
 }
-func (d DvtVMUSymbolStoreXMLParserDelegate) ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:didEndElement:namespaceURI:qualifiedName:"), parser, element, uri, name)
-}
 
-func (d DvtVMUSymbolStoreXMLParserDelegate) ParsedResult() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parsedResult"))
+func (d DvtVMUSymbolStoreXMLParserDelegate) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DvtVMUSymbolStoreXMLParserDelegate) Description() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (d DvtVMUSymbolStoreXMLParserDelegate) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("hash"))
 	return rv
 }
-func (d DvtVMUSymbolStoreXMLParserDelegate) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](d.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (d DvtVMUSymbolStoreXMLParserDelegate) Description() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("description"))
+func (d DvtVMUSymbolStoreXMLParserDelegate) ParsedResult() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parsedResult"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (d DvtVMUSymbolStoreXMLParserDelegate) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (d DvtVMUSymbolStoreXMLParserDelegate) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](d.ID, objc.Sel("superclass"))
+	return rv
 }

@@ -239,7 +239,7 @@ func NewMLLoaderEvent() MLLoaderEvent {
 }
 
 func (m MLLoaderEvent) ExtractAndSetModelDetailsFromArchive(archive unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("extractAndSetModelDetailsFromArchive:"), archive)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("extractAndSetModelDetailsFromArchive:"), archive)
 }
 func (m MLLoaderEvent) NumberFromCString(cString string) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("numberFromCString:"), unsafe.Pointer(unsafe.StringData(cString+"\x00")))

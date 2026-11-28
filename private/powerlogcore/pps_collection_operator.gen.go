@@ -45,22 +45,22 @@ func (pc PPSCollectionOperatorClass) Alloc() PPSCollectionOperator {
 
 // # Methods
 //
-//   - [PPSCollectionOperator.StartCollection]
-//   - [PPSCollectionOperator.MonitorMetricsForSubsystemCategoryPayload]
-//   - [PPSCollectionOperator.MetricListener]
-//   - [PPSCollectionOperator.SetMetricListener]
 //   - [PPSCollectionOperator.AllowlistResponder]
 //   - [PPSCollectionOperator.SetAllowlistResponder]
+//   - [PPSCollectionOperator.MetricListener]
+//   - [PPSCollectionOperator.SetMetricListener]
+//   - [PPSCollectionOperator.Monitor]
+//   - [PPSCollectionOperator.SetMonitor]
+//   - [PPSCollectionOperator.MonitorMetricsForSubsystemCategoryPayload]
+//   - [PPSCollectionOperator.MonitoredCategory]
+//   - [PPSCollectionOperator.SetMonitoredCategory]
+//   - [PPSCollectionOperator.MonitoredSubsystem]
+//   - [PPSCollectionOperator.SetMonitoredSubsystem]
+//   - [PPSCollectionOperator.StartCollection]
 //   - [PPSCollectionOperator.StartMonitor]
 //   - [PPSCollectionOperator.SetStartMonitor]
 //   - [PPSCollectionOperator.StopMonitor]
 //   - [PPSCollectionOperator.SetStopMonitor]
-//   - [PPSCollectionOperator.Monitor]
-//   - [PPSCollectionOperator.SetMonitor]
-//   - [PPSCollectionOperator.MonitoredSubsystem]
-//   - [PPSCollectionOperator.SetMonitoredSubsystem]
-//   - [PPSCollectionOperator.MonitoredCategory]
-//   - [PPSCollectionOperator.SetMonitoredCategory]
 type PPSCollectionOperator struct {
 	PLOperator
 }
@@ -77,43 +77,43 @@ var _ IPPSCollectionOperator = PPSCollectionOperator{}
 //
 // # Methods
 //
-//   - [IPPSCollectionOperator.StartCollection]
-//   - [IPPSCollectionOperator.MonitorMetricsForSubsystemCategoryPayload]
-//   - [IPPSCollectionOperator.MetricListener]
-//   - [IPPSCollectionOperator.SetMetricListener]
 //   - [IPPSCollectionOperator.AllowlistResponder]
 //   - [IPPSCollectionOperator.SetAllowlistResponder]
+//   - [IPPSCollectionOperator.MetricListener]
+//   - [IPPSCollectionOperator.SetMetricListener]
+//   - [IPPSCollectionOperator.Monitor]
+//   - [IPPSCollectionOperator.SetMonitor]
+//   - [IPPSCollectionOperator.MonitorMetricsForSubsystemCategoryPayload]
+//   - [IPPSCollectionOperator.MonitoredCategory]
+//   - [IPPSCollectionOperator.SetMonitoredCategory]
+//   - [IPPSCollectionOperator.MonitoredSubsystem]
+//   - [IPPSCollectionOperator.SetMonitoredSubsystem]
+//   - [IPPSCollectionOperator.StartCollection]
 //   - [IPPSCollectionOperator.StartMonitor]
 //   - [IPPSCollectionOperator.SetStartMonitor]
 //   - [IPPSCollectionOperator.StopMonitor]
 //   - [IPPSCollectionOperator.SetStopMonitor]
-//   - [IPPSCollectionOperator.Monitor]
-//   - [IPPSCollectionOperator.SetMonitor]
-//   - [IPPSCollectionOperator.MonitoredSubsystem]
-//   - [IPPSCollectionOperator.SetMonitoredSubsystem]
-//   - [IPPSCollectionOperator.MonitoredCategory]
-//   - [IPPSCollectionOperator.SetMonitoredCategory]
 type IPPSCollectionOperator interface {
 	IPLOperator
 
 	// Topic: Methods
 
-	StartCollection()
-	MonitorMetricsForSubsystemCategoryPayload(subsystem objectivec.IObject, category objectivec.IObject, payload objectivec.IObject)
-	MetricListener() IPLXPCListenerOperatorComposition
-	SetMetricListener(value IPLXPCListenerOperatorComposition)
 	AllowlistResponder() IPLXPCResponderOperatorComposition
 	SetAllowlistResponder(value IPLXPCResponderOperatorComposition)
+	MetricListener() IPLXPCListenerOperatorComposition
+	SetMetricListener(value IPLXPCListenerOperatorComposition)
+	Monitor() bool
+	SetMonitor(value bool)
+	MonitorMetricsForSubsystemCategoryPayload(subsystem objectivec.IObject, category objectivec.IObject, payload objectivec.IObject)
+	MonitoredCategory() string
+	SetMonitoredCategory(value string)
+	MonitoredSubsystem() string
+	SetMonitoredSubsystem(value string)
+	StartCollection()
 	StartMonitor() IPLCFNotificationOperatorComposition
 	SetStartMonitor(value IPLCFNotificationOperatorComposition)
 	StopMonitor() IPLCFNotificationOperatorComposition
 	SetStopMonitor(value IPLCFNotificationOperatorComposition)
-	Monitor() bool
-	SetMonitor(value bool)
-	MonitoredSubsystem() string
-	SetMonitoredSubsystem(value string)
-	MonitoredCategory() string
-	SetMonitoredCategory(value string)
 }
 
 // Init initializes the instance.
@@ -141,13 +141,20 @@ func NewPPSCollectionOperatorForTest() PPSCollectionOperator {
 	return PPSCollectionOperatorFromID(rv)
 }
 
-func (p PPSCollectionOperator) StartCollection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startCollection"))
-}
 func (p PPSCollectionOperator) MonitorMetricsForSubsystemCategoryPayload(subsystem objectivec.IObject, category objectivec.IObject, payload objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitorMetricsForSubsystem:category:payload:"), subsystem, category, payload)
 }
+func (p PPSCollectionOperator) StartCollection() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startCollection"))
+}
 
+func (p PPSCollectionOperator) AllowlistResponder() IPLXPCResponderOperatorComposition {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("allowlistResponder"))
+	return PLXPCResponderOperatorCompositionFromID(objc.ID(rv))
+}
+func (p PPSCollectionOperator) SetAllowlistResponder(value IPLXPCResponderOperatorComposition) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAllowlistResponder:"), value)
+}
 func (p PPSCollectionOperator) MetricListener() IPLXPCListenerOperatorComposition {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("metricListener"))
 	return PLXPCListenerOperatorCompositionFromID(objc.ID(rv))
@@ -155,12 +162,26 @@ func (p PPSCollectionOperator) MetricListener() IPLXPCListenerOperatorCompositio
 func (p PPSCollectionOperator) SetMetricListener(value IPLXPCListenerOperatorComposition) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMetricListener:"), value)
 }
-func (p PPSCollectionOperator) AllowlistResponder() IPLXPCResponderOperatorComposition {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("allowlistResponder"))
-	return PLXPCResponderOperatorCompositionFromID(objc.ID(rv))
+func (p PPSCollectionOperator) Monitor() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("monitor"))
+	return rv
 }
-func (p PPSCollectionOperator) SetAllowlistResponder(value IPLXPCResponderOperatorComposition) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAllowlistResponder:"), value)
+func (p PPSCollectionOperator) SetMonitor(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitor:"), value)
+}
+func (p PPSCollectionOperator) MonitoredCategory() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitoredCategory"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PPSCollectionOperator) SetMonitoredCategory(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitoredCategory:"), objc.String(value))
+}
+func (p PPSCollectionOperator) MonitoredSubsystem() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitoredSubsystem"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PPSCollectionOperator) SetMonitoredSubsystem(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitoredSubsystem:"), objc.String(value))
 }
 func (p PPSCollectionOperator) StartMonitor() IPLCFNotificationOperatorComposition {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startMonitor"))
@@ -175,25 +196,4 @@ func (p PPSCollectionOperator) StopMonitor() IPLCFNotificationOperatorCompositio
 }
 func (p PPSCollectionOperator) SetStopMonitor(value IPLCFNotificationOperatorComposition) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStopMonitor:"), value)
-}
-func (p PPSCollectionOperator) Monitor() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("monitor"))
-	return rv
-}
-func (p PPSCollectionOperator) SetMonitor(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitor:"), value)
-}
-func (p PPSCollectionOperator) MonitoredSubsystem() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitoredSubsystem"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PPSCollectionOperator) SetMonitoredSubsystem(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitoredSubsystem:"), objc.String(value))
-}
-func (p PPSCollectionOperator) MonitoredCategory() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitoredCategory"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PPSCollectionOperator) SetMonitoredCategory(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonitoredCategory:"), objc.String(value))
 }

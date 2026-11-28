@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	coremlpriv "github.com/tmc/apple/private/coreml"
 )
 
 // The class instance for the [DTActivityTraceTapConfig] class.
@@ -195,8 +194,8 @@ type IDTActivityTraceTapConfig interface {
 	SetLoggingSubsystemCategoryPairsToEnable(value foundation.INSDictionary)
 	MachContinuousStart() uint64
 	SetMachContinuousStart(value uint64)
-	MachTimebase() coremlpriv.MachTimebaseInfo
-	SetMachTimebase(value coremlpriv.MachTimebaseInfo)
+	MachTimebase() MachTimebaseInfo
+	SetMachTimebase(value MachTimebaseInfo)
 	Mode() uint64
 	SetMode(value uint64)
 	OnlySignposts() bool
@@ -301,22 +300,22 @@ func (d DTActivityTraceTapConfig) SetExcludeInfo(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExcludeInfo:"), value)
 }
 func (d DTActivityTraceTapConfig) ImportForcedEndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[foundation.NSDate](d.ID, objc.Sel("importForcedEndDate"))
-	return foundation.NSDate(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importForcedEndDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d DTActivityTraceTapConfig) SetImportForcedEndDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setImportForcedEndDate:"), value)
 }
 func (d DTActivityTraceTapConfig) ImportForcedStartDate() foundation.NSDate {
-	rv := objc.SendIfResponds[foundation.NSDate](d.ID, objc.Sel("importForcedStartDate"))
-	return foundation.NSDate(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importForcedStartDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d DTActivityTraceTapConfig) SetImportForcedStartDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setImportForcedStartDate:"), value)
 }
 func (d DTActivityTraceTapConfig) ImportedFileURL() foundation.NSURL {
-	rv := objc.SendIfResponds[foundation.NSURL](d.ID, objc.Sel("importedFileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importedFileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DTActivityTraceTapConfig) SetImportedFileURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setImportedFileURL:"), value)
@@ -356,11 +355,11 @@ func (d DTActivityTraceTapConfig) MachContinuousStart() uint64 {
 func (d DTActivityTraceTapConfig) SetMachContinuousStart(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMachContinuousStart:"), value)
 }
-func (d DTActivityTraceTapConfig) MachTimebase() coremlpriv.MachTimebaseInfo {
-	rv := objc.SendIfResponds[coremlpriv.MachTimebaseInfo](d.ID, objc.Sel("machTimebase"))
-	return coremlpriv.MachTimebaseInfo(rv)
+func (d DTActivityTraceTapConfig) MachTimebase() MachTimebaseInfo {
+	rv := objc.SendIfResponds[MachTimebaseInfo](d.ID, objc.Sel("machTimebase"))
+	return MachTimebaseInfo(rv)
 }
-func (d DTActivityTraceTapConfig) SetMachTimebase(value coremlpriv.MachTimebaseInfo) {
+func (d DTActivityTraceTapConfig) SetMachTimebase(value MachTimebaseInfo) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMachTimebase:"), value)
 }
 func (d DTActivityTraceTapConfig) Mode() uint64 {

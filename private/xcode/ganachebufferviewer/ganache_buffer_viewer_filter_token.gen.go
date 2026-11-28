@@ -45,24 +45,24 @@ func (gc GanacheBufferViewerFilterTokenClass) Alloc() GanacheBufferViewerFilterT
 
 // # Methods
 //
+//   - [GanacheBufferViewerFilterToken.Boolean]
+//   - [GanacheBufferViewerFilterToken.SetBoolean]
+//   - [GanacheBufferViewerFilterToken.Epsilon]
+//   - [GanacheBufferViewerFilterToken.SetEpsilon]
+//   - [GanacheBufferViewerFilterToken.IsMatchWithBoolean]
 //   - [GanacheBufferViewerFilterToken.IsMatchWithNumber]
 //   - [GanacheBufferViewerFilterToken.IsMatchWithString]
-//   - [GanacheBufferViewerFilterToken.IsMatchWithBoolean]
-//   - [GanacheBufferViewerFilterToken.InitWithNumberType]
-//   - [GanacheBufferViewerFilterToken.InitWithStringType]
-//   - [GanacheBufferViewerFilterToken.InitWithBooleanType]
-//   - [GanacheBufferViewerFilterToken.Type]
-//   - [GanacheBufferViewerFilterToken.SetType]
 //   - [GanacheBufferViewerFilterToken.Number]
 //   - [GanacheBufferViewerFilterToken.SetNumber]
 //   - [GanacheBufferViewerFilterToken.NumberType]
 //   - [GanacheBufferViewerFilterToken.SetNumberType]
-//   - [GanacheBufferViewerFilterToken.Epsilon]
-//   - [GanacheBufferViewerFilterToken.SetEpsilon]
 //   - [GanacheBufferViewerFilterToken.String]
 //   - [GanacheBufferViewerFilterToken.SetString]
-//   - [GanacheBufferViewerFilterToken.Boolean]
-//   - [GanacheBufferViewerFilterToken.SetBoolean]
+//   - [GanacheBufferViewerFilterToken.Type]
+//   - [GanacheBufferViewerFilterToken.SetType]
+//   - [GanacheBufferViewerFilterToken.InitWithBooleanType]
+//   - [GanacheBufferViewerFilterToken.InitWithNumberType]
+//   - [GanacheBufferViewerFilterToken.InitWithStringType]
 type GanacheBufferViewerFilterToken struct {
 	objectivec.Object
 }
@@ -79,47 +79,47 @@ var _ IGanacheBufferViewerFilterToken = GanacheBufferViewerFilterToken{}
 //
 // # Methods
 //
+//   - [IGanacheBufferViewerFilterToken.Boolean]
+//   - [IGanacheBufferViewerFilterToken.SetBoolean]
+//   - [IGanacheBufferViewerFilterToken.Epsilon]
+//   - [IGanacheBufferViewerFilterToken.SetEpsilon]
+//   - [IGanacheBufferViewerFilterToken.IsMatchWithBoolean]
 //   - [IGanacheBufferViewerFilterToken.IsMatchWithNumber]
 //   - [IGanacheBufferViewerFilterToken.IsMatchWithString]
-//   - [IGanacheBufferViewerFilterToken.IsMatchWithBoolean]
-//   - [IGanacheBufferViewerFilterToken.InitWithNumberType]
-//   - [IGanacheBufferViewerFilterToken.InitWithStringType]
-//   - [IGanacheBufferViewerFilterToken.InitWithBooleanType]
-//   - [IGanacheBufferViewerFilterToken.Type]
-//   - [IGanacheBufferViewerFilterToken.SetType]
 //   - [IGanacheBufferViewerFilterToken.Number]
 //   - [IGanacheBufferViewerFilterToken.SetNumber]
 //   - [IGanacheBufferViewerFilterToken.NumberType]
 //   - [IGanacheBufferViewerFilterToken.SetNumberType]
-//   - [IGanacheBufferViewerFilterToken.Epsilon]
-//   - [IGanacheBufferViewerFilterToken.SetEpsilon]
 //   - [IGanacheBufferViewerFilterToken.String]
 //   - [IGanacheBufferViewerFilterToken.SetString]
-//   - [IGanacheBufferViewerFilterToken.Boolean]
-//   - [IGanacheBufferViewerFilterToken.SetBoolean]
+//   - [IGanacheBufferViewerFilterToken.Type]
+//   - [IGanacheBufferViewerFilterToken.SetType]
+//   - [IGanacheBufferViewerFilterToken.InitWithBooleanType]
+//   - [IGanacheBufferViewerFilterToken.InitWithNumberType]
+//   - [IGanacheBufferViewerFilterToken.InitWithStringType]
 type IGanacheBufferViewerFilterToken interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Boolean() bool
+	SetBoolean(value bool)
+	Epsilon() float32
+	SetEpsilon(value float32)
+	IsMatchWithBoolean(boolean bool) bool
 	IsMatchWithNumber(number objectivec.IObject) bool
 	IsMatchWithString(string_ objectivec.IObject) bool
-	IsMatchWithBoolean(boolean bool) bool
-	InitWithNumberType(number objectivec.IObject, type_ int64) GanacheBufferViewerFilterToken
-	InitWithStringType(string_ objectivec.IObject, type_ int64) GanacheBufferViewerFilterToken
-	InitWithBooleanType(boolean bool, type_ int64) GanacheBufferViewerFilterToken
-	Type() int64
-	SetType(value int64)
 	Number() foundation.NSNumber
 	SetNumber(value foundation.NSNumber)
 	NumberType() int64
 	SetNumberType(value int64)
-	Epsilon() float32
-	SetEpsilon(value float32)
 	String() string
 	SetString(value string)
-	Boolean() bool
-	SetBoolean(value bool)
+	Type() int64
+	SetType(value int64)
+	InitWithBooleanType(boolean bool, type_ int64) GanacheBufferViewerFilterToken
+	InitWithNumberType(number objectivec.IObject, type_ int64) GanacheBufferViewerFilterToken
+	InitWithStringType(string_ objectivec.IObject, type_ int64) GanacheBufferViewerFilterToken
 }
 
 // Init initializes the instance.
@@ -159,6 +159,10 @@ func NewGanacheBufferViewerFilterTokenWithStringType(string_ objectivec.IObject,
 	return GanacheBufferViewerFilterTokenFromID(rv)
 }
 
+func (g GanacheBufferViewerFilterToken) IsMatchWithBoolean(boolean bool) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithBoolean:"), boolean)
+	return rv
+}
 func (g GanacheBufferViewerFilterToken) IsMatchWithNumber(number objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithNumber:"), number)
 	return rv
@@ -167,8 +171,8 @@ func (g GanacheBufferViewerFilterToken) IsMatchWithString(string_ objectivec.IOb
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithString:"), string_)
 	return rv
 }
-func (g GanacheBufferViewerFilterToken) IsMatchWithBoolean(boolean bool) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isMatchWithBoolean:"), boolean)
+func (g GanacheBufferViewerFilterToken) InitWithBooleanType(boolean bool, type_ int64) GanacheBufferViewerFilterToken {
+	rv := objc.SendIfResponds[GanacheBufferViewerFilterToken](g.ID, objc.Sel("initWithBoolean:type:"), boolean, type_)
 	return rv
 }
 func (g GanacheBufferViewerFilterToken) InitWithNumberType(number objectivec.IObject, type_ int64) GanacheBufferViewerFilterToken {
@@ -179,17 +183,20 @@ func (g GanacheBufferViewerFilterToken) InitWithStringType(string_ objectivec.IO
 	rv := objc.SendIfResponds[GanacheBufferViewerFilterToken](g.ID, objc.Sel("initWithString:type:"), string_, type_)
 	return rv
 }
-func (g GanacheBufferViewerFilterToken) InitWithBooleanType(boolean bool, type_ int64) GanacheBufferViewerFilterToken {
-	rv := objc.SendIfResponds[GanacheBufferViewerFilterToken](g.ID, objc.Sel("initWithBoolean:type:"), boolean, type_)
-	return rv
-}
 
-func (g GanacheBufferViewerFilterToken) Type() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("type"))
+func (g GanacheBufferViewerFilterToken) Boolean() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("boolean"))
 	return rv
 }
-func (g GanacheBufferViewerFilterToken) SetType(value int64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setType:"), value)
+func (g GanacheBufferViewerFilterToken) SetBoolean(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBoolean:"), value)
+}
+func (g GanacheBufferViewerFilterToken) Epsilon() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("epsilon"))
+	return rv
+}
+func (g GanacheBufferViewerFilterToken) SetEpsilon(value float32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEpsilon:"), value)
 }
 func (g GanacheBufferViewerFilterToken) Number() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("number"))
@@ -205,13 +212,6 @@ func (g GanacheBufferViewerFilterToken) NumberType() int64 {
 func (g GanacheBufferViewerFilterToken) SetNumberType(value int64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNumberType:"), value)
 }
-func (g GanacheBufferViewerFilterToken) Epsilon() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("epsilon"))
-	return rv
-}
-func (g GanacheBufferViewerFilterToken) SetEpsilon(value float32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEpsilon:"), value)
-}
 func (g GanacheBufferViewerFilterToken) String() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("string"))
 	return foundation.NSStringFromID(rv).String()
@@ -219,10 +219,10 @@ func (g GanacheBufferViewerFilterToken) String() string {
 func (g GanacheBufferViewerFilterToken) SetString(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setString:"), objc.String(value))
 }
-func (g GanacheBufferViewerFilterToken) Boolean() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("boolean"))
+func (g GanacheBufferViewerFilterToken) Type() int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("type"))
 	return rv
 }
-func (g GanacheBufferViewerFilterToken) SetBoolean(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBoolean:"), value)
+func (g GanacheBufferViewerFilterToken) SetType(value int64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setType:"), value)
 }

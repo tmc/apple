@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,8 +47,8 @@ func (vc VMUScanOverlayClass) Alloc() VMUScanOverlay {
 // # Methods
 //
 //   - [VMUScanOverlay.AddMetadataRefinementRule]
-//   - [VMUScanOverlay.InitWithScanner]
 //   - [VMUScanOverlay.RefinementRules]
+//   - [VMUScanOverlay.InitWithScanner]
 type VMUScanOverlay struct {
 	objectivec.Object
 }
@@ -66,16 +66,16 @@ var _ IVMUScanOverlay = VMUScanOverlay{}
 // # Methods
 //
 //   - [IVMUScanOverlay.AddMetadataRefinementRule]
-//   - [IVMUScanOverlay.InitWithScanner]
 //   - [IVMUScanOverlay.RefinementRules]
+//   - [IVMUScanOverlay.InitWithScanner]
 type IVMUScanOverlay interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AddMetadataRefinementRule(rule unsafe.Pointer)
-	InitWithScanner(scanner objectivec.IObject) VMUScanOverlay
+	AddMetadataRefinementRule(rule VoidHandler)
 	RefinementRules() foundation.INSArray
+	InitWithScanner(scanner objectivec.IObject) VMUScanOverlay
 }
 
 // Init initializes the instance.
@@ -103,24 +103,40 @@ func NewVMUScanOverlayWithScanner(scanner objectivec.IObject) VMUScanOverlay {
 	return VMUScanOverlayFromID(rv)
 }
 
-func (v VMUScanOverlay) AddMetadataRefinementRule(rule unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addMetadataRefinementRule:"), rule)
+func (v VMUScanOverlay) AddMetadataRefinementRule(rule VoidHandler) {
+	_block0, _ := NewVoidBlock(rule)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
 }
 func (v VMUScanOverlay) InitWithScanner(scanner objectivec.IObject) VMUScanOverlay {
 	rv := objc.SendIfResponds[VMUScanOverlay](v.ID, objc.Sel("initWithScanner:"), scanner)
 	return rv
 }
 
-func (_VMUScanOverlayClass VMUScanOverlayClass) DefaultOverlayWithScanner(scanner objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUScanOverlayClass.class), objc.Sel("defaultOverlayWithScanner:"), scanner)
-	return objectivec.Object{ID: rv}
-}
 func (_VMUScanOverlayClass VMUScanOverlayClass) DefaultOverlay() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUScanOverlayClass.class), objc.Sel("defaultOverlay"))
+	return objectivec.Object{ID: rv}
+}
+func (_VMUScanOverlayClass VMUScanOverlayClass) DefaultOverlayWithScanner(scanner objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUScanOverlayClass.class), objc.Sel("defaultOverlayWithScanner:"), scanner)
 	return objectivec.Object{ID: rv}
 }
 
 func (v VMUScanOverlay) RefinementRules() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("refinementRules"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// AddMetadataRefinementRuleSync is a synchronous wrapper around [VMUScanOverlay.AddMetadataRefinementRule].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUScanOverlay) AddMetadataRefinementRuleSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.AddMetadataRefinementRule(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

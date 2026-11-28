@@ -807,6 +807,16 @@ func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) Cach
 
 }
 
+// CachedModelForPersistentStoreAtURLOptionsErrorChecked calls CachedModelForPersistentStoreAtURLOptionsError if the receiver responds to cachedModelForPersistentStoreAtURL:options:error:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) CachedModelForPersistentStoreAtURLOptionsErrorChecked(url foundation.NSURL, options foundation.INSDictionary) (NSManagedObjectModel, error) {
+	if !objc.RespondsToSelector(objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("cachedModelForPersistentStoreAtURL:options:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "cachedModelForPersistentStoreAtURL:options:error:"}
+		return NSManagedObjectModel{}, err
+	}
+	return _NSPersistentStoreCoordinatorClass.CachedModelForPersistentStoreAtURLOptionsError(url, options)
+}
+
 // The coordinator’s name.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/name

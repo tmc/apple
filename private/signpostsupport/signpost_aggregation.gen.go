@@ -45,50 +45,50 @@ func (sc SignpostAggregationClass) Alloc() SignpostAggregation {
 
 // # Methods
 //
-//   - [SignpostAggregation.DictionaryRepresentation]
-//   - [SignpostAggregation.JsonDescription]
-//   - [SignpostAggregation._telemetryEnabledGroupDurations]
-//   - [SignpostAggregation.AddAggregation]
-//   - [SignpostAggregation._processMetadataSegmentParser]
 //   - [SignpostAggregation._canAdd]
 //   - [SignpostAggregation._coreAnalyticsEventName]
 //   - [SignpostAggregation._coreAnalyticsEventPayloadDictionary]
 //   - [SignpostAggregation._fixupGroupsAndDurationsWithErrors]
+//   - [SignpostAggregation._groupToTypeToDuration]
+//   - [SignpostAggregation.Set_groupToTypeToDuration]
+//   - [SignpostAggregation._groupToTypeToMeasuredValue]
+//   - [SignpostAggregation.Set_groupToTypeToMeasuredValue]
 //   - [SignpostAggregation._handleCountSegment]
 //   - [SignpostAggregation._handleValueSegmentPlaceholderTypeParser]
 //   - [SignpostAggregation._initWithSubsystemCategoryNameRawIntervalsDurationNs]
 //   - [SignpostAggregation._processDescription]
 //   - [SignpostAggregation._processInterval]
+//   - [SignpostAggregation._processMetadataSegmentParser]
 //   - [SignpostAggregation._sortRawIntervals]
+//   - [SignpostAggregation._telemetryEnabledGroupDurations]
 //   - [SignpostAggregation._telemetryEnabledGroups]
 //   - [SignpostAggregation._updateValueDictWithParserPlaceholderTypeClass]
-//   - [SignpostAggregation.DropRawIntervals]
-//   - [SignpostAggregation.InitWithIntervalErrorsOut]
-//   - [SignpostAggregation._groupToTypeToDuration]
-//   - [SignpostAggregation.Set_groupToTypeToDuration]
-//   - [SignpostAggregation._groupToTypeToMeasuredValue]
-//   - [SignpostAggregation.Set_groupToTypeToMeasuredValue]
-//   - [SignpostAggregation.EarliestMCT]
-//   - [SignpostAggregation.SetEarliestMCT]
-//   - [SignpostAggregation.LatestMCT]
-//   - [SignpostAggregation.SetLatestMCT]
-//   - [SignpostAggregation.Subsystem]
-//   - [SignpostAggregation.Category]
-//   - [SignpostAggregation.Name]
+//   - [SignpostAggregation.AddAggregation]
 //   - [SignpostAggregation.AggregationDescription]
-//   - [SignpostAggregation.SignatureString]
-//   - [SignpostAggregation.RawIntervals]
-//   - [SignpostAggregation.TelemetryEnabled]
-//   - [SignpostAggregation.DurationNs]
+//   - [SignpostAggregation.Category]
+//   - [SignpostAggregation.DictionaryRepresentation]
+//   - [SignpostAggregation.DropRawIntervals]
 //   - [SignpostAggregation.DurationMs]
+//   - [SignpostAggregation.DurationNs]
 //   - [SignpostAggregation.DurationSeconds]
 //   - [SignpostAggregation.EarliestDate]
-//   - [SignpostAggregation.LatestDate]
+//   - [SignpostAggregation.EarliestMCT]
+//   - [SignpostAggregation.SetEarliestMCT]
 //   - [SignpostAggregation.GroupNameToGroupDict]
+//   - [SignpostAggregation.JsonDescription]
+//   - [SignpostAggregation.LatestDate]
+//   - [SignpostAggregation.LatestMCT]
+//   - [SignpostAggregation.SetLatestMCT]
+//   - [SignpostAggregation.Name]
+//   - [SignpostAggregation.RawIntervals]
+//   - [SignpostAggregation.SignatureString]
+//   - [SignpostAggregation.Subsystem]
+//   - [SignpostAggregation.TelemetryEnabled]
+//   - [SignpostAggregation.InitWithIntervalErrorsOut]
+//   - [SignpostAggregation.DebugDescription]
+//   - [SignpostAggregation.Description]
 //   - [SignpostAggregation.Hash]
 //   - [SignpostAggregation.Superclass]
-//   - [SignpostAggregation.Description]
-//   - [SignpostAggregation.DebugDescription]
 type SignpostAggregation struct {
 	objectivec.Object
 }
@@ -105,99 +105,99 @@ var _ ISignpostAggregation = SignpostAggregation{}
 //
 // # Methods
 //
-//   - [ISignpostAggregation.DictionaryRepresentation]
-//   - [ISignpostAggregation.JsonDescription]
-//   - [ISignpostAggregation._telemetryEnabledGroupDurations]
-//   - [ISignpostAggregation.AddAggregation]
-//   - [ISignpostAggregation._processMetadataSegmentParser]
 //   - [ISignpostAggregation._canAdd]
 //   - [ISignpostAggregation._coreAnalyticsEventName]
 //   - [ISignpostAggregation._coreAnalyticsEventPayloadDictionary]
 //   - [ISignpostAggregation._fixupGroupsAndDurationsWithErrors]
+//   - [ISignpostAggregation._groupToTypeToDuration]
+//   - [ISignpostAggregation.Set_groupToTypeToDuration]
+//   - [ISignpostAggregation._groupToTypeToMeasuredValue]
+//   - [ISignpostAggregation.Set_groupToTypeToMeasuredValue]
 //   - [ISignpostAggregation._handleCountSegment]
 //   - [ISignpostAggregation._handleValueSegmentPlaceholderTypeParser]
 //   - [ISignpostAggregation._initWithSubsystemCategoryNameRawIntervalsDurationNs]
 //   - [ISignpostAggregation._processDescription]
 //   - [ISignpostAggregation._processInterval]
+//   - [ISignpostAggregation._processMetadataSegmentParser]
 //   - [ISignpostAggregation._sortRawIntervals]
+//   - [ISignpostAggregation._telemetryEnabledGroupDurations]
 //   - [ISignpostAggregation._telemetryEnabledGroups]
 //   - [ISignpostAggregation._updateValueDictWithParserPlaceholderTypeClass]
-//   - [ISignpostAggregation.DropRawIntervals]
-//   - [ISignpostAggregation.InitWithIntervalErrorsOut]
-//   - [ISignpostAggregation._groupToTypeToDuration]
-//   - [ISignpostAggregation.Set_groupToTypeToDuration]
-//   - [ISignpostAggregation._groupToTypeToMeasuredValue]
-//   - [ISignpostAggregation.Set_groupToTypeToMeasuredValue]
-//   - [ISignpostAggregation.EarliestMCT]
-//   - [ISignpostAggregation.SetEarliestMCT]
-//   - [ISignpostAggregation.LatestMCT]
-//   - [ISignpostAggregation.SetLatestMCT]
-//   - [ISignpostAggregation.Subsystem]
-//   - [ISignpostAggregation.Category]
-//   - [ISignpostAggregation.Name]
+//   - [ISignpostAggregation.AddAggregation]
 //   - [ISignpostAggregation.AggregationDescription]
-//   - [ISignpostAggregation.SignatureString]
-//   - [ISignpostAggregation.RawIntervals]
-//   - [ISignpostAggregation.TelemetryEnabled]
-//   - [ISignpostAggregation.DurationNs]
+//   - [ISignpostAggregation.Category]
+//   - [ISignpostAggregation.DictionaryRepresentation]
+//   - [ISignpostAggregation.DropRawIntervals]
 //   - [ISignpostAggregation.DurationMs]
+//   - [ISignpostAggregation.DurationNs]
 //   - [ISignpostAggregation.DurationSeconds]
 //   - [ISignpostAggregation.EarliestDate]
-//   - [ISignpostAggregation.LatestDate]
+//   - [ISignpostAggregation.EarliestMCT]
+//   - [ISignpostAggregation.SetEarliestMCT]
 //   - [ISignpostAggregation.GroupNameToGroupDict]
+//   - [ISignpostAggregation.JsonDescription]
+//   - [ISignpostAggregation.LatestDate]
+//   - [ISignpostAggregation.LatestMCT]
+//   - [ISignpostAggregation.SetLatestMCT]
+//   - [ISignpostAggregation.Name]
+//   - [ISignpostAggregation.RawIntervals]
+//   - [ISignpostAggregation.SignatureString]
+//   - [ISignpostAggregation.Subsystem]
+//   - [ISignpostAggregation.TelemetryEnabled]
+//   - [ISignpostAggregation.InitWithIntervalErrorsOut]
+//   - [ISignpostAggregation.DebugDescription]
+//   - [ISignpostAggregation.Description]
 //   - [ISignpostAggregation.Hash]
 //   - [ISignpostAggregation.Superclass]
-//   - [ISignpostAggregation.Description]
-//   - [ISignpostAggregation.DebugDescription]
 type ISignpostAggregation interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	_telemetryEnabledGroupDurations() objectivec.IObject
-	AddAggregation(aggregation objectivec.IObject) objectivec.IObject
-	_processMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) objectivec.IObject
 	_canAdd(add objectivec.IObject) objectivec.IObject
 	_coreAnalyticsEventName() objectivec.IObject
 	_coreAnalyticsEventPayloadDictionary() objectivec.IObject
 	_fixupGroupsAndDurationsWithErrors(errors objectivec.IObject)
+	_groupToTypeToDuration() foundation.INSDictionary
+	Set_groupToTypeToDuration(value foundation.INSDictionary)
+	_groupToTypeToMeasuredValue() foundation.INSDictionary
+	Set_groupToTypeToMeasuredValue(value foundation.INSDictionary)
 	_handleCountSegment(segment objectivec.IObject) objectivec.IObject
 	_handleValueSegmentPlaceholderTypeParser(segment objectivec.IObject, type_ byte, parser objectivec.IObject) objectivec.IObject
 	_initWithSubsystemCategoryNameRawIntervalsDurationNs(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject, intervals objectivec.IObject, ns uint64) objectivec.IObject
 	_processDescription(description objectivec.IObject) objectivec.IObject
 	_processInterval(interval objectivec.IObject) objectivec.IObject
+	_processMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) objectivec.IObject
 	_sortRawIntervals()
+	_telemetryEnabledGroupDurations() objectivec.IObject
 	_telemetryEnabledGroups() objectivec.IObject
-	_updateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, _class objectivec.Class) objectivec.IObject
-	DropRawIntervals()
-	InitWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation
-	_groupToTypeToDuration() foundation.INSDictionary
-	Set_groupToTypeToDuration(value foundation.INSDictionary)
-	_groupToTypeToMeasuredValue() foundation.INSDictionary
-	Set_groupToTypeToMeasuredValue(value foundation.INSDictionary)
-	EarliestMCT() uint64
-	SetEarliestMCT(value uint64)
-	LatestMCT() uint64
-	SetLatestMCT(value uint64)
-	Subsystem() string
-	Category() string
-	Name() string
+	_updateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, class objc.Class) objectivec.IObject
+	AddAggregation(aggregation objectivec.IObject) objectivec.IObject
 	AggregationDescription() string
-	SignatureString() string
-	RawIntervals() foundation.INSArray
-	TelemetryEnabled() bool
-	DurationNs() uint64
+	Category() string
+	DictionaryRepresentation() objectivec.IObject
+	DropRawIntervals()
 	DurationMs() float64
+	DurationNs() uint64
 	DurationSeconds() float64
 	EarliestDate() foundation.NSDate
-	LatestDate() foundation.NSDate
+	EarliestMCT() uint64
+	SetEarliestMCT(value uint64)
 	GroupNameToGroupDict() foundation.INSDictionary
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	JsonDescription(description uint64) objectivec.IObject
+	LatestDate() foundation.NSDate
+	LatestMCT() uint64
+	SetLatestMCT(value uint64)
+	Name() string
+	RawIntervals() foundation.INSArray
+	SignatureString() string
+	Subsystem() string
+	TelemetryEnabled() bool
+	InitWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -225,54 +225,6 @@ func NewSignpostAggregationWithIntervalErrorsOut(interval objectivec.IObject, ou
 	return SignpostAggregationFromID(rv)
 }
 
-func (s SignpostAggregation) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAggregation) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAggregation) _telemetryEnabledGroupDurations() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
-	return objectivec.Object{ID: rv}
-}
-
-// TelemetryEnabledGroupDurations is an exported wrapper for the private method _telemetryEnabledGroupDurations.
-func (s SignpostAggregation) TelemetryEnabledGroupDurations() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_telemetryEnabledGroupDurations"}
-		return nil, err
-	}
-	return s._telemetryEnabledGroupDurations(), nil
-}
-
-// CanTelemetryEnabledGroupDurations reports whether the receiver responds to the private selector _telemetryEnabledGroupDurations.
-func (s SignpostAggregation) CanTelemetryEnabledGroupDurations() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
-}
-func (s SignpostAggregation) AddAggregation(aggregation objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addAggregation:"), aggregation)
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAggregation) _processMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processMetadataSegment:parser:"), segment, parser)
-	return objectivec.Object{ID: rv}
-}
-
-// ProcessMetadataSegmentParser is an exported wrapper for the private method _processMetadataSegmentParser.
-func (s SignpostAggregation) ProcessMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_processMetadataSegment:parser:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_processMetadataSegment:parser:"}
-		return nil, err
-	}
-	return s._processMetadataSegmentParser(segment, parser), nil
-}
-
-// CanProcessMetadataSegmentParser reports whether the receiver responds to the private selector _processMetadataSegment:parser:.
-func (s SignpostAggregation) CanProcessMetadataSegmentParser() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_processMetadataSegment:parser:"))
-}
 func (s SignpostAggregation) _canAdd(add objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_canAdd:"), add)
 	return objectivec.Object{ID: rv}
@@ -435,6 +387,24 @@ func (s SignpostAggregation) ProcessInterval(interval objectivec.IObject) (objec
 func (s SignpostAggregation) CanProcessInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processInterval:"))
 }
+func (s SignpostAggregation) _processMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processMetadataSegment:parser:"), segment, parser)
+	return objectivec.Object{ID: rv}
+}
+
+// ProcessMetadataSegmentParser is an exported wrapper for the private method _processMetadataSegmentParser.
+func (s SignpostAggregation) ProcessMetadataSegmentParser(segment objectivec.IObject, parser objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_processMetadataSegment:parser:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processMetadataSegment:parser:"}
+		return nil, err
+	}
+	return s._processMetadataSegmentParser(segment, parser), nil
+}
+
+// CanProcessMetadataSegmentParser reports whether the receiver responds to the private selector _processMetadataSegment:parser:.
+func (s SignpostAggregation) CanProcessMetadataSegmentParser() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_processMetadataSegment:parser:"))
+}
 func (s SignpostAggregation) _sortRawIntervals() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sortRawIntervals"))
 }
@@ -452,6 +422,24 @@ func (s SignpostAggregation) SortRawIntervals() error {
 // CanSortRawIntervals reports whether the receiver responds to the private selector _sortRawIntervals.
 func (s SignpostAggregation) CanSortRawIntervals() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_sortRawIntervals"))
+}
+func (s SignpostAggregation) _telemetryEnabledGroupDurations() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
+	return objectivec.Object{ID: rv}
+}
+
+// TelemetryEnabledGroupDurations is an exported wrapper for the private method _telemetryEnabledGroupDurations.
+func (s SignpostAggregation) TelemetryEnabledGroupDurations() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_telemetryEnabledGroupDurations"}
+		return nil, err
+	}
+	return s._telemetryEnabledGroupDurations(), nil
+}
+
+// CanTelemetryEnabledGroupDurations reports whether the receiver responds to the private selector _telemetryEnabledGroupDurations.
+func (s SignpostAggregation) CanTelemetryEnabledGroupDurations() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
 }
 func (s SignpostAggregation) _telemetryEnabledGroups() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_telemetryEnabledGroups"))
@@ -471,26 +459,38 @@ func (s SignpostAggregation) TelemetryEnabledGroups() (objectivec.IObject, error
 func (s SignpostAggregation) CanTelemetryEnabledGroups() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroups"))
 }
-func (s SignpostAggregation) _updateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, _class objectivec.Class) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateValueDict:withParser:placeholderType:class:"), dict, parser, type_, _class)
+func (s SignpostAggregation) _updateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, class objc.Class) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateValueDict:withParser:placeholderType:class:"), dict, parser, type_, class)
 	return objectivec.Object{ID: rv}
 }
 
 // UpdateValueDictWithParserPlaceholderTypeClass is an exported wrapper for the private method _updateValueDictWithParserPlaceholderTypeClass.
-func (s SignpostAggregation) UpdateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, _class objectivec.Class) (objectivec.IObject, error) {
+func (s SignpostAggregation) UpdateValueDictWithParserPlaceholderTypeClass(dict objectivec.IObject, parser objectivec.IObject, type_ byte, class objc.Class) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_updateValueDict:withParser:placeholderType:class:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_updateValueDict:withParser:placeholderType:class:"}
 		return nil, err
 	}
-	return s._updateValueDictWithParserPlaceholderTypeClass(dict, parser, type_, _class), nil
+	return s._updateValueDictWithParserPlaceholderTypeClass(dict, parser, type_, class), nil
 }
 
 // CanUpdateValueDictWithParserPlaceholderTypeClass reports whether the receiver responds to the private selector _updateValueDict:withParser:placeholderType:class:.
 func (s SignpostAggregation) CanUpdateValueDictWithParserPlaceholderTypeClass() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateValueDict:withParser:placeholderType:class:"))
 }
+func (s SignpostAggregation) AddAggregation(aggregation objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addAggregation:"), aggregation)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAggregation) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
 func (s SignpostAggregation) DropRawIntervals() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dropRawIntervals"))
+}
+func (s SignpostAggregation) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
 }
 func (s SignpostAggregation) InitWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation {
 	rv := objc.SendIfResponds[SignpostAggregation](s.ID, objc.Sel("initWithInterval:errorsOut:"), interval, objectivec.IObjectSliceToNSArray(out))
@@ -596,54 +596,28 @@ func (s SignpostAggregation) GroupToTypeToMeasuredValue() (foundation.INSDiction
 func (s SignpostAggregation) Set_groupToTypeToMeasuredValue(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_groupToTypeToMeasuredValue:"), value)
 }
-func (s SignpostAggregation) EarliestMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("earliestMCT"))
-	return rv
-}
-func (s SignpostAggregation) SetEarliestMCT(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestMCT:"), value)
-}
-func (s SignpostAggregation) LatestMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("latestMCT"))
-	return rv
-}
-func (s SignpostAggregation) SetLatestMCT(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestMCT:"), value)
-}
-func (s SignpostAggregation) Subsystem() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
+func (s SignpostAggregation) AggregationDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostAggregation) Category() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAggregation) Name() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
+func (s SignpostAggregation) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAggregation) AggregationDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationDescription"))
+func (s SignpostAggregation) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAggregation) SignatureString() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("signatureString"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregation) RawIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("rawIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAggregation) TelemetryEnabled() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
+func (s SignpostAggregation) DurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
 func (s SignpostAggregation) DurationNs() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNs"))
-	return rv
-}
-func (s SignpostAggregation) DurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
 func (s SignpostAggregation) DurationSeconds() float64 {
@@ -654,9 +628,12 @@ func (s SignpostAggregation) EarliestDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SignpostAggregation) LatestDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (s SignpostAggregation) EarliestMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("earliestMCT"))
+	return rv
+}
+func (s SignpostAggregation) SetEarliestMCT(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestMCT:"), value)
 }
 func (s SignpostAggregation) GroupNameToGroupDict() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("groupNameToGroupDict"))
@@ -666,15 +643,38 @@ func (s SignpostAggregation) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SignpostAggregation) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SignpostAggregation) LatestDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SignpostAggregation) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+func (s SignpostAggregation) LatestMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("latestMCT"))
+	return rv
+}
+func (s SignpostAggregation) SetLatestMCT(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestMCT:"), value)
+}
+func (s SignpostAggregation) Name() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAggregation) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+func (s SignpostAggregation) RawIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("rawIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostAggregation) SignatureString() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("signatureString"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregation) Subsystem() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregation) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SignpostAggregation) TelemetryEnabled() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
+	return rv
 }

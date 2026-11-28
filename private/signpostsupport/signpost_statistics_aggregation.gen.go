@@ -4,7 +4,6 @@ package signpostsupport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,24 +45,21 @@ func (sc SignpostStatisticsAggregationClass) Alloc() SignpostStatisticsAggregati
 
 // # Methods
 //
-//   - [SignpostStatisticsAggregation.JsonDescription]
 //   - [SignpostStatisticsAggregation._calculateStats]
 //   - [SignpostStatisticsAggregation._dictRepresentation]
 //   - [SignpostStatisticsAggregation._initWithSignpostObjectsTier]
-//   - [SignpostStatisticsAggregation.AggregationForTimeIntervalContainedOnly]
-//   - [SignpostStatisticsAggregation.TimeBaseRatio]
-//   - [SignpostStatisticsAggregation.Subsystem]
-//   - [SignpostStatisticsAggregation.Category]
-//   - [SignpostStatisticsAggregation.Name]
 //   - [SignpostStatisticsAggregation.AggregatedSignpostObjects]
+//   - [SignpostStatisticsAggregation.AggregationForTimeIntervalContainedOnly]
 //   - [SignpostStatisticsAggregation.AggregationIdentifier]
 //   - [SignpostStatisticsAggregation.AggregationIdentifierToChildAggregationDict]
+//   - [SignpostStatisticsAggregation.Category]
+//   - [SignpostStatisticsAggregation.Count]
+//   - [SignpostStatisticsAggregation.JsonDescription]
+//   - [SignpostStatisticsAggregation.Name]
+//   - [SignpostStatisticsAggregation.Subsystem]
 //   - [SignpostStatisticsAggregation.Tier]
 //   - [SignpostStatisticsAggregation.TierString]
-//   - [SignpostStatisticsAggregation.Count]
-//   - [SignpostStatisticsAggregation.TotalDuration]
-//   - [SignpostStatisticsAggregation.AverageDuration]
-//   - [SignpostStatisticsAggregation.StddevDuration]
+//   - [SignpostStatisticsAggregation.TimeBaseRatio]
 type SignpostStatisticsAggregation struct {
 	objectivec.Object
 }
@@ -80,47 +76,41 @@ var _ ISignpostStatisticsAggregation = SignpostStatisticsAggregation{}
 //
 // # Methods
 //
-//   - [ISignpostStatisticsAggregation.JsonDescription]
 //   - [ISignpostStatisticsAggregation._calculateStats]
 //   - [ISignpostStatisticsAggregation._dictRepresentation]
 //   - [ISignpostStatisticsAggregation._initWithSignpostObjectsTier]
-//   - [ISignpostStatisticsAggregation.AggregationForTimeIntervalContainedOnly]
-//   - [ISignpostStatisticsAggregation.TimeBaseRatio]
-//   - [ISignpostStatisticsAggregation.Subsystem]
-//   - [ISignpostStatisticsAggregation.Category]
-//   - [ISignpostStatisticsAggregation.Name]
 //   - [ISignpostStatisticsAggregation.AggregatedSignpostObjects]
+//   - [ISignpostStatisticsAggregation.AggregationForTimeIntervalContainedOnly]
 //   - [ISignpostStatisticsAggregation.AggregationIdentifier]
 //   - [ISignpostStatisticsAggregation.AggregationIdentifierToChildAggregationDict]
+//   - [ISignpostStatisticsAggregation.Category]
+//   - [ISignpostStatisticsAggregation.Count]
+//   - [ISignpostStatisticsAggregation.JsonDescription]
+//   - [ISignpostStatisticsAggregation.Name]
+//   - [ISignpostStatisticsAggregation.Subsystem]
 //   - [ISignpostStatisticsAggregation.Tier]
 //   - [ISignpostStatisticsAggregation.TierString]
-//   - [ISignpostStatisticsAggregation.Count]
-//   - [ISignpostStatisticsAggregation.TotalDuration]
-//   - [ISignpostStatisticsAggregation.AverageDuration]
-//   - [ISignpostStatisticsAggregation.StddevDuration]
+//   - [ISignpostStatisticsAggregation.TimeBaseRatio]
 type ISignpostStatisticsAggregation interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	JsonDescription(description uint64) objectivec.IObject
 	_calculateStats()
 	_dictRepresentation() objectivec.IObject
 	_initWithSignpostObjectsTier(objects objectivec.IObject, tier byte) objectivec.IObject
-	AggregationForTimeIntervalContainedOnly(interval objectivec.IObject, only bool) objectivec.IObject
-	TimeBaseRatio() float32
-	Subsystem() string
-	Category() string
-	Name() string
 	AggregatedSignpostObjects() foundation.INSArray
+	AggregationForTimeIntervalContainedOnly(interval objectivec.IObject, only bool) objectivec.IObject
 	AggregationIdentifier() string
 	AggregationIdentifierToChildAggregationDict() foundation.INSDictionary
+	Category() string
+	Count() uint64
+	JsonDescription(description uint64) objectivec.IObject
+	Name() string
+	Subsystem() string
 	Tier() byte
 	TierString() string
-	Count() uint64
-	TotalDuration() unsafe.Pointer
-	AverageDuration() unsafe.Pointer
-	StddevDuration() unsafe.Pointer
+	TimeBaseRatio() float32
 }
 
 // Init initializes the instance.
@@ -142,10 +132,6 @@ func NewSignpostStatisticsAggregation() SignpostStatisticsAggregation {
 	return rv
 }
 
-func (s SignpostStatisticsAggregation) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostStatisticsAggregation) _calculateStats() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_calculateStats"))
 }
@@ -204,28 +190,16 @@ func (s SignpostStatisticsAggregation) AggregationForTimeIntervalContainedOnly(i
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationForTimeInterval:containedOnly:"), interval, only)
 	return objectivec.Object{ID: rv}
 }
+func (s SignpostStatisticsAggregation) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
 
 func (_SignpostStatisticsAggregationClass SignpostStatisticsAggregationClass) StatisticsAggregationForObjects(objects objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostStatisticsAggregationClass.class), objc.Sel("statisticsAggregationForObjects:"), objects)
 	return objectivec.Object{ID: rv}
 }
 
-func (s SignpostStatisticsAggregation) TimeBaseRatio() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("timeBaseRatio"))
-	return rv
-}
-func (s SignpostStatisticsAggregation) Subsystem() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostStatisticsAggregation) Category() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostStatisticsAggregation) Name() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (s SignpostStatisticsAggregation) AggregatedSignpostObjects() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregatedSignpostObjects"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -238,6 +212,22 @@ func (s SignpostStatisticsAggregation) AggregationIdentifierToChildAggregationDi
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationIdentifierToChildAggregationDict"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+func (s SignpostStatisticsAggregation) Category() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostStatisticsAggregation) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
+	return rv
+}
+func (s SignpostStatisticsAggregation) Name() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostStatisticsAggregation) Subsystem() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (s SignpostStatisticsAggregation) Tier() byte {
 	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("tier"))
 	return rv
@@ -246,19 +236,7 @@ func (s SignpostStatisticsAggregation) TierString() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("tierString"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostStatisticsAggregation) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
-	return rv
-}
-func (s SignpostStatisticsAggregation) TotalDuration() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("totalDuration"))
-	return rv
-}
-func (s SignpostStatisticsAggregation) AverageDuration() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("averageDuration"))
-	return rv
-}
-func (s SignpostStatisticsAggregation) StddevDuration() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("stddevDuration"))
+func (s SignpostStatisticsAggregation) TimeBaseRatio() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("timeBaseRatio"))
 	return rv
 }

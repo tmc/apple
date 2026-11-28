@@ -3,6 +3,7 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,27 +47,27 @@ func (gc GTServiceConnectionClass) Alloc() GTServiceConnection {
 
 // # Methods
 //
-//   - [GTServiceConnection.Cancel]
-//   - [GTServiceConnection.IsTrusted]
-//   - [GTServiceConnection.SendMessage]
-//   - [GTServiceConnection.SendMessageReplyHandler]
-//   - [GTServiceConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [GTServiceConnection.DispatchMessageReplyConnection]
-//   - [GTServiceConnection.RegisterDispatcherForPort]
-//   - [GTServiceConnection.SendMessageWithReplySyncError]
 //   - [GTServiceConnection._setRoutingPropertiesForMessage]
 //   - [GTServiceConnection._setRoutingPropertiesForMessageWithReplyStreamId]
+//   - [GTServiceConnection.ActivateWithMessageHandlerAndErrorHandler]
+//   - [GTServiceConnection.Cancel]
+//   - [GTServiceConnection.Connection]
 //   - [GTServiceConnection.DeregisterDispatcher]
+//   - [GTServiceConnection.DeviceUDID]
+//   - [GTServiceConnection.DispatchMessageReplyConnection]
+//   - [GTServiceConnection.Error]
+//   - [GTServiceConnection.SetError]
+//   - [GTServiceConnection.IsTrusted]
 //   - [GTServiceConnection.RegisterDispatcher]
+//   - [GTServiceConnection.RegisterDispatcherForPort]
+//   - [GTServiceConnection.SendMessage]
+//   - [GTServiceConnection.SendMessageReplyHandler]
 //   - [GTServiceConnection.SendMessageWithReplyStreamId]
 //   - [GTServiceConnection.SendMessageWithReplyStreamIdReplyHandler]
 //   - [GTServiceConnection.SendMessageAndWaitForDelivery]
+//   - [GTServiceConnection.SendMessageWithReplySyncError]
 //   - [GTServiceConnection.SendMessageWithReplySyncReplyStreamIdError]
 //   - [GTServiceConnection.InitWithConnectionDevicePort]
-//   - [GTServiceConnection.DeviceUDID]
-//   - [GTServiceConnection.Connection]
-//   - [GTServiceConnection.Error]
-//   - [GTServiceConnection.SetError]
 type GTServiceConnection struct {
 	objectivec.Object
 }
@@ -83,53 +84,53 @@ var _ IGTServiceConnection = GTServiceConnection{}
 //
 // # Methods
 //
-//   - [IGTServiceConnection.Cancel]
-//   - [IGTServiceConnection.IsTrusted]
-//   - [IGTServiceConnection.SendMessage]
-//   - [IGTServiceConnection.SendMessageReplyHandler]
-//   - [IGTServiceConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [IGTServiceConnection.DispatchMessageReplyConnection]
-//   - [IGTServiceConnection.RegisterDispatcherForPort]
-//   - [IGTServiceConnection.SendMessageWithReplySyncError]
 //   - [IGTServiceConnection._setRoutingPropertiesForMessage]
 //   - [IGTServiceConnection._setRoutingPropertiesForMessageWithReplyStreamId]
+//   - [IGTServiceConnection.ActivateWithMessageHandlerAndErrorHandler]
+//   - [IGTServiceConnection.Cancel]
+//   - [IGTServiceConnection.Connection]
 //   - [IGTServiceConnection.DeregisterDispatcher]
+//   - [IGTServiceConnection.DeviceUDID]
+//   - [IGTServiceConnection.DispatchMessageReplyConnection]
+//   - [IGTServiceConnection.Error]
+//   - [IGTServiceConnection.SetError]
+//   - [IGTServiceConnection.IsTrusted]
 //   - [IGTServiceConnection.RegisterDispatcher]
+//   - [IGTServiceConnection.RegisterDispatcherForPort]
+//   - [IGTServiceConnection.SendMessage]
+//   - [IGTServiceConnection.SendMessageReplyHandler]
 //   - [IGTServiceConnection.SendMessageWithReplyStreamId]
 //   - [IGTServiceConnection.SendMessageWithReplyStreamIdReplyHandler]
 //   - [IGTServiceConnection.SendMessageAndWaitForDelivery]
+//   - [IGTServiceConnection.SendMessageWithReplySyncError]
 //   - [IGTServiceConnection.SendMessageWithReplySyncReplyStreamIdError]
 //   - [IGTServiceConnection.InitWithConnectionDevicePort]
-//   - [IGTServiceConnection.DeviceUDID]
-//   - [IGTServiceConnection.Connection]
-//   - [IGTServiceConnection.Error]
-//   - [IGTServiceConnection.SetError]
 type IGTServiceConnection interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Cancel()
-	IsTrusted() bool
-	SendMessage(message objectivec.IObject)
-	SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer)
-	ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer)
-	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
-	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
 	_setRoutingPropertiesForMessage(message objectivec.IObject)
 	_setRoutingPropertiesForMessageWithReplyStreamId(message objectivec.IObject, id uint64)
-	DeregisterDispatcher(dispatcher uint64)
-	RegisterDispatcher(dispatcher objectivec.IObject) uint64
-	SendMessageWithReplyStreamId(message objectivec.IObject, id uint64)
-	SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler unsafe.Pointer)
-	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
-	SendMessageWithReplySyncReplyStreamIdError(sync objectivec.IObject, id uint64) (objectivec.IObject, error)
-	InitWithConnectionDevicePort(connection objectivec.IObject, device objectivec.IObject, port uint64) GTServiceConnection
-	DeviceUDID() string
+	ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler)
+	Cancel()
 	Connection() objectivec.Object
+	DeregisterDispatcher(dispatcher uint64)
+	DeviceUDID() string
+	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
 	Error() objectivec.Object
 	SetError(value objectivec.Object)
+	IsTrusted() bool
+	RegisterDispatcher(dispatcher objectivec.IObject) uint64
+	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
+	SendMessage(message objectivec.IObject)
+	SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler)
+	SendMessageWithReplyStreamId(message objectivec.IObject, id uint64)
+	SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler VoidHandler)
+	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
+	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
+	SendMessageWithReplySyncReplyStreamIdError(sync objectivec.IObject, id uint64) (objectivec.IObject, error)
+	InitWithConnectionDevicePort(connection objectivec.IObject, device objectivec.IObject, port uint64) GTServiceConnection
 }
 
 // Init initializes the instance.
@@ -157,38 +158,6 @@ func NewGTServiceConnectionWithConnectionDevicePort(connection objectivec.IObjec
 	return GTServiceConnectionFromID(rv)
 }
 
-func (g GTServiceConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
-}
-func (g GTServiceConnection) IsTrusted() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
-	return rv
-}
-func (g GTServiceConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
-}
-func (g GTServiceConnection) SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, handler)
-}
-func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), handler, handler2)
-}
-func (g GTServiceConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
-}
-func (g GTServiceConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
-}
-func (g GTServiceConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
 func (g GTServiceConnection) _setRoutingPropertiesForMessage(message objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
 }
@@ -225,25 +194,61 @@ func (g GTServiceConnection) SetRoutingPropertiesForMessageWithReplyStreamId(mes
 func (g GTServiceConnection) CanSetRoutingPropertiesForMessageWithReplyStreamId() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setRoutingPropertiesForMessage:withReplyStreamId:"))
 }
+func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	_block1, _ := NewVoidBlock(handler2)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+}
+func (g GTServiceConnection) Cancel() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+}
 func (g GTServiceConnection) DeregisterDispatcher(dispatcher uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+}
+func (g GTServiceConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+}
+func (g GTServiceConnection) IsTrusted() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
+	return rv
 }
 func (g GTServiceConnection) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerDispatcher:"), dispatcher)
 	return rv
 }
+func (g GTServiceConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+}
+func (g GTServiceConnection) SendMessage(message objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+}
+func (g GTServiceConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
+	_block1, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+}
 func (g GTServiceConnection) SendMessageWithReplyStreamId(message objectivec.IObject, id uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:withReplyStreamId:"), message, id)
 }
-func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:withReplyStreamId:replyHandler:"), message, id, handler)
+func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler VoidHandler) {
+	_block2, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:withReplyStreamId:replyHandler:"), message, id, _block2)
 }
 func (g GTServiceConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
+func (g GTServiceConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
 func (g GTServiceConnection) SendMessageWithReplySyncReplyStreamIdError(sync objectivec.IObject, id uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:replyStreamId:error:"), sync, id, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:replyStreamId:error:"), sync, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -256,13 +261,13 @@ func (g GTServiceConnection) InitWithConnectionDevicePort(connection objectivec.
 	return rv
 }
 
-func (g GTServiceConnection) DeviceUDID() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceUDID"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (g GTServiceConnection) Connection() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connection"))
 	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (g GTServiceConnection) DeviceUDID() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceUDID"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GTServiceConnection) Error() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("error"))
@@ -270,4 +275,49 @@ func (g GTServiceConnection) Error() objectivec.Object {
 }
 func (g GTServiceConnection) SetError(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+
+// ActivateWithMessageHandlerAndErrorHandlerSync is a synchronous wrapper around [GTServiceConnection.ActivateWithMessageHandlerAndErrorHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandlerSync(ctx context.Context, handler VoidHandler) error {
+	done := make(chan struct{}, 1)
+	g.ActivateWithMessageHandlerAndErrorHandler(handler, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendMessageReplyHandlerSync is a synchronous wrapper around [GTServiceConnection.SendMessageReplyHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTServiceConnection) SendMessageReplyHandlerSync(ctx context.Context, message objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	g.SendMessageReplyHandler(message, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendMessageWithReplyStreamIdReplyHandlerSync is a synchronous wrapper around [GTServiceConnection.SendMessageWithReplyStreamIdReplyHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandlerSync(ctx context.Context, message objectivec.IObject, id uint64) error {
+	done := make(chan struct{}, 1)
+	g.SendMessageWithReplyStreamIdReplyHandler(message, id, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

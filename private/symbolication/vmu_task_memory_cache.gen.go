@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"errors"
 	"sync"
 	"unsafe"
@@ -47,45 +48,43 @@ func (vc VMUTaskMemoryCacheClass) Alloc() VMUTaskMemoryCache {
 
 // # Methods
 //
-//   - [VMUTaskMemoryCache.TryPeekAtAddressOutPtr]
-//   - [VMUTaskMemoryCache.MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo]
-//   - [VMUTaskMemoryCache.NsStringForUTF8StringAtAddress]
-//   - [VMUTaskMemoryCache.TaskIsTranslated]
-//   - [VMUTaskMemoryCache.CopyBytesFromAddressSizeToError]
-//   - [VMUTaskMemoryCache.MappingForAddressSizeError]
-//   - [VMUTaskMemoryCache.StopPeekingWithError]
-//   - [VMUTaskMemoryCache.PrintMemoryCache]
-//   - [VMUTaskMemoryCache.StartPeekingWithError]
-//   - [VMUTaskMemoryCache.ReadPointerAtValue]
-//   - [VMUTaskMemoryCache.ProcRegionFileNameForAddress]
-//   - [VMUTaskMemoryCache.ExistingMappingForAddressSize]
 //   - [VMUTaskMemoryCache._createOriginalSymbolOwnersWithPaths]
-//   - [VMUTaskMemoryCache.IsKernel]
-//   - [VMUTaskMemoryCache.TryMappingAddress]
-//   - [VMUTaskMemoryCache.GetPlatform]
-//   - [VMUTaskMemoryCache.MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError]
-//   - [VMUTaskMemoryCache.IsDriverKit]
-//   - [VMUTaskMemoryCache.MappingSliceForStringAtAddress]
-//   - [VMUTaskMemoryCache.MappingSliceForAddressSizeError]
-//   - [VMUTaskMemoryCache.CopyRangeTo]
-//   - [VMUTaskMemoryCache.IsSimulator]
 //   - [VMUTaskMemoryCache._kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount]
-//   - [VMUTaskMemoryCache.WithBytesFromAddressSizeBlock]
+//   - [VMUTaskMemoryCache.CopyBytesFromAddressSizeToError]
+//   - [VMUTaskMemoryCache.CopyRangeTo]
 //   - [VMUTaskMemoryCache.EnumerateMemoryCache]
-//   - [VMUTaskMemoryCache.TaskThreadsWithListListCntError]
-//   - [VMUTaskMemoryCache.ThreadGetStateWithFlavorOldStateOldStateCntError]
+//   - [VMUTaskMemoryCache.ExistingMappingForAddressSize]
 //   - [VMUTaskMemoryCache.FlushMemoryCache]
-//   - [VMUTaskMemoryCache.TaskPort]
-//   - [VMUTaskMemoryCache.Dealloc]
 //   - [VMUTaskMemoryCache.GetCoreFileCPUType]
+//   - [VMUTaskMemoryCache.GetPlatform]
+//   - [VMUTaskMemoryCache.IsDriverKit]
+//   - [VMUTaskMemoryCache.IsKernel]
+//   - [VMUTaskMemoryCache.IsSimulator]
 //   - [VMUTaskMemoryCache.MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError]
 //   - [VMUTaskMemoryCache.MachVMPurgableControlWithAddressControlState]
-//   - [VMUTaskMemoryCache.InitWithTask]
-//   - [VMUTaskMemoryCache.InitWithCorePathOriginalBinaryPathsError]
+//   - [VMUTaskMemoryCache.MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError]
+//   - [VMUTaskMemoryCache.MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo]
+//   - [VMUTaskMemoryCache.MappingForAddressSizeError]
+//   - [VMUTaskMemoryCache.MappingSliceForAddressSizeError]
+//   - [VMUTaskMemoryCache.MappingSliceForStringAtAddress]
 //   - [VMUTaskMemoryCache.MemoryRegions]
-//   - [VMUTaskMemoryCache.RegionInfoBlock]
-//   - [VMUTaskMemoryCache.SetRegionInfoBlock]
+//   - [VMUTaskMemoryCache.NsStringForUTF8StringAtAddress]
 //   - [VMUTaskMemoryCache.PageSize]
+//   - [VMUTaskMemoryCache.PrintMemoryCache]
+//   - [VMUTaskMemoryCache.ProcRegionFileNameForAddress]
+//   - [VMUTaskMemoryCache.ReadPointerAtValue]
+//   - [VMUTaskMemoryCache.SetRegionInfoBlock]
+//   - [VMUTaskMemoryCache.StartPeekingWithError]
+//   - [VMUTaskMemoryCache.StopPeekingWithError]
+//   - [VMUTaskMemoryCache.TaskIsTranslated]
+//   - [VMUTaskMemoryCache.TaskPort]
+//   - [VMUTaskMemoryCache.TaskThreadsWithListListCntError]
+//   - [VMUTaskMemoryCache.ThreadGetStateWithFlavorOldStateOldStateCntError]
+//   - [VMUTaskMemoryCache.TryMappingAddress]
+//   - [VMUTaskMemoryCache.TryPeekAtAddressOutPtr]
+//   - [VMUTaskMemoryCache.WithBytesFromAddressSizeBlock]
+//   - [VMUTaskMemoryCache.InitWithCorePathOriginalBinaryPathsError]
+//   - [VMUTaskMemoryCache.InitWithTask]
 type VMUTaskMemoryCache struct {
 	objectivec.Object
 }
@@ -102,89 +101,85 @@ var _ IVMUTaskMemoryCache = VMUTaskMemoryCache{}
 //
 // # Methods
 //
-//   - [IVMUTaskMemoryCache.TryPeekAtAddressOutPtr]
-//   - [IVMUTaskMemoryCache.MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo]
-//   - [IVMUTaskMemoryCache.NsStringForUTF8StringAtAddress]
-//   - [IVMUTaskMemoryCache.TaskIsTranslated]
-//   - [IVMUTaskMemoryCache.CopyBytesFromAddressSizeToError]
-//   - [IVMUTaskMemoryCache.MappingForAddressSizeError]
-//   - [IVMUTaskMemoryCache.StopPeekingWithError]
-//   - [IVMUTaskMemoryCache.PrintMemoryCache]
-//   - [IVMUTaskMemoryCache.StartPeekingWithError]
-//   - [IVMUTaskMemoryCache.ReadPointerAtValue]
-//   - [IVMUTaskMemoryCache.ProcRegionFileNameForAddress]
-//   - [IVMUTaskMemoryCache.ExistingMappingForAddressSize]
 //   - [IVMUTaskMemoryCache._createOriginalSymbolOwnersWithPaths]
-//   - [IVMUTaskMemoryCache.IsKernel]
-//   - [IVMUTaskMemoryCache.TryMappingAddress]
-//   - [IVMUTaskMemoryCache.GetPlatform]
-//   - [IVMUTaskMemoryCache.MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError]
-//   - [IVMUTaskMemoryCache.IsDriverKit]
-//   - [IVMUTaskMemoryCache.MappingSliceForStringAtAddress]
-//   - [IVMUTaskMemoryCache.MappingSliceForAddressSizeError]
-//   - [IVMUTaskMemoryCache.CopyRangeTo]
-//   - [IVMUTaskMemoryCache.IsSimulator]
 //   - [IVMUTaskMemoryCache._kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount]
-//   - [IVMUTaskMemoryCache.WithBytesFromAddressSizeBlock]
+//   - [IVMUTaskMemoryCache.CopyBytesFromAddressSizeToError]
+//   - [IVMUTaskMemoryCache.CopyRangeTo]
 //   - [IVMUTaskMemoryCache.EnumerateMemoryCache]
-//   - [IVMUTaskMemoryCache.TaskThreadsWithListListCntError]
-//   - [IVMUTaskMemoryCache.ThreadGetStateWithFlavorOldStateOldStateCntError]
+//   - [IVMUTaskMemoryCache.ExistingMappingForAddressSize]
 //   - [IVMUTaskMemoryCache.FlushMemoryCache]
-//   - [IVMUTaskMemoryCache.TaskPort]
-//   - [IVMUTaskMemoryCache.Dealloc]
 //   - [IVMUTaskMemoryCache.GetCoreFileCPUType]
+//   - [IVMUTaskMemoryCache.GetPlatform]
+//   - [IVMUTaskMemoryCache.IsDriverKit]
+//   - [IVMUTaskMemoryCache.IsKernel]
+//   - [IVMUTaskMemoryCache.IsSimulator]
 //   - [IVMUTaskMemoryCache.MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError]
 //   - [IVMUTaskMemoryCache.MachVMPurgableControlWithAddressControlState]
-//   - [IVMUTaskMemoryCache.InitWithTask]
-//   - [IVMUTaskMemoryCache.InitWithCorePathOriginalBinaryPathsError]
+//   - [IVMUTaskMemoryCache.MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError]
+//   - [IVMUTaskMemoryCache.MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo]
+//   - [IVMUTaskMemoryCache.MappingForAddressSizeError]
+//   - [IVMUTaskMemoryCache.MappingSliceForAddressSizeError]
+//   - [IVMUTaskMemoryCache.MappingSliceForStringAtAddress]
 //   - [IVMUTaskMemoryCache.MemoryRegions]
-//   - [IVMUTaskMemoryCache.RegionInfoBlock]
-//   - [IVMUTaskMemoryCache.SetRegionInfoBlock]
+//   - [IVMUTaskMemoryCache.NsStringForUTF8StringAtAddress]
 //   - [IVMUTaskMemoryCache.PageSize]
+//   - [IVMUTaskMemoryCache.PrintMemoryCache]
+//   - [IVMUTaskMemoryCache.ProcRegionFileNameForAddress]
+//   - [IVMUTaskMemoryCache.ReadPointerAtValue]
+//   - [IVMUTaskMemoryCache.SetRegionInfoBlock]
+//   - [IVMUTaskMemoryCache.StartPeekingWithError]
+//   - [IVMUTaskMemoryCache.StopPeekingWithError]
+//   - [IVMUTaskMemoryCache.TaskIsTranslated]
+//   - [IVMUTaskMemoryCache.TaskPort]
+//   - [IVMUTaskMemoryCache.TaskThreadsWithListListCntError]
+//   - [IVMUTaskMemoryCache.ThreadGetStateWithFlavorOldStateOldStateCntError]
+//   - [IVMUTaskMemoryCache.TryMappingAddress]
+//   - [IVMUTaskMemoryCache.TryPeekAtAddressOutPtr]
+//   - [IVMUTaskMemoryCache.WithBytesFromAddressSizeBlock]
+//   - [IVMUTaskMemoryCache.InitWithCorePathOriginalBinaryPathsError]
+//   - [IVMUTaskMemoryCache.InitWithTask]
 type IVMUTaskMemoryCache interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TryPeekAtAddressOutPtr(address uint64, ptr unsafe.Pointer) uint64
-	MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo(address *uint64, size *uint64, depth *uint32, info unsafe.Pointer) bool
-	NsStringForUTF8StringAtAddress(address uint64) objectivec.IObject
-	TaskIsTranslated() bool
-	CopyBytesFromAddressSizeToError(address uint64, size uint64, to unsafe.Pointer) (bool, error)
-	MappingForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error)
-	StopPeekingWithError() (bool, error)
-	PrintMemoryCache()
-	StartPeekingWithError() (bool, error)
-	ReadPointerAtValue(at uint64, value *uint64) bool
-	ProcRegionFileNameForAddress(address uint64) objectivec.IObject
-	ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject
 	_createOriginalSymbolOwnersWithPaths(paths objectivec.IObject)
-	IsKernel() bool
-	TryMappingAddress(address uint64) objectivec.IObject
-	GetPlatform(platform *uint32) bool
-	MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError(address *uint64, size *uint64, depth *uint32, info unsafe.Pointer) (bool, error)
-	IsDriverKit() bool
-	MappingSliceForStringAtAddress(address uint64) objectivec.IObject
-	MappingSliceForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error)
-	CopyRangeTo(range_ unsafe.Pointer, to unsafe.Pointer) bool
-	IsSimulator() bool
-	_kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) int
-	WithBytesFromAddressSizeBlock(address uint64, size uint64, block unsafe.Pointer)
-	EnumerateMemoryCache(cache unsafe.Pointer)
-	TaskThreadsWithListListCntError(list *uint32, cnt *uint32) (bool, error)
-	ThreadGetStateWithFlavorOldStateOldStateCntError(state uint32, flavor int, state2 *uint32, cnt *uint32) (bool, error)
+	_kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) int32
+	CopyBytesFromAddressSizeToError(address uint64, size uint64, to unsafe.Pointer) (bool, error)
+	CopyRangeTo(range_ VMURange, to unsafe.Pointer) bool
+	EnumerateMemoryCache(cache VoidHandler)
+	ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject
 	FlushMemoryCache()
-	TaskPort() uint32
-	Dealloc()
-	GetCoreFileCPUType(cputype *int32) bool
-	MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError(address uint64, size uint64, dispositions uint64, count *uint64) (bool, error)
-	MachVMPurgableControlWithAddressControlState(address uint64, control int, state *int32) bool
-	InitWithTask(task uint32) VMUTaskMemoryCache
-	InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (VMUTaskMemoryCache, error)
+	GetCoreFileCPUType() (int, bool)
+	GetPlatform(platform *uint32) bool
+	IsDriverKit() bool
+	IsKernel() bool
+	IsSimulator() bool
+	MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError(address uint64, size uint64, dispositions uint64) (uint64, error)
+	MachVMPurgableControlWithAddressControlState(address uint64, control int) (int, bool)
+	MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError(depth *uint32, info *VmRegionSubmapInfo64) (uint64, uint64, error)
+	MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo(depth *uint32, info *VmRegionSubmapShortInfo64) (uint64, uint64, bool)
+	MappingForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error)
+	MappingSliceForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error)
+	MappingSliceForStringAtAddress(address uint64) objectivec.IObject
 	MemoryRegions() unsafe.Pointer
-	RegionInfoBlock() unsafe.Pointer
-	SetRegionInfoBlock(value unsafe.Pointer)
+	NsStringForUTF8StringAtAddress(address uint64) objectivec.IObject
 	PageSize() uint64
+	PrintMemoryCache()
+	ProcRegionFileNameForAddress(address uint64) objectivec.IObject
+	ReadPointerAtValue(at uint64) (uint64, bool)
+	SetRegionInfoBlock(block VoidHandler)
+	StartPeekingWithError() (bool, error)
+	StopPeekingWithError() (bool, error)
+	TaskIsTranslated() bool
+	TaskPort() uint32
+	TaskThreadsWithListListCntError(list **uint32, cnt *uint32) (bool, error)
+	ThreadGetStateWithFlavorOldStateOldStateCntError(state uint32, flavor int32, state2 *uint32, cnt *uint32) (bool, error)
+	TryMappingAddress(address uint64) objectivec.IObject
+	TryPeekAtAddressOutPtr(address uint64, ptr unsafe.Pointer) uint64
+	WithBytesFromAddressSizeBlock(address uint64, size uint64, block VoidHandler)
+	InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (VMUTaskMemoryCache, error)
+	InitWithTask(task uint32) VMUTaskMemoryCache
 }
 
 // Init initializes the instance.
@@ -226,86 +221,6 @@ func NewVMUTaskMemoryCacheWithTask(task uint32) VMUTaskMemoryCache {
 	return VMUTaskMemoryCacheFromID(rv)
 }
 
-func (v VMUTaskMemoryCache) TryPeekAtAddressOutPtr(address uint64, ptr unsafe.Pointer) uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("tryPeekAtAddress:outPtr:"), address, ptr)
-	return rv
-}
-func (v VMUTaskMemoryCache) MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo(address *uint64, size *uint64, depth *uint32, info unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMRegionRecurseSubmapShortInfo64onAddress:size:nestingDepth:info:"), unsafe.Pointer(address), unsafe.Pointer(size), unsafe.Pointer(depth), info)
-	return rv
-}
-func (v VMUTaskMemoryCache) NsStringForUTF8StringAtAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("nsStringForUTF8StringAtAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUTaskMemoryCache) TaskIsTranslated() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("taskIsTranslated"))
-	return rv
-}
-func (v VMUTaskMemoryCache) CopyBytesFromAddressSizeToError(address uint64, size uint64, to unsafe.Pointer) (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("copyBytesFromAddress:size:to:error:"), address, size, to, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("copyBytesFromAddress:size:to:error: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
-func (v VMUTaskMemoryCache) MappingForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("mappingForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (v VMUTaskMemoryCache) StopPeekingWithError() (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("stopPeekingWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("stopPeekingWithError: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
-func (v VMUTaskMemoryCache) PrintMemoryCache() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printMemoryCache"))
-}
-func (v VMUTaskMemoryCache) StartPeekingWithError() (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("startPeekingWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("startPeekingWithError: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
-func (v VMUTaskMemoryCache) ReadPointerAtValue(at uint64, value *uint64) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readPointerAt:value:"), at, unsafe.Pointer(value))
-	return rv
-}
-func (v VMUTaskMemoryCache) ProcRegionFileNameForAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("procRegionFileNameForAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUTaskMemoryCache) ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("existingMappingForAddress:size:"), address, size)
-	return objectivec.Object{ID: rv}
-}
 func (v VMUTaskMemoryCache) _createOriginalSymbolOwnersWithPaths(paths objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createOriginalSymbolOwnersWithPaths:"), paths)
 }
@@ -324,64 +239,13 @@ func (v VMUTaskMemoryCache) CreateOriginalSymbolOwnersWithPaths(paths objectivec
 func (v VMUTaskMemoryCache) CanCreateOriginalSymbolOwnersWithPaths() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createOriginalSymbolOwnersWithPaths:"))
 }
-func (v VMUTaskMemoryCache) IsKernel() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isKernel"))
-	return rv
-}
-func (v VMUTaskMemoryCache) TryMappingAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("tryMappingAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUTaskMemoryCache) GetPlatform(platform *uint32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getPlatform:"), unsafe.Pointer(platform))
-	return rv
-}
-func (v VMUTaskMemoryCache) MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError(address *uint64, size *uint64, depth *uint32, info unsafe.Pointer) (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error:"), unsafe.Pointer(address), unsafe.Pointer(size), unsafe.Pointer(depth), info, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
-func (v VMUTaskMemoryCache) IsDriverKit() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isDriverKit"))
-	return rv
-}
-func (v VMUTaskMemoryCache) MappingSliceForStringAtAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingSliceForStringAtAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUTaskMemoryCache) MappingSliceForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("mappingSliceForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (v VMUTaskMemoryCache) CopyRangeTo(range_ unsafe.Pointer, to unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyRange:to:"), range_, to)
-	return rv
-}
-func (v VMUTaskMemoryCache) IsSimulator() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSimulator"))
-	return rv
-}
-func (v VMUTaskMemoryCache) _kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"), address, size, dispositions, unsafe.Pointer(count))
+func (v VMUTaskMemoryCache) _kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"), address, size, dispositions, count)
 	return rv
 }
 
 // KernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount is an exported wrapper for the private method _kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount.
-func (v VMUTaskMemoryCache) KernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) (int, error) {
+func (v VMUTaskMemoryCache) KernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"}
 		return 0, err
@@ -393,15 +257,177 @@ func (v VMUTaskMemoryCache) KernelCorePageRangeQueryWithAddressSizeDispositionsD
 func (v VMUTaskMemoryCache) CanKernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"))
 }
-func (v VMUTaskMemoryCache) WithBytesFromAddressSizeBlock(address uint64, size uint64, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, block)
-}
-func (v VMUTaskMemoryCache) EnumerateMemoryCache(cache unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateMemoryCache:"), cache)
-}
-func (v VMUTaskMemoryCache) TaskThreadsWithListListCntError(list *uint32, cnt *uint32) (bool, error) {
+func (v VMUTaskMemoryCache) CopyBytesFromAddressSizeToError(address uint64, size uint64, to unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), unsafe.Pointer(list), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyBytesFromAddress:size:to:error:"), address, size, to, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("copyBytesFromAddress:size:to:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (v VMUTaskMemoryCache) CopyRangeTo(range_ VMURange, to unsafe.Pointer) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyRange:to:"), range_, to)
+	return rv
+}
+func (v VMUTaskMemoryCache) EnumerateMemoryCache(cache VoidHandler) {
+	_block0, _ := NewVoidBlock(cache)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateMemoryCache:"), _block0)
+}
+func (v VMUTaskMemoryCache) ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("existingMappingForAddress:size:"), address, size)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUTaskMemoryCache) FlushMemoryCache() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("flushMemoryCache"))
+}
+func (v VMUTaskMemoryCache) GetCoreFileCPUType() (int, bool) {
+	var cPUType int
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getCoreFileCPUType:"), unsafe.Pointer(&cPUType))
+	return cPUType, rv
+}
+func (v VMUTaskMemoryCache) GetPlatform(platform *uint32) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getPlatform:"), platform)
+	return rv
+}
+func (v VMUTaskMemoryCache) IsDriverKit() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isDriverKit"))
+	return rv
+}
+func (v VMUTaskMemoryCache) IsKernel() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isKernel"))
+	return rv
+}
+func (v VMUTaskMemoryCache) IsSimulator() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSimulator"))
+	return rv
+}
+func (v VMUTaskMemoryCache) MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError(address uint64, size uint64, dispositions uint64) (uint64, error) {
+	var count uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error:"), address, size, dispositions, unsafe.Pointer(&count), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error: returned NO with nil NSError")
+	}
+	return count, nil
+}
+func (v VMUTaskMemoryCache) MachVMPurgableControlWithAddressControlState(address uint64, control int) (int, bool) {
+	var state int
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMPurgableControlWithAddress:control:state:"), address, control, unsafe.Pointer(&state))
+	return state, rv
+}
+func (v VMUTaskMemoryCache) MachVMRegionRecurseSubmapInfo64onAddressSizeNestingDepthInfoError(depth *uint32, info *VmRegionSubmapInfo64) (uint64, uint64, error) {
+	var address uint64
+	var size uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error:"), unsafe.Pointer(&address), unsafe.Pointer(&size), depth, info, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, 0, errors.New("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error: returned NO with nil NSError")
+	}
+	return address, size, nil
+}
+func (v VMUTaskMemoryCache) MachVMRegionRecurseSubmapShortInfo64onAddressSizeNestingDepthInfo(depth *uint32, info *VmRegionSubmapShortInfo64) (uint64, uint64, bool) {
+	var address uint64
+	var size uint64
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMRegionRecurseSubmapShortInfo64onAddress:size:nestingDepth:info:"), unsafe.Pointer(&address), unsafe.Pointer(&size), depth, info)
+	return address, size, rv
+}
+func (v VMUTaskMemoryCache) MappingForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (v VMUTaskMemoryCache) MappingSliceForAddressSizeError(address uint64, size uint64) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingSliceForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (v VMUTaskMemoryCache) MappingSliceForStringAtAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingSliceForStringAtAddress:"), address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUTaskMemoryCache) NsStringForUTF8StringAtAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("nsStringForUTF8StringAtAddress:"), address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUTaskMemoryCache) PrintMemoryCache() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printMemoryCache"))
+}
+func (v VMUTaskMemoryCache) ProcRegionFileNameForAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("procRegionFileNameForAddress:"), address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUTaskMemoryCache) ReadPointerAtValue(at uint64) (uint64, bool) {
+	var value uint64
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readPointerAt:value:"), at, unsafe.Pointer(&value))
+	return value, rv
+}
+
+var _vmutaskmemorycache_setregioninfoblock_p0_key byte
+
+func (v VMUTaskMemoryCache) SetRegionInfoBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setRegionInfoBlock:"), _block0)
+}
+func (v VMUTaskMemoryCache) StartPeekingWithError() (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("startPeekingWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("startPeekingWithError: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (v VMUTaskMemoryCache) StopPeekingWithError() (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("stopPeekingWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("stopPeekingWithError: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (v VMUTaskMemoryCache) TaskIsTranslated() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("taskIsTranslated"))
+	return rv
+}
+func (v VMUTaskMemoryCache) TaskPort() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("taskPort"))
+	return rv
+}
+func (v VMUTaskMemoryCache) TaskThreadsWithListListCntError(list **uint32, cnt *uint32) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), list, cnt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -412,9 +438,9 @@ func (v VMUTaskMemoryCache) TaskThreadsWithListListCntError(list *uint32, cnt *u
 	return rv, nil
 
 }
-func (v VMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(state uint32, flavor int, state2 *uint32, cnt *uint32) (bool, error) {
+func (v VMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(state uint32, flavor int32, state2 *uint32, cnt *uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, unsafe.Pointer(state2), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, state2, cnt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -425,44 +451,21 @@ func (v VMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(sta
 	return rv, nil
 
 }
-func (v VMUTaskMemoryCache) FlushMemoryCache() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("flushMemoryCache"))
+func (v VMUTaskMemoryCache) TryMappingAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("tryMappingAddress:"), address)
+	return objectivec.Object{ID: rv}
 }
-func (v VMUTaskMemoryCache) TaskPort() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("taskPort"))
+func (v VMUTaskMemoryCache) TryPeekAtAddressOutPtr(address uint64, ptr unsafe.Pointer) uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("tryPeekAtAddress:outPtr:"), address, ptr)
 	return rv
 }
-func (v VMUTaskMemoryCache) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUTaskMemoryCache) GetCoreFileCPUType(cputype *int32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getCoreFileCPUType:"), cputype)
-	return rv
-}
-func (v VMUTaskMemoryCache) MachVMPageRangeQueryWithAddressSizeDispositionsDispositionsCountError(address uint64, size uint64, dispositions uint64, count *uint64) (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](v.ID, objc.Sel("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error:"), address, size, dispositions, unsafe.Pointer(count), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
-func (v VMUTaskMemoryCache) MachVMPurgableControlWithAddressControlState(address uint64, control int, state *int32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMPurgableControlWithAddress:control:state:"), address, control, state)
-	return rv
-}
-func (v VMUTaskMemoryCache) InitWithTask(task uint32) VMUTaskMemoryCache {
-	rv := objc.SendIfResponds[VMUTaskMemoryCache](v.ID, objc.Sel("initWithTask:"), task)
-	return rv
+func (v VMUTaskMemoryCache) WithBytesFromAddressSizeBlock(address uint64, size uint64, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, _block2)
 }
 func (v VMUTaskMemoryCache) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (VMUTaskMemoryCache, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTaskMemoryCache{}, foundation.NSErrorFrom(errorPtr)
@@ -470,9 +473,13 @@ func (v VMUTaskMemoryCache) InitWithCorePathOriginalBinaryPathsError(path object
 	return VMUTaskMemoryCacheFromID(rv), nil
 
 }
+func (v VMUTaskMemoryCache) InitWithTask(task uint32) VMUTaskMemoryCache {
+	rv := objc.SendIfResponds[VMUTaskMemoryCache](v.ID, objc.Sel("initWithTask:"), task)
+	return rv
+}
 
-func (_VMUTaskMemoryCacheClass VMUTaskMemoryCacheClass) TaskIs64Bit(bit uint32) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_VMUTaskMemoryCacheClass.class), objc.Sel("taskIs64Bit:"), bit)
+func (_VMUTaskMemoryCacheClass VMUTaskMemoryCacheClass) TaskIs64Bit(is64Bit uint32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_VMUTaskMemoryCacheClass.class), objc.Sel("taskIs64Bit:"), is64Bit)
 	return rv
 }
 func (_VMUTaskMemoryCacheClass VMUTaskMemoryCacheClass) TaskMemoryCacheForTask(task uint32) objectivec.IObject {
@@ -484,14 +491,52 @@ func (v VMUTaskMemoryCache) MemoryRegions() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("memoryRegions"))
 	return rv
 }
-func (v VMUTaskMemoryCache) RegionInfoBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("regionInfoBlock"))
-	return rv
-}
-func (v VMUTaskMemoryCache) SetRegionInfoBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRegionInfoBlock:"), value)
-}
 func (v VMUTaskMemoryCache) PageSize() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("pageSize"))
 	return rv
+}
+
+// EnumerateMemoryCacheSync is a synchronous wrapper around [VMUTaskMemoryCache.EnumerateMemoryCache].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUTaskMemoryCache) EnumerateMemoryCacheSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateMemoryCache(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SetRegionInfoBlockSync is a synchronous wrapper around [VMUTaskMemoryCache.SetRegionInfoBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUTaskMemoryCache) SetRegionInfoBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.SetRegionInfoBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// WithBytesFromAddressSizeBlockSync is a synchronous wrapper around [VMUTaskMemoryCache.WithBytesFromAddressSizeBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUTaskMemoryCache) WithBytesFromAddressSizeBlockSync(ctx context.Context, address uint64, size uint64) error {
+	done := make(chan struct{}, 1)
+	v.WithBytesFromAddressSizeBlock(address, size, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

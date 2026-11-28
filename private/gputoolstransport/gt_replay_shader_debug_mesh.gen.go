@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,14 +44,14 @@ func (gc GTReplayShaderDebugMeshClass) Alloc() GTReplayShaderDebugMesh {
 
 // # Methods
 //
-//   - [GTReplayShaderDebugMesh.MinThreadPositionInGrid]
-//   - [GTReplayShaderDebugMesh.SetMinThreadPositionInGrid]
-//   - [GTReplayShaderDebugMesh.MaxThreadPositionInGrid]
-//   - [GTReplayShaderDebugMesh.SetMaxThreadPositionInGrid]
-//   - [GTReplayShaderDebugMesh.ObjectThreadgroupPositionInGrid]
-//   - [GTReplayShaderDebugMesh.SetObjectThreadgroupPositionInGrid]
 //   - [GTReplayShaderDebugMesh.AmplificationID]
 //   - [GTReplayShaderDebugMesh.SetAmplificationID]
+//   - [GTReplayShaderDebugMesh.MaxThreadPositionInGrid]
+//   - [GTReplayShaderDebugMesh.SetMaxThreadPositionInGrid]
+//   - [GTReplayShaderDebugMesh.MinThreadPositionInGrid]
+//   - [GTReplayShaderDebugMesh.SetMinThreadPositionInGrid]
+//   - [GTReplayShaderDebugMesh.ObjectThreadgroupPositionInGrid]
+//   - [GTReplayShaderDebugMesh.SetObjectThreadgroupPositionInGrid]
 type GTReplayShaderDebugMesh struct {
 	GTReplayShaderDebugRequest
 }
@@ -69,27 +68,27 @@ var _ IGTReplayShaderDebugMesh = GTReplayShaderDebugMesh{}
 //
 // # Methods
 //
-//   - [IGTReplayShaderDebugMesh.MinThreadPositionInGrid]
-//   - [IGTReplayShaderDebugMesh.SetMinThreadPositionInGrid]
-//   - [IGTReplayShaderDebugMesh.MaxThreadPositionInGrid]
-//   - [IGTReplayShaderDebugMesh.SetMaxThreadPositionInGrid]
-//   - [IGTReplayShaderDebugMesh.ObjectThreadgroupPositionInGrid]
-//   - [IGTReplayShaderDebugMesh.SetObjectThreadgroupPositionInGrid]
 //   - [IGTReplayShaderDebugMesh.AmplificationID]
 //   - [IGTReplayShaderDebugMesh.SetAmplificationID]
+//   - [IGTReplayShaderDebugMesh.MaxThreadPositionInGrid]
+//   - [IGTReplayShaderDebugMesh.SetMaxThreadPositionInGrid]
+//   - [IGTReplayShaderDebugMesh.MinThreadPositionInGrid]
+//   - [IGTReplayShaderDebugMesh.SetMinThreadPositionInGrid]
+//   - [IGTReplayShaderDebugMesh.ObjectThreadgroupPositionInGrid]
+//   - [IGTReplayShaderDebugMesh.SetObjectThreadgroupPositionInGrid]
 type IGTReplayShaderDebugMesh interface {
 	IGTReplayShaderDebugRequest
 
 	// Topic: Methods
 
-	MinThreadPositionInGrid() unsafe.Pointer
-	SetMinThreadPositionInGrid(value unsafe.Pointer)
-	MaxThreadPositionInGrid() unsafe.Pointer
-	SetMaxThreadPositionInGrid(value unsafe.Pointer)
-	ObjectThreadgroupPositionInGrid() unsafe.Pointer
-	SetObjectThreadgroupPositionInGrid(value unsafe.Pointer)
 	AmplificationID() uint32
 	SetAmplificationID(value uint32)
+	MaxThreadPositionInGrid() GTPoint3D
+	SetMaxThreadPositionInGrid(value GTPoint3D)
+	MinThreadPositionInGrid() GTPoint3D
+	SetMinThreadPositionInGrid(value GTPoint3D)
+	ObjectThreadgroupPositionInGrid() GTPoint3D
+	SetObjectThreadgroupPositionInGrid(value GTPoint3D)
 }
 
 // Init initializes the instance.
@@ -123,31 +122,31 @@ func NewGTReplayShaderDebugMeshWithCoder(coder objectivec.IObject) GTReplayShade
 	return GTReplayShaderDebugMeshFromID(rv)
 }
 
-func (g GTReplayShaderDebugMesh) MinThreadPositionInGrid() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("minThreadPositionInGrid"))
-	return rv
-}
-func (g GTReplayShaderDebugMesh) SetMinThreadPositionInGrid(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinThreadPositionInGrid:"), value)
-}
-func (g GTReplayShaderDebugMesh) MaxThreadPositionInGrid() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("maxThreadPositionInGrid"))
-	return rv
-}
-func (g GTReplayShaderDebugMesh) SetMaxThreadPositionInGrid(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxThreadPositionInGrid:"), value)
-}
-func (g GTReplayShaderDebugMesh) ObjectThreadgroupPositionInGrid() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("objectThreadgroupPositionInGrid"))
-	return rv
-}
-func (g GTReplayShaderDebugMesh) SetObjectThreadgroupPositionInGrid(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectThreadgroupPositionInGrid:"), value)
-}
 func (g GTReplayShaderDebugMesh) AmplificationID() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("amplificationID"))
 	return rv
 }
 func (g GTReplayShaderDebugMesh) SetAmplificationID(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAmplificationID:"), value)
+}
+func (g GTReplayShaderDebugMesh) MaxThreadPositionInGrid() GTPoint3D {
+	rv := objc.SendIfResponds[GTPoint3D](g.ID, objc.Sel("maxThreadPositionInGrid"))
+	return GTPoint3D(rv)
+}
+func (g GTReplayShaderDebugMesh) SetMaxThreadPositionInGrid(value GTPoint3D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxThreadPositionInGrid:"), value)
+}
+func (g GTReplayShaderDebugMesh) MinThreadPositionInGrid() GTPoint3D {
+	rv := objc.SendIfResponds[GTPoint3D](g.ID, objc.Sel("minThreadPositionInGrid"))
+	return GTPoint3D(rv)
+}
+func (g GTReplayShaderDebugMesh) SetMinThreadPositionInGrid(value GTPoint3D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinThreadPositionInGrid:"), value)
+}
+func (g GTReplayShaderDebugMesh) ObjectThreadgroupPositionInGrid() GTPoint3D {
+	rv := objc.SendIfResponds[GTPoint3D](g.ID, objc.Sel("objectThreadgroupPositionInGrid"))
+	return GTPoint3D(rv)
+}
+func (g GTReplayShaderDebugMesh) SetObjectThreadgroupPositionInGrid(value GTPoint3D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectThreadgroupPositionInGrid:"), value)
 }

@@ -129,7 +129,7 @@ func (d MLDictionaryConstraint) InitWithCoder(coder foundation.INSCoder) MLDicti
 	return rv
 }
 func (d MLDictionaryConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The key type for the dictionary.

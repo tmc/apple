@@ -45,9 +45,9 @@ func (cc CLPCReportingSchemaClass) Alloc() CLPCReportingSchema {
 
 // # Methods
 //
+//   - [CLPCReportingSchema.Columns]
 //   - [CLPCReportingSchema.SchemaID]
 //   - [CLPCReportingSchema.SetSchemaID]
-//   - [CLPCReportingSchema.Columns]
 type CLPCReportingSchema struct {
 	objectivec.Object
 }
@@ -64,17 +64,17 @@ var _ ICLPCReportingSchema = CLPCReportingSchema{}
 //
 // # Methods
 //
+//   - [ICLPCReportingSchema.Columns]
 //   - [ICLPCReportingSchema.SchemaID]
 //   - [ICLPCReportingSchema.SetSchemaID]
-//   - [ICLPCReportingSchema.Columns]
 type ICLPCReportingSchema interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Columns() foundation.INSArray
 	SchemaID() uint64
 	SetSchemaID(value uint64)
-	Columns() foundation.INSArray
 }
 
 // Init initializes the instance.
@@ -96,14 +96,14 @@ func NewCLPCReportingSchema() CLPCReportingSchema {
 	return rv
 }
 
+func (c CLPCReportingSchema) Columns() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("columns"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
 func (c CLPCReportingSchema) SchemaID() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("schemaID"))
 	return rv
 }
 func (c CLPCReportingSchema) SetSchemaID(value uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSchemaID:"), value)
-}
-func (c CLPCReportingSchema) Columns() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("columns"))
-	return foundation.NSArrayFromID(objc.ID(rv))
 }

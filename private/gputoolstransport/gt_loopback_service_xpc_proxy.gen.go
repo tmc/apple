@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -77,9 +77,9 @@ type IGTLoopbackServiceXPCProxy interface {
 	// Topic: Methods
 
 	Echo(echo objectivec.IObject) objectivec.IObject
-	EchoCompletionHandler(echo objectivec.IObject, handler unsafe.Pointer)
-	EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback unsafe.Pointer)
-	EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback unsafe.Pointer, complete unsafe.Pointer)
+	EchoCompletionHandler(echo objectivec.IObject, handler ErrorHandler)
+	EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback VoidHandler)
+	EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback VoidHandler, complete VoidHandler)
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLoopbackServiceXPCProxy
 }
 
@@ -112,16 +112,65 @@ func (g GTLoopbackServiceXPCProxy) Echo(echo objectivec.IObject) objectivec.IObj
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:"), echo)
 	return objectivec.Object{ID: rv}
 }
-func (g GTLoopbackServiceXPCProxy) EchoCompletionHandler(echo objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:completionHandler:"), echo, handler)
+func (g GTLoopbackServiceXPCProxy) EchoCompletionHandler(echo objectivec.IObject, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:completionHandler:"), echo, _block1)
 }
-func (g GTLoopbackServiceXPCProxy) EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:"), echo, repeat, callback)
+func (g GTLoopbackServiceXPCProxy) EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback VoidHandler) {
+	_block2, _ := NewVoidBlock(callback)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:"), echo, repeat, _block2)
 }
-func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback unsafe.Pointer, complete unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:complete:"), echo, repeat, callback, complete)
+func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback VoidHandler, complete VoidHandler) {
+	_block2, _ := NewVoidBlock(callback)
+	_block3, _ := NewVoidBlock(complete)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:complete:"), echo, repeat, _block2, _block3)
 }
 func (g GTLoopbackServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLoopbackServiceXPCProxy {
 	rv := objc.SendIfResponds[GTLoopbackServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// EchoSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLoopbackServiceXPCProxy) EchoSync(ctx context.Context, echo objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.EchoCompletionHandler(echo, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EchoRepeatCallbackSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoRepeatCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackSync(ctx context.Context, echo objectivec.IObject, repeat uint64) error {
+	done := make(chan struct{}, 1)
+	g.EchoRepeatCallback(echo, repeat, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EchoRepeatCallbackCompleteSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoRepeatCallbackComplete].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackCompleteSync(ctx context.Context, echo objectivec.IObject, repeat uint64, callback VoidHandler) error {
+	done := make(chan struct{}, 1)
+	g.EchoRepeatCallbackComplete(echo, repeat, callback, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

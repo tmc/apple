@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,14 @@ func (vc VMUVMRegionTrackerClass) Alloc() VMUVMRegionTracker {
 
 // # Methods
 //
-//   - [VMUVMRegionTracker.EncodeWithCoder]
 //   - [VMUVMRegionTracker._regionIndexForAddress]
 //   - [VMUVMRegionTracker.ConvertStackIDs]
+//   - [VMUVMRegionTracker.EncodeWithCoder]
 //   - [VMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
+//   - [VMUVMRegionTracker.RegionCount]
 //   - [VMUVMRegionTracker.VmRegionRangeInfoForRange]
 //   - [VMUVMRegionTracker.InitWithCoder]
 //   - [VMUVMRegionTracker.InitWithStackLogReader]
-//   - [VMUVMRegionTracker.RegionCount]
 type VMUVMRegionTracker struct {
 	objectivec.Object
 }
@@ -70,27 +70,27 @@ var _ IVMUVMRegionTracker = VMUVMRegionTracker{}
 //
 // # Methods
 //
-//   - [IVMUVMRegionTracker.EncodeWithCoder]
 //   - [IVMUVMRegionTracker._regionIndexForAddress]
 //   - [IVMUVMRegionTracker.ConvertStackIDs]
+//   - [IVMUVMRegionTracker.EncodeWithCoder]
 //   - [IVMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
+//   - [IVMUVMRegionTracker.RegionCount]
 //   - [IVMUVMRegionTracker.VmRegionRangeInfoForRange]
 //   - [IVMUVMRegionTracker.InitWithCoder]
 //   - [IVMUVMRegionTracker.InitWithStackLogReader]
-//   - [IVMUVMRegionTracker.RegionCount]
 type IVMUVMRegionTracker interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
 	_regionIndexForAddress(address uint64) uint64
-	ConvertStackIDs(ids unsafe.Pointer)
+	ConvertStackIDs(iDs VoidHandler)
+	EncodeWithCoder(coder foundation.INSCoder)
 	HandleStackLogTypeAddressSizeStackID(type_ uint32, address uint64, size uint64, id uint64) uint64
-	VmRegionRangeInfoForRange(range_ unsafe.Pointer) objectivec.IObject
+	RegionCount() int64
+	VmRegionRangeInfoForRange(range_ VMURange) objectivec.IObject
 	InitWithCoder(coder foundation.INSCoder) VMUVMRegionTracker
 	InitWithStackLogReader(reader objectivec.IObject) VMUVMRegionTracker
-	RegionCount() int64
 }
 
 // Init initializes the instance.
@@ -124,9 +124,6 @@ func NewVMUVMRegionTrackerWithStackLogReader(reader objectivec.IObject) VMUVMReg
 	return VMUVMRegionTrackerFromID(rv)
 }
 
-func (v VMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (v VMUVMRegionTracker) _regionIndexForAddress(address uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("_regionIndexForAddress:"), address)
 	return rv
@@ -145,14 +142,18 @@ func (v VMUVMRegionTracker) RegionIndexForAddress(address uint64) (uint64, error
 func (v VMUVMRegionTracker) CanRegionIndexForAddress() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_regionIndexForAddress:"))
 }
-func (v VMUVMRegionTracker) ConvertStackIDs(ids unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("convertStackIDs:"), ids)
+func (v VMUVMRegionTracker) ConvertStackIDs(iDs VoidHandler) {
+	_block0, _ := NewVoidBlock(iDs)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("convertStackIDs:"), _block0)
+}
+func (v VMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUVMRegionTracker) HandleStackLogTypeAddressSizeStackID(type_ uint32, address uint64, size uint64, id uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("handleStackLogType:address:size:stackID:"), type_, address, size, id)
 	return rv
 }
-func (v VMUVMRegionTracker) VmRegionRangeInfoForRange(range_ unsafe.Pointer) objectivec.IObject {
+func (v VMUVMRegionTracker) VmRegionRangeInfoForRange(range_ VMURange) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("vmRegionRangeInfoForRange:"), range_)
 	return objectivec.Object{ID: rv}
 }
@@ -173,4 +174,19 @@ func (_VMUVMRegionTrackerClass VMUVMRegionTrackerClass) SupportsSecureCoding() b
 func (v VMUVMRegionTracker) RegionCount() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("regionCount"))
 	return rv
+}
+
+// ConvertStackIDsSync is a synchronous wrapper around [VMUVMRegionTracker.ConvertStackIDs].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUVMRegionTracker) ConvertStackIDsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.ConvertStackIDs(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

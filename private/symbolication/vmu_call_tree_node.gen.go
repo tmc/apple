@@ -6,7 +6,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,41 +45,39 @@ func (vc VMUCallTreeNodeClass) Alloc() VMUCallTreeNode {
 
 // # Methods
 //
-//   - [VMUCallTreeNode.Address]
-//   - [VMUCallTreeNode.Parent]
-//   - [VMUCallTreeNode.Name]
-//   - [VMUCallTreeNode.Compare]
-//   - [VMUCallTreeNode.Count]
-//   - [VMUCallTreeNode.Dealloc]
-//   - [VMUCallTreeNode.AddChild]
-//   - [VMUCallTreeNode.ChildAtIndex]
-//   - [VMUCallTreeNode.SetChildren]
-//   - [VMUCallTreeNode.BrowserName]
-//   - [VMUCallTreeNode.CountFunctionOccurrencesInTree]
-//   - [VMUCallTreeNode.FindOrAddChildWithNameAddress]
-//   - [VMUCallTreeNode.GetBrowserName]
 //   - [VMUCallTreeNode._printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions]
+//   - [VMUCallTreeNode.AddChild]
+//   - [VMUCallTreeNode.Address]
 //   - [VMUCallTreeNode.AllChildren]
+//   - [VMUCallTreeNode.BrowserName]
 //   - [VMUCallTreeNode.CallTreeHasBranches]
 //   - [VMUCallTreeNode.ChargeLibrariesInSetToCallerParentLibrary]
 //   - [VMUCallTreeNode.ChargeLibrariesToCallersKeepBoundaries]
 //   - [VMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
+//   - [VMUCallTreeNode.ChildAtIndex]
+//   - [VMUCallTreeNode.Compare]
 //   - [VMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [VMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [VMUCallTreeNode.CompareSizeAndCount]
+//   - [VMUCallTreeNode.Count]
+//   - [VMUCallTreeNode.CountFunctionOccurrencesInTree]
 //   - [VMUCallTreeNode.FilterOutSymbols]
 //   - [VMUCallTreeNode.FilterOutSymbolsRequired]
+//   - [VMUCallTreeNode.FindOrAddChildWithNameAddress]
 //   - [VMUCallTreeNode.FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode]
 //   - [VMUCallTreeNode.FullOutputWithThreshold]
 //   - [VMUCallTreeNode.FullOutputWithThresholdShowPseudoNodes]
+//   - [VMUCallTreeNode.GetBrowserName]
 //   - [VMUCallTreeNode.InvertedNode]
 //   - [VMUCallTreeNode.IsMallocBlockContentNode]
 //   - [VMUCallTreeNode.IsPseudo]
 //   - [VMUCallTreeNode.LargestTopOfStackPath]
+//   - [VMUCallTreeNode.Name]
 //   - [VMUCallTreeNode.NameWithStringsForSymbolLibraryLoadAddressOffsetAddressSuffix]
 //   - [VMUCallTreeNode.NameWithoutOffset]
 //   - [VMUCallTreeNode.NumBytes]
 //   - [VMUCallTreeNode.NumChildren]
+//   - [VMUCallTreeNode.Parent]
 //   - [VMUCallTreeNode.ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix]
 //   - [VMUCallTreeNode.PrintCallTree]
 //   - [VMUCallTreeNode.PrintCallTreeToFile]
@@ -89,6 +86,7 @@ func (vc VMUCallTreeNodeClass) Alloc() VMUCallTreeNode {
 //   - [VMUCallTreeNode.PruneMallocSize]
 //   - [VMUCallTreeNode.PseudoName]
 //   - [VMUCallTreeNode.PseudoNodeTopOfStackChild]
+//   - [VMUCallTreeNode.SetChildren]
 //   - [VMUCallTreeNode.SortedChildren]
 //   - [VMUCallTreeNode.SortedChildrenWithPseudoNode]
 //   - [VMUCallTreeNode.SortedChildrenWithPseudoNodeWithCompare]
@@ -114,41 +112,39 @@ var _ IVMUCallTreeNode = VMUCallTreeNode{}
 //
 // # Methods
 //
-//   - [IVMUCallTreeNode.Address]
-//   - [IVMUCallTreeNode.Parent]
-//   - [IVMUCallTreeNode.Name]
-//   - [IVMUCallTreeNode.Compare]
-//   - [IVMUCallTreeNode.Count]
-//   - [IVMUCallTreeNode.Dealloc]
-//   - [IVMUCallTreeNode.AddChild]
-//   - [IVMUCallTreeNode.ChildAtIndex]
-//   - [IVMUCallTreeNode.SetChildren]
-//   - [IVMUCallTreeNode.BrowserName]
-//   - [IVMUCallTreeNode.CountFunctionOccurrencesInTree]
-//   - [IVMUCallTreeNode.FindOrAddChildWithNameAddress]
-//   - [IVMUCallTreeNode.GetBrowserName]
 //   - [IVMUCallTreeNode._printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions]
+//   - [IVMUCallTreeNode.AddChild]
+//   - [IVMUCallTreeNode.Address]
 //   - [IVMUCallTreeNode.AllChildren]
+//   - [IVMUCallTreeNode.BrowserName]
 //   - [IVMUCallTreeNode.CallTreeHasBranches]
 //   - [IVMUCallTreeNode.ChargeLibrariesInSetToCallerParentLibrary]
 //   - [IVMUCallTreeNode.ChargeLibrariesToCallersKeepBoundaries]
 //   - [IVMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
+//   - [IVMUCallTreeNode.ChildAtIndex]
+//   - [IVMUCallTreeNode.Compare]
 //   - [IVMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [IVMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [IVMUCallTreeNode.CompareSizeAndCount]
+//   - [IVMUCallTreeNode.Count]
+//   - [IVMUCallTreeNode.CountFunctionOccurrencesInTree]
 //   - [IVMUCallTreeNode.FilterOutSymbols]
 //   - [IVMUCallTreeNode.FilterOutSymbolsRequired]
+//   - [IVMUCallTreeNode.FindOrAddChildWithNameAddress]
 //   - [IVMUCallTreeNode.FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode]
 //   - [IVMUCallTreeNode.FullOutputWithThreshold]
 //   - [IVMUCallTreeNode.FullOutputWithThresholdShowPseudoNodes]
+//   - [IVMUCallTreeNode.GetBrowserName]
 //   - [IVMUCallTreeNode.InvertedNode]
 //   - [IVMUCallTreeNode.IsMallocBlockContentNode]
 //   - [IVMUCallTreeNode.IsPseudo]
 //   - [IVMUCallTreeNode.LargestTopOfStackPath]
+//   - [IVMUCallTreeNode.Name]
 //   - [IVMUCallTreeNode.NameWithStringsForSymbolLibraryLoadAddressOffsetAddressSuffix]
 //   - [IVMUCallTreeNode.NameWithoutOffset]
 //   - [IVMUCallTreeNode.NumBytes]
 //   - [IVMUCallTreeNode.NumChildren]
+//   - [IVMUCallTreeNode.Parent]
 //   - [IVMUCallTreeNode.ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix]
 //   - [IVMUCallTreeNode.PrintCallTree]
 //   - [IVMUCallTreeNode.PrintCallTreeToFile]
@@ -157,6 +153,7 @@ var _ IVMUCallTreeNode = VMUCallTreeNode{}
 //   - [IVMUCallTreeNode.PruneMallocSize]
 //   - [IVMUCallTreeNode.PseudoName]
 //   - [IVMUCallTreeNode.PseudoNodeTopOfStackChild]
+//   - [IVMUCallTreeNode.SetChildren]
 //   - [IVMUCallTreeNode.SortedChildren]
 //   - [IVMUCallTreeNode.SortedChildrenWithPseudoNode]
 //   - [IVMUCallTreeNode.SortedChildrenWithPseudoNodeWithCompare]
@@ -171,49 +168,48 @@ type IVMUCallTreeNode interface {
 
 	// Topic: Methods
 
-	Address() uint64
-	Parent() objectivec.IObject
-	Name() objectivec.IObject
-	Compare(compare objectivec.IObject) int64
-	Count() uint32
-	Dealloc()
+	_printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *SFILE, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64)
 	AddChild(child objectivec.IObject)
-	ChildAtIndex(index uint32) objectivec.IObject
-	SetChildren(children objectivec.IObject)
-	BrowserName() objectivec.IObject
-	CountFunctionOccurrencesInTree(tree objectivec.IObject)
-	FindOrAddChildWithNameAddress(name objectivec.IObject, address uint64) objectivec.IObject
-	GetBrowserName(name objectivec.IObject)
-	_printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *kernel.ID, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64)
+	Address() uint64
 	AllChildren() objectivec.IObject
+	BrowserName() objectivec.IObject
 	CallTreeHasBranches() bool
 	ChargeLibrariesInSetToCallerParentLibrary(set objectivec.IObject, caller objectivec.IObject, library objectivec.IObject) objectivec.IObject
 	ChargeLibrariesToCallersKeepBoundaries(callers objectivec.IObject, boundaries bool) objectivec.IObject
 	ChargeSystemLibrariesToCallersAndKeepBoundaries(boundaries bool) objectivec.IObject
+	ChildAtIndex(index uint32) objectivec.IObject
+	Compare(compare objectivec.IObject) int64
 	ComparePuttingMainThreadFirst(first objectivec.IObject) int64
 	ComparePuttingRetainCycleNodesAtTop(top objectivec.IObject) int64
 	CompareSizeAndCount(count objectivec.IObject) int64
+	Count() uint32
+	CountFunctionOccurrencesInTree(tree objectivec.IObject)
 	FilterOutSymbols(symbols objectivec.IObject) objectivec.IObject
 	FilterOutSymbolsRequired(symbols objectivec.IObject, required objectivec.IObject) objectivec.IObject
-	FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode(name objectivec.IObject, address uint64, type_ int, node bool) objectivec.IObject
+	FindOrAddChildWithNameAddress(name objectivec.IObject, address uint64) objectivec.IObject
+	FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode(name objectivec.IObject, address uint64, type_ int32, node bool) objectivec.IObject
 	FullOutputWithThreshold(threshold uint32) objectivec.IObject
 	FullOutputWithThresholdShowPseudoNodes(threshold uint32, nodes bool) objectivec.IObject
+	GetBrowserName(name objectivec.IObject)
 	InvertedNode() objectivec.IObject
 	IsMallocBlockContentNode() bool
 	IsPseudo() bool
 	LargestTopOfStackPath() objectivec.IObject
+	Name() objectivec.IObject
 	NameWithStringsForSymbolLibraryLoadAddressOffsetAddressSuffix(symbol objectivec.IObject, library objectivec.IObject, address objectivec.IObject, offset objectivec.IObject, address2 objectivec.IObject, suffix objectivec.IObject) objectivec.IObject
 	NameWithoutOffset() objectivec.IObject
 	NumBytes() uint64
 	NumChildren() uint32
+	Parent() objectivec.IObject
 	ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol []objectivec.IObject, library []objectivec.IObject, address *uint64, offset *uint64, address2 *uint64, suffix []objectivec.IObject)
 	PrintCallTree()
-	PrintCallTreeToFile(file *kernel.ID)
-	PrintCallTreeToFileCumulativeOutputOptions(file *kernel.ID, output objectivec.IObject, options uint64)
+	PrintCallTreeToFile(file *SFILE)
+	PrintCallTreeToFileCumulativeOutputOptions(file *SFILE, output objectivec.IObject, options uint64)
 	PruneCount(count uint32) objectivec.IObject
 	PruneMallocSize(size uint64) objectivec.IObject
 	PseudoName() objectivec.IObject
 	PseudoNodeTopOfStackChild() objectivec.IObject
+	SetChildren(children objectivec.IObject)
 	SortedChildren() objectivec.IObject
 	SortedChildrenWithPseudoNode() objectivec.IObject
 	SortedChildrenWithPseudoNodeWithCompare(node objectivec.IObject, compare objc.SEL) objectivec.IObject
@@ -250,59 +246,12 @@ func NewVMUCallTreeNodeWithNameAddressCountNumBytes(name objectivec.IObject, add
 	return VMUCallTreeNodeFromID(rv)
 }
 
-func (v VMUCallTreeNode) Address() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("address"))
-	return rv
-}
-func (v VMUCallTreeNode) Parent() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parent"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUCallTreeNode) Name() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUCallTreeNode) Compare(compare objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compare:"), compare)
-	return rv
-}
-func (v VMUCallTreeNode) Count() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
-	return rv
-}
-func (v VMUCallTreeNode) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUCallTreeNode) AddChild(child objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addChild:"), child)
-}
-func (v VMUCallTreeNode) ChildAtIndex(index uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("childAtIndex:"), index)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUCallTreeNode) SetChildren(children objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setChildren:"), children)
-}
-func (v VMUCallTreeNode) BrowserName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("browserName"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUCallTreeNode) CountFunctionOccurrencesInTree(tree objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("countFunctionOccurrencesInTree:"), tree)
-}
-func (v VMUCallTreeNode) FindOrAddChildWithNameAddress(name objectivec.IObject, address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("findOrAddChildWithName:address:"), name, address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUCallTreeNode) GetBrowserName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getBrowserName:"), name)
-}
-func (v VMUCallTreeNode) _printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *kernel.ID, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64) {
+func (v VMUCallTreeNode) _printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *SFILE, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"), unsafe.Pointer(file), output, string_, count, functions, options)
 }
 
 // PrintCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions is an exported wrapper for the private method _printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions.
-func (v VMUCallTreeNode) PrintCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *kernel.ID, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64) error {
+func (v VMUCallTreeNode) PrintCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *SFILE, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"}
 		return err
@@ -315,8 +264,19 @@ func (v VMUCallTreeNode) PrintCallTreeToFileCumulativeOutputIndentStringBranchPo
 func (v VMUCallTreeNode) CanPrintCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"))
 }
+func (v VMUCallTreeNode) AddChild(child objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addChild:"), child)
+}
+func (v VMUCallTreeNode) Address() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("address"))
+	return rv
+}
 func (v VMUCallTreeNode) AllChildren() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allChildren"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) BrowserName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("browserName"))
 	return objectivec.Object{ID: rv}
 }
 func (v VMUCallTreeNode) CallTreeHasBranches() bool {
@@ -335,6 +295,14 @@ func (v VMUCallTreeNode) ChargeSystemLibrariesToCallersAndKeepBoundaries(boundar
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("chargeSystemLibrariesToCallersAndKeepBoundaries:"), boundaries)
 	return objectivec.Object{ID: rv}
 }
+func (v VMUCallTreeNode) ChildAtIndex(index uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("childAtIndex:"), index)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) Compare(compare objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compare:"), compare)
+	return rv
+}
 func (v VMUCallTreeNode) ComparePuttingMainThreadFirst(first objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("comparePuttingMainThreadFirst:"), first)
 	return rv
@@ -347,6 +315,13 @@ func (v VMUCallTreeNode) CompareSizeAndCount(count objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareSizeAndCount:"), count)
 	return rv
 }
+func (v VMUCallTreeNode) Count() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
+	return rv
+}
+func (v VMUCallTreeNode) CountFunctionOccurrencesInTree(tree objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("countFunctionOccurrencesInTree:"), tree)
+}
 func (v VMUCallTreeNode) FilterOutSymbols(symbols objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("filterOutSymbols:"), symbols)
 	return objectivec.Object{ID: rv}
@@ -355,7 +330,11 @@ func (v VMUCallTreeNode) FilterOutSymbolsRequired(symbols objectivec.IObject, re
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("filterOutSymbols:required:"), symbols, required)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUCallTreeNode) FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode(name objectivec.IObject, address uint64, type_ int, node bool) objectivec.IObject {
+func (v VMUCallTreeNode) FindOrAddChildWithNameAddress(name objectivec.IObject, address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("findOrAddChildWithName:address:"), name, address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) FindOrAddChildWithNameAddressNodeSearchTypeIsLeafNode(name objectivec.IObject, address uint64, type_ int32, node bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("findOrAddChildWithName:address:nodeSearchType:isLeafNode:"), name, address, type_, node)
 	return objectivec.Object{ID: rv}
 }
@@ -366,6 +345,9 @@ func (v VMUCallTreeNode) FullOutputWithThreshold(threshold uint32) objectivec.IO
 func (v VMUCallTreeNode) FullOutputWithThresholdShowPseudoNodes(threshold uint32, nodes bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fullOutputWithThreshold:showPseudoNodes:"), threshold, nodes)
 	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) GetBrowserName(name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getBrowserName:"), name)
 }
 func (v VMUCallTreeNode) InvertedNode() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("invertedNode"))
@@ -381,6 +363,10 @@ func (v VMUCallTreeNode) IsPseudo() bool {
 }
 func (v VMUCallTreeNode) LargestTopOfStackPath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("largestTopOfStackPath"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) Name() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
 	return objectivec.Object{ID: rv}
 }
 func (v VMUCallTreeNode) NameWithStringsForSymbolLibraryLoadAddressOffsetAddressSuffix(symbol objectivec.IObject, library objectivec.IObject, address objectivec.IObject, offset objectivec.IObject, address2 objectivec.IObject, suffix objectivec.IObject) objectivec.IObject {
@@ -399,16 +385,20 @@ func (v VMUCallTreeNode) NumChildren() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("numChildren"))
 	return rv
 }
+func (v VMUCallTreeNode) Parent() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parent"))
+	return objectivec.Object{ID: rv}
+}
 func (v VMUCallTreeNode) ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol []objectivec.IObject, library []objectivec.IObject, address *uint64, offset *uint64, address2 *uint64, suffix []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseNameIntoSymbol:library:loadAddress:offset:address:suffix:"), objectivec.IObjectSliceToNSArray(symbol), objectivec.IObjectSliceToNSArray(library), unsafe.Pointer(address), unsafe.Pointer(offset), unsafe.Pointer(address2), objectivec.IObjectSliceToNSArray(suffix))
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseNameIntoSymbol:library:loadAddress:offset:address:suffix:"), objectivec.IObjectSliceToNSArray(symbol), objectivec.IObjectSliceToNSArray(library), address, offset, address2, objectivec.IObjectSliceToNSArray(suffix))
 }
 func (v VMUCallTreeNode) PrintCallTree() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printCallTree"))
 }
-func (v VMUCallTreeNode) PrintCallTreeToFile(file *kernel.ID) {
+func (v VMUCallTreeNode) PrintCallTreeToFile(file *SFILE) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printCallTreeToFile:"), unsafe.Pointer(file))
 }
-func (v VMUCallTreeNode) PrintCallTreeToFileCumulativeOutputOptions(file *kernel.ID, output objectivec.IObject, options uint64) {
+func (v VMUCallTreeNode) PrintCallTreeToFileCumulativeOutputOptions(file *SFILE, output objectivec.IObject, options uint64) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printCallTreeToFile:cumulativeOutput:options:"), unsafe.Pointer(file), output, options)
 }
 func (v VMUCallTreeNode) PruneCount(count uint32) objectivec.IObject {
@@ -426,6 +416,9 @@ func (v VMUCallTreeNode) PseudoName() objectivec.IObject {
 func (v VMUCallTreeNode) PseudoNodeTopOfStackChild() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pseudoNodeTopOfStackChild"))
 	return objectivec.Object{ID: rv}
+}
+func (v VMUCallTreeNode) SetChildren(children objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setChildren:"), children)
 }
 func (v VMUCallTreeNode) SortedChildren() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sortedChildren"))
@@ -472,11 +465,11 @@ func (_VMUCallTreeNodeClass VMUCallTreeNodeClass) NodeWithNameAddressCountNumByt
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUCallTreeNodeClass.class), objc.Sel("nodeWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return objectivec.Object{ID: rv}
 }
-func (_VMUCallTreeNodeClass VMUCallTreeNodeClass) RootForSamplesSymbolicator(samples objectivec.IObject, symbolicator unsafe.Pointer) objectivec.IObject {
+func (_VMUCallTreeNodeClass VMUCallTreeNodeClass) RootForSamplesSymbolicator(samples objectivec.IObject, symbolicator CSTypeRef) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUCallTreeNodeClass.class), objc.Sel("rootForSamples:symbolicator:"), samples, symbolicator)
 	return objectivec.Object{ID: rv}
 }
-func (_VMUCallTreeNodeClass VMUCallTreeNodeClass) RootForSamplesSymbolicatorSamplerOptions(samples objectivec.IObject, symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) objectivec.IObject {
+func (_VMUCallTreeNodeClass VMUCallTreeNodeClass) RootForSamplesSymbolicatorSamplerOptions(samples objectivec.IObject, symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUCallTreeNodeClass.class), objc.Sel("rootForSamples:symbolicator:sampler:options:"), samples, symbolicator, sampler, options)
 	return objectivec.Object{ID: rv}
 }

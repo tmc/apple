@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,63 +47,62 @@ func (dc DvtVMUDirectedGraphClass) Alloc() DvtVMUDirectedGraph {
 
 // # Methods
 //
-//   - [DvtVMUDirectedGraph.SetGraphCompatibilityVersion]
-//   - [DvtVMUDirectedGraph.SetGraphVersion]
-//   - [DvtVMUDirectedGraph.DecapsulatePlistDataError]
-//   - [DvtVMUDirectedGraph.DecapsulateSupplementalDataForTag]
-//   - [DvtVMUDirectedGraph.DecapsulateIPSheaderInDataError]
-//   - [DvtVMUDirectedGraph.ArchiveDictionaryRepresentationOptions]
-//   - [DvtVMUDirectedGraph.PlistRepresentationWithOptions]
-//   - [DvtVMUDirectedGraph.PlistRepresentationWithOptionsFromOriginalMemgraph]
-//   - [DvtVMUDirectedGraph.Dealloc]
-//   - [DvtVMUDirectedGraph.AddNode]
-//   - [DvtVMUDirectedGraph.AddEdgeFromNodeToNode]
-//   - [DvtVMUDirectedGraph._removeEdges]
-//   - [DvtVMUDirectedGraph._faultDeadNodeMap]
-//   - [DvtVMUDirectedGraph.DeadNodeMap]
-//   - [DvtVMUDirectedGraph.RemoveMarkedNodes]
-//   - [DvtVMUDirectedGraph.RemoveMarkedEdges]
-//   - [DvtVMUDirectedGraph.IsNodePresent]
-//   - [DvtVMUDirectedGraph.AddGroupNodeForNodesCount]
-//   - [DvtVMUDirectedGraph.UngroupNode]
 //   - [DvtVMUDirectedGraph._adjustAdjacencyMap]
-//   - [DvtVMUDirectedGraph._renormalize]
-//   - [DvtVMUDirectedGraph._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace]
-//   - [DvtVMUDirectedGraph.EnumerateNodesWithBlock]
-//   - [DvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock]
-//   - [DvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock]
-//   - [DvtVMUDirectedGraph.ParentGroupForNode]
-//   - [DvtVMUDirectedGraph.EnumerateEdgesWithBlock]
+//   - [DvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock]
+//   - [DvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock]
+//   - [DvtVMUDirectedGraph._dumpAdjacencyList]
+//   - [DvtVMUDirectedGraph._faultDeadNodeMap]
 //   - [DvtVMUDirectedGraph._internalAccessRawEdgesWithBlock]
 //   - [DvtVMUDirectedGraph._internalEnumerateEdgesOfNodeWithBlock]
-//   - [DvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock]
-//   - [DvtVMUDirectedGraph.WithNodeMarkingMap]
-//   - [DvtVMUDirectedGraph.WithEdgeMarkingMap]
-//   - [DvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock]
-//   - [DvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock]
-//   - [DvtVMUDirectedGraph._searchMainLoopAction]
-//   - [DvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock]
-//   - [DvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [DvtVMUDirectedGraph._removeEdges]
+//   - [DvtVMUDirectedGraph._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace]
+//   - [DvtVMUDirectedGraph._renormalize]
 //   - [DvtVMUDirectedGraph._reorderEdgesNaturally]
-//   - [DvtVMUDirectedGraph._dumpAdjacencyList]
+//   - [DvtVMUDirectedGraph._searchMainLoopAction]
+//   - [DvtVMUDirectedGraph.AddEdgeFromNodeToNode]
+//   - [DvtVMUDirectedGraph.AddGroupNodeForNodesCount]
+//   - [DvtVMUDirectedGraph.AddNode]
+//   - [DvtVMUDirectedGraph.AdditionalProperties]
+//   - [DvtVMUDirectedGraph.SetAdditionalProperties]
+//   - [DvtVMUDirectedGraph.ArchiveDictionaryRepresentationOptions]
+//   - [DvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [DvtVMUDirectedGraph.DeadNodeMap]
+//   - [DvtVMUDirectedGraph.DecapsulateIPSheaderInDataError]
+//   - [DvtVMUDirectedGraph.DecapsulatePlistDataError]
+//   - [DvtVMUDirectedGraph.DecapsulateSupplementalDataForTag]
+//   - [DvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [DvtVMUDirectedGraph.EdgeCount]
+//   - [DvtVMUDirectedGraph.EdgeNamespaceSize]
+//   - [DvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock]
+//   - [DvtVMUDirectedGraph.EnumerateEdgesWithBlock]
+//   - [DvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock]
+//   - [DvtVMUDirectedGraph.EnumerateNodesWithBlock]
+//   - [DvtVMUDirectedGraph.GraphIs64bit]
 //   - [DvtVMUDirectedGraph.InvertEdges]
-//   - [DvtVMUDirectedGraph.SubgraphWithMarkedNodes]
-//   - [DvtVMUDirectedGraph.RenormalizedGraph]
+//   - [DvtVMUDirectedGraph.Inverted]
+//   - [DvtVMUDirectedGraph.SetInverted]
 //   - [DvtVMUDirectedGraph.InvertedGraph]
+//   - [DvtVMUDirectedGraph.IsNodePresent]
+//   - [DvtVMUDirectedGraph.NodeCount]
+//   - [DvtVMUDirectedGraph.NodeNamespaceSize]
+//   - [DvtVMUDirectedGraph.ParentGroupForNode]
+//   - [DvtVMUDirectedGraph.PlistRepresentationWithOptions]
+//   - [DvtVMUDirectedGraph.PlistRepresentationWithOptionsFromOriginalMemgraph]
+//   - [DvtVMUDirectedGraph.PointerSize]
+//   - [DvtVMUDirectedGraph.RemoveMarkedEdges]
+//   - [DvtVMUDirectedGraph.RemoveMarkedNodes]
+//   - [DvtVMUDirectedGraph.RenormalizedGraph]
+//   - [DvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock]
+//   - [DvtVMUDirectedGraph.SetGraphCompatibilityVersion]
+//   - [DvtVMUDirectedGraph.SetGraphVersion]
+//   - [DvtVMUDirectedGraph.SubgraphWithMarkedNodes]
+//   - [DvtVMUDirectedGraph.UngroupNode]
+//   - [DvtVMUDirectedGraph.WithEdgeMarkingMap]
+//   - [DvtVMUDirectedGraph.WithNodeMarkingMap]
+//   - [DvtVMUDirectedGraph.InitWithArchivedVersionOptionsDiskLogsError]
 //   - [DvtVMUDirectedGraph.InitWithNodes]
 //   - [DvtVMUDirectedGraph.InitWithPlistRepresentation]
 //   - [DvtVMUDirectedGraph.InitWithPlistRepresentationError]
-//   - [DvtVMUDirectedGraph.InitWithArchivedVersionOptionsDiskLogsError]
-//   - [DvtVMUDirectedGraph.Inverted]
-//   - [DvtVMUDirectedGraph.SetInverted]
-//   - [DvtVMUDirectedGraph.AdditionalProperties]
-//   - [DvtVMUDirectedGraph.SetAdditionalProperties]
-//   - [DvtVMUDirectedGraph.NodeCount]
-//   - [DvtVMUDirectedGraph.EdgeCount]
-//   - [DvtVMUDirectedGraph.NodeNamespaceSize]
-//   - [DvtVMUDirectedGraph.EdgeNamespaceSize]
-//   - [DvtVMUDirectedGraph.GraphIs64bit]
-//   - [DvtVMUDirectedGraph.PointerSize]
 type DvtVMUDirectedGraph struct {
 	objectivec.Object
 }
@@ -122,125 +122,123 @@ var _ IDvtVMUDirectedGraph = DvtVMUDirectedGraph{}
 //
 // # Methods
 //
-//   - [IDvtVMUDirectedGraph.SetGraphCompatibilityVersion]
-//   - [IDvtVMUDirectedGraph.SetGraphVersion]
-//   - [IDvtVMUDirectedGraph.DecapsulatePlistDataError]
-//   - [IDvtVMUDirectedGraph.DecapsulateSupplementalDataForTag]
-//   - [IDvtVMUDirectedGraph.DecapsulateIPSheaderInDataError]
-//   - [IDvtVMUDirectedGraph.ArchiveDictionaryRepresentationOptions]
-//   - [IDvtVMUDirectedGraph.PlistRepresentationWithOptions]
-//   - [IDvtVMUDirectedGraph.PlistRepresentationWithOptionsFromOriginalMemgraph]
-//   - [IDvtVMUDirectedGraph.Dealloc]
-//   - [IDvtVMUDirectedGraph.AddNode]
-//   - [IDvtVMUDirectedGraph.AddEdgeFromNodeToNode]
-//   - [IDvtVMUDirectedGraph._removeEdges]
-//   - [IDvtVMUDirectedGraph._faultDeadNodeMap]
-//   - [IDvtVMUDirectedGraph.DeadNodeMap]
-//   - [IDvtVMUDirectedGraph.RemoveMarkedNodes]
-//   - [IDvtVMUDirectedGraph.RemoveMarkedEdges]
-//   - [IDvtVMUDirectedGraph.IsNodePresent]
-//   - [IDvtVMUDirectedGraph.AddGroupNodeForNodesCount]
-//   - [IDvtVMUDirectedGraph.UngroupNode]
 //   - [IDvtVMUDirectedGraph._adjustAdjacencyMap]
-//   - [IDvtVMUDirectedGraph._renormalize]
-//   - [IDvtVMUDirectedGraph._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace]
-//   - [IDvtVMUDirectedGraph.EnumerateNodesWithBlock]
-//   - [IDvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock]
-//   - [IDvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock]
-//   - [IDvtVMUDirectedGraph.ParentGroupForNode]
-//   - [IDvtVMUDirectedGraph.EnumerateEdgesWithBlock]
+//   - [IDvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock]
+//   - [IDvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock]
+//   - [IDvtVMUDirectedGraph._dumpAdjacencyList]
+//   - [IDvtVMUDirectedGraph._faultDeadNodeMap]
 //   - [IDvtVMUDirectedGraph._internalAccessRawEdgesWithBlock]
 //   - [IDvtVMUDirectedGraph._internalEnumerateEdgesOfNodeWithBlock]
-//   - [IDvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock]
-//   - [IDvtVMUDirectedGraph.WithNodeMarkingMap]
-//   - [IDvtVMUDirectedGraph.WithEdgeMarkingMap]
-//   - [IDvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock]
-//   - [IDvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock]
-//   - [IDvtVMUDirectedGraph._searchMainLoopAction]
-//   - [IDvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock]
-//   - [IDvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [IDvtVMUDirectedGraph._removeEdges]
+//   - [IDvtVMUDirectedGraph._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace]
+//   - [IDvtVMUDirectedGraph._renormalize]
 //   - [IDvtVMUDirectedGraph._reorderEdgesNaturally]
-//   - [IDvtVMUDirectedGraph._dumpAdjacencyList]
+//   - [IDvtVMUDirectedGraph._searchMainLoopAction]
+//   - [IDvtVMUDirectedGraph.AddEdgeFromNodeToNode]
+//   - [IDvtVMUDirectedGraph.AddGroupNodeForNodesCount]
+//   - [IDvtVMUDirectedGraph.AddNode]
+//   - [IDvtVMUDirectedGraph.AdditionalProperties]
+//   - [IDvtVMUDirectedGraph.SetAdditionalProperties]
+//   - [IDvtVMUDirectedGraph.ArchiveDictionaryRepresentationOptions]
+//   - [IDvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [IDvtVMUDirectedGraph.DeadNodeMap]
+//   - [IDvtVMUDirectedGraph.DecapsulateIPSheaderInDataError]
+//   - [IDvtVMUDirectedGraph.DecapsulatePlistDataError]
+//   - [IDvtVMUDirectedGraph.DecapsulateSupplementalDataForTag]
+//   - [IDvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock]
+//   - [IDvtVMUDirectedGraph.EdgeCount]
+//   - [IDvtVMUDirectedGraph.EdgeNamespaceSize]
+//   - [IDvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock]
+//   - [IDvtVMUDirectedGraph.EnumerateEdgesWithBlock]
+//   - [IDvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock]
+//   - [IDvtVMUDirectedGraph.EnumerateNodesWithBlock]
+//   - [IDvtVMUDirectedGraph.GraphIs64bit]
 //   - [IDvtVMUDirectedGraph.InvertEdges]
-//   - [IDvtVMUDirectedGraph.SubgraphWithMarkedNodes]
-//   - [IDvtVMUDirectedGraph.RenormalizedGraph]
+//   - [IDvtVMUDirectedGraph.Inverted]
+//   - [IDvtVMUDirectedGraph.SetInverted]
 //   - [IDvtVMUDirectedGraph.InvertedGraph]
+//   - [IDvtVMUDirectedGraph.IsNodePresent]
+//   - [IDvtVMUDirectedGraph.NodeCount]
+//   - [IDvtVMUDirectedGraph.NodeNamespaceSize]
+//   - [IDvtVMUDirectedGraph.ParentGroupForNode]
+//   - [IDvtVMUDirectedGraph.PlistRepresentationWithOptions]
+//   - [IDvtVMUDirectedGraph.PlistRepresentationWithOptionsFromOriginalMemgraph]
+//   - [IDvtVMUDirectedGraph.PointerSize]
+//   - [IDvtVMUDirectedGraph.RemoveMarkedEdges]
+//   - [IDvtVMUDirectedGraph.RemoveMarkedNodes]
+//   - [IDvtVMUDirectedGraph.RenormalizedGraph]
+//   - [IDvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock]
+//   - [IDvtVMUDirectedGraph.SetGraphCompatibilityVersion]
+//   - [IDvtVMUDirectedGraph.SetGraphVersion]
+//   - [IDvtVMUDirectedGraph.SubgraphWithMarkedNodes]
+//   - [IDvtVMUDirectedGraph.UngroupNode]
+//   - [IDvtVMUDirectedGraph.WithEdgeMarkingMap]
+//   - [IDvtVMUDirectedGraph.WithNodeMarkingMap]
+//   - [IDvtVMUDirectedGraph.InitWithArchivedVersionOptionsDiskLogsError]
 //   - [IDvtVMUDirectedGraph.InitWithNodes]
 //   - [IDvtVMUDirectedGraph.InitWithPlistRepresentation]
 //   - [IDvtVMUDirectedGraph.InitWithPlistRepresentationError]
-//   - [IDvtVMUDirectedGraph.InitWithArchivedVersionOptionsDiskLogsError]
-//   - [IDvtVMUDirectedGraph.Inverted]
-//   - [IDvtVMUDirectedGraph.SetInverted]
-//   - [IDvtVMUDirectedGraph.AdditionalProperties]
-//   - [IDvtVMUDirectedGraph.SetAdditionalProperties]
-//   - [IDvtVMUDirectedGraph.NodeCount]
-//   - [IDvtVMUDirectedGraph.EdgeCount]
-//   - [IDvtVMUDirectedGraph.NodeNamespaceSize]
-//   - [IDvtVMUDirectedGraph.EdgeNamespaceSize]
-//   - [IDvtVMUDirectedGraph.GraphIs64bit]
-//   - [IDvtVMUDirectedGraph.PointerSize]
 type IDvtVMUDirectedGraph interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetGraphCompatibilityVersion(version int64)
-	SetGraphVersion(version int64)
+	_adjustAdjacencyMap() bool
+	_bfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler)
+	_dfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler)
+	_dumpAdjacencyList()
+	_faultDeadNodeMap()
+	_internalAccessRawEdgesWithBlock(block VoidHandler)
+	_internalEnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32
+	_removeEdges(edges VoidHandler)
+	_renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, namespace uint32, map_2 *uint32, namespace2 uint32)
+	_renormalize()
+	_reorderEdgesNaturally()
+	_searchMainLoopAction(loop uint32, action VoidHandler)
+	AddEdgeFromNodeToNode(node uint32, node2 uint32) uint32
+	AddGroupNodeForNodesCount(nodes []uint32, count uint32) uint32
+	AddNode() uint32
+	AdditionalProperties() foundation.INSDictionary
+	SetAdditionalProperties(value foundation.INSDictionary)
+	ArchiveDictionaryRepresentationOptions(representation objectivec.IObject, options uint64)
+	BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler)
+	DeadNodeMap() unsafe.Pointer
+	DecapsulateIPSheaderInDataError(data objectivec.IObject) (objectivec.IObject, error)
 	DecapsulatePlistDataError(data objectivec.IObject) (objectivec.IObject, error)
 	DecapsulateSupplementalDataForTag(data objectivec.IObject, tag string) objectivec.IObject
-	DecapsulateIPSheaderInDataError(data objectivec.IObject) (objectivec.IObject, error)
-	ArchiveDictionaryRepresentationOptions(representation objectivec.IObject, options uint64)
+	DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler)
+	EdgeCount() uint32
+	EdgeNamespaceSize() uint32
+	EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateEdgesWithBlock(block VoidHandler) uint32
+	EnumerateMembersOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateNodesWithBlock(block VoidHandler) uint32
+	GraphIs64bit() bool
+	InvertEdges()
+	Inverted() bool
+	SetInverted(value bool)
+	InvertedGraph() objectivec.IObject
+	IsNodePresent(present uint32) bool
+	NodeCount() uint32
+	NodeNamespaceSize() uint32
+	ParentGroupForNode(node uint32) uint32
 	PlistRepresentationWithOptions(options uint64) objectivec.IObject
 	PlistRepresentationWithOptionsFromOriginalMemgraph(options uint64, memgraph objectivec.IObject) objectivec.IObject
-	Dealloc()
-	AddNode() uint32
-	AddEdgeFromNodeToNode(node uint32, node2 uint32) uint32
-	_removeEdges(edges unsafe.Pointer)
-	_faultDeadNodeMap()
-	DeadNodeMap() unsafe.Pointer
-	RemoveMarkedNodes(nodes unsafe.Pointer)
+	PointerSize() uint32
 	RemoveMarkedEdges(edges unsafe.Pointer)
-	IsNodePresent(present uint32) bool
-	AddGroupNodeForNodesCount(nodes []uint32, count uint32) uint32
-	UngroupNode(node uint32)
-	_adjustAdjacencyMap() bool
-	_renormalize()
-	_renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, _namespace uint32, map_2 *uint32, _namespace2 uint32)
-	EnumerateNodesWithBlock(block unsafe.Pointer) uint32
-	ReverseEnumerateNodesWithBlock(block unsafe.Pointer) uint32
-	EnumerateMembersOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	ParentGroupForNode(node uint32) uint32
-	EnumerateEdgesWithBlock(block unsafe.Pointer) uint32
-	_internalAccessRawEdgesWithBlock(block unsafe.Pointer)
-	_internalEnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	EnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	WithNodeMarkingMap(map_ unsafe.Pointer)
-	WithEdgeMarkingMap(map_ unsafe.Pointer)
-	_dfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer)
-	_bfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer)
-	_searchMainLoopAction(loop uint32, action unsafe.Pointer)
-	DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block unsafe.Pointer, block2 unsafe.Pointer)
-	BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block unsafe.Pointer, block2 unsafe.Pointer)
-	_reorderEdgesNaturally()
-	_dumpAdjacencyList()
-	InvertEdges()
-	SubgraphWithMarkedNodes(nodes unsafe.Pointer) objectivec.IObject
+	RemoveMarkedNodes(nodes unsafe.Pointer)
 	RenormalizedGraph() objectivec.IObject
-	InvertedGraph() objectivec.IObject
+	ReverseEnumerateNodesWithBlock(block VoidHandler) uint32
+	SetGraphCompatibilityVersion(version int64)
+	SetGraphVersion(version int64)
+	SubgraphWithMarkedNodes(nodes unsafe.Pointer) objectivec.IObject
+	UngroupNode(node uint32)
+	WithEdgeMarkingMap(map_ VoidHandler)
+	WithNodeMarkingMap(map_ VoidHandler)
+	InitWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error)
 	InitWithNodes(nodes uint32) DvtVMUDirectedGraph
 	InitWithPlistRepresentation(representation objectivec.IObject) DvtVMUDirectedGraph
 	InitWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUDirectedGraph, error)
-	InitWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error)
-	Inverted() bool
-	SetInverted(value bool)
-	AdditionalProperties() foundation.INSDictionary
-	SetAdditionalProperties(value foundation.INSDictionary)
-	NodeCount() uint32
-	EdgeCount() uint32
-	NodeNamespaceSize() uint32
-	EdgeNamespaceSize() uint32
-	GraphIs64bit() bool
-	PointerSize() uint32
 }
 
 // Init initializes the instance.
@@ -262,7 +260,7 @@ func NewDvtVMUDirectedGraph() DvtVMUDirectedGraph {
 	return rv
 }
 
-func NewDVT_VMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
+func NewDvtVMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUDirectedGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
@@ -276,19 +274,19 @@ func NewDVT_VMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived obj
 	return DvtVMUDirectedGraphFromID(rv), nil
 }
 
-func NewDVT_VMUDirectedGraphWithNodes(nodes uint32) DvtVMUDirectedGraph {
+func NewDvtVMUDirectedGraphWithNodes(nodes uint32) DvtVMUDirectedGraph {
 	instance := getDvtVMUDirectedGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return DvtVMUDirectedGraphFromID(rv)
 }
 
-func NewDVT_VMUDirectedGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUDirectedGraph {
+func NewDvtVMUDirectedGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUDirectedGraph {
 	instance := getDvtVMUDirectedGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return DvtVMUDirectedGraphFromID(rv)
 }
 
-func NewDVT_VMUDirectedGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUDirectedGraph, error) {
+func NewDvtVMUDirectedGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUDirectedGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
@@ -302,115 +300,6 @@ func NewDVT_VMUDirectedGraphWithPlistRepresentationError(representation objectiv
 	return DvtVMUDirectedGraphFromID(rv), nil
 }
 
-func (d DvtVMUDirectedGraph) SetGraphCompatibilityVersion(version int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGraphCompatibilityVersion:"), version)
-}
-func (d DvtVMUDirectedGraph) SetGraphVersion(version int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGraphVersion:"), version)
-}
-func (d DvtVMUDirectedGraph) DecapsulatePlistDataError(data objectivec.IObject) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("decapsulatePlistData:error:"), data, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (d DvtVMUDirectedGraph) DecapsulateSupplementalDataForTag(data objectivec.IObject, tag string) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulateSupplementalData:forTag:"), data, unsafe.Pointer(unsafe.StringData(tag+"\x00")))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDirectedGraph) DecapsulateIPSheaderInDataError(data objectivec.IObject) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("decapsulateIPSheaderInData:error:"), data, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (d DvtVMUDirectedGraph) ArchiveDictionaryRepresentationOptions(representation objectivec.IObject, options uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("archiveDictionaryRepresentation:options:"), representation, options)
-}
-func (d DvtVMUDirectedGraph) PlistRepresentationWithOptions(options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plistRepresentationWithOptions:"), options)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDirectedGraph) PlistRepresentationWithOptionsFromOriginalMemgraph(options uint64, memgraph objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plistRepresentationWithOptions:fromOriginalMemgraph:"), options, memgraph)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDirectedGraph) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUDirectedGraph) AddNode() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addNode"))
-	return rv
-}
-func (d DvtVMUDirectedGraph) AddEdgeFromNodeToNode(node uint32, node2 uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addEdgeFromNode:toNode:"), node, node2)
-	return rv
-}
-func (d DvtVMUDirectedGraph) _removeEdges(edges unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_removeEdges:"), edges)
-}
-
-// RemoveEdges is an exported wrapper for the private method _removeEdges.
-func (d DvtVMUDirectedGraph) RemoveEdges(edges unsafe.Pointer) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_removeEdges:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_removeEdges:"}
-		return err
-	}
-	d._removeEdges(edges)
-	return nil
-}
-
-// CanRemoveEdges reports whether the receiver responds to the private selector _removeEdges:.
-func (d DvtVMUDirectedGraph) CanRemoveEdges() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_removeEdges:"))
-}
-func (d DvtVMUDirectedGraph) _faultDeadNodeMap() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_faultDeadNodeMap"))
-}
-
-// FaultDeadNodeMap is an exported wrapper for the private method _faultDeadNodeMap.
-func (d DvtVMUDirectedGraph) FaultDeadNodeMap() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_faultDeadNodeMap")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_faultDeadNodeMap"}
-		return err
-	}
-	d._faultDeadNodeMap()
-	return nil
-}
-
-// CanFaultDeadNodeMap reports whether the receiver responds to the private selector _faultDeadNodeMap.
-func (d DvtVMUDirectedGraph) CanFaultDeadNodeMap() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_faultDeadNodeMap"))
-}
-func (d DvtVMUDirectedGraph) DeadNodeMap() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("deadNodeMap"))
-	return rv
-}
-func (d DvtVMUDirectedGraph) RemoveMarkedNodes(nodes unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeMarkedNodes:"), nodes)
-}
-func (d DvtVMUDirectedGraph) RemoveMarkedEdges(edges unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeMarkedEdges:"), edges)
-}
-func (d DvtVMUDirectedGraph) IsNodePresent(present uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isNodePresent:"), present)
-	return rv
-}
-func (d DvtVMUDirectedGraph) AddGroupNodeForNodesCount(nodes []uint32, count uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addGroupNodeForNodes:count:"), objc.CArray(nodes), count)
-	return rv
-}
-func (d DvtVMUDirectedGraph) UngroupNode(node uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ungroupNode:"), node)
-}
 func (d DvtVMUDirectedGraph) _adjustAdjacencyMap() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_adjustAdjacencyMap"))
 	return rv
@@ -429,132 +318,14 @@ func (d DvtVMUDirectedGraph) AdjustAdjacencyMap() (bool, error) {
 func (d DvtVMUDirectedGraph) CanAdjustAdjacencyMap() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_adjustAdjacencyMap"))
 }
-func (d DvtVMUDirectedGraph) _renormalize() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_renormalize"))
-}
-
-// Renormalize is an exported wrapper for the private method _renormalize.
-func (d DvtVMUDirectedGraph) Renormalize() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_renormalize")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_renormalize"}
-		return err
-	}
-	d._renormalize()
-	return nil
-}
-
-// CanRenormalize reports whether the receiver responds to the private selector _renormalize.
-func (d DvtVMUDirectedGraph) CanRenormalize() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_renormalize"))
-}
-func (d DvtVMUDirectedGraph) _renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, _namespace uint32, map_2 *uint32, _namespace2 uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"), unsafe.Pointer(map_), _namespace, unsafe.Pointer(map_2), _namespace2)
-}
-
-// RenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace is an exported wrapper for the private method _renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace.
-func (d DvtVMUDirectedGraph) RenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, _namespace uint32, map_2 *uint32, _namespace2 uint32) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"}
-		return err
-	}
-	d._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_, _namespace, map_2, _namespace2)
-	return nil
-}
-
-// CanRenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace reports whether the receiver responds to the private selector _renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:.
-func (d DvtVMUDirectedGraph) CanRenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"))
-}
-func (d DvtVMUDirectedGraph) EnumerateNodesWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateNodesWithBlock:"), block)
-	return rv
-}
-func (d DvtVMUDirectedGraph) ReverseEnumerateNodesWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("reverseEnumerateNodesWithBlock:"), block)
-	return rv
-}
-func (d DvtVMUDirectedGraph) EnumerateMembersOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMembersOfGroupNode:withBlock:"), node, block)
-	return rv
-}
-func (d DvtVMUDirectedGraph) ParentGroupForNode(node uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("parentGroupForNode:"), node)
-	return rv
-}
-func (d DvtVMUDirectedGraph) EnumerateEdgesWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesWithBlock:"), block)
-	return rv
-}
-func (d DvtVMUDirectedGraph) _internalAccessRawEdgesWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"), block)
-}
-
-// InternalAccessRawEdgesWithBlock is an exported wrapper for the private method _internalAccessRawEdgesWithBlock.
-func (d DvtVMUDirectedGraph) InternalAccessRawEdgesWithBlock(block unsafe.Pointer) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_internalAccessRawEdgesWithBlock:"}
-		return err
-	}
-	d._internalAccessRawEdgesWithBlock(block)
-	return nil
-}
-
-// CanInternalAccessRawEdgesWithBlock reports whether the receiver responds to the private selector _internalAccessRawEdgesWithBlock:.
-func (d DvtVMUDirectedGraph) CanInternalAccessRawEdgesWithBlock() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"))
-}
-func (d DvtVMUDirectedGraph) _internalEnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"), node, block)
-	return rv
-}
-
-// InternalEnumerateEdgesOfNodeWithBlock is an exported wrapper for the private method _internalEnumerateEdgesOfNodeWithBlock.
-func (d DvtVMUDirectedGraph) InternalEnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) (uint32, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_internalEnumerateEdgesOfNode:withBlock:"}
-		return 0, err
-	}
-	return d._internalEnumerateEdgesOfNodeWithBlock(node, block), nil
-}
-
-// CanInternalEnumerateEdgesOfNodeWithBlock reports whether the receiver responds to the private selector _internalEnumerateEdgesOfNode:withBlock:.
-func (d DvtVMUDirectedGraph) CanInternalEnumerateEdgesOfNodeWithBlock() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"))
-}
-func (d DvtVMUDirectedGraph) EnumerateEdgesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, block)
-	return rv
-}
-func (d DvtVMUDirectedGraph) WithNodeMarkingMap(map_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("withNodeMarkingMap:"), map_)
-}
-func (d DvtVMUDirectedGraph) WithEdgeMarkingMap(map_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("withEdgeMarkingMap:"), map_)
-}
-func (d DvtVMUDirectedGraph) _dfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), block, block2)
-}
-
-// DfsCoreColorsVisitBlockExamineBlock is an exported wrapper for the private method _dfsCoreColorsVisitBlockExamineBlock.
-func (d DvtVMUDirectedGraph) DfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dfsCore:colors:visitBlock:examineBlock:"}
-		return err
-	}
-	d._dfsCoreColorsVisitBlockExamineBlock(core, colors, block, block2)
-	return nil
-}
-
-// CanDfsCoreColorsVisitBlockExamineBlock reports whether the receiver responds to the private selector _dfsCore:colors:visitBlock:examineBlock:.
-func (d DvtVMUDirectedGraph) CanDfsCoreColorsVisitBlockExamineBlock() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:"))
-}
-func (d DvtVMUDirectedGraph) _bfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), block, block2)
+func (d DvtVMUDirectedGraph) _bfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	_block3, _ := NewVoidBlock(block2)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), _block2, _block3)
 }
 
 // BfsCoreColorsVisitBlockExamineBlock is an exported wrapper for the private method _bfsCoreColorsVisitBlockExamineBlock.
-func (d DvtVMUDirectedGraph) BfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block unsafe.Pointer, block2 unsafe.Pointer) error {
+func (d DvtVMUDirectedGraph) BfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) error {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_bfsCore:colors:visitBlock:examineBlock:"}
 		return err
@@ -567,47 +338,25 @@ func (d DvtVMUDirectedGraph) BfsCoreColorsVisitBlockExamineBlock(core uint32, co
 func (d DvtVMUDirectedGraph) CanBfsCoreColorsVisitBlockExamineBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:"))
 }
-func (d DvtVMUDirectedGraph) _searchMainLoopAction(loop uint32, action unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_searchMainLoop:action:"), loop, action)
+func (d DvtVMUDirectedGraph) _dfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	_block3, _ := NewVoidBlock(block2)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), _block2, _block3)
 }
 
-// SearchMainLoopAction is an exported wrapper for the private method _searchMainLoopAction.
-func (d DvtVMUDirectedGraph) SearchMainLoopAction(loop uint32, action unsafe.Pointer) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_searchMainLoop:action:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_searchMainLoop:action:"}
+// DfsCoreColorsVisitBlockExamineBlock is an exported wrapper for the private method _dfsCoreColorsVisitBlockExamineBlock.
+func (d DvtVMUDirectedGraph) DfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dfsCore:colors:visitBlock:examineBlock:"}
 		return err
 	}
-	d._searchMainLoopAction(loop, action)
+	d._dfsCoreColorsVisitBlockExamineBlock(core, colors, block, block2)
 	return nil
 }
 
-// CanSearchMainLoopAction reports whether the receiver responds to the private selector _searchMainLoop:action:.
-func (d DvtVMUDirectedGraph) CanSearchMainLoopAction() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_searchMainLoop:action:"))
-}
-func (d DvtVMUDirectedGraph) DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block unsafe.Pointer, block2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("depthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, block, block2)
-}
-func (d DvtVMUDirectedGraph) BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block unsafe.Pointer, block2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("breadthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, block, block2)
-}
-func (d DvtVMUDirectedGraph) _reorderEdgesNaturally() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_reorderEdgesNaturally"))
-}
-
-// ReorderEdgesNaturally is an exported wrapper for the private method _reorderEdgesNaturally.
-func (d DvtVMUDirectedGraph) ReorderEdgesNaturally() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_reorderEdgesNaturally")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_reorderEdgesNaturally"}
-		return err
-	}
-	d._reorderEdgesNaturally()
-	return nil
-}
-
-// CanReorderEdgesNaturally reports whether the receiver responds to the private selector _reorderEdgesNaturally.
-func (d DvtVMUDirectedGraph) CanReorderEdgesNaturally() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_reorderEdgesNaturally"))
+// CanDfsCoreColorsVisitBlockExamineBlock reports whether the receiver responds to the private selector _dfsCore:colors:visitBlock:examineBlock:.
+func (d DvtVMUDirectedGraph) CanDfsCoreColorsVisitBlockExamineBlock() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:"))
 }
 func (d DvtVMUDirectedGraph) _dumpAdjacencyList() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_dumpAdjacencyList"))
@@ -627,20 +376,295 @@ func (d DvtVMUDirectedGraph) DumpAdjacencyList() error {
 func (d DvtVMUDirectedGraph) CanDumpAdjacencyList() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_dumpAdjacencyList"))
 }
+func (d DvtVMUDirectedGraph) _faultDeadNodeMap() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_faultDeadNodeMap"))
+}
+
+// FaultDeadNodeMap is an exported wrapper for the private method _faultDeadNodeMap.
+func (d DvtVMUDirectedGraph) FaultDeadNodeMap() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_faultDeadNodeMap")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_faultDeadNodeMap"}
+		return err
+	}
+	d._faultDeadNodeMap()
+	return nil
+}
+
+// CanFaultDeadNodeMap reports whether the receiver responds to the private selector _faultDeadNodeMap.
+func (d DvtVMUDirectedGraph) CanFaultDeadNodeMap() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_faultDeadNodeMap"))
+}
+func (d DvtVMUDirectedGraph) _internalAccessRawEdgesWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"), _block0)
+}
+
+// InternalAccessRawEdgesWithBlock is an exported wrapper for the private method _internalAccessRawEdgesWithBlock.
+func (d DvtVMUDirectedGraph) InternalAccessRawEdgesWithBlock(block VoidHandler) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_internalAccessRawEdgesWithBlock:"}
+		return err
+	}
+	d._internalAccessRawEdgesWithBlock(block)
+	return nil
+}
+
+// CanInternalAccessRawEdgesWithBlock reports whether the receiver responds to the private selector _internalAccessRawEdgesWithBlock:.
+func (d DvtVMUDirectedGraph) CanInternalAccessRawEdgesWithBlock() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"))
+}
+func (d DvtVMUDirectedGraph) _internalEnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"), node, _block1)
+	return rv
+}
+
+// InternalEnumerateEdgesOfNodeWithBlock is an exported wrapper for the private method _internalEnumerateEdgesOfNodeWithBlock.
+func (d DvtVMUDirectedGraph) InternalEnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) (uint32, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_internalEnumerateEdgesOfNode:withBlock:"}
+		return 0, err
+	}
+	return d._internalEnumerateEdgesOfNodeWithBlock(node, block), nil
+}
+
+// CanInternalEnumerateEdgesOfNodeWithBlock reports whether the receiver responds to the private selector _internalEnumerateEdgesOfNode:withBlock:.
+func (d DvtVMUDirectedGraph) CanInternalEnumerateEdgesOfNodeWithBlock() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"))
+}
+func (d DvtVMUDirectedGraph) _removeEdges(edges VoidHandler) {
+	_block0, _ := NewVoidBlock(edges)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_removeEdges:"), _block0)
+}
+
+// RemoveEdges is an exported wrapper for the private method _removeEdges.
+func (d DvtVMUDirectedGraph) RemoveEdges(edges VoidHandler) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_removeEdges:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_removeEdges:"}
+		return err
+	}
+	d._removeEdges(edges)
+	return nil
+}
+
+// CanRemoveEdges reports whether the receiver responds to the private selector _removeEdges:.
+func (d DvtVMUDirectedGraph) CanRemoveEdges() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_removeEdges:"))
+}
+func (d DvtVMUDirectedGraph) _renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, namespace uint32, map_2 *uint32, namespace2 uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"), map_, namespace, map_2, namespace2)
+}
+
+// RenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace is an exported wrapper for the private method _renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace.
+func (d DvtVMUDirectedGraph) RenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_ *uint32, namespace uint32, map_2 *uint32, namespace2 uint32) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"}
+		return err
+	}
+	d._renameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace(map_, namespace, map_2, namespace2)
+	return nil
+}
+
+// CanRenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace reports whether the receiver responds to the private selector _renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:.
+func (d DvtVMUDirectedGraph) CanRenameWithNodeMapNodeNamespaceEdgeMapEdgeNamespace() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_renameWithNodeMap:nodeNamespace:edgeMap:edgeNamespace:"))
+}
+func (d DvtVMUDirectedGraph) _renormalize() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_renormalize"))
+}
+
+// Renormalize is an exported wrapper for the private method _renormalize.
+func (d DvtVMUDirectedGraph) Renormalize() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_renormalize")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_renormalize"}
+		return err
+	}
+	d._renormalize()
+	return nil
+}
+
+// CanRenormalize reports whether the receiver responds to the private selector _renormalize.
+func (d DvtVMUDirectedGraph) CanRenormalize() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_renormalize"))
+}
+func (d DvtVMUDirectedGraph) _reorderEdgesNaturally() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_reorderEdgesNaturally"))
+}
+
+// ReorderEdgesNaturally is an exported wrapper for the private method _reorderEdgesNaturally.
+func (d DvtVMUDirectedGraph) ReorderEdgesNaturally() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_reorderEdgesNaturally")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_reorderEdgesNaturally"}
+		return err
+	}
+	d._reorderEdgesNaturally()
+	return nil
+}
+
+// CanReorderEdgesNaturally reports whether the receiver responds to the private selector _reorderEdgesNaturally.
+func (d DvtVMUDirectedGraph) CanReorderEdgesNaturally() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_reorderEdgesNaturally"))
+}
+func (d DvtVMUDirectedGraph) _searchMainLoopAction(loop uint32, action VoidHandler) {
+	_block1, _ := NewVoidBlock(action)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_searchMainLoop:action:"), loop, _block1)
+}
+
+// SearchMainLoopAction is an exported wrapper for the private method _searchMainLoopAction.
+func (d DvtVMUDirectedGraph) SearchMainLoopAction(loop uint32, action VoidHandler) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_searchMainLoop:action:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_searchMainLoop:action:"}
+		return err
+	}
+	d._searchMainLoopAction(loop, action)
+	return nil
+}
+
+// CanSearchMainLoopAction reports whether the receiver responds to the private selector _searchMainLoop:action:.
+func (d DvtVMUDirectedGraph) CanSearchMainLoopAction() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_searchMainLoop:action:"))
+}
+func (d DvtVMUDirectedGraph) AddEdgeFromNodeToNode(node uint32, node2 uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addEdgeFromNode:toNode:"), node, node2)
+	return rv
+}
+func (d DvtVMUDirectedGraph) AddGroupNodeForNodesCount(nodes []uint32, count uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addGroupNodeForNodes:count:"), objc.CArray(nodes), count)
+	return rv
+}
+func (d DvtVMUDirectedGraph) AddNode() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addNode"))
+	return rv
+}
+func (d DvtVMUDirectedGraph) ArchiveDictionaryRepresentationOptions(representation objectivec.IObject, options uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("archiveDictionaryRepresentation:options:"), representation, options)
+}
+func (d DvtVMUDirectedGraph) BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	_block2, _ := NewVoidBlock(block2)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("breadthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, _block1, _block2)
+}
+func (d DvtVMUDirectedGraph) DeadNodeMap() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("deadNodeMap"))
+	return rv
+}
+func (d DvtVMUDirectedGraph) DecapsulateIPSheaderInDataError(data objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulateIPSheaderInData:error:"), data, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (d DvtVMUDirectedGraph) DecapsulatePlistDataError(data objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulatePlistData:error:"), data, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (d DvtVMUDirectedGraph) DecapsulateSupplementalDataForTag(data objectivec.IObject, tag string) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulateSupplementalData:forTag:"), data, unsafe.Pointer(unsafe.StringData(tag+"\x00")))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDirectedGraph) DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	_block2, _ := NewVoidBlock(block2)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("depthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, _block1, _block2)
+}
+func (d DvtVMUDirectedGraph) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
+	return rv
+}
+func (d DvtVMUDirectedGraph) EnumerateEdgesWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesWithBlock:"), _block0)
+	return rv
+}
+func (d DvtVMUDirectedGraph) EnumerateMembersOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMembersOfGroupNode:withBlock:"), node, _block1)
+	return rv
+}
+func (d DvtVMUDirectedGraph) EnumerateNodesWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
+	return rv
+}
 func (d DvtVMUDirectedGraph) InvertEdges() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invertEdges"))
 }
-func (d DvtVMUDirectedGraph) SubgraphWithMarkedNodes(nodes unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithMarkedNodes:"), nodes)
+func (d DvtVMUDirectedGraph) InvertedGraph() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invertedGraph"))
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDirectedGraph) IsNodePresent(present uint32) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isNodePresent:"), present)
+	return rv
+}
+func (d DvtVMUDirectedGraph) ParentGroupForNode(node uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("parentGroupForNode:"), node)
+	return rv
+}
+func (d DvtVMUDirectedGraph) PlistRepresentationWithOptions(options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plistRepresentationWithOptions:"), options)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDirectedGraph) PlistRepresentationWithOptionsFromOriginalMemgraph(options uint64, memgraph objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plistRepresentationWithOptions:fromOriginalMemgraph:"), options, memgraph)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDirectedGraph) RemoveMarkedEdges(edges unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeMarkedEdges:"), edges)
+}
+func (d DvtVMUDirectedGraph) RemoveMarkedNodes(nodes unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeMarkedNodes:"), nodes)
 }
 func (d DvtVMUDirectedGraph) RenormalizedGraph() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("renormalizedGraph"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUDirectedGraph) InvertedGraph() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invertedGraph"))
+func (d DvtVMUDirectedGraph) ReverseEnumerateNodesWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("reverseEnumerateNodesWithBlock:"), _block0)
+	return rv
+}
+func (d DvtVMUDirectedGraph) SetGraphCompatibilityVersion(version int64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGraphCompatibilityVersion:"), version)
+}
+func (d DvtVMUDirectedGraph) SetGraphVersion(version int64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGraphVersion:"), version)
+}
+func (d DvtVMUDirectedGraph) SubgraphWithMarkedNodes(nodes unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithMarkedNodes:"), nodes)
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDirectedGraph) UngroupNode(node uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ungroupNode:"), node)
+}
+func (d DvtVMUDirectedGraph) WithEdgeMarkingMap(map_ VoidHandler) {
+	_block0, _ := NewVoidBlock(map_)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("withEdgeMarkingMap:"), _block0)
+}
+func (d DvtVMUDirectedGraph) WithNodeMarkingMap(map_ VoidHandler) {
+	_block0, _ := NewVoidBlock(map_)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("withNodeMarkingMap:"), _block0)
+}
+func (d DvtVMUDirectedGraph) InitWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return *new(DvtVMUDirectedGraph), foundation.NSErrorFrom(errorPtr)
+	}
+	return DvtVMUDirectedGraphFromID(rv), nil
+
 }
 func (d DvtVMUDirectedGraph) InitWithNodes(nodes uint32) DvtVMUDirectedGraph {
 	rv := objc.SendIfResponds[DvtVMUDirectedGraph](d.ID, objc.Sel("initWithNodes:"), nodes)
@@ -652,17 +676,7 @@ func (d DvtVMUDirectedGraph) InitWithPlistRepresentation(representation objectiv
 }
 func (d DvtVMUDirectedGraph) InitWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(DvtVMUDirectedGraph), foundation.NSErrorFrom(errorPtr)
-	}
-	return DvtVMUDirectedGraphFromID(rv), nil
-
-}
-func (d DvtVMUDirectedGraph) InitWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUDirectedGraph), foundation.NSErrorFrom(errorPtr)
@@ -689,24 +703,6 @@ func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) ArchivedBytesLengthOpt
 func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CanArchivedBytesLengthOptions() bool {
 	return objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_archivedBytes:length:options:"))
 }
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) _copyUnarchivedLengthOptions(unarchived objectivec.IObject, length *uint64, options uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:"), unarchived, unsafe.Pointer(length), options)
-	return rv
-}
-
-// CopyUnarchivedLengthOptions is an exported wrapper for the private method _copyUnarchivedLengthOptions.
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CopyUnarchivedLengthOptions(unarchived objectivec.IObject, length *uint64, options uint64) (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_copyUnarchived:length:options:"}
-		return nil, err
-	}
-	return _DvtVMUDirectedGraphClass._copyUnarchivedLengthOptions(unarchived, length, options), nil
-}
-
-// CanCopyUnarchivedLengthOptions reports whether the receiver responds to the private selector _copyUnarchived:length:options:.
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CanCopyUnarchivedLengthOptions() bool {
-	return objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:"))
-}
 func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) _archivedObjectOptions(object objectivec.IObject, options uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_archivedObject:options:"), object, options)
 	return objectivec.Object{ID: rv}
@@ -725,18 +721,36 @@ func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) ArchivedObjectOptions(
 func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CanArchivedObjectOptions() bool {
 	return objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_archivedObject:options:"))
 }
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) _unarchivedObjectOfClassOptions(object objectivec.IObject, _class objectivec.Class, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_unarchivedObject:ofClass:options:"), object, _class, options)
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) _copyUnarchivedLengthOptions(unarchived objectivec.IObject, length *uint64, options uint64) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:"), unarchived, length, options)
+	return rv
+}
+
+// CopyUnarchivedLengthOptions is an exported wrapper for the private method _copyUnarchivedLengthOptions.
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CopyUnarchivedLengthOptions(unarchived objectivec.IObject, length *uint64, options uint64) (unsafe.Pointer, error) {
+	if !objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_copyUnarchived:length:options:"}
+		return nil, err
+	}
+	return _DvtVMUDirectedGraphClass._copyUnarchivedLengthOptions(unarchived, length, options), nil
+}
+
+// CanCopyUnarchivedLengthOptions reports whether the receiver responds to the private selector _copyUnarchived:length:options:.
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CanCopyUnarchivedLengthOptions() bool {
+	return objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_copyUnarchived:length:options:"))
+}
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) _unarchivedObjectOfClassOptions(object objectivec.IObject, class objc.Class, options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_unarchivedObject:ofClass:options:"), object, class, options)
 	return objectivec.Object{ID: rv}
 }
 
 // UnarchivedObjectOfClassOptions is an exported wrapper for the private method _unarchivedObjectOfClassOptions.
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) UnarchivedObjectOfClassOptions(object objectivec.IObject, _class objectivec.Class, options uint64) (objectivec.IObject, error) {
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) UnarchivedObjectOfClassOptions(object objectivec.IObject, class objc.Class, options uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("_unarchivedObject:ofClass:options:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_unarchivedObject:ofClass:options:"}
 		return nil, err
 	}
-	return _DvtVMUDirectedGraphClass._unarchivedObjectOfClassOptions(object, _class, options), nil
+	return _DvtVMUDirectedGraphClass._unarchivedObjectOfClassOptions(object, class, options), nil
 }
 
 // CanUnarchivedObjectOfClassOptions reports whether the receiver responds to the private selector _unarchivedObject:ofClass:options:.
@@ -763,7 +777,7 @@ func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) CanUnarchivedObjectOfC
 }
 func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) DirectedGraphWithDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("directedGraphWithData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("directedGraphWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -771,18 +785,12 @@ func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) DirectedGraphWithDataE
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlock(data objectivec.IObject, to objectivec.IObject, tag string, error_ []objectivec.IObject, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("encapsulateData:to:withSupplementalDataTag:error:dataGeneratorBlock:"), data, to, unsafe.Pointer(unsafe.StringData(tag+"\x00")), objectivec.IObjectSliceToNSArray(error_), block)
+func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlock(data objectivec.IObject, to objectivec.IObject, tag string, error_ []objectivec.IObject, block VoidHandler) bool {
+	_block4, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("encapsulateData:to:withSupplementalDataTag:error:dataGeneratorBlock:"), data, to, unsafe.Pointer(unsafe.StringData(tag+"\x00")), error_, _block4)
 	return rv
 }
 
-func (d DvtVMUDirectedGraph) Inverted() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("inverted"))
-	return rv
-}
-func (d DvtVMUDirectedGraph) SetInverted(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInverted:"), value)
-}
 func (d DvtVMUDirectedGraph) AdditionalProperties() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("additionalProperties"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -790,16 +798,8 @@ func (d DvtVMUDirectedGraph) AdditionalProperties() foundation.INSDictionary {
 func (d DvtVMUDirectedGraph) SetAdditionalProperties(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAdditionalProperties:"), value)
 }
-func (d DvtVMUDirectedGraph) NodeCount() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeCount"))
-	return rv
-}
 func (d DvtVMUDirectedGraph) EdgeCount() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("edgeCount"))
-	return rv
-}
-func (d DvtVMUDirectedGraph) NodeNamespaceSize() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeNamespaceSize"))
 	return rv
 }
 func (d DvtVMUDirectedGraph) EdgeNamespaceSize() uint32 {
@@ -810,7 +810,247 @@ func (d DvtVMUDirectedGraph) GraphIs64bit() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("graphIs64bit"))
 	return rv
 }
+func (d DvtVMUDirectedGraph) Inverted() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("inverted"))
+	return rv
+}
+func (d DvtVMUDirectedGraph) SetInverted(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInverted:"), value)
+}
+func (d DvtVMUDirectedGraph) NodeCount() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeCount"))
+	return rv
+}
+func (d DvtVMUDirectedGraph) NodeNamespaceSize() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeNamespaceSize"))
+	return rv
+}
 func (d DvtVMUDirectedGraph) PointerSize() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("pointerSize"))
 	return rv
+}
+
+// _bfsCoreColorsVisitBlockExamineBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _bfsCoreColorsVisitBlockExamineBlockSync(ctx context.Context, core uint32, colors string, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	d._bfsCoreColorsVisitBlockExamineBlock(core, colors, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _dfsCoreColorsVisitBlockExamineBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _dfsCoreColorsVisitBlockExamineBlockSync(ctx context.Context, core uint32, colors string, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	d._dfsCoreColorsVisitBlockExamineBlock(core, colors, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _internalAccessRawEdgesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._internalAccessRawEdgesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _internalAccessRawEdgesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d._internalAccessRawEdgesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _internalEnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._internalEnumerateEdgesOfNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _internalEnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	d._internalEnumerateEdgesOfNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _removeEdgesSync is a synchronous wrapper around [DvtVMUDirectedGraph._removeEdges].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _removeEdgesSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d._removeEdges(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _searchMainLoopActionSync is a synchronous wrapper around [DvtVMUDirectedGraph._searchMainLoopAction].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) _searchMainLoopActionSync(ctx context.Context, loop uint32) error {
+	done := make(chan struct{}, 1)
+	d._searchMainLoopAction(loop, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// BreadthFirstSearchNodeVisitBlockEdgeVisitBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) BreadthFirstSearchNodeVisitBlockEdgeVisitBlockSync(ctx context.Context, search uint32, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	d.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// DepthFirstSearchNodeVisitBlockEdgeVisitBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) DepthFirstSearchNodeVisitBlockEdgeVisitBlockSync(ctx context.Context, search uint32, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	d.DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) EnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateEdgesOfNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateEdgesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateEdgesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) EnumerateEdgesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateEdgesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateMembersOfGroupNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) EnumerateMembersOfGroupNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateMembersOfGroupNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateNodesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) EnumerateNodesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateNodesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// ReverseEnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) ReverseEnumerateNodesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.ReverseEnumerateNodesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// WithEdgeMarkingMapSync is a synchronous wrapper around [DvtVMUDirectedGraph.WithEdgeMarkingMap].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) WithEdgeMarkingMapSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.WithEdgeMarkingMap(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// WithNodeMarkingMapSync is a synchronous wrapper around [DvtVMUDirectedGraph.WithNodeMarkingMap].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDirectedGraph) WithNodeMarkingMapSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.WithNodeMarkingMap(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -4,7 +4,6 @@ package signpostsupport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,11 +45,11 @@ func (sc SignpostAnimationsUnionIntervalClass) Alloc() SignpostAnimationsUnionIn
 
 // # Methods
 //
-//   - [SignpostAnimationsUnionInterval.InitWithAnimation]
-//   - [SignpostAnimationsUnionInterval.AnimationTimeRange]
-//   - [SignpostAnimationsUnionInterval.SetAnimationTimeRange]
 //   - [SignpostAnimationsUnionInterval.AnimationIntervals]
 //   - [SignpostAnimationsUnionInterval.SetAnimationIntervals]
+//   - [SignpostAnimationsUnionInterval.AnimationTimeRange]
+//   - [SignpostAnimationsUnionInterval.SetAnimationTimeRange]
+//   - [SignpostAnimationsUnionInterval.InitWithAnimation]
 type SignpostAnimationsUnionInterval struct {
 	objectivec.Object
 }
@@ -67,21 +66,21 @@ var _ ISignpostAnimationsUnionInterval = SignpostAnimationsUnionInterval{}
 //
 // # Methods
 //
-//   - [ISignpostAnimationsUnionInterval.InitWithAnimation]
-//   - [ISignpostAnimationsUnionInterval.AnimationTimeRange]
-//   - [ISignpostAnimationsUnionInterval.SetAnimationTimeRange]
 //   - [ISignpostAnimationsUnionInterval.AnimationIntervals]
 //   - [ISignpostAnimationsUnionInterval.SetAnimationIntervals]
+//   - [ISignpostAnimationsUnionInterval.AnimationTimeRange]
+//   - [ISignpostAnimationsUnionInterval.SetAnimationTimeRange]
+//   - [ISignpostAnimationsUnionInterval.InitWithAnimation]
 type ISignpostAnimationsUnionInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithAnimation(animation objectivec.IObject) SignpostAnimationsUnionInterval
-	AnimationTimeRange() unsafe.Pointer
-	SetAnimationTimeRange(value unsafe.Pointer)
 	AnimationIntervals() foundation.INSArray
 	SetAnimationIntervals(value foundation.INSArray)
+	AnimationTimeRange() foundation.NSRange
+	SetAnimationTimeRange(value foundation.NSRange)
+	InitWithAnimation(animation objectivec.IObject) SignpostAnimationsUnionInterval
 }
 
 // Init initializes the instance.
@@ -114,17 +113,17 @@ func (s SignpostAnimationsUnionInterval) InitWithAnimation(animation objectivec.
 	return rv
 }
 
-func (s SignpostAnimationsUnionInterval) AnimationTimeRange() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("animationTimeRange"))
-	return rv
-}
-func (s SignpostAnimationsUnionInterval) SetAnimationTimeRange(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationTimeRange:"), value)
-}
 func (s SignpostAnimationsUnionInterval) AnimationIntervals() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("animationIntervals"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (s SignpostAnimationsUnionInterval) SetAnimationIntervals(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationIntervals:"), value)
+}
+func (s SignpostAnimationsUnionInterval) AnimationTimeRange() foundation.NSRange {
+	rv := objc.SendIfResponds[foundation.NSRange](s.ID, objc.Sel("animationTimeRange"))
+	return foundation.NSRange(rv)
+}
+func (s SignpostAnimationsUnionInterval) SetAnimationTimeRange(value foundation.NSRange) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationTimeRange:"), value)
 }

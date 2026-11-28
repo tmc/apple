@@ -81,9 +81,41 @@ func NewDvtVMUProcessLedger() DvtVMUProcessLedger {
 	return rv
 }
 
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) LedgerForVMUTask(vmutask objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("ledgerForVMUTask:"), vmutask)
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) _getProcessLedgerDictFromCrashInfoDataSize(info uint64, size uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:"), info, size)
 	return objectivec.Object{ID: rv}
+}
+
+// GetProcessLedgerDictFromCrashInfoDataSize is an exported wrapper for the private method _getProcessLedgerDictFromCrashInfoDataSize.
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) GetProcessLedgerDictFromCrashInfoDataSize(info uint64, size uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getProcessLedgerDictFromCrashInfo:DataSize:"}
+		return nil, err
+	}
+	return _DvtVMUProcessLedgerClass._getProcessLedgerDictFromCrashInfoDataSize(info, size), nil
+}
+
+// CanGetProcessLedgerDictFromCrashInfoDataSize reports whether the receiver responds to the private selector _getProcessLedgerDictFromCrashInfo:DataSize:.
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) CanGetProcessLedgerDictFromCrashInfoDataSize() bool {
+	return objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:"))
+}
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) _getProcessLedgerDictFromKernelLedger(ledger int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:"), ledger)
+	return objectivec.Object{ID: rv}
+}
+
+// GetProcessLedgerDictFromKernelLedger is an exported wrapper for the private method _getProcessLedgerDictFromKernelLedger.
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) GetProcessLedgerDictFromKernelLedger(ledger int32) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getProcessLedgerDictFromKernelLedger:"}
+		return nil, err
+	}
+	return _DvtVMUProcessLedgerClass._getProcessLedgerDictFromKernelLedger(ledger), nil
+}
+
+// CanGetProcessLedgerDictFromKernelLedger reports whether the receiver responds to the private selector _getProcessLedgerDictFromKernelLedger:.
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) CanGetProcessLedgerDictFromKernelLedger() bool {
+	return objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:"))
 }
 func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) _getProcessLedgerForCore(core objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerForCore:"), core)
@@ -103,39 +135,7 @@ func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) GetProcessLedgerForCor
 func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) CanGetProcessLedgerForCore() bool {
 	return objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerForCore:"))
 }
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) _getProcessLedgerDictFromCrashInfoDataSize(info uint64, size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:"), info, size)
+func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) LedgerForVMUTask(vMUTask objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("ledgerForVMUTask:"), vMUTask)
 	return objectivec.Object{ID: rv}
-}
-
-// GetProcessLedgerDictFromCrashInfoDataSize is an exported wrapper for the private method _getProcessLedgerDictFromCrashInfoDataSize.
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) GetProcessLedgerDictFromCrashInfoDataSize(info uint64, size uint64) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_getProcessLedgerDictFromCrashInfo:DataSize:"}
-		return nil, err
-	}
-	return _DvtVMUProcessLedgerClass._getProcessLedgerDictFromCrashInfoDataSize(info, size), nil
-}
-
-// CanGetProcessLedgerDictFromCrashInfoDataSize reports whether the receiver responds to the private selector _getProcessLedgerDictFromCrashInfo:DataSize:.
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) CanGetProcessLedgerDictFromCrashInfoDataSize() bool {
-	return objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:"))
-}
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) _getProcessLedgerDictFromKernelLedger(ledger int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:"), ledger)
-	return objectivec.Object{ID: rv}
-}
-
-// GetProcessLedgerDictFromKernelLedger is an exported wrapper for the private method _getProcessLedgerDictFromKernelLedger.
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) GetProcessLedgerDictFromKernelLedger(ledger int) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_getProcessLedgerDictFromKernelLedger:"}
-		return nil, err
-	}
-	return _DvtVMUProcessLedgerClass._getProcessLedgerDictFromKernelLedger(ledger), nil
-}
-
-// CanGetProcessLedgerDictFromKernelLedger reports whether the receiver responds to the private selector _getProcessLedgerDictFromKernelLedger:.
-func (_DvtVMUProcessLedgerClass DvtVMUProcessLedgerClass) CanGetProcessLedgerDictFromKernelLedger() bool {
-	return objc.RespondsToSelector(objc.ID(_DvtVMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:"))
 }

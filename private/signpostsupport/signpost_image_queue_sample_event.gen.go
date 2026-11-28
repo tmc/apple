@@ -44,12 +44,12 @@ func (sc SignpostImageQueueSampleEventClass) Alloc() SignpostImageQueueSampleEve
 
 // # Methods
 //
-//   - [SignpostImageQueueSampleEvent.InitWithImageQueueSampleEvent]
-//   - [SignpostImageQueueSampleEvent.QueueID]
-//   - [SignpostImageQueueSampleEvent.SurfaceID]
-//   - [SignpostImageQueueSampleEvent.ServerSamplingTime]
-//   - [SignpostImageQueueSampleEvent.QueueGeneration]
 //   - [SignpostImageQueueSampleEvent.FrameSeed]
+//   - [SignpostImageQueueSampleEvent.QueueGeneration]
+//   - [SignpostImageQueueSampleEvent.QueueID]
+//   - [SignpostImageQueueSampleEvent.ServerSamplingTime]
+//   - [SignpostImageQueueSampleEvent.SurfaceID]
+//   - [SignpostImageQueueSampleEvent.InitWithImageQueueSampleEvent]
 type SignpostImageQueueSampleEvent struct {
 	objectivec.Object
 }
@@ -66,23 +66,23 @@ var _ ISignpostImageQueueSampleEvent = SignpostImageQueueSampleEvent{}
 //
 // # Methods
 //
-//   - [ISignpostImageQueueSampleEvent.InitWithImageQueueSampleEvent]
-//   - [ISignpostImageQueueSampleEvent.QueueID]
-//   - [ISignpostImageQueueSampleEvent.SurfaceID]
-//   - [ISignpostImageQueueSampleEvent.ServerSamplingTime]
-//   - [ISignpostImageQueueSampleEvent.QueueGeneration]
 //   - [ISignpostImageQueueSampleEvent.FrameSeed]
+//   - [ISignpostImageQueueSampleEvent.QueueGeneration]
+//   - [ISignpostImageQueueSampleEvent.QueueID]
+//   - [ISignpostImageQueueSampleEvent.ServerSamplingTime]
+//   - [ISignpostImageQueueSampleEvent.SurfaceID]
+//   - [ISignpostImageQueueSampleEvent.InitWithImageQueueSampleEvent]
 type ISignpostImageQueueSampleEvent interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithImageQueueSampleEvent(event objectivec.IObject) SignpostImageQueueSampleEvent
-	QueueID() uint32
-	SurfaceID() uint32
-	ServerSamplingTime() float64
-	QueueGeneration() uint32
 	FrameSeed() uint32
+	QueueGeneration() uint32
+	QueueID() uint32
+	ServerSamplingTime() float64
+	SurfaceID() uint32
+	InitWithImageQueueSampleEvent(event objectivec.IObject) SignpostImageQueueSampleEvent
 }
 
 // Init initializes the instance.
@@ -115,23 +115,23 @@ func (s SignpostImageQueueSampleEvent) InitWithImageQueueSampleEvent(event objec
 	return rv
 }
 
-func (s SignpostImageQueueSampleEvent) QueueID() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("queueID"))
-	return rv
-}
-func (s SignpostImageQueueSampleEvent) SurfaceID() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("surfaceID"))
-	return rv
-}
-func (s SignpostImageQueueSampleEvent) ServerSamplingTime() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("serverSamplingTime"))
+func (s SignpostImageQueueSampleEvent) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
 	return rv
 }
 func (s SignpostImageQueueSampleEvent) QueueGeneration() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("queueGeneration"))
 	return rv
 }
-func (s SignpostImageQueueSampleEvent) FrameSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+func (s SignpostImageQueueSampleEvent) QueueID() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("queueID"))
+	return rv
+}
+func (s SignpostImageQueueSampleEvent) ServerSamplingTime() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("serverSamplingTime"))
+	return rv
+}
+func (s SignpostImageQueueSampleEvent) SurfaceID() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("surfaceID"))
 	return rv
 }

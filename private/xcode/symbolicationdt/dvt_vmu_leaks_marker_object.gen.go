@@ -45,11 +45,10 @@ func (dc DvtVMULeaksMarkerObjectClass) Alloc() DvtVMULeaksMarkerObject {
 
 // # Methods
 //
-//   - [DvtVMULeaksMarkerObject.Dealloc]
-//   - [DvtVMULeaksMarkerObject.Region]
-//   - [DvtVMULeaksMarkerObject.SetRegion]
 //   - [DvtVMULeaksMarkerObject.EntryIndex]
 //   - [DvtVMULeaksMarkerObject.SetEntryIndex]
+//   - [DvtVMULeaksMarkerObject.Region]
+//   - [DvtVMULeaksMarkerObject.SetRegion]
 type DvtVMULeaksMarkerObject struct {
 	objectivec.Object
 }
@@ -71,21 +70,19 @@ var _ IDvtVMULeaksMarkerObject = DvtVMULeaksMarkerObject{}
 //
 // # Methods
 //
-//   - [IDvtVMULeaksMarkerObject.Dealloc]
-//   - [IDvtVMULeaksMarkerObject.Region]
-//   - [IDvtVMULeaksMarkerObject.SetRegion]
 //   - [IDvtVMULeaksMarkerObject.EntryIndex]
 //   - [IDvtVMULeaksMarkerObject.SetEntryIndex]
+//   - [IDvtVMULeaksMarkerObject.Region]
+//   - [IDvtVMULeaksMarkerObject.SetRegion]
 type IDvtVMULeaksMarkerObject interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	Region() unsafe.Pointer
-	SetRegion(value unsafe.Pointer)
 	EntryIndex() uint32
 	SetEntryIndex(value uint32)
+	Region() unsafe.Pointer
+	SetRegion(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -107,21 +104,17 @@ func NewDvtVMULeaksMarkerObject() DvtVMULeaksMarkerObject {
 	return rv
 }
 
-func (d DvtVMULeaksMarkerObject) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-
-func (d DvtVMULeaksMarkerObject) Region() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("region"))
-	return rv
-}
-func (d DvtVMULeaksMarkerObject) SetRegion(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRegion:"), value)
-}
 func (d DvtVMULeaksMarkerObject) EntryIndex() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("entryIndex"))
 	return rv
 }
 func (d DvtVMULeaksMarkerObject) SetEntryIndex(value uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEntryIndex:"), value)
+}
+func (d DvtVMULeaksMarkerObject) Region() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("region"))
+	return rv
+}
+func (d DvtVMULeaksMarkerObject) SetRegion(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRegion:"), value)
 }

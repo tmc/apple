@@ -45,20 +45,28 @@ func (mc MTLDeserializerObjectMapObjectDelegateClass) Alloc() MTLDeserializerObj
 
 // # Methods
 //
-//   - [MTLDeserializerObjectMapObjectDelegate.Dealloc]
-//   - [MTLDeserializerObjectMapObjectDelegate.FunctionWithFunctionRef]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteSamplerStateForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteArgumentBufferLayoutForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteArgumentEncoderForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteBufferForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteCommandQueueForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteComputePipelineStateForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteDepthStencilStateForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteEventForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteFenceForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteFunctionForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteHeapForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteRenderPipelineStateForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteResourceForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.DeleteSamplerStateForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.DeleteTextureForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.FunctionWithFunctionRef]
+//   - [MTLDeserializerObjectMapObjectDelegate.GetArgumentBufferLayoutForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.GetArgumentEncoderForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetBufferForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.GetCommandQueueForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetComputePipelineStateForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetDepthStencilStateForReference]
+//   - [MTLDeserializerObjectMapObjectDelegate.GetEventForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetFenceForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetFunctionForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetHeapForReference]
@@ -66,19 +74,10 @@ func (mc MTLDeserializerObjectMapObjectDelegateClass) Alloc() MTLDeserializerObj
 //   - [MTLDeserializerObjectMapObjectDelegate.GetResourceForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetSamplerStateForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.GetTextureForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.GetEventForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.RegisterBufferForReferenceBuffer]
-//   - [MTLDeserializerObjectMapObjectDelegate.RegisterCommandQueueForReferenceCommandQueue]
-//   - [MTLDeserializerObjectMapObjectDelegate.GetArgumentEncoderForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteCommandQueueForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteArgumentBufferLayoutForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteArgumentEncoderForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteEventForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.DeleteResourceForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.GetArgumentBufferLayoutForReference]
-//   - [MTLDeserializerObjectMapObjectDelegate.GetCommandQueueForReference]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterArgumentEncoderForReferenceArgumentEncoder]
+//   - [MTLDeserializerObjectMapObjectDelegate.RegisterBufferForReferenceBuffer]
+//   - [MTLDeserializerObjectMapObjectDelegate.RegisterCommandQueueForReferenceCommandQueue]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterComputePipelineStateForReferenceComputePipeline]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterDepthStencilStateForReferenceDepthStencil]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterEventForReferenceEvent]
@@ -88,10 +87,10 @@ func (mc MTLDeserializerObjectMapObjectDelegateClass) Alloc() MTLDeserializerObj
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterRenderPipelineStateForReferenceRenderPipeline]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterSamplerStateForReferenceSampler]
 //   - [MTLDeserializerObjectMapObjectDelegate.RegisterTextureForReferenceTexture]
+//   - [MTLDeserializerObjectMapObjectDelegate.DebugDescription]
+//   - [MTLDeserializerObjectMapObjectDelegate.Description]
 //   - [MTLDeserializerObjectMapObjectDelegate.Hash]
 //   - [MTLDeserializerObjectMapObjectDelegate.Superclass]
-//   - [MTLDeserializerObjectMapObjectDelegate.Description]
-//   - [MTLDeserializerObjectMapObjectDelegate.DebugDescription]
 type MTLDeserializerObjectMapObjectDelegate struct {
 	objectivec.Object
 }
@@ -108,20 +107,28 @@ var _ IMTLDeserializerObjectMapObjectDelegate = MTLDeserializerObjectMapObjectDe
 //
 // # Methods
 //
-//   - [IMTLDeserializerObjectMapObjectDelegate.Dealloc]
-//   - [IMTLDeserializerObjectMapObjectDelegate.FunctionWithFunctionRef]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteSamplerStateForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteArgumentBufferLayoutForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteArgumentEncoderForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteBufferForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteCommandQueueForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteComputePipelineStateForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteDepthStencilStateForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteEventForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteFenceForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteFunctionForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteHeapForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteRenderPipelineStateForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteResourceForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteSamplerStateForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.DeleteTextureForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.FunctionWithFunctionRef]
+//   - [IMTLDeserializerObjectMapObjectDelegate.GetArgumentBufferLayoutForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.GetArgumentEncoderForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetBufferForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.GetCommandQueueForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetComputePipelineStateForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetDepthStencilStateForReference]
+//   - [IMTLDeserializerObjectMapObjectDelegate.GetEventForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetFenceForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetFunctionForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetHeapForReference]
@@ -129,19 +136,10 @@ var _ IMTLDeserializerObjectMapObjectDelegate = MTLDeserializerObjectMapObjectDe
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetResourceForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetSamplerStateForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.GetTextureForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.GetEventForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.RegisterBufferForReferenceBuffer]
-//   - [IMTLDeserializerObjectMapObjectDelegate.RegisterCommandQueueForReferenceCommandQueue]
-//   - [IMTLDeserializerObjectMapObjectDelegate.GetArgumentEncoderForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteCommandQueueForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteArgumentBufferLayoutForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteArgumentEncoderForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteEventForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DeleteResourceForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.GetArgumentBufferLayoutForReference]
-//   - [IMTLDeserializerObjectMapObjectDelegate.GetCommandQueueForReference]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterArgumentEncoderForReferenceArgumentEncoder]
+//   - [IMTLDeserializerObjectMapObjectDelegate.RegisterBufferForReferenceBuffer]
+//   - [IMTLDeserializerObjectMapObjectDelegate.RegisterCommandQueueForReferenceCommandQueue]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterComputePipelineStateForReferenceComputePipeline]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterDepthStencilStateForReferenceDepthStencil]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterEventForReferenceEvent]
@@ -151,29 +149,37 @@ var _ IMTLDeserializerObjectMapObjectDelegate = MTLDeserializerObjectMapObjectDe
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterRenderPipelineStateForReferenceRenderPipeline]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterSamplerStateForReferenceSampler]
 //   - [IMTLDeserializerObjectMapObjectDelegate.RegisterTextureForReferenceTexture]
+//   - [IMTLDeserializerObjectMapObjectDelegate.DebugDescription]
+//   - [IMTLDeserializerObjectMapObjectDelegate.Description]
 //   - [IMTLDeserializerObjectMapObjectDelegate.Hash]
 //   - [IMTLDeserializerObjectMapObjectDelegate.Superclass]
-//   - [IMTLDeserializerObjectMapObjectDelegate.Description]
-//   - [IMTLDeserializerObjectMapObjectDelegate.DebugDescription]
 type IMTLDeserializerObjectMapObjectDelegate interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	FunctionWithFunctionRef(ref uint64) objectivec.IObject
-	DeleteSamplerStateForReference(reference uint32)
+	DeleteArgumentBufferLayoutForReference(reference uint32)
+	DeleteArgumentEncoderForReference(reference uint32)
 	DeleteBufferForReference(reference uint32)
+	DeleteCommandQueueForReference(reference uint32)
 	DeleteComputePipelineStateForReference(reference uint32)
 	DeleteDepthStencilStateForReference(reference uint32)
+	DeleteEventForReference(reference uint32)
 	DeleteFenceForReference(reference uint32)
 	DeleteFunctionForReference(reference uint32)
 	DeleteHeapForReference(reference uint32)
 	DeleteRenderPipelineStateForReference(reference uint32)
+	DeleteResourceForReference(reference uint32)
+	DeleteSamplerStateForReference(reference uint32)
 	DeleteTextureForReference(reference uint32)
+	FunctionWithFunctionRef(ref uint64) objectivec.IObject
+	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
+	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
 	GetBufferForReference(reference uint32) objectivec.IObject
+	GetCommandQueueForReference(reference uint32) objectivec.IObject
 	GetComputePipelineStateForReference(reference uint32) objectivec.IObject
 	GetDepthStencilStateForReference(reference uint32) objectivec.IObject
+	GetEventForReference(reference uint32) objectivec.IObject
 	GetFenceForReference(reference uint32) objectivec.IObject
 	GetFunctionForReference(reference uint32) objectivec.IObject
 	GetHeapForReference(reference uint32) objectivec.IObject
@@ -181,19 +187,10 @@ type IMTLDeserializerObjectMapObjectDelegate interface {
 	GetResourceForReference(reference uint32) objectivec.IObject
 	GetSamplerStateForReference(reference uint32) objectivec.IObject
 	GetTextureForReference(reference uint32) objectivec.IObject
-	GetEventForReference(reference uint32) objectivec.IObject
-	RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32
-	RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32
-	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
-	DeleteCommandQueueForReference(reference uint32)
-	DeleteArgumentBufferLayoutForReference(reference uint32)
-	DeleteArgumentEncoderForReference(reference uint32)
-	DeleteEventForReference(reference uint32)
-	DeleteResourceForReference(reference uint32)
-	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
-	GetCommandQueueForReference(reference uint32) objectivec.IObject
 	RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32
 	RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32
+	RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32
+	RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32
 	RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32
 	RegisterDepthStencilStateForReferenceDepthStencil(reference uint32, stencil objectivec.IObject) uint32
 	RegisterEventForReferenceEvent(reference uint32, event objectivec.IObject) uint32
@@ -203,10 +200,10 @@ type IMTLDeserializerObjectMapObjectDelegate interface {
 	RegisterRenderPipelineStateForReferenceRenderPipeline(reference uint32, pipeline objectivec.IObject) uint32
 	RegisterSamplerStateForReferenceSampler(reference uint32, sampler objectivec.IObject) uint32
 	RegisterTextureForReferenceTexture(reference uint32, texture objectivec.IObject) uint32
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -228,24 +225,26 @@ func NewMTLDeserializerObjectMapObjectDelegate() MTLDeserializerObjectMapObjectD
 	return rv
 }
 
-func (m MTLDeserializerObjectMapObjectDelegate) Dealloc() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dealloc"))
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentBufferLayoutForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
 }
-func (m MTLDeserializerObjectMapObjectDelegate) FunctionWithFunctionRef(ref uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionWithFunctionRef:"), ref)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteSamplerStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentEncoderForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteBufferForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteBufferForReference:"), reference)
+}
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteCommandQueueForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteComputePipelineStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteDepthStencilStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
+}
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteEventForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteFenceForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFenceForReference:"), reference)
@@ -259,11 +258,33 @@ func (m MTLDeserializerObjectMapObjectDelegate) DeleteHeapForReference(reference
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteRenderPipelineStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
 }
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteResourceForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResourceForReference:"), reference)
+}
+func (m MTLDeserializerObjectMapObjectDelegate) DeleteSamplerStateForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
+}
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteTextureForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteTextureForReference:"), reference)
 }
+func (m MTLDeserializerObjectMapObjectDelegate) FunctionWithFunctionRef(ref uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionWithFunctionRef:"), ref)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializerObjectMapObjectDelegate) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializerObjectMapObjectDelegate) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializerObjectMapObjectDelegate) GetBufferForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBufferForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializerObjectMapObjectDelegate) GetCommandQueueForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getCommandQueueForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializerObjectMapObjectDelegate) GetComputePipelineStateForReference(reference uint32) objectivec.IObject {
@@ -272,6 +293,10 @@ func (m MTLDeserializerObjectMapObjectDelegate) GetComputePipelineStateForRefere
 }
 func (m MTLDeserializerObjectMapObjectDelegate) GetDepthStencilStateForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getDepthStencilStateForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializerObjectMapObjectDelegate) GetEventForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getEventForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializerObjectMapObjectDelegate) GetFenceForReference(reference uint32) objectivec.IObject {
@@ -302,9 +327,13 @@ func (m MTLDeserializerObjectMapObjectDelegate) GetTextureForReference(reference
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getTextureForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
-func (m MTLDeserializerObjectMapObjectDelegate) GetEventForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getEventForReference:"), reference)
-	return objectivec.Object{ID: rv}
+func (m MTLDeserializerObjectMapObjectDelegate) RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerArgumentBufferLayoutForReference:argumentBufferLayout:"), reference, layout)
+	return rv
+}
+func (m MTLDeserializerObjectMapObjectDelegate) RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerArgumentEncoderForReference:argumentEncoder:"), reference, encoder)
+	return rv
 }
 func (m MTLDeserializerObjectMapObjectDelegate) RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerBufferForReference:buffer:"), reference, buffer)
@@ -312,41 +341,6 @@ func (m MTLDeserializerObjectMapObjectDelegate) RegisterBufferForReferenceBuffer
 }
 func (m MTLDeserializerObjectMapObjectDelegate) RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerCommandQueueForReference:commandQueue:"), reference, queue)
-	return rv
-}
-func (m MTLDeserializerObjectMapObjectDelegate) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteCommandQueueForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentBufferLayoutForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentEncoderForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteEventForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
-}
-func (m MTLDeserializerObjectMapObjectDelegate) DeleteResourceForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResourceForReference:"), reference)
-}
-func (m MTLDeserializerObjectMapObjectDelegate) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializerObjectMapObjectDelegate) GetCommandQueueForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getCommandQueueForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializerObjectMapObjectDelegate) RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerArgumentBufferLayoutForReference:argumentBufferLayout:"), reference, layout)
-	return rv
-}
-func (m MTLDeserializerObjectMapObjectDelegate) RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerArgumentEncoderForReference:argumentEncoder:"), reference, encoder)
 	return rv
 }
 func (m MTLDeserializerObjectMapObjectDelegate) RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32 {
@@ -386,19 +380,19 @@ func (m MTLDeserializerObjectMapObjectDelegate) RegisterTextureForReferenceTextu
 	return rv
 }
 
-func (m MTLDeserializerObjectMapObjectDelegate) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
-	return rv
-}
-func (m MTLDeserializerObjectMapObjectDelegate) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MTLDeserializerObjectMapObjectDelegate) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (m MTLDeserializerObjectMapObjectDelegate) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MTLDeserializerObjectMapObjectDelegate) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (m MTLDeserializerObjectMapObjectDelegate) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
+	return rv
+}
+func (m MTLDeserializerObjectMapObjectDelegate) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

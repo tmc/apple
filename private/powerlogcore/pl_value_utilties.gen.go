@@ -78,6 +78,14 @@ func NewPLValueUtilties() PLValueUtilties {
 	return rv
 }
 
+func (_PLValueUtiltiesClass PLValueUtiltiesClass) CompareWith(compare objectivec.IObject, with objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("compare:with:"), compare, with)
+	return rv
+}
+func (_PLValueUtiltiesClass PLValueUtiltiesClass) FormattedStringForDate(date objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("formattedStringForDate:"), date)
+	return objectivec.Object{ID: rv}
+}
 func (_PLValueUtiltiesClass PLValueUtiltiesClass) FormatterFromDataType(type_ objectivec.IObject) int16 {
 	rv := objc.SendIfResponds[int16](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("formatterFromDataType:"), type_)
 	return rv
@@ -86,18 +94,10 @@ func (_PLValueUtiltiesClass PLValueUtiltiesClass) IsFormaterValidForObject(forma
 	rv := objc.SendIfResponds[bool](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("isFormater:validForObject:"), formater, object)
 	return rv
 }
-func (_PLValueUtiltiesClass PLValueUtiltiesClass) ResetTimestampFormaterTimezone() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("resetTimestampFormaterTimezone"))
-}
-func (_PLValueUtiltiesClass PLValueUtiltiesClass) FormattedStringForDate(date objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("formattedStringForDate:"), date)
-	return objectivec.Object{ID: rv}
-}
-func (_PLValueUtiltiesClass PLValueUtiltiesClass) CompareWith(compare objectivec.IObject, with objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("compare:with:"), compare, with)
-	return rv
-}
 func (_PLValueUtiltiesClass PLValueUtiltiesClass) IsNil(nil_ objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("isNil:"), nil_)
 	return rv
+}
+func (_PLValueUtiltiesClass PLValueUtiltiesClass) ResetTimestampFormaterTimezone() {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("resetTimestampFormaterTimezone"))
 }

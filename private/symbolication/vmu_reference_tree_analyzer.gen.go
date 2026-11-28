@@ -45,10 +45,10 @@ func (vc VMUReferenceTreeAnalyzerClass) Alloc() VMUReferenceTreeAnalyzer {
 // # Methods
 //
 //   - [VMUReferenceTreeAnalyzer.BuildReferenceTree]
-//   - [VMUReferenceTreeAnalyzer.ShowRawClassNames]
-//   - [VMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [VMUReferenceTreeAnalyzer.GroupByType]
 //   - [VMUReferenceTreeAnalyzer.SetGroupByType]
+//   - [VMUReferenceTreeAnalyzer.ShowRawClassNames]
+//   - [VMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [VMUReferenceTreeAnalyzer.ShowRegionVirtualSize]
 //   - [VMUReferenceTreeAnalyzer.SetShowRegionVirtualSize]
 type VMUReferenceTreeAnalyzer struct {
@@ -68,10 +68,10 @@ var _ IVMUReferenceTreeAnalyzer = VMUReferenceTreeAnalyzer{}
 // # Methods
 //
 //   - [IVMUReferenceTreeAnalyzer.BuildReferenceTree]
-//   - [IVMUReferenceTreeAnalyzer.ShowRawClassNames]
-//   - [IVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [IVMUReferenceTreeAnalyzer.GroupByType]
 //   - [IVMUReferenceTreeAnalyzer.SetGroupByType]
+//   - [IVMUReferenceTreeAnalyzer.ShowRawClassNames]
+//   - [IVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [IVMUReferenceTreeAnalyzer.ShowRegionVirtualSize]
 //   - [IVMUReferenceTreeAnalyzer.SetShowRegionVirtualSize]
 type IVMUReferenceTreeAnalyzer interface {
@@ -80,10 +80,10 @@ type IVMUReferenceTreeAnalyzer interface {
 	// Topic: Methods
 
 	BuildReferenceTree() objectivec.IObject
-	ShowRawClassNames() bool
-	SetShowRawClassNames(value bool)
 	GroupByType() bool
 	SetGroupByType(value bool)
+	ShowRawClassNames() bool
+	SetShowRawClassNames(value bool)
 	ShowRegionVirtualSize() bool
 	SetShowRegionVirtualSize(value bool)
 }
@@ -118,19 +118,19 @@ func (v VMUReferenceTreeAnalyzer) BuildReferenceTree() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VMUReferenceTreeAnalyzer) ShowRawClassNames() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
-	return rv
-}
-func (v VMUReferenceTreeAnalyzer) SetShowRawClassNames(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
-}
 func (v VMUReferenceTreeAnalyzer) GroupByType() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("groupByType"))
 	return rv
 }
 func (v VMUReferenceTreeAnalyzer) SetGroupByType(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGroupByType:"), value)
+}
+func (v VMUReferenceTreeAnalyzer) ShowRawClassNames() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
+	return rv
+}
+func (v VMUReferenceTreeAnalyzer) SetShowRawClassNames(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
 }
 func (v VMUReferenceTreeAnalyzer) ShowRegionVirtualSize() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRegionVirtualSize"))

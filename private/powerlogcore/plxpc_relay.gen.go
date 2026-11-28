@@ -44,23 +44,23 @@ func (pc PLXPCRelayClass) Alloc() PLXPCRelay {
 
 // # Methods
 //
-//   - [PLXPCRelay.StartRelay]
-//   - [PLXPCRelay.HandleCrashMoverConnection]
-//   - [PLXPCRelay.MovePowerlogs]
-//   - [PLXPCRelay.HandlePeerForEvent]
-//   - [PLXPCRelay.IsDebugEnabled]
-//   - [PLXPCRelay.StopRelay]
-//   - [PLXPCRelay.ResetRelayConnection]
-//   - [PLXPCRelay.XpcConnection]
-//   - [PLXPCRelay.SetXpcConnection]
-//   - [PLXPCRelay.RelayConnection]
-//   - [PLXPCRelay.SetRelayConnection]
-//   - [PLXPCRelay.XpcCrashMoverConn]
-//   - [PLXPCRelay.SetXpcCrashMoverConn]
 //   - [PLXPCRelay.CrashMoverQueue]
 //   - [PLXPCRelay.SetCrashMoverQueue]
+//   - [PLXPCRelay.HandleCrashMoverConnection]
+//   - [PLXPCRelay.HandlePeerForEvent]
+//   - [PLXPCRelay.IsDebugEnabled]
+//   - [PLXPCRelay.MovePowerlogs]
 //   - [PLXPCRelay.RelayActive]
 //   - [PLXPCRelay.SetRelayActive]
+//   - [PLXPCRelay.RelayConnection]
+//   - [PLXPCRelay.SetRelayConnection]
+//   - [PLXPCRelay.ResetRelayConnection]
+//   - [PLXPCRelay.StartRelay]
+//   - [PLXPCRelay.StopRelay]
+//   - [PLXPCRelay.XpcConnection]
+//   - [PLXPCRelay.SetXpcConnection]
+//   - [PLXPCRelay.XpcCrashMoverConn]
+//   - [PLXPCRelay.SetXpcCrashMoverConn]
 type PLXPCRelay struct {
 	objectivec.Object
 }
@@ -77,45 +77,45 @@ var _ IPLXPCRelay = PLXPCRelay{}
 //
 // # Methods
 //
-//   - [IPLXPCRelay.StartRelay]
-//   - [IPLXPCRelay.HandleCrashMoverConnection]
-//   - [IPLXPCRelay.MovePowerlogs]
-//   - [IPLXPCRelay.HandlePeerForEvent]
-//   - [IPLXPCRelay.IsDebugEnabled]
-//   - [IPLXPCRelay.StopRelay]
-//   - [IPLXPCRelay.ResetRelayConnection]
-//   - [IPLXPCRelay.XpcConnection]
-//   - [IPLXPCRelay.SetXpcConnection]
-//   - [IPLXPCRelay.RelayConnection]
-//   - [IPLXPCRelay.SetRelayConnection]
-//   - [IPLXPCRelay.XpcCrashMoverConn]
-//   - [IPLXPCRelay.SetXpcCrashMoverConn]
 //   - [IPLXPCRelay.CrashMoverQueue]
 //   - [IPLXPCRelay.SetCrashMoverQueue]
+//   - [IPLXPCRelay.HandleCrashMoverConnection]
+//   - [IPLXPCRelay.HandlePeerForEvent]
+//   - [IPLXPCRelay.IsDebugEnabled]
+//   - [IPLXPCRelay.MovePowerlogs]
 //   - [IPLXPCRelay.RelayActive]
 //   - [IPLXPCRelay.SetRelayActive]
+//   - [IPLXPCRelay.RelayConnection]
+//   - [IPLXPCRelay.SetRelayConnection]
+//   - [IPLXPCRelay.ResetRelayConnection]
+//   - [IPLXPCRelay.StartRelay]
+//   - [IPLXPCRelay.StopRelay]
+//   - [IPLXPCRelay.XpcConnection]
+//   - [IPLXPCRelay.SetXpcConnection]
+//   - [IPLXPCRelay.XpcCrashMoverConn]
+//   - [IPLXPCRelay.SetXpcCrashMoverConn]
 type IPLXPCRelay interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	StartRelay()
-	HandleCrashMoverConnection(connection objectivec.IObject)
-	MovePowerlogs()
-	HandlePeerForEvent(peer objectivec.IObject, event objectivec.IObject)
-	IsDebugEnabled() bool
-	StopRelay()
-	ResetRelayConnection()
-	XpcConnection() objectivec.Object
-	SetXpcConnection(value objectivec.Object)
-	RelayConnection() objectivec.Object
-	SetRelayConnection(value objectivec.Object)
-	XpcCrashMoverConn() objectivec.Object
-	SetXpcCrashMoverConn(value objectivec.Object)
 	CrashMoverQueue() objectivec.Object
 	SetCrashMoverQueue(value objectivec.Object)
+	HandleCrashMoverConnection(connection objectivec.IObject)
+	HandlePeerForEvent(peer objectivec.IObject, event objectivec.IObject)
+	IsDebugEnabled() bool
+	MovePowerlogs()
 	RelayActive() bool
 	SetRelayActive(value bool)
+	RelayConnection() objectivec.Object
+	SetRelayConnection(value objectivec.Object)
+	ResetRelayConnection()
+	StartRelay()
+	StopRelay()
+	XpcConnection() objectivec.Object
+	SetXpcConnection(value objectivec.Object)
+	XpcCrashMoverConn() objectivec.Object
+	SetXpcCrashMoverConn(value objectivec.Object)
 }
 
 // Init initializes the instance.
@@ -137,14 +137,8 @@ func NewPLXPCRelay() PLXPCRelay {
 	return rv
 }
 
-func (p PLXPCRelay) StartRelay() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startRelay"))
-}
 func (p PLXPCRelay) HandleCrashMoverConnection(connection objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleCrashMoverConnection:"), connection)
-}
-func (p PLXPCRelay) MovePowerlogs() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("movePowerlogs"))
 }
 func (p PLXPCRelay) HandlePeerForEvent(peer objectivec.IObject, event objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handlePeer:forEvent:"), peer, event)
@@ -153,11 +147,17 @@ func (p PLXPCRelay) IsDebugEnabled() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isDebugEnabled"))
 	return rv
 }
-func (p PLXPCRelay) StopRelay() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopRelay"))
+func (p PLXPCRelay) MovePowerlogs() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("movePowerlogs"))
 }
 func (p PLXPCRelay) ResetRelayConnection() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("resetRelayConnection"))
+}
+func (p PLXPCRelay) StartRelay() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startRelay"))
+}
+func (p PLXPCRelay) StopRelay() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopRelay"))
 }
 
 func (_PLXPCRelayClass PLXPCRelayClass) SharedInstance() PLXPCRelay {
@@ -165,27 +165,6 @@ func (_PLXPCRelayClass PLXPCRelayClass) SharedInstance() PLXPCRelay {
 	return PLXPCRelayFromID(rv)
 }
 
-func (p PLXPCRelay) XpcConnection() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("xpcConnection"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLXPCRelay) SetXpcConnection(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setXpcConnection:"), value)
-}
-func (p PLXPCRelay) RelayConnection() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("relayConnection"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLXPCRelay) SetRelayConnection(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRelayConnection:"), value)
-}
-func (p PLXPCRelay) XpcCrashMoverConn() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("xpcCrashMoverConn"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLXPCRelay) SetXpcCrashMoverConn(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setXpcCrashMoverConn:"), value)
-}
 func (p PLXPCRelay) CrashMoverQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("crashMoverQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
@@ -199,4 +178,25 @@ func (p PLXPCRelay) RelayActive() bool {
 }
 func (p PLXPCRelay) SetRelayActive(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRelayActive:"), value)
+}
+func (p PLXPCRelay) RelayConnection() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("relayConnection"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLXPCRelay) SetRelayConnection(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRelayConnection:"), value)
+}
+func (p PLXPCRelay) XpcConnection() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("xpcConnection"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLXPCRelay) SetXpcConnection(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setXpcConnection:"), value)
+}
+func (p PLXPCRelay) XpcCrashMoverConn() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("xpcCrashMoverConn"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLXPCRelay) SetXpcCrashMoverConn(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setXpcCrashMoverConn:"), value)
 }

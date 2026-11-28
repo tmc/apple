@@ -10,6 +10,9 @@ import (
 // SignpostPredicateProducer protocol.
 type SignpostPredicateProducer interface {
 	objectivec.IObject
+
+	// PredicateEquivalent protocol.
+	PredicateEquivalent() objectivec.IObject
 }
 
 // SignpostPredicateProducerObject wraps an existing Objective-C object that conforms to the SignpostPredicateProducer protocol.
@@ -27,4 +30,9 @@ func SignpostPredicateProducerObjectFromID(id objc.ID) SignpostPredicateProducer
 	return SignpostPredicateProducerObject{
 		Object: objectivec.ObjectFromID(id),
 	}
+}
+
+func (o SignpostPredicateProducerObject) PredicateEquivalent() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("predicateEquivalent"))
+	return objectivec.Object{ID: rv}
 }

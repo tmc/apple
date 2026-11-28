@@ -46,13 +46,13 @@ func (gc GTRejectedConnectionReportClass) Alloc() GTRejectedConnectionReport {
 // # Methods
 //
 //   - [GTRejectedConnectionReport.EncodeWithCoder]
-//   - [GTRejectedConnectionReport.InitWithCoder]
-//   - [GTRejectedConnectionReport.Timestamp]
-//   - [GTRejectedConnectionReport.SetTimestamp]
-//   - [GTRejectedConnectionReport.Pid]
-//   - [GTRejectedConnectionReport.SetPid]
 //   - [GTRejectedConnectionReport.Name]
 //   - [GTRejectedConnectionReport.SetName]
+//   - [GTRejectedConnectionReport.Pid]
+//   - [GTRejectedConnectionReport.SetPid]
+//   - [GTRejectedConnectionReport.Timestamp]
+//   - [GTRejectedConnectionReport.SetTimestamp]
+//   - [GTRejectedConnectionReport.InitWithCoder]
 type GTRejectedConnectionReport struct {
 	objectivec.Object
 }
@@ -70,26 +70,26 @@ var _ IGTRejectedConnectionReport = GTRejectedConnectionReport{}
 // # Methods
 //
 //   - [IGTRejectedConnectionReport.EncodeWithCoder]
-//   - [IGTRejectedConnectionReport.InitWithCoder]
-//   - [IGTRejectedConnectionReport.Timestamp]
-//   - [IGTRejectedConnectionReport.SetTimestamp]
-//   - [IGTRejectedConnectionReport.Pid]
-//   - [IGTRejectedConnectionReport.SetPid]
 //   - [IGTRejectedConnectionReport.Name]
 //   - [IGTRejectedConnectionReport.SetName]
+//   - [IGTRejectedConnectionReport.Pid]
+//   - [IGTRejectedConnectionReport.SetPid]
+//   - [IGTRejectedConnectionReport.Timestamp]
+//   - [IGTRejectedConnectionReport.SetTimestamp]
+//   - [IGTRejectedConnectionReport.InitWithCoder]
 type IGTRejectedConnectionReport interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTRejectedConnectionReport
-	Timestamp() foundation.NSDate
-	SetTimestamp(value foundation.NSDate)
-	Pid() uint64
-	SetPid(value uint64)
 	Name() string
 	SetName(value string)
+	Pid() uint64
+	SetPid(value uint64)
+	Timestamp() foundation.NSDate
+	SetTimestamp(value foundation.NSDate)
+	InitWithCoder(coder foundation.INSCoder) GTRejectedConnectionReport
 }
 
 // Init initializes the instance.
@@ -130,12 +130,12 @@ func (_GTRejectedConnectionReportClass GTRejectedConnectionReportClass) Supports
 	return rv
 }
 
-func (g GTRejectedConnectionReport) Timestamp() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timestamp"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (g GTRejectedConnectionReport) Name() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (g GTRejectedConnectionReport) SetTimestamp(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTimestamp:"), value)
+func (g GTRejectedConnectionReport) SetName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setName:"), objc.String(value))
 }
 func (g GTRejectedConnectionReport) Pid() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pid"))
@@ -144,10 +144,10 @@ func (g GTRejectedConnectionReport) Pid() uint64 {
 func (g GTRejectedConnectionReport) SetPid(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPid:"), value)
 }
-func (g GTRejectedConnectionReport) Name() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
+func (g GTRejectedConnectionReport) Timestamp() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timestamp"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (g GTRejectedConnectionReport) SetName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setName:"), objc.String(value))
+func (g GTRejectedConnectionReport) SetTimestamp(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTimestamp:"), value)
 }

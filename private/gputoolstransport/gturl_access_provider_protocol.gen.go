@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -15,19 +13,19 @@ type GTURLAccessProvider interface {
 	objectivec.IObject
 
 	// CopyIdentifierToDeviceCompletionHandler protocol.
-	CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer)
+	CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLErrorHandler)
 
 	// CopyIdentifierToDeviceDirectoryCompletionHandler protocol.
-	CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler unsafe.Pointer)
+	CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler URLErrorHandler)
 
 	// MakeURL protocol.
 	MakeURL(url foundation.NSURL) objectivec.IObject
 
 	// SecurityScopedURLFromSandboxIDCompletionHandler protocol.
-	SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler unsafe.Pointer)
+	SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler URLHandler)
 
 	// TransferIdentifierToDeviceCompletionHandler protocol.
-	TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer)
+	TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLHandler)
 
 	// UrlForPath protocol.
 	UrlForPath(path objectivec.IObject) objectivec.IObject
@@ -50,21 +48,25 @@ func GTURLAccessProviderObjectFromID(id objc.ID) GTURLAccessProviderObject {
 	}
 }
 
-func (o GTURLAccessProviderObject) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, handler)
+func (o GTURLAccessProviderObject) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLErrorHandler) {
+	_block2, _ := NewURLErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
-func (o GTURLAccessProviderObject) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, handler)
+func (o GTURLAccessProviderObject) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler URLErrorHandler) {
+	_block3, _ := NewURLErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
 }
 func (o GTURLAccessProviderObject) MakeURL(url foundation.NSURL) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("makeURL:"), url)
 	return objectivec.Object{ID: rv}
 }
-func (o GTURLAccessProviderObject) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, handler)
+func (o GTURLAccessProviderObject) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler URLHandler) {
+	_block1, _ := NewURLBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
 }
-func (o GTURLAccessProviderObject) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, handler)
+func (o GTURLAccessProviderObject) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLHandler) {
+	_block2, _ := NewURLBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (o GTURLAccessProviderObject) UrlForPath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("urlForPath:"), path)

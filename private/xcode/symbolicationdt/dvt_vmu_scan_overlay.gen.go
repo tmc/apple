@@ -3,8 +3,8 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,8 +47,8 @@ func (dc DvtVMUScanOverlayClass) Alloc() DvtVMUScanOverlay {
 // # Methods
 //
 //   - [DvtVMUScanOverlay.AddMetadataRefinementRule]
-//   - [DvtVMUScanOverlay.InitWithScanner]
 //   - [DvtVMUScanOverlay.RefinementRules]
+//   - [DvtVMUScanOverlay.InitWithScanner]
 type DvtVMUScanOverlay struct {
 	objectivec.Object
 }
@@ -69,16 +69,16 @@ var _ IDvtVMUScanOverlay = DvtVMUScanOverlay{}
 // # Methods
 //
 //   - [IDvtVMUScanOverlay.AddMetadataRefinementRule]
-//   - [IDvtVMUScanOverlay.InitWithScanner]
 //   - [IDvtVMUScanOverlay.RefinementRules]
+//   - [IDvtVMUScanOverlay.InitWithScanner]
 type IDvtVMUScanOverlay interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AddMetadataRefinementRule(rule unsafe.Pointer)
-	InitWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay
+	AddMetadataRefinementRule(rule VoidHandler)
 	RefinementRules() foundation.INSArray
+	InitWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay
 }
 
 // Init initializes the instance.
@@ -100,14 +100,15 @@ func NewDvtVMUScanOverlay() DvtVMUScanOverlay {
 	return rv
 }
 
-func NewDVT_VMUScanOverlayWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
+func NewDvtVMUScanOverlayWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
 	instance := getDvtVMUScanOverlayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScanner:"), scanner)
 	return DvtVMUScanOverlayFromID(rv)
 }
 
-func (d DvtVMUScanOverlay) AddMetadataRefinementRule(rule unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addMetadataRefinementRule:"), rule)
+func (d DvtVMUScanOverlay) AddMetadataRefinementRule(rule VoidHandler) {
+	_block0, _ := NewVoidBlock(rule)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
 }
 func (d DvtVMUScanOverlay) InitWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
 	rv := objc.SendIfResponds[DvtVMUScanOverlay](d.ID, objc.Sel("initWithScanner:"), scanner)
@@ -126,4 +127,19 @@ func (_DvtVMUScanOverlayClass DvtVMUScanOverlayClass) DefaultOverlayWithScanner(
 func (d DvtVMUScanOverlay) RefinementRules() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("refinementRules"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// AddMetadataRefinementRuleSync is a synchronous wrapper around [DvtVMUScanOverlay.AddMetadataRefinementRule].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUScanOverlay) AddMetadataRefinementRuleSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.AddMetadataRefinementRule(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

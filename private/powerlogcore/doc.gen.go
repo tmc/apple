@@ -5,15 +5,15 @@
 // # Key Types
 //
 //   - [PLUtilities]
-//   - [PLSQLiteConnection]
 //   - [PLCoreStorage]
-//   - [PLEntryDefinition]
+//   - [PLSQLiteConnection]
 //   - [PLSubmissionConfig]
-//   - [PLPlatform]
+//   - [PLEntryDefinition]
 //   - [PLSubmissions]
+//   - [PLPlatform]
 //   - [PLEntry]
-//   - [PLOperator]
 //   - [PLArchiveManager]
+//   - [PLOperator]
 package powerlogcore
 
 import (

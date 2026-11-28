@@ -1,10 +1,6 @@
 package coremlcompiler
 
-import (
-	"unsafe"
-
-	"github.com/tmc/apple/coreml"
-)
+import "unsafe"
 
 // PredictInput is a named tensor input for CoreML prediction.
 type PredictInput struct {
@@ -12,12 +8,12 @@ type PredictInput struct {
 	Data    unsafe.Pointer
 	Shape   []int
 	Strides []int
-	DType   coreml.MLMultiArrayDataType
+	DType   MultiArrayDataType
 }
 
 // PredictOutput holds the result of a CoreML prediction.
 type PredictOutput struct {
 	Bytes []byte // copied from CoreML output buffer
 	Shape []int
-	DType coreml.MLMultiArrayDataType
+	DType MultiArrayDataType
 }

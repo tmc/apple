@@ -46,15 +46,15 @@ func (gc GTMTLResourceUsageItemClass) Alloc() GTMTLResourceUsageItem {
 // # Methods
 //
 //   - [GTMTLResourceUsageItem.EncodeWithCoder]
-//   - [GTMTLResourceUsageItem.InitWithCoder]
 //   - [GTMTLResourceUsageItem.Kind]
 //   - [GTMTLResourceUsageItem.SetKind]
-//   - [GTMTLResourceUsageItem.Usage]
-//   - [GTMTLResourceUsageItem.SetUsage]
-//   - [GTMTLResourceUsageItem.Stage]
-//   - [GTMTLResourceUsageItem.SetStage]
 //   - [GTMTLResourceUsageItem.ResourceID]
 //   - [GTMTLResourceUsageItem.SetResourceID]
+//   - [GTMTLResourceUsageItem.Stage]
+//   - [GTMTLResourceUsageItem.SetStage]
+//   - [GTMTLResourceUsageItem.Usage]
+//   - [GTMTLResourceUsageItem.SetUsage]
+//   - [GTMTLResourceUsageItem.InitWithCoder]
 type GTMTLResourceUsageItem struct {
 	objectivec.Object
 }
@@ -72,30 +72,30 @@ var _ IGTMTLResourceUsageItem = GTMTLResourceUsageItem{}
 // # Methods
 //
 //   - [IGTMTLResourceUsageItem.EncodeWithCoder]
-//   - [IGTMTLResourceUsageItem.InitWithCoder]
 //   - [IGTMTLResourceUsageItem.Kind]
 //   - [IGTMTLResourceUsageItem.SetKind]
-//   - [IGTMTLResourceUsageItem.Usage]
-//   - [IGTMTLResourceUsageItem.SetUsage]
-//   - [IGTMTLResourceUsageItem.Stage]
-//   - [IGTMTLResourceUsageItem.SetStage]
 //   - [IGTMTLResourceUsageItem.ResourceID]
 //   - [IGTMTLResourceUsageItem.SetResourceID]
+//   - [IGTMTLResourceUsageItem.Stage]
+//   - [IGTMTLResourceUsageItem.SetStage]
+//   - [IGTMTLResourceUsageItem.Usage]
+//   - [IGTMTLResourceUsageItem.SetUsage]
+//   - [IGTMTLResourceUsageItem.InitWithCoder]
 type IGTMTLResourceUsageItem interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTMTLResourceUsageItem
 	Kind() uint64
 	SetKind(value uint64)
-	Usage() byte
-	SetUsage(value byte)
-	Stage() byte
-	SetStage(value byte)
 	ResourceID() uint64
 	SetResourceID(value uint64)
+	Stage() byte
+	SetStage(value byte)
+	Usage() byte
+	SetUsage(value byte)
+	InitWithCoder(coder foundation.INSCoder) GTMTLResourceUsageItem
 }
 
 // Init initializes the instance.
@@ -143,12 +143,12 @@ func (g GTMTLResourceUsageItem) Kind() uint64 {
 func (g GTMTLResourceUsageItem) SetKind(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setKind:"), value)
 }
-func (g GTMTLResourceUsageItem) Usage() byte {
-	rv := objc.SendIfResponds[byte](g.ID, objc.Sel("usage"))
+func (g GTMTLResourceUsageItem) ResourceID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("resourceID"))
 	return rv
 }
-func (g GTMTLResourceUsageItem) SetUsage(value byte) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUsage:"), value)
+func (g GTMTLResourceUsageItem) SetResourceID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceID:"), value)
 }
 func (g GTMTLResourceUsageItem) Stage() byte {
 	rv := objc.SendIfResponds[byte](g.ID, objc.Sel("stage"))
@@ -157,10 +157,10 @@ func (g GTMTLResourceUsageItem) Stage() byte {
 func (g GTMTLResourceUsageItem) SetStage(value byte) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStage:"), value)
 }
-func (g GTMTLResourceUsageItem) ResourceID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("resourceID"))
+func (g GTMTLResourceUsageItem) Usage() byte {
+	rv := objc.SendIfResponds[byte](g.ID, objc.Sel("usage"))
 	return rv
 }
-func (g GTMTLResourceUsageItem) SetResourceID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceID:"), value)
+func (g GTMTLResourceUsageItem) SetUsage(value byte) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUsage:"), value)
 }

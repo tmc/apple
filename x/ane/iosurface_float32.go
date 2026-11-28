@@ -8,7 +8,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/metal"
@@ -418,7 +417,7 @@ func (s *IOSurfaceFloat32) Close() error {
 		s.writeLocked = false
 	}
 	if s.owned {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(s.surface))
+		cfRelease(uintptr(s.surface))
 	}
 	s.surface = 0
 	return nil

@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,12 +47,11 @@ func (pc PLXPCListenerOperatorCompositionClass) Alloc() PLXPCListenerOperatorCom
 // # Methods
 //
 //   - [PLXPCListenerOperatorComposition.MessageRecievedForClientIDWithProcessNameWithKeyWithPayload]
-//   - [PLXPCListenerOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
 //   - [PLXPCListenerOperatorComposition.Operator]
 //   - [PLXPCListenerOperatorComposition.SetOperator]
 //   - [PLXPCListenerOperatorComposition.Registration]
-//   - [PLXPCListenerOperatorComposition.OperatorBlock]
 //   - [PLXPCListenerOperatorComposition.SetOperatorBlock]
+//   - [PLXPCListenerOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
 type PLXPCListenerOperatorComposition struct {
 	objectivec.Object
 }
@@ -70,24 +69,22 @@ var _ IPLXPCListenerOperatorComposition = PLXPCListenerOperatorComposition{}
 // # Methods
 //
 //   - [IPLXPCListenerOperatorComposition.MessageRecievedForClientIDWithProcessNameWithKeyWithPayload]
-//   - [IPLXPCListenerOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
 //   - [IPLXPCListenerOperatorComposition.Operator]
 //   - [IPLXPCListenerOperatorComposition.SetOperator]
 //   - [IPLXPCListenerOperatorComposition.Registration]
-//   - [IPLXPCListenerOperatorComposition.OperatorBlock]
 //   - [IPLXPCListenerOperatorComposition.SetOperatorBlock]
+//   - [IPLXPCListenerOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
 type IPLXPCListenerOperatorComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	MessageRecievedForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject)
-	InitWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCListenerOperatorComposition
 	Operator() IPLOperator
 	SetOperator(value IPLOperator)
 	Registration() foundation.INSDictionary
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	SetOperatorBlock(block VoidHandler)
+	InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCListenerOperatorComposition
 }
 
 // Init initializes the instance.
@@ -109,17 +106,19 @@ func NewPLXPCListenerOperatorComposition() PLXPCListenerOperatorComposition {
 	return rv
 }
 
-func NewPLXPCListenerOperatorCompositionWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCListenerOperatorComposition {
-	instance := getPLXPCListenerOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), _operator, registration, block)
-	return PLXPCListenerOperatorCompositionFromID(rv)
-}
-
 func (p PLXPCListenerOperatorComposition) MessageRecievedForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("messageRecievedForClientID:withProcessName:withKey:withPayload:"), id, name, key, payload)
 }
-func (p PLXPCListenerOperatorComposition) InitWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCListenerOperatorComposition {
-	rv := objc.SendIfResponds[PLXPCListenerOperatorComposition](p.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), _operator, registration, block)
+
+var _plxpclisteneroperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLXPCListenerOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+}
+func (p PLXPCListenerOperatorComposition) InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCListenerOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLXPCListenerOperatorComposition](p.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), operator, registration, _block2)
 	return rv
 }
 
@@ -134,10 +133,33 @@ func (p PLXPCListenerOperatorComposition) Registration() foundation.INSDictionar
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registration"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (p PLXPCListenerOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
-	return rv
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLXPCListenerOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLXPCListenerOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLXPCListenerOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithOperatorWithRegistrationWithBlockSync is a synchronous wrapper around [PLXPCListenerOperatorComposition.InitWithOperatorWithRegistrationWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLXPCListenerOperatorComposition) InitWithOperatorWithRegistrationWithBlockSync(ctx context.Context, operator objectivec.IObject, registration objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorWithRegistrationWithBlock(operator, registration, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

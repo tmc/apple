@@ -47,13 +47,13 @@ func (cc CLPCReportingClientClass) Alloc() CLPCReportingClient {
 
 // # Methods
 //
-//   - [CLPCReportingClient.ReadDeltaStats]
 //   - [CLPCReportingClient.EnableStatsError]
-//   - [CLPCReportingClient.SetNumberOfThreadGroupsError]
-//   - [CLPCReportingClient.SetPreviousTimestampError]
 //   - [CLPCReportingClient.EnabledStats]
+//   - [CLPCReportingClient.ReadDeltaStats]
 //   - [CLPCReportingClient.ReadStats]
 //   - [CLPCReportingClient.SchemaIDForStatIDError]
+//   - [CLPCReportingClient.SetNumberOfThreadGroupsError]
+//   - [CLPCReportingClient.SetPreviousTimestampError]
 //   - [CLPCReportingClient.SetTGSortingMetricError]
 //   - [CLPCReportingClient.SupportedStats]
 type CLPCReportingClient struct {
@@ -72,13 +72,13 @@ var _ ICLPCReportingClient = CLPCReportingClient{}
 //
 // # Methods
 //
-//   - [ICLPCReportingClient.ReadDeltaStats]
 //   - [ICLPCReportingClient.EnableStatsError]
-//   - [ICLPCReportingClient.SetNumberOfThreadGroupsError]
-//   - [ICLPCReportingClient.SetPreviousTimestampError]
 //   - [ICLPCReportingClient.EnabledStats]
+//   - [ICLPCReportingClient.ReadDeltaStats]
 //   - [ICLPCReportingClient.ReadStats]
 //   - [ICLPCReportingClient.SchemaIDForStatIDError]
+//   - [ICLPCReportingClient.SetNumberOfThreadGroupsError]
+//   - [ICLPCReportingClient.SetPreviousTimestampError]
 //   - [ICLPCReportingClient.SetTGSortingMetricError]
 //   - [ICLPCReportingClient.SupportedStats]
 type ICLPCReportingClient interface {
@@ -86,13 +86,13 @@ type ICLPCReportingClient interface {
 
 	// Topic: Methods
 
-	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
 	EnableStatsError(stats objectivec.IObject) (bool, error)
-	SetNumberOfThreadGroupsError(groups objectivec.IObject) error
-	SetPreviousTimestampError(timestamp objectivec.IObject) error
 	EnabledStats() objectivec.IObject
+	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
 	ReadStats(stats []objectivec.IObject) objectivec.IObject
 	SchemaIDForStatIDError(id uint64) (uint64, error)
+	SetNumberOfThreadGroupsError(groups objectivec.IObject) error
+	SetPreviousTimestampError(timestamp objectivec.IObject) error
 	SetTGSortingMetricError(metric uint64) (bool, error)
 	SupportedStats() objectivec.IObject
 }
@@ -116,19 +116,15 @@ func NewCLPCReportingClient() CLPCReportingClient {
 	return rv
 }
 
-func NewPCReportingClientWithValue(init_ []objectivec.IObject) CLPCReportingClient {
+func NewCLPCReportingClientWithValue(init_ []objectivec.IObject) CLPCReportingClient {
 	instance := getCLPCReportingClientClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
 	return CLPCReportingClientFromID(rv)
 }
 
-func (c CLPCReportingClient) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
-	return objectivec.Object{ID: rv}
-}
 func (c CLPCReportingClient) EnableStatsError(stats objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("enableStats:error:"), stats, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("enableStats:error:"), stats, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -139,9 +135,31 @@ func (c CLPCReportingClient) EnableStatsError(stats objectivec.IObject) (bool, e
 	return rv, nil
 
 }
+func (c CLPCReportingClient) EnabledStats() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enabledStats"))
+	return objectivec.Object{ID: rv}
+}
+func (c CLPCReportingClient) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
+	return objectivec.Object{ID: rv}
+}
+func (c CLPCReportingClient) ReadStats(stats []objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readStats:"), objectivec.IObjectSliceToNSArray(stats))
+	return objectivec.Object{ID: rv}
+}
+func (c CLPCReportingClient) SchemaIDForStatIDError(id uint64) (uint64, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("schemaIDForStatID:error:"), id, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
 func (c CLPCReportingClient) SetNumberOfThreadGroupsError(groups objectivec.IObject) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](c.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -151,7 +169,7 @@ func (c CLPCReportingClient) SetNumberOfThreadGroupsError(groups objectivec.IObj
 }
 func (c CLPCReportingClient) SetPreviousTimestampError(timestamp objectivec.IObject) error {
 	var errorPtr objc.ID
-	objc.Send[struct{}](c.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp, unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -159,27 +177,9 @@ func (c CLPCReportingClient) SetPreviousTimestampError(timestamp objectivec.IObj
 	return nil
 
 }
-func (c CLPCReportingClient) EnabledStats() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enabledStats"))
-	return objectivec.Object{ID: rv}
-}
-func (c CLPCReportingClient) ReadStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readStats:"), objectivec.IObjectSliceToNSArray(stats))
-	return objectivec.Object{ID: rv}
-}
-func (c CLPCReportingClient) SchemaIDForStatIDError(id uint64) (uint64, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[uint64](c.ID, objc.Sel("schemaIDForStatID:error:"), id, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return 0, foundation.NSErrorFrom(errorPtr)
-	}
-	return rv, nil
-
-}
 func (c CLPCReportingClient) SetTGSortingMetricError(metric uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setTGSortingMetric:error:"), metric, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setTGSortingMetric:error:"), metric, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

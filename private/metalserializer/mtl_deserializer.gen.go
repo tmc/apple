@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,27 +47,41 @@ func (mc MTLDeserializerClass) Alloc() MTLDeserializer {
 
 // # Methods
 //
-//   - [MTLDeserializer.Dealloc]
-//   - [MTLDeserializer.NewDepthStencilStateWithDescriptor]
-//   - [MTLDeserializer.NewHeapWithDescriptor]
-//   - [MTLDeserializer.NewSamplerStateWithDescriptor]
-//   - [MTLDeserializer.NewTextureWithDescriptor]
-//   - [MTLDeserializer.FunctionWithFunctionRef]
-//   - [MTLDeserializer.DeleteSamplerStateForReference]
-//   - [MTLDeserializer.DeleteResource]
+//   - [MTLDeserializer.ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator]
+//   - [MTLDeserializer.ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator]
+//   - [MTLDeserializer.ArgumentEncoderSetValuesSerializedDataSizeAllocator]
+//   - [MTLDeserializer.BufferGPUAddressSerializedDataSizeAllocator]
+//   - [MTLDeserializer.ComputeInfoSerializedDataSizeAllocator]
 //   - [MTLDeserializer.DecodeSegmentWithHeaderWithIteratorWithDecoderInto]
+//   - [MTLDeserializer.DecodeSegmentsLengthsCountInto]
+//   - [MTLDeserializer.DeleteArgumentBufferLayoutForReference]
+//   - [MTLDeserializer.DeleteArgumentEncoderForReference]
 //   - [MTLDeserializer.DeleteBufferForReference]
+//   - [MTLDeserializer.DeleteCommandQueueForReference]
 //   - [MTLDeserializer.DeleteComputePipelineStateForReference]
 //   - [MTLDeserializer.DeleteDepthStencilStateForReference]
+//   - [MTLDeserializer.DeleteEventForReference]
 //   - [MTLDeserializer.DeleteFenceForReference]
 //   - [MTLDeserializer.DeleteFunctionForReference]
 //   - [MTLDeserializer.DeleteHeapForReference]
 //   - [MTLDeserializer.DeleteObjectWithSerializedDataSerializedDataSize]
 //   - [MTLDeserializer.DeleteRenderPipelineStateForReference]
+//   - [MTLDeserializer.DeleteResource]
+//   - [MTLDeserializer.DeleteSamplerStateForReference]
 //   - [MTLDeserializer.DeleteTextureForReference]
+//   - [MTLDeserializer.Device]
+//   - [MTLDeserializer.DidModifyRangeSerializedDataSize]
+//   - [MTLDeserializer.DoResourcesAliasSerializedDataSizeAllocator]
+//   - [MTLDeserializer.FunctionWithFunctionRef]
+//   - [MTLDeserializer.GenerateResourceRefs]
+//   - [MTLDeserializer.GetArgumentBufferLayoutForReference]
+//   - [MTLDeserializer.GetArgumentEncoderForReference]
 //   - [MTLDeserializer.GetBufferForReference]
+//   - [MTLDeserializer.GetBytesDataSizeCommand]
+//   - [MTLDeserializer.GetCommandQueueForReference]
 //   - [MTLDeserializer.GetComputePipelineStateForReference]
 //   - [MTLDeserializer.GetDepthStencilStateForReference]
+//   - [MTLDeserializer.GetEventForReference]
 //   - [MTLDeserializer.GetFenceForReference]
 //   - [MTLDeserializer.GetFunctionForReference]
 //   - [MTLDeserializer.GetHeapForReference]
@@ -74,41 +89,8 @@ func (mc MTLDeserializerClass) Alloc() MTLDeserializer {
 //   - [MTLDeserializer.GetResourceForReference]
 //   - [MTLDeserializer.GetSamplerStateForReference]
 //   - [MTLDeserializer.GetTextureForReference]
-//   - [MTLDeserializer.NewHeapWithDescriptorAllocator]
-//   - [MTLDeserializer.NewSharedEventWithOptionsAllocator]
-//   - [MTLDeserializer.RegisterBuffer]
-//   - [MTLDeserializer.GetBytesDataSizeCommand]
-//   - [MTLDeserializer.GetEventForReference]
-//   - [MTLDeserializer.NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator]
-//   - [MTLDeserializer.NewObjectCommandWithSerializedDataSerializedDataSize]
-//   - [MTLDeserializer.NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator]
-//   - [MTLDeserializer.NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator]
-//   - [MTLDeserializer.NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator]
-//   - [MTLDeserializer.NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator]
-//   - [MTLDeserializer.NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator]
-//   - [MTLDeserializer.OperationWithSerializedDataSerializedDataSize]
-//   - [MTLDeserializer.OperationWithSerializedDataSerializedDataSizeAllocator]
-//   - [MTLDeserializer.RegisterBufferForReferenceBuffer]
-//   - [MTLDeserializer.RegisterCommandQueue]
-//   - [MTLDeserializer.RegisterCommandQueueForReferenceCommandQueue]
-//   - [MTLDeserializer.SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef]
-//   - [MTLDeserializer.GetArgumentEncoderForReference]
-//   - [MTLDeserializer.HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator]
-//   - [MTLDeserializer.DeleteCommandQueueForReference]
-//   - [MTLDeserializer.ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator]
-//   - [MTLDeserializer.ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator]
-//   - [MTLDeserializer.ArgumentEncoderSetValuesSerializedDataSizeAllocator]
-//   - [MTLDeserializer.BufferGPUAddressSerializedDataSizeAllocator]
-//   - [MTLDeserializer.ComputeInfoSerializedDataSizeAllocator]
-//   - [MTLDeserializer.DecodeSegmentsLengthsCountInto]
-//   - [MTLDeserializer.DeleteArgumentBufferLayoutForReference]
-//   - [MTLDeserializer.DeleteArgumentEncoderForReference]
-//   - [MTLDeserializer.DeleteEventForReference]
-//   - [MTLDeserializer.DidModifyRangeSerializedDataSize]
-//   - [MTLDeserializer.DoResourcesAliasSerializedDataSizeAllocator]
-//   - [MTLDeserializer.GetArgumentBufferLayoutForReference]
-//   - [MTLDeserializer.GetCommandQueueForReference]
 //   - [MTLDeserializer.HeapBufferSizeAndAlignSerializedDataSizeAllocator]
+//   - [MTLDeserializer.HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator]
 //   - [MTLDeserializer.HeapTextureSizeAndAlignSerializedDataSizeAllocator]
 //   - [MTLDeserializer.MakeAliasiableResourceSerializedDataSizeAllocator]
 //   - [MTLDeserializer.MinimumLinearTextureAlignmentSerializedDataSizeAllocator]
@@ -117,20 +99,39 @@ func (mc MTLDeserializerClass) Alloc() MTLDeserializer {
 //   - [MTLDeserializer.NewArgumentEncoderWithBufferLayoutSerializedDataSizeAllocator]
 //   - [MTLDeserializer.NewBufferWithHeapAllocator]
 //   - [MTLDeserializer.NewComputePipelineStateWithDescriptorSerializedDataSizeAllocator]
+//   - [MTLDeserializer.NewDepthStencilStateWithDescriptor]
 //   - [MTLDeserializer.NewDepthStencilStateWithDescriptorAllocator]
 //   - [MTLDeserializer.NewFenceAllocator]
+//   - [MTLDeserializer.NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator]
+//   - [MTLDeserializer.NewHeapWithDescriptor]
+//   - [MTLDeserializer.NewHeapWithDescriptorAllocator]
+//   - [MTLDeserializer.NewObjectCommandWithSerializedDataSerializedDataSize]
 //   - [MTLDeserializer.NewRenderPipelineStateWithDescriptorSerializedDataSizeAllocator]
+//   - [MTLDeserializer.NewSamplerStateWithDescriptor]
 //   - [MTLDeserializer.NewSamplerStateWithDescriptorAllocator]
 //   - [MTLDeserializer.NewSharedEventAllocator]
+//   - [MTLDeserializer.NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator]
+//   - [MTLDeserializer.NewSharedEventWithOptionsAllocator]
+//   - [MTLDeserializer.NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator]
+//   - [MTLDeserializer.NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator]
 //   - [MTLDeserializer.NewTextureViewWithBufferAllocator]
 //   - [MTLDeserializer.NewTextureViewWithPixelFormatAllocator]
 //   - [MTLDeserializer.NewTextureViewWithSwizzleAllocator]
 //   - [MTLDeserializer.NewTextureViewWithTextureTypeAllocator]
+//   - [MTLDeserializer.NewTextureWithDescriptor]
 //   - [MTLDeserializer.NewTextureWithDescriptorAllocator]
 //   - [MTLDeserializer.NewTextureWithHeapAllocator]
+//   - [MTLDeserializer.NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator]
 //   - [MTLDeserializer.NewTiledTextureViewWithBufferAllocator]
+//   - [MTLDeserializer.NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator]
+//   - [MTLDeserializer.OperationWithSerializedDataSerializedDataSize]
+//   - [MTLDeserializer.OperationWithSerializedDataSerializedDataSizeAllocator]
 //   - [MTLDeserializer.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout]
 //   - [MTLDeserializer.RegisterArgumentEncoderForReferenceArgumentEncoder]
+//   - [MTLDeserializer.RegisterBuffer]
+//   - [MTLDeserializer.RegisterBufferForReferenceBuffer]
+//   - [MTLDeserializer.RegisterCommandQueue]
+//   - [MTLDeserializer.RegisterCommandQueueForReferenceCommandQueue]
 //   - [MTLDeserializer.RegisterComputePipelineStateForReferenceComputePipeline]
 //   - [MTLDeserializer.RegisterDepthStencilStateForReferenceDepthStencil]
 //   - [MTLDeserializer.RegisterEventForReferenceEvent]
@@ -145,16 +146,15 @@ func (mc MTLDeserializerClass) Alloc() MTLDeserializer {
 //   - [MTLDeserializer.SharedEventSignaledValueSerializedDataSizeAllocator]
 //   - [MTLDeserializer.SharedEventWaitSignaledValueSerializedDataSizeAllocator]
 //   - [MTLDeserializer.SizeInfoForHeapSerializedDataSizeAllocator]
+//   - [MTLDeserializer.SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef]
 //   - [MTLDeserializer.UniqueIdentifierSerializedDataSizeAllocator]
 //   - [MTLDeserializer.InitWithDevice]
 //   - [MTLDeserializer.InitWithDeviceGenerateResourceRefs]
 //   - [MTLDeserializer.InitWithDeviceGenerateResourceRefsObjectDelegateCreateQueues]
-//   - [MTLDeserializer.Device]
-//   - [MTLDeserializer.GenerateResourceRefs]
+//   - [MTLDeserializer.DebugDescription]
+//   - [MTLDeserializer.Description]
 //   - [MTLDeserializer.Hash]
 //   - [MTLDeserializer.Superclass]
-//   - [MTLDeserializer.Description]
-//   - [MTLDeserializer.DebugDescription]
 type MTLDeserializer struct {
 	objectivec.Object
 }
@@ -171,27 +171,41 @@ var _ IMTLDeserializer = MTLDeserializer{}
 //
 // # Methods
 //
-//   - [IMTLDeserializer.Dealloc]
-//   - [IMTLDeserializer.NewDepthStencilStateWithDescriptor]
-//   - [IMTLDeserializer.NewHeapWithDescriptor]
-//   - [IMTLDeserializer.NewSamplerStateWithDescriptor]
-//   - [IMTLDeserializer.NewTextureWithDescriptor]
-//   - [IMTLDeserializer.FunctionWithFunctionRef]
-//   - [IMTLDeserializer.DeleteSamplerStateForReference]
-//   - [IMTLDeserializer.DeleteResource]
+//   - [IMTLDeserializer.ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.ArgumentEncoderSetValuesSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.BufferGPUAddressSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.ComputeInfoSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.DecodeSegmentWithHeaderWithIteratorWithDecoderInto]
+//   - [IMTLDeserializer.DecodeSegmentsLengthsCountInto]
+//   - [IMTLDeserializer.DeleteArgumentBufferLayoutForReference]
+//   - [IMTLDeserializer.DeleteArgumentEncoderForReference]
 //   - [IMTLDeserializer.DeleteBufferForReference]
+//   - [IMTLDeserializer.DeleteCommandQueueForReference]
 //   - [IMTLDeserializer.DeleteComputePipelineStateForReference]
 //   - [IMTLDeserializer.DeleteDepthStencilStateForReference]
+//   - [IMTLDeserializer.DeleteEventForReference]
 //   - [IMTLDeserializer.DeleteFenceForReference]
 //   - [IMTLDeserializer.DeleteFunctionForReference]
 //   - [IMTLDeserializer.DeleteHeapForReference]
 //   - [IMTLDeserializer.DeleteObjectWithSerializedDataSerializedDataSize]
 //   - [IMTLDeserializer.DeleteRenderPipelineStateForReference]
+//   - [IMTLDeserializer.DeleteResource]
+//   - [IMTLDeserializer.DeleteSamplerStateForReference]
 //   - [IMTLDeserializer.DeleteTextureForReference]
+//   - [IMTLDeserializer.Device]
+//   - [IMTLDeserializer.DidModifyRangeSerializedDataSize]
+//   - [IMTLDeserializer.DoResourcesAliasSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.FunctionWithFunctionRef]
+//   - [IMTLDeserializer.GenerateResourceRefs]
+//   - [IMTLDeserializer.GetArgumentBufferLayoutForReference]
+//   - [IMTLDeserializer.GetArgumentEncoderForReference]
 //   - [IMTLDeserializer.GetBufferForReference]
+//   - [IMTLDeserializer.GetBytesDataSizeCommand]
+//   - [IMTLDeserializer.GetCommandQueueForReference]
 //   - [IMTLDeserializer.GetComputePipelineStateForReference]
 //   - [IMTLDeserializer.GetDepthStencilStateForReference]
+//   - [IMTLDeserializer.GetEventForReference]
 //   - [IMTLDeserializer.GetFenceForReference]
 //   - [IMTLDeserializer.GetFunctionForReference]
 //   - [IMTLDeserializer.GetHeapForReference]
@@ -199,41 +213,8 @@ var _ IMTLDeserializer = MTLDeserializer{}
 //   - [IMTLDeserializer.GetResourceForReference]
 //   - [IMTLDeserializer.GetSamplerStateForReference]
 //   - [IMTLDeserializer.GetTextureForReference]
-//   - [IMTLDeserializer.NewHeapWithDescriptorAllocator]
-//   - [IMTLDeserializer.NewSharedEventWithOptionsAllocator]
-//   - [IMTLDeserializer.RegisterBuffer]
-//   - [IMTLDeserializer.GetBytesDataSizeCommand]
-//   - [IMTLDeserializer.GetEventForReference]
-//   - [IMTLDeserializer.NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator]
-//   - [IMTLDeserializer.NewObjectCommandWithSerializedDataSerializedDataSize]
-//   - [IMTLDeserializer.NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator]
-//   - [IMTLDeserializer.OperationWithSerializedDataSerializedDataSize]
-//   - [IMTLDeserializer.OperationWithSerializedDataSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.RegisterBufferForReferenceBuffer]
-//   - [IMTLDeserializer.RegisterCommandQueue]
-//   - [IMTLDeserializer.RegisterCommandQueueForReferenceCommandQueue]
-//   - [IMTLDeserializer.SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef]
-//   - [IMTLDeserializer.GetArgumentEncoderForReference]
-//   - [IMTLDeserializer.HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.DeleteCommandQueueForReference]
-//   - [IMTLDeserializer.ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.ArgumentEncoderSetValuesSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.BufferGPUAddressSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.ComputeInfoSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.DecodeSegmentsLengthsCountInto]
-//   - [IMTLDeserializer.DeleteArgumentBufferLayoutForReference]
-//   - [IMTLDeserializer.DeleteArgumentEncoderForReference]
-//   - [IMTLDeserializer.DeleteEventForReference]
-//   - [IMTLDeserializer.DidModifyRangeSerializedDataSize]
-//   - [IMTLDeserializer.DoResourcesAliasSerializedDataSizeAllocator]
-//   - [IMTLDeserializer.GetArgumentBufferLayoutForReference]
-//   - [IMTLDeserializer.GetCommandQueueForReference]
 //   - [IMTLDeserializer.HeapBufferSizeAndAlignSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.HeapTextureSizeAndAlignSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.MakeAliasiableResourceSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.MinimumLinearTextureAlignmentSerializedDataSizeAllocator]
@@ -242,20 +223,39 @@ var _ IMTLDeserializer = MTLDeserializer{}
 //   - [IMTLDeserializer.NewArgumentEncoderWithBufferLayoutSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.NewBufferWithHeapAllocator]
 //   - [IMTLDeserializer.NewComputePipelineStateWithDescriptorSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.NewDepthStencilStateWithDescriptor]
 //   - [IMTLDeserializer.NewDepthStencilStateWithDescriptorAllocator]
 //   - [IMTLDeserializer.NewFenceAllocator]
+//   - [IMTLDeserializer.NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator]
+//   - [IMTLDeserializer.NewHeapWithDescriptor]
+//   - [IMTLDeserializer.NewHeapWithDescriptorAllocator]
+//   - [IMTLDeserializer.NewObjectCommandWithSerializedDataSerializedDataSize]
 //   - [IMTLDeserializer.NewRenderPipelineStateWithDescriptorSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.NewSamplerStateWithDescriptor]
 //   - [IMTLDeserializer.NewSamplerStateWithDescriptorAllocator]
 //   - [IMTLDeserializer.NewSharedEventAllocator]
+//   - [IMTLDeserializer.NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.NewSharedEventWithOptionsAllocator]
+//   - [IMTLDeserializer.NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.NewTextureViewWithBufferAllocator]
 //   - [IMTLDeserializer.NewTextureViewWithPixelFormatAllocator]
 //   - [IMTLDeserializer.NewTextureViewWithSwizzleAllocator]
 //   - [IMTLDeserializer.NewTextureViewWithTextureTypeAllocator]
+//   - [IMTLDeserializer.NewTextureWithDescriptor]
 //   - [IMTLDeserializer.NewTextureWithDescriptorAllocator]
 //   - [IMTLDeserializer.NewTextureWithHeapAllocator]
+//   - [IMTLDeserializer.NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.NewTiledTextureViewWithBufferAllocator]
+//   - [IMTLDeserializer.NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator]
+//   - [IMTLDeserializer.OperationWithSerializedDataSerializedDataSize]
+//   - [IMTLDeserializer.OperationWithSerializedDataSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout]
 //   - [IMTLDeserializer.RegisterArgumentEncoderForReferenceArgumentEncoder]
+//   - [IMTLDeserializer.RegisterBuffer]
+//   - [IMTLDeserializer.RegisterBufferForReferenceBuffer]
+//   - [IMTLDeserializer.RegisterCommandQueue]
+//   - [IMTLDeserializer.RegisterCommandQueueForReferenceCommandQueue]
 //   - [IMTLDeserializer.RegisterComputePipelineStateForReferenceComputePipeline]
 //   - [IMTLDeserializer.RegisterDepthStencilStateForReferenceDepthStencil]
 //   - [IMTLDeserializer.RegisterEventForReferenceEvent]
@@ -270,42 +270,55 @@ var _ IMTLDeserializer = MTLDeserializer{}
 //   - [IMTLDeserializer.SharedEventSignaledValueSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.SharedEventWaitSignaledValueSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.SizeInfoForHeapSerializedDataSizeAllocator]
+//   - [IMTLDeserializer.SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef]
 //   - [IMTLDeserializer.UniqueIdentifierSerializedDataSizeAllocator]
 //   - [IMTLDeserializer.InitWithDevice]
 //   - [IMTLDeserializer.InitWithDeviceGenerateResourceRefs]
 //   - [IMTLDeserializer.InitWithDeviceGenerateResourceRefsObjectDelegateCreateQueues]
-//   - [IMTLDeserializer.Device]
-//   - [IMTLDeserializer.GenerateResourceRefs]
+//   - [IMTLDeserializer.DebugDescription]
+//   - [IMTLDeserializer.Description]
 //   - [IMTLDeserializer.Hash]
 //   - [IMTLDeserializer.Superclass]
-//   - [IMTLDeserializer.Description]
-//   - [IMTLDeserializer.DebugDescription]
 type IMTLDeserializer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	NewDepthStencilStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
-	NewHeapWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
-	NewSamplerStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
-	NewTextureWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
-	FunctionWithFunctionRef(ref uint64) objectivec.IObject
-	DeleteSamplerStateForReference(reference uint32)
-	DeleteResource(resource uint32)
+	ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	ArgumentEncoderSetValuesSerializedDataSizeAllocator(values unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	BufferGPUAddressSerializedDataSizeAllocator(gPUAddress unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	ComputeInfoSerializedDataSizeAllocator(info unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	DecodeSegmentWithHeaderWithIteratorWithDecoderInto(header unsafe.Pointer, iterator objectivec.IObject, decoder objectivec.IObject, into objectivec.IObject) objectivec.IObject
+	DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths []uint64, count uint64, into objectivec.IObject)
+	DeleteArgumentBufferLayoutForReference(reference uint32)
+	DeleteArgumentEncoderForReference(reference uint32)
 	DeleteBufferForReference(reference uint32)
+	DeleteCommandQueueForReference(reference uint32)
 	DeleteComputePipelineStateForReference(reference uint32)
 	DeleteDepthStencilStateForReference(reference uint32)
+	DeleteEventForReference(reference uint32)
 	DeleteFenceForReference(reference uint32)
 	DeleteFunctionForReference(reference uint32)
 	DeleteHeapForReference(reference uint32)
 	DeleteObjectWithSerializedDataSerializedDataSize(data string, size uint64)
 	DeleteRenderPipelineStateForReference(reference uint32)
+	DeleteResource(resource uint32)
+	DeleteSamplerStateForReference(reference uint32)
 	DeleteTextureForReference(reference uint32)
+	Device() unsafe.Pointer
+	DidModifyRangeSerializedDataSize(range_ unsafe.Pointer, size uint64) bool
+	DoResourcesAliasSerializedDataSizeAllocator(alias unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	FunctionWithFunctionRef(ref uint64) objectivec.IObject
+	GenerateResourceRefs() bool
+	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
+	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
 	GetBufferForReference(reference uint32) objectivec.IObject
+	GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer)
+	GetCommandQueueForReference(reference uint32) objectivec.IObject
 	GetComputePipelineStateForReference(reference uint32) objectivec.IObject
 	GetDepthStencilStateForReference(reference uint32) objectivec.IObject
+	GetEventForReference(reference uint32) objectivec.IObject
 	GetFenceForReference(reference uint32) objectivec.IObject
 	GetFunctionForReference(reference uint32) objectivec.IObject
 	GetHeapForReference(reference uint32) objectivec.IObject
@@ -313,41 +326,8 @@ type IMTLDeserializer interface {
 	GetResourceForReference(reference uint32) objectivec.IObject
 	GetSamplerStateForReference(reference uint32) objectivec.IObject
 	GetTextureForReference(reference uint32) objectivec.IObject
-	NewHeapWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool
-	NewSharedEventWithOptionsAllocator(options unsafe.Pointer, allocator objectivec.IObject) bool
-	RegisterBuffer(buffer objectivec.IObject) uint32
-	GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer)
-	GetEventForReference(reference uint32) objectivec.IObject
-	NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool
-	NewObjectCommandWithSerializedDataSerializedDataSize(data string, size uint64) objectivec.IObject
-	NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator(port uint32, label objectivec.IObject, data string, size uint64, allocator objectivec.IObject)
-	NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) objectivec.IObject
-	NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject)
-	NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iosurface uintptr, data string, size uint64, allocator objectivec.IObject)
-	NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block unsafe.Pointer, allocator objectivec.IObject)
-	OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool
-	OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool
-	RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32
-	RegisterCommandQueue(queue objectivec.IObject) uint32
-	RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32
-	SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths []uint64, count uint64, completed unsafe.Pointer, completed2 unsafe.Pointer, ref uint32)
-	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
-	HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator(alignment unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	DeleteCommandQueueForReference(reference uint32)
-	ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	ArgumentEncoderSetValuesSerializedDataSizeAllocator(values unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	BufferGPUAddressSerializedDataSizeAllocator(gpuaddress unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	ComputeInfoSerializedDataSizeAllocator(info unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths []uint64, count uint64, into objectivec.IObject)
-	DeleteArgumentBufferLayoutForReference(reference uint32)
-	DeleteArgumentEncoderForReference(reference uint32)
-	DeleteEventForReference(reference uint32)
-	DidModifyRangeSerializedDataSize(range_ unsafe.Pointer, size uint64) bool
-	DoResourcesAliasSerializedDataSizeAllocator(alias unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
-	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
-	GetCommandQueueForReference(reference uint32) objectivec.IObject
 	HeapBufferSizeAndAlignSerializedDataSizeAllocator(align unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator(alignment unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	HeapTextureSizeAndAlignSerializedDataSizeAllocator(align unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	MakeAliasiableResourceSerializedDataSizeAllocator(resource unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	MinimumLinearTextureAlignmentSerializedDataSizeAllocator(alignment unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
@@ -356,20 +336,39 @@ type IMTLDeserializer interface {
 	NewArgumentEncoderWithBufferLayoutSerializedDataSizeAllocator(layout unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	NewBufferWithHeapAllocator(heap unsafe.Pointer, allocator objectivec.IObject) bool
 	NewComputePipelineStateWithDescriptorSerializedDataSizeAllocator(descriptor unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	NewDepthStencilStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
 	NewDepthStencilStateWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool
 	NewFenceAllocator(fence unsafe.Pointer, allocator objectivec.IObject) bool
+	NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool
+	NewHeapWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
+	NewHeapWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool
+	NewObjectCommandWithSerializedDataSerializedDataSize(data string, size uint64) objectivec.IObject
 	NewRenderPipelineStateWithDescriptorSerializedDataSizeAllocator(descriptor unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	NewSamplerStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
 	NewSamplerStateWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool
 	NewSharedEventAllocator(event unsafe.Pointer, allocator objectivec.IObject) bool
+	NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator(port uint32, label objectivec.IObject, data string, size uint64, allocator objectivec.IObject)
+	NewSharedEventWithOptionsAllocator(options unsafe.Pointer, allocator objectivec.IObject) bool
+	NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) objectivec.IObject
+	NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject)
 	NewTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool
 	NewTextureViewWithPixelFormatAllocator(format unsafe.Pointer, allocator objectivec.IObject) bool
 	NewTextureViewWithSwizzleAllocator(swizzle unsafe.Pointer, allocator objectivec.IObject) bool
 	NewTextureViewWithTextureTypeAllocator(type_ unsafe.Pointer, allocator objectivec.IObject) bool
+	NewTextureWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject
 	NewTextureWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool
 	NewTextureWithHeapAllocator(heap unsafe.Pointer, allocator objectivec.IObject) bool
+	NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iOSurface iosurface.IOSurfaceRef, data string, size uint64, allocator objectivec.IObject)
 	NewTiledTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool
+	NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block VoidHandler, allocator objectivec.IObject)
+	OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool
+	OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool
 	RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32
 	RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32
+	RegisterBuffer(buffer objectivec.IObject) uint32
+	RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32
+	RegisterCommandQueue(queue objectivec.IObject) uint32
+	RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32
 	RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32
 	RegisterDepthStencilStateForReferenceDepthStencil(reference uint32, stencil objectivec.IObject) uint32
 	RegisterEventForReferenceEvent(reference uint32, event objectivec.IObject) uint32
@@ -384,16 +383,15 @@ type IMTLDeserializer interface {
 	SharedEventSignaledValueSerializedDataSizeAllocator(value unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	SharedEventWaitSignaledValueSerializedDataSizeAllocator(value unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	SizeInfoForHeapSerializedDataSizeAllocator(heap unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
+	SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed VoidHandler, completed2 VoidHandler, ref uint32)
 	UniqueIdentifierSerializedDataSizeAllocator(identifier unsafe.Pointer, size uint64, allocator objectivec.IObject) bool
 	InitWithDevice(device objectivec.IObject) MTLDeserializer
 	InitWithDeviceGenerateResourceRefs(device objectivec.IObject, refs bool) MTLDeserializer
 	InitWithDeviceGenerateResourceRefsObjectDelegateCreateQueues(device objectivec.IObject, refs bool, delegate objectivec.IObject, queues bool) MTLDeserializer
-	Device() unsafe.Pointer
-	GenerateResourceRefs() bool
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -433,47 +431,53 @@ func NewMTLDeserializerWithDeviceGenerateResourceRefsObjectDelegateCreateQueues(
 	return MTLDeserializerFromID(rv)
 }
 
-func (m MTLDeserializer) Dealloc() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dealloc"))
+func (m MTLDeserializer) ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentBufferLayoutConstantAtIndex:serializedDataSize:allocator:"), index, size, allocator)
+	return rv
 }
-func (m MTLDeserializer) NewDepthStencilStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
+func (m MTLDeserializer) ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentEncoderConstantAtIndex:serializedDataSize:allocator:"), index, size, allocator)
+	return rv
 }
-func (m MTLDeserializer) NewHeapWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newHeapWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
+func (m MTLDeserializer) ArgumentEncoderSetValuesSerializedDataSizeAllocator(values unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentEncoderSetValues:serializedDataSize:allocator:"), values, size, allocator)
+	return rv
 }
-func (m MTLDeserializer) NewSamplerStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSamplerStateWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
+func (m MTLDeserializer) BufferGPUAddressSerializedDataSizeAllocator(gPUAddress unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bufferGPUAddress:serializedDataSize:allocator:"), gPUAddress, size, allocator)
+	return rv
 }
-func (m MTLDeserializer) NewTextureWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) FunctionWithFunctionRef(ref uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionWithFunctionRef:"), ref)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) DeleteSamplerStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
-}
-func (m MTLDeserializer) DeleteResource(resource uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResource:"), resource)
+func (m MTLDeserializer) ComputeInfoSerializedDataSizeAllocator(info unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("computeInfo:serializedDataSize:allocator:"), info, size, allocator)
+	return rv
 }
 func (m MTLDeserializer) DecodeSegmentWithHeaderWithIteratorWithDecoderInto(header unsafe.Pointer, iterator objectivec.IObject, decoder objectivec.IObject, into objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSegmentWithHeader:withIterator:withDecoder:into:"), header, iterator, decoder, into)
 	return objectivec.Object{ID: rv}
 }
+func (m MTLDeserializer) DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths []uint64, count uint64, into objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
+}
+func (m MTLDeserializer) DeleteArgumentBufferLayoutForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
+}
+func (m MTLDeserializer) DeleteArgumentEncoderForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
+}
 func (m MTLDeserializer) DeleteBufferForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteBufferForReference:"), reference)
+}
+func (m MTLDeserializer) DeleteCommandQueueForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteComputePipelineStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteDepthStencilStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
+}
+func (m MTLDeserializer) DeleteEventForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteFenceForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFenceForReference:"), reference)
@@ -490,11 +494,44 @@ func (m MTLDeserializer) DeleteObjectWithSerializedDataSerializedDataSize(data s
 func (m MTLDeserializer) DeleteRenderPipelineStateForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
 }
+func (m MTLDeserializer) DeleteResource(resource uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResource:"), resource)
+}
+func (m MTLDeserializer) DeleteSamplerStateForReference(reference uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
+}
 func (m MTLDeserializer) DeleteTextureForReference(reference uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteTextureForReference:"), reference)
 }
+func (m MTLDeserializer) DidModifyRangeSerializedDataSize(range_ unsafe.Pointer, size uint64) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("didModifyRange:serializedDataSize:"), range_, size)
+	return rv
+}
+func (m MTLDeserializer) DoResourcesAliasSerializedDataSizeAllocator(alias unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("doResourcesAlias:serializedDataSize:allocator:"), alias, size, allocator)
+	return rv
+}
+func (m MTLDeserializer) FunctionWithFunctionRef(ref uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionWithFunctionRef:"), ref)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializer) GetBufferForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBufferForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
+}
+func (m MTLDeserializer) GetCommandQueueForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getCommandQueueForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) GetComputePipelineStateForReference(reference uint32) objectivec.IObject {
@@ -503,6 +540,10 @@ func (m MTLDeserializer) GetComputePipelineStateForReference(reference uint32) o
 }
 func (m MTLDeserializer) GetDepthStencilStateForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getDepthStencilStateForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) GetEventForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getEventForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) GetFenceForReference(reference uint32) objectivec.IObject {
@@ -533,133 +574,12 @@ func (m MTLDeserializer) GetTextureForReference(reference uint32) objectivec.IOb
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getTextureForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
-func (m MTLDeserializer) NewHeapWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newHeapWithDescriptor:allocator:"), descriptor, allocator)
+func (m MTLDeserializer) HeapBufferSizeAndAlignSerializedDataSizeAllocator(align unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("heapBufferSizeAndAlign:serializedDataSize:allocator:"), align, size, allocator)
 	return rv
-}
-func (m MTLDeserializer) NewSharedEventWithOptionsAllocator(options unsafe.Pointer, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newSharedEventWithOptions:allocator:"), options, allocator)
-	return rv
-}
-func (m MTLDeserializer) RegisterBuffer(buffer objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerBuffer:"), buffer)
-	return rv
-}
-func (m MTLDeserializer) GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
-}
-func (m MTLDeserializer) GetEventForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getEventForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newFunctionWithSerializedMetallib:commandData:commandDataSize:overrideTargetTriple:allocator:"), metallib, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, triple, allocator)
-	return rv
-}
-func (m MTLDeserializer) NewObjectCommandWithSerializedDataSerializedDataSize(data string, size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newObjectCommandWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator(port uint32, label objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedEventWithEventPort:label:serializedData:serializedDataSize:allocator:"), port, label, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
-}
-func (m MTLDeserializer) NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedTextureWithDescriptorSerializedData:serializedDataSize:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedTextureWithHandle:serializedData:serializedDataSize:allocator:"), handle, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
-}
-func (m MTLDeserializer) NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iosurface uintptr, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iosurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
-}
-func (m MTLDeserializer) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block unsafe.Pointer, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, block, allocator)
-}
-func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("operationWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
-	return rv
-}
-func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("operationWithSerializedData:serializedDataSize:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
-	return rv
-}
-func (m MTLDeserializer) RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerBufferForReference:buffer:"), reference, buffer)
-	return rv
-}
-func (m MTLDeserializer) RegisterCommandQueue(queue objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerCommandQueue:"), queue)
-	return rv
-}
-func (m MTLDeserializer) RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerCommandQueueForReference:commandQueue:"), reference, queue)
-	return rv
-}
-func (m MTLDeserializer) SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths []uint64, count uint64, completed unsafe.Pointer, completed2 unsafe.Pointer, ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), objc.CArray(segments), objc.CArray(lengths), count, completed, completed2, ref)
-}
-func (m MTLDeserializer) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
-	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) HeapMaxAvailableSizeWithAlignmentSerializedDataSizeAllocator(alignment unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("heapMaxAvailableSizeWithAlignment:serializedDataSize:allocator:"), alignment, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) DeleteCommandQueueForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
-}
-func (m MTLDeserializer) ArgumentBufferLayoutConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentBufferLayoutConstantAtIndex:serializedDataSize:allocator:"), index, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) ArgumentEncoderConstantAtIndexSerializedDataSizeAllocator(index unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentEncoderConstantAtIndex:serializedDataSize:allocator:"), index, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) ArgumentEncoderSetValuesSerializedDataSizeAllocator(values unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("argumentEncoderSetValues:serializedDataSize:allocator:"), values, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) BufferGPUAddressSerializedDataSizeAllocator(gpuaddress unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bufferGPUAddress:serializedDataSize:allocator:"), gpuaddress, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) ComputeInfoSerializedDataSizeAllocator(info unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("computeInfo:serializedDataSize:allocator:"), info, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths []uint64, count uint64, into objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
-}
-func (m MTLDeserializer) DeleteArgumentBufferLayoutForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
-}
-func (m MTLDeserializer) DeleteArgumentEncoderForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
-}
-func (m MTLDeserializer) DeleteEventForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
-}
-func (m MTLDeserializer) DidModifyRangeSerializedDataSize(range_ unsafe.Pointer, size uint64) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("didModifyRange:serializedDataSize:"), range_, size)
-	return rv
-}
-func (m MTLDeserializer) DoResourcesAliasSerializedDataSizeAllocator(alias unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("doResourcesAlias:serializedDataSize:allocator:"), alias, size, allocator)
-	return rv
-}
-func (m MTLDeserializer) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) GetCommandQueueForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getCommandQueueForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLDeserializer) HeapBufferSizeAndAlignSerializedDataSizeAllocator(align unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("heapBufferSizeAndAlign:serializedDataSize:allocator:"), align, size, allocator)
 	return rv
 }
 func (m MTLDeserializer) HeapTextureSizeAndAlignSerializedDataSizeAllocator(align unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
@@ -694,6 +614,10 @@ func (m MTLDeserializer) NewComputePipelineStateWithDescriptorSerializedDataSize
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newComputePipelineStateWithDescriptor:serializedDataSize:allocator:"), descriptor, size, allocator)
 	return rv
 }
+func (m MTLDeserializer) NewDepthStencilStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializer) NewDepthStencilStateWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:allocator:"), descriptor, allocator)
 	return rv
@@ -702,9 +626,29 @@ func (m MTLDeserializer) NewFenceAllocator(fence unsafe.Pointer, allocator objec
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newFence:allocator:"), fence, allocator)
 	return rv
 }
+func (m MTLDeserializer) NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newFunctionWithSerializedMetallib:commandData:commandDataSize:overrideTargetTriple:allocator:"), metallib, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, triple, allocator)
+	return rv
+}
+func (m MTLDeserializer) NewHeapWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newHeapWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) NewHeapWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newHeapWithDescriptor:allocator:"), descriptor, allocator)
+	return rv
+}
+func (m MTLDeserializer) NewObjectCommandWithSerializedDataSerializedDataSize(data string, size uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newObjectCommandWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializer) NewRenderPipelineStateWithDescriptorSerializedDataSizeAllocator(descriptor unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newRenderPipelineStateWithDescriptor:serializedDataSize:allocator:"), descriptor, size, allocator)
 	return rv
+}
+func (m MTLDeserializer) NewSamplerStateWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSamplerStateWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) NewSamplerStateWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newSamplerStateWithDescriptor:allocator:"), descriptor, allocator)
@@ -713,6 +657,20 @@ func (m MTLDeserializer) NewSamplerStateWithDescriptorAllocator(descriptor unsaf
 func (m MTLDeserializer) NewSharedEventAllocator(event unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newSharedEvent:allocator:"), event, allocator)
 	return rv
+}
+func (m MTLDeserializer) NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator(port uint32, label objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedEventWithEventPort:label:serializedData:serializedDataSize:allocator:"), port, label, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+}
+func (m MTLDeserializer) NewSharedEventWithOptionsAllocator(options unsafe.Pointer, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newSharedEventWithOptions:allocator:"), options, allocator)
+	return rv
+}
+func (m MTLDeserializer) NewSharedTextureWithDescriptorSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedTextureWithDescriptorSerializedData:serializedDataSize:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLDeserializer) NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedTextureWithHandle:serializedData:serializedDataSize:allocator:"), handle, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
 func (m MTLDeserializer) NewTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTextureViewWithBuffer:allocator:"), buffer, allocator)
@@ -730,6 +688,10 @@ func (m MTLDeserializer) NewTextureViewWithTextureTypeAllocator(type_ unsafe.Poi
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTextureViewWithTextureType:allocator:"), type_, allocator)
 	return rv
 }
+func (m MTLDeserializer) NewTextureWithDescriptor(descriptor unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLDeserializer) NewTextureWithDescriptorAllocator(descriptor unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTextureWithDescriptor:allocator:"), descriptor, allocator)
 	return rv
@@ -738,8 +700,23 @@ func (m MTLDeserializer) NewTextureWithHeapAllocator(heap unsafe.Pointer, alloca
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTextureWithHeap:allocator:"), heap, allocator)
 	return rv
 }
+func (m MTLDeserializer) NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iOSurface iosurface.IOSurfaceRef, data string, size uint64, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iOSurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+}
 func (m MTLDeserializer) NewTiledTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTiledTextureViewWithBuffer:allocator:"), buffer, allocator)
+	return rv
+}
+func (m MTLDeserializer) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block VoidHandler, allocator objectivec.IObject) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, _block2, allocator)
+}
+func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("operationWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
+	return rv
+}
+func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("operationWithSerializedData:serializedDataSize:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 	return rv
 }
 func (m MTLDeserializer) RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32 {
@@ -748,6 +725,22 @@ func (m MTLDeserializer) RegisterArgumentBufferLayoutForReferenceArgumentBufferL
 }
 func (m MTLDeserializer) RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerArgumentEncoderForReference:argumentEncoder:"), reference, encoder)
+	return rv
+}
+func (m MTLDeserializer) RegisterBuffer(buffer objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerBuffer:"), buffer)
+	return rv
+}
+func (m MTLDeserializer) RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerBufferForReference:buffer:"), reference, buffer)
+	return rv
+}
+func (m MTLDeserializer) RegisterCommandQueue(queue objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerCommandQueue:"), queue)
+	return rv
+}
+func (m MTLDeserializer) RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("registerCommandQueueForReference:commandQueue:"), reference, queue)
 	return rv
 }
 func (m MTLDeserializer) RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32 {
@@ -806,6 +799,11 @@ func (m MTLDeserializer) SizeInfoForHeapSerializedDataSizeAllocator(heap unsafe.
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("sizeInfoForHeap:serializedDataSize:allocator:"), heap, size, allocator)
 	return rv
 }
+func (m MTLDeserializer) SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed VoidHandler, completed2 VoidHandler, ref uint32) {
+	_block3, _ := NewVoidBlock(completed)
+	_block4, _ := NewVoidBlock(completed2)
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), segments, lengths, count, _block3, _block4, ref)
+}
 func (m MTLDeserializer) UniqueIdentifierSerializedDataSizeAllocator(identifier unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("uniqueIdentifier:serializedDataSize:allocator:"), identifier, size, allocator)
 	return rv
@@ -823,6 +821,14 @@ func (m MTLDeserializer) InitWithDeviceGenerateResourceRefsObjectDelegateCreateQ
 	return rv
 }
 
+func (m MTLDeserializer) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (m MTLDeserializer) Description() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (m MTLDeserializer) Device() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("device"))
 	return rv
@@ -835,15 +841,7 @@ func (m MTLDeserializer) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
-func (m MTLDeserializer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (m MTLDeserializer) Description() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (m MTLDeserializer) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (m MTLDeserializer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
 }

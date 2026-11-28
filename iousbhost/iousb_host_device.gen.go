@@ -8,8 +8,8 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [IOUSBHostDevice] class.
@@ -99,7 +99,7 @@ type IIOUSBHostDevice interface {
 	// Topic: Retrieving Device Descriptors
 
 	// The currently selected configuration descriptor.
-	ConfigurationDescriptor() objectivec.IObject
+	ConfigurationDescriptor() *kernel.IOUSBConfigurationDescriptor
 
 	// Topic: Resetting the Device
 
@@ -172,7 +172,7 @@ func (u IOUSBHostDevice) ResetWithError() (bool, error) {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostDevice/configurationDescriptor
-func (u IOUSBHostDevice) ConfigurationDescriptor() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("configurationDescriptor"))
-	return objectivec.Object{ID: rv}
+func (u IOUSBHostDevice) ConfigurationDescriptor() *kernel.IOUSBConfigurationDescriptor {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("configurationDescriptor"))
+	return (*kernel.IOUSBConfigurationDescriptor)(rv)
 }

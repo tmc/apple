@@ -79,7 +79,7 @@ func NewANEDataReporter() ANEDataReporter {
 }
 
 func (_ANEDataReporterClass ANEDataReporterClass) AddValueForScalarKey(value int64, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_ANEDataReporterClass.class), objc.Sel("addValue:forScalarKey:"), value, key)
+	objc.SendIfResponds[struct{}](objc.ID(_ANEDataReporterClass.class), objc.Sel("addValue:forScalarKey:"), value, key)
 }
 func (_ANEDataReporterClass ANEDataReporterClass) AnalyticsKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEDataReporterClass.class), objc.Sel("analyticsKey:"), key)
@@ -90,11 +90,11 @@ func (_ANEDataReporterClass ANEDataReporterClass) ReportClientModelName(client o
 	return objectivec.Object{ID: rv}
 }
 func (_ANEDataReporterClass ANEDataReporterClass) ReportErrorMsgStatus(msg uint32, status uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportErrorMsg:status:"), msg, status)
+	objc.SendIfResponds[struct{}](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportErrorMsg:status:"), msg, status)
 }
 func (_ANEDataReporterClass ANEDataReporterClass) ReportTelemetryToCoreAnalyticsPayload(analytics objectivec.IObject, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportTelemetryToCoreAnalytics:payload:"), analytics, payload)
+	objc.SendIfResponds[struct{}](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportTelemetryToCoreAnalytics:payload:"), analytics, payload)
 }
 func (_ANEDataReporterClass ANEDataReporterClass) ReportTelemetryToPPSPlayload(pps objectivec.IObject, playload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportTelemetryToPPS:playload:"), pps, playload)
+	objc.SendIfResponds[struct{}](objc.ID(_ANEDataReporterClass.class), objc.Sel("reportTelemetryToPPS:playload:"), pps, playload)
 }

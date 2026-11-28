@@ -45,11 +45,11 @@ func (mc MTLByteIteratorClass) Alloc() MTLByteIterator {
 
 // # Methods
 //
-//   - [MTLByteIterator.ReadBytesInto]
 //   - [MTLByteIterator.Advance]
+//   - [MTLByteIterator.BytesLeft]
+//   - [MTLByteIterator.ReadBytesInto]
 //   - [MTLByteIterator.TruncateTo]
 //   - [MTLByteIterator.InitWithBufferWithLength]
-//   - [MTLByteIterator.BytesLeft]
 type MTLByteIterator struct {
 	objectivec.Object
 }
@@ -66,21 +66,21 @@ var _ IMTLByteIterator = MTLByteIterator{}
 //
 // # Methods
 //
-//   - [IMTLByteIterator.ReadBytesInto]
 //   - [IMTLByteIterator.Advance]
+//   - [IMTLByteIterator.BytesLeft]
+//   - [IMTLByteIterator.ReadBytesInto]
 //   - [IMTLByteIterator.TruncateTo]
 //   - [IMTLByteIterator.InitWithBufferWithLength]
-//   - [IMTLByteIterator.BytesLeft]
 type IMTLByteIterator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ReadBytesInto(bytes uint64, into unsafe.Pointer)
 	Advance(advance uint64)
+	BytesLeft() uint64
+	ReadBytesInto(bytes uint64, into unsafe.Pointer)
 	TruncateTo(to uint64)
 	InitWithBufferWithLength(buffer unsafe.Pointer, length uint64) MTLByteIterator
-	BytesLeft() uint64
 }
 
 // Init initializes the instance.
@@ -102,17 +102,17 @@ func NewMTLByteIterator() MTLByteIterator {
 	return rv
 }
 
-func NewByteIteratorWithBufferWithLength(buffer unsafe.Pointer, length uint64) MTLByteIterator {
+func NewMTLByteIteratorWithBufferWithLength(buffer unsafe.Pointer, length uint64) MTLByteIterator {
 	instance := getMTLByteIteratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:withLength:"), buffer, length)
 	return MTLByteIteratorFromID(rv)
 }
 
-func (m MTLByteIterator) ReadBytesInto(bytes uint64, into unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readBytes:into:"), bytes, into)
-}
 func (m MTLByteIterator) Advance(advance uint64) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("advance:"), advance)
+}
+func (m MTLByteIterator) ReadBytesInto(bytes uint64, into unsafe.Pointer) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readBytes:into:"), bytes, into)
 }
 func (m MTLByteIterator) TruncateTo(to uint64) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("truncateTo:"), to)

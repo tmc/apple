@@ -45,14 +45,14 @@ func (sc SignpostAnimationOverrunQueryClass) Alloc() SignpostAnimationOverrunQue
 
 // # Methods
 //
-//   - [SignpostAnimationOverrunQuery.OverrunType]
-//   - [SignpostAnimationOverrunQuery.SetOverrunType]
-//   - [SignpostAnimationOverrunQuery.OverrunClass]
-//   - [SignpostAnimationOverrunQuery.SetOverrunClass]
 //   - [SignpostAnimationOverrunQuery.ContributingPID]
 //   - [SignpostAnimationOverrunQuery.SetContributingPID]
 //   - [SignpostAnimationOverrunQuery.DisplayID]
 //   - [SignpostAnimationOverrunQuery.SetDisplayID]
+//   - [SignpostAnimationOverrunQuery.OverrunClass]
+//   - [SignpostAnimationOverrunQuery.SetOverrunClass]
+//   - [SignpostAnimationOverrunQuery.OverrunType]
+//   - [SignpostAnimationOverrunQuery.SetOverrunType]
 type SignpostAnimationOverrunQuery struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ ISignpostAnimationOverrunQuery = SignpostAnimationOverrunQuery{}
 //
 // # Methods
 //
-//   - [ISignpostAnimationOverrunQuery.OverrunType]
-//   - [ISignpostAnimationOverrunQuery.SetOverrunType]
-//   - [ISignpostAnimationOverrunQuery.OverrunClass]
-//   - [ISignpostAnimationOverrunQuery.SetOverrunClass]
 //   - [ISignpostAnimationOverrunQuery.ContributingPID]
 //   - [ISignpostAnimationOverrunQuery.SetContributingPID]
 //   - [ISignpostAnimationOverrunQuery.DisplayID]
 //   - [ISignpostAnimationOverrunQuery.SetDisplayID]
+//   - [ISignpostAnimationOverrunQuery.OverrunClass]
+//   - [ISignpostAnimationOverrunQuery.SetOverrunClass]
+//   - [ISignpostAnimationOverrunQuery.OverrunType]
+//   - [ISignpostAnimationOverrunQuery.SetOverrunType]
 type ISignpostAnimationOverrunQuery interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	OverrunType() uint64
-	SetOverrunType(value uint64)
-	OverrunClass() uint64
-	SetOverrunClass(value uint64)
 	ContributingPID() foundation.NSNumber
 	SetContributingPID(value foundation.NSNumber)
 	DisplayID() foundation.NSNumber
 	SetDisplayID(value foundation.NSNumber)
+	OverrunClass() uint64
+	SetOverrunClass(value uint64)
+	OverrunType() uint64
+	SetOverrunType(value uint64)
 }
 
 // Init initializes the instance.
@@ -111,29 +111,15 @@ func NewSignpostAnimationOverrunQuery() SignpostAnimationOverrunQuery {
 	return rv
 }
 
+func (_SignpostAnimationOverrunQueryClass SignpostAnimationOverrunQueryClass) NonFirstFrameContributedGlitches(glitches int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAnimationOverrunQueryClass.class), objc.Sel("nonFirstFrameContributedGlitches:"), glitches)
+	return objectivec.Object{ID: rv}
+}
 func (_SignpostAnimationOverrunQueryClass SignpostAnimationOverrunQueryClass) NonFirstFrameGlitches() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAnimationOverrunQueryClass.class), objc.Sel("nonFirstFrameGlitches"))
 	return objectivec.Object{ID: rv}
 }
-func (_SignpostAnimationOverrunQueryClass SignpostAnimationOverrunQueryClass) NonFirstFrameContributedGlitches(glitches int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAnimationOverrunQueryClass.class), objc.Sel("nonFirstFrameContributedGlitches:"), glitches)
-	return objectivec.Object{ID: rv}
-}
 
-func (s SignpostAnimationOverrunQuery) OverrunType() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunType"))
-	return rv
-}
-func (s SignpostAnimationOverrunQuery) SetOverrunType(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunType:"), value)
-}
-func (s SignpostAnimationOverrunQuery) OverrunClass() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunClass"))
-	return rv
-}
-func (s SignpostAnimationOverrunQuery) SetOverrunClass(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunClass:"), value)
-}
 func (s SignpostAnimationOverrunQuery) ContributingPID() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPID"))
 	return foundation.NSNumberFromID(objc.ID(rv))
@@ -147,4 +133,18 @@ func (s SignpostAnimationOverrunQuery) DisplayID() foundation.NSNumber {
 }
 func (s SignpostAnimationOverrunQuery) SetDisplayID(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisplayID:"), value)
+}
+func (s SignpostAnimationOverrunQuery) OverrunClass() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunClass"))
+	return rv
+}
+func (s SignpostAnimationOverrunQuery) SetOverrunClass(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunClass:"), value)
+}
+func (s SignpostAnimationOverrunQuery) OverrunType() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunType"))
+	return rv
+}
+func (s SignpostAnimationOverrunQuery) SetOverrunType(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunType:"), value)
 }

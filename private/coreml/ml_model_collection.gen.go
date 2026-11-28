@@ -199,7 +199,7 @@ func (m MLModelCollection) CanEndAccess() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_endAccess"))
 }
 func (m MLModelCollection) _handleTrialUpdateForNamespaceName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_handleTrialUpdateForNamespaceName:"), name)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_handleTrialUpdateForNamespaceName:"), name)
 }
 
 // HandleTrialUpdateForNamespaceName is an exported wrapper for the private method _handleTrialUpdateForNamespaceName.
@@ -217,7 +217,7 @@ func (m MLModelCollection) CanHandleTrialUpdateForNamespaceName() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_handleTrialUpdateForNamespaceName:"))
 }
 func (m MLModelCollection) _populateEntries() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_populateEntries"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_populateEntries"))
 }
 
 // PopulateEntries is an exported wrapper for the private method _populateEntries.
@@ -253,7 +253,7 @@ func (m MLModelCollection) CanRegister() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_register"))
 }
 func (m MLModelCollection) _registerForUpdates() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_registerForUpdates"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_registerForUpdates"))
 }
 
 // RegisterForUpdates is an exported wrapper for the private method _registerForUpdates.
@@ -271,7 +271,7 @@ func (m MLModelCollection) CanRegisterForUpdates() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_registerForUpdates"))
 }
 func (m MLModelCollection) _setDeploymentID() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_setDeploymentID"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_setDeploymentID"))
 }
 func (m MLModelCollection) InitWithIdentifier(identifier objectivec.IObject) MLModelCollection {
 	rv := objc.SendIfResponds[MLModelCollection](m.ID, objc.Sel("initWithIdentifier:"), identifier)
@@ -303,7 +303,7 @@ func (_MLModelCollectionClass MLModelCollectionClass) BeginAccessingModelCollect
 }
 func (_MLModelCollectionClass MLModelCollectionClass) EndAccessingModelCollectionWithIdentifierCompletionHandler(identifier objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_MLModelCollectionClass.class), objc.Sel("endAccessingModelCollectionWithIdentifier:completionHandler:"), identifier, _block1)
+	objc.SendIfResponds[struct{}](objc.ID(_MLModelCollectionClass.class), objc.Sel("endAccessingModelCollectionWithIdentifier:completionHandler:"), identifier, _block1)
 }
 func (_MLModelCollectionClass MLModelCollectionClass) GetTrialClientClass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLModelCollectionClass.class), objc.Sel("getTrialClientClass"))

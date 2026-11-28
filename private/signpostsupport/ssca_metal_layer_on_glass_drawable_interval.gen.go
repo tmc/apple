@@ -45,33 +45,33 @@ func (sc SSCAMetalLayerOnGlassDrawableIntervalClass) Alloc() SSCAMetalLayerOnGla
 
 // # Methods
 //
-//   - [SSCAMetalLayerOnGlassDrawableInterval.EndMachContinuousTime]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.DurationSeconds]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.StartMachContinuousTime]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.DurationMachContinuousTime]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.BackingInterval]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.DictionaryRepresentation]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.DrawableID]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.DurationMachContinuousTime]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.DurationMs]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.JsonDescription]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.StartMs]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.DurationNanoseconds]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.DurationSeconds]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.EndDate]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.EndMachContinuousTime]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.EndMs]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.EndNanoseconds]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.EndSeconds]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.InFlightDrawableInterval]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.IncludeTimelines]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.InstantaneousFramesPerSecond]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.JsonDescription]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.StartDate]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.StartMachContinuousTime]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.StartMs]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.StartNanoseconds]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.StartSeconds]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.TimebaseRatio]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.InitWithSignpostInterval]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.BackingInterval]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.InFlightDrawableInterval]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.InstantaneousFramesPerSecond]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.DrawableID]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.DebugDescription]
+//   - [SSCAMetalLayerOnGlassDrawableInterval.Description]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.Hash]
 //   - [SSCAMetalLayerOnGlassDrawableInterval.Superclass]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.Description]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.DebugDescription]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.StartDate]
-//   - [SSCAMetalLayerOnGlassDrawableInterval.EndDate]
 type SSCAMetalLayerOnGlassDrawableInterval struct {
 	objectivec.Object
 }
@@ -88,65 +88,65 @@ var _ ISSCAMetalLayerOnGlassDrawableInterval = SSCAMetalLayerOnGlassDrawableInte
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.EndMachContinuousTime]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationSeconds]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartMachContinuousTime]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationMachContinuousTime]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.BackingInterval]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.DictionaryRepresentation]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.DrawableID]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationMachContinuousTime]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationMs]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.JsonDescription]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartMs]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationNanoseconds]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.DurationSeconds]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.EndDate]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.EndMachContinuousTime]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.EndMs]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.EndNanoseconds]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.EndSeconds]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.InFlightDrawableInterval]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.IncludeTimelines]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.InstantaneousFramesPerSecond]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.JsonDescription]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartDate]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartMachContinuousTime]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartMs]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.StartNanoseconds]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.StartSeconds]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.TimebaseRatio]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.InitWithSignpostInterval]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.BackingInterval]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.InFlightDrawableInterval]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.InstantaneousFramesPerSecond]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.DrawableID]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.DebugDescription]
+//   - [ISSCAMetalLayerOnGlassDrawableInterval.Description]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.Hash]
 //   - [ISSCAMetalLayerOnGlassDrawableInterval.Superclass]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.Description]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.DebugDescription]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.StartDate]
-//   - [ISSCAMetalLayerOnGlassDrawableInterval.EndDate]
 type ISSCAMetalLayerOnGlassDrawableInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EndMachContinuousTime() uint64
-	DurationSeconds() float32
-	StartMachContinuousTime() uint64
-	DurationMachContinuousTime() uint64
+	BackingInterval() ISSCAMLTimeInterval
 	DictionaryRepresentation() objectivec.IObject
+	DrawableID() foundation.NSNumber
+	DurationMachContinuousTime() uint64
 	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndDate() foundation.NSDate
+	EndMachContinuousTime() uint64
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
+	InFlightDrawableInterval() ISSInFlightCAMetalDrawableInterval
 	IncludeTimelines() bool
+	InstantaneousFramesPerSecond() float64
+	JsonDescription(description uint64) objectivec.IObject
+	StartDate() foundation.NSDate
+	StartMachContinuousTime() uint64
+	StartMs() float64
 	StartNanoseconds() uint64
 	StartSeconds() float64
 	TimebaseRatio() float64
 	InitWithSignpostInterval(interval objectivec.IObject) SSCAMetalLayerOnGlassDrawableInterval
-	BackingInterval() ISSCAMLTimeInterval
-	InFlightDrawableInterval() ISSInFlightCAMetalDrawableInterval
-	InstantaneousFramesPerSecond() float64
-	DrawableID() foundation.NSNumber
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
-	StartDate() foundation.NSDate
-	EndDate() foundation.NSDate
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -174,40 +174,28 @@ func NewSSCAMetalLayerOnGlassDrawableIntervalWithSignpostInterval(interval objec
 	return SSCAMetalLayerOnGlassDrawableIntervalFromID(rv)
 }
 
-func (s SSCAMetalLayerOnGlassDrawableInterval) EndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
+func (s SSCAMetalLayerOnGlassDrawableInterval) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) DurationMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) DurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
+	return rv
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) DurationNanoseconds() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
 	return rv
 }
 func (s SSCAMetalLayerOnGlassDrawableInterval) DurationSeconds() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
-func (s SSCAMetalLayerOnGlassDrawableInterval) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) DurationMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) DurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
-	return rv
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) DurationNanoseconds() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+func (s SSCAMetalLayerOnGlassDrawableInterval) EndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
 }
 func (s SSCAMetalLayerOnGlassDrawableInterval) EndMs() float64 {
@@ -224,6 +212,18 @@ func (s SSCAMetalLayerOnGlassDrawableInterval) EndSeconds() float64 {
 }
 func (s SSCAMetalLayerOnGlassDrawableInterval) IncludeTimelines() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+	return rv
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SSCAMetalLayerOnGlassDrawableInterval) StartNanoseconds() uint64 {
@@ -247,6 +247,26 @@ func (s SSCAMetalLayerOnGlassDrawableInterval) BackingInterval() ISSCAMLTimeInte
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("backingInterval"))
 	return SSCAMLTimeIntervalFromID(objc.ID(rv))
 }
+func (s SSCAMetalLayerOnGlassDrawableInterval) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) DrawableID() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("drawableID"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) EndDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerOnGlassDrawableInterval) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
 func (s SSCAMetalLayerOnGlassDrawableInterval) InFlightDrawableInterval() ISSInFlightCAMetalDrawableInterval {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightDrawableInterval"))
 	return SSInFlightCAMetalDrawableIntervalFromID(objc.ID(rv))
@@ -255,31 +275,11 @@ func (s SSCAMetalLayerOnGlassDrawableInterval) InstantaneousFramesPerSecond() fl
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("instantaneousFramesPerSecond"))
 	return rv
 }
-func (s SSCAMetalLayerOnGlassDrawableInterval) DrawableID() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("drawableID"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMetalLayerOnGlassDrawableInterval) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (s SSCAMetalLayerOnGlassDrawableInterval) StartDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerOnGlassDrawableInterval) EndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (s SSCAMetalLayerOnGlassDrawableInterval) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }

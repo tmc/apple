@@ -124,7 +124,7 @@ func NewState() MLState {
 func (s MLState) GetMultiArrayForStateNamedHandler(stateName string, handler MLMultiArrayHandler) {
 	_block1, _cleanup1 := NewMLMultiArrayBlock(handler)
 	defer _cleanup1()
-	objc.Send[objc.ID](s.ID, objc.Sel("getMultiArrayForStateNamed:handler:"), objc.String(stateName), _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("getMultiArrayForStateNamed:handler:"), objc.String(stateName), _block1)
 }
 
 // GetMultiArrayForStateNamedHandlerSync is a synchronous wrapper around [MLState.GetMultiArrayForStateNamedHandler].

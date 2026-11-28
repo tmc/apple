@@ -51,29 +51,16 @@ func TrackSelectionManagerDataSourceFromID(id objc.ID) TrackSelectionManagerData
 	return TrackSelectionManagerDataSource{objectivec.Object{ID: id}}
 }
 
-// NOTE: TrackSelectionManagerDataSource struct embeds objectivec.Object (parent type unavailable) but
-// ITrackSelectionManagerDataSource embeds the parent interface; skip compile-time assertion.
+// Ensure TrackSelectionManagerDataSource implements ITrackSelectionManagerDataSource.
+var _ ITrackSelectionManagerDataSource = TrackSelectionManagerDataSource{}
 
 // An interface definition for the [TrackSelectionManagerDataSource] class.
 type ITrackSelectionManagerDataSource interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (t TrackSelectionManagerDataSource) Init() TrackSelectionManagerDataSource {
-	rv := objc.SendIfResponds[TrackSelectionManagerDataSource](t.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (t TrackSelectionManagerDataSource) Autorelease() TrackSelectionManagerDataSource {
 	rv := objc.SendIfResponds[TrackSelectionManagerDataSource](t.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewTrackSelectionManagerDataSource creates a new TrackSelectionManagerDataSource instance.
-func NewTrackSelectionManagerDataSource() TrackSelectionManagerDataSource {
-	class := getTrackSelectionManagerDataSourceClass()
-	rv := objc.SendIfResponds[TrackSelectionManagerDataSource](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -4,16 +4,16 @@
 //
 // # Key Types
 //
-//   - [ProviderList]
+//   - [KtraceProviderList]
 //   - [KtraceLoggingDataSource]
 //   - [AOTImage]
-//   - [Reporter]
-//   - [RecordInfo]
-//   - [CStringArray]
-//   - [WakeListener]
-//   - [CommandWaiter]
-//   - [KernelDisableWaiter]
-//   - [Recording]
+//   - [KtraceReporter]
+//   - [SignalWaiter]
+//   - [Diagnostics]
+//   - [KtraceCStringArray]
+//   - [KtraceCommandWaiter]
+//   - [KtraceKernelDisableWaiter]
+//   - [KtraceRecordInfo]
 package ktrace
 
 import (

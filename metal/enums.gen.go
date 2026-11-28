@@ -4521,11 +4521,6 @@ func (e MTLTensorError) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/Metal/MTLTensorPlaneType
-type MTLTensorPlaneType int
-
-const ()
-
 // See: https://developer.apple.com/documentation/Metal/MTLTensorUsage
 type MTLTensorUsage uint
 

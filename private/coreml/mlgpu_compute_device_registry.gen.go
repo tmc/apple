@@ -131,7 +131,7 @@ func NewMLGPUComputeDeviceRegistryWithMetalDeviceObserver(observer objectivec.IO
 }
 
 func (m MLGPUComputeDeviceRegistry) RegisterGPUDevices() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("registerGPUDevices"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("registerGPUDevices"))
 }
 func (m MLGPUComputeDeviceRegistry) InitWithMetalDeviceObserver(observer objectivec.IObject) MLGPUComputeDeviceRegistry {
 	rv := objc.SendIfResponds[MLGPUComputeDeviceRegistry](m.ID, objc.Sel("initWithMetalDeviceObserver:"), observer)

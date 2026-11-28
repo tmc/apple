@@ -4,9 +4,9 @@ package gttimeline
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/appkit"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -80,13 +80,13 @@ func NewScrollWheelCapturedScrollView() ScrollWheelCapturedScrollView {
 	return rv
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684429ScrollWheelCapturedScrollViewWithCoder(coder objectivec.IObject) ScrollWheelCapturedScrollView {
+func NewScrollWheelCapturedScrollViewWithCoder(coder objectivec.IObject) ScrollWheelCapturedScrollView {
 	instance := getScrollWheelCapturedScrollViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ScrollWheelCapturedScrollViewFromID(rv)
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684429ScrollWheelCapturedScrollViewWithFrame(frame unsafe.Pointer) ScrollWheelCapturedScrollView {
+func NewScrollWheelCapturedScrollViewWithFrame(frame corefoundation.CGRect) ScrollWheelCapturedScrollView {
 	instance := getScrollWheelCapturedScrollViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return ScrollWheelCapturedScrollViewFromID(rv)

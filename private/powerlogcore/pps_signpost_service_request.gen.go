@@ -46,7 +46,6 @@ func (pc PPSSignpostServiceRequestClass) Alloc() PPSSignpostServiceRequest {
 // # Methods
 //
 //   - [PPSSignpostServiceRequest.EncodeWithCoder]
-//   - [PPSSignpostServiceRequest.InitWithCoder]
 //   - [PPSSignpostServiceRequest.EndDate]
 //   - [PPSSignpostServiceRequest.SetEndDate]
 //   - [PPSSignpostServiceRequest.SourceURL]
@@ -56,6 +55,7 @@ func (pc PPSSignpostServiceRequestClass) Alloc() PPSSignpostServiceRequest {
 //   - [PPSSignpostServiceRequest.Type]
 //   - [PPSSignpostServiceRequest.SetType]
 //   - [PPSSignpostServiceRequest.Uuid]
+//   - [PPSSignpostServiceRequest.InitWithCoder]
 type PPSSignpostServiceRequest struct {
 	objectivec.Object
 }
@@ -73,7 +73,6 @@ var _ IPPSSignpostServiceRequest = PPSSignpostServiceRequest{}
 // # Methods
 //
 //   - [IPPSSignpostServiceRequest.EncodeWithCoder]
-//   - [IPPSSignpostServiceRequest.InitWithCoder]
 //   - [IPPSSignpostServiceRequest.EndDate]
 //   - [IPPSSignpostServiceRequest.SetEndDate]
 //   - [IPPSSignpostServiceRequest.SourceURL]
@@ -83,22 +82,23 @@ var _ IPPSSignpostServiceRequest = PPSSignpostServiceRequest{}
 //   - [IPPSSignpostServiceRequest.Type]
 //   - [IPPSSignpostServiceRequest.SetType]
 //   - [IPPSSignpostServiceRequest.Uuid]
+//   - [IPPSSignpostServiceRequest.InitWithCoder]
 type IPPSSignpostServiceRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) PPSSignpostServiceRequest
 	EndDate() foundation.NSDate
 	SetEndDate(value foundation.NSDate)
 	SourceURL() foundation.NSURL
 	SetSourceURL(value foundation.NSURL)
 	StartDate() foundation.NSDate
 	SetStartDate(value foundation.NSDate)
-	Type() int
-	SetType(value int)
+	Type() int32
+	SetType(value int32)
 	Uuid() foundation.NSUUID
+	InitWithCoder(coder foundation.INSCoder) PPSSignpostServiceRequest
 }
 
 // Init initializes the instance.
@@ -160,11 +160,11 @@ func (p PPSSignpostServiceRequest) StartDate() foundation.NSDate {
 func (p PPSSignpostServiceRequest) SetStartDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStartDate:"), value)
 }
-func (p PPSSignpostServiceRequest) Type() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("type"))
+func (p PPSSignpostServiceRequest) Type() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("type"))
 	return rv
 }
-func (p PPSSignpostServiceRequest) SetType(value int) {
+func (p PPSSignpostServiceRequest) SetType(value int32) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setType:"), value)
 }
 func (p PPSSignpostServiceRequest) Uuid() foundation.NSUUID {

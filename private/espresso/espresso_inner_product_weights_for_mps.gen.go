@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoInnerProductWeightsForMPS] class.
@@ -105,7 +104,7 @@ type IEspressoInnerProductWeightsForMPS interface {
 	RangesForUInt8Kernel() unsafe.Pointer
 	Ready() bool
 	Weights() unsafe.Pointer
-	InitWithParams(params appleneuralengine.InnerProductUniforms) EspressoInnerProductWeightsForMPS
+	InitWithParams(params InnerProductUniforms) EspressoInnerProductWeightsForMPS
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -131,7 +130,7 @@ func NewEspressoInnerProductWeightsForMPS() EspressoInnerProductWeightsForMPS {
 	return rv
 }
 
-func NewEspressoInnerProductWeightsForMPSWithParams(params appleneuralengine.InnerProductUniforms) EspressoInnerProductWeightsForMPS {
+func NewEspressoInnerProductWeightsForMPSWithParams(params InnerProductUniforms) EspressoInnerProductWeightsForMPS {
 	instance := getEspressoInnerProductWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoInnerProductWeightsForMPSFromID(rv)
@@ -158,7 +157,7 @@ func (e EspressoInnerProductWeightsForMPS) LookupTableForUInt8Kernel() unsafe.Po
 	return rv
 }
 func (e EspressoInnerProductWeightsForMPS) Purge() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("purge"))
 }
 func (e EspressoInnerProductWeightsForMPS) RangesForUInt8Kernel() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("rangesForUInt8Kernel"))
@@ -172,7 +171,7 @@ func (e EspressoInnerProductWeightsForMPS) Weights() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("weights"))
 	return rv
 }
-func (e EspressoInnerProductWeightsForMPS) InitWithParams(params appleneuralengine.InnerProductUniforms) EspressoInnerProductWeightsForMPS {
+func (e EspressoInnerProductWeightsForMPS) InitWithParams(params InnerProductUniforms) EspressoInnerProductWeightsForMPS {
 	rv := objc.SendIfResponds[EspressoInnerProductWeightsForMPS](e.ID, objc.Sel("initWithParams:"), params)
 	return rv
 }

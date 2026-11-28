@@ -93,7 +93,7 @@ type IAVMetricMediaResourceRequestEvent interface {
 
 	// Topic: Inspecting the event
 
-	ByteRange() foundation.Range
+	ByteRange() foundation.NSRange
 	ErrorEvent() IAVMetricErrorEvent
 	NetworkTransactionMetrics() foundation.URLSessionTaskMetrics
 	RequestEndTime() foundation.NSDate
@@ -146,9 +146,9 @@ func NewMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMe
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/byteRange
-func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.Range {
+func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](m.ID, objc.Sel("byteRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/errorEvent

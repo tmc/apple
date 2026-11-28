@@ -11,26 +11,20 @@ import (
 type SignpostSupportTimeInterval interface {
 	objectivec.IObject
 
-	// EndMachContinuousTime protocol.
-	EndMachContinuousTime() uint64
-
-	// DurationSeconds protocol.
-	DurationSeconds() float32
-
-	// StartMachContinuousTime protocol.
-	StartMachContinuousTime() uint64
-
 	// DurationMachContinuousTime protocol.
 	DurationMachContinuousTime() uint64
 
 	// DurationMs protocol.
 	DurationMs() float64
 
-	// StartMs protocol.
-	StartMs() float64
-
 	// DurationNanoseconds protocol.
 	DurationNanoseconds() uint64
+
+	// DurationSeconds protocol.
+	DurationSeconds() float32
+
+	// EndMachContinuousTime protocol.
+	EndMachContinuousTime() uint64
 
 	// EndMs protocol.
 	EndMs() float64
@@ -40,6 +34,12 @@ type SignpostSupportTimeInterval interface {
 
 	// EndSeconds protocol.
 	EndSeconds() float64
+
+	// StartMachContinuousTime protocol.
+	StartMachContinuousTime() uint64
+
+	// StartMs protocol.
+	StartMs() float64
 
 	// StartNanoseconds protocol.
 	StartNanoseconds() uint64
@@ -68,18 +68,6 @@ func SignpostSupportTimeIntervalObjectFromID(id objc.ID) SignpostSupportTimeInte
 	}
 }
 
-func (o SignpostSupportTimeIntervalObject) EndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("endMachContinuousTime"))
-	return rv
-}
-func (o SignpostSupportTimeIntervalObject) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](o.ID, objc.Sel("durationSeconds"))
-	return rv
-}
-func (o SignpostSupportTimeIntervalObject) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
 func (o SignpostSupportTimeIntervalObject) DurationMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("durationMachContinuousTime"))
 	return rv
@@ -88,12 +76,16 @@ func (o SignpostSupportTimeIntervalObject) DurationMs() float64 {
 	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("durationMs"))
 	return rv
 }
-func (o SignpostSupportTimeIntervalObject) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("startMs"))
-	return rv
-}
 func (o SignpostSupportTimeIntervalObject) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (o SignpostSupportTimeIntervalObject) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](o.ID, objc.Sel("durationSeconds"))
+	return rv
+}
+func (o SignpostSupportTimeIntervalObject) EndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("endMachContinuousTime"))
 	return rv
 }
 func (o SignpostSupportTimeIntervalObject) EndMs() float64 {
@@ -106,6 +98,14 @@ func (o SignpostSupportTimeIntervalObject) EndNanoseconds() uint64 {
 }
 func (o SignpostSupportTimeIntervalObject) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("endSeconds"))
+	return rv
+}
+func (o SignpostSupportTimeIntervalObject) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("startMachContinuousTime"))
+	return rv
+}
+func (o SignpostSupportTimeIntervalObject) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("startMs"))
 	return rv
 }
 func (o SignpostSupportTimeIntervalObject) StartNanoseconds() uint64 {

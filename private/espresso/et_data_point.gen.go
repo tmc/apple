@@ -114,13 +114,13 @@ func (e ETDataPoint) ImageWithKey(key objectivec.IObject) appleneuralengine.VIma
 }
 func (e ETDataPoint) IterateBuffersByKey(key VoidHandler) {
 	_block0, _ := NewVoidBlock(key)
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("iterateBuffersByKey:"), _block0)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("iterateBuffersByKey:"), _block0)
 }
 func (e ETDataPoint) SetDataSizeForKeyFreeWhenDone(data *float32, size uint64, key objectivec.IObject, done bool) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), data, size, key, done)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), data, size, key, done)
 }
 func (e ETDataPoint) SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setImage:forKey:"), image, key)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImage:forKey:"), image, key)
 }
 
 // IterateBuffersByKeySync is a synchronous wrapper around [ETDataPoint.IterateBuffersByKey].

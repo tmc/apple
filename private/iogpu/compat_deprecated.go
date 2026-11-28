@@ -17,7 +17,7 @@ import (
 // Deprecated: use NewIOGPUMTLEventWithDeviceRef.
 //
 //go:fix inline
-func NewGPUMTLEventWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
+func NewGPUMTLEventWithDeviceRef(ref *IOGPUDevice) IOGPUMTLEvent {
 	return NewIOGPUMTLEventWithDeviceRef(ref)
 }
 
@@ -26,7 +26,7 @@ func NewGPUMTLEventWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
 // Deprecated: use NewIOGPUMTLEventWithDeviceRefOptions.
 //
 //go:fix inline
-func NewGPUMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent {
+func NewGPUMTLEventWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMTLEvent {
 	return NewIOGPUMTLEventWithDeviceRefOptions(ref, options)
 }
 
@@ -35,7 +35,7 @@ func NewGPUMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEv
 // Deprecated: use NewIOGPUMTLFenceWithDevice.
 //
 //go:fix inline
-func NewGPUMTLFenceWithDevice(device *uintptr) IOGPUMTLFence {
+func NewGPUMTLFenceWithDevice(device *IOGPUDevice) IOGPUMTLFence {
 	return NewIOGPUMTLFenceWithDevice(device)
 }
 
@@ -44,7 +44,7 @@ func NewGPUMTLFenceWithDevice(device *uintptr) IOGPUMTLFence {
 // Deprecated: use NewIOGPUMTLLateEvalEventWithDevice.
 //
 //go:fix inline
-func NewGPUMTLLateEvalEventWithDevice(device *uintptr) IOGPUMTLLateEvalEvent {
+func NewGPUMTLLateEvalEventWithDevice(device *IOGPUDevice) IOGPUMTLLateEvalEvent {
 	return NewIOGPUMTLLateEvalEventWithDevice(device)
 }
 

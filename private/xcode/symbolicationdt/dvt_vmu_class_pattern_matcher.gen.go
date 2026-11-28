@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -48,15 +47,12 @@ func (dc DvtVMUClassPatternMatcherClass) Alloc() DvtVMUClassPatternMatcher {
 
 // # Methods
 //
-//   - [DvtVMUClassPatternMatcher.IsMatchingKindOfClass]
-//   - [DvtVMUClassPatternMatcher.Dealloc]
-//   - [DvtVMUClassPatternMatcher.ResetCachedMatches]
+//   - [DvtVMUClassPatternMatcher._matchesClassInfo]
 //   - [DvtVMUClassPatternMatcher._parseMallocSizePatternError]
 //   - [DvtVMUClassPatternMatcher._regexMatchesName]
-//   - [DvtVMUClassPatternMatcher._matchesClassInfo]
-//   - [DvtVMUClassPatternMatcher.MatchesNodeDetailsOrNodeDescription]
+//   - [DvtVMUClassPatternMatcher.ResetCachedMatches]
 //   - [DvtVMUClassPatternMatcher.InitWithPatternForArgumentError]
-//   - [DvtVMUClassPatternMatcher.MatchingKindOfClass]
+//   - [DvtVMUClassPatternMatcher.IsMatchingKindOfClass]
 //   - [DvtVMUClassPatternMatcher.SetMatchingKindOfClass]
 type DvtVMUClassPatternMatcher struct {
 	objectivec.Object
@@ -79,30 +75,24 @@ var _ IDvtVMUClassPatternMatcher = DvtVMUClassPatternMatcher{}
 //
 // # Methods
 //
-//   - [IDvtVMUClassPatternMatcher.IsMatchingKindOfClass]
-//   - [IDvtVMUClassPatternMatcher.Dealloc]
-//   - [IDvtVMUClassPatternMatcher.ResetCachedMatches]
+//   - [IDvtVMUClassPatternMatcher._matchesClassInfo]
 //   - [IDvtVMUClassPatternMatcher._parseMallocSizePatternError]
 //   - [IDvtVMUClassPatternMatcher._regexMatchesName]
-//   - [IDvtVMUClassPatternMatcher._matchesClassInfo]
-//   - [IDvtVMUClassPatternMatcher.MatchesNodeDetailsOrNodeDescription]
+//   - [IDvtVMUClassPatternMatcher.ResetCachedMatches]
 //   - [IDvtVMUClassPatternMatcher.InitWithPatternForArgumentError]
-//   - [IDvtVMUClassPatternMatcher.MatchingKindOfClass]
+//   - [IDvtVMUClassPatternMatcher.IsMatchingKindOfClass]
 //   - [IDvtVMUClassPatternMatcher.SetMatchingKindOfClass]
 type IDvtVMUClassPatternMatcher interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	IsMatchingKindOfClass() bool
-	Dealloc()
-	ResetCachedMatches()
-	_parseMallocSizePatternError(pattern objectivec.IObject) (bool, error)
-	_regexMatchesName(_regex *kernel.ID, name objectivec.IObject) bool
 	_matchesClassInfo(info objectivec.IObject) bool
-	MatchesNodeDetailsOrNodeDescription(details unsafe.Pointer, description objectivec.IObject) bool
+	_parseMallocSizePatternError(pattern objectivec.IObject) (bool, error)
+	_regexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) bool
+	ResetCachedMatches()
 	InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error)
-	MatchingKindOfClass() bool
+	IsMatchingKindOfClass() bool
 	SetMatchingKindOfClass(value bool)
 }
 
@@ -125,7 +115,7 @@ func NewDvtVMUClassPatternMatcher() DvtVMUClassPatternMatcher {
 	return rv
 }
 
-func NewDVT_VMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error) {
+func NewDvtVMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUClassPatternMatcherClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
@@ -139,19 +129,27 @@ func NewDVT_VMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec
 	return DvtVMUClassPatternMatcherFromID(rv), nil
 }
 
-func (d DvtVMUClassPatternMatcher) IsMatchingKindOfClass() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMatchingKindOfClass"))
+func (d DvtVMUClassPatternMatcher) _matchesClassInfo(info objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_matchesClassInfo:"), info)
 	return rv
 }
-func (d DvtVMUClassPatternMatcher) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
+
+// MatchesClassInfo is an exported wrapper for the private method _matchesClassInfo.
+func (d DvtVMUClassPatternMatcher) MatchesClassInfo(info objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_matchesClassInfo:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_matchesClassInfo:"}
+		return false, err
+	}
+	return d._matchesClassInfo(info), nil
 }
-func (d DvtVMUClassPatternMatcher) ResetCachedMatches() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resetCachedMatches"))
+
+// CanMatchesClassInfo reports whether the receiver responds to the private selector _matchesClassInfo:.
+func (d DvtVMUClassPatternMatcher) CanMatchesClassInfo() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_matchesClassInfo:"))
 }
 func (d DvtVMUClassPatternMatcher) _parseMallocSizePatternError(pattern objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -176,13 +174,13 @@ func (d DvtVMUClassPatternMatcher) ParseMallocSizePatternError(pattern objective
 func (d DvtVMUClassPatternMatcher) CanParseMallocSizePatternError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_parseMallocSizePattern:error:"))
 }
-func (d DvtVMUClassPatternMatcher) _regexMatchesName(_regex *kernel.ID, name objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_regex:matchesName:"), unsafe.Pointer(_regex), name)
+func (d DvtVMUClassPatternMatcher) _regexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_regex:matchesName:"), _regex, name)
 	return rv
 }
 
 // RegexMatchesName is an exported wrapper for the private method _regexMatchesName.
-func (d DvtVMUClassPatternMatcher) RegexMatchesName(_regex *kernel.ID, name objectivec.IObject) (bool, error) {
+func (d DvtVMUClassPatternMatcher) RegexMatchesName(_regex unsafe.Pointer, name objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_regex:matchesName:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_regex:matchesName:"}
 		return false, err
@@ -194,31 +192,12 @@ func (d DvtVMUClassPatternMatcher) RegexMatchesName(_regex *kernel.ID, name obje
 func (d DvtVMUClassPatternMatcher) CanRegexMatchesName() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_regex:matchesName:"))
 }
-func (d DvtVMUClassPatternMatcher) _matchesClassInfo(info objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_matchesClassInfo:"), info)
-	return rv
-}
-
-// MatchesClassInfo is an exported wrapper for the private method _matchesClassInfo.
-func (d DvtVMUClassPatternMatcher) MatchesClassInfo(info objectivec.IObject) (bool, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_matchesClassInfo:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_matchesClassInfo:"}
-		return false, err
-	}
-	return d._matchesClassInfo(info), nil
-}
-
-// CanMatchesClassInfo reports whether the receiver responds to the private selector _matchesClassInfo:.
-func (d DvtVMUClassPatternMatcher) CanMatchesClassInfo() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_matchesClassInfo:"))
-}
-func (d DvtVMUClassPatternMatcher) MatchesNodeDetailsOrNodeDescription(details unsafe.Pointer, description objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("matchesNodeDetails:orNodeDescription:"), details, description)
-	return rv
+func (d DvtVMUClassPatternMatcher) ResetCachedMatches() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resetCachedMatches"))
 }
 func (d DvtVMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUClassPatternMatcher), foundation.NSErrorFrom(errorPtr)
@@ -227,8 +206,8 @@ func (d DvtVMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objec
 
 }
 
-func (d DvtVMUClassPatternMatcher) MatchingKindOfClass() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("matchingKindOfClass"))
+func (d DvtVMUClassPatternMatcher) IsMatchingKindOfClass() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMatchingKindOfClass"))
 	return rv
 }
 func (d DvtVMUClassPatternMatcher) SetMatchingKindOfClass(value bool) {

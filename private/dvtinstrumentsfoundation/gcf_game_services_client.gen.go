@@ -183,8 +183,8 @@ func (g GCFGameServicesClient) SetBaseProxy(value IGCFGameServicesClient) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBaseProxy:"), value)
 }
 func (g GCFGameServicesClient) Connection() foundation.NSXPCConnection {
-	rv := objc.SendIfResponds[foundation.NSXPCConnection](g.ID, objc.Sel("connection"))
-	return foundation.NSXPCConnection(rv)
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connection"))
+	return foundation.NSXPCConnectionFromID(objc.ID(rv))
 }
 func (g GCFGameServicesClient) SetConnection(value foundation.NSXPCConnection) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setConnection:"), value)
@@ -197,8 +197,8 @@ func (g GCFGameServicesClient) SetDataUpdateDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDataUpdateDelegate:"), value)
 }
 func (g GCFGameServicesClient) DataUpdateDelegates() foundation.NSHashTable {
-	rv := objc.SendIfResponds[foundation.NSHashTable](g.ID, objc.Sel("dataUpdateDelegates"))
-	return foundation.NSHashTable(rv)
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataUpdateDelegates"))
+	return foundation.NSHashTableFromID(objc.ID(rv))
 }
 func (g GCFGameServicesClient) SetDataUpdateDelegates(value foundation.NSHashTable) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDataUpdateDelegates:"), value)

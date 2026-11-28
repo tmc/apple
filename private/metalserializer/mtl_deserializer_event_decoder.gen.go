@@ -46,18 +46,18 @@ func (mc MTLDeserializerEventDecoderClass) Alloc() MTLDeserializerEventDecoder {
 
 // # Methods
 //
-//   - [MTLDeserializerEventDecoder.Fault]
-//   - [MTLDeserializerEventDecoder.DecodeWithHeaderWithIterator]
 //   - [MTLDeserializerEventDecoder.DecodeSignalEventWithIterator]
 //   - [MTLDeserializerEventDecoder.DecodeWaitForEventWithIterator]
 //   - [MTLDeserializerEventDecoder.DecodeWaitForEventTimeoutWithIterator]
+//   - [MTLDeserializerEventDecoder.DecodeWithHeaderWithIterator]
+//   - [MTLDeserializerEventDecoder.Fault]
 //   - [MTLDeserializerEventDecoder.ReadCommandWithIteratorExpectedSizeInto]
-//   - [MTLDeserializerEventDecoder.InitWithDeserializerCommandBuffer]
 //   - [MTLDeserializerEventDecoder.Type]
+//   - [MTLDeserializerEventDecoder.InitWithDeserializerCommandBuffer]
+//   - [MTLDeserializerEventDecoder.DebugDescription]
+//   - [MTLDeserializerEventDecoder.Description]
 //   - [MTLDeserializerEventDecoder.Hash]
 //   - [MTLDeserializerEventDecoder.Superclass]
-//   - [MTLDeserializerEventDecoder.Description]
-//   - [MTLDeserializerEventDecoder.DebugDescription]
 type MTLDeserializerEventDecoder struct {
 	objectivec.Object
 }
@@ -74,35 +74,35 @@ var _ IMTLDeserializerEventDecoder = MTLDeserializerEventDecoder{}
 //
 // # Methods
 //
-//   - [IMTLDeserializerEventDecoder.Fault]
-//   - [IMTLDeserializerEventDecoder.DecodeWithHeaderWithIterator]
 //   - [IMTLDeserializerEventDecoder.DecodeSignalEventWithIterator]
 //   - [IMTLDeserializerEventDecoder.DecodeWaitForEventWithIterator]
 //   - [IMTLDeserializerEventDecoder.DecodeWaitForEventTimeoutWithIterator]
+//   - [IMTLDeserializerEventDecoder.DecodeWithHeaderWithIterator]
+//   - [IMTLDeserializerEventDecoder.Fault]
 //   - [IMTLDeserializerEventDecoder.ReadCommandWithIteratorExpectedSizeInto]
-//   - [IMTLDeserializerEventDecoder.InitWithDeserializerCommandBuffer]
 //   - [IMTLDeserializerEventDecoder.Type]
+//   - [IMTLDeserializerEventDecoder.InitWithDeserializerCommandBuffer]
+//   - [IMTLDeserializerEventDecoder.DebugDescription]
+//   - [IMTLDeserializerEventDecoder.Description]
 //   - [IMTLDeserializerEventDecoder.Hash]
 //   - [IMTLDeserializerEventDecoder.Superclass]
-//   - [IMTLDeserializerEventDecoder.Description]
-//   - [IMTLDeserializerEventDecoder.DebugDescription]
 type IMTLDeserializerEventDecoder interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Fault()
-	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
 	DecodeSignalEventWithIterator(event unsafe.Pointer, iterator objectivec.IObject)
 	DecodeWaitForEventWithIterator(event unsafe.Pointer, iterator objectivec.IObject)
 	DecodeWaitForEventTimeoutWithIterator(timeout unsafe.Pointer, iterator objectivec.IObject)
+	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
+	Fault()
 	ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer)
-	InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder
 	Type() byte
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -124,18 +124,12 @@ func NewMTLDeserializerEventDecoder() MTLDeserializerEventDecoder {
 	return rv
 }
 
-func NewDeserializerEventDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder {
+func NewMTLDeserializerEventDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder {
 	instance := getMTLDeserializerEventDecoderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)
 	return MTLDeserializerEventDecoderFromID(rv)
 }
 
-func (m MTLDeserializerEventDecoder) Fault() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
-}
-func (m MTLDeserializerEventDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
-}
 func (m MTLDeserializerEventDecoder) DecodeSignalEventWithIterator(event unsafe.Pointer, iterator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSignalEvent:withIterator:"), event, iterator)
 }
@@ -145,6 +139,12 @@ func (m MTLDeserializerEventDecoder) DecodeWaitForEventWithIterator(event unsafe
 func (m MTLDeserializerEventDecoder) DecodeWaitForEventTimeoutWithIterator(timeout unsafe.Pointer, iterator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWaitForEventTimeout:withIterator:"), timeout, iterator)
 }
+func (m MTLDeserializerEventDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+}
+func (m MTLDeserializerEventDecoder) Fault() {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
+}
 func (m MTLDeserializerEventDecoder) ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
 }
@@ -153,23 +153,23 @@ func (m MTLDeserializerEventDecoder) InitWithDeserializerCommandBuffer(deseriali
 	return rv
 }
 
-func (m MTLDeserializerEventDecoder) Type() byte {
-	rv := objc.SendIfResponds[byte](m.ID, objc.Sel("type"))
-	return rv
-}
-func (m MTLDeserializerEventDecoder) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
-	return rv
-}
-func (m MTLDeserializerEventDecoder) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (m MTLDeserializerEventDecoder) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (m MTLDeserializerEventDecoder) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MTLDeserializerEventDecoder) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (m MTLDeserializerEventDecoder) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
+	return rv
+}
+func (m MTLDeserializerEventDecoder) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
+	return rv
+}
+func (m MTLDeserializerEventDecoder) Type() byte {
+	rv := objc.SendIfResponds[byte](m.ID, objc.Sel("type"))
+	return rv
 }

@@ -100,8 +100,8 @@ type IIOGPUMTLEvent interface {
 	SetEnableBarrier(value bool)
 	EventName() uint32
 	SupportsRollback() bool
-	InitWithDeviceRef(ref *uintptr) IOGPUMTLEvent
-	InitWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent
+	InitWithDeviceRef(ref *IOGPUDevice) IOGPUMTLEvent
+	InitWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMTLEvent
 }
 
 // Init initializes the instance.
@@ -123,13 +123,13 @@ func NewIOGPUMTLEvent() IOGPUMTLEvent {
 	return rv
 }
 
-func NewIOGPUMTLEventWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
+func NewIOGPUMTLEventWithDeviceRef(ref *IOGPUDevice) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return IOGPUMTLEventFromID(rv)
 }
 
-func NewIOGPUMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent {
+func NewIOGPUMTLEventWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return IOGPUMTLEventFromID(rv)
@@ -243,11 +243,11 @@ func (i IOGPUMTLEvent) IsSharedEvent() (bool, error) {
 func (i IOGPUMTLEvent) CanIsSharedEvent() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_isSharedEvent"))
 }
-func (i IOGPUMTLEvent) InitWithDeviceRef(ref *uintptr) IOGPUMTLEvent {
+func (i IOGPUMTLEvent) InitWithDeviceRef(ref *IOGPUDevice) IOGPUMTLEvent {
 	rv := objc.SendIfResponds[IOGPUMTLEvent](i.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return rv
 }
-func (i IOGPUMTLEvent) InitWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMTLEvent {
+func (i IOGPUMTLEvent) InitWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMTLEvent {
 	rv := objc.SendIfResponds[IOGPUMTLEvent](i.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return rv
 }

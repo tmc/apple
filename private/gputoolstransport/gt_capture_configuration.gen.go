@@ -45,20 +45,20 @@ func (gc GTCaptureConfigurationClass) Alloc() GTCaptureConfiguration {
 
 // # Methods
 //
-//   - [GTCaptureConfiguration.EncodeWithCoder]
-//   - [GTCaptureConfiguration.InitWithCoder]
-//   - [GTCaptureConfiguration.EnablePresentDownload]
-//   - [GTCaptureConfiguration.SetEnablePresentDownload]
-//   - [GTCaptureConfiguration.PresentDownloadSize]
-//   - [GTCaptureConfiguration.SetPresentDownloadSize]
-//   - [GTCaptureConfiguration.EnableLogErrors]
-//   - [GTCaptureConfiguration.SetEnableLogErrors]
 //   - [GTCaptureConfiguration.DisableHashResources]
 //   - [GTCaptureConfiguration.SetDisableHashResources]
-//   - [GTCaptureConfiguration.WaitEventTimeout]
-//   - [GTCaptureConfiguration.SetWaitEventTimeout]
+//   - [GTCaptureConfiguration.EnableLogErrors]
+//   - [GTCaptureConfiguration.SetEnableLogErrors]
+//   - [GTCaptureConfiguration.EnablePresentDownload]
+//   - [GTCaptureConfiguration.SetEnablePresentDownload]
+//   - [GTCaptureConfiguration.EncodeWithCoder]
 //   - [GTCaptureConfiguration.MaxDownloadCommandBuffers]
 //   - [GTCaptureConfiguration.SetMaxDownloadCommandBuffers]
+//   - [GTCaptureConfiguration.PresentDownloadSize]
+//   - [GTCaptureConfiguration.SetPresentDownloadSize]
+//   - [GTCaptureConfiguration.WaitEventTimeout]
+//   - [GTCaptureConfiguration.SetWaitEventTimeout]
+//   - [GTCaptureConfiguration.InitWithCoder]
 type GTCaptureConfiguration struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ IGTCaptureConfiguration = GTCaptureConfiguration{}
 //
 // # Methods
 //
-//   - [IGTCaptureConfiguration.EncodeWithCoder]
-//   - [IGTCaptureConfiguration.InitWithCoder]
-//   - [IGTCaptureConfiguration.EnablePresentDownload]
-//   - [IGTCaptureConfiguration.SetEnablePresentDownload]
-//   - [IGTCaptureConfiguration.PresentDownloadSize]
-//   - [IGTCaptureConfiguration.SetPresentDownloadSize]
-//   - [IGTCaptureConfiguration.EnableLogErrors]
-//   - [IGTCaptureConfiguration.SetEnableLogErrors]
 //   - [IGTCaptureConfiguration.DisableHashResources]
 //   - [IGTCaptureConfiguration.SetDisableHashResources]
-//   - [IGTCaptureConfiguration.WaitEventTimeout]
-//   - [IGTCaptureConfiguration.SetWaitEventTimeout]
+//   - [IGTCaptureConfiguration.EnableLogErrors]
+//   - [IGTCaptureConfiguration.SetEnableLogErrors]
+//   - [IGTCaptureConfiguration.EnablePresentDownload]
+//   - [IGTCaptureConfiguration.SetEnablePresentDownload]
+//   - [IGTCaptureConfiguration.EncodeWithCoder]
 //   - [IGTCaptureConfiguration.MaxDownloadCommandBuffers]
 //   - [IGTCaptureConfiguration.SetMaxDownloadCommandBuffers]
+//   - [IGTCaptureConfiguration.PresentDownloadSize]
+//   - [IGTCaptureConfiguration.SetPresentDownloadSize]
+//   - [IGTCaptureConfiguration.WaitEventTimeout]
+//   - [IGTCaptureConfiguration.SetWaitEventTimeout]
+//   - [IGTCaptureConfiguration.InitWithCoder]
 type IGTCaptureConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureConfiguration
-	EnablePresentDownload() bool
-	SetEnablePresentDownload(value bool)
-	PresentDownloadSize() uint32
-	SetPresentDownloadSize(value uint32)
-	EnableLogErrors() bool
-	SetEnableLogErrors(value bool)
 	DisableHashResources() bool
 	SetDisableHashResources(value bool)
-	WaitEventTimeout() uint32
-	SetWaitEventTimeout(value uint32)
+	EnableLogErrors() bool
+	SetEnableLogErrors(value bool)
+	EnablePresentDownload() bool
+	SetEnablePresentDownload(value bool)
+	EncodeWithCoder(coder foundation.INSCoder)
 	MaxDownloadCommandBuffers() uint32
 	SetMaxDownloadCommandBuffers(value uint32)
+	PresentDownloadSize() uint32
+	SetPresentDownloadSize(value uint32)
+	WaitEventTimeout() uint32
+	SetWaitEventTimeout(value uint32)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureConfiguration
 }
 
 // Init initializes the instance.
@@ -148,19 +148,12 @@ func (_GTCaptureConfigurationClass GTCaptureConfigurationClass) SupportsSecureCo
 	return rv
 }
 
-func (g GTCaptureConfiguration) EnablePresentDownload() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enablePresentDownload"))
+func (g GTCaptureConfiguration) DisableHashResources() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableHashResources"))
 	return rv
 }
-func (g GTCaptureConfiguration) SetEnablePresentDownload(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnablePresentDownload:"), value)
-}
-func (g GTCaptureConfiguration) PresentDownloadSize() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("presentDownloadSize"))
-	return rv
-}
-func (g GTCaptureConfiguration) SetPresentDownloadSize(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPresentDownloadSize:"), value)
+func (g GTCaptureConfiguration) SetDisableHashResources(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableHashResources:"), value)
 }
 func (g GTCaptureConfiguration) EnableLogErrors() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableLogErrors"))
@@ -169,19 +162,12 @@ func (g GTCaptureConfiguration) EnableLogErrors() bool {
 func (g GTCaptureConfiguration) SetEnableLogErrors(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableLogErrors:"), value)
 }
-func (g GTCaptureConfiguration) DisableHashResources() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableHashResources"))
+func (g GTCaptureConfiguration) EnablePresentDownload() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enablePresentDownload"))
 	return rv
 }
-func (g GTCaptureConfiguration) SetDisableHashResources(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableHashResources:"), value)
-}
-func (g GTCaptureConfiguration) WaitEventTimeout() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("waitEventTimeout"))
-	return rv
-}
-func (g GTCaptureConfiguration) SetWaitEventTimeout(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitEventTimeout:"), value)
+func (g GTCaptureConfiguration) SetEnablePresentDownload(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnablePresentDownload:"), value)
 }
 func (g GTCaptureConfiguration) MaxDownloadCommandBuffers() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("maxDownloadCommandBuffers"))
@@ -189,4 +175,18 @@ func (g GTCaptureConfiguration) MaxDownloadCommandBuffers() uint32 {
 }
 func (g GTCaptureConfiguration) SetMaxDownloadCommandBuffers(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxDownloadCommandBuffers:"), value)
+}
+func (g GTCaptureConfiguration) PresentDownloadSize() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("presentDownloadSize"))
+	return rv
+}
+func (g GTCaptureConfiguration) SetPresentDownloadSize(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPresentDownloadSize:"), value)
+}
+func (g GTCaptureConfiguration) WaitEventTimeout() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("waitEventTimeout"))
+	return rv
+}
+func (g GTCaptureConfiguration) SetWaitEventTimeout(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitEventTimeout:"), value)
 }

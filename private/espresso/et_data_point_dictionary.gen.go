@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [ETDataPointDictionary] class.
@@ -79,7 +78,7 @@ type IETDataPointDictionary interface {
 	DataArrayForKeyError(key objectivec.IObject) (objectivec.IObject, error)
 	DataForKeyError(key objectivec.IObject) (unsafe.Pointer, error)
 	SetDataSizeForKeyFreeWhenDone(size uint64, key objectivec.IObject, done bool) (float32, bool)
-	SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool
+	SetImageForKey(image VImageBuffer, key objectivec.IObject) bool
 }
 
 // Init initializes the instance.
@@ -126,7 +125,7 @@ func (e ETDataPointDictionary) SetDataSizeForKeyFreeWhenDone(size uint64, key ob
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), unsafe.Pointer(&data), size, key, done)
 	return data, rv
 }
-func (e ETDataPointDictionary) SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool {
+func (e ETDataPointDictionary) SetImageForKey(image VImageBuffer, key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setImage:forKey:"), image, key)
 	return rv
 }

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,12 +44,10 @@ func (gc GTReplayDecodeABClass) Alloc() GTReplayDecodeAB {
 
 // # Methods
 //
-//   - [GTReplayDecodeAB.DispatchUID]
-//   - [GTReplayDecodeAB.SetDispatchUID]
-//   - [GTReplayDecodeAB.Type]
-//   - [GTReplayDecodeAB.SetType]
 //   - [GTReplayDecodeAB.Index]
 //   - [GTReplayDecodeAB.SetIndex]
+//   - [GTReplayDecodeAB.Type]
+//   - [GTReplayDecodeAB.SetType]
 type GTReplayDecodeAB struct {
 	GTReplayRequest
 }
@@ -67,23 +64,19 @@ var _ IGTReplayDecodeAB = GTReplayDecodeAB{}
 //
 // # Methods
 //
-//   - [IGTReplayDecodeAB.DispatchUID]
-//   - [IGTReplayDecodeAB.SetDispatchUID]
-//   - [IGTReplayDecodeAB.Type]
-//   - [IGTReplayDecodeAB.SetType]
 //   - [IGTReplayDecodeAB.Index]
 //   - [IGTReplayDecodeAB.SetIndex]
+//   - [IGTReplayDecodeAB.Type]
+//   - [IGTReplayDecodeAB.SetType]
 type IGTReplayDecodeAB interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	Type() uint16
-	SetType(value uint16)
 	Index() uint32
 	SetIndex(value uint32)
+	Type() uint16
+	SetType(value uint16)
 }
 
 // Init initializes the instance.
@@ -117,12 +110,12 @@ func NewGTReplayDecodeABWithCoder(coder objectivec.IObject) GTReplayDecodeAB {
 	return GTReplayDecodeABFromID(rv)
 }
 
-func (g GTReplayDecodeAB) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
+func (g GTReplayDecodeAB) Index() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("index"))
 	return rv
 }
-func (g GTReplayDecodeAB) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayDecodeAB) SetIndex(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndex:"), value)
 }
 func (g GTReplayDecodeAB) Type() uint16 {
 	rv := objc.SendIfResponds[uint16](g.ID, objc.Sel("type"))
@@ -130,11 +123,4 @@ func (g GTReplayDecodeAB) Type() uint16 {
 }
 func (g GTReplayDecodeAB) SetType(value uint16) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setType:"), value)
-}
-func (g GTReplayDecodeAB) Index() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("index"))
-	return rv
-}
-func (g GTReplayDecodeAB) SetIndex(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndex:"), value)
 }

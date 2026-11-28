@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,64 +46,63 @@ func (pc PLArchiveManagerClass) Alloc() PLArchiveManager {
 
 // # Methods
 //
-//   - [PLArchiveManager.Disable]
-//   - [PLArchiveManager.Enable]
-//   - [PLArchiveManager.Migrate]
-//   - [PLArchiveManager.GetArchivingCriteria]
-//   - [PLArchiveManager.RunInitialActivity]
-//   - [PLArchiveManager.TrimCleanEnergyLog]
-//   - [PLArchiveManager.MigrateArchive]
-//   - [PLArchiveManager.ScheduleArchiveJobs]
-//   - [PLArchiveManager.Cleanup]
-//   - [PLArchiveManager.TrimExtendedPersistenceLog]
-//   - [PLArchiveManager.TrimXcodeOrganizerLog]
-//   - [PLArchiveManager.DeprecateTablesEPSQL]
-//   - [PLArchiveManager.TrimBackgroundProcessingLog]
-//   - [PLArchiveManager.IsInterrupted]
-//   - [PLArchiveManager.RegisterForArchivingNotificationUsingBlock]
-//   - [PLArchiveManager.DeprecateTables]
-//   - [PLArchiveManager.EliglibleToVacuumEPSQLForDate]
-//   - [PLArchiveManager.DeprecateTablesXCSQL]
-//   - [PLArchiveManager.RunActivityWithLastCompletedDate]
-//   - [PLArchiveManager.RunArchiveJobs]
-//   - [PLArchiveManager.DeprecateTablesBGSQL]
-//   - [PLArchiveManager.Recover]
-//   - [PLArchiveManager.Dealloc]
-//   - [PLArchiveManager.HandleFailureForArchiveEntry]
-//   - [PLArchiveManager.Interval]
-//   - [PLArchiveManager.SetInterval]
-//   - [PLArchiveManager.MustRunInterval]
-//   - [PLArchiveManager.SetMustRunInterval]
-//   - [PLArchiveManager.ArchiveRetention]
-//   - [PLArchiveManager.SetArchiveRetention]
-//   - [PLArchiveManager.PLSQLDBDuration]
-//   - [PLArchiveManager.SetPLSQLDBDuration]
+//   - [PLArchiveManager.BGSQLDBDuration]
+//   - [PLArchiveManager.SetBGSQLDBDuration]
 //   - [PLArchiveManager.CESQLDBDuration]
 //   - [PLArchiveManager.SetCESQLDBDuration]
 //   - [PLArchiveManager.EPSQLDBDuration]
 //   - [PLArchiveManager.SetEPSQLDBDuration]
 //   - [PLArchiveManager.EPSQLVacuumInterval]
 //   - [PLArchiveManager.SetEPSQLVacuumInterval]
-//   - [PLArchiveManager.LastEPSQLVacuumDate]
-//   - [PLArchiveManager.SetLastEPSQLVacuumDate]
+//   - [PLArchiveManager.PLSQLDBDuration]
+//   - [PLArchiveManager.SetPLSQLDBDuration]
 //   - [PLArchiveManager.XCSQLDBDuration]
 //   - [PLArchiveManager.SetXCSQLDBDuration]
-//   - [PLArchiveManager.BGSQLDBDuration]
-//   - [PLArchiveManager.SetBGSQLDBDuration]
 //   - [PLArchiveManager.ArchiveJobs]
 //   - [PLArchiveManager.SetArchiveJobs]
-//   - [PLArchiveManager.Interrupted]
-//   - [PLArchiveManager.SetInterrupted]
-//   - [PLArchiveManager.NotificationBlocks]
-//   - [PLArchiveManager.SetNotificationBlocks]
-//   - [PLArchiveManager.MonotonicResetOccurred]
-//   - [PLArchiveManager.SetMonotonicResetOccurred]
+//   - [PLArchiveManager.ArchiveRetention]
+//   - [PLArchiveManager.SetArchiveRetention]
+//   - [PLArchiveManager.Cleanup]
+//   - [PLArchiveManager.DeprecateTables]
+//   - [PLArchiveManager.DeprecateTablesBGSQL]
+//   - [PLArchiveManager.DeprecateTablesEPSQL]
+//   - [PLArchiveManager.DeprecateTablesXCSQL]
+//   - [PLArchiveManager.Disable]
+//   - [PLArchiveManager.EliglibleToVacuumEPSQLForDate]
+//   - [PLArchiveManager.Enable]
 //   - [PLArchiveManager.Enabled]
 //   - [PLArchiveManager.SetEnabled]
+//   - [PLArchiveManager.GetArchivingCriteria]
+//   - [PLArchiveManager.HandleFailureForArchiveEntry]
+//   - [PLArchiveManager.Interrupted]
+//   - [PLArchiveManager.SetInterrupted]
+//   - [PLArchiveManager.Interval]
+//   - [PLArchiveManager.SetInterval]
+//   - [PLArchiveManager.IsInterrupted]
+//   - [PLArchiveManager.LastEPSQLVacuumDate]
+//   - [PLArchiveManager.SetLastEPSQLVacuumDate]
+//   - [PLArchiveManager.Migrate]
+//   - [PLArchiveManager.MigrateArchive]
+//   - [PLArchiveManager.MonotonicResetOccurred]
+//   - [PLArchiveManager.SetMonotonicResetOccurred]
+//   - [PLArchiveManager.MustRunInterval]
+//   - [PLArchiveManager.SetMustRunInterval]
+//   - [PLArchiveManager.NotificationBlocks]
+//   - [PLArchiveManager.SetNotificationBlocks]
+//   - [PLArchiveManager.Recover]
+//   - [PLArchiveManager.RegisterForArchivingNotificationUsingBlock]
+//   - [PLArchiveManager.RunActivityWithLastCompletedDate]
+//   - [PLArchiveManager.RunArchiveJobs]
+//   - [PLArchiveManager.RunInitialActivity]
+//   - [PLArchiveManager.ScheduleArchiveJobs]
+//   - [PLArchiveManager.TrimBackgroundProcessingLog]
+//   - [PLArchiveManager.TrimCleanEnergyLog]
+//   - [PLArchiveManager.TrimExtendedPersistenceLog]
+//   - [PLArchiveManager.TrimXcodeOrganizerLog]
+//   - [PLArchiveManager.DebugDescription]
+//   - [PLArchiveManager.Description]
 //   - [PLArchiveManager.Hash]
 //   - [PLArchiveManager.Superclass]
-//   - [PLArchiveManager.Description]
-//   - [PLArchiveManager.DebugDescription]
 type PLArchiveManager struct {
 	objectivec.Object
 }
@@ -120,127 +119,125 @@ var _ IPLArchiveManager = PLArchiveManager{}
 //
 // # Methods
 //
-//   - [IPLArchiveManager.Disable]
-//   - [IPLArchiveManager.Enable]
-//   - [IPLArchiveManager.Migrate]
-//   - [IPLArchiveManager.GetArchivingCriteria]
-//   - [IPLArchiveManager.RunInitialActivity]
-//   - [IPLArchiveManager.TrimCleanEnergyLog]
-//   - [IPLArchiveManager.MigrateArchive]
-//   - [IPLArchiveManager.ScheduleArchiveJobs]
-//   - [IPLArchiveManager.Cleanup]
-//   - [IPLArchiveManager.TrimExtendedPersistenceLog]
-//   - [IPLArchiveManager.TrimXcodeOrganizerLog]
-//   - [IPLArchiveManager.DeprecateTablesEPSQL]
-//   - [IPLArchiveManager.TrimBackgroundProcessingLog]
-//   - [IPLArchiveManager.IsInterrupted]
-//   - [IPLArchiveManager.RegisterForArchivingNotificationUsingBlock]
-//   - [IPLArchiveManager.DeprecateTables]
-//   - [IPLArchiveManager.EliglibleToVacuumEPSQLForDate]
-//   - [IPLArchiveManager.DeprecateTablesXCSQL]
-//   - [IPLArchiveManager.RunActivityWithLastCompletedDate]
-//   - [IPLArchiveManager.RunArchiveJobs]
-//   - [IPLArchiveManager.DeprecateTablesBGSQL]
-//   - [IPLArchiveManager.Recover]
-//   - [IPLArchiveManager.Dealloc]
-//   - [IPLArchiveManager.HandleFailureForArchiveEntry]
-//   - [IPLArchiveManager.Interval]
-//   - [IPLArchiveManager.SetInterval]
-//   - [IPLArchiveManager.MustRunInterval]
-//   - [IPLArchiveManager.SetMustRunInterval]
-//   - [IPLArchiveManager.ArchiveRetention]
-//   - [IPLArchiveManager.SetArchiveRetention]
-//   - [IPLArchiveManager.PLSQLDBDuration]
-//   - [IPLArchiveManager.SetPLSQLDBDuration]
+//   - [IPLArchiveManager.BGSQLDBDuration]
+//   - [IPLArchiveManager.SetBGSQLDBDuration]
 //   - [IPLArchiveManager.CESQLDBDuration]
 //   - [IPLArchiveManager.SetCESQLDBDuration]
 //   - [IPLArchiveManager.EPSQLDBDuration]
 //   - [IPLArchiveManager.SetEPSQLDBDuration]
 //   - [IPLArchiveManager.EPSQLVacuumInterval]
 //   - [IPLArchiveManager.SetEPSQLVacuumInterval]
-//   - [IPLArchiveManager.LastEPSQLVacuumDate]
-//   - [IPLArchiveManager.SetLastEPSQLVacuumDate]
+//   - [IPLArchiveManager.PLSQLDBDuration]
+//   - [IPLArchiveManager.SetPLSQLDBDuration]
 //   - [IPLArchiveManager.XCSQLDBDuration]
 //   - [IPLArchiveManager.SetXCSQLDBDuration]
-//   - [IPLArchiveManager.BGSQLDBDuration]
-//   - [IPLArchiveManager.SetBGSQLDBDuration]
 //   - [IPLArchiveManager.ArchiveJobs]
 //   - [IPLArchiveManager.SetArchiveJobs]
-//   - [IPLArchiveManager.Interrupted]
-//   - [IPLArchiveManager.SetInterrupted]
-//   - [IPLArchiveManager.NotificationBlocks]
-//   - [IPLArchiveManager.SetNotificationBlocks]
-//   - [IPLArchiveManager.MonotonicResetOccurred]
-//   - [IPLArchiveManager.SetMonotonicResetOccurred]
+//   - [IPLArchiveManager.ArchiveRetention]
+//   - [IPLArchiveManager.SetArchiveRetention]
+//   - [IPLArchiveManager.Cleanup]
+//   - [IPLArchiveManager.DeprecateTables]
+//   - [IPLArchiveManager.DeprecateTablesBGSQL]
+//   - [IPLArchiveManager.DeprecateTablesEPSQL]
+//   - [IPLArchiveManager.DeprecateTablesXCSQL]
+//   - [IPLArchiveManager.Disable]
+//   - [IPLArchiveManager.EliglibleToVacuumEPSQLForDate]
+//   - [IPLArchiveManager.Enable]
 //   - [IPLArchiveManager.Enabled]
 //   - [IPLArchiveManager.SetEnabled]
+//   - [IPLArchiveManager.GetArchivingCriteria]
+//   - [IPLArchiveManager.HandleFailureForArchiveEntry]
+//   - [IPLArchiveManager.Interrupted]
+//   - [IPLArchiveManager.SetInterrupted]
+//   - [IPLArchiveManager.Interval]
+//   - [IPLArchiveManager.SetInterval]
+//   - [IPLArchiveManager.IsInterrupted]
+//   - [IPLArchiveManager.LastEPSQLVacuumDate]
+//   - [IPLArchiveManager.SetLastEPSQLVacuumDate]
+//   - [IPLArchiveManager.Migrate]
+//   - [IPLArchiveManager.MigrateArchive]
+//   - [IPLArchiveManager.MonotonicResetOccurred]
+//   - [IPLArchiveManager.SetMonotonicResetOccurred]
+//   - [IPLArchiveManager.MustRunInterval]
+//   - [IPLArchiveManager.SetMustRunInterval]
+//   - [IPLArchiveManager.NotificationBlocks]
+//   - [IPLArchiveManager.SetNotificationBlocks]
+//   - [IPLArchiveManager.Recover]
+//   - [IPLArchiveManager.RegisterForArchivingNotificationUsingBlock]
+//   - [IPLArchiveManager.RunActivityWithLastCompletedDate]
+//   - [IPLArchiveManager.RunArchiveJobs]
+//   - [IPLArchiveManager.RunInitialActivity]
+//   - [IPLArchiveManager.ScheduleArchiveJobs]
+//   - [IPLArchiveManager.TrimBackgroundProcessingLog]
+//   - [IPLArchiveManager.TrimCleanEnergyLog]
+//   - [IPLArchiveManager.TrimExtendedPersistenceLog]
+//   - [IPLArchiveManager.TrimXcodeOrganizerLog]
+//   - [IPLArchiveManager.DebugDescription]
+//   - [IPLArchiveManager.Description]
 //   - [IPLArchiveManager.Hash]
 //   - [IPLArchiveManager.Superclass]
-//   - [IPLArchiveManager.Description]
-//   - [IPLArchiveManager.DebugDescription]
 type IPLArchiveManager interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Disable()
-	Enable()
-	Migrate()
-	GetArchivingCriteria() objectivec.IObject
-	RunInitialActivity()
-	TrimCleanEnergyLog()
-	MigrateArchive(archive objectivec.IObject)
-	ScheduleArchiveJobs()
-	Cleanup()
-	TrimExtendedPersistenceLog()
-	TrimXcodeOrganizerLog()
-	DeprecateTablesEPSQL()
-	TrimBackgroundProcessingLog()
-	IsInterrupted() bool
-	RegisterForArchivingNotificationUsingBlock(block unsafe.Pointer)
-	DeprecateTables()
-	EliglibleToVacuumEPSQLForDate(date objectivec.IObject) bool
-	DeprecateTablesXCSQL()
-	RunActivityWithLastCompletedDate(date objectivec.IObject)
-	RunArchiveJobs()
-	DeprecateTablesBGSQL()
-	Recover()
-	Dealloc()
-	HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject)
-	Interval() float64
-	SetInterval(value float64)
-	MustRunInterval() float64
-	SetMustRunInterval(value float64)
-	ArchiveRetention() float64
-	SetArchiveRetention(value float64)
-	PLSQLDBDuration() float64
-	SetPLSQLDBDuration(value float64)
+	BGSQLDBDuration() float64
+	SetBGSQLDBDuration(value float64)
 	CESQLDBDuration() float64
 	SetCESQLDBDuration(value float64)
 	EPSQLDBDuration() float64
 	SetEPSQLDBDuration(value float64)
 	EPSQLVacuumInterval() float64
 	SetEPSQLVacuumInterval(value float64)
-	LastEPSQLVacuumDate() foundation.NSDate
-	SetLastEPSQLVacuumDate(value foundation.NSDate)
+	PLSQLDBDuration() float64
+	SetPLSQLDBDuration(value float64)
 	XCSQLDBDuration() float64
 	SetXCSQLDBDuration(value float64)
-	BGSQLDBDuration() float64
-	SetBGSQLDBDuration(value float64)
 	ArchiveJobs() foundation.INSArray
 	SetArchiveJobs(value foundation.INSArray)
-	Interrupted() bool
-	SetInterrupted(value bool)
-	NotificationBlocks() foundation.INSArray
-	SetNotificationBlocks(value foundation.INSArray)
-	MonotonicResetOccurred() bool
-	SetMonotonicResetOccurred(value bool)
+	ArchiveRetention() float64
+	SetArchiveRetention(value float64)
+	Cleanup()
+	DeprecateTables()
+	DeprecateTablesBGSQL()
+	DeprecateTablesEPSQL()
+	DeprecateTablesXCSQL()
+	Disable()
+	EliglibleToVacuumEPSQLForDate(date objectivec.IObject) bool
+	Enable()
 	Enabled() bool
 	SetEnabled(value bool)
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	GetArchivingCriteria() objectivec.IObject
+	HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject)
+	Interrupted() bool
+	SetInterrupted(value bool)
+	Interval() float64
+	SetInterval(value float64)
+	IsInterrupted() bool
+	LastEPSQLVacuumDate() foundation.NSDate
+	SetLastEPSQLVacuumDate(value foundation.NSDate)
+	Migrate()
+	MigrateArchive(archive objectivec.IObject)
+	MonotonicResetOccurred() bool
+	SetMonotonicResetOccurred(value bool)
+	MustRunInterval() float64
+	SetMustRunInterval(value float64)
+	NotificationBlocks() foundation.INSArray
+	SetNotificationBlocks(value foundation.INSArray)
+	Recover()
+	RegisterForArchivingNotificationUsingBlock(block VoidHandler)
+	RunActivityWithLastCompletedDate(date objectivec.IObject)
+	RunArchiveJobs()
+	RunInitialActivity()
+	ScheduleArchiveJobs()
+	TrimBackgroundProcessingLog()
+	TrimCleanEnergyLog()
+	TrimExtendedPersistenceLog()
+	TrimXcodeOrganizerLog()
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -262,62 +259,54 @@ func NewPLArchiveManager() PLArchiveManager {
 	return rv
 }
 
-func (p PLArchiveManager) Disable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("disable"))
-}
-func (p PLArchiveManager) Enable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enable"))
-}
-func (p PLArchiveManager) Migrate() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrate"))
-}
-func (p PLArchiveManager) GetArchivingCriteria() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getArchivingCriteria"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLArchiveManager) RunInitialActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runInitialActivity"))
-}
-func (p PLArchiveManager) TrimCleanEnergyLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimCleanEnergyLog"))
-}
-func (p PLArchiveManager) MigrateArchive(archive objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrateArchive:"), archive)
-}
-func (p PLArchiveManager) ScheduleArchiveJobs() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleArchiveJobs"))
-}
 func (p PLArchiveManager) Cleanup() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanup"))
 }
-func (p PLArchiveManager) TrimExtendedPersistenceLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimExtendedPersistenceLog"))
+func (p PLArchiveManager) DeprecateTables() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTables"))
 }
-func (p PLArchiveManager) TrimXcodeOrganizerLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimXcodeOrganizerLog"))
+func (p PLArchiveManager) DeprecateTablesBGSQL() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesBGSQL"))
 }
 func (p PLArchiveManager) DeprecateTablesEPSQL() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesEPSQL"))
 }
-func (p PLArchiveManager) TrimBackgroundProcessingLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimBackgroundProcessingLog"))
+func (p PLArchiveManager) DeprecateTablesXCSQL() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesXCSQL"))
 }
-func (p PLArchiveManager) IsInterrupted() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isInterrupted"))
-	return rv
-}
-func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForArchivingNotificationUsingBlock:"), block)
-}
-func (p PLArchiveManager) DeprecateTables() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTables"))
+func (p PLArchiveManager) Disable() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("disable"))
 }
 func (p PLArchiveManager) EliglibleToVacuumEPSQLForDate(date objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("eliglibleToVacuumEPSQLForDate:"), date)
 	return rv
 }
-func (p PLArchiveManager) DeprecateTablesXCSQL() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesXCSQL"))
+func (p PLArchiveManager) Enable() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enable"))
+}
+func (p PLArchiveManager) GetArchivingCriteria() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getArchivingCriteria"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLArchiveManager) HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
+}
+func (p PLArchiveManager) IsInterrupted() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isInterrupted"))
+	return rv
+}
+func (p PLArchiveManager) Migrate() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrate"))
+}
+func (p PLArchiveManager) MigrateArchive(archive objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrateArchive:"), archive)
+}
+func (p PLArchiveManager) Recover() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recover"))
+}
+func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForArchivingNotificationUsingBlock:"), _block0)
 }
 func (p PLArchiveManager) RunActivityWithLastCompletedDate(date objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runActivityWithLastCompletedDate:"), date)
@@ -325,86 +314,71 @@ func (p PLArchiveManager) RunActivityWithLastCompletedDate(date objectivec.IObje
 func (p PLArchiveManager) RunArchiveJobs() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runArchiveJobs"))
 }
-func (p PLArchiveManager) DeprecateTablesBGSQL() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesBGSQL"))
+func (p PLArchiveManager) RunInitialActivity() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runInitialActivity"))
 }
-func (p PLArchiveManager) Recover() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recover"))
+func (p PLArchiveManager) ScheduleArchiveJobs() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleArchiveJobs"))
 }
-func (p PLArchiveManager) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
+func (p PLArchiveManager) TrimBackgroundProcessingLog() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimBackgroundProcessingLog"))
 }
-func (p PLArchiveManager) HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
+func (p PLArchiveManager) TrimCleanEnergyLog() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimCleanEnergyLog"))
+}
+func (p PLArchiveManager) TrimExtendedPersistenceLog() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimExtendedPersistenceLog"))
+}
+func (p PLArchiveManager) TrimXcodeOrganizerLog() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimXcodeOrganizerLog"))
 }
 
-func (_PLArchiveManagerClass PLArchiveManagerClass) SharedInstance() PLArchiveManager {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("sharedInstance"))
-	return PLArchiveManagerFromID(rv)
-}
-func (_PLArchiveManagerClass PLArchiveManagerClass) WorkQueue() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("workQueue"))
+func (_PLArchiveManagerClass PLArchiveManagerClass) AllArchivePaths() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("allArchivePaths"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveEntriesFinished() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveEntriesFinished"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveEntriesWithComparisons(comparisons objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveEntriesWithComparisons:"), comparisons)
+func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveEntriesUnfinished() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveEntriesUnfinished"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveManagerClass PLArchiveManagerClass) StorageQueue() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("storageQueue"))
+func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveEntriesWithComparisons(comparisons objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveEntriesWithComparisons:"), comparisons)
 	return objectivec.Object{ID: rv}
 }
 func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveForDate(date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveForDate:"), date)
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveManagerClass PLArchiveManagerClass) SystemTimeChangedByOffset(offset float64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("systemTimeChangedByOffset:"), offset)
-}
 func (_PLArchiveManagerClass PLArchiveManagerClass) LastArchivePath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("lastArchivePath"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveManagerClass PLArchiveManagerClass) AllArchivePaths() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("allArchivePaths"))
+func (_PLArchiveManagerClass PLArchiveManagerClass) SharedInstance() PLArchiveManager {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("sharedInstance"))
+	return PLArchiveManagerFromID(rv)
+}
+func (_PLArchiveManagerClass PLArchiveManagerClass) StorageQueue() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("storageQueue"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveManagerClass PLArchiveManagerClass) ArchiveEntriesUnfinished() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("archiveEntriesUnfinished"))
+func (_PLArchiveManagerClass PLArchiveManagerClass) SystemTimeChangedByOffset(offset float64) {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("systemTimeChangedByOffset:"), offset)
+}
+func (_PLArchiveManagerClass PLArchiveManagerClass) WorkQueue() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("workQueue"))
 	return objectivec.Object{ID: rv}
 }
 
-func (p PLArchiveManager) Interval() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("interval"))
+func (p PLArchiveManager) BGSQLDBDuration() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("BGSQLDBDuration"))
 	return rv
 }
-func (p PLArchiveManager) SetInterval(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterval:"), value)
-}
-func (p PLArchiveManager) MustRunInterval() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("mustRunInterval"))
-	return rv
-}
-func (p PLArchiveManager) SetMustRunInterval(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMustRunInterval:"), value)
-}
-func (p PLArchiveManager) ArchiveRetention() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("archiveRetention"))
-	return rv
-}
-func (p PLArchiveManager) SetArchiveRetention(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setArchiveRetention:"), value)
-}
-func (p PLArchiveManager) PLSQLDBDuration() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("PLSQLDBDuration"))
-	return rv
-}
-func (p PLArchiveManager) SetPLSQLDBDuration(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPLSQLDBDuration:"), value)
+func (p PLArchiveManager) SetBGSQLDBDuration(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBGSQLDBDuration:"), value)
 }
 func (p PLArchiveManager) CESQLDBDuration() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("CESQLDBDuration"))
@@ -427,12 +401,12 @@ func (p PLArchiveManager) EPSQLVacuumInterval() float64 {
 func (p PLArchiveManager) SetEPSQLVacuumInterval(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEPSQLVacuumInterval:"), value)
 }
-func (p PLArchiveManager) LastEPSQLVacuumDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastEPSQLVacuumDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (p PLArchiveManager) PLSQLDBDuration() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("PLSQLDBDuration"))
+	return rv
 }
-func (p PLArchiveManager) SetLastEPSQLVacuumDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastEPSQLVacuumDate:"), value)
+func (p PLArchiveManager) SetPLSQLDBDuration(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPLSQLDBDuration:"), value)
 }
 func (p PLArchiveManager) XCSQLDBDuration() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("XCSQLDBDuration"))
@@ -441,13 +415,6 @@ func (p PLArchiveManager) XCSQLDBDuration() float64 {
 func (p PLArchiveManager) SetXCSQLDBDuration(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setXCSQLDBDuration:"), value)
 }
-func (p PLArchiveManager) BGSQLDBDuration() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("BGSQLDBDuration"))
-	return rv
-}
-func (p PLArchiveManager) SetBGSQLDBDuration(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBGSQLDBDuration:"), value)
-}
 func (p PLArchiveManager) ArchiveJobs() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("archiveJobs"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -455,26 +422,20 @@ func (p PLArchiveManager) ArchiveJobs() foundation.INSArray {
 func (p PLArchiveManager) SetArchiveJobs(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setArchiveJobs:"), value)
 }
-func (p PLArchiveManager) Interrupted() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("interrupted"))
+func (p PLArchiveManager) ArchiveRetention() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("archiveRetention"))
 	return rv
 }
-func (p PLArchiveManager) SetInterrupted(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterrupted:"), value)
+func (p PLArchiveManager) SetArchiveRetention(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setArchiveRetention:"), value)
 }
-func (p PLArchiveManager) NotificationBlocks() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationBlocks"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (p PLArchiveManager) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (p PLArchiveManager) SetNotificationBlocks(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNotificationBlocks:"), value)
-}
-func (p PLArchiveManager) MonotonicResetOccurred() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("monotonicResetOccurred"))
-	return rv
-}
-func (p PLArchiveManager) SetMonotonicResetOccurred(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonotonicResetOccurred:"), value)
+func (p PLArchiveManager) Description() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (p PLArchiveManager) Enabled() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("enabled"))
@@ -487,15 +448,64 @@ func (p PLArchiveManager) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
 	return rv
 }
-func (p PLArchiveManager) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](p.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (p PLArchiveManager) Interrupted() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("interrupted"))
+	return rv
 }
-func (p PLArchiveManager) Description() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (p PLArchiveManager) SetInterrupted(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterrupted:"), value)
 }
-func (p PLArchiveManager) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (p PLArchiveManager) Interval() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("interval"))
+	return rv
+}
+func (p PLArchiveManager) SetInterval(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterval:"), value)
+}
+func (p PLArchiveManager) LastEPSQLVacuumDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastEPSQLVacuumDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLArchiveManager) SetLastEPSQLVacuumDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastEPSQLVacuumDate:"), value)
+}
+func (p PLArchiveManager) MonotonicResetOccurred() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("monotonicResetOccurred"))
+	return rv
+}
+func (p PLArchiveManager) SetMonotonicResetOccurred(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMonotonicResetOccurred:"), value)
+}
+func (p PLArchiveManager) MustRunInterval() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("mustRunInterval"))
+	return rv
+}
+func (p PLArchiveManager) SetMustRunInterval(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMustRunInterval:"), value)
+}
+func (p PLArchiveManager) NotificationBlocks() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationBlocks"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PLArchiveManager) SetNotificationBlocks(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNotificationBlocks:"), value)
+}
+func (p PLArchiveManager) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](p.ID, objc.Sel("superclass"))
+	return rv
+}
+
+// RegisterForArchivingNotificationUsingBlockSync is a synchronous wrapper around [PLArchiveManager.RegisterForArchivingNotificationUsingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.RegisterForArchivingNotificationUsingBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

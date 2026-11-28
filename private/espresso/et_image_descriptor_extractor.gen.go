@@ -8,7 +8,6 @@ import (
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [ETImageDescriptorExtractor] class.
@@ -121,14 +120,14 @@ type IETImageDescriptorExtractor interface {
 	SetBrightness_range(value float32)
 	Contrast_range() float32
 	SetContrast_range(value float32)
-	CropResizeInputImage(image appleneuralengine.VImageBuffer) appleneuralengine.VImageBuffer
+	CropResizeInputImage(image VImageBuffer) VImageBuffer
 	Descriptors_file_cache_size() uint64
 	SetDescriptors_file_cache_size(value uint64)
 	Descriptors_mem_cache_size() uint64
 	SetDescriptors_mem_cache_size(value uint64)
 	DoBatchnormTuning() int32
 	SetDoBatchnormTuning(value int32)
-	ExtractDescriptorForDataPointFreeWhenDone(point appleneuralengine.VImageBuffer, done bool) unsafe.Pointer
+	ExtractDescriptorForDataPointFreeWhenDone(point VImageBuffer, done bool) unsafe.Pointer
 	ExtractForDataPoint(point objectivec.IObject)
 	Horizontal_flip() float32
 	SetHorizontal_flip(value float32)
@@ -169,16 +168,16 @@ func NewETImageDescriptorExtractorWithNetwork(network objectivec.IObject) ETImag
 	return ETImageDescriptorExtractorFromID(rv)
 }
 
-func (e ETImageDescriptorExtractor) CropResizeInputImage(image appleneuralengine.VImageBuffer) appleneuralengine.VImageBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.VImageBuffer](e.ID, objc.Sel("cropResizeInputImage:"), image)
-	return appleneuralengine.VImageBuffer(rv)
+func (e ETImageDescriptorExtractor) CropResizeInputImage(image VImageBuffer) VImageBuffer {
+	rv := objc.SendIfResponds[VImageBuffer](e.ID, objc.Sel("cropResizeInputImage:"), image)
+	return VImageBuffer(rv)
 }
-func (e ETImageDescriptorExtractor) ExtractDescriptorForDataPointFreeWhenDone(point appleneuralengine.VImageBuffer, done bool) unsafe.Pointer {
+func (e ETImageDescriptorExtractor) ExtractDescriptorForDataPointFreeWhenDone(point VImageBuffer, done bool) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("extractDescriptorForDataPoint:freeWhenDone:"), point, done)
 	return rv
 }
 func (e ETImageDescriptorExtractor) ExtractForDataPoint(point objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("extractForDataPoint:"), point)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("extractForDataPoint:"), point)
 }
 func (e ETImageDescriptorExtractor) NumberOfChannels() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("numberOfChannels"))

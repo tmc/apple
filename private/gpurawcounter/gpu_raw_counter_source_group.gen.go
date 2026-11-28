@@ -47,24 +47,23 @@ func (gc GPURawCounterSourceGroupClass) Alloc() GPURawCounterSourceGroup {
 
 // # Methods
 //
-//   - [GPURawCounterSourceGroup.StopSampling]
-//   - [GPURawCounterSourceGroup.Dealloc]
+//   - [GPURawCounterSourceGroup.AcceleratorPort]
+//   - [GPURawCounterSourceGroup.Features]
+//   - [GPURawCounterSourceGroup.Name]
+//   - [GPURawCounterSourceGroup.Options]
+//   - [GPURawCounterSourceGroup.SetOptions]
+//   - [GPURawCounterSourceGroup.SampleMarker]
+//   - [GPURawCounterSourceGroup.SourceList]
 //   - [GPURawCounterSourceGroup.StartSampling]
 //   - [GPURawCounterSourceGroup.StartSamplingWithError]
+//   - [GPURawCounterSourceGroup.StopSampling]
 //   - [GPURawCounterSourceGroup.StopSamplingWithError]
 //   - [GPURawCounterSourceGroup.SubDivideCounterListWithOptions]
 //   - [GPURawCounterSourceGroup.InitWithAcceleratorPort]
-//   - [GPURawCounterSourceGroup.Name]
-//   - [GPURawCounterSourceGroup.SourceList]
-//   - [GPURawCounterSourceGroup.AcceleratorPort]
-//   - [GPURawCounterSourceGroup.Options]
-//   - [GPURawCounterSourceGroup.SetOptions]
-//   - [GPURawCounterSourceGroup.Features]
-//   - [GPURawCounterSourceGroup.SampleMarker]
+//   - [GPURawCounterSourceGroup.DebugDescription]
+//   - [GPURawCounterSourceGroup.Description]
 //   - [GPURawCounterSourceGroup.Hash]
 //   - [GPURawCounterSourceGroup.Superclass]
-//   - [GPURawCounterSourceGroup.Description]
-//   - [GPURawCounterSourceGroup.DebugDescription]
 type GPURawCounterSourceGroup struct {
 	objectivec.Object
 }
@@ -81,47 +80,45 @@ var _ IGPURawCounterSourceGroup = GPURawCounterSourceGroup{}
 //
 // # Methods
 //
-//   - [IGPURawCounterSourceGroup.StopSampling]
-//   - [IGPURawCounterSourceGroup.Dealloc]
+//   - [IGPURawCounterSourceGroup.AcceleratorPort]
+//   - [IGPURawCounterSourceGroup.Features]
+//   - [IGPURawCounterSourceGroup.Name]
+//   - [IGPURawCounterSourceGroup.Options]
+//   - [IGPURawCounterSourceGroup.SetOptions]
+//   - [IGPURawCounterSourceGroup.SampleMarker]
+//   - [IGPURawCounterSourceGroup.SourceList]
 //   - [IGPURawCounterSourceGroup.StartSampling]
 //   - [IGPURawCounterSourceGroup.StartSamplingWithError]
+//   - [IGPURawCounterSourceGroup.StopSampling]
 //   - [IGPURawCounterSourceGroup.StopSamplingWithError]
 //   - [IGPURawCounterSourceGroup.SubDivideCounterListWithOptions]
 //   - [IGPURawCounterSourceGroup.InitWithAcceleratorPort]
-//   - [IGPURawCounterSourceGroup.Name]
-//   - [IGPURawCounterSourceGroup.SourceList]
-//   - [IGPURawCounterSourceGroup.AcceleratorPort]
-//   - [IGPURawCounterSourceGroup.Options]
-//   - [IGPURawCounterSourceGroup.SetOptions]
-//   - [IGPURawCounterSourceGroup.Features]
-//   - [IGPURawCounterSourceGroup.SampleMarker]
+//   - [IGPURawCounterSourceGroup.DebugDescription]
+//   - [IGPURawCounterSourceGroup.Description]
 //   - [IGPURawCounterSourceGroup.Hash]
 //   - [IGPURawCounterSourceGroup.Superclass]
-//   - [IGPURawCounterSourceGroup.Description]
-//   - [IGPURawCounterSourceGroup.DebugDescription]
 type IGPURawCounterSourceGroup interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	StopSampling() bool
-	Dealloc()
+	AcceleratorPort() uint32
+	Features() foundation.INSDictionary
+	Name() string
+	Options() foundation.INSDictionary
+	SetOptions(value foundation.INSDictionary)
+	SampleMarker() uint64
+	SourceList() foundation.INSArray
 	StartSampling() bool
 	StartSamplingWithError() (bool, error)
+	StopSampling() bool
 	StopSamplingWithError() (bool, error)
 	SubDivideCounterListWithOptions(list objectivec.IObject, options objectivec.IObject) objectivec.IObject
 	InitWithAcceleratorPort(port uint32) GPURawCounterSourceGroup
-	Name() string
-	SourceList() foundation.INSArray
-	AcceleratorPort() uint32
-	Options() foundation.INSDictionary
-	SetOptions(value foundation.INSDictionary)
-	Features() foundation.INSDictionary
-	SampleMarker() uint64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -149,20 +146,13 @@ func NewGPURawCounterSourceGroupWithAcceleratorPort(port uint32) GPURawCounterSo
 	return GPURawCounterSourceGroupFromID(rv)
 }
 
-func (g GPURawCounterSourceGroup) StopSampling() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("stopSampling"))
-	return rv
-}
-func (g GPURawCounterSourceGroup) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GPURawCounterSourceGroup) StartSampling() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("startSampling"))
 	return rv
 }
 func (g GPURawCounterSourceGroup) StartSamplingWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("startSamplingWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("startSamplingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -173,9 +163,13 @@ func (g GPURawCounterSourceGroup) StartSamplingWithError() (bool, error) {
 	return rv, nil
 
 }
+func (g GPURawCounterSourceGroup) StopSampling() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("stopSampling"))
+	return rv
+}
 func (g GPURawCounterSourceGroup) StopSamplingWithError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("stopSamplingWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("stopSamplingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -195,17 +189,29 @@ func (g GPURawCounterSourceGroup) InitWithAcceleratorPort(port uint32) GPURawCou
 	return rv
 }
 
-func (g GPURawCounterSourceGroup) Name() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GPURawCounterSourceGroup) SourceList() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sourceList"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
 func (g GPURawCounterSourceGroup) AcceleratorPort() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("acceleratorPort"))
 	return rv
+}
+func (g GPURawCounterSourceGroup) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GPURawCounterSourceGroup) Description() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GPURawCounterSourceGroup) Features() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("features"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (g GPURawCounterSourceGroup) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+	return rv
+}
+func (g GPURawCounterSourceGroup) Name() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GPURawCounterSourceGroup) Options() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("options"))
@@ -214,27 +220,15 @@ func (g GPURawCounterSourceGroup) Options() foundation.INSDictionary {
 func (g GPURawCounterSourceGroup) SetOptions(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOptions:"), value)
 }
-func (g GPURawCounterSourceGroup) Features() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("features"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
 func (g GPURawCounterSourceGroup) SampleMarker() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sampleMarker"))
 	return rv
 }
-func (g GPURawCounterSourceGroup) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+func (g GPURawCounterSourceGroup) SourceList() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sourceList"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GPURawCounterSourceGroup) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
 	return rv
-}
-func (g GPURawCounterSourceGroup) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (g GPURawCounterSourceGroup) Description() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GPURawCounterSourceGroup) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

@@ -44,10 +44,10 @@ func (gc GTTelemetryRequestTokenClass) Alloc() GTTelemetryRequestToken {
 
 // # Methods
 //
-//   - [GTTelemetryRequestToken.WaitUntilCompleted]
 //   - [GTTelemetryRequestToken.Completed]
-//   - [GTTelemetryRequestToken.InitWithServiceAndTokenId]
 //   - [GTTelemetryRequestToken.TokenId]
+//   - [GTTelemetryRequestToken.WaitUntilCompleted]
+//   - [GTTelemetryRequestToken.InitWithServiceAndTokenId]
 type GTTelemetryRequestToken struct {
 	objectivec.Object
 }
@@ -64,19 +64,19 @@ var _ IGTTelemetryRequestToken = GTTelemetryRequestToken{}
 //
 // # Methods
 //
-//   - [IGTTelemetryRequestToken.WaitUntilCompleted]
 //   - [IGTTelemetryRequestToken.Completed]
-//   - [IGTTelemetryRequestToken.InitWithServiceAndTokenId]
 //   - [IGTTelemetryRequestToken.TokenId]
+//   - [IGTTelemetryRequestToken.WaitUntilCompleted]
+//   - [IGTTelemetryRequestToken.InitWithServiceAndTokenId]
 type IGTTelemetryRequestToken interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	WaitUntilCompleted()
 	Completed()
-	InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTTelemetryRequestToken
 	TokenId() uint64
+	WaitUntilCompleted()
+	InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTTelemetryRequestToken
 }
 
 // Init initializes the instance.
@@ -104,11 +104,11 @@ func NewGTTelemetryRequestTokenWithServiceAndTokenId(service objectivec.IObject,
 	return GTTelemetryRequestTokenFromID(rv)
 }
 
-func (g GTTelemetryRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
-}
 func (g GTTelemetryRequestToken) Completed() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+}
+func (g GTTelemetryRequestToken) WaitUntilCompleted() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTTelemetryRequestToken) InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTTelemetryRequestToken {
 	rv := objc.SendIfResponds[GTTelemetryRequestToken](g.ID, objc.Sel("initWithService:andTokenId:"), service, id)

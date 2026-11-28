@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,23 +45,20 @@ func (gc GTTransportSourceReplayerClass) Alloc() GTTransportSourceReplayer {
 
 // # Methods
 //
-//   - [GTTransportSourceReplayer.Suspend]
-//   - [GTTransportSourceReplayer.Resume]
-//   - [GTTransportSourceReplayer.Cancel]
-//   - [GTTransportSourceReplayer.Cancelled]
-//   - [GTTransportSourceReplayer.CancellationHandler]
-//   - [GTTransportSourceReplayer.Dealloc]
-//   - [GTTransportSourceReplayer._cancel]
-//   - [GTTransportSourceReplayer.SetCancellationHandler]
-//   - [GTTransportSourceReplayer._register]
 //   - [GTTransportSourceReplayer._callCancellationHandler]
 //   - [GTTransportSourceReplayer._callRegistrationHandler]
+//   - [GTTransportSourceReplayer._cancel]
 //   - [GTTransportSourceReplayer._dispatch]
 //   - [GTTransportSourceReplayer._initWithQueueTransport]
-//   - [GTTransportSourceReplayer.MessageHandler]
+//   - [GTTransportSourceReplayer._register]
+//   - [GTTransportSourceReplayer.Cancel]
+//   - [GTTransportSourceReplayer.CancellationHandler]
+//   - [GTTransportSourceReplayer.Cancelled]
+//   - [GTTransportSourceReplayer.Resume]
+//   - [GTTransportSourceReplayer.SetCancellationHandler]
 //   - [GTTransportSourceReplayer.SetMessageHandler]
-//   - [GTTransportSourceReplayer.RegistrationHandler]
 //   - [GTTransportSourceReplayer.SetRegistrationHandler]
+//   - [GTTransportSourceReplayer.Suspend]
 type GTTransportSourceReplayer struct {
 	objectivec.Object
 }
@@ -83,45 +80,39 @@ var _ IGTTransportSourceReplayer = GTTransportSourceReplayer{}
 //
 // # Methods
 //
-//   - [IGTTransportSourceReplayer.Suspend]
-//   - [IGTTransportSourceReplayer.Resume]
-//   - [IGTTransportSourceReplayer.Cancel]
-//   - [IGTTransportSourceReplayer.Cancelled]
-//   - [IGTTransportSourceReplayer.CancellationHandler]
-//   - [IGTTransportSourceReplayer.Dealloc]
-//   - [IGTTransportSourceReplayer._cancel]
-//   - [IGTTransportSourceReplayer.SetCancellationHandler]
-//   - [IGTTransportSourceReplayer._register]
 //   - [IGTTransportSourceReplayer._callCancellationHandler]
 //   - [IGTTransportSourceReplayer._callRegistrationHandler]
+//   - [IGTTransportSourceReplayer._cancel]
 //   - [IGTTransportSourceReplayer._dispatch]
 //   - [IGTTransportSourceReplayer._initWithQueueTransport]
-//   - [IGTTransportSourceReplayer.MessageHandler]
+//   - [IGTTransportSourceReplayer._register]
+//   - [IGTTransportSourceReplayer.Cancel]
+//   - [IGTTransportSourceReplayer.CancellationHandler]
+//   - [IGTTransportSourceReplayer.Cancelled]
+//   - [IGTTransportSourceReplayer.Resume]
+//   - [IGTTransportSourceReplayer.SetCancellationHandler]
 //   - [IGTTransportSourceReplayer.SetMessageHandler]
-//   - [IGTTransportSourceReplayer.RegistrationHandler]
 //   - [IGTTransportSourceReplayer.SetRegistrationHandler]
+//   - [IGTTransportSourceReplayer.Suspend]
 type IGTTransportSourceReplayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Suspend()
-	Resume()
-	Cancel()
-	Cancelled() bool
-	CancellationHandler() unsafe.Pointer
-	Dealloc()
-	_cancel()
-	SetCancellationHandler(handler unsafe.Pointer)
-	_register()
 	_callCancellationHandler()
 	_callRegistrationHandler()
+	_cancel()
 	_dispatch(_dispatch objectivec.IObject)
 	_initWithQueueTransport(queue objectivec.IObject, transport objectivec.IObject) objectivec.IObject
-	MessageHandler() unsafe.Pointer
-	SetMessageHandler(value unsafe.Pointer)
-	RegistrationHandler() unsafe.Pointer
-	SetRegistrationHandler(value unsafe.Pointer)
+	_register()
+	Cancel()
+	CancellationHandler()
+	Cancelled() bool
+	Resume()
+	SetCancellationHandler(handler VoidHandler)
+	SetMessageHandler(handler VoidHandler)
+	SetRegistrationHandler(handler VoidHandler)
+	Suspend()
 }
 
 // Init initializes the instance.
@@ -143,50 +134,6 @@ func NewGTTransportSourceReplayer() GTTransportSourceReplayer {
 	return rv
 }
 
-func (g GTTransportSourceReplayer) Suspend() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("suspend"))
-}
-func (g GTTransportSourceReplayer) Resume() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
-}
-func (g GTTransportSourceReplayer) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
-}
-func (g GTTransportSourceReplayer) Cancelled() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancelled"))
-	return rv
-}
-func (g GTTransportSourceReplayer) CancellationHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cancellationHandler"))
-	return rv
-}
-func (g GTTransportSourceReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
-func (g GTTransportSourceReplayer) _cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cancel"))
-}
-func (g GTTransportSourceReplayer) SetCancellationHandler(handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCancellationHandler:"), handler)
-}
-func (g GTTransportSourceReplayer) _register() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_register"))
-}
-
-// Register is an exported wrapper for the private method _register.
-func (g GTTransportSourceReplayer) Register() error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_register")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_register"}
-		return err
-	}
-	g._register()
-	return nil
-}
-
-// CanRegister reports whether the receiver responds to the private selector _register.
-func (g GTTransportSourceReplayer) CanRegister() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_register"))
-}
 func (g GTTransportSourceReplayer) _callCancellationHandler() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_callCancellationHandler"))
 }
@@ -222,6 +169,9 @@ func (g GTTransportSourceReplayer) CallRegistrationHandler() error {
 // CanCallRegistrationHandler reports whether the receiver responds to the private selector _callRegistrationHandler.
 func (g GTTransportSourceReplayer) CanCallRegistrationHandler() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_callRegistrationHandler"))
+}
+func (g GTTransportSourceReplayer) _cancel() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cancel"))
 }
 func (g GTTransportSourceReplayer) _dispatch(_dispatch objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dispatch:"), _dispatch)
@@ -259,18 +209,94 @@ func (g GTTransportSourceReplayer) InitWithQueueTransport(queue objectivec.IObje
 func (g GTTransportSourceReplayer) CanInitWithQueueTransport() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initWithQueue:transport:"))
 }
+func (g GTTransportSourceReplayer) _register() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_register"))
+}
 
-func (g GTTransportSourceReplayer) MessageHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("messageHandler"))
+// Register is an exported wrapper for the private method _register.
+func (g GTTransportSourceReplayer) Register() error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_register")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_register"}
+		return err
+	}
+	g._register()
+	return nil
+}
+
+// CanRegister reports whether the receiver responds to the private selector _register.
+func (g GTTransportSourceReplayer) CanRegister() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_register"))
+}
+func (g GTTransportSourceReplayer) Cancel() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+}
+func (g GTTransportSourceReplayer) CancellationHandler() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancellationHandler"))
+}
+func (g GTTransportSourceReplayer) Cancelled() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancelled"))
 	return rv
 }
-func (g GTTransportSourceReplayer) SetMessageHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessageHandler:"), value)
+func (g GTTransportSourceReplayer) Resume() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
 }
-func (g GTTransportSourceReplayer) RegistrationHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("registrationHandler"))
-	return rv
+func (g GTTransportSourceReplayer) SetCancellationHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCancellationHandler:"), _block0)
 }
-func (g GTTransportSourceReplayer) SetRegistrationHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegistrationHandler:"), value)
+func (g GTTransportSourceReplayer) SetMessageHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMessageHandler:"), _block0)
+}
+func (g GTTransportSourceReplayer) SetRegistrationHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRegistrationHandler:"), _block0)
+}
+func (g GTTransportSourceReplayer) Suspend() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("suspend"))
+}
+
+// SetCancellationHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetCancellationHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportSourceReplayer) SetCancellationHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetCancellationHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SetMessageHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetMessageHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportSourceReplayer) SetMessageHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetMessageHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SetRegistrationHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetRegistrationHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportSourceReplayer) SetRegistrationHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetRegistrationHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

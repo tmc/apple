@@ -56,8 +56,8 @@ func GTMTLDiagnosticsServiceReplyStreamFromID(id objc.ID) GTMTLDiagnosticsServic
 	return GTMTLDiagnosticsServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTMTLDiagnosticsServiceReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTMTLDiagnosticsServiceReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTMTLDiagnosticsServiceReplyStream implements IGTMTLDiagnosticsServiceReplyStream.
+var _ IGTMTLDiagnosticsServiceReplyStream = GTMTLDiagnosticsServiceReplyStream{}
 
 // An interface definition for the [GTMTLDiagnosticsServiceReplyStream] class.
 //
@@ -67,7 +67,7 @@ func GTMTLDiagnosticsServiceReplyStreamFromID(id objc.ID) GTMTLDiagnosticsServic
 //   - [IGTMTLDiagnosticsServiceReplyStream.NotifyDiagnosticsIssue_ReplyConnection]
 //   - [IGTMTLDiagnosticsServiceReplyStream.InitWithObserver]
 type IGTMTLDiagnosticsServiceReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

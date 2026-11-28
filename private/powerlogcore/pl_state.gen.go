@@ -45,18 +45,18 @@ func (pc PLStateClass) Alloc() PLState {
 
 // # Methods
 //
-//   - [PLState.UpdateWithEntry]
-//   - [PLState.UpdateWithValue]
-//   - [PLState.UpdateWithLastEntry]
-//   - [PLState.InitWithStateIdEntryKeyCurrValue]
-//   - [PLState.LastValue]
-//   - [PLState.SetLastValue]
 //   - [PLState.CurrValue]
 //   - [PLState.SetCurrValue]
+//   - [PLState.EntryKey]
+//   - [PLState.LastValue]
+//   - [PLState.SetLastValue]
 //   - [PLState.StateChangeTime]
 //   - [PLState.SetStateChangeTime]
 //   - [PLState.StateId]
-//   - [PLState.EntryKey]
+//   - [PLState.UpdateWithEntry]
+//   - [PLState.UpdateWithLastEntry]
+//   - [PLState.UpdateWithValue]
+//   - [PLState.InitWithStateIdEntryKeyCurrValue]
 type PLState struct {
 	objectivec.Object
 }
@@ -73,35 +73,35 @@ var _ IPLState = PLState{}
 //
 // # Methods
 //
-//   - [IPLState.UpdateWithEntry]
-//   - [IPLState.UpdateWithValue]
-//   - [IPLState.UpdateWithLastEntry]
-//   - [IPLState.InitWithStateIdEntryKeyCurrValue]
-//   - [IPLState.LastValue]
-//   - [IPLState.SetLastValue]
 //   - [IPLState.CurrValue]
 //   - [IPLState.SetCurrValue]
+//   - [IPLState.EntryKey]
+//   - [IPLState.LastValue]
+//   - [IPLState.SetLastValue]
 //   - [IPLState.StateChangeTime]
 //   - [IPLState.SetStateChangeTime]
 //   - [IPLState.StateId]
-//   - [IPLState.EntryKey]
+//   - [IPLState.UpdateWithEntry]
+//   - [IPLState.UpdateWithLastEntry]
+//   - [IPLState.UpdateWithValue]
+//   - [IPLState.InitWithStateIdEntryKeyCurrValue]
 type IPLState interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	UpdateWithEntry(entry objectivec.IObject) bool
-	UpdateWithValue(value objectivec.IObject) bool
-	UpdateWithLastEntry()
-	InitWithStateIdEntryKeyCurrValue(id uint64, key objectivec.IObject, value objectivec.IObject) PLState
-	LastValue() objectivec.IObject
-	SetLastValue(value objectivec.IObject)
 	CurrValue() objectivec.IObject
 	SetCurrValue(value objectivec.IObject)
+	EntryKey() string
+	LastValue() objectivec.IObject
+	SetLastValue(value objectivec.IObject)
 	StateChangeTime() foundation.NSDate
 	SetStateChangeTime(value foundation.NSDate)
 	StateId() uint64
-	EntryKey() string
+	UpdateWithEntry(entry objectivec.IObject) bool
+	UpdateWithLastEntry()
+	UpdateWithValue(value objectivec.IObject) bool
+	InitWithStateIdEntryKeyCurrValue(id uint64, key objectivec.IObject, value objectivec.IObject) PLState
 }
 
 // Init initializes the instance.
@@ -133,31 +133,35 @@ func (p PLState) UpdateWithEntry(entry objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("updateWithEntry:"), entry)
 	return rv
 }
+func (p PLState) UpdateWithLastEntry() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithLastEntry"))
+}
 func (p PLState) UpdateWithValue(value objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("updateWithValue:"), value)
 	return rv
-}
-func (p PLState) UpdateWithLastEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithLastEntry"))
 }
 func (p PLState) InitWithStateIdEntryKeyCurrValue(id uint64, key objectivec.IObject, value objectivec.IObject) PLState {
 	rv := objc.SendIfResponds[PLState](p.ID, objc.Sel("initWithStateId:entryKey:currValue:"), id, key, value)
 	return rv
 }
 
-func (p PLState) LastValue() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastValue"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLState) SetLastValue(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastValue:"), value)
-}
 func (p PLState) CurrValue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currValue"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLState) SetCurrValue(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCurrValue:"), value)
+}
+func (p PLState) EntryKey() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryKey"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLState) LastValue() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastValue"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLState) SetLastValue(value objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastValue:"), value)
 }
 func (p PLState) StateChangeTime() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateChangeTime"))
@@ -169,8 +173,4 @@ func (p PLState) SetStateChangeTime(value foundation.NSDate) {
 func (p PLState) StateId() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("stateId"))
 	return rv
-}
-func (p PLState) EntryKey() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryKey"))
-	return foundation.NSStringFromID(rv).String()
 }

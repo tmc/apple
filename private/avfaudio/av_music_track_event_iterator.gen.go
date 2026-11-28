@@ -130,7 +130,7 @@ func (a AVMusicTrackEventIterator) DeleteEvent() {
 	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("deleteEvent"))
 }
 func (a AVMusicTrackEventIterator) GetEventInfoOutEventTypeEventDataDataSize(info []float64, type_ *uint32, data unsafe.Pointer, size *uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getEventInfo:outEventType:eventData:dataSize:"), info, unsafe.Pointer(type_), data, unsafe.Pointer(size))
+	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getEventInfo:outEventType:eventData:dataSize:"), info, type_, data, size)
 }
 func (a AVMusicTrackEventIterator) HasCurrentEvent() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("hasCurrentEvent"))

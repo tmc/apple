@@ -53,12 +53,12 @@ type NSTextInput interface {
 	// Returns the range of the marked text.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInput/markedRange
-	MarkedRange() foundation.Range
+	MarkedRange() foundation.NSRange
 
 	// Returns the range of selected text.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInput/selectedRange
-	SelectedRange() foundation.Range
+	SelectedRange() foundation.NSRange
 
 	// Replaces currently marked text in the receiver’s text storage with the given string and sets the selection to the given range, computed from the beginning of the marked text.
 	//
@@ -247,9 +247,9 @@ func (o NSTextInputObject) InsertText(string_ objectivec.IObject) {
 // is 0 if and only if [HasMarkedText] returns false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInput/markedRange
-func (o NSTextInputObject) MarkedRange() foundation.Range {
+func (o NSTextInputObject) MarkedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("markedRange"))
-	return foundation.Range(rv)
+	return rv
 }
 
 // Returns the range of selected text.
@@ -265,9 +265,9 @@ func (o NSTextInputObject) MarkedRange() foundation.Range {
 // [NSNotFound], and its `length` is 0.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInput/selectedRange
-func (o NSTextInputObject) SelectedRange() foundation.Range {
+func (o NSTextInputObject) SelectedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("selectedRange"))
-	return foundation.Range(rv)
+	return rv
 }
 
 // Replaces currently marked text in the receiver’s text storage with the

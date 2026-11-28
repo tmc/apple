@@ -46,15 +46,15 @@ func (dc DYGTGPUToolsVersionInfoClass) Alloc() DYGTGPUToolsVersionInfo {
 // # Methods
 //
 //   - [DYGTGPUToolsVersionInfo.EncodeWithCoder]
-//   - [DYGTGPUToolsVersionInfo.InitWithCoder]
 //   - [DYGTGPUToolsVersionInfo.InfoPlist]
 //   - [DYGTGPUToolsVersionInfo.SetInfoPlist]
-//   - [DYGTGPUToolsVersionInfo.VersionPlist]
-//   - [DYGTGPUToolsVersionInfo.SetVersionPlist]
 //   - [DYGTGPUToolsVersionInfo.InterposeVersionGL]
 //   - [DYGTGPUToolsVersionInfo.SetInterposeVersionGL]
 //   - [DYGTGPUToolsVersionInfo.InterposeVersionMetal]
 //   - [DYGTGPUToolsVersionInfo.SetInterposeVersionMetal]
+//   - [DYGTGPUToolsVersionInfo.VersionPlist]
+//   - [DYGTGPUToolsVersionInfo.SetVersionPlist]
+//   - [DYGTGPUToolsVersionInfo.InitWithCoder]
 type DYGTGPUToolsVersionInfo struct {
 	objectivec.Object
 }
@@ -72,30 +72,30 @@ var _ IDYGTGPUToolsVersionInfo = DYGTGPUToolsVersionInfo{}
 // # Methods
 //
 //   - [IDYGTGPUToolsVersionInfo.EncodeWithCoder]
-//   - [IDYGTGPUToolsVersionInfo.InitWithCoder]
 //   - [IDYGTGPUToolsVersionInfo.InfoPlist]
 //   - [IDYGTGPUToolsVersionInfo.SetInfoPlist]
-//   - [IDYGTGPUToolsVersionInfo.VersionPlist]
-//   - [IDYGTGPUToolsVersionInfo.SetVersionPlist]
 //   - [IDYGTGPUToolsVersionInfo.InterposeVersionGL]
 //   - [IDYGTGPUToolsVersionInfo.SetInterposeVersionGL]
 //   - [IDYGTGPUToolsVersionInfo.InterposeVersionMetal]
 //   - [IDYGTGPUToolsVersionInfo.SetInterposeVersionMetal]
+//   - [IDYGTGPUToolsVersionInfo.VersionPlist]
+//   - [IDYGTGPUToolsVersionInfo.SetVersionPlist]
+//   - [IDYGTGPUToolsVersionInfo.InitWithCoder]
 type IDYGTGPUToolsVersionInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTGPUToolsVersionInfo
 	InfoPlist() foundation.INSDictionary
 	SetInfoPlist(value foundation.INSDictionary)
-	VersionPlist() foundation.INSDictionary
-	SetVersionPlist(value foundation.INSDictionary)
 	InterposeVersionGL() uint32
 	SetInterposeVersionGL(value uint32)
 	InterposeVersionMetal() uint32
 	SetInterposeVersionMetal(value uint32)
+	VersionPlist() foundation.INSDictionary
+	SetVersionPlist(value foundation.INSDictionary)
+	InitWithCoder(coder foundation.INSCoder) DYGTGPUToolsVersionInfo
 }
 
 // Init initializes the instance.
@@ -143,13 +143,6 @@ func (d DYGTGPUToolsVersionInfo) InfoPlist() foundation.INSDictionary {
 func (d DYGTGPUToolsVersionInfo) SetInfoPlist(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInfoPlist:"), value)
 }
-func (d DYGTGPUToolsVersionInfo) VersionPlist() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("versionPlist"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (d DYGTGPUToolsVersionInfo) SetVersionPlist(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersionPlist:"), value)
-}
 func (d DYGTGPUToolsVersionInfo) InterposeVersionGL() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("interposeVersionGL"))
 	return rv
@@ -163,4 +156,11 @@ func (d DYGTGPUToolsVersionInfo) InterposeVersionMetal() uint32 {
 }
 func (d DYGTGPUToolsVersionInfo) SetInterposeVersionMetal(value uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInterposeVersionMetal:"), value)
+}
+func (d DYGTGPUToolsVersionInfo) VersionPlist() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("versionPlist"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (d DYGTGPUToolsVersionInfo) SetVersionPlist(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersionPlist:"), value)
 }

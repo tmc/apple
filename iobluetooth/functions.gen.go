@@ -605,12 +605,12 @@ func IOBluetoothPackData(ioBuffer unsafe.Pointer, inFormat string) int {
 	return result
 }
 
-var _iOBluetoothPackDataList func(ioBuffer unsafe.Pointer, inFormat string, inArgs kernel.Va_list) int
+var _iOBluetoothPackDataList func(ioBuffer unsafe.Pointer, inFormat string, inArgs uintptr) int
 var _iOBluetoothPackDataListErr error
 
 // TryIOBluetoothPackDataList is like [IOBluetoothPackDataList] but returns an error
 // instead of panicking if IOBluetoothPackDataList is unavailable at run time.
-func TryIOBluetoothPackDataList(ioBuffer unsafe.Pointer, inFormat string, inArgs kernel.Va_list) (int, error) {
+func TryIOBluetoothPackDataList(ioBuffer unsafe.Pointer, inFormat string, inArgs uintptr) (int, error) {
 	if _iOBluetoothPackDataList == nil {
 		return 0, symbolCallError("IOBluetoothPackDataList", "", _iOBluetoothPackDataListErr)
 	}
@@ -623,7 +623,7 @@ func TryIOBluetoothPackDataList(ioBuffer unsafe.Pointer, inFormat string, inArgs
 // use [TryIOBluetoothPackDataList] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothPackDataList(_:_:_:)
-func IOBluetoothPackDataList(ioBuffer unsafe.Pointer, inFormat string, inArgs kernel.Va_list) int {
+func IOBluetoothPackDataList(ioBuffer unsafe.Pointer, inFormat string, inArgs uintptr) int {
 	result, callErr := TryIOBluetoothPackDataList(ioBuffer, inFormat, inArgs)
 	if callErr != nil {
 		panic(callErr)
@@ -710,12 +710,12 @@ func IOBluetoothUnpackData(inBufferSize uint, inBuffer unsafe.Pointer, inFormat 
 	return result
 }
 
-var _iOBluetoothUnpackDataList func(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs kernel.Va_list) int
+var _iOBluetoothUnpackDataList func(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs uintptr) int
 var _iOBluetoothUnpackDataListErr error
 
 // TryIOBluetoothUnpackDataList is like [IOBluetoothUnpackDataList] but returns an error
 // instead of panicking if IOBluetoothUnpackDataList is unavailable at run time.
-func TryIOBluetoothUnpackDataList(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs kernel.Va_list) (int, error) {
+func TryIOBluetoothUnpackDataList(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs uintptr) (int, error) {
 	if _iOBluetoothUnpackDataList == nil {
 		return 0, symbolCallError("IOBluetoothUnpackDataList", "", _iOBluetoothUnpackDataListErr)
 	}
@@ -728,7 +728,7 @@ func TryIOBluetoothUnpackDataList(inBufferSize uint, inBuffer unsafe.Pointer, in
 // use [TryIOBluetoothUnpackDataList] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothUnpackDataList(_:_:_:_:)
-func IOBluetoothUnpackDataList(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs kernel.Va_list) int {
+func IOBluetoothUnpackDataList(inBufferSize uint, inBuffer unsafe.Pointer, inFormat *byte, inArgs uintptr) int {
 	result, callErr := TryIOBluetoothUnpackDataList(inBufferSize, inBuffer, inFormat, inArgs)
 	if callErr != nil {
 		panic(callErr)

@@ -46,20 +46,20 @@ func (pc PLThreadStatsClass) Alloc() PLThreadStats {
 
 // # Methods
 //
+//   - [PLThreadStats.AbsoluteTimeFilter]
+//   - [PLThreadStats.SetAbsoluteTimeFilter]
+//   - [PLThreadStats.CurrentSnapshot]
+//   - [PLThreadStats.SetCurrentSnapshot]
 //   - [PLThreadStats.DiffSinceLastSnapshot]
 //   - [PLThreadStats.DiffSnapshotWithNewAndOld]
 //   - [PLThreadStats.FilterDiff]
+//   - [PLThreadStats.PercentTimeFilter]
+//   - [PLThreadStats.SetPercentTimeFilter]
+//   - [PLThreadStats.ProcessThreadMap]
+//   - [PLThreadStats.SetProcessThreadMap]
 //   - [PLThreadStats.ShouldGatherStatsForProcessName]
 //   - [PLThreadStats.ShouldIncludeThreadWithTotalSystemTimeWithTotalUserTime]
 //   - [PLThreadStats.InitWithTimeFilterWithPercentFilterWithProcessThreadMappingWithError]
-//   - [PLThreadStats.ProcessThreadMap]
-//   - [PLThreadStats.SetProcessThreadMap]
-//   - [PLThreadStats.AbsoluteTimeFilter]
-//   - [PLThreadStats.SetAbsoluteTimeFilter]
-//   - [PLThreadStats.PercentTimeFilter]
-//   - [PLThreadStats.SetPercentTimeFilter]
-//   - [PLThreadStats.CurrentSnapshot]
-//   - [PLThreadStats.SetCurrentSnapshot]
 type PLThreadStats struct {
 	objectivec.Object
 }
@@ -76,39 +76,39 @@ var _ IPLThreadStats = PLThreadStats{}
 //
 // # Methods
 //
+//   - [IPLThreadStats.AbsoluteTimeFilter]
+//   - [IPLThreadStats.SetAbsoluteTimeFilter]
+//   - [IPLThreadStats.CurrentSnapshot]
+//   - [IPLThreadStats.SetCurrentSnapshot]
 //   - [IPLThreadStats.DiffSinceLastSnapshot]
 //   - [IPLThreadStats.DiffSnapshotWithNewAndOld]
 //   - [IPLThreadStats.FilterDiff]
+//   - [IPLThreadStats.PercentTimeFilter]
+//   - [IPLThreadStats.SetPercentTimeFilter]
+//   - [IPLThreadStats.ProcessThreadMap]
+//   - [IPLThreadStats.SetProcessThreadMap]
 //   - [IPLThreadStats.ShouldGatherStatsForProcessName]
 //   - [IPLThreadStats.ShouldIncludeThreadWithTotalSystemTimeWithTotalUserTime]
 //   - [IPLThreadStats.InitWithTimeFilterWithPercentFilterWithProcessThreadMappingWithError]
-//   - [IPLThreadStats.ProcessThreadMap]
-//   - [IPLThreadStats.SetProcessThreadMap]
-//   - [IPLThreadStats.AbsoluteTimeFilter]
-//   - [IPLThreadStats.SetAbsoluteTimeFilter]
-//   - [IPLThreadStats.PercentTimeFilter]
-//   - [IPLThreadStats.SetPercentTimeFilter]
-//   - [IPLThreadStats.CurrentSnapshot]
-//   - [IPLThreadStats.SetCurrentSnapshot]
 type IPLThreadStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AbsoluteTimeFilter() float64
+	SetAbsoluteTimeFilter(value float64)
+	CurrentSnapshot() foundation.INSDictionary
+	SetCurrentSnapshot(value foundation.INSDictionary)
 	DiffSinceLastSnapshot() objectivec.IObject
-	DiffSnapshotWithNewAndOld(_new objectivec.IObject, old objectivec.IObject) objectivec.IObject
+	DiffSnapshotWithNewAndOld(new_ objectivec.IObject, old objectivec.IObject) objectivec.IObject
 	FilterDiff(diff objectivec.IObject) objectivec.IObject
+	PercentTimeFilter() uint64
+	SetPercentTimeFilter(value uint64)
+	ProcessThreadMap() foundation.INSDictionary
+	SetProcessThreadMap(value foundation.INSDictionary)
 	ShouldGatherStatsForProcessName(name objectivec.IObject) bool
 	ShouldIncludeThreadWithTotalSystemTimeWithTotalUserTime(thread objectivec.IObject, time float64, time2 float64) bool
 	InitWithTimeFilterWithPercentFilterWithProcessThreadMappingWithError(filter float64, filter2 uint64, mapping objectivec.IObject) (PLThreadStats, error)
-	ProcessThreadMap() foundation.INSDictionary
-	SetProcessThreadMap(value foundation.INSDictionary)
-	AbsoluteTimeFilter() float64
-	SetAbsoluteTimeFilter(value float64)
-	PercentTimeFilter() uint64
-	SetPercentTimeFilter(value uint64)
-	CurrentSnapshot() foundation.INSDictionary
-	SetCurrentSnapshot(value foundation.INSDictionary)
 }
 
 // Init initializes the instance.
@@ -148,8 +148,8 @@ func (p PLThreadStats) DiffSinceLastSnapshot() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("diffSinceLastSnapshot"))
 	return objectivec.Object{ID: rv}
 }
-func (p PLThreadStats) DiffSnapshotWithNewAndOld(_new objectivec.IObject, old objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("diffSnapshotWithNew:andOld:"), _new, old)
+func (p PLThreadStats) DiffSnapshotWithNewAndOld(new_ objectivec.IObject, old objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("diffSnapshotWithNew:andOld:"), new_, old)
 	return objectivec.Object{ID: rv}
 }
 func (p PLThreadStats) FilterDiff(diff objectivec.IObject) objectivec.IObject {
@@ -166,7 +166,7 @@ func (p PLThreadStats) ShouldIncludeThreadWithTotalSystemTimeWithTotalUserTime(t
 }
 func (p PLThreadStats) InitWithTimeFilterWithPercentFilterWithProcessThreadMappingWithError(filter float64, filter2 uint64, mapping objectivec.IObject) (PLThreadStats, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"), filter, filter2, mapping, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"), filter, filter2, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return PLThreadStats{}, foundation.NSErrorFrom(errorPtr)
@@ -175,24 +175,24 @@ func (p PLThreadStats) InitWithTimeFilterWithPercentFilterWithProcessThreadMappi
 
 }
 
-func (_PLThreadStatsClass PLThreadStatsClass) GetThreadNameInProcessIsNamed(name uint64, process int, named *bool) objectivec.IObject {
+func (_PLThreadStatsClass PLThreadStatsClass) GetThreadNameInProcessIsNamed(name uint64, process int32, named *bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLThreadStatsClass.class), objc.Sel("getThreadName:inProcess:isNamed:"), name, process, named)
 	return objectivec.Object{ID: rv}
 }
 
-func (p PLThreadStats) ProcessThreadMap() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("processThreadMap"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (p PLThreadStats) SetProcessThreadMap(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setProcessThreadMap:"), value)
-}
 func (p PLThreadStats) AbsoluteTimeFilter() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("absoluteTimeFilter"))
 	return rv
 }
 func (p PLThreadStats) SetAbsoluteTimeFilter(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAbsoluteTimeFilter:"), value)
+}
+func (p PLThreadStats) CurrentSnapshot() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentSnapshot"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (p PLThreadStats) SetCurrentSnapshot(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCurrentSnapshot:"), value)
 }
 func (p PLThreadStats) PercentTimeFilter() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("percentTimeFilter"))
@@ -201,10 +201,10 @@ func (p PLThreadStats) PercentTimeFilter() uint64 {
 func (p PLThreadStats) SetPercentTimeFilter(value uint64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPercentTimeFilter:"), value)
 }
-func (p PLThreadStats) CurrentSnapshot() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentSnapshot"))
+func (p PLThreadStats) ProcessThreadMap() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("processThreadMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (p PLThreadStats) SetCurrentSnapshot(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCurrentSnapshot:"), value)
+func (p PLThreadStats) SetProcessThreadMap(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setProcessThreadMap:"), value)
 }

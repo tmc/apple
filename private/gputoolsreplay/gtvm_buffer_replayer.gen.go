@@ -46,20 +46,19 @@ func (gc GTVMBufferReplayerClass) Alloc() GTVMBufferReplayer {
 
 // # Methods
 //
-//   - [GTVMBufferReplayer.SubdataWithRange]
-//   - [GTVMBufferReplayer.SetLength]
-//   - [GTVMBufferReplayer.Length]
 //   - [GTVMBufferReplayer.Bytes]
-//   - [GTVMBufferReplayer.Dealloc]
+//   - [GTVMBufferReplayer.Length]
 //   - [GTVMBufferReplayer.MutableBytes]
-//   - [GTVMBufferReplayer.InitWithLength]
-//   - [GTVMBufferReplayer.InitWithCapacity]
-//   - [GTVMBufferReplayer.InitWithVMBuffer]
+//   - [GTVMBufferReplayer.SetLength]
+//   - [GTVMBufferReplayer.SubdataWithRange]
 //   - [GTVMBufferReplayer.VmBuffer]
+//   - [GTVMBufferReplayer.InitWithCapacity]
+//   - [GTVMBufferReplayer.InitWithLength]
+//   - [GTVMBufferReplayer.InitWithVMBuffer]
+//   - [GTVMBufferReplayer.DebugDescription]
+//   - [GTVMBufferReplayer.Description]
 //   - [GTVMBufferReplayer.Hash]
 //   - [GTVMBufferReplayer.Superclass]
-//   - [GTVMBufferReplayer.Description]
-//   - [GTVMBufferReplayer.DebugDescription]
 type GTVMBufferReplayer struct {
 	objectivec.Object
 }
@@ -79,39 +78,37 @@ var _ IGTVMBufferReplayer = GTVMBufferReplayer{}
 //
 // # Methods
 //
-//   - [IGTVMBufferReplayer.SubdataWithRange]
-//   - [IGTVMBufferReplayer.SetLength]
-//   - [IGTVMBufferReplayer.Length]
 //   - [IGTVMBufferReplayer.Bytes]
-//   - [IGTVMBufferReplayer.Dealloc]
+//   - [IGTVMBufferReplayer.Length]
 //   - [IGTVMBufferReplayer.MutableBytes]
-//   - [IGTVMBufferReplayer.InitWithLength]
-//   - [IGTVMBufferReplayer.InitWithCapacity]
-//   - [IGTVMBufferReplayer.InitWithVMBuffer]
+//   - [IGTVMBufferReplayer.SetLength]
+//   - [IGTVMBufferReplayer.SubdataWithRange]
 //   - [IGTVMBufferReplayer.VmBuffer]
+//   - [IGTVMBufferReplayer.InitWithCapacity]
+//   - [IGTVMBufferReplayer.InitWithLength]
+//   - [IGTVMBufferReplayer.InitWithVMBuffer]
+//   - [IGTVMBufferReplayer.DebugDescription]
+//   - [IGTVMBufferReplayer.Description]
 //   - [IGTVMBufferReplayer.Hash]
 //   - [IGTVMBufferReplayer.Superclass]
-//   - [IGTVMBufferReplayer.Description]
-//   - [IGTVMBufferReplayer.DebugDescription]
 type IGTVMBufferReplayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SubdataWithRange(range_ unsafe.Pointer) objectivec.IObject
-	SetLength(length uint64)
-	Length() uint64
 	Bytes() unsafe.Pointer
-	Dealloc()
+	Length() uint64
 	MutableBytes() unsafe.Pointer
-	InitWithLength(length uint64) GTVMBufferReplayer
+	SetLength(length uint64)
+	SubdataWithRange(range_ foundation.NSRange) objectivec.IObject
+	VmBuffer() *VMBuffer
 	InitWithCapacity(capacity uint64) GTVMBufferReplayer
-	InitWithVMBuffer(vmbuffer *uintptr) GTVMBufferReplayer
-	VmBuffer() unsafe.Pointer
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithLength(length uint64) GTVMBufferReplayer
+	InitWithVMBuffer(vMBuffer *VMBuffer) GTVMBufferReplayer
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -133,76 +130,73 @@ func NewGTVMBufferReplayer() GTVMBufferReplayer {
 	return rv
 }
 
-func NewGTVMBuffer_replayerWithCapacity(capacity uint64) GTVMBufferReplayer {
+func NewGTVMBufferReplayerWithCapacity(capacity uint64) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return GTVMBufferReplayerFromID(rv)
 }
 
-func NewGTVMBuffer_replayerWithLength(length uint64) GTVMBufferReplayer {
+func NewGTVMBufferReplayerWithLength(length uint64) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLength:"), length)
 	return GTVMBufferReplayerFromID(rv)
 }
 
-func NewGTVMBuffer_replayerWithVMBuffer(vmbuffer *uintptr) GTVMBufferReplayer {
+func NewGTVMBufferReplayerWithVMBuffer(vMBuffer *VMBuffer) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMBuffer:"), vmbuffer)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMBuffer:"), unsafe.Pointer(vMBuffer))
 	return GTVMBufferReplayerFromID(rv)
 }
 
-func (g GTVMBufferReplayer) SubdataWithRange(range_ unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subdataWithRange:"), range_)
-	return objectivec.Object{ID: rv}
-}
-func (g GTVMBufferReplayer) SetLength(length uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLength:"), length)
+func (g GTVMBufferReplayer) Bytes() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("bytes"))
+	return rv
 }
 func (g GTVMBufferReplayer) Length() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("length"))
 	return rv
 }
-func (g GTVMBufferReplayer) Bytes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("bytes"))
-	return rv
-}
-func (g GTVMBufferReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GTVMBufferReplayer) MutableBytes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("mutableBytes"))
+	return rv
+}
+func (g GTVMBufferReplayer) SetLength(length uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLength:"), length)
+}
+func (g GTVMBufferReplayer) SubdataWithRange(range_ foundation.NSRange) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subdataWithRange:"), range_)
+	return objectivec.Object{ID: rv}
+}
+func (g GTVMBufferReplayer) InitWithCapacity(capacity uint64) GTVMBufferReplayer {
+	rv := objc.SendIfResponds[GTVMBufferReplayer](g.ID, objc.Sel("initWithCapacity:"), capacity)
 	return rv
 }
 func (g GTVMBufferReplayer) InitWithLength(length uint64) GTVMBufferReplayer {
 	rv := objc.SendIfResponds[GTVMBufferReplayer](g.ID, objc.Sel("initWithLength:"), length)
 	return rv
 }
-func (g GTVMBufferReplayer) InitWithCapacity(capacity uint64) GTVMBufferReplayer {
-	rv := objc.SendIfResponds[GTVMBufferReplayer](g.ID, objc.Sel("initWithCapacity:"), capacity)
-	return rv
-}
-func (g GTVMBufferReplayer) InitWithVMBuffer(vmbuffer *uintptr) GTVMBufferReplayer {
-	rv := objc.SendIfResponds[GTVMBufferReplayer](g.ID, objc.Sel("initWithVMBuffer:"), vmbuffer)
+func (g GTVMBufferReplayer) InitWithVMBuffer(vMBuffer *VMBuffer) GTVMBufferReplayer {
+	rv := objc.SendIfResponds[GTVMBufferReplayer](g.ID, objc.Sel("initWithVMBuffer:"), unsafe.Pointer(vMBuffer))
 	return rv
 }
 
-func (g GTVMBufferReplayer) VmBuffer() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("vmBuffer"))
-	return rv
-}
-func (g GTVMBufferReplayer) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
-	return rv
-}
-func (g GTVMBufferReplayer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTVMBufferReplayer) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GTVMBufferReplayer) Description() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GTVMBufferReplayer) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (g GTVMBufferReplayer) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+	return rv
+}
+func (g GTVMBufferReplayer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
+}
+func (g GTVMBufferReplayer) VmBuffer() *VMBuffer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("vmBuffer"))
+	return (*VMBuffer)(rv)
 }

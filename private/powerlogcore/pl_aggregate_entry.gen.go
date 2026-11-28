@@ -45,22 +45,22 @@ func (pc PLAggregateEntryClass) Alloc() PLAggregateEntry {
 
 // # Methods
 //
-//   - [PLAggregateEntry.MatchingPairs]
-//   - [PLAggregateEntry.UpdateWithValue]
+//   - [PLAggregateEntry.AggregateFunction]
+//   - [PLAggregateEntry.SetAggregateFunction]
+//   - [PLAggregateEntry.AggregateKey]
+//   - [PLAggregateEntry.SetAggregateKey]
 //   - [PLAggregateEntry.AggregateOperationWithMatchingPairs]
-//   - [PLAggregateEntry.Query]
+//   - [PLAggregateEntry.AggregateValue]
+//   - [PLAggregateEntry.SetAggregateValue]
 //   - [PLAggregateEntry.EntryKey]
 //   - [PLAggregateEntry.SetEntryKey]
 //   - [PLAggregateEntry.MatchingKeyToValue]
 //   - [PLAggregateEntry.SetMatchingKeyToValue]
+//   - [PLAggregateEntry.MatchingPairs]
 //   - [PLAggregateEntry.OtherAggregateKeys]
 //   - [PLAggregateEntry.SetOtherAggregateKeys]
-//   - [PLAggregateEntry.AggregateKey]
-//   - [PLAggregateEntry.SetAggregateKey]
-//   - [PLAggregateEntry.AggregateValue]
-//   - [PLAggregateEntry.SetAggregateValue]
-//   - [PLAggregateEntry.AggregateFunction]
-//   - [PLAggregateEntry.SetAggregateFunction]
+//   - [PLAggregateEntry.Query]
+//   - [PLAggregateEntry.UpdateWithValue]
 type PLAggregateEntry struct {
 	objectivec.Object
 }
@@ -77,43 +77,43 @@ var _ IPLAggregateEntry = PLAggregateEntry{}
 //
 // # Methods
 //
-//   - [IPLAggregateEntry.MatchingPairs]
-//   - [IPLAggregateEntry.UpdateWithValue]
+//   - [IPLAggregateEntry.AggregateFunction]
+//   - [IPLAggregateEntry.SetAggregateFunction]
+//   - [IPLAggregateEntry.AggregateKey]
+//   - [IPLAggregateEntry.SetAggregateKey]
 //   - [IPLAggregateEntry.AggregateOperationWithMatchingPairs]
-//   - [IPLAggregateEntry.Query]
+//   - [IPLAggregateEntry.AggregateValue]
+//   - [IPLAggregateEntry.SetAggregateValue]
 //   - [IPLAggregateEntry.EntryKey]
 //   - [IPLAggregateEntry.SetEntryKey]
 //   - [IPLAggregateEntry.MatchingKeyToValue]
 //   - [IPLAggregateEntry.SetMatchingKeyToValue]
+//   - [IPLAggregateEntry.MatchingPairs]
 //   - [IPLAggregateEntry.OtherAggregateKeys]
 //   - [IPLAggregateEntry.SetOtherAggregateKeys]
-//   - [IPLAggregateEntry.AggregateKey]
-//   - [IPLAggregateEntry.SetAggregateKey]
-//   - [IPLAggregateEntry.AggregateValue]
-//   - [IPLAggregateEntry.SetAggregateValue]
-//   - [IPLAggregateEntry.AggregateFunction]
-//   - [IPLAggregateEntry.SetAggregateFunction]
+//   - [IPLAggregateEntry.Query]
+//   - [IPLAggregateEntry.UpdateWithValue]
 type IPLAggregateEntry interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	MatchingPairs() objectivec.IObject
-	UpdateWithValue(value float64)
+	AggregateFunction() int16
+	SetAggregateFunction(value int16)
+	AggregateKey() string
+	SetAggregateKey(value string)
 	AggregateOperationWithMatchingPairs(pairs objectivec.IObject) objectivec.IObject
-	Query() objectivec.IObject
+	AggregateValue() float64
+	SetAggregateValue(value float64)
 	EntryKey() string
 	SetEntryKey(value string)
 	MatchingKeyToValue() foundation.INSDictionary
 	SetMatchingKeyToValue(value foundation.INSDictionary)
+	MatchingPairs() objectivec.IObject
 	OtherAggregateKeys() foundation.INSArray
 	SetOtherAggregateKeys(value foundation.INSArray)
-	AggregateKey() string
-	SetAggregateKey(value string)
-	AggregateValue() float64
-	SetAggregateValue(value float64)
-	AggregateFunction() int16
-	SetAggregateFunction(value int16)
+	Query() objectivec.IObject
+	UpdateWithValue(value float64)
 }
 
 // Init initializes the instance.
@@ -135,22 +135,43 @@ func NewPLAggregateEntry() PLAggregateEntry {
 	return rv
 }
 
-func (p PLAggregateEntry) MatchingPairs() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("matchingPairs"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLAggregateEntry) UpdateWithValue(value float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithValue:"), value)
-}
 func (p PLAggregateEntry) AggregateOperationWithMatchingPairs(pairs objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aggregateOperationWithMatchingPairs:"), pairs)
+	return objectivec.Object{ID: rv}
+}
+func (p PLAggregateEntry) MatchingPairs() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("matchingPairs"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLAggregateEntry) Query() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("query"))
 	return objectivec.Object{ID: rv}
 }
+func (p PLAggregateEntry) UpdateWithValue(value float64) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithValue:"), value)
+}
 
+func (p PLAggregateEntry) AggregateFunction() int16 {
+	rv := objc.SendIfResponds[int16](p.ID, objc.Sel("aggregateFunction"))
+	return rv
+}
+func (p PLAggregateEntry) SetAggregateFunction(value int16) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateFunction:"), value)
+}
+func (p PLAggregateEntry) AggregateKey() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aggregateKey"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLAggregateEntry) SetAggregateKey(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateKey:"), objc.String(value))
+}
+func (p PLAggregateEntry) AggregateValue() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("aggregateValue"))
+	return rv
+}
+func (p PLAggregateEntry) SetAggregateValue(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateValue:"), value)
+}
 func (p PLAggregateEntry) EntryKey() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryKey"))
 	return foundation.NSStringFromID(rv).String()
@@ -171,25 +192,4 @@ func (p PLAggregateEntry) OtherAggregateKeys() foundation.INSArray {
 }
 func (p PLAggregateEntry) SetOtherAggregateKeys(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOtherAggregateKeys:"), value)
-}
-func (p PLAggregateEntry) AggregateKey() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aggregateKey"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PLAggregateEntry) SetAggregateKey(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateKey:"), objc.String(value))
-}
-func (p PLAggregateEntry) AggregateValue() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("aggregateValue"))
-	return rv
-}
-func (p PLAggregateEntry) SetAggregateValue(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateValue:"), value)
-}
-func (p PLAggregateEntry) AggregateFunction() int16 {
-	rv := objc.SendIfResponds[int16](p.ID, objc.Sel("aggregateFunction"))
-	return rv
-}
-func (p PLAggregateEntry) SetAggregateFunction(value int16) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAggregateFunction:"), value)
 }

@@ -45,25 +45,25 @@ func (sc SignpostAggregationGroupClass) Alloc() SignpostAggregationGroup {
 
 // # Methods
 //
-//   - [SignpostAggregationGroup._dictionaryRepresentation]
-//   - [SignpostAggregationGroup._telemetryEnabledGroupDurations]
 //   - [SignpostAggregationGroup._addGroup]
 //   - [SignpostAggregationGroup._coreAnalyticsFieldName]
+//   - [SignpostAggregationGroup._dictionaryRepresentation]
 //   - [SignpostAggregationGroup._initWithMetadataSegmentErrorOut]
 //   - [SignpostAggregationGroup._initWithNameCountCountUnitTelemetryEnabled]
+//   - [SignpostAggregationGroup._telemetryEnabledGroupDurations]
 //   - [SignpostAggregationGroup.AddToPayloadDictionary]
-//   - [SignpostAggregationGroup.ParentAggregation]
-//   - [SignpostAggregationGroup.SetParentAggregation]
+//   - [SignpostAggregationGroup.Count]
+//   - [SignpostAggregationGroup.CountPerMs]
+//   - [SignpostAggregationGroup.CountPerNs]
+//   - [SignpostAggregationGroup.CountPerSecond]
+//   - [SignpostAggregationGroup.CountUnit]
 //   - [SignpostAggregationGroup.DurationTypeToDurationDict]
 //   - [SignpostAggregationGroup.SetDurationTypeToDurationDict]
 //   - [SignpostAggregationGroup.MeasuredValueTypeToMeasuredValueDict]
 //   - [SignpostAggregationGroup.SetMeasuredValueTypeToMeasuredValueDict]
-//   - [SignpostAggregationGroup.Count]
-//   - [SignpostAggregationGroup.CountUnit]
-//   - [SignpostAggregationGroup.CountPerNs]
-//   - [SignpostAggregationGroup.CountPerMs]
-//   - [SignpostAggregationGroup.CountPerSecond]
 //   - [SignpostAggregationGroup.Name]
+//   - [SignpostAggregationGroup.ParentAggregation]
+//   - [SignpostAggregationGroup.SetParentAggregation]
 //   - [SignpostAggregationGroup.TelemetryEnabled]
 type SignpostAggregationGroup struct {
 	objectivec.Object
@@ -81,50 +81,50 @@ var _ ISignpostAggregationGroup = SignpostAggregationGroup{}
 //
 // # Methods
 //
-//   - [ISignpostAggregationGroup._dictionaryRepresentation]
-//   - [ISignpostAggregationGroup._telemetryEnabledGroupDurations]
 //   - [ISignpostAggregationGroup._addGroup]
 //   - [ISignpostAggregationGroup._coreAnalyticsFieldName]
+//   - [ISignpostAggregationGroup._dictionaryRepresentation]
 //   - [ISignpostAggregationGroup._initWithMetadataSegmentErrorOut]
 //   - [ISignpostAggregationGroup._initWithNameCountCountUnitTelemetryEnabled]
+//   - [ISignpostAggregationGroup._telemetryEnabledGroupDurations]
 //   - [ISignpostAggregationGroup.AddToPayloadDictionary]
-//   - [ISignpostAggregationGroup.ParentAggregation]
-//   - [ISignpostAggregationGroup.SetParentAggregation]
+//   - [ISignpostAggregationGroup.Count]
+//   - [ISignpostAggregationGroup.CountPerMs]
+//   - [ISignpostAggregationGroup.CountPerNs]
+//   - [ISignpostAggregationGroup.CountPerSecond]
+//   - [ISignpostAggregationGroup.CountUnit]
 //   - [ISignpostAggregationGroup.DurationTypeToDurationDict]
 //   - [ISignpostAggregationGroup.SetDurationTypeToDurationDict]
 //   - [ISignpostAggregationGroup.MeasuredValueTypeToMeasuredValueDict]
 //   - [ISignpostAggregationGroup.SetMeasuredValueTypeToMeasuredValueDict]
-//   - [ISignpostAggregationGroup.Count]
-//   - [ISignpostAggregationGroup.CountUnit]
-//   - [ISignpostAggregationGroup.CountPerNs]
-//   - [ISignpostAggregationGroup.CountPerMs]
-//   - [ISignpostAggregationGroup.CountPerSecond]
 //   - [ISignpostAggregationGroup.Name]
+//   - [ISignpostAggregationGroup.ParentAggregation]
+//   - [ISignpostAggregationGroup.SetParentAggregation]
 //   - [ISignpostAggregationGroup.TelemetryEnabled]
 type ISignpostAggregationGroup interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_dictionaryRepresentation() objectivec.IObject
-	_telemetryEnabledGroupDurations() objectivec.IObject
 	_addGroup(group objectivec.IObject) objectivec.IObject
 	_coreAnalyticsFieldName() objectivec.IObject
+	_dictionaryRepresentation() objectivec.IObject
 	_initWithMetadataSegmentErrorOut(segment objectivec.IObject, out []objectivec.IObject) objectivec.IObject
 	_initWithNameCountCountUnitTelemetryEnabled(name objectivec.IObject, count uint64, unit objectivec.IObject, enabled bool) objectivec.IObject
+	_telemetryEnabledGroupDurations() objectivec.IObject
 	AddToPayloadDictionary(dictionary objectivec.IObject)
-	ParentAggregation() ISignpostAggregation
-	SetParentAggregation(value ISignpostAggregation)
+	Count() uint64
+	CountPerMs() float64
+	CountPerNs() float64
+	CountPerSecond() float64
+	CountUnit() string
 	DurationTypeToDurationDict() foundation.INSDictionary
 	SetDurationTypeToDurationDict(value foundation.INSDictionary)
 	MeasuredValueTypeToMeasuredValueDict() foundation.INSDictionary
 	SetMeasuredValueTypeToMeasuredValueDict(value foundation.INSDictionary)
-	Count() uint64
-	CountUnit() string
-	CountPerNs() float64
-	CountPerMs() float64
-	CountPerSecond() float64
 	Name() string
+	ParentAggregation() ISignpostAggregation
+	SetParentAggregation(value ISignpostAggregation)
 	TelemetryEnabled() bool
 }
 
@@ -147,42 +147,6 @@ func NewSignpostAggregationGroup() SignpostAggregationGroup {
 	return rv
 }
 
-func (s SignpostAggregationGroup) _dictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-
-// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
-func (s SignpostAggregationGroup) DictionaryRepresentation() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
-		return nil, err
-	}
-	return s._dictionaryRepresentation(), nil
-}
-
-// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
-func (s SignpostAggregationGroup) CanDictionaryRepresentation() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
-}
-func (s SignpostAggregationGroup) _telemetryEnabledGroupDurations() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
-	return objectivec.Object{ID: rv}
-}
-
-// TelemetryEnabledGroupDurations is an exported wrapper for the private method _telemetryEnabledGroupDurations.
-func (s SignpostAggregationGroup) TelemetryEnabledGroupDurations() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_telemetryEnabledGroupDurations"}
-		return nil, err
-	}
-	return s._telemetryEnabledGroupDurations(), nil
-}
-
-// CanTelemetryEnabledGroupDurations reports whether the receiver responds to the private selector _telemetryEnabledGroupDurations.
-func (s SignpostAggregationGroup) CanTelemetryEnabledGroupDurations() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
-}
 func (s SignpostAggregationGroup) _addGroup(group objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addGroup:"), group)
 	return objectivec.Object{ID: rv}
@@ -218,6 +182,24 @@ func (s SignpostAggregationGroup) CoreAnalyticsFieldName() (objectivec.IObject, 
 // CanCoreAnalyticsFieldName reports whether the receiver responds to the private selector _coreAnalyticsFieldName.
 func (s SignpostAggregationGroup) CanCoreAnalyticsFieldName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_coreAnalyticsFieldName"))
+}
+func (s SignpostAggregationGroup) _dictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+
+// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
+func (s SignpostAggregationGroup) DictionaryRepresentation() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
+		return nil, err
+	}
+	return s._dictionaryRepresentation(), nil
+}
+
+// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
+func (s SignpostAggregationGroup) CanDictionaryRepresentation() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
 }
 func (s SignpostAggregationGroup) _initWithMetadataSegmentErrorOut(segment objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithMetadataSegment:errorOut:"), segment, objectivec.IObjectSliceToNSArray(out))
@@ -255,6 +237,24 @@ func (s SignpostAggregationGroup) InitWithNameCountCountUnitTelemetryEnabled(nam
 func (s SignpostAggregationGroup) CanInitWithNameCountCountUnitTelemetryEnabled() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithName:count:countUnit:telemetryEnabled:"))
 }
+func (s SignpostAggregationGroup) _telemetryEnabledGroupDurations() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
+	return objectivec.Object{ID: rv}
+}
+
+// TelemetryEnabledGroupDurations is an exported wrapper for the private method _telemetryEnabledGroupDurations.
+func (s SignpostAggregationGroup) TelemetryEnabledGroupDurations() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_telemetryEnabledGroupDurations"}
+		return nil, err
+	}
+	return s._telemetryEnabledGroupDurations(), nil
+}
+
+// CanTelemetryEnabledGroupDurations reports whether the receiver responds to the private selector _telemetryEnabledGroupDurations.
+func (s SignpostAggregationGroup) CanTelemetryEnabledGroupDurations() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
+}
 func (s SignpostAggregationGroup) AddToPayloadDictionary(dictionary objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addToPayloadDictionary:"), dictionary)
 }
@@ -278,12 +278,25 @@ func (_SignpostAggregationGroupClass SignpostAggregationGroupClass) CanSumOfGrou
 	return objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupClass.class), objc.Sel("_sumOfGroup0:group1:errorOut:"))
 }
 
-func (s SignpostAggregationGroup) ParentAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
+func (s SignpostAggregationGroup) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
+	return rv
 }
-func (s SignpostAggregationGroup) SetParentAggregation(value ISignpostAggregation) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setParentAggregation:"), value)
+func (s SignpostAggregationGroup) CountPerMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerMs"))
+	return rv
+}
+func (s SignpostAggregationGroup) CountPerNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerNs"))
+	return rv
+}
+func (s SignpostAggregationGroup) CountPerSecond() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerSecond"))
+	return rv
+}
+func (s SignpostAggregationGroup) CountUnit() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("countUnit"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostAggregationGroup) DurationTypeToDurationDict() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("durationTypeToDurationDict"))
@@ -299,29 +312,16 @@ func (s SignpostAggregationGroup) MeasuredValueTypeToMeasuredValueDict() foundat
 func (s SignpostAggregationGroup) SetMeasuredValueTypeToMeasuredValueDict(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMeasuredValueTypeToMeasuredValueDict:"), value)
 }
-func (s SignpostAggregationGroup) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
-	return rv
-}
-func (s SignpostAggregationGroup) CountUnit() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("countUnit"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroup) CountPerNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerNs"))
-	return rv
-}
-func (s SignpostAggregationGroup) CountPerMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerMs"))
-	return rv
-}
-func (s SignpostAggregationGroup) CountPerSecond() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("countPerSecond"))
-	return rv
-}
 func (s SignpostAggregationGroup) Name() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroup) ParentAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroup) SetParentAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setParentAggregation:"), value)
 }
 func (s SignpostAggregationGroup) TelemetryEnabled() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))

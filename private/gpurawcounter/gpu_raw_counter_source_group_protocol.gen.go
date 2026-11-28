@@ -11,14 +11,35 @@ import (
 type GPURawCounterSourceGroupProtocol interface {
 	objectivec.IObject
 
-	// StopSampling protocol.
-	StopSampling() bool
+	// AcceleratorPort protocol.
+	AcceleratorPort() uint32
+
+	// Features protocol.
+	Features() objectivec.IObject
+
+	// Name protocol.
+	Name() objectivec.IObject
+
+	// Options protocol.
+	Options() objectivec.IObject
+
+	// SampleMarker protocol.
+	SampleMarker() uint64
+
+	// SetOptions protocol.
+	SetOptions(options objectivec.IObject)
+
+	// SourceList protocol.
+	SourceList() objectivec.IObject
 
 	// StartSampling protocol.
 	StartSampling() bool
 
 	// StartSamplingWithError protocol.
 	StartSamplingWithError() (bool, error)
+
+	// StopSampling protocol.
+	StopSampling() bool
 
 	// StopSamplingWithError protocol.
 	StopSamplingWithError() (bool, error)
@@ -44,9 +65,32 @@ func GPURawCounterSourceGroupProtocolObjectFromID(id objc.ID) GPURawCounterSourc
 	}
 }
 
-func (o GPURawCounterSourceGroupProtocolObject) StopSampling() bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("stopSampling"))
+func (o GPURawCounterSourceGroupProtocolObject) AcceleratorPort() uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("acceleratorPort"))
 	return rv
+}
+func (o GPURawCounterSourceGroupProtocolObject) Features() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("features"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceGroupProtocolObject) Name() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("name"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceGroupProtocolObject) Options() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("options"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceGroupProtocolObject) SampleMarker() uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("sampleMarker"))
+	return rv
+}
+func (o GPURawCounterSourceGroupProtocolObject) SetOptions(options objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOptions:"), options)
+}
+func (o GPURawCounterSourceGroupProtocolObject) SourceList() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sourceList"))
+	return objectivec.Object{ID: rv}
 }
 func (o GPURawCounterSourceGroupProtocolObject) StartSampling() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("startSampling"))
@@ -58,6 +102,10 @@ func (o GPURawCounterSourceGroupProtocolObject) StartSamplingWithError() (bool, 
 		return false, err
 	}
 	return rv, nil
+}
+func (o GPURawCounterSourceGroupProtocolObject) StopSampling() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("stopSampling"))
+	return rv
 }
 func (o GPURawCounterSourceGroupProtocolObject) StopSamplingWithError() (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("stopSamplingWithError:"))

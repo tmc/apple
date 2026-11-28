@@ -45,17 +45,17 @@ func (gc GTServicePropertiesClass) Alloc() GTServiceProperties {
 
 // # Methods
 //
-//   - [GTServiceProperties.EncodeWithCoder]
-//   - [GTServiceProperties.InitWithCoder]
-//   - [GTServiceProperties.InitWithProtocol]
-//   - [GTServiceProperties.ProtocolName]
-//   - [GTServiceProperties.SetProtocolName]
 //   - [GTServiceProperties.DeviceUDID]
 //   - [GTServiceProperties.SetDeviceUDID]
-//   - [GTServiceProperties.ServicePort]
-//   - [GTServiceProperties.SetServicePort]
+//   - [GTServiceProperties.EncodeWithCoder]
 //   - [GTServiceProperties.Platform]
 //   - [GTServiceProperties.SetPlatform]
+//   - [GTServiceProperties.ProtocolName]
+//   - [GTServiceProperties.SetProtocolName]
+//   - [GTServiceProperties.ServicePort]
+//   - [GTServiceProperties.SetServicePort]
+//   - [GTServiceProperties.InitWithCoder]
+//   - [GTServiceProperties.InitWithProtocol]
 //   - [GTServiceProperties.Version]
 //   - [GTServiceProperties.SetVersion]
 type GTServiceProperties struct {
@@ -74,17 +74,17 @@ var _ IGTServiceProperties = GTServiceProperties{}
 //
 // # Methods
 //
-//   - [IGTServiceProperties.EncodeWithCoder]
-//   - [IGTServiceProperties.InitWithCoder]
-//   - [IGTServiceProperties.InitWithProtocol]
-//   - [IGTServiceProperties.ProtocolName]
-//   - [IGTServiceProperties.SetProtocolName]
 //   - [IGTServiceProperties.DeviceUDID]
 //   - [IGTServiceProperties.SetDeviceUDID]
-//   - [IGTServiceProperties.ServicePort]
-//   - [IGTServiceProperties.SetServicePort]
+//   - [IGTServiceProperties.EncodeWithCoder]
 //   - [IGTServiceProperties.Platform]
 //   - [IGTServiceProperties.SetPlatform]
+//   - [IGTServiceProperties.ProtocolName]
+//   - [IGTServiceProperties.SetProtocolName]
+//   - [IGTServiceProperties.ServicePort]
+//   - [IGTServiceProperties.SetServicePort]
+//   - [IGTServiceProperties.InitWithCoder]
+//   - [IGTServiceProperties.InitWithProtocol]
 //   - [IGTServiceProperties.Version]
 //   - [IGTServiceProperties.SetVersion]
 type IGTServiceProperties interface {
@@ -92,17 +92,17 @@ type IGTServiceProperties interface {
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTServiceProperties
-	InitWithProtocol(protocol_ objectivec.IObject) GTServiceProperties
-	ProtocolName() string
-	SetProtocolName(value string)
 	DeviceUDID() string
 	SetDeviceUDID(value string)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Platform() int32
+	SetPlatform(value int32)
+	ProtocolName() string
+	SetProtocolName(value string)
 	ServicePort() uint64
 	SetServicePort(value uint64)
-	Platform() int
-	SetPlatform(value int)
+	InitWithCoder(coder foundation.INSCoder) GTServiceProperties
+	InitWithProtocol(protocol_ objectivec.IObject) GTServiceProperties
 	Version() uint64
 	SetVersion(value uint64)
 }
@@ -150,22 +150,15 @@ func (g GTServiceProperties) InitWithProtocol(protocol_ objectivec.IObject) GTSe
 	return rv
 }
 
-func (_GTServicePropertiesClass GTServicePropertiesClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_GTServicePropertiesClass.class), objc.Sel("supportsSecureCoding"))
-	return rv
-}
 func (_GTServicePropertiesClass GTServicePropertiesClass) ProtocolMethods(methods objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTServicePropertiesClass.class), objc.Sel("protocolMethods:"), methods)
 	return objectivec.Object{ID: rv}
 }
+func (_GTServicePropertiesClass GTServicePropertiesClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_GTServicePropertiesClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
+}
 
-func (g GTServiceProperties) ProtocolName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("protocolName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTServiceProperties) SetProtocolName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProtocolName:"), objc.String(value))
-}
 func (g GTServiceProperties) DeviceUDID() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceUDID"))
 	return foundation.NSStringFromID(rv).String()
@@ -173,19 +166,26 @@ func (g GTServiceProperties) DeviceUDID() string {
 func (g GTServiceProperties) SetDeviceUDID(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDeviceUDID:"), objc.String(value))
 }
+func (g GTServiceProperties) Platform() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("platform"))
+	return rv
+}
+func (g GTServiceProperties) SetPlatform(value int32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlatform:"), value)
+}
+func (g GTServiceProperties) ProtocolName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("protocolName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTServiceProperties) SetProtocolName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProtocolName:"), objc.String(value))
+}
 func (g GTServiceProperties) ServicePort() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("servicePort"))
 	return rv
 }
 func (g GTServiceProperties) SetServicePort(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setServicePort:"), value)
-}
-func (g GTServiceProperties) Platform() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("platform"))
-	return rv
-}
-func (g GTServiceProperties) SetPlatform(value int) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlatform:"), value)
 }
 func (g GTServiceProperties) Version() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("version"))

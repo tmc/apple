@@ -46,20 +46,20 @@ func (sc SSOnGlassCAMetalDrawableStatsClass) Alloc() SSOnGlassCAMetalDrawableSta
 // # Methods
 //
 //   - [SSOnGlassCAMetalDrawableStats.DictionaryRepresentation]
-//   - [SSOnGlassCAMetalDrawableStats.JsonDescription]
-//   - [SSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
-//   - [SSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
-//   - [SSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightCPUEndToEndIntervalStats]
-//   - [SSOnGlassCAMetalDrawableStats.InFlightGPUEndToEndIntervalStats]
-//   - [SSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
-//   - [SSOnGlassCAMetalDrawableStats.InFlightOnGPUTimeStats]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightCommandBufferCountStats]
+//   - [SSOnGlassCAMetalDrawableStats.InFlightGPUEndToEndIntervalStats]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightGPUResidencyStats]
+//   - [SSOnGlassCAMetalDrawableStats.InFlightOnGPUTimeStats]
+//   - [SSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
+//   - [SSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
+//   - [SSOnGlassCAMetalDrawableStats.JsonDescription]
+//   - [SSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
+//   - [SSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
+//   - [SSOnGlassCAMetalDrawableStats.DebugDescription]
+//   - [SSOnGlassCAMetalDrawableStats.Description]
 //   - [SSOnGlassCAMetalDrawableStats.Hash]
 //   - [SSOnGlassCAMetalDrawableStats.Superclass]
-//   - [SSOnGlassCAMetalDrawableStats.Description]
-//   - [SSOnGlassCAMetalDrawableStats.DebugDescription]
 type SSOnGlassCAMetalDrawableStats struct {
 	objectivec.Object
 }
@@ -77,40 +77,40 @@ var _ ISSOnGlassCAMetalDrawableStats = SSOnGlassCAMetalDrawableStats{}
 // # Methods
 //
 //   - [ISSOnGlassCAMetalDrawableStats.DictionaryRepresentation]
-//   - [ISSOnGlassCAMetalDrawableStats.JsonDescription]
-//   - [ISSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
-//   - [ISSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
-//   - [ISSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightCPUEndToEndIntervalStats]
-//   - [ISSOnGlassCAMetalDrawableStats.InFlightGPUEndToEndIntervalStats]
-//   - [ISSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
-//   - [ISSOnGlassCAMetalDrawableStats.InFlightOnGPUTimeStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightCommandBufferCountStats]
+//   - [ISSOnGlassCAMetalDrawableStats.InFlightGPUEndToEndIntervalStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightGPUResidencyStats]
+//   - [ISSOnGlassCAMetalDrawableStats.InFlightOnGPUTimeStats]
+//   - [ISSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
+//   - [ISSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
+//   - [ISSOnGlassCAMetalDrawableStats.JsonDescription]
+//   - [ISSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
+//   - [ISSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
+//   - [ISSOnGlassCAMetalDrawableStats.DebugDescription]
+//   - [ISSOnGlassCAMetalDrawableStats.Description]
 //   - [ISSOnGlassCAMetalDrawableStats.Hash]
 //   - [ISSOnGlassCAMetalDrawableStats.Superclass]
-//   - [ISSOnGlassCAMetalDrawableStats.Description]
-//   - [ISSOnGlassCAMetalDrawableStats.DebugDescription]
 type ISSOnGlassCAMetalDrawableStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	InitWithOnGlassDrawableIntervals(intervals objectivec.IObject) SSOnGlassCAMetalDrawableStats
-	OnGlassIntervalStats() ISignpostSupportValueStats
-	InFlightTotalEndToEndIntervalStats() ISignpostSupportValueStats
 	InFlightCPUEndToEndIntervalStats() ISignpostSupportValueStats
-	InFlightGPUEndToEndIntervalStats() ISignpostSupportValueStats
-	InFlightWaitForGlassStats() ISignpostSupportValueStats
-	InFlightOnGPUTimeStats() ISignpostSupportValueStats
 	InFlightCommandBufferCountStats() ISignpostSupportValueStats
+	InFlightGPUEndToEndIntervalStats() ISignpostSupportValueStats
 	InFlightGPUResidencyStats() ISignpostSupportValueStats
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InFlightOnGPUTimeStats() ISignpostSupportValueStats
+	InFlightTotalEndToEndIntervalStats() ISignpostSupportValueStats
+	InFlightWaitForGlassStats() ISignpostSupportValueStats
+	JsonDescription(description uint64) objectivec.IObject
+	OnGlassIntervalStats() ISignpostSupportValueStats
+	InitWithOnGlassDrawableIntervals(intervals objectivec.IObject) SSOnGlassCAMetalDrawableStats
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -151,51 +151,51 @@ func (s SSOnGlassCAMetalDrawableStats) InitWithOnGlassDrawableIntervals(interval
 	return rv
 }
 
-func (s SSOnGlassCAMetalDrawableStats) OnGlassIntervalStats() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGlassIntervalStats"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
+func (s SSOnGlassCAMetalDrawableStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSOnGlassCAMetalDrawableStats) InFlightTotalEndToEndIntervalStats() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightTotalEndToEndIntervalStats"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
+func (s SSOnGlassCAMetalDrawableStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSOnGlassCAMetalDrawableStats) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
 }
 func (s SSOnGlassCAMetalDrawableStats) InFlightCPUEndToEndIntervalStats() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightCPUEndToEndIntervalStats"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
-}
-func (s SSOnGlassCAMetalDrawableStats) InFlightGPUEndToEndIntervalStats() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightGPUEndToEndIntervalStats"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
-}
-func (s SSOnGlassCAMetalDrawableStats) InFlightWaitForGlassStats() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightWaitForGlassStats"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
-}
-func (s SSOnGlassCAMetalDrawableStats) InFlightOnGPUTimeStats() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightOnGPUTimeStats"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
 func (s SSOnGlassCAMetalDrawableStats) InFlightCommandBufferCountStats() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightCommandBufferCountStats"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
+func (s SSOnGlassCAMetalDrawableStats) InFlightGPUEndToEndIntervalStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightGPUEndToEndIntervalStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
 func (s SSOnGlassCAMetalDrawableStats) InFlightGPUResidencyStats() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightGPUResidencyStats"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
-func (s SSOnGlassCAMetalDrawableStats) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+func (s SSOnGlassCAMetalDrawableStats) InFlightOnGPUTimeStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightOnGPUTimeStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) InFlightTotalEndToEndIntervalStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightTotalEndToEndIntervalStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) InFlightWaitForGlassStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightWaitForGlassStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) OnGlassIntervalStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGlassIntervalStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
-}
-func (s SSOnGlassCAMetalDrawableStats) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSOnGlassCAMetalDrawableStats) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSOnGlassCAMetalDrawableStats) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

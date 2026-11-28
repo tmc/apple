@@ -6,7 +6,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,21 +45,20 @@ func (gc GTMTLReplaySharedBlitBufferClass) Alloc() GTMTLReplaySharedBlitBuffer {
 
 // # Methods
 //
-//   - [GTMTLReplaySharedBlitBuffer.CommandBuffer]
-//   - [GTMTLReplaySharedBlitBuffer.AccelerationStructureCommandEncoder]
-//   - [GTMTLReplaySharedBlitBuffer.Dealloc]
-//   - [GTMTLReplaySharedBlitBuffer.BlitCommandEncoder]
-//   - [GTMTLReplaySharedBlitBuffer.RenderCommandEncoderWithDescriptor]
-//   - [GTMTLReplaySharedBlitBuffer.CommitCommandBuffer]
-//   - [GTMTLReplaySharedBlitBuffer.ReleaseBuffer]
-//   - [GTMTLReplaySharedBlitBuffer.ResourcePool]
 //   - [GTMTLReplaySharedBlitBuffer._commitCommandBufferWithLogSyncController]
+//   - [GTMTLReplaySharedBlitBuffer.AccelerationStructureCommandEncoder]
+//   - [GTMTLReplaySharedBlitBuffer.BlitCommandEncoder]
 //   - [GTMTLReplaySharedBlitBuffer.BufferWithLengthAlignment]
 //   - [GTMTLReplaySharedBlitBuffer.ClearCommandBuffer]
+//   - [GTMTLReplaySharedBlitBuffer.CommandBuffer]
+//   - [GTMTLReplaySharedBlitBuffer.CommitCommandBuffer]
 //   - [GTMTLReplaySharedBlitBuffer.CommitCommandBufferAndWait]
 //   - [GTMTLReplaySharedBlitBuffer.CommitCommandBufferAndWaitWithLog]
 //   - [GTMTLReplaySharedBlitBuffer.CommitCommandBufferWithExternalSync]
 //   - [GTMTLReplaySharedBlitBuffer.CommitCommandBufferWithLog]
+//   - [GTMTLReplaySharedBlitBuffer.ReleaseBuffer]
+//   - [GTMTLReplaySharedBlitBuffer.RenderCommandEncoderWithDescriptor]
+//   - [GTMTLReplaySharedBlitBuffer.ResourcePool]
 //   - [GTMTLReplaySharedBlitBuffer.InitWithCommandQueueResourcePoolController]
 type GTMTLReplaySharedBlitBuffer struct {
 	objectivec.Object
@@ -78,43 +76,41 @@ var _ IGTMTLReplaySharedBlitBuffer = GTMTLReplaySharedBlitBuffer{}
 //
 // # Methods
 //
-//   - [IGTMTLReplaySharedBlitBuffer.CommandBuffer]
-//   - [IGTMTLReplaySharedBlitBuffer.AccelerationStructureCommandEncoder]
-//   - [IGTMTLReplaySharedBlitBuffer.Dealloc]
-//   - [IGTMTLReplaySharedBlitBuffer.BlitCommandEncoder]
-//   - [IGTMTLReplaySharedBlitBuffer.RenderCommandEncoderWithDescriptor]
-//   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBuffer]
-//   - [IGTMTLReplaySharedBlitBuffer.ReleaseBuffer]
-//   - [IGTMTLReplaySharedBlitBuffer.ResourcePool]
 //   - [IGTMTLReplaySharedBlitBuffer._commitCommandBufferWithLogSyncController]
+//   - [IGTMTLReplaySharedBlitBuffer.AccelerationStructureCommandEncoder]
+//   - [IGTMTLReplaySharedBlitBuffer.BlitCommandEncoder]
 //   - [IGTMTLReplaySharedBlitBuffer.BufferWithLengthAlignment]
 //   - [IGTMTLReplaySharedBlitBuffer.ClearCommandBuffer]
+//   - [IGTMTLReplaySharedBlitBuffer.CommandBuffer]
+//   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBuffer]
 //   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBufferAndWait]
 //   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBufferAndWaitWithLog]
 //   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBufferWithExternalSync]
 //   - [IGTMTLReplaySharedBlitBuffer.CommitCommandBufferWithLog]
+//   - [IGTMTLReplaySharedBlitBuffer.ReleaseBuffer]
+//   - [IGTMTLReplaySharedBlitBuffer.RenderCommandEncoderWithDescriptor]
+//   - [IGTMTLReplaySharedBlitBuffer.ResourcePool]
 //   - [IGTMTLReplaySharedBlitBuffer.InitWithCommandQueueResourcePoolController]
 type IGTMTLReplaySharedBlitBuffer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	CommandBuffer() objectivec.IObject
+	_commitCommandBufferWithLogSyncController(log objectivec.IObject, sync GTMTLCoreSyncRef, controller *GTMTLReplayController) bool
 	AccelerationStructureCommandEncoder() objectivec.IObject
-	Dealloc()
 	BlitCommandEncoder() objectivec.IObject
-	RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
-	CommitCommandBuffer() bool
-	ReleaseBuffer()
-	ResourcePool() objectivec.IObject
-	_commitCommandBufferWithLogSyncController(log objectivec.IObject, sync *uintptr, controller *kernel.ID) bool
 	BufferWithLengthAlignment(length uint64, alignment uint64) objectivec.IObject
 	ClearCommandBuffer()
+	CommandBuffer() objectivec.IObject
+	CommitCommandBuffer() bool
 	CommitCommandBufferAndWait() objectivec.IObject
 	CommitCommandBufferAndWaitWithLog(log objectivec.IObject) objectivec.IObject
-	CommitCommandBufferWithExternalSync(sync *uintptr) bool
+	CommitCommandBufferWithExternalSync(sync GTMTLCoreSyncRef) bool
 	CommitCommandBufferWithLog(log objectivec.IObject) bool
-	InitWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *kernel.ID) GTMTLReplaySharedBlitBuffer
+	ReleaseBuffer()
+	RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
+	ResourcePool() objectivec.IObject
+	InitWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *GTMTLReplayController) GTMTLReplaySharedBlitBuffer
 }
 
 // Init initializes the instance.
@@ -136,49 +132,19 @@ func NewGTMTLReplaySharedBlitBuffer() GTMTLReplaySharedBlitBuffer {
 	return rv
 }
 
-func NewGTMTLReplaySharedBlitBufferWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *kernel.ID) GTMTLReplaySharedBlitBuffer {
+func NewGTMTLReplaySharedBlitBufferWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *GTMTLReplayController) GTMTLReplaySharedBlitBuffer {
 	instance := getGTMTLReplaySharedBlitBufferClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandQueue:resourcePool:controller:"), queue, pool, unsafe.Pointer(controller))
 	return GTMTLReplaySharedBlitBufferFromID(rv)
 }
 
-func (g GTMTLReplaySharedBlitBuffer) CommandBuffer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBuffer"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBlitBuffer) AccelerationStructureCommandEncoder() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructureCommandEncoder"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBlitBuffer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
-func (g GTMTLReplaySharedBlitBuffer) BlitCommandEncoder() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("blitCommandEncoder"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBlitBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBlitBuffer) CommitCommandBuffer() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("commitCommandBuffer"))
-	return rv
-}
-func (g GTMTLReplaySharedBlitBuffer) ReleaseBuffer() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseBuffer"))
-}
-func (g GTMTLReplaySharedBlitBuffer) ResourcePool() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourcePool"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBlitBuffer) _commitCommandBufferWithLogSyncController(log objectivec.IObject, sync *uintptr, controller *kernel.ID) bool {
+func (g GTMTLReplaySharedBlitBuffer) _commitCommandBufferWithLogSyncController(log objectivec.IObject, sync GTMTLCoreSyncRef, controller *GTMTLReplayController) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_commitCommandBufferWithLog:sync:controller:"), log, sync, unsafe.Pointer(controller))
 	return rv
 }
 
 // CommitCommandBufferWithLogSyncController is an exported wrapper for the private method _commitCommandBufferWithLogSyncController.
-func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithLogSyncController(log objectivec.IObject, sync *uintptr, controller *kernel.ID) (bool, error) {
+func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithLogSyncController(log objectivec.IObject, sync GTMTLCoreSyncRef, controller *GTMTLReplayController) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_commitCommandBufferWithLog:sync:controller:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_commitCommandBufferWithLog:sync:controller:"}
 		return false, err
@@ -190,12 +156,28 @@ func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithLogSyncController(lo
 func (g GTMTLReplaySharedBlitBuffer) CanCommitCommandBufferWithLogSyncController() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_commitCommandBufferWithLog:sync:controller:"))
 }
+func (g GTMTLReplaySharedBlitBuffer) AccelerationStructureCommandEncoder() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructureCommandEncoder"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplaySharedBlitBuffer) BlitCommandEncoder() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("blitCommandEncoder"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplaySharedBlitBuffer) BufferWithLengthAlignment(length uint64, alignment uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("bufferWithLength:alignment:"), length, alignment)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplaySharedBlitBuffer) ClearCommandBuffer() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("clearCommandBuffer"))
+}
+func (g GTMTLReplaySharedBlitBuffer) CommandBuffer() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBuffer"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplaySharedBlitBuffer) CommitCommandBuffer() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("commitCommandBuffer"))
+	return rv
 }
 func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferAndWait() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBufferAndWait"))
@@ -205,7 +187,7 @@ func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferAndWaitWithLog(log objec
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBufferAndWaitWithLog:"), log)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithExternalSync(sync *uintptr) bool {
+func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithExternalSync(sync GTMTLCoreSyncRef) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("commitCommandBufferWithExternalSync:"), sync)
 	return rv
 }
@@ -213,7 +195,18 @@ func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithLog(log objectivec.I
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("commitCommandBufferWithLog:"), log)
 	return rv
 }
-func (g GTMTLReplaySharedBlitBuffer) InitWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *kernel.ID) GTMTLReplaySharedBlitBuffer {
+func (g GTMTLReplaySharedBlitBuffer) ReleaseBuffer() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseBuffer"))
+}
+func (g GTMTLReplaySharedBlitBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplaySharedBlitBuffer) ResourcePool() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourcePool"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplaySharedBlitBuffer) InitWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *GTMTLReplayController) GTMTLReplaySharedBlitBuffer {
 	rv := objc.SendIfResponds[GTMTLReplaySharedBlitBuffer](g.ID, objc.Sel("initWithCommandQueue:resourcePool:controller:"), queue, pool, unsafe.Pointer(controller))
 	return rv
 }

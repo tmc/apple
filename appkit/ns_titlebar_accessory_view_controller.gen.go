@@ -523,8 +523,27 @@ func (t NSTitlebarAccessoryViewController) PreferredScrollEdgeEffectStyle() INSS
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("preferredScrollEdgeEffectStyle"))
 	return NSScrollEdgeEffectStyleFromID(objc.ID(rv))
 }
+
+// PreferredScrollEdgeEffectStyleChecked calls PreferredScrollEdgeEffectStyle if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t NSTitlebarAccessoryViewController) PreferredScrollEdgeEffectStyleChecked() (INSScrollEdgeEffectStyle, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("preferredScrollEdgeEffectStyle")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "preferredScrollEdgeEffectStyle"}
+	}
+	return t.PreferredScrollEdgeEffectStyle(), nil
+}
 func (t NSTitlebarAccessoryViewController) SetPreferredScrollEdgeEffectStyle(value INSScrollEdgeEffectStyle) {
 	objc.Send[struct{}](t.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:"), value)
+}
+
+// SetPreferredScrollEdgeEffectStyleChecked calls SetPreferredScrollEdgeEffectStyle if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t NSTitlebarAccessoryViewController) SetPreferredScrollEdgeEffectStyleChecked(value INSScrollEdgeEffectStyle) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setPreferredScrollEdgeEffectStyle:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setPreferredScrollEdgeEffectStyle:"}
+	}
+	t.SetPreferredScrollEdgeEffectStyle(value)
+	return nil
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTitlebarAccessoryViewController/automaticallyAdjustsSize

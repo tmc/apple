@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,11 +45,10 @@ func (oc OperatorTaskClass) Alloc() OperatorTask {
 
 // # Methods
 //
-//   - [OperatorTask.InitWithQueueWithBlock]
 //   - [OperatorTask.OperatorQueue]
 //   - [OperatorTask.SetOperatorQueue]
-//   - [OperatorTask.OperatorBlock]
 //   - [OperatorTask.SetOperatorBlock]
+//   - [OperatorTask.InitWithQueueWithBlock]
 type OperatorTask struct {
 	objectivec.Object
 }
@@ -66,21 +65,19 @@ var _ IOperatorTask = OperatorTask{}
 //
 // # Methods
 //
-//   - [IOperatorTask.InitWithQueueWithBlock]
 //   - [IOperatorTask.OperatorQueue]
 //   - [IOperatorTask.SetOperatorQueue]
-//   - [IOperatorTask.OperatorBlock]
 //   - [IOperatorTask.SetOperatorBlock]
+//   - [IOperatorTask.InitWithQueueWithBlock]
 type IOperatorTask interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithQueueWithBlock(queue objectivec.IObject, block unsafe.Pointer) OperatorTask
 	OperatorQueue() objectivec.Object
 	SetOperatorQueue(value objectivec.Object)
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	SetOperatorBlock(block VoidHandler)
+	InitWithQueueWithBlock(queue objectivec.IObject, block VoidHandler) OperatorTask
 }
 
 // Init initializes the instance.
@@ -102,14 +99,15 @@ func NewOperatorTask() OperatorTask {
 	return rv
 }
 
-func NewOperatorTaskWithQueueWithBlock(queue objectivec.IObject, block unsafe.Pointer) OperatorTask {
-	instance := getOperatorTaskClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:withBlock:"), queue, block)
-	return OperatorTaskFromID(rv)
-}
+var _operatortask_setoperatorblock_p0_key byte
 
-func (o OperatorTask) InitWithQueueWithBlock(queue objectivec.IObject, block unsafe.Pointer) OperatorTask {
-	rv := objc.SendIfResponds[OperatorTask](o.ID, objc.Sel("initWithQueue:withBlock:"), queue, block)
+func (o OperatorTask) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](o.ID, objc.Sel("setOperatorBlock:"), _block0)
+}
+func (o OperatorTask) InitWithQueueWithBlock(queue objectivec.IObject, block VoidHandler) OperatorTask {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[OperatorTask](o.ID, objc.Sel("initWithQueue:withBlock:"), queue, _block1)
 	return rv
 }
 
@@ -120,10 +118,33 @@ func (o OperatorTask) OperatorQueue() objectivec.Object {
 func (o OperatorTask) SetOperatorQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOperatorQueue:"), value)
 }
-func (o OperatorTask) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("operatorBlock"))
-	return rv
+
+// SetOperatorBlockSync is a synchronous wrapper around [OperatorTask.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (o OperatorTask) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	o.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (o OperatorTask) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithQueueWithBlockSync is a synchronous wrapper around [OperatorTask.InitWithQueueWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (o OperatorTask) InitWithQueueWithBlockSync(ctx context.Context, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	o.InitWithQueueWithBlock(queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

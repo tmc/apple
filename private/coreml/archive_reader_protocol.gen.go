@@ -3,6 +3,8 @@
 package coreml
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -18,7 +20,7 @@ type ArchiveReader interface {
 	LayerInfos() objectivec.IObject
 
 	// LoadUpdatableParams protocol.
-	LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject
+	LoadUpdatableParams(params *objc.ID) objectivec.IObject
 
 	// ModelName protocol.
 	ModelName() objectivec.IObject
@@ -54,8 +56,8 @@ func (o ArchiveReaderObject) LayerInfos() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("layerInfos"))
 	return objectivec.Object{ID: rv}
 }
-func (o ArchiveReaderObject) LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("loadUpdatableParams:"), objectivec.IObjectSliceToNSArray(params))
+func (o ArchiveReaderObject) LoadUpdatableParams(params *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("loadUpdatableParams:"), unsafe.Pointer(params))
 	return objectivec.Object{ID: rv}
 }
 func (o ArchiveReaderObject) ModelName() objectivec.IObject {

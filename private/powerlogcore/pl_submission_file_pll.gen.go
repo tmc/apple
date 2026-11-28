@@ -44,23 +44,23 @@ func (pc PLSubmissionFilePLLClass) Alloc() PLSubmissionFilePLL {
 
 // # Methods
 //
-//   - [PLSubmissionFilePLL.Flush]
-//   - [PLSubmissionFilePLL.EmitCopyResult]
-//   - [PLSubmissionFilePLL.EmitFileExists]
 //   - [PLSubmissionFilePLL.BaseCADictionary]
 //   - [PLSubmissionFilePLL.CopyAndPrepareLog]
 //   - [PLSubmissionFilePLL.CopyArchiveAtPathTo]
 //   - [PLSubmissionFilePLL.CopyLastArchiveToPath]
 //   - [PLSubmissionFilePLL.CopyPowerlogToPath]
 //   - [PLSubmissionFilePLL.CopyUpgradePowerlogToPath]
+//   - [PLSubmissionFilePLL.EmitCopyResult]
 //   - [PLSubmissionFilePLL.EmitDecompressionResult]
+//   - [PLSubmissionFilePLL.EmitFileExists]
 //   - [PLSubmissionFilePLL.EmitPreparationResult]
+//   - [PLSubmissionFilePLL.Flush]
 //   - [PLSubmissionFilePLL.GenerateSubmissionTagForCurrentLog]
+//   - [PLSubmissionFilePLL.IsEnergyTasking]
+//   - [PLSubmissionFilePLL.SetIsEnergyTasking]
 //   - [PLSubmissionFilePLL.LogSubmissionSizeToAnalyticsWithUncompressedSize]
 //   - [PLSubmissionFilePLL.PrepareDatabaseAtPath]
 //   - [PLSubmissionFilePLL.UpdateSubmissionTagWithConnection]
-//   - [PLSubmissionFilePLL.IsEnergyTasking]
-//   - [PLSubmissionFilePLL.SetIsEnergyTasking]
 type PLSubmissionFilePLL struct {
 	PLSubmissionFile
 }
@@ -77,45 +77,45 @@ var _ IPLSubmissionFilePLL = PLSubmissionFilePLL{}
 //
 // # Methods
 //
-//   - [IPLSubmissionFilePLL.Flush]
-//   - [IPLSubmissionFilePLL.EmitCopyResult]
-//   - [IPLSubmissionFilePLL.EmitFileExists]
 //   - [IPLSubmissionFilePLL.BaseCADictionary]
 //   - [IPLSubmissionFilePLL.CopyAndPrepareLog]
 //   - [IPLSubmissionFilePLL.CopyArchiveAtPathTo]
 //   - [IPLSubmissionFilePLL.CopyLastArchiveToPath]
 //   - [IPLSubmissionFilePLL.CopyPowerlogToPath]
 //   - [IPLSubmissionFilePLL.CopyUpgradePowerlogToPath]
+//   - [IPLSubmissionFilePLL.EmitCopyResult]
 //   - [IPLSubmissionFilePLL.EmitDecompressionResult]
+//   - [IPLSubmissionFilePLL.EmitFileExists]
 //   - [IPLSubmissionFilePLL.EmitPreparationResult]
+//   - [IPLSubmissionFilePLL.Flush]
 //   - [IPLSubmissionFilePLL.GenerateSubmissionTagForCurrentLog]
+//   - [IPLSubmissionFilePLL.IsEnergyTasking]
+//   - [IPLSubmissionFilePLL.SetIsEnergyTasking]
 //   - [IPLSubmissionFilePLL.LogSubmissionSizeToAnalyticsWithUncompressedSize]
 //   - [IPLSubmissionFilePLL.PrepareDatabaseAtPath]
 //   - [IPLSubmissionFilePLL.UpdateSubmissionTagWithConnection]
-//   - [IPLSubmissionFilePLL.IsEnergyTasking]
-//   - [IPLSubmissionFilePLL.SetIsEnergyTasking]
 type IPLSubmissionFilePLL interface {
 	IPLSubmissionFile
 
 	// Topic: Methods
 
-	Flush()
-	EmitCopyResult(result bool)
-	EmitFileExists(exists bool)
 	BaseCADictionary() objectivec.IObject
 	CopyAndPrepareLog() bool
 	CopyArchiveAtPathTo(path objectivec.IObject, to objectivec.IObject) bool
 	CopyLastArchiveToPath(path objectivec.IObject) bool
 	CopyPowerlogToPath(path objectivec.IObject) bool
 	CopyUpgradePowerlogToPath(path objectivec.IObject) bool
+	EmitCopyResult(result bool)
 	EmitDecompressionResult(result bool)
+	EmitFileExists(exists bool)
 	EmitPreparationResult(result bool)
+	Flush()
 	GenerateSubmissionTagForCurrentLog()
+	IsEnergyTasking() bool
+	SetIsEnergyTasking(value bool)
 	LogSubmissionSizeToAnalyticsWithUncompressedSize(analytics uint64, size uint64)
 	PrepareDatabaseAtPath(path objectivec.IObject) bool
 	UpdateSubmissionTagWithConnection(connection objectivec.IObject) objectivec.IObject
-	IsEnergyTasking() bool
-	SetIsEnergyTasking(value bool)
 }
 
 // Init initializes the instance.
@@ -143,15 +143,6 @@ func NewPLSubmissionFilePLLWithConfig(config objectivec.IObject) PLSubmissionFil
 	return PLSubmissionFilePLLFromID(rv)
 }
 
-func (p PLSubmissionFilePLL) Flush() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flush"))
-}
-func (p PLSubmissionFilePLL) EmitCopyResult(result bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitCopyResult:"), result)
-}
-func (p PLSubmissionFilePLL) EmitFileExists(exists bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitFileExists:"), exists)
-}
 func (p PLSubmissionFilePLL) BaseCADictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("baseCADictionary"))
 	return objectivec.Object{ID: rv}
@@ -176,11 +167,20 @@ func (p PLSubmissionFilePLL) CopyUpgradePowerlogToPath(path objectivec.IObject) 
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyUpgradePowerlogToPath:"), path)
 	return rv
 }
+func (p PLSubmissionFilePLL) EmitCopyResult(result bool) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitCopyResult:"), result)
+}
 func (p PLSubmissionFilePLL) EmitDecompressionResult(result bool) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitDecompressionResult:"), result)
 }
+func (p PLSubmissionFilePLL) EmitFileExists(exists bool) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitFileExists:"), exists)
+}
 func (p PLSubmissionFilePLL) EmitPreparationResult(result bool) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitPreparationResult:"), result)
+}
+func (p PLSubmissionFilePLL) Flush() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flush"))
 }
 func (p PLSubmissionFilePLL) GenerateSubmissionTagForCurrentLog() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("generateSubmissionTagForCurrentLog"))

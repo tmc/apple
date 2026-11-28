@@ -45,16 +45,16 @@ func (gc GTCommandBufferIssueClass) Alloc() GTCommandBufferIssue {
 
 // # Methods
 //
-//   - [GTCommandBufferIssue.EncodeWithCoder]
-//   - [GTCommandBufferIssue.InitWithCoder]
-//   - [GTCommandBufferIssue.MetalLogMessage]
-//   - [GTCommandBufferIssue.SetMetalLogMessage]
 //   - [GTCommandBufferIssue.CommandBufferCommitCallstackData]
 //   - [GTCommandBufferIssue.SetCommandBufferCommitCallstackData]
 //   - [GTCommandBufferIssue.CommandBufferCommitCallstackFramesNum]
 //   - [GTCommandBufferIssue.SetCommandBufferCommitCallstackFramesNum]
+//   - [GTCommandBufferIssue.EncodeWithCoder]
 //   - [GTCommandBufferIssue.FaultingEncoders]
 //   - [GTCommandBufferIssue.SetFaultingEncoders]
+//   - [GTCommandBufferIssue.MetalLogMessage]
+//   - [GTCommandBufferIssue.SetMetalLogMessage]
+//   - [GTCommandBufferIssue.InitWithCoder]
 type GTCommandBufferIssue struct {
 	objectivec.Object
 }
@@ -71,31 +71,31 @@ var _ IGTCommandBufferIssue = GTCommandBufferIssue{}
 //
 // # Methods
 //
-//   - [IGTCommandBufferIssue.EncodeWithCoder]
-//   - [IGTCommandBufferIssue.InitWithCoder]
-//   - [IGTCommandBufferIssue.MetalLogMessage]
-//   - [IGTCommandBufferIssue.SetMetalLogMessage]
 //   - [IGTCommandBufferIssue.CommandBufferCommitCallstackData]
 //   - [IGTCommandBufferIssue.SetCommandBufferCommitCallstackData]
 //   - [IGTCommandBufferIssue.CommandBufferCommitCallstackFramesNum]
 //   - [IGTCommandBufferIssue.SetCommandBufferCommitCallstackFramesNum]
+//   - [IGTCommandBufferIssue.EncodeWithCoder]
 //   - [IGTCommandBufferIssue.FaultingEncoders]
 //   - [IGTCommandBufferIssue.SetFaultingEncoders]
+//   - [IGTCommandBufferIssue.MetalLogMessage]
+//   - [IGTCommandBufferIssue.SetMetalLogMessage]
+//   - [IGTCommandBufferIssue.InitWithCoder]
 type IGTCommandBufferIssue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCommandBufferIssue
-	MetalLogMessage() string
-	SetMetalLogMessage(value string)
 	CommandBufferCommitCallstackData() foundation.NSData
 	SetCommandBufferCommitCallstackData(value foundation.NSData)
 	CommandBufferCommitCallstackFramesNum() uint32
 	SetCommandBufferCommitCallstackFramesNum(value uint32)
+	EncodeWithCoder(coder foundation.INSCoder)
 	FaultingEncoders() foundation.INSArray
 	SetFaultingEncoders(value foundation.INSArray)
+	MetalLogMessage() string
+	SetMetalLogMessage(value string)
+	InitWithCoder(coder foundation.INSCoder) GTCommandBufferIssue
 }
 
 // Init initializes the instance.
@@ -136,13 +136,6 @@ func (_GTCommandBufferIssueClass GTCommandBufferIssueClass) SupportsSecureCoding
 	return rv
 }
 
-func (g GTCommandBufferIssue) MetalLogMessage() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalLogMessage"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTCommandBufferIssue) SetMetalLogMessage(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalLogMessage:"), objc.String(value))
-}
 func (g GTCommandBufferIssue) CommandBufferCommitCallstackData() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBufferCommitCallstackData"))
 	return foundation.NSDataFromID(objc.ID(rv))
@@ -163,4 +156,11 @@ func (g GTCommandBufferIssue) FaultingEncoders() foundation.INSArray {
 }
 func (g GTCommandBufferIssue) SetFaultingEncoders(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFaultingEncoders:"), value)
+}
+func (g GTCommandBufferIssue) MetalLogMessage() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalLogMessage"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTCommandBufferIssue) SetMetalLogMessage(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalLogMessage:"), objc.String(value))
 }

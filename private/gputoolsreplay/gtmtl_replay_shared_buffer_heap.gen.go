@@ -45,7 +45,6 @@ func (gc GTMTLReplaySharedBufferHeapClass) Alloc() GTMTLReplaySharedBufferHeap {
 // # Methods
 //
 //   - [GTMTLReplaySharedBufferHeap.Buffer]
-//   - [GTMTLReplaySharedBufferHeap.Dealloc]
 //   - [GTMTLReplaySharedBufferHeap.InitWithBufferResourcePool]
 type GTMTLReplaySharedBufferHeap struct {
 	objectivec.Object
@@ -64,7 +63,6 @@ var _ IGTMTLReplaySharedBufferHeap = GTMTLReplaySharedBufferHeap{}
 // # Methods
 //
 //   - [IGTMTLReplaySharedBufferHeap.Buffer]
-//   - [IGTMTLReplaySharedBufferHeap.Dealloc]
 //   - [IGTMTLReplaySharedBufferHeap.InitWithBufferResourcePool]
 type IGTMTLReplaySharedBufferHeap interface {
 	objectivec.IObject
@@ -72,7 +70,6 @@ type IGTMTLReplaySharedBufferHeap interface {
 	// Topic: Methods
 
 	Buffer() objectivec.IObject
-	Dealloc()
 	InitWithBufferResourcePool(buffer objectivec.IObject, pool objectivec.IObject) GTMTLReplaySharedBufferHeap
 }
 
@@ -104,9 +101,6 @@ func NewGTMTLReplaySharedBufferHeapWithBufferResourcePool(buffer objectivec.IObj
 func (g GTMTLReplaySharedBufferHeap) Buffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("buffer"))
 	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplaySharedBufferHeap) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
 }
 func (g GTMTLReplaySharedBufferHeap) InitWithBufferResourcePool(buffer objectivec.IObject, pool objectivec.IObject) GTMTLReplaySharedBufferHeap {
 	rv := objc.SendIfResponds[GTMTLReplaySharedBufferHeap](g.ID, objc.Sel("initWithBuffer:resourcePool:"), buffer, pool)

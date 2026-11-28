@@ -67,7 +67,7 @@ type IIOGPUMTLFence interface {
 
 	// Topic: Methods
 
-	InitWithDevice(device *uintptr) IOGPUMTLFence
+	InitWithDevice(device *IOGPUDevice) IOGPUMTLFence
 }
 
 // Init initializes the instance.
@@ -89,13 +89,13 @@ func NewIOGPUMTLFence() IOGPUMTLFence {
 	return rv
 }
 
-func NewIOGPUMTLFenceWithDevice(device *uintptr) IOGPUMTLFence {
+func NewIOGPUMTLFenceWithDevice(device *IOGPUDevice) IOGPUMTLFence {
 	instance := getIOGPUMTLFenceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMTLFenceFromID(rv)
 }
 
-func (i IOGPUMTLFence) InitWithDevice(device *uintptr) IOGPUMTLFence {
+func (i IOGPUMTLFence) InitWithDevice(device *IOGPUDevice) IOGPUMTLFence {
 	rv := objc.SendIfResponds[IOGPUMTLFence](i.ID, objc.Sel("initWithDevice:"), device)
 	return rv
 }

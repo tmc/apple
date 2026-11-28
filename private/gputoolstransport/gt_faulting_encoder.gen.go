@@ -45,14 +45,14 @@ func (gc GTFaultingEncoderClass) Alloc() GTFaultingEncoder {
 
 // # Methods
 //
-//   - [GTFaultingEncoder.EncodeWithCoder]
-//   - [GTFaultingEncoder.InitWithCoder]
 //   - [GTFaultingEncoder.CpuCallstackData]
 //   - [GTFaultingEncoder.SetCpuCallstackData]
 //   - [GTFaultingEncoder.CpuCallstackFramesNum]
 //   - [GTFaultingEncoder.SetCpuCallstackFramesNum]
+//   - [GTFaultingEncoder.EncodeWithCoder]
 //   - [GTFaultingEncoder.MetalLogMessage]
 //   - [GTFaultingEncoder.SetMetalLogMessage]
+//   - [GTFaultingEncoder.InitWithCoder]
 type GTFaultingEncoder struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTFaultingEncoder = GTFaultingEncoder{}
 //
 // # Methods
 //
-//   - [IGTFaultingEncoder.EncodeWithCoder]
-//   - [IGTFaultingEncoder.InitWithCoder]
 //   - [IGTFaultingEncoder.CpuCallstackData]
 //   - [IGTFaultingEncoder.SetCpuCallstackData]
 //   - [IGTFaultingEncoder.CpuCallstackFramesNum]
 //   - [IGTFaultingEncoder.SetCpuCallstackFramesNum]
+//   - [IGTFaultingEncoder.EncodeWithCoder]
 //   - [IGTFaultingEncoder.MetalLogMessage]
 //   - [IGTFaultingEncoder.SetMetalLogMessage]
+//   - [IGTFaultingEncoder.InitWithCoder]
 type IGTFaultingEncoder interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTFaultingEncoder
 	CpuCallstackData() foundation.NSData
 	SetCpuCallstackData(value foundation.NSData)
 	CpuCallstackFramesNum() uint32
 	SetCpuCallstackFramesNum(value uint32)
+	EncodeWithCoder(coder foundation.INSCoder)
 	MetalLogMessage() string
 	SetMetalLogMessage(value string)
+	InitWithCoder(coder foundation.INSCoder) GTFaultingEncoder
 }
 
 // Init initializes the instance.

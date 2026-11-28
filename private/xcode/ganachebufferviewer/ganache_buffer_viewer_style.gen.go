@@ -4,9 +4,9 @@ package ganachebufferviewer
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/appkit"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,29 +46,29 @@ func (gc GanacheBufferViewerStyleClass) Alloc() GanacheBufferViewerStyle {
 
 // # Methods
 //
-//   - [GanacheBufferViewerStyle.DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength]
+//   - [GanacheBufferViewerStyle.CellPadding]
 //   - [GanacheBufferViewerStyle.CellSizeForFieldTypeTitleSubtitleDesiredWidthOutWidthOutHeightOutMinWidthOutMaxWidth]
 //   - [GanacheBufferViewerStyle.CellWidthForComponentsComponentWidth]
-//   - [GanacheBufferViewerStyle.SwitchNameForType]
-//   - [GanacheBufferViewerStyle.SwitchTypesForType]
-//   - [GanacheBufferViewerStyle.DisplayValueImaginaryTypeMaxCharacters]
-//   - [GanacheBufferViewerStyle.DisplayNameForTypeRowsComponentsDecorative]
-//   - [GanacheBufferViewerStyle.StatusMessageImageOfSize]
-//   - [GanacheBufferViewerStyle.StatusWarningImageOfSize]
-//   - [GanacheBufferViewerStyle.StatusErrorImageOfSize]
+//   - [GanacheBufferViewerStyle.DataCharacterSize]
 //   - [GanacheBufferViewerStyle.DataFont]
 //   - [GanacheBufferViewerStyle.DataLabelFont]
-//   - [GanacheBufferViewerStyle.TitleFont]
-//   - [GanacheBufferViewerStyle.SubtitleFont]
-//   - [GanacheBufferViewerStyle.DataCharacterSize]
-//   - [GanacheBufferViewerStyle.CellPadding]
-//   - [GanacheBufferViewerStyle.TextPadding]
-//   - [GanacheBufferViewerStyle.HeaderHeight]
-//   - [GanacheBufferViewerStyle.RowPinned]
-//   - [GanacheBufferViewerStyle.OffsetVisible]
 //   - [GanacheBufferViewerStyle.DefaultCellSelection]
+//   - [GanacheBufferViewerStyle.DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength]
+//   - [GanacheBufferViewerStyle.DisplayNameForTypeRowsComponentsDecorative]
+//   - [GanacheBufferViewerStyle.DisplayValueImaginaryTypeMaxCharacters]
+//   - [GanacheBufferViewerStyle.HeaderHeight]
 //   - [GanacheBufferViewerStyle.OffsetInHexadecimal]
 //   - [GanacheBufferViewerStyle.SetOffsetInHexadecimal]
+//   - [GanacheBufferViewerStyle.OffsetVisible]
+//   - [GanacheBufferViewerStyle.RowPinned]
+//   - [GanacheBufferViewerStyle.StatusErrorImageOfSize]
+//   - [GanacheBufferViewerStyle.StatusMessageImageOfSize]
+//   - [GanacheBufferViewerStyle.StatusWarningImageOfSize]
+//   - [GanacheBufferViewerStyle.SubtitleFont]
+//   - [GanacheBufferViewerStyle.SwitchNameForType]
+//   - [GanacheBufferViewerStyle.SwitchTypesForType]
+//   - [GanacheBufferViewerStyle.TextPadding]
+//   - [GanacheBufferViewerStyle.TitleFont]
 type GanacheBufferViewerStyle struct {
 	objectivec.Object
 }
@@ -85,57 +85,57 @@ var _ IGanacheBufferViewerStyle = GanacheBufferViewerStyle{}
 //
 // # Methods
 //
-//   - [IGanacheBufferViewerStyle.DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength]
+//   - [IGanacheBufferViewerStyle.CellPadding]
 //   - [IGanacheBufferViewerStyle.CellSizeForFieldTypeTitleSubtitleDesiredWidthOutWidthOutHeightOutMinWidthOutMaxWidth]
 //   - [IGanacheBufferViewerStyle.CellWidthForComponentsComponentWidth]
-//   - [IGanacheBufferViewerStyle.SwitchNameForType]
-//   - [IGanacheBufferViewerStyle.SwitchTypesForType]
-//   - [IGanacheBufferViewerStyle.DisplayValueImaginaryTypeMaxCharacters]
-//   - [IGanacheBufferViewerStyle.DisplayNameForTypeRowsComponentsDecorative]
-//   - [IGanacheBufferViewerStyle.StatusMessageImageOfSize]
-//   - [IGanacheBufferViewerStyle.StatusWarningImageOfSize]
-//   - [IGanacheBufferViewerStyle.StatusErrorImageOfSize]
+//   - [IGanacheBufferViewerStyle.DataCharacterSize]
 //   - [IGanacheBufferViewerStyle.DataFont]
 //   - [IGanacheBufferViewerStyle.DataLabelFont]
-//   - [IGanacheBufferViewerStyle.TitleFont]
-//   - [IGanacheBufferViewerStyle.SubtitleFont]
-//   - [IGanacheBufferViewerStyle.DataCharacterSize]
-//   - [IGanacheBufferViewerStyle.CellPadding]
-//   - [IGanacheBufferViewerStyle.TextPadding]
-//   - [IGanacheBufferViewerStyle.HeaderHeight]
-//   - [IGanacheBufferViewerStyle.RowPinned]
-//   - [IGanacheBufferViewerStyle.OffsetVisible]
 //   - [IGanacheBufferViewerStyle.DefaultCellSelection]
+//   - [IGanacheBufferViewerStyle.DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength]
+//   - [IGanacheBufferViewerStyle.DisplayNameForTypeRowsComponentsDecorative]
+//   - [IGanacheBufferViewerStyle.DisplayValueImaginaryTypeMaxCharacters]
+//   - [IGanacheBufferViewerStyle.HeaderHeight]
 //   - [IGanacheBufferViewerStyle.OffsetInHexadecimal]
 //   - [IGanacheBufferViewerStyle.SetOffsetInHexadecimal]
+//   - [IGanacheBufferViewerStyle.OffsetVisible]
+//   - [IGanacheBufferViewerStyle.RowPinned]
+//   - [IGanacheBufferViewerStyle.StatusErrorImageOfSize]
+//   - [IGanacheBufferViewerStyle.StatusMessageImageOfSize]
+//   - [IGanacheBufferViewerStyle.StatusWarningImageOfSize]
+//   - [IGanacheBufferViewerStyle.SubtitleFont]
+//   - [IGanacheBufferViewerStyle.SwitchNameForType]
+//   - [IGanacheBufferViewerStyle.SwitchTypesForType]
+//   - [IGanacheBufferViewerStyle.TextPadding]
+//   - [IGanacheBufferViewerStyle.TitleFont]
 type IGanacheBufferViewerStyle interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength(type_ uint64, length *int64, length2 *int64, length3 *int64)
+	CellPadding() int64
 	CellSizeForFieldTypeTitleSubtitleDesiredWidthOutWidthOutHeightOutMinWidthOutMaxWidth(field objectivec.IObject, type_ uint64, title objectivec.IObject, subtitle objectivec.IObject, width int64, width2 *int64, height *int64, width3 *int64, width4 *int64)
 	CellWidthForComponentsComponentWidth(components uint64, width float64) int64
-	SwitchNameForType(type_ uint64) objectivec.IObject
-	SwitchTypesForType(type_ uint64) objectivec.IObject
-	DisplayValueImaginaryTypeMaxCharacters(value objectivec.IObject, imaginary objectivec.IObject, type_ uint64, characters uint64) objectivec.IObject
-	DisplayNameForTypeRowsComponentsDecorative(type_ uint64, rows uint64, components uint64, decorative bool) objectivec.IObject
-	StatusMessageImageOfSize(size uint64) objectivec.IObject
-	StatusWarningImageOfSize(size uint64) objectivec.IObject
-	StatusErrorImageOfSize(size uint64) objectivec.IObject
+	DataCharacterSize() corefoundation.CGSize
 	DataFont() appkit.NSFont
 	DataLabelFont() appkit.NSFont
-	TitleFont() appkit.NSFont
-	SubtitleFont() appkit.NSFont
-	DataCharacterSize() unsafe.Pointer
-	CellPadding() int64
-	TextPadding() int64
-	HeaderHeight() int64
-	RowPinned() bool
-	OffsetVisible() bool
 	DefaultCellSelection() bool
+	DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength(type_ uint64, length *int64, length2 *int64, length3 *int64)
+	DisplayNameForTypeRowsComponentsDecorative(type_ uint64, rows uint64, components uint64, decorative bool) objectivec.IObject
+	DisplayValueImaginaryTypeMaxCharacters(value objectivec.IObject, imaginary objectivec.IObject, type_ uint64, characters uint64) objectivec.IObject
+	HeaderHeight() int64
 	OffsetInHexadecimal() bool
 	SetOffsetInHexadecimal(value bool)
+	OffsetVisible() bool
+	RowPinned() bool
+	StatusErrorImageOfSize(size uint64) objectivec.IObject
+	StatusMessageImageOfSize(size uint64) objectivec.IObject
+	StatusWarningImageOfSize(size uint64) objectivec.IObject
+	SubtitleFont() appkit.NSFont
+	SwitchNameForType(type_ uint64) objectivec.IObject
+	SwitchTypesForType(type_ uint64) objectivec.IObject
+	TextPadding() int64
+	TitleFont() appkit.NSFont
 }
 
 // Init initializes the instance.
@@ -157,9 +157,6 @@ func NewGanacheBufferViewerStyle() GanacheBufferViewerStyle {
 	return rv
 }
 
-func (g GanacheBufferViewerStyle) DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength(type_ uint64, length *int64, length2 *int64, length3 *int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("defaultLengthForType:outDefaultLength:outMinLength:outMaxLength:"), type_, length, length2, length3)
-}
 func (g GanacheBufferViewerStyle) CellSizeForFieldTypeTitleSubtitleDesiredWidthOutWidthOutHeightOutMinWidthOutMaxWidth(field objectivec.IObject, type_ uint64, title objectivec.IObject, subtitle objectivec.IObject, width int64, width2 *int64, height *int64, width3 *int64, width4 *int64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cellSizeForField:type:title:subtitle:desiredWidth:outWidth:outHeight:outMinWidth:outMaxWidth:"), field, type_, title, subtitle, width, width2, height, width3, width4)
 }
@@ -167,20 +164,19 @@ func (g GanacheBufferViewerStyle) CellWidthForComponentsComponentWidth(component
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("cellWidthForComponents:componentWidth:"), components, width)
 	return rv
 }
-func (g GanacheBufferViewerStyle) SwitchNameForType(type_ uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("switchNameForType:"), type_)
-	return objectivec.Object{ID: rv}
+func (g GanacheBufferViewerStyle) DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength(type_ uint64, length *int64, length2 *int64, length3 *int64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("defaultLengthForType:outDefaultLength:outMinLength:outMaxLength:"), type_, length, length2, length3)
 }
-func (g GanacheBufferViewerStyle) SwitchTypesForType(type_ uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("switchTypesForType:"), type_)
+func (g GanacheBufferViewerStyle) DisplayNameForTypeRowsComponentsDecorative(type_ uint64, rows uint64, components uint64, decorative bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("displayNameForType:rows:components:decorative:"), type_, rows, components, decorative)
 	return objectivec.Object{ID: rv}
 }
 func (g GanacheBufferViewerStyle) DisplayValueImaginaryTypeMaxCharacters(value objectivec.IObject, imaginary objectivec.IObject, type_ uint64, characters uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("displayValue:imaginary:type:maxCharacters:"), value, imaginary, type_, characters)
 	return objectivec.Object{ID: rv}
 }
-func (g GanacheBufferViewerStyle) DisplayNameForTypeRowsComponentsDecorative(type_ uint64, rows uint64, components uint64, decorative bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("displayNameForType:rows:components:decorative:"), type_, rows, components, decorative)
+func (g GanacheBufferViewerStyle) StatusErrorImageOfSize(size uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("statusErrorImageOfSize:"), size)
 	return objectivec.Object{ID: rv}
 }
 func (g GanacheBufferViewerStyle) StatusMessageImageOfSize(size uint64) objectivec.IObject {
@@ -191,11 +187,23 @@ func (g GanacheBufferViewerStyle) StatusWarningImageOfSize(size uint64) objectiv
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("statusWarningImageOfSize:"), size)
 	return objectivec.Object{ID: rv}
 }
-func (g GanacheBufferViewerStyle) StatusErrorImageOfSize(size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("statusErrorImageOfSize:"), size)
+func (g GanacheBufferViewerStyle) SwitchNameForType(type_ uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("switchNameForType:"), type_)
+	return objectivec.Object{ID: rv}
+}
+func (g GanacheBufferViewerStyle) SwitchTypesForType(type_ uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("switchTypesForType:"), type_)
 	return objectivec.Object{ID: rv}
 }
 
+func (g GanacheBufferViewerStyle) CellPadding() int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("cellPadding"))
+	return rv
+}
+func (g GanacheBufferViewerStyle) DataCharacterSize() corefoundation.CGSize {
+	rv := objc.SendIfResponds[corefoundation.CGSize](g.ID, objc.Sel("dataCharacterSize"))
+	return corefoundation.CGSize(rv)
+}
 func (g GanacheBufferViewerStyle) DataFont() appkit.NSFont {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFont"))
 	return appkit.NSFontFromID(objc.ID(rv))
@@ -204,40 +212,12 @@ func (g GanacheBufferViewerStyle) DataLabelFont() appkit.NSFont {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataLabelFont"))
 	return appkit.NSFontFromID(objc.ID(rv))
 }
-func (g GanacheBufferViewerStyle) TitleFont() appkit.NSFont {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("titleFont"))
-	return appkit.NSFontFromID(objc.ID(rv))
-}
-func (g GanacheBufferViewerStyle) SubtitleFont() appkit.NSFont {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subtitleFont"))
-	return appkit.NSFontFromID(objc.ID(rv))
-}
-func (g GanacheBufferViewerStyle) DataCharacterSize() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dataCharacterSize"))
-	return rv
-}
-func (g GanacheBufferViewerStyle) CellPadding() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("cellPadding"))
-	return rv
-}
-func (g GanacheBufferViewerStyle) TextPadding() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("textPadding"))
+func (g GanacheBufferViewerStyle) DefaultCellSelection() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("defaultCellSelection"))
 	return rv
 }
 func (g GanacheBufferViewerStyle) HeaderHeight() int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("headerHeight"))
-	return rv
-}
-func (g GanacheBufferViewerStyle) RowPinned() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("rowPinned"))
-	return rv
-}
-func (g GanacheBufferViewerStyle) OffsetVisible() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("offsetVisible"))
-	return rv
-}
-func (g GanacheBufferViewerStyle) DefaultCellSelection() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("defaultCellSelection"))
 	return rv
 }
 func (g GanacheBufferViewerStyle) OffsetInHexadecimal() bool {
@@ -246,4 +226,24 @@ func (g GanacheBufferViewerStyle) OffsetInHexadecimal() bool {
 }
 func (g GanacheBufferViewerStyle) SetOffsetInHexadecimal(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOffsetInHexadecimal:"), value)
+}
+func (g GanacheBufferViewerStyle) OffsetVisible() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("offsetVisible"))
+	return rv
+}
+func (g GanacheBufferViewerStyle) RowPinned() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("rowPinned"))
+	return rv
+}
+func (g GanacheBufferViewerStyle) SubtitleFont() appkit.NSFont {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subtitleFont"))
+	return appkit.NSFontFromID(objc.ID(rv))
+}
+func (g GanacheBufferViewerStyle) TextPadding() int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("textPadding"))
+	return rv
+}
+func (g GanacheBufferViewerStyle) TitleFont() appkit.NSFont {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("titleFont"))
+	return appkit.NSFontFromID(objc.ID(rv))
 }

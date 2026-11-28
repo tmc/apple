@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -43,10 +42,6 @@ func (gc GTReplayQueryResourceUsageClass) Alloc() GTReplayQueryResourceUsage {
 	return rv
 }
 
-// # Methods
-//
-//   - [GTReplayQueryResourceUsage.DispatchUID]
-//   - [GTReplayQueryResourceUsage.SetDispatchUID]
 type GTReplayQueryResourceUsage struct {
 	GTReplayRequest
 }
@@ -60,18 +55,8 @@ func GTReplayQueryResourceUsageFromID(id objc.ID) GTReplayQueryResourceUsage {
 var _ IGTReplayQueryResourceUsage = GTReplayQueryResourceUsage{}
 
 // An interface definition for the [GTReplayQueryResourceUsage] class.
-//
-// # Methods
-//
-//   - [IGTReplayQueryResourceUsage.DispatchUID]
-//   - [IGTReplayQueryResourceUsage.SetDispatchUID]
 type IGTReplayQueryResourceUsage interface {
 	IGTReplayRequest
-
-	// Topic: Methods
-
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -103,12 +88,4 @@ func NewGTReplayQueryResourceUsageWithCoder(coder objectivec.IObject) GTReplayQu
 	instance := getGTReplayQueryResourceUsageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryResourceUsageFromID(rv)
-}
-
-func (g GTReplayQueryResourceUsage) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayQueryResourceUsage) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
 }

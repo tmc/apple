@@ -17,6 +17,9 @@ import (
 	"github.com/tmc/apple/foundation"
 )
 
+// MultiArrayDataType is the CoreML multi-array element data type.
+type MultiArrayDataType = coreml.MLMultiArrayDataType
+
 // CompileMLModelAtURL uses [MLModel compileModelAtURL:error:] to compile a
 // .mlpackage or .mlmodel to a .mlmodelc directory. Returns the path to the
 // compiled model in a temporary location chosen by CoreML.
@@ -41,10 +44,11 @@ func LoadCoreMLModel(modelcPath string) (*CoreMLModel, error) {
 		return nil, fmt.Errorf("coreml: load model: %w", err)
 	}
 	url := foundation.NewURLFileURLWithPath(modelcPath)
-	model, err := coreml.NewModelWithContentsOfURLError(url)
+	model, err := coreml.NewMLModelWithContentsOfURLError(url)
 	if err != nil {
 		return nil, fmt.Errorf("coreml: load model: %w", err)
 	}
+	model.Retain()
 	return &CoreMLModel{model: model}, nil
 }
 
@@ -96,28 +100,41 @@ func checkLoadable(modelcPath string) error {
 // Predict runs inference with the given named inputs and returns the
 // named output feature's MLMultiArray data pointer and shape.
 func (m *CoreMLModel) Predict(inputs []PredictInput, outputName string) (*PredictOutput, error) {
+	if m == nil || m.model.ID == 0 {
+		return nil, errors.New("coreml: model is closed")
+	}
+
 	dict := foundation.NewNSMutableDictionary()
+	defer dict.Release()
 
 	for _, inp := range inputs {
 		shape := intsToNSNumbers(inp.Shape)
+		defer releaseNSNumbers(shape)
 		strides := intsToNSNumbers(inp.Strides)
+		defer releaseNSNumbers(strides)
 
+		// Pass a non-nil no-op deallocator because the generated binding wraps
+		// the callback in an ObjC block unconditionally; a nil func would panic
+		// when MLMultiArray is deallocated.
 		multiArr, err := coreml.GetMLMultiArrayClass().Alloc().InitWithDataPointerShapeDataTypeStridesDeallocatorError(
-			inp.Data, shape, inp.DType, strides, nil,
+			inp.Data, shape, inp.DType, strides, func(unsafe.Pointer) {},
 		)
 		if err != nil {
 			return nil, fmt.Errorf("coreml: create MLMultiArray for %s: %w", inp.Name, err)
 		}
+		defer multiArr.Release()
 
-		fv := coreml.NewFeatureValueWithMultiArray(multiArr)
+		fv := coreml.NewMLFeatureValueWithMultiArray(multiArr)
 		key := foundation.NewStringWithString(inp.Name)
+		defer key.Release()
 		dict.SetObjectForKey(fv, key)
 	}
 
-	provider, err := coreml.NewDictionaryFeatureProviderWithDictionaryError(dict)
+	provider, err := coreml.NewMLDictionaryFeatureProviderWithDictionaryError(dict)
 	if err != nil {
 		return nil, fmt.Errorf("coreml: create feature provider: %w", err)
 	}
+	defer provider.Release()
 
 	result, err := m.model.PredictionFromFeaturesError(provider)
 	if err != nil {
@@ -125,13 +142,17 @@ func (m *CoreMLModel) Predict(inputs []PredictInput, outputName string) (*Predic
 	}
 
 	outFV := result.FeatureValueForName(outputName)
-	if outFV == nil {
+	if outFV == nil || outFV.GetID() == 0 {
 		return nil, fmt.Errorf("coreml: output %q not found", outputName)
 	}
 
 	// Convert IMLFeatureValue → concrete MLFeatureValue to access MultiArrayValue.
 	fv := coreml.MLFeatureValueFromID(outFV.GetID())
-	outMultiArr := coreml.MLMultiArrayFromID(fv.MultiArrayValue().GetID())
+	ma := fv.MultiArrayValue()
+	if ma == nil || ma.GetID() == 0 {
+		return nil, fmt.Errorf("coreml: output %q is not a multi-array", outputName)
+	}
+	outMultiArr := coreml.MLMultiArrayFromID(ma.GetID())
 	outShape := nsNumbersToInts(outMultiArr.Shape())
 
 	// Use GetBytesWithHandler (non-deprecated) to copy output data.
@@ -148,9 +169,19 @@ func (m *CoreMLModel) Predict(inputs []PredictInput, outputName string) (*Predic
 	}, nil
 }
 
-// Close releases the CoreML model reference.
+// Close releases the CoreML model reference. It is safe to call more than once.
 func (m *CoreMLModel) Close() {
+	if m == nil || m.model.ID == 0 {
+		return
+	}
+	m.model.Release()
 	m.model = coreml.MLModel{}
+}
+
+func releaseNSNumbers(nums []foundation.NSNumber) {
+	for _, n := range nums {
+		n.Release()
+	}
 }
 
 func intsToNSNumbers(vals []int) []foundation.NSNumber {

@@ -4,9 +4,9 @@ package gttimeline
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/appkit"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -80,13 +80,13 @@ func NewScrollWheelEventReroutedNSScrollView() ScrollWheelEventReroutedNSScrollV
 	return rv
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684436ScrollWheelEventReroutedNSScrollViewWithCoder(coder objectivec.IObject) ScrollWheelEventReroutedNSScrollView {
+func NewScrollWheelEventReroutedNSScrollViewWithCoder(coder objectivec.IObject) ScrollWheelEventReroutedNSScrollView {
 	instance := getScrollWheelEventReroutedNSScrollViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ScrollWheelEventReroutedNSScrollViewFromID(rv)
 }
 
-func NewTtCC10GTTimeline21GTTimelineCoreElementP33_66FAD4364F5386B79C082E8628B2684436ScrollWheelEventReroutedNSScrollViewWithFrame(frame unsafe.Pointer) ScrollWheelEventReroutedNSScrollView {
+func NewScrollWheelEventReroutedNSScrollViewWithFrame(frame corefoundation.CGRect) ScrollWheelEventReroutedNSScrollView {
 	instance := getScrollWheelEventReroutedNSScrollViewClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return ScrollWheelEventReroutedNSScrollViewFromID(rv)

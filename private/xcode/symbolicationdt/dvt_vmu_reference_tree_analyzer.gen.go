@@ -45,10 +45,10 @@ func (dc DvtVMUReferenceTreeAnalyzerClass) Alloc() DvtVMUReferenceTreeAnalyzer {
 // # Methods
 //
 //   - [DvtVMUReferenceTreeAnalyzer.BuildReferenceTree]
-//   - [DvtVMUReferenceTreeAnalyzer.ShowRawClassNames]
-//   - [DvtVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [DvtVMUReferenceTreeAnalyzer.GroupByType]
 //   - [DvtVMUReferenceTreeAnalyzer.SetGroupByType]
+//   - [DvtVMUReferenceTreeAnalyzer.ShowRawClassNames]
+//   - [DvtVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [DvtVMUReferenceTreeAnalyzer.ShowRegionVirtualSize]
 //   - [DvtVMUReferenceTreeAnalyzer.SetShowRegionVirtualSize]
 type DvtVMUReferenceTreeAnalyzer struct {
@@ -73,10 +73,10 @@ var _ IDvtVMUReferenceTreeAnalyzer = DvtVMUReferenceTreeAnalyzer{}
 // # Methods
 //
 //   - [IDvtVMUReferenceTreeAnalyzer.BuildReferenceTree]
-//   - [IDvtVMUReferenceTreeAnalyzer.ShowRawClassNames]
-//   - [IDvtVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [IDvtVMUReferenceTreeAnalyzer.GroupByType]
 //   - [IDvtVMUReferenceTreeAnalyzer.SetGroupByType]
+//   - [IDvtVMUReferenceTreeAnalyzer.ShowRawClassNames]
+//   - [IDvtVMUReferenceTreeAnalyzer.SetShowRawClassNames]
 //   - [IDvtVMUReferenceTreeAnalyzer.ShowRegionVirtualSize]
 //   - [IDvtVMUReferenceTreeAnalyzer.SetShowRegionVirtualSize]
 type IDvtVMUReferenceTreeAnalyzer interface {
@@ -85,10 +85,10 @@ type IDvtVMUReferenceTreeAnalyzer interface {
 	// Topic: Methods
 
 	BuildReferenceTree() objectivec.IObject
-	ShowRawClassNames() bool
-	SetShowRawClassNames(value bool)
 	GroupByType() bool
 	SetGroupByType(value bool)
+	ShowRawClassNames() bool
+	SetShowRawClassNames(value bool)
 	ShowRegionVirtualSize() bool
 	SetShowRegionVirtualSize(value bool)
 }
@@ -112,7 +112,7 @@ func NewDvtVMUReferenceTreeAnalyzer() DvtVMUReferenceTreeAnalyzer {
 	return rv
 }
 
-func NewDVT_VMUReferenceTreeAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUReferenceTreeAnalyzer {
+func NewDvtVMUReferenceTreeAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUReferenceTreeAnalyzer {
 	instance := getDvtVMUReferenceTreeAnalyzerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUReferenceTreeAnalyzerFromID(rv)
@@ -123,19 +123,19 @@ func (d DvtVMUReferenceTreeAnalyzer) BuildReferenceTree() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (d DvtVMUReferenceTreeAnalyzer) ShowRawClassNames() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("showRawClassNames"))
-	return rv
-}
-func (d DvtVMUReferenceTreeAnalyzer) SetShowRawClassNames(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setShowRawClassNames:"), value)
-}
 func (d DvtVMUReferenceTreeAnalyzer) GroupByType() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("groupByType"))
 	return rv
 }
 func (d DvtVMUReferenceTreeAnalyzer) SetGroupByType(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setGroupByType:"), value)
+}
+func (d DvtVMUReferenceTreeAnalyzer) ShowRawClassNames() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("showRawClassNames"))
+	return rv
+}
+func (d DvtVMUReferenceTreeAnalyzer) SetShowRawClassNames(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setShowRawClassNames:"), value)
 }
 func (d DvtVMUReferenceTreeAnalyzer) ShowRegionVirtualSize() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("showRegionVirtualSize"))

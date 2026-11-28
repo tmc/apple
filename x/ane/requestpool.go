@@ -51,6 +51,7 @@ type RequestPool struct {
 	model    *Model
 	requests []appleneuralengine.ANERequest
 	unmaps   []func()
+	retained []objectivec.IObject
 	depth    int
 	next     atomic.Uint64
 }
@@ -73,6 +74,21 @@ func NewRequestPool(m *Model, depth int) (*RequestPool, error) {
 
 	requests := make([]appleneuralengine.ANERequest, depth)
 	unmaps := make([]func(), depth)
+	var retained []objectivec.IObject
+
+	cleanup := func() {
+		for j := 1; j < depth; j++ {
+			if unmaps[j] != nil {
+				unmaps[j]()
+				unmaps[j] = nil
+			}
+		}
+		for _, obj := range retained {
+			if obj != nil && obj.GetID() != 0 {
+				objectivec.ObjectFromID(obj.GetID()).Release()
+			}
+		}
+	}
 
 	// First slot reuses the model's existing request.
 	requests[0] = m.request
@@ -81,13 +97,18 @@ func NewRequestPool(m *Model, depth int) (*RequestPool, error) {
 	inputBindings := m.inputBindings()
 	outputBindings := m.outputBindings()
 	for i := 1; i < depth; i++ {
-		req, _, err := createRequestFromBindingsWithSharedEvents(inputBindings, outputBindings, 0, nil)
+		req, keepAlive, err := createRequestFromBindingsWithSharedEvents(inputBindings, outputBindings, 0, nil)
 		if err != nil {
+			cleanup()
 			return nil, fmt.Errorf("ane: pool request[%d]: %w", i, err)
 		}
+		objectivec.ObjectFromID(req.ID).Retain()
+		retained = append(retained, req)
+		retained = append(retained, keepAlive...)
 
 		unmap, err := m.mapRequestWithFallback(req)
 		if err != nil {
+			cleanup()
 			return nil, &ANEError{Op: "pool", Err: fmt.Errorf("map request[%d] failed: %w", i, err)}
 		}
 
@@ -99,6 +120,7 @@ func NewRequestPool(m *Model, depth int) (*RequestPool, error) {
 		model:    m,
 		requests: requests,
 		unmaps:   unmaps,
+		retained: retained,
 		depth:    depth,
 	}, nil
 }
@@ -109,11 +131,10 @@ func NewRequestPool(m *Model, depth int) (*RequestPool, error) {
 // index, because the ANE numbers symbols by their position in the compiled
 // model's symbol array, not by argument order. See [Model.inputBindings], which
 // carries the indices parsed from the model attributes.
+//
+// Every object returned in keepAlive has a +1 retain count that the caller must
+// release when the request is no longer needed.
 func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding, procedureIndex int, sharedEvents objectivec.IObject) (appleneuralengine.ANERequest, []objectivec.IObject, error) {
-	ioClass := appleneuralengine.GetANEIOSurfaceObjectClass()
-
-	inputArr := foundation.NewNSMutableArray()
-	inputIdxArr := foundation.NewNSMutableArray()
 	for i, binding := range inputs {
 		if binding.Surface == 0 {
 			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has nil IOSurface", i)}
@@ -121,13 +142,7 @@ func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding,
 		if binding.SymbolIndex < 0 {
 			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("input[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
 		}
-		wrapped := ioClass.ObjectWithIOSurface(iosurface.IOSurfaceRef(binding.Surface))
-		inputArr.AddObject(wrapped)
-		inputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(binding.SymbolIndex)))
 	}
-
-	outputArr := foundation.NewNSMutableArray()
-	outputIdxArr := foundation.NewNSMutableArray()
 	for i, binding := range outputs {
 		if binding.Surface == 0 {
 			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has nil IOSurface", i)}
@@ -135,6 +150,33 @@ func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding,
 		if binding.SymbolIndex < 0 {
 			return appleneuralengine.ANERequest{}, nil, &ANEError{Op: "pool", Err: fmt.Errorf("output[%d] has invalid symbol index %d", i, binding.SymbolIndex)}
 		}
+	}
+
+	ioClass := appleneuralengine.GetANEIOSurfaceObjectClass()
+
+	inputArr := foundation.NewNSMutableArray()
+	inputIdxArr := foundation.NewNSMutableArray()
+	outputArr := foundation.NewNSMutableArray()
+	outputIdxArr := foundation.NewNSMutableArray()
+
+	succeeded := false
+	defer func() {
+		if succeeded {
+			return
+		}
+		inputArr.Release()
+		inputIdxArr.Release()
+		outputArr.Release()
+		outputIdxArr.Release()
+	}()
+
+	for _, binding := range inputs {
+		wrapped := ioClass.ObjectWithIOSurface(iosurface.IOSurfaceRef(binding.Surface))
+		inputArr.AddObject(wrapped)
+		inputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(binding.SymbolIndex)))
+	}
+
+	for _, binding := range outputs {
 		wrapped := ioClass.ObjectWithIOSurface(iosurface.IOSurfaceRef(binding.Surface))
 		outputArr.AddObject(wrapped)
 		outputIdxArr.AddObject(foundation.GetNSNumberClass().NumberWithInt(int32(binding.SymbolIndex)))
@@ -163,9 +205,11 @@ func createRequestFromBindingsWithSharedEvents(inputs, outputs []SurfaceBinding,
 		req.SetTransactionHandle(txnHandle)
 	}
 	keepAlive := []objectivec.IObject{inputArr, inputIdxArr, outputArr, outputIdxArr}
-	if sharedEvents != nil {
+	if sharedEvents != nil && sharedEvents.GetID() != 0 {
+		objectivec.ObjectFromID(sharedEvents.GetID()).Retain()
 		keepAlive = append(keepAlive, sharedEvents)
 	}
+	succeeded = true
 	return req, keepAlive, nil
 }
 
@@ -211,21 +255,23 @@ func (pr *PooledRequest) Eval() error {
 // checked back in; it exists so callers can defer a symmetric call.
 func (pr *PooledRequest) Release() {}
 
-// Close unmaps all pooled requests except the model's original request.
+// Close unmaps all pooled requests except the model's original request and
+// releases retained Objective-C objects.
 func (p *RequestPool) Close() error {
-	mdl := p.model
+	if p == nil {
+		return nil
+	}
 	for i := 1; i < p.depth; i++ {
 		if i < len(p.unmaps) && p.unmaps[i] != nil {
 			p.unmaps[i]()
 			p.unmaps[i] = nil
-			continue
-		}
-		switch mdl.modelType {
-		case ModelTypeMIL:
-			mdl.inMemModel.UnmapIOSurfacesWithRequest(p.requests[i])
-		case ModelTypePackage:
-			mdl.aneClient.UnmapIOSurfacesWithModelRequest(mdl.aneModel, p.requests[i])
 		}
 	}
+	for _, obj := range p.retained {
+		if obj != nil && obj.GetID() != 0 {
+			objectivec.ObjectFromID(obj.GetID()).Release()
+		}
+	}
+	p.retained = nil
 	return nil
 }

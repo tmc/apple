@@ -44,9 +44,8 @@ func (vc VMUSymbolicatorClass) Alloc() VMUSymbolicator {
 
 // # Methods
 //
-//   - [VMUSymbolicator.SymbolForAddress]
-//   - [VMUSymbolicator.Dealloc]
 //   - [VMUSymbolicator.SourceInfoForAddress]
+//   - [VMUSymbolicator.SymbolForAddress]
 //   - [VMUSymbolicator.InitWithTask]
 type VMUSymbolicator struct {
 	objectivec.Object
@@ -64,18 +63,16 @@ var _ IVMUSymbolicator = VMUSymbolicator{}
 //
 // # Methods
 //
-//   - [IVMUSymbolicator.SymbolForAddress]
-//   - [IVMUSymbolicator.Dealloc]
 //   - [IVMUSymbolicator.SourceInfoForAddress]
+//   - [IVMUSymbolicator.SymbolForAddress]
 //   - [IVMUSymbolicator.InitWithTask]
 type IVMUSymbolicator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SymbolForAddress(address uint64) objectivec.IObject
-	Dealloc()
 	SourceInfoForAddress(address uint64) objectivec.IObject
+	SymbolForAddress(address uint64) objectivec.IObject
 	InitWithTask(task uint32) VMUSymbolicator
 }
 
@@ -104,15 +101,12 @@ func NewVMUSymbolicatorWithTask(task uint32) VMUSymbolicator {
 	return VMUSymbolicatorFromID(rv)
 }
 
-func (v VMUSymbolicator) SymbolForAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolForAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUSymbolicator) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUSymbolicator) SourceInfoForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sourceInfoForAddress:"), address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUSymbolicator) SymbolForAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolForAddress:"), address)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUSymbolicator) InitWithTask(task uint32) VMUSymbolicator {
@@ -120,7 +114,7 @@ func (v VMUSymbolicator) InitWithTask(task uint32) VMUSymbolicator {
 	return rv
 }
 
-func (_VMUSymbolicatorClass VMUSymbolicatorClass) SymbolicatorForPid(pid int) objectivec.IObject {
+func (_VMUSymbolicatorClass VMUSymbolicatorClass) SymbolicatorForPid(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUSymbolicatorClass.class), objc.Sel("symbolicatorForPid:"), pid)
 	return objectivec.Object{ID: rv}
 }

@@ -46,9 +46,9 @@ func (gc GTDisplayRequestClass) Alloc() GTDisplayRequest {
 // # Methods
 //
 //   - [GTDisplayRequest.EncodeWithCoder]
-//   - [GTDisplayRequest.InitWithCoder]
 //   - [GTDisplayRequest.RequestID]
 //   - [GTDisplayRequest.SetRequestID]
+//   - [GTDisplayRequest.InitWithCoder]
 type GTDisplayRequest struct {
 	objectivec.Object
 }
@@ -66,18 +66,18 @@ var _ IGTDisplayRequest = GTDisplayRequest{}
 // # Methods
 //
 //   - [IGTDisplayRequest.EncodeWithCoder]
-//   - [IGTDisplayRequest.InitWithCoder]
 //   - [IGTDisplayRequest.RequestID]
 //   - [IGTDisplayRequest.SetRequestID]
+//   - [IGTDisplayRequest.InitWithCoder]
 type IGTDisplayRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTDisplayRequest
 	RequestID() uint64
 	SetRequestID(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTDisplayRequest
 }
 
 // Init initializes the instance.

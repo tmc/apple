@@ -46,10 +46,10 @@ func (sc SignpostAggregationAccumulatorClass) Alloc() SignpostAggregationAccumul
 // # Methods
 //
 //   - [SignpostAggregationAccumulator.HandleInterval]
-//   - [SignpostAggregationAccumulator.InitWithIncludeRawIntervals]
+//   - [SignpostAggregationAccumulator.IncludeRawIntervals]
 //   - [SignpostAggregationAccumulator.MutableSignatureToAccumulatorEntry]
 //   - [SignpostAggregationAccumulator.SignatureToAccumulatorEntry]
-//   - [SignpostAggregationAccumulator.IncludeRawIntervals]
+//   - [SignpostAggregationAccumulator.InitWithIncludeRawIntervals]
 type SignpostAggregationAccumulator struct {
 	objectivec.Object
 }
@@ -67,20 +67,20 @@ var _ ISignpostAggregationAccumulator = SignpostAggregationAccumulator{}
 // # Methods
 //
 //   - [ISignpostAggregationAccumulator.HandleInterval]
-//   - [ISignpostAggregationAccumulator.InitWithIncludeRawIntervals]
+//   - [ISignpostAggregationAccumulator.IncludeRawIntervals]
 //   - [ISignpostAggregationAccumulator.MutableSignatureToAccumulatorEntry]
 //   - [ISignpostAggregationAccumulator.SignatureToAccumulatorEntry]
-//   - [ISignpostAggregationAccumulator.IncludeRawIntervals]
+//   - [ISignpostAggregationAccumulator.InitWithIncludeRawIntervals]
 type ISignpostAggregationAccumulator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	HandleInterval(interval objectivec.IObject)
-	InitWithIncludeRawIntervals(intervals bool) SignpostAggregationAccumulator
+	IncludeRawIntervals() bool
 	MutableSignatureToAccumulatorEntry() foundation.INSDictionary
 	SignatureToAccumulatorEntry() foundation.INSDictionary
-	IncludeRawIntervals() bool
+	InitWithIncludeRawIntervals(intervals bool) SignpostAggregationAccumulator
 }
 
 // Init initializes the instance.
@@ -116,6 +116,10 @@ func (s SignpostAggregationAccumulator) InitWithIncludeRawIntervals(intervals bo
 	return rv
 }
 
+func (s SignpostAggregationAccumulator) IncludeRawIntervals() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeRawIntervals"))
+	return rv
+}
 func (s SignpostAggregationAccumulator) MutableSignatureToAccumulatorEntry() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableSignatureToAccumulatorEntry"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -123,8 +127,4 @@ func (s SignpostAggregationAccumulator) MutableSignatureToAccumulatorEntry() fou
 func (s SignpostAggregationAccumulator) SignatureToAccumulatorEntry() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("signatureToAccumulatorEntry"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostAggregationAccumulator) IncludeRawIntervals() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeRawIntervals"))
-	return rv
 }

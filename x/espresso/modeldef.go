@@ -13,8 +13,9 @@ import (
 
 // ModelDef describes a network topology for training or inference.
 type ModelDef struct {
-	raw pe.ETModelDefinition
-	mlp pe.ETModelDefMLP // set for MLP models
+	raw  pe.ETModelDefinition
+	mlp  pe.ETModelDefMLP // set for MLP models
+	path string           // network file path for ETModelDef construction
 }
 
 // FromNetworkPath creates a ModelDef for inference from an Espresso
@@ -28,7 +29,7 @@ func FromNetworkPath(path string) (*ModelDef, error) {
 	if raw.GetID() == 0 {
 		return nil, fmt.Errorf("espresso modeldef: nil model definition for %s", path)
 	}
-	return &ModelDef{raw: raw}, nil
+	return &ModelDef{raw: raw, path: path}, nil
 }
 
 // FromNetworkPathWithIO creates a ModelDef with explicit input/output names.
@@ -45,7 +46,7 @@ func FromNetworkPathWithIO(path string, inputs, outputs []string) (*ModelDef, er
 	if raw.GetID() == 0 {
 		return nil, fmt.Errorf("espresso modeldef: nil model definition for %s", path)
 	}
-	return &ModelDef{raw: raw}, nil
+	return &ModelDef{raw: raw, path: path}, nil
 }
 
 // MLPConfig describes a multi-layer perceptron architecture.

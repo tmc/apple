@@ -3,6 +3,7 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,80 +47,79 @@ func (gc GTShaderProfilerStreamDataClass) Alloc() GTShaderProfilerStreamData {
 
 // # Methods
 //
-//   - [GTShaderProfilerStreamData.EncodeWithCoder]
-//   - [GTShaderProfilerStreamData.Dealloc]
-//   - [GTShaderProfilerStreamData.DebugDump]
-//   - [GTShaderProfilerStreamData.EncodeError]
 //   - [GTShaderProfilerStreamData.GPUCommandInfoFromFunctionIndexSubCommandIndex]
-//   - [GTShaderProfilerStreamData.PatchObjectIds]
-//   - [GTShaderProfilerStreamData.EncodeAPSArrayForOldHostArray]
 //   - [GTShaderProfilerStreamData._setupDataPath]
 //   - [GTShaderProfilerStreamData._writeLocalDataDataPathTo]
+//   - [GTShaderProfilerStreamData.ArchivedAPSCounterData]
+//   - [GTShaderProfilerStreamData.ArchivedAPSData]
+//   - [GTShaderProfilerStreamData.ArchivedAPSTimelineData]
+//   - [GTShaderProfilerStreamData.ArchivedBatchIdFilteredCounterData]
+//   - [GTShaderProfilerStreamData.ArchivedGPUTimelineData]
+//   - [GTShaderProfilerStreamData.ArchivedShaderProfilerData]
+//   - [GTShaderProfilerStreamData.BatchIdFilterableCounters]
+//   - [GTShaderProfilerStreamData.BlitCallCount]
 //   - [GTShaderProfilerStreamData.CleanupLocalFiles]
+//   - [GTShaderProfilerStreamData.CommandBufferInfoCount]
+//   - [GTShaderProfilerStreamData.CommandBufferInfoData]
+//   - [GTShaderProfilerStreamData.CommandBuffers]
+//   - [GTShaderProfilerStreamData.DataFileURL]
 //   - [GTShaderProfilerStreamData.DataFromUnarchvedMetadata]
+//   - [GTShaderProfilerStreamData.DataSourceCaptureRange]
+//   - [GTShaderProfilerStreamData.DataSourceHasUnusedResources]
+//   - [GTShaderProfilerStreamData.DebugDump]
+//   - [GTShaderProfilerStreamData.DeviceInfo]
+//   - [GTShaderProfilerStreamData.SetDeviceInfo]
+//   - [GTShaderProfilerStreamData.EncodeError]
+//   - [GTShaderProfilerStreamData.EncodeAPSArrayForOldHostArray]
+//   - [GTShaderProfilerStreamData.EncodeWithCoder]
+//   - [GTShaderProfilerStreamData.EncoderInfoCount]
+//   - [GTShaderProfilerStreamData.EncoderInfoData]
 //   - [GTShaderProfilerStreamData.EncoderInfoFromFunctionIndex]
+//   - [GTShaderProfilerStreamData.Encoders]
 //   - [GTShaderProfilerStreamData.EnumerateUnarchivedBatchIdFilteredCounterData]
 //   - [GTShaderProfilerStreamData.EnumerateUnarchivedGPUTimelineData]
 //   - [GTShaderProfilerStreamData.EnumerateUnarchivedShaderProfilerData]
-//   - [GTShaderProfilerStreamData.InitWithCoder]
-//   - [GTShaderProfilerStreamData.InitWithNewFileFormatV2Support]
-//   - [GTShaderProfilerStreamData.InitWithPreSiBundle]
-//   - [GTShaderProfilerStreamData.Version]
-//   - [GTShaderProfilerStreamData.UnixTimestamp]
-//   - [GTShaderProfilerStreamData.DataFileURL]
-//   - [GTShaderProfilerStreamData.SupportsFileFormatV2]
-//   - [GTShaderProfilerStreamData.SetSupportsFileFormatV2]
-//   - [GTShaderProfilerStreamData.DataSourceHasUnusedResources]
-//   - [GTShaderProfilerStreamData.DataSourceCaptureRange]
+//   - [GTShaderProfilerStreamData.FunctionInfo]
+//   - [GTShaderProfilerStreamData.FunctionInfoCount]
+//   - [GTShaderProfilerStreamData.FunctionInfoData]
+//   - [GTShaderProfilerStreamData.GpuCommandInfoCount]
+//   - [GTShaderProfilerStreamData.GpuCommandInfoData]
+//   - [GTShaderProfilerStreamData.GpuCommands]
+//   - [GTShaderProfilerStreamData.GpuGeneration]
 //   - [GTShaderProfilerStreamData.IsPreSiData]
-//   - [GTShaderProfilerStreamData.PreSiBundleURL]
-//   - [GTShaderProfilerStreamData.MetalPluginName]
-//   - [GTShaderProfilerStreamData.SetMetalPluginName]
 //   - [GTShaderProfilerStreamData.MetalDeviceName]
 //   - [GTShaderProfilerStreamData.SetMetalDeviceName]
-//   - [GTShaderProfilerStreamData.DeviceInfo]
-//   - [GTShaderProfilerStreamData.SetDeviceInfo]
-//   - [GTShaderProfilerStreamData.TraceName]
-//   - [GTShaderProfilerStreamData.SetTraceName]
-//   - [GTShaderProfilerStreamData.GpuGeneration]
-//   - [GTShaderProfilerStreamData.ShortDescription]
+//   - [GTShaderProfilerStreamData.MetalPluginName]
+//   - [GTShaderProfilerStreamData.SetMetalPluginName]
+//   - [GTShaderProfilerStreamData.PatchObjectIds]
+//   - [GTShaderProfilerStreamData.PipelinePerformanceStatistics]
+//   - [GTShaderProfilerStreamData.PipelineStateInfoCount]
+//   - [GTShaderProfilerStreamData.PipelineStateInfoData]
+//   - [GTShaderProfilerStreamData.PipelineStates]
+//   - [GTShaderProfilerStreamData.PreSiBundleURL]
+//   - [GTShaderProfilerStreamData.ProfiledExecutionMode]
+//   - [GTShaderProfilerStreamData.SetProfiledExecutionMode]
 //   - [GTShaderProfilerStreamData.ProfiledPerformanceState]
 //   - [GTShaderProfilerStreamData.SetProfiledPerformanceState]
 //   - [GTShaderProfilerStreamData.ProfiledProfilerMode]
 //   - [GTShaderProfilerStreamData.SetProfiledProfilerMode]
-//   - [GTShaderProfilerStreamData.ProfiledExecutionMode]
-//   - [GTShaderProfilerStreamData.SetProfiledExecutionMode]
+//   - [GTShaderProfilerStreamData.ShortDescription]
 //   - [GTShaderProfilerStreamData.Strings]
-//   - [GTShaderProfilerStreamData.GpuCommandInfoData]
-//   - [GTShaderProfilerStreamData.EncoderInfoData]
-//   - [GTShaderProfilerStreamData.PipelineStateInfoData]
-//   - [GTShaderProfilerStreamData.CommandBufferInfoData]
-//   - [GTShaderProfilerStreamData.FunctionInfoData]
-//   - [GTShaderProfilerStreamData.GpuCommands]
-//   - [GTShaderProfilerStreamData.GpuCommandInfoCount]
-//   - [GTShaderProfilerStreamData.Encoders]
-//   - [GTShaderProfilerStreamData.EncoderInfoCount]
-//   - [GTShaderProfilerStreamData.CommandBuffers]
-//   - [GTShaderProfilerStreamData.CommandBufferInfoCount]
-//   - [GTShaderProfilerStreamData.PipelineStates]
-//   - [GTShaderProfilerStreamData.PipelineStateInfoCount]
-//   - [GTShaderProfilerStreamData.FunctionInfo]
-//   - [GTShaderProfilerStreamData.FunctionInfoCount]
-//   - [GTShaderProfilerStreamData.BlitCallCount]
-//   - [GTShaderProfilerStreamData.PipelinePerformanceStatistics]
-//   - [GTShaderProfilerStreamData.ArchivedShaderProfilerData]
-//   - [GTShaderProfilerStreamData.ArchivedGPUTimelineData]
-//   - [GTShaderProfilerStreamData.ArchivedBatchIdFilteredCounterData]
-//   - [GTShaderProfilerStreamData.BatchIdFilterableCounters]
-//   - [GTShaderProfilerStreamData.ArchivedAPSData]
-//   - [GTShaderProfilerStreamData.ArchivedAPSTimelineData]
-//   - [GTShaderProfilerStreamData.ArchivedAPSCounterData]
-//   - [GTShaderProfilerStreamData.UnarchivedShaderProfilerData]
-//   - [GTShaderProfilerStreamData.UnarchivedGPUTimelineData]
-//   - [GTShaderProfilerStreamData.UnarchivedBatchIdFilteredCounterData]
+//   - [GTShaderProfilerStreamData.SupportsFileFormatV2]
+//   - [GTShaderProfilerStreamData.SetSupportsFileFormatV2]
+//   - [GTShaderProfilerStreamData.TraceName]
+//   - [GTShaderProfilerStreamData.SetTraceName]
+//   - [GTShaderProfilerStreamData.UnarchivedAPSCounterData]
 //   - [GTShaderProfilerStreamData.UnarchivedAPSData]
 //   - [GTShaderProfilerStreamData.UnarchivedAPSTimelineData]
-//   - [GTShaderProfilerStreamData.UnarchivedAPSCounterData]
+//   - [GTShaderProfilerStreamData.UnarchivedBatchIdFilteredCounterData]
+//   - [GTShaderProfilerStreamData.UnarchivedGPUTimelineData]
+//   - [GTShaderProfilerStreamData.UnarchivedShaderProfilerData]
+//   - [GTShaderProfilerStreamData.UnixTimestamp]
+//   - [GTShaderProfilerStreamData.InitWithCoder]
+//   - [GTShaderProfilerStreamData.InitWithNewFileFormatV2Support]
+//   - [GTShaderProfilerStreamData.InitWithPreSiBundle]
+//   - [GTShaderProfilerStreamData.Version]
 type GTShaderProfilerStreamData struct {
 	objectivec.Object
 }
@@ -136,159 +136,157 @@ var _ IGTShaderProfilerStreamData = GTShaderProfilerStreamData{}
 //
 // # Methods
 //
-//   - [IGTShaderProfilerStreamData.EncodeWithCoder]
-//   - [IGTShaderProfilerStreamData.Dealloc]
-//   - [IGTShaderProfilerStreamData.DebugDump]
-//   - [IGTShaderProfilerStreamData.EncodeError]
 //   - [IGTShaderProfilerStreamData.GPUCommandInfoFromFunctionIndexSubCommandIndex]
-//   - [IGTShaderProfilerStreamData.PatchObjectIds]
-//   - [IGTShaderProfilerStreamData.EncodeAPSArrayForOldHostArray]
 //   - [IGTShaderProfilerStreamData._setupDataPath]
 //   - [IGTShaderProfilerStreamData._writeLocalDataDataPathTo]
+//   - [IGTShaderProfilerStreamData.ArchivedAPSCounterData]
+//   - [IGTShaderProfilerStreamData.ArchivedAPSData]
+//   - [IGTShaderProfilerStreamData.ArchivedAPSTimelineData]
+//   - [IGTShaderProfilerStreamData.ArchivedBatchIdFilteredCounterData]
+//   - [IGTShaderProfilerStreamData.ArchivedGPUTimelineData]
+//   - [IGTShaderProfilerStreamData.ArchivedShaderProfilerData]
+//   - [IGTShaderProfilerStreamData.BatchIdFilterableCounters]
+//   - [IGTShaderProfilerStreamData.BlitCallCount]
 //   - [IGTShaderProfilerStreamData.CleanupLocalFiles]
+//   - [IGTShaderProfilerStreamData.CommandBufferInfoCount]
+//   - [IGTShaderProfilerStreamData.CommandBufferInfoData]
+//   - [IGTShaderProfilerStreamData.CommandBuffers]
+//   - [IGTShaderProfilerStreamData.DataFileURL]
 //   - [IGTShaderProfilerStreamData.DataFromUnarchvedMetadata]
+//   - [IGTShaderProfilerStreamData.DataSourceCaptureRange]
+//   - [IGTShaderProfilerStreamData.DataSourceHasUnusedResources]
+//   - [IGTShaderProfilerStreamData.DebugDump]
+//   - [IGTShaderProfilerStreamData.DeviceInfo]
+//   - [IGTShaderProfilerStreamData.SetDeviceInfo]
+//   - [IGTShaderProfilerStreamData.EncodeError]
+//   - [IGTShaderProfilerStreamData.EncodeAPSArrayForOldHostArray]
+//   - [IGTShaderProfilerStreamData.EncodeWithCoder]
+//   - [IGTShaderProfilerStreamData.EncoderInfoCount]
+//   - [IGTShaderProfilerStreamData.EncoderInfoData]
 //   - [IGTShaderProfilerStreamData.EncoderInfoFromFunctionIndex]
+//   - [IGTShaderProfilerStreamData.Encoders]
 //   - [IGTShaderProfilerStreamData.EnumerateUnarchivedBatchIdFilteredCounterData]
 //   - [IGTShaderProfilerStreamData.EnumerateUnarchivedGPUTimelineData]
 //   - [IGTShaderProfilerStreamData.EnumerateUnarchivedShaderProfilerData]
-//   - [IGTShaderProfilerStreamData.InitWithCoder]
-//   - [IGTShaderProfilerStreamData.InitWithNewFileFormatV2Support]
-//   - [IGTShaderProfilerStreamData.InitWithPreSiBundle]
-//   - [IGTShaderProfilerStreamData.Version]
-//   - [IGTShaderProfilerStreamData.UnixTimestamp]
-//   - [IGTShaderProfilerStreamData.DataFileURL]
-//   - [IGTShaderProfilerStreamData.SupportsFileFormatV2]
-//   - [IGTShaderProfilerStreamData.SetSupportsFileFormatV2]
-//   - [IGTShaderProfilerStreamData.DataSourceHasUnusedResources]
-//   - [IGTShaderProfilerStreamData.DataSourceCaptureRange]
+//   - [IGTShaderProfilerStreamData.FunctionInfo]
+//   - [IGTShaderProfilerStreamData.FunctionInfoCount]
+//   - [IGTShaderProfilerStreamData.FunctionInfoData]
+//   - [IGTShaderProfilerStreamData.GpuCommandInfoCount]
+//   - [IGTShaderProfilerStreamData.GpuCommandInfoData]
+//   - [IGTShaderProfilerStreamData.GpuCommands]
+//   - [IGTShaderProfilerStreamData.GpuGeneration]
 //   - [IGTShaderProfilerStreamData.IsPreSiData]
-//   - [IGTShaderProfilerStreamData.PreSiBundleURL]
-//   - [IGTShaderProfilerStreamData.MetalPluginName]
-//   - [IGTShaderProfilerStreamData.SetMetalPluginName]
 //   - [IGTShaderProfilerStreamData.MetalDeviceName]
 //   - [IGTShaderProfilerStreamData.SetMetalDeviceName]
-//   - [IGTShaderProfilerStreamData.DeviceInfo]
-//   - [IGTShaderProfilerStreamData.SetDeviceInfo]
-//   - [IGTShaderProfilerStreamData.TraceName]
-//   - [IGTShaderProfilerStreamData.SetTraceName]
-//   - [IGTShaderProfilerStreamData.GpuGeneration]
-//   - [IGTShaderProfilerStreamData.ShortDescription]
+//   - [IGTShaderProfilerStreamData.MetalPluginName]
+//   - [IGTShaderProfilerStreamData.SetMetalPluginName]
+//   - [IGTShaderProfilerStreamData.PatchObjectIds]
+//   - [IGTShaderProfilerStreamData.PipelinePerformanceStatistics]
+//   - [IGTShaderProfilerStreamData.PipelineStateInfoCount]
+//   - [IGTShaderProfilerStreamData.PipelineStateInfoData]
+//   - [IGTShaderProfilerStreamData.PipelineStates]
+//   - [IGTShaderProfilerStreamData.PreSiBundleURL]
+//   - [IGTShaderProfilerStreamData.ProfiledExecutionMode]
+//   - [IGTShaderProfilerStreamData.SetProfiledExecutionMode]
 //   - [IGTShaderProfilerStreamData.ProfiledPerformanceState]
 //   - [IGTShaderProfilerStreamData.SetProfiledPerformanceState]
 //   - [IGTShaderProfilerStreamData.ProfiledProfilerMode]
 //   - [IGTShaderProfilerStreamData.SetProfiledProfilerMode]
-//   - [IGTShaderProfilerStreamData.ProfiledExecutionMode]
-//   - [IGTShaderProfilerStreamData.SetProfiledExecutionMode]
+//   - [IGTShaderProfilerStreamData.ShortDescription]
 //   - [IGTShaderProfilerStreamData.Strings]
-//   - [IGTShaderProfilerStreamData.GpuCommandInfoData]
-//   - [IGTShaderProfilerStreamData.EncoderInfoData]
-//   - [IGTShaderProfilerStreamData.PipelineStateInfoData]
-//   - [IGTShaderProfilerStreamData.CommandBufferInfoData]
-//   - [IGTShaderProfilerStreamData.FunctionInfoData]
-//   - [IGTShaderProfilerStreamData.GpuCommands]
-//   - [IGTShaderProfilerStreamData.GpuCommandInfoCount]
-//   - [IGTShaderProfilerStreamData.Encoders]
-//   - [IGTShaderProfilerStreamData.EncoderInfoCount]
-//   - [IGTShaderProfilerStreamData.CommandBuffers]
-//   - [IGTShaderProfilerStreamData.CommandBufferInfoCount]
-//   - [IGTShaderProfilerStreamData.PipelineStates]
-//   - [IGTShaderProfilerStreamData.PipelineStateInfoCount]
-//   - [IGTShaderProfilerStreamData.FunctionInfo]
-//   - [IGTShaderProfilerStreamData.FunctionInfoCount]
-//   - [IGTShaderProfilerStreamData.BlitCallCount]
-//   - [IGTShaderProfilerStreamData.PipelinePerformanceStatistics]
-//   - [IGTShaderProfilerStreamData.ArchivedShaderProfilerData]
-//   - [IGTShaderProfilerStreamData.ArchivedGPUTimelineData]
-//   - [IGTShaderProfilerStreamData.ArchivedBatchIdFilteredCounterData]
-//   - [IGTShaderProfilerStreamData.BatchIdFilterableCounters]
-//   - [IGTShaderProfilerStreamData.ArchivedAPSData]
-//   - [IGTShaderProfilerStreamData.ArchivedAPSTimelineData]
-//   - [IGTShaderProfilerStreamData.ArchivedAPSCounterData]
-//   - [IGTShaderProfilerStreamData.UnarchivedShaderProfilerData]
-//   - [IGTShaderProfilerStreamData.UnarchivedGPUTimelineData]
-//   - [IGTShaderProfilerStreamData.UnarchivedBatchIdFilteredCounterData]
+//   - [IGTShaderProfilerStreamData.SupportsFileFormatV2]
+//   - [IGTShaderProfilerStreamData.SetSupportsFileFormatV2]
+//   - [IGTShaderProfilerStreamData.TraceName]
+//   - [IGTShaderProfilerStreamData.SetTraceName]
+//   - [IGTShaderProfilerStreamData.UnarchivedAPSCounterData]
 //   - [IGTShaderProfilerStreamData.UnarchivedAPSData]
 //   - [IGTShaderProfilerStreamData.UnarchivedAPSTimelineData]
-//   - [IGTShaderProfilerStreamData.UnarchivedAPSCounterData]
+//   - [IGTShaderProfilerStreamData.UnarchivedBatchIdFilteredCounterData]
+//   - [IGTShaderProfilerStreamData.UnarchivedGPUTimelineData]
+//   - [IGTShaderProfilerStreamData.UnarchivedShaderProfilerData]
+//   - [IGTShaderProfilerStreamData.UnixTimestamp]
+//   - [IGTShaderProfilerStreamData.InitWithCoder]
+//   - [IGTShaderProfilerStreamData.InitWithNewFileFormatV2Support]
+//   - [IGTShaderProfilerStreamData.InitWithPreSiBundle]
+//   - [IGTShaderProfilerStreamData.Version]
 type IGTShaderProfilerStreamData interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	Dealloc()
-	DebugDump(dump objectivec.IObject)
-	EncodeError(encode objectivec.IObject) (objectivec.IObject, error)
-	GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer
-	PatchObjectIds(ids objectivec.IObject)
-	EncodeAPSArrayForOldHostArray(host objectivec.IObject, array objectivec.IObject)
+	GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer
 	_setupDataPath() objectivec.IObject
 	_writeLocalDataDataPathTo(data objectivec.IObject, path objectivec.IObject, to objectivec.IObject)
+	ArchivedAPSCounterData() foundation.INSArray
+	ArchivedAPSData() foundation.INSArray
+	ArchivedAPSTimelineData() foundation.INSArray
+	ArchivedBatchIdFilteredCounterData() foundation.INSArray
+	ArchivedGPUTimelineData() foundation.INSArray
+	ArchivedShaderProfilerData() foundation.INSArray
+	BatchIdFilterableCounters() foundation.INSArray
+	BlitCallCount() uint64
 	CleanupLocalFiles()
-	DataFromUnarchvedMetadata(metadata objectivec.IObject) objectivec.IObject
-	EncoderInfoFromFunctionIndex(index uint32) unsafe.Pointer
-	EnumerateUnarchivedBatchIdFilteredCounterData(data unsafe.Pointer)
-	EnumerateUnarchivedGPUTimelineData(data unsafe.Pointer)
-	EnumerateUnarchivedShaderProfilerData(data unsafe.Pointer)
-	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStreamData
-	InitWithNewFileFormatV2Support(support bool) GTShaderProfilerStreamData
-	InitWithPreSiBundle(bundle objectivec.IObject) GTShaderProfilerStreamData
-	Version() uint64
-	UnixTimestamp() int64
+	CommandBufferInfoCount() uint64
+	CommandBufferInfoData() foundation.NSData
+	CommandBuffers() objectivec.IObject
 	DataFileURL() foundation.NSURL
-	SupportsFileFormatV2() bool
-	SetSupportsFileFormatV2(value bool)
+	DataFromUnarchvedMetadata(metadata objectivec.IObject) objectivec.IObject
+	DataSourceCaptureRange() foundation.NSRange
 	DataSourceHasUnusedResources() bool
-	DataSourceCaptureRange() unsafe.Pointer
-	IsPreSiData() bool
-	PreSiBundleURL() foundation.NSURL
-	MetalPluginName() string
-	SetMetalPluginName(value string)
-	MetalDeviceName() string
-	SetMetalDeviceName(value string)
+	DebugDump(dump objectivec.IObject)
 	DeviceInfo() IGTShaderProfilerDeviceInfo
 	SetDeviceInfo(value IGTShaderProfilerDeviceInfo)
-	TraceName() string
-	SetTraceName(value string)
+	EncodeError(encode objectivec.IObject) (objectivec.IObject, error)
+	EncodeAPSArrayForOldHostArray(host objectivec.IObject, array objectivec.IObject)
+	EncodeWithCoder(coder foundation.INSCoder)
+	EncoderInfoCount() uint64
+	EncoderInfoData() foundation.NSData
+	EncoderInfoFromFunctionIndex(index uint32) unsafe.Pointer
+	Encoders() objectivec.IObject
+	EnumerateUnarchivedBatchIdFilteredCounterData(data VoidHandler)
+	EnumerateUnarchivedGPUTimelineData(data VoidHandler)
+	EnumerateUnarchivedShaderProfilerData(data VoidHandler)
+	FunctionInfo() objectivec.IObject
+	FunctionInfoCount() uint64
+	FunctionInfoData() foundation.NSData
+	GpuCommandInfoCount() uint64
+	GpuCommandInfoData() foundation.NSData
+	GpuCommands() objectivec.IObject
 	GpuGeneration() uint32
-	ShortDescription() string
+	IsPreSiData() bool
+	MetalDeviceName() string
+	SetMetalDeviceName(value string)
+	MetalPluginName() string
+	SetMetalPluginName(value string)
+	PatchObjectIds(ids objectivec.IObject)
+	PipelinePerformanceStatistics() foundation.INSDictionary
+	PipelineStateInfoCount() uint64
+	PipelineStateInfoData() foundation.NSData
+	PipelineStates() objectivec.IObject
+	PreSiBundleURL() foundation.NSURL
+	ProfiledExecutionMode() uint32
+	SetProfiledExecutionMode(value uint32)
 	ProfiledPerformanceState() uint32
 	SetProfiledPerformanceState(value uint32)
 	ProfiledProfilerMode() uint32
 	SetProfiledProfilerMode(value uint32)
-	ProfiledExecutionMode() uint32
-	SetProfiledExecutionMode(value uint32)
+	ShortDescription() string
 	Strings() foundation.INSArray
-	GpuCommandInfoData() foundation.NSData
-	EncoderInfoData() foundation.NSData
-	PipelineStateInfoData() foundation.NSData
-	CommandBufferInfoData() foundation.NSData
-	FunctionInfoData() foundation.NSData
-	GpuCommands() unsafe.Pointer
-	GpuCommandInfoCount() uint64
-	Encoders() unsafe.Pointer
-	EncoderInfoCount() uint64
-	CommandBuffers() unsafe.Pointer
-	CommandBufferInfoCount() uint64
-	PipelineStates() unsafe.Pointer
-	PipelineStateInfoCount() uint64
-	FunctionInfo() unsafe.Pointer
-	FunctionInfoCount() uint64
-	BlitCallCount() uint64
-	PipelinePerformanceStatistics() foundation.INSDictionary
-	ArchivedShaderProfilerData() foundation.INSArray
-	ArchivedGPUTimelineData() foundation.INSArray
-	ArchivedBatchIdFilteredCounterData() foundation.INSArray
-	BatchIdFilterableCounters() foundation.INSArray
-	ArchivedAPSData() foundation.INSArray
-	ArchivedAPSTimelineData() foundation.INSArray
-	ArchivedAPSCounterData() foundation.INSArray
-	UnarchivedShaderProfilerData() foundation.INSArray
-	UnarchivedGPUTimelineData() foundation.INSArray
-	UnarchivedBatchIdFilteredCounterData() foundation.INSArray
+	SupportsFileFormatV2() bool
+	SetSupportsFileFormatV2(value bool)
+	TraceName() string
+	SetTraceName(value string)
+	UnarchivedAPSCounterData() foundation.INSArray
 	UnarchivedAPSData() foundation.INSArray
 	UnarchivedAPSTimelineData() foundation.INSArray
-	UnarchivedAPSCounterData() foundation.INSArray
+	UnarchivedBatchIdFilteredCounterData() foundation.INSArray
+	UnarchivedGPUTimelineData() foundation.INSArray
+	UnarchivedShaderProfilerData() foundation.INSArray
+	UnixTimestamp() int64
+	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStreamData
+	InitWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamData
+	InitWithPreSiBundle(bundle objectivec.IObject) GTShaderProfilerStreamData
+	Version() uint64
 }
 
 // Init initializes the instance.
@@ -316,9 +314,9 @@ func NewGTShaderProfilerStreamDataWithCoder(coder objectivec.IObject) GTShaderPr
 	return GTShaderProfilerStreamDataFromID(rv)
 }
 
-func NewGTShaderProfilerStreamDataWithNewFileFormatV2Support(support bool) GTShaderProfilerStreamData {
+func NewGTShaderProfilerStreamDataWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamData {
 	instance := getGTShaderProfilerStreamDataClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), support)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTShaderProfilerStreamDataFromID(rv)
 }
 
@@ -328,34 +326,9 @@ func NewGTShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTS
 	return GTShaderProfilerStreamDataFromID(rv)
 }
 
-func (g GTShaderProfilerStreamData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (g GTShaderProfilerStreamData) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
-func (g GTShaderProfilerStreamData) DebugDump(dump objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDump:"), dump)
-}
-func (g GTShaderProfilerStreamData) EncodeError(encode objectivec.IObject) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (g GTShaderProfilerStreamData) GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int) unsafe.Pointer {
+func (g GTShaderProfilerStreamData) GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("GPUCommandInfoFromFunctionIndex:subCommandIndex:"), index, index2)
 	return rv
-}
-func (g GTShaderProfilerStreamData) PatchObjectIds(ids objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("patchObjectIds:"), ids)
-}
-func (g GTShaderProfilerStreamData) EncodeAPSArrayForOldHostArray(host objectivec.IObject, array objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeAPSArrayForOldHost:array:"), host, array)
 }
 func (g GTShaderProfilerStreamData) _setupDataPath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setupDataPath"))
@@ -400,25 +373,50 @@ func (g GTShaderProfilerStreamData) DataFromUnarchvedMetadata(metadata objective
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFromUnarchvedMetadata:"), metadata)
 	return objectivec.Object{ID: rv}
 }
+func (g GTShaderProfilerStreamData) DebugDump(dump objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDump:"), dump)
+}
+func (g GTShaderProfilerStreamData) EncodeError(encode objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (g GTShaderProfilerStreamData) EncodeAPSArrayForOldHostArray(host objectivec.IObject, array objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeAPSArrayForOldHost:array:"), host, array)
+}
+func (g GTShaderProfilerStreamData) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+}
 func (g GTShaderProfilerStreamData) EncoderInfoFromFunctionIndex(index uint32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("encoderInfoFromFunctionIndex:"), index)
 	return rv
 }
-func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedBatchIdFilteredCounterData:"), data)
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterData(data VoidHandler) {
+	_block0, _ := NewVoidBlock(data)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedBatchIdFilteredCounterData:"), _block0)
 }
-func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedGPUTimelineData:"), data)
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineData(data VoidHandler) {
+	_block0, _ := NewVoidBlock(data)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedGPUTimelineData:"), _block0)
 }
-func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedShaderProfilerData:"), data)
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerData(data VoidHandler) {
+	_block0, _ := NewVoidBlock(data)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedShaderProfilerData:"), _block0)
+}
+func (g GTShaderProfilerStreamData) PatchObjectIds(ids objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("patchObjectIds:"), ids)
 }
 func (g GTShaderProfilerStreamData) InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStreamData {
 	rv := objc.SendIfResponds[GTShaderProfilerStreamData](g.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (g GTShaderProfilerStreamData) InitWithNewFileFormatV2Support(support bool) GTShaderProfilerStreamData {
-	rv := objc.SendIfResponds[GTShaderProfilerStreamData](g.ID, objc.Sel("initWithNewFileFormatV2Support:"), support)
+func (g GTShaderProfilerStreamData) InitWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamData {
+	rv := objc.SendIfResponds[GTShaderProfilerStreamData](g.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return rv
 }
 func (g GTShaderProfilerStreamData) InitWithPreSiBundle(bundle objectivec.IObject) GTShaderProfilerStreamData {
@@ -426,10 +424,6 @@ func (g GTShaderProfilerStreamData) InitWithPreSiBundle(bundle objectivec.IObjec
 	return rv
 }
 
-func (_GTShaderProfilerStreamDataClass GTShaderProfilerStreamDataClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_GTShaderProfilerStreamDataClass.class), objc.Sel("supportsSecureCoding"))
-	return rv
-}
 func (_GTShaderProfilerStreamDataClass GTShaderProfilerStreamDataClass) DataForMetadataFromArchivedDataURL(url foundation.NSURL) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTShaderProfilerStreamDataClass.class), objc.Sel("dataForMetadataFromArchivedDataURL:"), url)
 	return objectivec.Object{ID: rv}
@@ -450,55 +444,66 @@ func (_GTShaderProfilerStreamDataClass GTShaderProfilerStreamDataClass) StreamDa
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTShaderProfilerStreamDataClass.class), objc.Sel("streamDataClasses"))
 	return objectivec.Object{ID: rv}
 }
-
-func (g GTShaderProfilerStreamData) Version() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("version"))
+func (_GTShaderProfilerStreamDataClass GTShaderProfilerStreamDataClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_GTShaderProfilerStreamDataClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
-func (g GTShaderProfilerStreamData) UnixTimestamp() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("unixTimestamp"))
+
+func (g GTShaderProfilerStreamData) ArchivedAPSCounterData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSCounterData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedAPSData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedAPSTimelineData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSTimelineData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedBatchIdFilteredCounterData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedBatchIdFilteredCounterData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedGPUTimelineData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedGPUTimelineData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedShaderProfilerData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedShaderProfilerData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) BatchIdFilterableCounters() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("batchIdFilterableCounters"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) BlitCallCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("blitCallCount"))
 	return rv
+}
+func (g GTShaderProfilerStreamData) CommandBufferInfoCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("commandBufferInfoCount"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) CommandBufferInfoData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBufferInfoData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) CommandBuffers() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBuffers"))
+	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerStreamData) DataFileURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFileURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) SupportsFileFormatV2() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("supportsFileFormatV2"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) SetSupportsFileFormatV2(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSupportsFileFormatV2:"), value)
+func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.NSRange {
+	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("dataSourceCaptureRange"))
+	return foundation.NSRange(rv)
 }
 func (g GTShaderProfilerStreamData) DataSourceHasUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("dataSourceHasUnusedResources"))
 	return rv
-}
-func (g GTShaderProfilerStreamData) DataSourceCaptureRange() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dataSourceCaptureRange"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) IsPreSiData() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isPreSiData"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) PreSiBundleURL() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("preSiBundleURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) MetalPluginName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalPluginName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTShaderProfilerStreamData) SetMetalPluginName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalPluginName:"), objc.String(value))
-}
-func (g GTShaderProfilerStreamData) MetalDeviceName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalDeviceName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTShaderProfilerStreamData) SetMetalDeviceName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalDeviceName:"), objc.String(value))
 }
 func (g GTShaderProfilerStreamData) DeviceInfo() IGTShaderProfilerDeviceInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceInfo"))
@@ -507,20 +512,90 @@ func (g GTShaderProfilerStreamData) DeviceInfo() IGTShaderProfilerDeviceInfo {
 func (g GTShaderProfilerStreamData) SetDeviceInfo(value IGTShaderProfilerDeviceInfo) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDeviceInfo:"), value)
 }
-func (g GTShaderProfilerStreamData) TraceName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("traceName"))
-	return foundation.NSStringFromID(rv).String()
+func (g GTShaderProfilerStreamData) EncoderInfoCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("encoderInfoCount"))
+	return rv
 }
-func (g GTShaderProfilerStreamData) SetTraceName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTraceName:"), objc.String(value))
+func (g GTShaderProfilerStreamData) EncoderInfoData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderInfoData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) Encoders() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoders"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerStreamData) FunctionInfo() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionInfo"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerStreamData) FunctionInfoCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("functionInfoCount"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) FunctionInfoData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionInfoData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) GpuCommandInfoCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("gpuCommandInfoCount"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) GpuCommandInfoData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gpuCommandInfoData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) GpuCommands() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gpuCommands"))
+	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerStreamData) GpuGeneration() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("gpuGeneration"))
 	return rv
 }
-func (g GTShaderProfilerStreamData) ShortDescription() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shortDescription"))
+func (g GTShaderProfilerStreamData) IsPreSiData() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isPreSiData"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) MetalDeviceName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalDeviceName"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (g GTShaderProfilerStreamData) SetMetalDeviceName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalDeviceName:"), objc.String(value))
+}
+func (g GTShaderProfilerStreamData) MetalPluginName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalPluginName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTShaderProfilerStreamData) SetMetalPluginName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalPluginName:"), objc.String(value))
+}
+func (g GTShaderProfilerStreamData) PipelinePerformanceStatistics() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pipelinePerformanceStatistics"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) PipelineStateInfoCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineStateInfoCount"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) PipelineStateInfoData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pipelineStateInfoData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) PipelineStates() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pipelineStates"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerStreamData) PreSiBundleURL() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("preSiBundleURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ProfiledExecutionMode() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("profiledExecutionMode"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) SetProfiledExecutionMode(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfiledExecutionMode:"), value)
 }
 func (g GTShaderProfilerStreamData) ProfiledPerformanceState() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("profiledPerformanceState"))
@@ -536,123 +611,30 @@ func (g GTShaderProfilerStreamData) ProfiledProfilerMode() uint32 {
 func (g GTShaderProfilerStreamData) SetProfiledProfilerMode(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfiledProfilerMode:"), value)
 }
-func (g GTShaderProfilerStreamData) ProfiledExecutionMode() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("profiledExecutionMode"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) SetProfiledExecutionMode(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfiledExecutionMode:"), value)
+func (g GTShaderProfilerStreamData) ShortDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shortDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GTShaderProfilerStreamData) Strings() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("strings"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) GpuCommandInfoData() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gpuCommandInfoData"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) EncoderInfoData() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderInfoData"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) PipelineStateInfoData() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pipelineStateInfoData"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) CommandBufferInfoData() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBufferInfoData"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) FunctionInfoData() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionInfoData"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) GpuCommands() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("gpuCommands"))
+func (g GTShaderProfilerStreamData) SupportsFileFormatV2() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("supportsFileFormatV2"))
 	return rv
 }
-func (g GTShaderProfilerStreamData) GpuCommandInfoCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("gpuCommandInfoCount"))
-	return rv
+func (g GTShaderProfilerStreamData) SetSupportsFileFormatV2(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSupportsFileFormatV2:"), value)
 }
-func (g GTShaderProfilerStreamData) Encoders() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("encoders"))
-	return rv
+func (g GTShaderProfilerStreamData) TraceName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("traceName"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (g GTShaderProfilerStreamData) EncoderInfoCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("encoderInfoCount"))
-	return rv
+func (g GTShaderProfilerStreamData) SetTraceName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTraceName:"), objc.String(value))
 }
-func (g GTShaderProfilerStreamData) CommandBuffers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("commandBuffers"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) CommandBufferInfoCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("commandBufferInfoCount"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) PipelineStates() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("pipelineStates"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) PipelineStateInfoCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineStateInfoCount"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) FunctionInfo() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("functionInfo"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) FunctionInfoCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("functionInfoCount"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) BlitCallCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("blitCallCount"))
-	return rv
-}
-func (g GTShaderProfilerStreamData) PipelinePerformanceStatistics() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pipelinePerformanceStatistics"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedShaderProfilerData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedShaderProfilerData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedGPUTimelineData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedGPUTimelineData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedBatchIdFilteredCounterData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedBatchIdFilteredCounterData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) BatchIdFilterableCounters() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("batchIdFilterableCounters"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedAPSData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedAPSTimelineData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSTimelineData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) ArchivedAPSCounterData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedAPSCounterData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) UnarchivedShaderProfilerData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedShaderProfilerData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) UnarchivedGPUTimelineData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedGPUTimelineData"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTShaderProfilerStreamData) UnarchivedBatchIdFilteredCounterData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedBatchIdFilteredCounterData"))
+func (g GTShaderProfilerStreamData) UnarchivedAPSCounterData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedAPSCounterData"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (g GTShaderProfilerStreamData) UnarchivedAPSData() foundation.INSArray {
@@ -663,7 +645,68 @@ func (g GTShaderProfilerStreamData) UnarchivedAPSTimelineData() foundation.INSAr
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedAPSTimelineData"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) UnarchivedAPSCounterData() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedAPSCounterData"))
+func (g GTShaderProfilerStreamData) UnarchivedBatchIdFilteredCounterData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedBatchIdFilteredCounterData"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) UnarchivedGPUTimelineData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedGPUTimelineData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) UnarchivedShaderProfilerData() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unarchivedShaderProfilerData"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) UnixTimestamp() int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("unixTimestamp"))
+	return rv
+}
+func (g GTShaderProfilerStreamData) Version() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("version"))
+	return rv
+}
+
+// EnumerateUnarchivedBatchIdFilteredCounterDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedBatchIdFilteredCounterData].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterDataSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.EnumerateUnarchivedBatchIdFilteredCounterData(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateUnarchivedGPUTimelineDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedGPUTimelineData].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineDataSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.EnumerateUnarchivedGPUTimelineData(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateUnarchivedShaderProfilerDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedShaderProfilerData].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerDataSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.EnumerateUnarchivedShaderProfilerData(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

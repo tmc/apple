@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayQueryRasterMapClass) Alloc() GTReplayQueryRasterMap {
 
 // # Methods
 //
-//   - [GTReplayQueryRasterMap.DispatchUID]
-//   - [GTReplayQueryRasterMap.SetDispatchUID]
 //   - [GTReplayQueryRasterMap.StreamRef]
 //   - [GTReplayQueryRasterMap.SetStreamRef]
 type GTReplayQueryRasterMap struct {
@@ -65,8 +62,6 @@ var _ IGTReplayQueryRasterMap = GTReplayQueryRasterMap{}
 //
 // # Methods
 //
-//   - [IGTReplayQueryRasterMap.DispatchUID]
-//   - [IGTReplayQueryRasterMap.SetDispatchUID]
 //   - [IGTReplayQueryRasterMap.StreamRef]
 //   - [IGTReplayQueryRasterMap.SetStreamRef]
 type IGTReplayQueryRasterMap interface {
@@ -74,8 +69,6 @@ type IGTReplayQueryRasterMap interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
 }
@@ -111,13 +104,6 @@ func NewGTReplayQueryRasterMapWithCoder(coder objectivec.IObject) GTReplayQueryR
 	return GTReplayQueryRasterMapFromID(rv)
 }
 
-func (g GTReplayQueryRasterMap) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayQueryRasterMap) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayQueryRasterMap) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv

@@ -45,12 +45,11 @@ func (dc DvtVMUDepthGraphClass) Alloc() DvtVMUDepthGraph {
 
 // # Methods
 //
-//   - [DvtVMUDepthGraph.Dealloc]
+//   - [DvtVMUDepthGraph._buildDepthMap]
+//   - [DvtVMUDepthGraph._buildNextDepthIntoDepth]
+//   - [DvtVMUDepthGraph._processNodesWithDepth]
 //   - [DvtVMUDepthGraph.DepthOfNode]
 //   - [DvtVMUDepthGraph.MarkNodesAtDepth]
-//   - [DvtVMUDepthGraph._processNodesWithDepth]
-//   - [DvtVMUDepthGraph._buildNextDepthIntoDepth]
-//   - [DvtVMUDepthGraph._buildDepthMap]
 //   - [DvtVMUDepthGraph.InitWithGraph]
 type DvtVMUDepthGraph struct {
 	objectivec.Object
@@ -71,24 +70,22 @@ var _ IDvtVMUDepthGraph = DvtVMUDepthGraph{}
 //
 // # Methods
 //
-//   - [IDvtVMUDepthGraph.Dealloc]
+//   - [IDvtVMUDepthGraph._buildDepthMap]
+//   - [IDvtVMUDepthGraph._buildNextDepthIntoDepth]
+//   - [IDvtVMUDepthGraph._processNodesWithDepth]
 //   - [IDvtVMUDepthGraph.DepthOfNode]
 //   - [IDvtVMUDepthGraph.MarkNodesAtDepth]
-//   - [IDvtVMUDepthGraph._processNodesWithDepth]
-//   - [IDvtVMUDepthGraph._buildNextDepthIntoDepth]
-//   - [IDvtVMUDepthGraph._buildDepthMap]
 //   - [IDvtVMUDepthGraph.InitWithGraph]
 type IDvtVMUDepthGraph interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
+	_buildDepthMap()
+	_buildNextDepthIntoDepth(depth objectivec.IObject, into objectivec.IObject, depth2 uint32)
+	_processNodesWithDepth(nodes unsafe.Pointer, depth uint32)
 	DepthOfNode(node uint32) uint32
 	MarkNodesAtDepth(nodes unsafe.Pointer, depth uint32) int64
-	_processNodesWithDepth(nodes unsafe.Pointer, depth uint32)
-	_buildNextDepthIntoDepth(depth objectivec.IObject, into objectivec.IObject, depth2 uint32)
-	_buildDepthMap()
 	InitWithGraph(graph objectivec.IObject) DvtVMUDepthGraph
 }
 
@@ -111,40 +108,29 @@ func NewDvtVMUDepthGraph() DvtVMUDepthGraph {
 	return rv
 }
 
-func NewDVT_VMUDepthGraphWithGraph(graph objectivec.IObject) DvtVMUDepthGraph {
+func NewDvtVMUDepthGraphWithGraph(graph objectivec.IObject) DvtVMUDepthGraph {
 	instance := getDvtVMUDepthGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUDepthGraphFromID(rv)
 }
 
-func (d DvtVMUDepthGraph) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUDepthGraph) DepthOfNode(node uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("depthOfNode:"), node)
-	return rv
-}
-func (d DvtVMUDepthGraph) MarkNodesAtDepth(nodes unsafe.Pointer, depth uint32) int64 {
-	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("markNodes:atDepth:"), nodes, depth)
-	return rv
-}
-func (d DvtVMUDepthGraph) _processNodesWithDepth(nodes unsafe.Pointer, depth uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processNodes:withDepth:"), nodes, depth)
+func (d DvtVMUDepthGraph) _buildDepthMap() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_buildDepthMap"))
 }
 
-// ProcessNodesWithDepth is an exported wrapper for the private method _processNodesWithDepth.
-func (d DvtVMUDepthGraph) ProcessNodesWithDepth(nodes unsafe.Pointer, depth uint32) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_processNodes:withDepth:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_processNodes:withDepth:"}
+// BuildDepthMap is an exported wrapper for the private method _buildDepthMap.
+func (d DvtVMUDepthGraph) BuildDepthMap() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_buildDepthMap")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_buildDepthMap"}
 		return err
 	}
-	d._processNodesWithDepth(nodes, depth)
+	d._buildDepthMap()
 	return nil
 }
 
-// CanProcessNodesWithDepth reports whether the receiver responds to the private selector _processNodes:withDepth:.
-func (d DvtVMUDepthGraph) CanProcessNodesWithDepth() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_processNodes:withDepth:"))
+// CanBuildDepthMap reports whether the receiver responds to the private selector _buildDepthMap.
+func (d DvtVMUDepthGraph) CanBuildDepthMap() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_buildDepthMap"))
 }
 func (d DvtVMUDepthGraph) _buildNextDepthIntoDepth(depth objectivec.IObject, into objectivec.IObject, depth2 uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_buildNextDepth:into:depth:"), depth, into, depth2)
@@ -164,23 +150,31 @@ func (d DvtVMUDepthGraph) BuildNextDepthIntoDepth(depth objectivec.IObject, into
 func (d DvtVMUDepthGraph) CanBuildNextDepthIntoDepth() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_buildNextDepth:into:depth:"))
 }
-func (d DvtVMUDepthGraph) _buildDepthMap() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_buildDepthMap"))
+func (d DvtVMUDepthGraph) _processNodesWithDepth(nodes unsafe.Pointer, depth uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processNodes:withDepth:"), nodes, depth)
 }
 
-// BuildDepthMap is an exported wrapper for the private method _buildDepthMap.
-func (d DvtVMUDepthGraph) BuildDepthMap() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_buildDepthMap")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_buildDepthMap"}
+// ProcessNodesWithDepth is an exported wrapper for the private method _processNodesWithDepth.
+func (d DvtVMUDepthGraph) ProcessNodesWithDepth(nodes unsafe.Pointer, depth uint32) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_processNodes:withDepth:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processNodes:withDepth:"}
 		return err
 	}
-	d._buildDepthMap()
+	d._processNodesWithDepth(nodes, depth)
 	return nil
 }
 
-// CanBuildDepthMap reports whether the receiver responds to the private selector _buildDepthMap.
-func (d DvtVMUDepthGraph) CanBuildDepthMap() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_buildDepthMap"))
+// CanProcessNodesWithDepth reports whether the receiver responds to the private selector _processNodes:withDepth:.
+func (d DvtVMUDepthGraph) CanProcessNodesWithDepth() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_processNodes:withDepth:"))
+}
+func (d DvtVMUDepthGraph) DepthOfNode(node uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("depthOfNode:"), node)
+	return rv
+}
+func (d DvtVMUDepthGraph) MarkNodesAtDepth(nodes unsafe.Pointer, depth uint32) int64 {
+	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("markNodes:atDepth:"), nodes, depth)
+	return rv
 }
 func (d DvtVMUDepthGraph) InitWithGraph(graph objectivec.IObject) DvtVMUDepthGraph {
 	rv := objc.SendIfResponds[DvtVMUDepthGraph](d.ID, objc.Sel("initWithGraph:"), graph)

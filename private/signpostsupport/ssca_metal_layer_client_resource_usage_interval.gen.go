@@ -45,45 +45,45 @@ func (sc SSCAMetalLayerClientResourceUsageIntervalClass) Alloc() SSCAMetalLayerC
 
 // # Methods
 //
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndMachContinuousTime]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DurationSeconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartMachContinuousTime]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DurationMachContinuousTime]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DictionaryRepresentation]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DurationMs]
-//   - [SSCAMetalLayerClientResourceUsageInterval.JsonDescription]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartMs]
 //   - [SSCAMetalLayerClientResourceUsageInterval._hasMemoryLimitHeadroom]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DurationNanoseconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndMs]
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndNanoseconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndSeconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartNanoseconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartSeconds]
-//   - [SSCAMetalLayerClientResourceUsageInterval.TimebaseRatio]
-//   - [SSCAMetalLayerClientResourceUsageInterval.InitWithStartSnapshotEndSnapshot]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartSnapshot]
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndSnapshot]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DeltaPhysicalFootprintMiB]
-//   - [SSCAMetalLayerClientResourceUsageInterval.PeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DeltaMemoryLimitHeadroomMiB]
 //   - [SSCAMetalLayerClientResourceUsageInterval.DeltaPeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DeltaPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DictionaryRepresentation]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiBPerSec]
 //   - [SSCAMetalLayerClientResourceUsageInterval.DiskReadsMiB]
 //   - [SSCAMetalLayerClientResourceUsageInterval.DiskReadsMiBPerSec]
 //   - [SSCAMetalLayerClientResourceUsageInterval.DiskWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageInterval.DiskWritesMiBPerSec]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiB]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiBPerSec]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DurationMachContinuousTime]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DurationMs]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DurationNanoseconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DurationSeconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndDate]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndMachContinuousTime]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndMs]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndNanoseconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndSeconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.EndSnapshot]
 //   - [SSCAMetalLayerClientResourceUsageInterval.InstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageInterval.InstructionCountPerSec]
+//   - [SSCAMetalLayerClientResourceUsageInterval.JsonDescription]
 //   - [SSCAMetalLayerClientResourceUsageInterval.PCoreInstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageInterval.PCoreInstructionCountPerSec]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DeltaMemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.PeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartDate]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartMachContinuousTime]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartMs]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartNanoseconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartSeconds]
+//   - [SSCAMetalLayerClientResourceUsageInterval.StartSnapshot]
+//   - [SSCAMetalLayerClientResourceUsageInterval.TimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageInterval.InitWithStartSnapshotEndSnapshot]
+//   - [SSCAMetalLayerClientResourceUsageInterval.DebugDescription]
+//   - [SSCAMetalLayerClientResourceUsageInterval.Description]
 //   - [SSCAMetalLayerClientResourceUsageInterval.Hash]
 //   - [SSCAMetalLayerClientResourceUsageInterval.Superclass]
-//   - [SSCAMetalLayerClientResourceUsageInterval.Description]
-//   - [SSCAMetalLayerClientResourceUsageInterval.DebugDescription]
-//   - [SSCAMetalLayerClientResourceUsageInterval.StartDate]
-//   - [SSCAMetalLayerClientResourceUsageInterval.EndDate]
 type SSCAMetalLayerClientResourceUsageInterval struct {
 	objectivec.Object
 }
@@ -100,89 +100,89 @@ var _ ISSCAMetalLayerClientResourceUsageInterval = SSCAMetalLayerClientResourceU
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndMachContinuousTime]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationSeconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartMachContinuousTime]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationMachContinuousTime]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DictionaryRepresentation]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationMs]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.JsonDescription]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartMs]
 //   - [ISSCAMetalLayerClientResourceUsageInterval._hasMemoryLimitHeadroom]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationNanoseconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndMs]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndNanoseconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndSeconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartNanoseconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartSeconds]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.TimebaseRatio]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.InitWithStartSnapshotEndSnapshot]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartSnapshot]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndSnapshot]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DeltaPhysicalFootprintMiB]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.PeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DeltaMemoryLimitHeadroomMiB]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.DeltaPeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DeltaPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DictionaryRepresentation]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiBPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.DiskReadsMiB]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.DiskReadsMiBPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.DiskWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.DiskWritesMiBPerSec]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiB]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DiskLogicalWritesMiBPerSec]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationMachContinuousTime]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationMs]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationNanoseconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DurationSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndDate]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndMachContinuousTime]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndMs]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndNanoseconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.EndSnapshot]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.InstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.InstructionCountPerSec]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.JsonDescription]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.PCoreInstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.PCoreInstructionCountPerSec]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DeltaMemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.PeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartDate]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartMachContinuousTime]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartMs]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartNanoseconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.StartSnapshot]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.TimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.InitWithStartSnapshotEndSnapshot]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.DebugDescription]
+//   - [ISSCAMetalLayerClientResourceUsageInterval.Description]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.Hash]
 //   - [ISSCAMetalLayerClientResourceUsageInterval.Superclass]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.Description]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.DebugDescription]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.StartDate]
-//   - [ISSCAMetalLayerClientResourceUsageInterval.EndDate]
 type ISSCAMetalLayerClientResourceUsageInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EndMachContinuousTime() uint64
-	DurationSeconds() float32
-	StartMachContinuousTime() uint64
-	DurationMachContinuousTime() uint64
-	DictionaryRepresentation() objectivec.IObject
-	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	_hasMemoryLimitHeadroom() bool
-	DurationNanoseconds() uint64
-	EndMs() float64
-	EndNanoseconds() uint64
-	EndSeconds() float64
-	StartNanoseconds() uint64
-	StartSeconds() float64
-	TimebaseRatio() float64
-	InitWithStartSnapshotEndSnapshot(snapshot objectivec.IObject, snapshot2 objectivec.IObject) SSCAMetalLayerClientResourceUsageInterval
-	StartSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot
-	EndSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot
-	DeltaPhysicalFootprintMiB() float64
-	PeakPhysicalFootprintMiB() float64
+	DeltaMemoryLimitHeadroomMiB() foundation.NSNumber
 	DeltaPeakPhysicalFootprintMiB() float64
+	DeltaPhysicalFootprintMiB() float64
+	DictionaryRepresentation() objectivec.IObject
+	DiskLogicalWritesMiB() float64
+	DiskLogicalWritesMiBPerSec() float64
 	DiskReadsMiB() float64
 	DiskReadsMiBPerSec() float64
 	DiskWritesMiB() float64
 	DiskWritesMiBPerSec() float64
-	DiskLogicalWritesMiB() float64
-	DiskLogicalWritesMiBPerSec() float64
+	DurationMachContinuousTime() uint64
+	DurationMs() float64
+	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndDate() foundation.NSDate
+	EndMachContinuousTime() uint64
+	EndMs() float64
+	EndNanoseconds() uint64
+	EndSeconds() float64
+	EndSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot
 	InstructionCount() uint64
 	InstructionCountPerSec() float64
+	JsonDescription(description uint64) objectivec.IObject
 	PCoreInstructionCount() uint64
 	PCoreInstructionCountPerSec() float64
-	DeltaMemoryLimitHeadroomMiB() foundation.NSNumber
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
-	DebugDescription() string
+	PeakPhysicalFootprintMiB() float64
 	StartDate() foundation.NSDate
-	EndDate() foundation.NSDate
+	StartMachContinuousTime() uint64
+	StartMs() float64
+	StartNanoseconds() uint64
+	StartSeconds() float64
+	StartSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot
+	TimebaseRatio() float64
+	InitWithStartSnapshotEndSnapshot(snapshot objectivec.IObject, snapshot2 objectivec.IObject) SSCAMetalLayerClientResourceUsageInterval
+	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -210,38 +210,6 @@ func NewSSCAMetalLayerClientResourceUsageIntervalWithStartSnapshotEndSnapshot(sn
 	return SSCAMetalLayerClientResourceUsageIntervalFromID(rv)
 }
 
-func (s SSCAMetalLayerClientResourceUsageInterval) EndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) DurationMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) DurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SSCAMetalLayerClientResourceUsageInterval) _hasMemoryLimitHeadroom() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_hasMemoryLimitHeadroom"))
 	return rv
@@ -260,8 +228,28 @@ func (s SSCAMetalLayerClientResourceUsageInterval) HasMemoryLimitHeadroom() (boo
 func (s SSCAMetalLayerClientResourceUsageInterval) CanHasMemoryLimitHeadroom() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_hasMemoryLimitHeadroom"))
 }
+func (s SSCAMetalLayerClientResourceUsageInterval) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) DurationMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) DurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
+	return rv
+}
 func (s SSCAMetalLayerClientResourceUsageInterval) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) EndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) EndMs() float64 {
@@ -274,6 +262,18 @@ func (s SSCAMetalLayerClientResourceUsageInterval) EndNanoseconds() uint64 {
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("endSeconds"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) StartNanoseconds() uint64 {
@@ -293,24 +293,32 @@ func (s SSCAMetalLayerClientResourceUsageInterval) InitWithStartSnapshotEndSnaps
 	return rv
 }
 
-func (s SSCAMetalLayerClientResourceUsageInterval) StartSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startSnapshot"))
-	return SSCAMetalLayerClientResourceUsageSnapshotFromID(objc.ID(rv))
+func (s SSCAMetalLayerClientResourceUsageInterval) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) EndSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endSnapshot"))
-	return SSCAMetalLayerClientResourceUsageSnapshotFromID(objc.ID(rv))
+func (s SSCAMetalLayerClientResourceUsageInterval) DeltaMemoryLimitHeadroomMiB() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("deltaMemoryLimitHeadroomMiB"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) DeltaPeakPhysicalFootprintMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("deltaPeakPhysicalFootprintMiB"))
+	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) DeltaPhysicalFootprintMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("deltaPhysicalFootprintMiB"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) PeakPhysicalFootprintMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
+func (s SSCAMetalLayerClientResourceUsageInterval) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) DiskLogicalWritesMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiB"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) DeltaPeakPhysicalFootprintMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("deltaPeakPhysicalFootprintMiB"))
+func (s SSCAMetalLayerClientResourceUsageInterval) DiskLogicalWritesMiBPerSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiBPerSec"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) DiskReadsMiB() float64 {
@@ -329,12 +337,16 @@ func (s SSCAMetalLayerClientResourceUsageInterval) DiskWritesMiBPerSec() float64
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskWritesMiBPerSec"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) DiskLogicalWritesMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiB"))
-	return rv
+func (s SSCAMetalLayerClientResourceUsageInterval) EndDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) DiskLogicalWritesMiBPerSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiBPerSec"))
+func (s SSCAMetalLayerClientResourceUsageInterval) EndSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endSnapshot"))
+	return SSCAMetalLayerClientResourceUsageSnapshotFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) InstructionCount() uint64 {
@@ -353,31 +365,19 @@ func (s SSCAMetalLayerClientResourceUsageInterval) PCoreInstructionCountPerSec()
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("pCoreInstructionCountPerSec"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) DeltaMemoryLimitHeadroomMiB() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("deltaMemoryLimitHeadroomMiB"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+func (s SSCAMetalLayerClientResourceUsageInterval) PeakPhysicalFootprintMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
 	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMetalLayerClientResourceUsageInterval) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerClientResourceUsageInterval) StartDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerClientResourceUsageInterval) EndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (s SSCAMetalLayerClientResourceUsageInterval) StartSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startSnapshot"))
+	return SSCAMetalLayerClientResourceUsageSnapshotFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageInterval) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }

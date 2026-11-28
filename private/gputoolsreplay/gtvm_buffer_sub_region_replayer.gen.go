@@ -46,16 +46,15 @@ func (gc GTVMBufferSubRegionReplayerClass) Alloc() GTVMBufferSubRegionReplayer {
 
 // # Methods
 //
-//   - [GTVMBufferSubRegionReplayer.SubdataWithRange]
-//   - [GTVMBufferSubRegionReplayer.Length]
-//   - [GTVMBufferSubRegionReplayer.Bytes]
-//   - [GTVMBufferSubRegionReplayer.Dealloc]
 //   - [GTVMBufferSubRegionReplayer.GTGPUToolsData]
+//   - [GTVMBufferSubRegionReplayer.Bytes]
+//   - [GTVMBufferSubRegionReplayer.Length]
+//   - [GTVMBufferSubRegionReplayer.SubdataWithRange]
 //   - [GTVMBufferSubRegionReplayer.InitWithGTVMBufferRange]
+//   - [GTVMBufferSubRegionReplayer.DebugDescription]
+//   - [GTVMBufferSubRegionReplayer.Description]
 //   - [GTVMBufferSubRegionReplayer.Hash]
 //   - [GTVMBufferSubRegionReplayer.Superclass]
-//   - [GTVMBufferSubRegionReplayer.Description]
-//   - [GTVMBufferSubRegionReplayer.DebugDescription]
 type GTVMBufferSubRegionReplayer struct {
 	objectivec.Object
 }
@@ -77,31 +76,29 @@ var _ IGTVMBufferSubRegionReplayer = GTVMBufferSubRegionReplayer{}
 //
 // # Methods
 //
-//   - [IGTVMBufferSubRegionReplayer.SubdataWithRange]
-//   - [IGTVMBufferSubRegionReplayer.Length]
-//   - [IGTVMBufferSubRegionReplayer.Bytes]
-//   - [IGTVMBufferSubRegionReplayer.Dealloc]
 //   - [IGTVMBufferSubRegionReplayer.GTGPUToolsData]
+//   - [IGTVMBufferSubRegionReplayer.Bytes]
+//   - [IGTVMBufferSubRegionReplayer.Length]
+//   - [IGTVMBufferSubRegionReplayer.SubdataWithRange]
 //   - [IGTVMBufferSubRegionReplayer.InitWithGTVMBufferRange]
+//   - [IGTVMBufferSubRegionReplayer.DebugDescription]
+//   - [IGTVMBufferSubRegionReplayer.Description]
 //   - [IGTVMBufferSubRegionReplayer.Hash]
 //   - [IGTVMBufferSubRegionReplayer.Superclass]
-//   - [IGTVMBufferSubRegionReplayer.Description]
-//   - [IGTVMBufferSubRegionReplayer.DebugDescription]
 type IGTVMBufferSubRegionReplayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SubdataWithRange(range_ unsafe.Pointer) objectivec.IObject
-	Length() uint64
-	Bytes() unsafe.Pointer
-	Dealloc()
 	GTGPUToolsData() objectivec.IObject
-	InitWithGTVMBufferRange(gtvmbuffer objectivec.IObject, range_ unsafe.Pointer) GTVMBufferSubRegionReplayer
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	Bytes() unsafe.Pointer
+	Length() uint64
+	SubdataWithRange(range_ foundation.NSRange) objectivec.IObject
+	InitWithGTVMBufferRange(gTVMBuffer objectivec.IObject, range_ foundation.NSRange) GTVMBufferSubRegionReplayer
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -123,49 +120,46 @@ func NewGTVMBufferSubRegionReplayer() GTVMBufferSubRegionReplayer {
 	return rv
 }
 
-func NewGTVMBufferSubRegion_replayerWithGTVMBufferRange(gtvmbuffer objectivec.IObject, range_ unsafe.Pointer) GTVMBufferSubRegionReplayer {
+func NewGTVMBufferSubRegionReplayerWithGTVMBufferRange(gTVMBuffer objectivec.IObject, range_ foundation.NSRange) GTVMBufferSubRegionReplayer {
 	instance := getGTVMBufferSubRegionReplayerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGTVMBuffer:range:"), gtvmbuffer, range_)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGTVMBuffer:range:"), gTVMBuffer, range_)
 	return GTVMBufferSubRegionReplayerFromID(rv)
 }
 
-func (g GTVMBufferSubRegionReplayer) SubdataWithRange(range_ unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subdataWithRange:"), range_)
+func (g GTVMBufferSubRegionReplayer) GTGPUToolsData() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("GTGPUToolsData"))
 	return objectivec.Object{ID: rv}
-}
-func (g GTVMBufferSubRegionReplayer) Length() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("length"))
-	return rv
 }
 func (g GTVMBufferSubRegionReplayer) Bytes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("bytes"))
 	return rv
 }
-func (g GTVMBufferSubRegionReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
+func (g GTVMBufferSubRegionReplayer) Length() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("length"))
+	return rv
 }
-func (g GTVMBufferSubRegionReplayer) GTGPUToolsData() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("GTGPUToolsData"))
+func (g GTVMBufferSubRegionReplayer) SubdataWithRange(range_ foundation.NSRange) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subdataWithRange:"), range_)
 	return objectivec.Object{ID: rv}
 }
-func (g GTVMBufferSubRegionReplayer) InitWithGTVMBufferRange(gtvmbuffer objectivec.IObject, range_ unsafe.Pointer) GTVMBufferSubRegionReplayer {
-	rv := objc.SendIfResponds[GTVMBufferSubRegionReplayer](g.ID, objc.Sel("initWithGTVMBuffer:range:"), gtvmbuffer, range_)
+func (g GTVMBufferSubRegionReplayer) InitWithGTVMBufferRange(gTVMBuffer objectivec.IObject, range_ foundation.NSRange) GTVMBufferSubRegionReplayer {
+	rv := objc.SendIfResponds[GTVMBufferSubRegionReplayer](g.ID, objc.Sel("initWithGTVMBuffer:range:"), gTVMBuffer, range_)
 	return rv
 }
 
-func (g GTVMBufferSubRegionReplayer) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
-	return rv
-}
-func (g GTVMBufferSubRegionReplayer) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (g GTVMBufferSubRegionReplayer) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GTVMBufferSubRegionReplayer) Description() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GTVMBufferSubRegionReplayer) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (g GTVMBufferSubRegionReplayer) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+	return rv
+}
+func (g GTVMBufferSubRegionReplayer) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
+	return rv
 }

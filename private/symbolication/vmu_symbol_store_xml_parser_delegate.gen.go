@@ -45,14 +45,14 @@ func (vc VMUSymbolStoreXMLParserDelegateClass) Alloc() VMUSymbolStoreXMLParserDe
 
 // # Methods
 //
+//   - [VMUSymbolStoreXMLParserDelegate.ParsedResult]
 //   - [VMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
 //   - [VMUSymbolStoreXMLParserDelegate.ParserDidStartElementNamespaceURIQualifiedNameAttributes]
 //   - [VMUSymbolStoreXMLParserDelegate.ParserFoundCharacters]
-//   - [VMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [VMUSymbolStoreXMLParserDelegate.DebugDescription]
+//   - [VMUSymbolStoreXMLParserDelegate.Description]
 //   - [VMUSymbolStoreXMLParserDelegate.Hash]
 //   - [VMUSymbolStoreXMLParserDelegate.Superclass]
-//   - [VMUSymbolStoreXMLParserDelegate.Description]
-//   - [VMUSymbolStoreXMLParserDelegate.DebugDescription]
 type VMUSymbolStoreXMLParserDelegate struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IVMUSymbolStoreXMLParserDelegate = VMUSymbolStoreXMLParserDelegate{}
 //
 // # Methods
 //
+//   - [IVMUSymbolStoreXMLParserDelegate.ParsedResult]
 //   - [IVMUSymbolStoreXMLParserDelegate.ParserDidEndElementNamespaceURIQualifiedName]
 //   - [IVMUSymbolStoreXMLParserDelegate.ParserDidStartElementNamespaceURIQualifiedNameAttributes]
 //   - [IVMUSymbolStoreXMLParserDelegate.ParserFoundCharacters]
-//   - [IVMUSymbolStoreXMLParserDelegate.ParsedResult]
+//   - [IVMUSymbolStoreXMLParserDelegate.DebugDescription]
+//   - [IVMUSymbolStoreXMLParserDelegate.Description]
 //   - [IVMUSymbolStoreXMLParserDelegate.Hash]
 //   - [IVMUSymbolStoreXMLParserDelegate.Superclass]
-//   - [IVMUSymbolStoreXMLParserDelegate.Description]
-//   - [IVMUSymbolStoreXMLParserDelegate.DebugDescription]
 type IVMUSymbolStoreXMLParserDelegate interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ParsedResult() string
 	ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject)
 	ParserDidStartElementNamespaceURIQualifiedNameAttributes(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject, attributes objectivec.IObject)
 	ParserFoundCharacters(parser objectivec.IObject, characters objectivec.IObject)
-	ParsedResult() string
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -121,23 +121,23 @@ func (v VMUSymbolStoreXMLParserDelegate) ParserFoundCharacters(parser objectivec
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parser:foundCharacters:"), parser, characters)
 }
 
-func (v VMUSymbolStoreXMLParserDelegate) ParsedResult() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parsedResult"))
+func (v VMUSymbolStoreXMLParserDelegate) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUSymbolStoreXMLParserDelegate) Description() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (v VMUSymbolStoreXMLParserDelegate) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
-func (v VMUSymbolStoreXMLParserDelegate) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](v.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (v VMUSymbolStoreXMLParserDelegate) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
+func (v VMUSymbolStoreXMLParserDelegate) ParsedResult() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parsedResult"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (v VMUSymbolStoreXMLParserDelegate) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (v VMUSymbolStoreXMLParserDelegate) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
+	return rv
 }

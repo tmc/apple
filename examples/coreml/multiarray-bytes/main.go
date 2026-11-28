@@ -21,7 +21,7 @@ func main() {
 		foundation.NewNumberWithInteger(2),
 		foundation.NewNumberWithInteger(3),
 	}
-	array, err := coreml.NewMultiArrayWithShapeDataTypeError(shape, coreml.MLMultiArrayDataTypeFloat32)
+	array, err := coreml.NewMLMultiArrayWithShapeDataTypeError(shape, coreml.MLMultiArrayDataTypeFloat32)
 	if err != nil {
 		panic(err)
 	}

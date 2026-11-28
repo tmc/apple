@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,14 +44,12 @@ func (gc GTReplayerDisplayRequestClass) Alloc() GTReplayerDisplayRequest {
 
 // # Methods
 //
-//   - [GTReplayerDisplayRequest.DispatchUID]
-//   - [GTReplayerDisplayRequest.SetDispatchUID]
-//   - [GTReplayerDisplayRequest.StreamRef]
-//   - [GTReplayerDisplayRequest.SetStreamRef]
-//   - [GTReplayerDisplayRequest.Index]
-//   - [GTReplayerDisplayRequest.SetIndex]
 //   - [GTReplayerDisplayRequest.Filters]
 //   - [GTReplayerDisplayRequest.SetFilters]
+//   - [GTReplayerDisplayRequest.Index]
+//   - [GTReplayerDisplayRequest.SetIndex]
+//   - [GTReplayerDisplayRequest.StreamRef]
+//   - [GTReplayerDisplayRequest.SetStreamRef]
 type GTReplayerDisplayRequest struct {
 	GTReplayRequest
 }
@@ -69,27 +66,23 @@ var _ IGTReplayerDisplayRequest = GTReplayerDisplayRequest{}
 //
 // # Methods
 //
-//   - [IGTReplayerDisplayRequest.DispatchUID]
-//   - [IGTReplayerDisplayRequest.SetDispatchUID]
-//   - [IGTReplayerDisplayRequest.StreamRef]
-//   - [IGTReplayerDisplayRequest.SetStreamRef]
-//   - [IGTReplayerDisplayRequest.Index]
-//   - [IGTReplayerDisplayRequest.SetIndex]
 //   - [IGTReplayerDisplayRequest.Filters]
 //   - [IGTReplayerDisplayRequest.SetFilters]
+//   - [IGTReplayerDisplayRequest.Index]
+//   - [IGTReplayerDisplayRequest.SetIndex]
+//   - [IGTReplayerDisplayRequest.StreamRef]
+//   - [IGTReplayerDisplayRequest.SetStreamRef]
 type IGTReplayerDisplayRequest interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	StreamRef() uint64
-	SetStreamRef(value uint64)
+	Filters() int32
+	SetFilters(value int32)
 	Index() uint32
 	SetIndex(value uint32)
-	Filters() int
-	SetFilters(value int)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -123,19 +116,12 @@ func NewGTReplayerDisplayRequestWithCoder(coder objectivec.IObject) GTReplayerDi
 	return GTReplayerDisplayRequestFromID(rv)
 }
 
-func (g GTReplayerDisplayRequest) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
+func (g GTReplayerDisplayRequest) Filters() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("filters"))
 	return rv
 }
-func (g GTReplayerDisplayRequest) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTReplayerDisplayRequest) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTReplayerDisplayRequest) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
+func (g GTReplayerDisplayRequest) SetFilters(value int32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFilters:"), value)
 }
 func (g GTReplayerDisplayRequest) Index() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("index"))
@@ -144,10 +130,10 @@ func (g GTReplayerDisplayRequest) Index() uint32 {
 func (g GTReplayerDisplayRequest) SetIndex(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndex:"), value)
 }
-func (g GTReplayerDisplayRequest) Filters() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("filters"))
+func (g GTReplayerDisplayRequest) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv
 }
-func (g GTReplayerDisplayRequest) SetFilters(value int) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFilters:"), value)
+func (g GTReplayerDisplayRequest) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

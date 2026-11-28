@@ -45,12 +45,12 @@ func (sc SignpostRenderAccumulatedStateClass) Alloc() SignpostRenderAccumulatedS
 
 // # Methods
 //
-//   - [SignpostRenderAccumulatedState.InitWithFrameSeed]
+//   - [SignpostRenderAccumulatedState.ClientDrawableIntervals]
+//   - [SignpostRenderAccumulatedState.SetClientDrawableIntervals]
 //   - [SignpostRenderAccumulatedState.FrameSeed]
 //   - [SignpostRenderAccumulatedState.ImageQueueSampleEvents]
 //   - [SignpostRenderAccumulatedState.SetImageQueueSampleEvents]
-//   - [SignpostRenderAccumulatedState.ClientDrawableIntervals]
-//   - [SignpostRenderAccumulatedState.SetClientDrawableIntervals]
+//   - [SignpostRenderAccumulatedState.InitWithFrameSeed]
 type SignpostRenderAccumulatedState struct {
 	objectivec.Object
 }
@@ -67,23 +67,23 @@ var _ ISignpostRenderAccumulatedState = SignpostRenderAccumulatedState{}
 //
 // # Methods
 //
-//   - [ISignpostRenderAccumulatedState.InitWithFrameSeed]
+//   - [ISignpostRenderAccumulatedState.ClientDrawableIntervals]
+//   - [ISignpostRenderAccumulatedState.SetClientDrawableIntervals]
 //   - [ISignpostRenderAccumulatedState.FrameSeed]
 //   - [ISignpostRenderAccumulatedState.ImageQueueSampleEvents]
 //   - [ISignpostRenderAccumulatedState.SetImageQueueSampleEvents]
-//   - [ISignpostRenderAccumulatedState.ClientDrawableIntervals]
-//   - [ISignpostRenderAccumulatedState.SetClientDrawableIntervals]
+//   - [ISignpostRenderAccumulatedState.InitWithFrameSeed]
 type ISignpostRenderAccumulatedState interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithFrameSeed(seed uint32) SignpostRenderAccumulatedState
+	ClientDrawableIntervals() foundation.INSArray
+	SetClientDrawableIntervals(value foundation.INSArray)
 	FrameSeed() uint32
 	ImageQueueSampleEvents() foundation.INSArray
 	SetImageQueueSampleEvents(value foundation.INSArray)
-	ClientDrawableIntervals() foundation.INSArray
-	SetClientDrawableIntervals(value foundation.INSArray)
+	InitWithFrameSeed(seed uint32) SignpostRenderAccumulatedState
 }
 
 // Init initializes the instance.
@@ -116,6 +116,13 @@ func (s SignpostRenderAccumulatedState) InitWithFrameSeed(seed uint32) SignpostR
 	return rv
 }
 
+func (s SignpostRenderAccumulatedState) ClientDrawableIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientDrawableIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostRenderAccumulatedState) SetClientDrawableIntervals(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervals:"), value)
+}
 func (s SignpostRenderAccumulatedState) FrameSeed() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
 	return rv
@@ -126,11 +133,4 @@ func (s SignpostRenderAccumulatedState) ImageQueueSampleEvents() foundation.INSA
 }
 func (s SignpostRenderAccumulatedState) SetImageQueueSampleEvents(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEvents:"), value)
-}
-func (s SignpostRenderAccumulatedState) ClientDrawableIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientDrawableIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostRenderAccumulatedState) SetClientDrawableIntervals(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervals:"), value)
 }

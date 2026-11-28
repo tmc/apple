@@ -46,11 +46,11 @@ func (gc GTCaptureArchiveOverrideKeyClass) Alloc() GTCaptureArchiveOverrideKey {
 // # Methods
 //
 //   - [GTCaptureArchiveOverrideKey.EncodeWithCoder]
-//   - [GTCaptureArchiveOverrideKey.InitWithCoder]
 //   - [GTCaptureArchiveOverrideKey.Platform]
 //   - [GTCaptureArchiveOverrideKey.SetPlatform]
 //   - [GTCaptureArchiveOverrideKey.RiaGeneration]
 //   - [GTCaptureArchiveOverrideKey.SetRiaGeneration]
+//   - [GTCaptureArchiveOverrideKey.InitWithCoder]
 type GTCaptureArchiveOverrideKey struct {
 	objectivec.Object
 }
@@ -68,22 +68,22 @@ var _ IGTCaptureArchiveOverrideKey = GTCaptureArchiveOverrideKey{}
 // # Methods
 //
 //   - [IGTCaptureArchiveOverrideKey.EncodeWithCoder]
-//   - [IGTCaptureArchiveOverrideKey.InitWithCoder]
 //   - [IGTCaptureArchiveOverrideKey.Platform]
 //   - [IGTCaptureArchiveOverrideKey.SetPlatform]
 //   - [IGTCaptureArchiveOverrideKey.RiaGeneration]
 //   - [IGTCaptureArchiveOverrideKey.SetRiaGeneration]
+//   - [IGTCaptureArchiveOverrideKey.InitWithCoder]
 type IGTCaptureArchiveOverrideKey interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveOverrideKey
 	Platform() string
 	SetPlatform(value string)
 	RiaGeneration() foundation.NSNumber
 	SetRiaGeneration(value foundation.NSNumber)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveOverrideKey
 }
 
 // Init initializes the instance.

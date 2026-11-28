@@ -181,3 +181,28 @@ func TestLoadPlanRejectsUnknownComputeUnits(t *testing.T) {
 		t.Fatal("expected error for unknown compute units, got nil")
 	}
 }
+
+func TestPlanNilSafety(t *testing.T) {
+	var p *Plan
+	if p.Analyzable() {
+		t.Error("nil Plan.Analyzable() = true, want false")
+	}
+	if p.Unreadable() != "" {
+		t.Errorf("nil Plan.Unreadable() = %q, want empty", p.Unreadable())
+	}
+	if p.RequestedComputeUnits() != 0 {
+		t.Errorf("nil Plan.RequestedComputeUnits() = %v, want 0", p.RequestedComputeUnits())
+	}
+	if p.Operations() != nil {
+		t.Error("nil Plan.Operations() != nil")
+	}
+	if p.ANEOperations() != nil || p.GPUOperations() != nil || p.CPUOperations() != nil {
+		t.Error("nil Plan device operations != nil")
+	}
+	if p.ANEFraction() != 0 || p.GPUFraction() != 0 || p.CPUFraction() != 0 {
+		t.Error("nil Plan device fractions != 0")
+	}
+	if p.SupportsANE() {
+		t.Error("nil Plan.SupportsANE() = true, want false")
+	}
+}

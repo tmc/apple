@@ -4,7 +4,9 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
+	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,6 +47,12 @@ func (cc CaptureMTLCaptureManagerClass) Alloc() CaptureMTLCaptureManager {
 
 // # Methods
 //
+//   - [CaptureMTLCaptureManager.NotifyPostPresentHandoffSPI]
+//   - [CaptureMTLCaptureManager.NotifySubmissionForEyeSPIIosurfaceBoundsSubmitFlags]
+//   - [CaptureMTLCaptureManager.StartCaptureWithCommandQueue]
+//   - [CaptureMTLCaptureManager.StartCaptureWithDevice]
+//   - [CaptureMTLCaptureManager.StartCaptureWithScope]
+//   - [CaptureMTLCaptureManager.TraceStream]
 //   - [CaptureMTLCaptureManager.InitWithCaptureContextAndIsToolsManager]
 type CaptureMTLCaptureManager struct {
 	metal.MTLCaptureManager
@@ -62,13 +70,25 @@ var _ ICaptureMTLCaptureManager = CaptureMTLCaptureManager{}
 //
 // # Methods
 //
+//   - [ICaptureMTLCaptureManager.NotifyPostPresentHandoffSPI]
+//   - [ICaptureMTLCaptureManager.NotifySubmissionForEyeSPIIosurfaceBoundsSubmitFlags]
+//   - [ICaptureMTLCaptureManager.StartCaptureWithCommandQueue]
+//   - [ICaptureMTLCaptureManager.StartCaptureWithDevice]
+//   - [ICaptureMTLCaptureManager.StartCaptureWithScope]
+//   - [ICaptureMTLCaptureManager.TraceStream]
 //   - [ICaptureMTLCaptureManager.InitWithCaptureContextAndIsToolsManager]
 type ICaptureMTLCaptureManager interface {
 	metal.IMTLCaptureManager
 
 	// Topic: Methods
 
-	InitWithCaptureContextAndIsToolsManager(context *uintptr, manager bool) CaptureMTLCaptureManager
+	NotifyPostPresentHandoffSPI()
+	NotifySubmissionForEyeSPIIosurfaceBoundsSubmitFlags(spi uint64, iosurface iosurface.IOSurfaceRef, bounds *MTLVRTextureBounds, flags uint64)
+	StartCaptureWithCommandQueue(queue objectivec.IObject)
+	StartCaptureWithDevice(device objectivec.IObject)
+	StartCaptureWithScope(scope objectivec.IObject)
+	TraceStream() GTTraceStreamRef
+	InitWithCaptureContextAndIsToolsManager(context GTTraceContextRef, manager bool) CaptureMTLCaptureManager
 }
 
 // Init initializes the instance.
@@ -90,13 +110,28 @@ func NewCaptureMTLCaptureManager() CaptureMTLCaptureManager {
 	return rv
 }
 
-func NewCaptureMTLCaptureManagerWithCaptureContextAndIsToolsManager(context *uintptr, manager bool) CaptureMTLCaptureManager {
+func NewCaptureMTLCaptureManagerWithCaptureContextAndIsToolsManager(context GTTraceContextRef, manager bool) CaptureMTLCaptureManager {
 	instance := getCaptureMTLCaptureManagerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCaptureContext:andIsToolsManager:"), context, manager)
 	return CaptureMTLCaptureManagerFromID(rv)
 }
 
-func (c CaptureMTLCaptureManager) InitWithCaptureContextAndIsToolsManager(context *uintptr, manager bool) CaptureMTLCaptureManager {
+func (c CaptureMTLCaptureManager) NotifyPostPresentHandoffSPI() {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifyPostPresentHandoffSPI"))
+}
+func (c CaptureMTLCaptureManager) NotifySubmissionForEyeSPIIosurfaceBoundsSubmitFlags(spi uint64, iosurface iosurface.IOSurfaceRef, bounds *MTLVRTextureBounds, flags uint64) {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifySubmissionForEyeSPI:iosurface:bounds:submitFlags:"), spi, iosurface, unsafe.Pointer(bounds), flags)
+}
+func (c CaptureMTLCaptureManager) StartCaptureWithCommandQueue(queue objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithCommandQueue:"), queue)
+}
+func (c CaptureMTLCaptureManager) StartCaptureWithDevice(device objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithDevice:"), device)
+}
+func (c CaptureMTLCaptureManager) StartCaptureWithScope(scope objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithScope:"), scope)
+}
+func (c CaptureMTLCaptureManager) InitWithCaptureContextAndIsToolsManager(context GTTraceContextRef, manager bool) CaptureMTLCaptureManager {
 	rv := objc.SendIfResponds[CaptureMTLCaptureManager](c.ID, objc.Sel("initWithCaptureContext:andIsToolsManager:"), context, manager)
 	return rv
 }
@@ -104,4 +139,9 @@ func (c CaptureMTLCaptureManager) InitWithCaptureContextAndIsToolsManager(contex
 func (_CaptureMTLCaptureManagerClass CaptureMTLCaptureManagerClass) ToolsCaptureManager() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_CaptureMTLCaptureManagerClass.class), objc.Sel("toolsCaptureManager"))
 	return objectivec.Object{ID: rv}
+}
+
+func (c CaptureMTLCaptureManager) TraceStream() GTTraceStreamRef {
+	rv := objc.SendIfResponds[GTTraceStreamRef](c.ID, objc.Sel("traceStream"))
+	return GTTraceStreamRef(rv)
 }

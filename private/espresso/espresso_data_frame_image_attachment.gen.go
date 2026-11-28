@@ -7,7 +7,6 @@ import (
 
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoDataFrameImageAttachment] class.
@@ -72,7 +71,7 @@ type IEspressoDataFrameImageAttachment interface {
 
 	// Topic: Methods
 
-	CopyAsImageGrayscaleOrBGRA() appleneuralengine.VImageBuffer
+	CopyAsImageGrayscaleOrBGRA() VImageBuffer
 	NChannels() int32
 	SetNChannels(value int32)
 }
@@ -96,12 +95,12 @@ func NewEspressoDataFrameImageAttachment() EspressoDataFrameImageAttachment {
 	return rv
 }
 
-func (e EspressoDataFrameImageAttachment) CopyAsImageGrayscaleOrBGRA() appleneuralengine.VImageBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.VImageBuffer](e.ID, objc.Sel("copyAsImageGrayscaleOrBGRA"))
-	return appleneuralengine.VImageBuffer(rv)
+func (e EspressoDataFrameImageAttachment) CopyAsImageGrayscaleOrBGRA() VImageBuffer {
+	rv := objc.SendIfResponds[VImageBuffer](e.ID, objc.Sel("copyAsImageGrayscaleOrBGRA"))
+	return VImageBuffer(rv)
 }
 
-func (_EspressoDataFrameImageAttachmentClass EspressoDataFrameImageAttachmentClass) CreateCVPixelBufferFromvImageWithPixelFormat(image appleneuralengine.VImageBuffer, format uint32) corevideo.CVImageBufferRef {
+func (_EspressoDataFrameImageAttachmentClass EspressoDataFrameImageAttachmentClass) CreateCVPixelBufferFromvImageWithPixelFormat(image VImageBuffer, format uint32) corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](objc.ID(_EspressoDataFrameImageAttachmentClass.class), objc.Sel("createCVPixelBufferFromvImage:withPixelFormat:"), image, format)
 	return corevideo.CVImageBufferRef(rv)
 }

@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -50,25 +50,25 @@ func (vc VMUDuplicatesAnalyzerClass) Alloc() VMUDuplicatesAnalyzer {
 //   - [VMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderFieldBlock]
 //   - [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderBlock]
 //   - [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock]
-//   - [VMUDuplicatesAnalyzer.SummaryWithGraphBlock]
-//   - [VMUDuplicatesAnalyzer.InvertCallTrees]
-//   - [VMUDuplicatesAnalyzer.SetInvertCallTrees]
-//   - [VMUDuplicatesAnalyzer.ShowRawClassNames]
-//   - [VMUDuplicatesAnalyzer.SetShowRawClassNames]
-//   - [VMUDuplicatesAnalyzer.StringsOnly]
-//   - [VMUDuplicatesAnalyzer.SetStringsOnly]
-//   - [VMUDuplicatesAnalyzer.MinimumLabelCount]
-//   - [VMUDuplicatesAnalyzer.SetMinimumLabelCount]
-//   - [VMUDuplicatesAnalyzer.ShowStacks]
-//   - [VMUDuplicatesAnalyzer.SetShowStacks]
 //   - [VMUDuplicatesAnalyzer.FullStacks]
 //   - [VMUDuplicatesAnalyzer.SetFullStacks]
-//   - [VMUDuplicatesAnalyzer.ShowCallTrees]
-//   - [VMUDuplicatesAnalyzer.SetShowCallTrees]
-//   - [VMUDuplicatesAnalyzer.Quiet]
-//   - [VMUDuplicatesAnalyzer.SetQuiet]
+//   - [VMUDuplicatesAnalyzer.InvertCallTrees]
+//   - [VMUDuplicatesAnalyzer.SetInvertCallTrees]
+//   - [VMUDuplicatesAnalyzer.MinimumLabelCount]
+//   - [VMUDuplicatesAnalyzer.SetMinimumLabelCount]
 //   - [VMUDuplicatesAnalyzer.ObjectContentLevel]
 //   - [VMUDuplicatesAnalyzer.SetObjectContentLevel]
+//   - [VMUDuplicatesAnalyzer.Quiet]
+//   - [VMUDuplicatesAnalyzer.SetQuiet]
+//   - [VMUDuplicatesAnalyzer.ShowCallTrees]
+//   - [VMUDuplicatesAnalyzer.SetShowCallTrees]
+//   - [VMUDuplicatesAnalyzer.ShowRawClassNames]
+//   - [VMUDuplicatesAnalyzer.SetShowRawClassNames]
+//   - [VMUDuplicatesAnalyzer.ShowStacks]
+//   - [VMUDuplicatesAnalyzer.SetShowStacks]
+//   - [VMUDuplicatesAnalyzer.StringsOnly]
+//   - [VMUDuplicatesAnalyzer.SetStringsOnly]
+//   - [VMUDuplicatesAnalyzer.SummaryWithGraphBlock]
 type VMUDuplicatesAnalyzer struct {
 	VMUAnalyzerBase
 }
@@ -90,54 +90,54 @@ var _ IVMUDuplicatesAnalyzer = VMUDuplicatesAnalyzer{}
 //   - [IVMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderFieldBlock]
 //   - [IVMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderBlock]
 //   - [IVMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock]
-//   - [IVMUDuplicatesAnalyzer.SummaryWithGraphBlock]
-//   - [IVMUDuplicatesAnalyzer.InvertCallTrees]
-//   - [IVMUDuplicatesAnalyzer.SetInvertCallTrees]
-//   - [IVMUDuplicatesAnalyzer.ShowRawClassNames]
-//   - [IVMUDuplicatesAnalyzer.SetShowRawClassNames]
-//   - [IVMUDuplicatesAnalyzer.StringsOnly]
-//   - [IVMUDuplicatesAnalyzer.SetStringsOnly]
-//   - [IVMUDuplicatesAnalyzer.MinimumLabelCount]
-//   - [IVMUDuplicatesAnalyzer.SetMinimumLabelCount]
-//   - [IVMUDuplicatesAnalyzer.ShowStacks]
-//   - [IVMUDuplicatesAnalyzer.SetShowStacks]
 //   - [IVMUDuplicatesAnalyzer.FullStacks]
 //   - [IVMUDuplicatesAnalyzer.SetFullStacks]
-//   - [IVMUDuplicatesAnalyzer.ShowCallTrees]
-//   - [IVMUDuplicatesAnalyzer.SetShowCallTrees]
-//   - [IVMUDuplicatesAnalyzer.Quiet]
-//   - [IVMUDuplicatesAnalyzer.SetQuiet]
+//   - [IVMUDuplicatesAnalyzer.InvertCallTrees]
+//   - [IVMUDuplicatesAnalyzer.SetInvertCallTrees]
+//   - [IVMUDuplicatesAnalyzer.MinimumLabelCount]
+//   - [IVMUDuplicatesAnalyzer.SetMinimumLabelCount]
 //   - [IVMUDuplicatesAnalyzer.ObjectContentLevel]
 //   - [IVMUDuplicatesAnalyzer.SetObjectContentLevel]
+//   - [IVMUDuplicatesAnalyzer.Quiet]
+//   - [IVMUDuplicatesAnalyzer.SetQuiet]
+//   - [IVMUDuplicatesAnalyzer.ShowCallTrees]
+//   - [IVMUDuplicatesAnalyzer.SetShowCallTrees]
+//   - [IVMUDuplicatesAnalyzer.ShowRawClassNames]
+//   - [IVMUDuplicatesAnalyzer.SetShowRawClassNames]
+//   - [IVMUDuplicatesAnalyzer.ShowStacks]
+//   - [IVMUDuplicatesAnalyzer.SetShowStacks]
+//   - [IVMUDuplicatesAnalyzer.StringsOnly]
+//   - [IVMUDuplicatesAnalyzer.SetStringsOnly]
+//   - [IVMUDuplicatesAnalyzer.SummaryWithGraphBlock]
 type IVMUDuplicatesAnalyzer interface {
 	IVMUAnalyzerBase
 
 	// Topic: Methods
 
 	_analysisSummaryWithGraphOrScanner(scanner objectivec.IObject) objectivec.IObject
-	FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block unsafe.Pointer) bool
-	FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block unsafe.Pointer) bool
-	FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator unsafe.Pointer, reader objectivec.IObject, block unsafe.Pointer) bool
-	FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator unsafe.Pointer, reader objectivec.IObject, block unsafe.Pointer) bool
-	SummaryWithGraphBlock(graph objectivec.IObject, block unsafe.Pointer)
-	InvertCallTrees() bool
-	SetInvertCallTrees(value bool)
-	ShowRawClassNames() bool
-	SetShowRawClassNames(value bool)
-	StringsOnly() bool
-	SetStringsOnly(value bool)
-	MinimumLabelCount() uint64
-	SetMinimumLabelCount(value uint64)
-	ShowStacks() bool
-	SetShowStacks(value bool)
+	FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool
+	FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool
+	FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool
+	FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool
 	FullStacks() bool
 	SetFullStacks(value bool)
-	ShowCallTrees() bool
-	SetShowCallTrees(value bool)
-	Quiet() bool
-	SetQuiet(value bool)
+	InvertCallTrees() bool
+	SetInvertCallTrees(value bool)
+	MinimumLabelCount() uint64
+	SetMinimumLabelCount(value uint64)
 	ObjectContentLevel() uint32
 	SetObjectContentLevel(value uint32)
+	Quiet() bool
+	SetQuiet(value bool)
+	ShowCallTrees() bool
+	SetShowCallTrees(value bool)
+	ShowRawClassNames() bool
+	SetShowRawClassNames(value bool)
+	ShowStacks() bool
+	SetShowStacks(value bool)
+	StringsOnly() bool
+	SetStringsOnly(value bool)
+	SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler)
 }
 
 // Init initializes the instance.
@@ -183,46 +183,44 @@ func (v VMUDuplicatesAnalyzer) AnalysisSummaryWithGraphOrScanner(scanner objecti
 func (v VMUDuplicatesAnalyzer) CanAnalysisSummaryWithGraphOrScanner() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_analysisSummaryWithGraphOrScanner:"))
 }
-func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:block:"), stack, reader, block)
+func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:block:"), stack, reader, _block2)
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:fieldBlock:"), stack, reader, block)
+func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:fieldBlock:"), stack, reader, _block2)
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator unsafe.Pointer, reader objectivec.IObject, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:block:"), graph, symbolicator, reader, block)
+func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
+	_block3, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:block:"), graph, symbolicator, reader, _block3)
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator unsafe.Pointer, reader objectivec.IObject, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:fieldBlock:"), graph, symbolicator, reader, block)
+func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
+	_block3, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:fieldBlock:"), graph, symbolicator, reader, _block3)
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("summaryWithGraph:block:"), graph, block)
+func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
 }
 
+func (v VMUDuplicatesAnalyzer) FullStacks() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("fullStacks"))
+	return rv
+}
+func (v VMUDuplicatesAnalyzer) SetFullStacks(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFullStacks:"), value)
+}
 func (v VMUDuplicatesAnalyzer) InvertCallTrees() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("invertCallTrees"))
 	return rv
 }
 func (v VMUDuplicatesAnalyzer) SetInvertCallTrees(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setInvertCallTrees:"), value)
-}
-func (v VMUDuplicatesAnalyzer) ShowRawClassNames() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
-	return rv
-}
-func (v VMUDuplicatesAnalyzer) SetShowRawClassNames(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
-}
-func (v VMUDuplicatesAnalyzer) StringsOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("stringsOnly"))
-	return rv
-}
-func (v VMUDuplicatesAnalyzer) SetStringsOnly(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setStringsOnly:"), value)
 }
 func (v VMUDuplicatesAnalyzer) MinimumLabelCount() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("minimumLabelCount"))
@@ -231,26 +229,12 @@ func (v VMUDuplicatesAnalyzer) MinimumLabelCount() uint64 {
 func (v VMUDuplicatesAnalyzer) SetMinimumLabelCount(value uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setMinimumLabelCount:"), value)
 }
-func (v VMUDuplicatesAnalyzer) ShowStacks() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showStacks"))
+func (v VMUDuplicatesAnalyzer) ObjectContentLevel() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("objectContentLevel"))
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) SetShowStacks(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowStacks:"), value)
-}
-func (v VMUDuplicatesAnalyzer) FullStacks() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("fullStacks"))
-	return rv
-}
-func (v VMUDuplicatesAnalyzer) SetFullStacks(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFullStacks:"), value)
-}
-func (v VMUDuplicatesAnalyzer) ShowCallTrees() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showCallTrees"))
-	return rv
-}
-func (v VMUDuplicatesAnalyzer) SetShowCallTrees(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowCallTrees:"), value)
+func (v VMUDuplicatesAnalyzer) SetObjectContentLevel(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setObjectContentLevel:"), value)
 }
 func (v VMUDuplicatesAnalyzer) Quiet() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("quiet"))
@@ -259,10 +243,106 @@ func (v VMUDuplicatesAnalyzer) Quiet() bool {
 func (v VMUDuplicatesAnalyzer) SetQuiet(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setQuiet:"), value)
 }
-func (v VMUDuplicatesAnalyzer) ObjectContentLevel() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("objectContentLevel"))
+func (v VMUDuplicatesAnalyzer) ShowCallTrees() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showCallTrees"))
 	return rv
 }
-func (v VMUDuplicatesAnalyzer) SetObjectContentLevel(value uint32) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setObjectContentLevel:"), value)
+func (v VMUDuplicatesAnalyzer) SetShowCallTrees(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowCallTrees:"), value)
+}
+func (v VMUDuplicatesAnalyzer) ShowRawClassNames() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
+	return rv
+}
+func (v VMUDuplicatesAnalyzer) SetShowRawClassNames(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
+}
+func (v VMUDuplicatesAnalyzer) ShowStacks() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showStacks"))
+	return rv
+}
+func (v VMUDuplicatesAnalyzer) SetShowStacks(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowStacks:"), value)
+}
+func (v VMUDuplicatesAnalyzer) StringsOnly() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("stringsOnly"))
+	return rv
+}
+func (v VMUDuplicatesAnalyzer) SetStringsOnly(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setStringsOnly:"), value)
+}
+
+// FindStringDupsByStackStackLogReaderBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.FindStringDupsByStackStackLogReaderBlock(stack, reader, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// FindStringDupsByStackStackLogReaderFieldBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderFieldBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.FindStringDupsByStackStackLogReaderFieldBlock(stack, reader, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph, symbolicator, reader, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph, symbolicator, reader, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SummaryWithGraphBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.SummaryWithGraphBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlockSync(ctx context.Context, graph objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.SummaryWithGraphBlock(graph, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

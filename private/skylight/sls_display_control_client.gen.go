@@ -187,10 +187,10 @@ func (s SLSDisplayControlClient) CreateNSErrorWithCGError(nSError []objectivec.I
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createNSError:withCGError:"), objectivec.IObjectSliceToNSArray(nSError), cGError)
 }
 func (s SLSDisplayControlClient) DecodeNotificationNotifyTypeUuidPayloadTypePayload(notification objectivec.IObject, type_ *uint64, uuid *uint64, type_2 *uint64, payload []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("decodeNotification:notifyType:uuid:payloadType:payload:"), notification, unsafe.Pointer(type_), unsafe.Pointer(uuid), unsafe.Pointer(type_2), objectivec.IObjectSliceToNSArray(payload))
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("decodeNotification:notifyType:uuid:payloadType:payload:"), notification, type_, uuid, type_2, objectivec.IObjectSliceToNSArray(payload))
 }
 func (s SLSDisplayControlClient) EncodeCommandWithUUIDPayloadTypePayload(command uint64, uuid *uint64, type_ uint64, payload objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeCommand:withUUID:payloadType:payload:"), command, unsafe.Pointer(uuid), type_, payload)
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeCommand:withUUID:payloadType:payload:"), command, uuid, type_, payload)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayControlClient) IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool) {

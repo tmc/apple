@@ -45,8 +45,6 @@ func (gc GTReplayFetchIntoClass) Alloc() GTReplayFetchInto {
 
 // # Methods
 //
-//   - [GTReplayFetchInto.DispatchUID]
-//   - [GTReplayFetchInto.SetDispatchUID]
 //   - [GTReplayFetchInto.Dest]
 //   - [GTReplayFetchInto.SetDest]
 //   - [GTReplayFetchInto.Event]
@@ -67,8 +65,6 @@ var _ IGTReplayFetchInto = GTReplayFetchInto{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchInto.DispatchUID]
-//   - [IGTReplayFetchInto.SetDispatchUID]
 //   - [IGTReplayFetchInto.Dest]
 //   - [IGTReplayFetchInto.SetDest]
 //   - [IGTReplayFetchInto.Event]
@@ -78,8 +74,6 @@ type IGTReplayFetchInto interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	Dest() unsafe.Pointer
 	SetDest(value unsafe.Pointer)
 	Event() unsafe.Pointer
@@ -117,13 +111,6 @@ func NewGTReplayFetchIntoWithCoder(coder objectivec.IObject) GTReplayFetchInto {
 	return GTReplayFetchIntoFromID(rv)
 }
 
-func (g GTReplayFetchInto) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchInto) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchInto) Dest() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dest"))
 	return rv

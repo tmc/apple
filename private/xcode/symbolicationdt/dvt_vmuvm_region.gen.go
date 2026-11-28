@@ -46,53 +46,54 @@ func (dc DvtVMUVMRegionClass) Alloc() DvtVMUVMRegion {
 
 // # Methods
 //
-//   - [DvtVMUVMRegion.SetVMRegionDataExtra]
-//   - [DvtVMUVMRegion.SetVMRegionExclaveFlagsData]
-//   - [DvtVMUVMRegion.SetVMRegionAttributeStatusData]
+//   - [DvtVMUVMRegion.AddInfoFromRegion]
+//   - [DvtVMUVMRegion.Address]
+//   - [DvtVMUVMRegion.BreakAtLength]
+//   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
+//   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
+//   - [DvtVMUVMRegion.DirtyLength]
+//   - [DvtVMUVMRegion.FixNonEmptyMallocRegionType]
+//   - [DvtVMUVMRegion.GetVMRegionAttributeStatusData]
 //   - [DvtVMUVMRegion.GetVMRegionDataWithSimpleSerializer]
 //   - [DvtVMUVMRegion.GetVMRegionDataExtra]
 //   - [DvtVMUVMRegion.GetVMRegionExclaveFlagsData]
-//   - [DvtVMUVMRegion.GetVMRegionAttributeStatusData]
-//   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
-//   - [DvtVMUVMRegion.IsMappedFile]
-//   - [DvtVMUVMRegion.IsDyldPrivateMemory]
-//   - [DvtVMUVMRegion.IsIOSurface]
-//   - [DvtVMUVMRegion.IsOwnedUnmappedMemory]
-//   - [DvtVMUVMRegion.IsKernelPageTableMemory]
-//   - [DvtVMUVMRegion.IsSanitizer]
-//   - [DvtVMUVMRegion.IsUnsharedPmap]
-//   - [DvtVMUVMRegion.IsAnalysisToolRegion]
-//   - [DvtVMUVMRegion.IsMallocHeapRelated]
-//   - [DvtVMUVMRegion.SetAsMallocRegion]
+//   - [DvtVMUVMRegion.HasSameInfoAsRegion]
 //   - [DvtVMUVMRegion.IgnoreRegionDuringScanning]
-//   - [DvtVMUVMRegion.WillNotHoldPointers]
 //   - [DvtVMUVMRegion.IsActivityTracing]
+//   - [DvtVMUVMRegion.IsAnalysisToolRegion]
+//   - [DvtVMUVMRegion.IsDyldPrivateMemory]
+//   - [DvtVMUVMRegion.IsExtraBits]
 //   - [DvtVMUVMRegion.IsFoundation]
+//   - [DvtVMUVMRegion.IsIOSurface]
+//   - [DvtVMUVMRegion.IsJIT]
 //   - [DvtVMUVMRegion.IsJavascriptJitExecutableAllocator]
-//   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
-//   - [DvtVMUVMRegion.Range]
-//   - [DvtVMUVMRegion.Address]
+//   - [DvtVMUVMRegion.IsKernelPageTableMemory]
+//   - [DvtVMUVMRegion.IsMallocHeapRelated]
+//   - [DvtVMUVMRegion.IsMappedFile]
+//   - [DvtVMUVMRegion.IsNullRegion]
+//   - [DvtVMUVMRegion.IsOwnedUnmappedMemory]
+//   - [DvtVMUVMRegion.IsReadonlyAndClean]
+//   - [DvtVMUVMRegion.IsRootRegion]
+//   - [DvtVMUVMRegion.IsSanitizer]
+//   - [DvtVMUVMRegion.IsSpecialPhysFootprintRegion]
+//   - [DvtVMUVMRegion.IsStack]
+//   - [DvtVMUVMRegion.IsSubmap]
+//   - [DvtVMUVMRegion.IsTPRO]
+//   - [DvtVMUVMRegion.IsUnsharedPmap]
+//   - [DvtVMUVMRegion.IsUntaggedRegion]
+//   - [DvtVMUVMRegion.IsWired]
 //   - [DvtVMUVMRegion.Length]
-//   - [DvtVMUVMRegion.Type]
+//   - [DvtVMUVMRegion.MaxProtection]
 //   - [DvtVMUVMRegion.Path]
 //   - [DvtVMUVMRegion.Protection]
-//   - [DvtVMUVMRegion.MaxProtection]
-//   - [DvtVMUVMRegion.IsReadonlyAndClean]
-//   - [DvtVMUVMRegion.IsSubmap]
-//   - [DvtVMUVMRegion.IsWired]
-//   - [DvtVMUVMRegion.IsTPRO]
-//   - [DvtVMUVMRegion.IsJIT]
-//   - [DvtVMUVMRegion.DirtyLength]
-//   - [DvtVMUVMRegion.IsUntaggedRegion]
-//   - [DvtVMUVMRegion.IsStack]
-//   - [DvtVMUVMRegion.IsRootRegion]
-//   - [DvtVMUVMRegion.IsSpecialPhysFootprintRegion]
-//   - [DvtVMUVMRegion.IsNullRegion]
-//   - [DvtVMUVMRegion.HasSameInfoAsRegion]
-//   - [DvtVMUVMRegion.AddInfoFromRegion]
-//   - [DvtVMUVMRegion.BreakAtLength]
+//   - [DvtVMUVMRegion.Range]
+//   - [DvtVMUVMRegion.SetAsMallocRegion]
+//   - [DvtVMUVMRegion.SetVMRegionAttributeStatusData]
+//   - [DvtVMUVMRegion.SetVMRegionDataExtra]
+//   - [DvtVMUVMRegion.SetVMRegionExclaveFlagsData]
 //   - [DvtVMUVMRegion.SplitOutRangeFromRegionIndexRegionsNewZoneNameReason]
-//   - [DvtVMUVMRegion.FixNonEmptyMallocRegionType]
+//   - [DvtVMUVMRegion.Type]
+//   - [DvtVMUVMRegion.WillNotHoldPointers]
 //   - [DvtVMUVMRegion.InitWithVMRegionDataEncodedVersionSimpleSerializerError]
 type DvtVMUVMRegion struct {
 	objectivec.Object
@@ -113,107 +114,109 @@ var _ IDvtVMUVMRegion = DvtVMUVMRegion{}
 //
 // # Methods
 //
-//   - [IDvtVMUVMRegion.SetVMRegionDataExtra]
-//   - [IDvtVMUVMRegion.SetVMRegionExclaveFlagsData]
-//   - [IDvtVMUVMRegion.SetVMRegionAttributeStatusData]
+//   - [IDvtVMUVMRegion.AddInfoFromRegion]
+//   - [IDvtVMUVMRegion.Address]
+//   - [IDvtVMUVMRegion.BreakAtLength]
+//   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
+//   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
+//   - [IDvtVMUVMRegion.DirtyLength]
+//   - [IDvtVMUVMRegion.FixNonEmptyMallocRegionType]
+//   - [IDvtVMUVMRegion.GetVMRegionAttributeStatusData]
 //   - [IDvtVMUVMRegion.GetVMRegionDataWithSimpleSerializer]
 //   - [IDvtVMUVMRegion.GetVMRegionDataExtra]
 //   - [IDvtVMUVMRegion.GetVMRegionExclaveFlagsData]
-//   - [IDvtVMUVMRegion.GetVMRegionAttributeStatusData]
-//   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
-//   - [IDvtVMUVMRegion.IsMappedFile]
-//   - [IDvtVMUVMRegion.IsDyldPrivateMemory]
-//   - [IDvtVMUVMRegion.IsIOSurface]
-//   - [IDvtVMUVMRegion.IsOwnedUnmappedMemory]
-//   - [IDvtVMUVMRegion.IsKernelPageTableMemory]
-//   - [IDvtVMUVMRegion.IsSanitizer]
-//   - [IDvtVMUVMRegion.IsUnsharedPmap]
-//   - [IDvtVMUVMRegion.IsAnalysisToolRegion]
-//   - [IDvtVMUVMRegion.IsMallocHeapRelated]
-//   - [IDvtVMUVMRegion.SetAsMallocRegion]
+//   - [IDvtVMUVMRegion.HasSameInfoAsRegion]
 //   - [IDvtVMUVMRegion.IgnoreRegionDuringScanning]
-//   - [IDvtVMUVMRegion.WillNotHoldPointers]
 //   - [IDvtVMUVMRegion.IsActivityTracing]
+//   - [IDvtVMUVMRegion.IsAnalysisToolRegion]
+//   - [IDvtVMUVMRegion.IsDyldPrivateMemory]
+//   - [IDvtVMUVMRegion.IsExtraBits]
 //   - [IDvtVMUVMRegion.IsFoundation]
+//   - [IDvtVMUVMRegion.IsIOSurface]
+//   - [IDvtVMUVMRegion.IsJIT]
 //   - [IDvtVMUVMRegion.IsJavascriptJitExecutableAllocator]
-//   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
-//   - [IDvtVMUVMRegion.Range]
-//   - [IDvtVMUVMRegion.Address]
+//   - [IDvtVMUVMRegion.IsKernelPageTableMemory]
+//   - [IDvtVMUVMRegion.IsMallocHeapRelated]
+//   - [IDvtVMUVMRegion.IsMappedFile]
+//   - [IDvtVMUVMRegion.IsNullRegion]
+//   - [IDvtVMUVMRegion.IsOwnedUnmappedMemory]
+//   - [IDvtVMUVMRegion.IsReadonlyAndClean]
+//   - [IDvtVMUVMRegion.IsRootRegion]
+//   - [IDvtVMUVMRegion.IsSanitizer]
+//   - [IDvtVMUVMRegion.IsSpecialPhysFootprintRegion]
+//   - [IDvtVMUVMRegion.IsStack]
+//   - [IDvtVMUVMRegion.IsSubmap]
+//   - [IDvtVMUVMRegion.IsTPRO]
+//   - [IDvtVMUVMRegion.IsUnsharedPmap]
+//   - [IDvtVMUVMRegion.IsUntaggedRegion]
+//   - [IDvtVMUVMRegion.IsWired]
 //   - [IDvtVMUVMRegion.Length]
-//   - [IDvtVMUVMRegion.Type]
+//   - [IDvtVMUVMRegion.MaxProtection]
 //   - [IDvtVMUVMRegion.Path]
 //   - [IDvtVMUVMRegion.Protection]
-//   - [IDvtVMUVMRegion.MaxProtection]
-//   - [IDvtVMUVMRegion.IsReadonlyAndClean]
-//   - [IDvtVMUVMRegion.IsSubmap]
-//   - [IDvtVMUVMRegion.IsWired]
-//   - [IDvtVMUVMRegion.IsTPRO]
-//   - [IDvtVMUVMRegion.IsJIT]
-//   - [IDvtVMUVMRegion.DirtyLength]
-//   - [IDvtVMUVMRegion.IsUntaggedRegion]
-//   - [IDvtVMUVMRegion.IsStack]
-//   - [IDvtVMUVMRegion.IsRootRegion]
-//   - [IDvtVMUVMRegion.IsSpecialPhysFootprintRegion]
-//   - [IDvtVMUVMRegion.IsNullRegion]
-//   - [IDvtVMUVMRegion.HasSameInfoAsRegion]
-//   - [IDvtVMUVMRegion.AddInfoFromRegion]
-//   - [IDvtVMUVMRegion.BreakAtLength]
+//   - [IDvtVMUVMRegion.Range]
+//   - [IDvtVMUVMRegion.SetAsMallocRegion]
+//   - [IDvtVMUVMRegion.SetVMRegionAttributeStatusData]
+//   - [IDvtVMUVMRegion.SetVMRegionDataExtra]
+//   - [IDvtVMUVMRegion.SetVMRegionExclaveFlagsData]
 //   - [IDvtVMUVMRegion.SplitOutRangeFromRegionIndexRegionsNewZoneNameReason]
-//   - [IDvtVMUVMRegion.FixNonEmptyMallocRegionType]
+//   - [IDvtVMUVMRegion.Type]
+//   - [IDvtVMUVMRegion.WillNotHoldPointers]
 //   - [IDvtVMUVMRegion.InitWithVMRegionDataEncodedVersionSimpleSerializerError]
 type IDvtVMUVMRegion interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetVMRegionDataExtra(extra *uintptr)
-	SetVMRegionExclaveFlagsData(data *uintptr)
-	SetVMRegionAttributeStatusData(data *uintptr)
-	GetVMRegionDataWithSimpleSerializer(data *uintptr, serializer objectivec.IObject)
-	GetVMRegionDataExtra(extra *uintptr)
-	GetVMRegionExclaveFlagsData(data *uintptr)
-	GetVMRegionAttributeStatusData(data *uintptr)
-	DescriptionWithOptionsMaximumLength(options uint64, length uint64) objectivec.IObject
-	IsMappedFile() bool
-	IsDyldPrivateMemory() bool
-	IsIOSurface() bool
-	IsOwnedUnmappedMemory() bool
-	IsKernelPageTableMemory() bool
-	IsSanitizer() bool
-	IsUnsharedPmap() bool
-	IsAnalysisToolRegion() bool
-	IsMallocHeapRelated() bool
-	SetAsMallocRegion()
-	IgnoreRegionDuringScanning() bool
-	WillNotHoldPointers() bool
-	IsActivityTracing() bool
-	IsFoundation() bool
-	IsJavascriptJitExecutableAllocator() bool
-	DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes(options uint64, length uint64, divisor uint32, sizes bool) objectivec.IObject
-	Range() unsafe.Pointer
+	AddInfoFromRegion(region objectivec.IObject)
 	Address() uint64
+	BreakAtLength(length uint64) objectivec.IObject
+	DescriptionWithOptionsMaximumLength(options uint64, length uint64) objectivec.IObject
+	DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes(options uint64, length uint64, divisor uint32, sizes bool) objectivec.IObject
+	DirtyLength() uint64
+	FixNonEmptyMallocRegionType()
+	GetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData)
+	GetVMRegionDataWithSimpleSerializer(data *VMUVMRegionData, serializer objectivec.IObject)
+	GetVMRegionDataExtra(extra *VMUVMRegionDataExtra)
+	GetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData)
+	HasSameInfoAsRegion(region objectivec.IObject) bool
+	IgnoreRegionDuringScanning() bool
+	IsActivityTracing() bool
+	IsAnalysisToolRegion() bool
+	IsDyldPrivateMemory() bool
+	IsExtraBits() bool
+	IsFoundation() bool
+	IsIOSurface() bool
+	IsJIT() bool
+	IsJavascriptJitExecutableAllocator() bool
+	IsKernelPageTableMemory() bool
+	IsMallocHeapRelated() bool
+	IsMappedFile() bool
+	IsNullRegion() bool
+	IsOwnedUnmappedMemory() bool
+	IsReadonlyAndClean() bool
+	IsRootRegion() bool
+	IsSanitizer() bool
+	IsSpecialPhysFootprintRegion() bool
+	IsStack() bool
+	IsSubmap() bool
+	IsTPRO() bool
+	IsUnsharedPmap() bool
+	IsUntaggedRegion() bool
+	IsWired() bool
 	Length() uint64
-	Type() objectivec.IObject
+	MaxProtection() uint32
 	Path() objectivec.IObject
 	Protection() uint32
-	MaxProtection() uint32
-	IsReadonlyAndClean() bool
-	IsSubmap() bool
-	IsWired() bool
-	IsTPRO() bool
-	IsJIT() bool
-	DirtyLength() uint64
-	IsUntaggedRegion() bool
-	IsStack() bool
-	IsRootRegion() bool
-	IsSpecialPhysFootprintRegion() bool
-	IsNullRegion() bool
-	HasSameInfoAsRegion(region objectivec.IObject) bool
-	AddInfoFromRegion(region objectivec.IObject)
-	BreakAtLength(length uint64) objectivec.IObject
-	SplitOutRangeFromRegionIndexRegionsNewZoneNameReason(range_ unsafe.Pointer, index uint64, regions objectivec.IObject, name objectivec.IObject, reason objectivec.IObject) objectivec.IObject
-	FixNonEmptyMallocRegionType()
-	InitWithVMRegionDataEncodedVersionSimpleSerializerError(data *uintptr, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error)
+	Range() VMURange
+	SetAsMallocRegion()
+	SetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData)
+	SetVMRegionDataExtra(extra *VMUVMRegionDataExtra)
+	SetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData)
+	SplitOutRangeFromRegionIndexRegionsNewZoneNameReason(range_ VMURange, index uint64, regions objectivec.IObject, name objectivec.IObject, reason objectivec.IObject) objectivec.IObject
+	Type() objectivec.IObject
+	WillNotHoldPointers() bool
+	InitWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMUVMRegionData, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error)
 }
 
 // Init initializes the instance.
@@ -235,10 +238,10 @@ func NewDvtVMUVMRegion() DvtVMUVMRegion {
 	return rv
 }
 
-func NewDVT_VMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data *uintptr, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error) {
+func NewDvtVMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMUVMRegionData, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUVMRegionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), data, version, serializer, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), unsafe.Pointer(data), version, serializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUVMRegion{}, foundation.NSErrorFrom(errorPtr)
@@ -249,109 +252,151 @@ func NewDVT_VMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data 
 	return DvtVMUVMRegionFromID(rv), nil
 }
 
-func (d DvtVMUVMRegion) SetVMRegionDataExtra(extra *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionDataExtra:"), extra)
+func (d DvtVMUVMRegion) AddInfoFromRegion(region objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addInfoFromRegion:"), region)
 }
-func (d DvtVMUVMRegion) SetVMRegionExclaveFlagsData(data *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionExclaveFlagsData:"), data)
+func (d DvtVMUVMRegion) Address() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("address"))
+	return rv
 }
-func (d DvtVMUVMRegion) SetVMRegionAttributeStatusData(data *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionAttributeStatusData:"), data)
-}
-func (d DvtVMUVMRegion) GetVMRegionDataWithSimpleSerializer(data *uintptr, serializer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionData:withSimpleSerializer:"), data, serializer)
-}
-func (d DvtVMUVMRegion) GetVMRegionDataExtra(extra *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionDataExtra:"), extra)
-}
-func (d DvtVMUVMRegion) GetVMRegionExclaveFlagsData(data *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionExclaveFlagsData:"), data)
-}
-func (d DvtVMUVMRegion) GetVMRegionAttributeStatusData(data *uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionAttributeStatusData:"), data)
+func (d DvtVMUVMRegion) BreakAtLength(length uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("breakAtLength:"), length)
+	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUVMRegion) DescriptionWithOptionsMaximumLength(options uint64, length uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("descriptionWithOptions:maximumLength:"), options, length)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUVMRegion) IsMappedFile() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMappedFile"))
+func (d DvtVMUVMRegion) DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes(options uint64, length uint64, divisor uint32, sizes bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("descriptionWithOptions:maximumLength:memorySizeDivisor:hasFractionalPageSizes:"), options, length, divisor, sizes)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUVMRegion) DirtyLength() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dirtyLength"))
 	return rv
 }
-func (d DvtVMUVMRegion) IsDyldPrivateMemory() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDyldPrivateMemory"))
-	return rv
+func (d DvtVMUVMRegion) FixNonEmptyMallocRegionType() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fixNonEmptyMallocRegionType"))
 }
-func (d DvtVMUVMRegion) IsIOSurface() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isIOSurface"))
-	return rv
+func (d DvtVMUVMRegion) GetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionAttributeStatusData:"), unsafe.Pointer(data))
 }
-func (d DvtVMUVMRegion) IsOwnedUnmappedMemory() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isOwnedUnmappedMemory"))
-	return rv
+func (d DvtVMUVMRegion) GetVMRegionDataWithSimpleSerializer(data *VMUVMRegionData, serializer objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionData:withSimpleSerializer:"), unsafe.Pointer(data), serializer)
 }
-func (d DvtVMUVMRegion) IsKernelPageTableMemory() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKernelPageTableMemory"))
-	return rv
+func (d DvtVMUVMRegion) GetVMRegionDataExtra(extra *VMUVMRegionDataExtra) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionDataExtra:"), unsafe.Pointer(extra))
 }
-func (d DvtVMUVMRegion) IsSanitizer() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSanitizer"))
-	return rv
+func (d DvtVMUVMRegion) GetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
 }
-func (d DvtVMUVMRegion) IsUnsharedPmap() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isUnsharedPmap"))
+func (d DvtVMUVMRegion) HasSameInfoAsRegion(region objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasSameInfoAsRegion:"), region)
 	return rv
-}
-func (d DvtVMUVMRegion) IsAnalysisToolRegion() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isAnalysisToolRegion"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsMallocHeapRelated() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMallocHeapRelated"))
-	return rv
-}
-func (d DvtVMUVMRegion) SetAsMallocRegion() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setAsMallocRegion"))
 }
 func (d DvtVMUVMRegion) IgnoreRegionDuringScanning() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("ignoreRegionDuringScanning"))
-	return rv
-}
-func (d DvtVMUVMRegion) WillNotHoldPointers() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("willNotHoldPointers"))
 	return rv
 }
 func (d DvtVMUVMRegion) IsActivityTracing() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isActivityTracing"))
 	return rv
 }
+func (d DvtVMUVMRegion) IsAnalysisToolRegion() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isAnalysisToolRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsDyldPrivateMemory() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDyldPrivateMemory"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsExtraBits() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isExtraBits"))
+	return rv
+}
 func (d DvtVMUVMRegion) IsFoundation() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isFoundation"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsIOSurface() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isIOSurface"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsJIT() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isJIT"))
 	return rv
 }
 func (d DvtVMUVMRegion) IsJavascriptJitExecutableAllocator() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isJavascriptJitExecutableAllocator"))
 	return rv
 }
-func (d DvtVMUVMRegion) DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes(options uint64, length uint64, divisor uint32, sizes bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("descriptionWithOptions:maximumLength:memorySizeDivisor:hasFractionalPageSizes:"), options, length, divisor, sizes)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUVMRegion) Range() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("range"))
+func (d DvtVMUVMRegion) IsKernelPageTableMemory() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKernelPageTableMemory"))
 	return rv
 }
-func (d DvtVMUVMRegion) Address() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("address"))
+func (d DvtVMUVMRegion) IsMallocHeapRelated() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMallocHeapRelated"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsMappedFile() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMappedFile"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsNullRegion() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isNullRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsOwnedUnmappedMemory() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isOwnedUnmappedMemory"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsReadonlyAndClean() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isReadonlyAndClean"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsRootRegion() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRootRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsSanitizer() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSanitizer"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsSpecialPhysFootprintRegion() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSpecialPhysFootprintRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsStack() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStack"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsSubmap() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSubmap"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsTPRO() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTPRO"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsUnsharedPmap() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isUnsharedPmap"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsUntaggedRegion() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isUntaggedRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsWired() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isWired"))
 	return rv
 }
 func (d DvtVMUVMRegion) Length() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("length"))
 	return rv
 }
-func (d DvtVMUVMRegion) Type() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("type"))
-	return objectivec.Object{ID: rv}
+func (d DvtVMUVMRegion) MaxProtection() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("maxProtection"))
+	return rv
 }
 func (d DvtVMUVMRegion) Path() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("path"))
@@ -361,75 +406,37 @@ func (d DvtVMUVMRegion) Protection() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("protection"))
 	return rv
 }
-func (d DvtVMUVMRegion) MaxProtection() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("maxProtection"))
-	return rv
+func (d DvtVMUVMRegion) Range() VMURange {
+	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("range"))
+	return VMURange(rv)
 }
-func (d DvtVMUVMRegion) IsReadonlyAndClean() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isReadonlyAndClean"))
-	return rv
+func (d DvtVMUVMRegion) SetAsMallocRegion() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setAsMallocRegion"))
 }
-func (d DvtVMUVMRegion) IsSubmap() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSubmap"))
-	return rv
+func (d DvtVMUVMRegion) SetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionAttributeStatusData:"), unsafe.Pointer(data))
 }
-func (d DvtVMUVMRegion) IsWired() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isWired"))
-	return rv
+func (d DvtVMUVMRegion) SetVMRegionDataExtra(extra *VMUVMRegionDataExtra) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionDataExtra:"), unsafe.Pointer(extra))
 }
-func (d DvtVMUVMRegion) IsTPRO() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTPRO"))
-	return rv
+func (d DvtVMUVMRegion) SetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
 }
-func (d DvtVMUVMRegion) IsJIT() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isJIT"))
-	return rv
-}
-func (d DvtVMUVMRegion) DirtyLength() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dirtyLength"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsUntaggedRegion() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isUntaggedRegion"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsStack() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStack"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsRootRegion() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRootRegion"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsSpecialPhysFootprintRegion() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSpecialPhysFootprintRegion"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsNullRegion() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isNullRegion"))
-	return rv
-}
-func (d DvtVMUVMRegion) HasSameInfoAsRegion(region objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasSameInfoAsRegion:"), region)
-	return rv
-}
-func (d DvtVMUVMRegion) AddInfoFromRegion(region objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addInfoFromRegion:"), region)
-}
-func (d DvtVMUVMRegion) BreakAtLength(length uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("breakAtLength:"), length)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUVMRegion) SplitOutRangeFromRegionIndexRegionsNewZoneNameReason(range_ unsafe.Pointer, index uint64, regions objectivec.IObject, name objectivec.IObject, reason objectivec.IObject) objectivec.IObject {
+func (d DvtVMUVMRegion) SplitOutRangeFromRegionIndexRegionsNewZoneNameReason(range_ VMURange, index uint64, regions objectivec.IObject, name objectivec.IObject, reason objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("splitOutRange:fromRegionIndex:regions:newZoneName:reason:"), range_, index, regions, name, reason)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUVMRegion) FixNonEmptyMallocRegionType() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fixNonEmptyMallocRegionType"))
+func (d DvtVMUVMRegion) Type() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("type"))
+	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUVMRegion) InitWithVMRegionDataEncodedVersionSimpleSerializerError(data *uintptr, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error) {
+func (d DvtVMUVMRegion) WillNotHoldPointers() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("willNotHoldPointers"))
+	return rv
+}
+func (d DvtVMUVMRegion) InitWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMUVMRegionData, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), data, version, serializer, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), unsafe.Pointer(data), version, serializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUVMRegion), foundation.NSErrorFrom(errorPtr)

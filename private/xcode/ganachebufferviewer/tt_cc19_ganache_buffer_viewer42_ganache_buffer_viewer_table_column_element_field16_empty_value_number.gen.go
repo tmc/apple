@@ -45,10 +45,10 @@ func (ec EmptyValueNumberClass) Alloc() EmptyValueNumber {
 
 // # Methods
 //
-//   - [EmptyValueNumber.Number]
-//   - [EmptyValueNumber.SetNumber]
 //   - [EmptyValueNumber.Imaginary]
 //   - [EmptyValueNumber.SetImaginary]
+//   - [EmptyValueNumber.Number]
+//   - [EmptyValueNumber.SetNumber]
 //   - [EmptyValueNumber.Tooltip]
 //   - [EmptyValueNumber.SetTooltip]
 type EmptyValueNumber struct {
@@ -60,17 +60,17 @@ func EmptyValueNumberFromID(id objc.ID) EmptyValueNumber {
 	return EmptyValueNumber{objectivec.Object{ID: id}}
 }
 
-// NOTE: EmptyValueNumber struct embeds objectivec.Object (parent type unavailable) but
-// IEmptyValueNumber embeds the parent interface; skip compile-time assertion.
+// Ensure EmptyValueNumber implements IEmptyValueNumber.
+var _ IEmptyValueNumber = EmptyValueNumber{}
 
 // An interface definition for the [EmptyValueNumber] class.
 //
 // # Methods
 //
-//   - [IEmptyValueNumber.Number]
-//   - [IEmptyValueNumber.SetNumber]
 //   - [IEmptyValueNumber.Imaginary]
 //   - [IEmptyValueNumber.SetImaginary]
+//   - [IEmptyValueNumber.Number]
+//   - [IEmptyValueNumber.SetNumber]
 //   - [IEmptyValueNumber.Tooltip]
 //   - [IEmptyValueNumber.SetTooltip]
 type IEmptyValueNumber interface {
@@ -78,18 +78,12 @@ type IEmptyValueNumber interface {
 
 	// Topic: Methods
 
-	Number() foundation.NSNumber
-	SetNumber(value foundation.NSNumber)
 	Imaginary() foundation.NSNumber
 	SetImaginary(value foundation.NSNumber)
+	Number() foundation.NSNumber
+	SetNumber(value foundation.NSNumber)
 	Tooltip() string
 	SetTooltip(value string)
-}
-
-// Init initializes the instance.
-func (e EmptyValueNumber) Init() EmptyValueNumber {
-	rv := objc.SendIfResponds[EmptyValueNumber](e.ID, objc.Sel("init"))
-	return rv
 }
 
 // Autorelease adds the receiver to the current autorelease pool.
@@ -98,26 +92,19 @@ func (e EmptyValueNumber) Autorelease() EmptyValueNumber {
 	return rv
 }
 
-// NewEmptyValueNumber creates a new EmptyValueNumber instance.
-func NewEmptyValueNumber() EmptyValueNumber {
-	class := getEmptyValueNumberClass()
-	rv := objc.SendIfResponds[EmptyValueNumber](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func (e EmptyValueNumber) Number() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("number"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (e EmptyValueNumber) SetNumber(value foundation.NSNumber) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNumber:"), value)
-}
 func (e EmptyValueNumber) Imaginary() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("imaginary"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (e EmptyValueNumber) SetImaginary(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImaginary:"), value)
+}
+func (e EmptyValueNumber) Number() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("number"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (e EmptyValueNumber) SetNumber(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setNumber:"), value)
 }
 func (e EmptyValueNumber) Tooltip() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("tooltip"))

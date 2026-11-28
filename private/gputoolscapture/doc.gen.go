@@ -4,16 +4,16 @@
 //
 // # Key Types
 //
-//   - [CaptureMTLCaptureManager]
-//   - [GTMTLCaptureService]
-//   - [GTDownloadContext]
-//   - [GTResourceDownloader]
-//   - [MTLCaptureDescriptorInternal]
+//   - [CaptureMTLDevice]
+//   - [CaptureMTLRenderCommandEncoder]
+//   - [CaptureMTLCommandBuffer]
+//   - [CaptureMTLRenderPipelineState]
+//   - [CaptureMTL4FXTemporalDenoisedScaler]
+//   - [CaptureMTLTexture]
+//   - [CaptureMTLFXTemporalDenoisedScaler]
+//   - [CaptureMTLComputeCommandEncoder]
+//   - [CaptureMTL4ComputeCommandEncoder]
 //   - [CaptureMTLCommandQueue]
-//   - [GTDownloadPoint]
-//   - [SparseTexturePageTable]
-//   - [GTMTLCaptureScopeInfo]
-//   - [GTMTLTelemetryService]
 package gputoolscapture
 
 import (

@@ -1099,3 +1099,12 @@ func (v MTKView) ResidencySet() metal.MTLResidencySet {
 	rv := objc.Send[objc.ID](v.ID, objc.Sel("residencySet"))
 	return metal.MTLResidencySetObjectFromID(rv)
 }
+
+// ResidencySetChecked calls ResidencySet if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (v MTKView) ResidencySetChecked() (metal.MTLResidencySet, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("residencySet")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "residencySet"}
+	}
+	return v.ResidencySet(), nil
+}

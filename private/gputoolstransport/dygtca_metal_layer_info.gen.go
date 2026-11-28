@@ -4,8 +4,8 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,20 +46,20 @@ func (dc DYGTCAMetalLayerInfoClass) Alloc() DYGTCAMetalLayerInfo {
 
 // # Methods
 //
-//   - [DYGTCAMetalLayerInfo.EncodeWithCoder]
-//   - [DYGTCAMetalLayerInfo.InitWithCoder]
 //   - [DYGTCAMetalLayerInfo.DeviceAddress]
 //   - [DYGTCAMetalLayerInfo.SetDeviceAddress]
 //   - [DYGTCAMetalLayerInfo.DeviceStreamRef]
 //   - [DYGTCAMetalLayerInfo.SetDeviceStreamRef]
+//   - [DYGTCAMetalLayerInfo.EncodeWithCoder]
+//   - [DYGTCAMetalLayerInfo.Frame]
+//   - [DYGTCAMetalLayerInfo.SetFrame]
 //   - [DYGTCAMetalLayerInfo.LayerAddress]
 //   - [DYGTCAMetalLayerInfo.SetLayerAddress]
 //   - [DYGTCAMetalLayerInfo.LayerStreamRef]
 //   - [DYGTCAMetalLayerInfo.SetLayerStreamRef]
-//   - [DYGTCAMetalLayerInfo.Frame]
-//   - [DYGTCAMetalLayerInfo.SetFrame]
 //   - [DYGTCAMetalLayerInfo.Name]
 //   - [DYGTCAMetalLayerInfo.SetName]
+//   - [DYGTCAMetalLayerInfo.InitWithCoder]
 type DYGTCAMetalLayerInfo struct {
 	objectivec.Object
 }
@@ -76,39 +76,39 @@ var _ IDYGTCAMetalLayerInfo = DYGTCAMetalLayerInfo{}
 //
 // # Methods
 //
-//   - [IDYGTCAMetalLayerInfo.EncodeWithCoder]
-//   - [IDYGTCAMetalLayerInfo.InitWithCoder]
 //   - [IDYGTCAMetalLayerInfo.DeviceAddress]
 //   - [IDYGTCAMetalLayerInfo.SetDeviceAddress]
 //   - [IDYGTCAMetalLayerInfo.DeviceStreamRef]
 //   - [IDYGTCAMetalLayerInfo.SetDeviceStreamRef]
+//   - [IDYGTCAMetalLayerInfo.EncodeWithCoder]
+//   - [IDYGTCAMetalLayerInfo.Frame]
+//   - [IDYGTCAMetalLayerInfo.SetFrame]
 //   - [IDYGTCAMetalLayerInfo.LayerAddress]
 //   - [IDYGTCAMetalLayerInfo.SetLayerAddress]
 //   - [IDYGTCAMetalLayerInfo.LayerStreamRef]
 //   - [IDYGTCAMetalLayerInfo.SetLayerStreamRef]
-//   - [IDYGTCAMetalLayerInfo.Frame]
-//   - [IDYGTCAMetalLayerInfo.SetFrame]
 //   - [IDYGTCAMetalLayerInfo.Name]
 //   - [IDYGTCAMetalLayerInfo.SetName]
+//   - [IDYGTCAMetalLayerInfo.InitWithCoder]
 type IDYGTCAMetalLayerInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTCAMetalLayerInfo
 	DeviceAddress() uint64
 	SetDeviceAddress(value uint64)
 	DeviceStreamRef() uint64
 	SetDeviceStreamRef(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Frame() corefoundation.CGRect
+	SetFrame(value corefoundation.CGRect)
 	LayerAddress() uint64
 	SetLayerAddress(value uint64)
 	LayerStreamRef() uint64
 	SetLayerStreamRef(value uint64)
-	Frame() unsafe.Pointer
-	SetFrame(value unsafe.Pointer)
 	Name() string
 	SetName(value string)
+	InitWithCoder(coder foundation.INSCoder) DYGTCAMetalLayerInfo
 }
 
 // Init initializes the instance.
@@ -163,6 +163,13 @@ func (d DYGTCAMetalLayerInfo) DeviceStreamRef() uint64 {
 func (d DYGTCAMetalLayerInfo) SetDeviceStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDeviceStreamRef:"), value)
 }
+func (d DYGTCAMetalLayerInfo) Frame() corefoundation.CGRect {
+	rv := objc.SendIfResponds[corefoundation.CGRect](d.ID, objc.Sel("frame"))
+	return corefoundation.CGRect(rv)
+}
+func (d DYGTCAMetalLayerInfo) SetFrame(value corefoundation.CGRect) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFrame:"), value)
+}
 func (d DYGTCAMetalLayerInfo) LayerAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("layerAddress"))
 	return rv
@@ -176,13 +183,6 @@ func (d DYGTCAMetalLayerInfo) LayerStreamRef() uint64 {
 }
 func (d DYGTCAMetalLayerInfo) SetLayerStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLayerStreamRef:"), value)
-}
-func (d DYGTCAMetalLayerInfo) Frame() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("frame"))
-	return rv
-}
-func (d DYGTCAMetalLayerInfo) SetFrame(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFrame:"), value)
 }
 func (d DYGTCAMetalLayerInfo) Name() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("name"))

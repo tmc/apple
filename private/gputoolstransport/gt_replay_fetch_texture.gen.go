@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,24 +44,22 @@ func (gc GTReplayFetchTextureClass) Alloc() GTReplayFetchTexture {
 
 // # Methods
 //
-//   - [GTReplayFetchTexture.DispatchUID]
-//   - [GTReplayFetchTexture.SetDispatchUID]
-//   - [GTReplayFetchTexture.StreamRef]
-//   - [GTReplayFetchTexture.SetStreamRef]
-//   - [GTReplayFetchTexture.Slice]
-//   - [GTReplayFetchTexture.SetSlice]
-//   - [GTReplayFetchTexture.Level]
-//   - [GTReplayFetchTexture.SetLevel]
 //   - [GTReplayFetchTexture.Depth]
 //   - [GTReplayFetchTexture.SetDepth]
+//   - [GTReplayFetchTexture.Level]
+//   - [GTReplayFetchTexture.SetLevel]
 //   - [GTReplayFetchTexture.Plane]
 //   - [GTReplayFetchTexture.SetPlane]
-//   - [GTReplayFetchTexture.Size]
-//   - [GTReplayFetchTexture.SetSize]
 //   - [GTReplayFetchTexture.Region]
 //   - [GTReplayFetchTexture.SetRegion]
 //   - [GTReplayFetchTexture.ResolveMultisampleTexture]
 //   - [GTReplayFetchTexture.SetResolveMultisampleTexture]
+//   - [GTReplayFetchTexture.Size]
+//   - [GTReplayFetchTexture.SetSize]
+//   - [GTReplayFetchTexture.Slice]
+//   - [GTReplayFetchTexture.SetSlice]
+//   - [GTReplayFetchTexture.StreamRef]
+//   - [GTReplayFetchTexture.SetStreamRef]
 type GTReplayFetchTexture struct {
 	GTReplayRequest
 }
@@ -79,47 +76,43 @@ var _ IGTReplayFetchTexture = GTReplayFetchTexture{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchTexture.DispatchUID]
-//   - [IGTReplayFetchTexture.SetDispatchUID]
-//   - [IGTReplayFetchTexture.StreamRef]
-//   - [IGTReplayFetchTexture.SetStreamRef]
-//   - [IGTReplayFetchTexture.Slice]
-//   - [IGTReplayFetchTexture.SetSlice]
-//   - [IGTReplayFetchTexture.Level]
-//   - [IGTReplayFetchTexture.SetLevel]
 //   - [IGTReplayFetchTexture.Depth]
 //   - [IGTReplayFetchTexture.SetDepth]
+//   - [IGTReplayFetchTexture.Level]
+//   - [IGTReplayFetchTexture.SetLevel]
 //   - [IGTReplayFetchTexture.Plane]
 //   - [IGTReplayFetchTexture.SetPlane]
-//   - [IGTReplayFetchTexture.Size]
-//   - [IGTReplayFetchTexture.SetSize]
 //   - [IGTReplayFetchTexture.Region]
 //   - [IGTReplayFetchTexture.SetRegion]
 //   - [IGTReplayFetchTexture.ResolveMultisampleTexture]
 //   - [IGTReplayFetchTexture.SetResolveMultisampleTexture]
+//   - [IGTReplayFetchTexture.Size]
+//   - [IGTReplayFetchTexture.SetSize]
+//   - [IGTReplayFetchTexture.Slice]
+//   - [IGTReplayFetchTexture.SetSlice]
+//   - [IGTReplayFetchTexture.StreamRef]
+//   - [IGTReplayFetchTexture.SetStreamRef]
 type IGTReplayFetchTexture interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	Slice() uint32
-	SetSlice(value uint32)
-	Level() uint32
-	SetLevel(value uint32)
 	Depth() uint32
 	SetDepth(value uint32)
+	Level() uint32
+	SetLevel(value uint32)
 	Plane() uint32
 	SetPlane(value uint32)
-	Size() unsafe.Pointer
-	SetSize(value unsafe.Pointer)
-	Region() unsafe.Pointer
-	SetRegion(value unsafe.Pointer)
+	Region() GTRegion
+	SetRegion(value GTRegion)
 	ResolveMultisampleTexture() bool
 	SetResolveMultisampleTexture(value bool)
+	Size() GTSize
+	SetSize(value GTSize)
+	Slice() uint32
+	SetSlice(value uint32)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -153,26 +146,12 @@ func NewGTReplayFetchTextureWithCoder(coder objectivec.IObject) GTReplayFetchTex
 	return GTReplayFetchTextureFromID(rv)
 }
 
-func (g GTReplayFetchTexture) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
+func (g GTReplayFetchTexture) Depth() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("depth"))
 	return rv
 }
-func (g GTReplayFetchTexture) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTReplayFetchTexture) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTReplayFetchTexture) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
-func (g GTReplayFetchTexture) Slice() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("slice"))
-	return rv
-}
-func (g GTReplayFetchTexture) SetSlice(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
+func (g GTReplayFetchTexture) SetDepth(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepth:"), value)
 }
 func (g GTReplayFetchTexture) Level() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("level"))
@@ -181,13 +160,6 @@ func (g GTReplayFetchTexture) Level() uint32 {
 func (g GTReplayFetchTexture) SetLevel(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLevel:"), value)
 }
-func (g GTReplayFetchTexture) Depth() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("depth"))
-	return rv
-}
-func (g GTReplayFetchTexture) SetDepth(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepth:"), value)
-}
 func (g GTReplayFetchTexture) Plane() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("plane"))
 	return rv
@@ -195,18 +167,11 @@ func (g GTReplayFetchTexture) Plane() uint32 {
 func (g GTReplayFetchTexture) SetPlane(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlane:"), value)
 }
-func (g GTReplayFetchTexture) Size() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("size"))
-	return rv
+func (g GTReplayFetchTexture) Region() GTRegion {
+	rv := objc.SendIfResponds[GTRegion](g.ID, objc.Sel("region"))
+	return GTRegion(rv)
 }
-func (g GTReplayFetchTexture) SetSize(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSize:"), value)
-}
-func (g GTReplayFetchTexture) Region() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("region"))
-	return rv
-}
-func (g GTReplayFetchTexture) SetRegion(value unsafe.Pointer) {
+func (g GTReplayFetchTexture) SetRegion(value GTRegion) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegion:"), value)
 }
 func (g GTReplayFetchTexture) ResolveMultisampleTexture() bool {
@@ -215,4 +180,25 @@ func (g GTReplayFetchTexture) ResolveMultisampleTexture() bool {
 }
 func (g GTReplayFetchTexture) SetResolveMultisampleTexture(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResolveMultisampleTexture:"), value)
+}
+func (g GTReplayFetchTexture) Size() GTSize {
+	rv := objc.SendIfResponds[GTSize](g.ID, objc.Sel("size"))
+	return GTSize(rv)
+}
+func (g GTReplayFetchTexture) SetSize(value GTSize) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSize:"), value)
+}
+func (g GTReplayFetchTexture) Slice() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("slice"))
+	return rv
+}
+func (g GTReplayFetchTexture) SetSlice(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
+}
+func (g GTReplayFetchTexture) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTReplayFetchTexture) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

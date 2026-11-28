@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [ETDataTensor] class.
@@ -109,10 +108,10 @@ type IETDataTensor interface {
 	SetDataArray(value foundation.INSArray)
 	DataPointer() unsafe.Pointer
 	SetDataPointer(value unsafe.Pointer)
-	Float_buffer() appleneuralengine.FloatBuffer
-	SetFloat_buffer(value appleneuralengine.FloatBuffer)
-	ImageBuffer() appleneuralengine.VImageBuffer
-	SetImageBuffer(value appleneuralengine.VImageBuffer)
+	Float_buffer() FloatBuffer
+	SetFloat_buffer(value FloatBuffer)
+	ImageBuffer() VImageBuffer
+	SetImageBuffer(value VImageBuffer)
 	MaxNumberOfElements() foundation.NSNumber
 	SetMaxNumberOfElements(value foundation.NSNumber)
 	Shape() foundation.INSArray
@@ -142,18 +141,6 @@ func NewETDataTensor() ETDataTensor {
 	class := getETDataTensorClass()
 	rv := objc.SendIfResponds[ETDataTensor](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewETDataTensorWithBlobContainer(container unsafe.Pointer) ETDataTensor {
-	instance := getETDataTensorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobContainer:"), container)
-	return ETDataTensorFromID(rv)
-}
-
-func NewETDataTensorWithBlobContainerDirectBind(container unsafe.Pointer, bind bool) ETDataTensor {
-	instance := getETDataTensorClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobContainer:directBind:"), container, bind)
-	return ETDataTensorFromID(rv)
 }
 
 func NewETDataTensorWithCVPixelBufferImageParametersError(buffer corevideo.CVImageBufferRef, parameters objectivec.IObject) (ETDataTensor, error) {
@@ -205,18 +192,18 @@ func (e ETDataTensor) DataPointer() unsafe.Pointer {
 func (e ETDataTensor) SetDataPointer(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setDataPointer:"), value)
 }
-func (e ETDataTensor) Float_buffer() appleneuralengine.FloatBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.FloatBuffer](e.ID, objc.Sel("float_buffer"))
-	return appleneuralengine.FloatBuffer(rv)
+func (e ETDataTensor) Float_buffer() FloatBuffer {
+	rv := objc.SendIfResponds[FloatBuffer](e.ID, objc.Sel("float_buffer"))
+	return FloatBuffer(rv)
 }
-func (e ETDataTensor) SetFloat_buffer(value appleneuralengine.FloatBuffer) {
+func (e ETDataTensor) SetFloat_buffer(value FloatBuffer) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setFloat_buffer:"), value)
 }
-func (e ETDataTensor) ImageBuffer() appleneuralengine.VImageBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.VImageBuffer](e.ID, objc.Sel("imageBuffer"))
-	return appleneuralengine.VImageBuffer(rv)
+func (e ETDataTensor) ImageBuffer() VImageBuffer {
+	rv := objc.SendIfResponds[VImageBuffer](e.ID, objc.Sel("imageBuffer"))
+	return VImageBuffer(rv)
 }
-func (e ETDataTensor) SetImageBuffer(value appleneuralengine.VImageBuffer) {
+func (e ETDataTensor) SetImageBuffer(value VImageBuffer) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImageBuffer:"), value)
 }
 func (e ETDataTensor) MaxNumberOfElements() foundation.NSNumber {

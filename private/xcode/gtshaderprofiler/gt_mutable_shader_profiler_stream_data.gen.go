@@ -64,6 +64,7 @@ func (gc GTMutableShaderProfilerStreamDataClass) Alloc() GTMutableShaderProfiler
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSCounterData]
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSData]
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSTimelineData]
+//   - [GTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [GTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [GTMutableShaderProfilerStreamData.SetNumBlitCalls]
 type GTMutableShaderProfilerStreamData struct {
@@ -100,6 +101,7 @@ var _ IGTMutableShaderProfilerStreamData = GTMutableShaderProfilerStreamData{}
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSCounterData]
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSData]
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSTimelineData]
+//   - [IGTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [IGTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [IGTMutableShaderProfilerStreamData.SetNumBlitCalls]
 type IGTMutableShaderProfilerStreamData interface {
@@ -125,6 +127,7 @@ type IGTMutableShaderProfilerStreamData interface {
 	RemoveAPSCounterData()
 	RemoveAPSData()
 	RemoveAPSTimelineData()
+	SetBatchIdFilterableCounters(counters objectivec.IObject)
 	SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange)
 	SetNumBlitCalls(calls uint64)
 }
@@ -256,6 +259,9 @@ func (g GTMutableShaderProfilerStreamData) RemoveAPSData() {
 }
 func (g GTMutableShaderProfilerStreamData) RemoveAPSTimelineData() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSTimelineData"))
+}
+func (g GTMutableShaderProfilerStreamData) SetBatchIdFilterableCounters(counters objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBatchIdFilterableCounters:"), counters)
 }
 func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDataSourceHasUnusedResources:captureRange:"), resources, range_)

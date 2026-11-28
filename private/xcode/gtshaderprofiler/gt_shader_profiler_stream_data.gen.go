@@ -232,7 +232,7 @@ type IGTShaderProfilerStreamData interface {
 	CommandBuffers() objectivec.IObject
 	DataFileURL() foundation.NSURL
 	DataFromUnarchvedMetadata(metadata objectivec.IObject) objectivec.IObject
-	DataSourceCaptureRange() foundation.Range
+	DataSourceCaptureRange() foundation.NSRange
 	DataSourceHasUnusedResources() bool
 	DebugDump(dump objectivec.IObject)
 	EncodeError(encode objectivec.IObject) (objectivec.IObject, error)
@@ -510,9 +510,9 @@ func (g GTShaderProfilerStreamData) DataFileURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFileURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.Range {
+func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("dataSourceCaptureRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 func (g GTShaderProfilerStreamData) DataSourceHasUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("dataSourceHasUnusedResources"))

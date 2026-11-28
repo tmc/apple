@@ -44,7 +44,6 @@ func (gc GTMTLReplaySharedTextureClass) Alloc() GTMTLReplaySharedTexture {
 
 // # Methods
 //
-//   - [GTMTLReplaySharedTexture.Dealloc]
 //   - [GTMTLReplaySharedTexture.InitWithAllocatedSizeResourcePool]
 type GTMTLReplaySharedTexture struct {
 	objectivec.Object
@@ -62,14 +61,12 @@ var _ IGTMTLReplaySharedTexture = GTMTLReplaySharedTexture{}
 //
 // # Methods
 //
-//   - [IGTMTLReplaySharedTexture.Dealloc]
 //   - [IGTMTLReplaySharedTexture.InitWithAllocatedSizeResourcePool]
 type IGTMTLReplaySharedTexture interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
 	InitWithAllocatedSizeResourcePool(size uint64, pool objectivec.IObject) GTMTLReplaySharedTexture
 }
 
@@ -98,9 +95,6 @@ func NewGTMTLReplaySharedTextureWithAllocatedSizeResourcePool(size uint64, pool 
 	return GTMTLReplaySharedTextureFromID(rv)
 }
 
-func (g GTMTLReplaySharedTexture) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GTMTLReplaySharedTexture) InitWithAllocatedSizeResourcePool(size uint64, pool objectivec.IObject) GTMTLReplaySharedTexture {
 	rv := objc.SendIfResponds[GTMTLReplaySharedTexture](g.ID, objc.Sel("initWithAllocatedSize:resourcePool:"), size, pool)
 	return rv

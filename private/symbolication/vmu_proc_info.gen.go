@@ -4,7 +4,6 @@ package symbolication
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,42 +44,41 @@ func (vc VMUProcInfoClass) Alloc() VMUProcInfo {
 
 // # Methods
 //
-//   - [VMUProcInfo.Ppid]
-//   - [VMUProcInfo.IsZombie]
-//   - [VMUProcInfo.Signal]
-//   - [VMUProcInfo.CompareByUserAppName]
-//   - [VMUProcInfo.UserAppName]
 //   - [VMUProcInfo._infoFromCommandLine]
-//   - [VMUProcInfo.FirstArgument]
-//   - [VMUProcInfo.IsRunning]
-//   - [VMUProcInfo.PlatformName]
 //   - [VMUProcInfo.Arguments]
-//   - [VMUProcInfo.IsMachO]
-//   - [VMUProcInfo.CompareByName]
-//   - [VMUProcInfo.IsNative]
-//   - [VMUProcInfo.IsApp]
-//   - [VMUProcInfo.Name]
-//   - [VMUProcInfo.StartTime]
-//   - [VMUProcInfo.Terminate]
-//   - [VMUProcInfo.Platform]
-//   - [VMUProcInfo.EnvVars]
 //   - [VMUProcInfo.Compare]
-//   - [VMUProcInfo.ProcTableName]
-//   - [VMUProcInfo.Task]
-//   - [VMUProcInfo.RequestedAppName]
-//   - [VMUProcInfo.IsCFM]
-//   - [VMUProcInfo.RealAppName]
+//   - [VMUProcInfo.CompareByName]
+//   - [VMUProcInfo.CompareByUserAppName]
 //   - [VMUProcInfo.CpuType]
-//   - [VMUProcInfo.ValueForEnvVar]
-//   - [VMUProcInfo.Pid]
-//   - [VMUProcInfo.Dealloc]
-//   - [VMUProcInfo.Update]
-//   - [VMUProcInfo.InitWithPid]
-//   - [VMUProcInfo.InitWithVMUTask]
-//   - [VMUProcInfo.InitWithTask]
-//   - [VMUProcInfo.ShouldAnalyzeWithCorpse]
+//   - [VMUProcInfo.EnvVars]
+//   - [VMUProcInfo.FirstArgument]
+//   - [VMUProcInfo.IsApp]
+//   - [VMUProcInfo.IsCFM]
+//   - [VMUProcInfo.IsMachO]
+//   - [VMUProcInfo.IsNative]
+//   - [VMUProcInfo.IsRunning]
 //   - [VMUProcInfo.IsSemiCriticalProcess]
 //   - [VMUProcInfo.IsSemiCriticalProcessWithNoTimeLimit]
+//   - [VMUProcInfo.IsZombie]
+//   - [VMUProcInfo.Name]
+//   - [VMUProcInfo.Pid]
+//   - [VMUProcInfo.Platform]
+//   - [VMUProcInfo.PlatformName]
+//   - [VMUProcInfo.Ppid]
+//   - [VMUProcInfo.ProcTableName]
+//   - [VMUProcInfo.RealAppName]
+//   - [VMUProcInfo.RequestedAppName]
+//   - [VMUProcInfo.ShouldAnalyzeWithCorpse]
+//   - [VMUProcInfo.Signal]
+//   - [VMUProcInfo.StartTime]
+//   - [VMUProcInfo.Task]
+//   - [VMUProcInfo.Terminate]
+//   - [VMUProcInfo.Update]
+//   - [VMUProcInfo.UserAppName]
+//   - [VMUProcInfo.ValueForEnvVar]
+//   - [VMUProcInfo.InitWithPid]
+//   - [VMUProcInfo.InitWithTask]
+//   - [VMUProcInfo.InitWithVMUTask]
 type VMUProcInfo struct {
 	objectivec.Object
 }
@@ -97,83 +95,81 @@ var _ IVMUProcInfo = VMUProcInfo{}
 //
 // # Methods
 //
-//   - [IVMUProcInfo.Ppid]
-//   - [IVMUProcInfo.IsZombie]
-//   - [IVMUProcInfo.Signal]
-//   - [IVMUProcInfo.CompareByUserAppName]
-//   - [IVMUProcInfo.UserAppName]
 //   - [IVMUProcInfo._infoFromCommandLine]
-//   - [IVMUProcInfo.FirstArgument]
-//   - [IVMUProcInfo.IsRunning]
-//   - [IVMUProcInfo.PlatformName]
 //   - [IVMUProcInfo.Arguments]
-//   - [IVMUProcInfo.IsMachO]
-//   - [IVMUProcInfo.CompareByName]
-//   - [IVMUProcInfo.IsNative]
-//   - [IVMUProcInfo.IsApp]
-//   - [IVMUProcInfo.Name]
-//   - [IVMUProcInfo.StartTime]
-//   - [IVMUProcInfo.Terminate]
-//   - [IVMUProcInfo.Platform]
-//   - [IVMUProcInfo.EnvVars]
 //   - [IVMUProcInfo.Compare]
-//   - [IVMUProcInfo.ProcTableName]
-//   - [IVMUProcInfo.Task]
-//   - [IVMUProcInfo.RequestedAppName]
-//   - [IVMUProcInfo.IsCFM]
-//   - [IVMUProcInfo.RealAppName]
+//   - [IVMUProcInfo.CompareByName]
+//   - [IVMUProcInfo.CompareByUserAppName]
 //   - [IVMUProcInfo.CpuType]
-//   - [IVMUProcInfo.ValueForEnvVar]
-//   - [IVMUProcInfo.Pid]
-//   - [IVMUProcInfo.Dealloc]
-//   - [IVMUProcInfo.Update]
-//   - [IVMUProcInfo.InitWithPid]
-//   - [IVMUProcInfo.InitWithVMUTask]
-//   - [IVMUProcInfo.InitWithTask]
-//   - [IVMUProcInfo.ShouldAnalyzeWithCorpse]
+//   - [IVMUProcInfo.EnvVars]
+//   - [IVMUProcInfo.FirstArgument]
+//   - [IVMUProcInfo.IsApp]
+//   - [IVMUProcInfo.IsCFM]
+//   - [IVMUProcInfo.IsMachO]
+//   - [IVMUProcInfo.IsNative]
+//   - [IVMUProcInfo.IsRunning]
 //   - [IVMUProcInfo.IsSemiCriticalProcess]
 //   - [IVMUProcInfo.IsSemiCriticalProcessWithNoTimeLimit]
+//   - [IVMUProcInfo.IsZombie]
+//   - [IVMUProcInfo.Name]
+//   - [IVMUProcInfo.Pid]
+//   - [IVMUProcInfo.Platform]
+//   - [IVMUProcInfo.PlatformName]
+//   - [IVMUProcInfo.Ppid]
+//   - [IVMUProcInfo.ProcTableName]
+//   - [IVMUProcInfo.RealAppName]
+//   - [IVMUProcInfo.RequestedAppName]
+//   - [IVMUProcInfo.ShouldAnalyzeWithCorpse]
+//   - [IVMUProcInfo.Signal]
+//   - [IVMUProcInfo.StartTime]
+//   - [IVMUProcInfo.Task]
+//   - [IVMUProcInfo.Terminate]
+//   - [IVMUProcInfo.Update]
+//   - [IVMUProcInfo.UserAppName]
+//   - [IVMUProcInfo.ValueForEnvVar]
+//   - [IVMUProcInfo.InitWithPid]
+//   - [IVMUProcInfo.InitWithTask]
+//   - [IVMUProcInfo.InitWithVMUTask]
 type IVMUProcInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Ppid() int
-	IsZombie() bool
-	Signal(signal int) bool
-	CompareByUserAppName(name objectivec.IObject) int64
-	UserAppName() objectivec.IObject
-	_infoFromCommandLine(line int) objectivec.IObject
-	FirstArgument() objectivec.IObject
-	IsRunning() bool
-	PlatformName() objectivec.IObject
+	_infoFromCommandLine(line int32) objectivec.IObject
 	Arguments() objectivec.IObject
-	IsMachO() bool
-	CompareByName(name objectivec.IObject) int64
-	IsNative() bool
-	IsApp() bool
-	Name() objectivec.IObject
-	StartTime() unsafe.Pointer
-	Terminate() bool
-	Platform() uint32
-	EnvVars() objectivec.IObject
 	Compare(compare objectivec.IObject) int64
-	ProcTableName() objectivec.IObject
-	Task() uint32
-	RequestedAppName() objectivec.IObject
+	CompareByName(name objectivec.IObject) int64
+	CompareByUserAppName(name objectivec.IObject) int64
+	CpuType() int32
+	EnvVars() objectivec.IObject
+	FirstArgument() objectivec.IObject
+	IsApp() bool
 	IsCFM() bool
-	RealAppName() objectivec.IObject
-	CpuType() int
-	ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject
-	Pid() int
-	Dealloc()
-	Update()
-	InitWithPid(pid int) VMUProcInfo
-	InitWithVMUTask(vmutask objectivec.IObject) VMUProcInfo
-	InitWithTask(task uint32) VMUProcInfo
-	ShouldAnalyzeWithCorpse() bool
+	IsMachO() bool
+	IsNative() bool
+	IsRunning() bool
 	IsSemiCriticalProcess() bool
 	IsSemiCriticalProcessWithNoTimeLimit() bool
+	IsZombie() bool
+	Name() objectivec.IObject
+	Pid() int32
+	Platform() uint32
+	PlatformName() objectivec.IObject
+	Ppid() int32
+	ProcTableName() objectivec.IObject
+	RealAppName() objectivec.IObject
+	RequestedAppName() objectivec.IObject
+	ShouldAnalyzeWithCorpse() bool
+	Signal(signal int32) bool
+	StartTime() Timeval
+	Task() uint32
+	Terminate() bool
+	Update()
+	UserAppName() objectivec.IObject
+	ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject
+	InitWithPid(pid int32) VMUProcInfo
+	InitWithTask(task uint32) VMUProcInfo
+	InitWithVMUTask(vMUTask objectivec.IObject) VMUProcInfo
 }
 
 // Init initializes the instance.
@@ -195,7 +191,7 @@ func NewVMUProcInfo() VMUProcInfo {
 	return rv
 }
 
-func NewVMUProcInfoWithPid(pid int) VMUProcInfo {
+func NewVMUProcInfoWithPid(pid int32) VMUProcInfo {
 	instance := getVMUProcInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:"), pid)
 	return VMUProcInfoFromID(rv)
@@ -207,39 +203,19 @@ func NewVMUProcInfoWithTask(task uint32) VMUProcInfo {
 	return VMUProcInfoFromID(rv)
 }
 
-func NewVMUProcInfoWithVMUTask(vmutask objectivec.IObject) VMUProcInfo {
+func NewVMUProcInfoWithVMUTask(vMUTask objectivec.IObject) VMUProcInfo {
 	instance := getVMUProcInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vmutask)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return VMUProcInfoFromID(rv)
 }
 
-func (v VMUProcInfo) Ppid() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("ppid"))
-	return rv
-}
-func (v VMUProcInfo) IsZombie() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isZombie"))
-	return rv
-}
-func (v VMUProcInfo) Signal(signal int) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("signal:"), signal)
-	return rv
-}
-func (v VMUProcInfo) CompareByUserAppName(name objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareByUserAppName:"), name)
-	return rv
-}
-func (v VMUProcInfo) UserAppName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("userAppName"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcInfo) _infoFromCommandLine(line int) objectivec.IObject {
+func (v VMUProcInfo) _infoFromCommandLine(line int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_infoFromCommandLine:"), line)
 	return objectivec.Object{ID: rv}
 }
 
 // InfoFromCommandLine is an exported wrapper for the private method _infoFromCommandLine.
-func (v VMUProcInfo) InfoFromCommandLine(line int) (objectivec.IObject, error) {
+func (v VMUProcInfo) InfoFromCommandLine(line int32) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_infoFromCommandLine:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_infoFromCommandLine:"}
 		return nil, err
@@ -251,110 +227,127 @@ func (v VMUProcInfo) InfoFromCommandLine(line int) (objectivec.IObject, error) {
 func (v VMUProcInfo) CanInfoFromCommandLine() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_infoFromCommandLine:"))
 }
-func (v VMUProcInfo) FirstArgument() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("firstArgument"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcInfo) IsRunning() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isRunning"))
-	return rv
-}
-func (v VMUProcInfo) PlatformName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("platformName"))
-	return objectivec.Object{ID: rv}
-}
 func (v VMUProcInfo) Arguments() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("arguments"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcInfo) IsMachO() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isMachO"))
-	return rv
-}
-func (v VMUProcInfo) CompareByName(name objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareByName:"), name)
-	return rv
-}
-func (v VMUProcInfo) IsNative() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isNative"))
-	return rv
-}
-func (v VMUProcInfo) IsApp() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isApp"))
-	return rv
-}
-func (v VMUProcInfo) Name() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcInfo) StartTime() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("startTime"))
-	return rv
-}
-func (v VMUProcInfo) Terminate() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("terminate"))
-	return rv
-}
-func (v VMUProcInfo) Platform() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("platform"))
-	return rv
-}
-func (v VMUProcInfo) EnvVars() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("envVars"))
 	return objectivec.Object{ID: rv}
 }
 func (v VMUProcInfo) Compare(compare objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compare:"), compare)
 	return rv
 }
-func (v VMUProcInfo) ProcTableName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("procTableName"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcInfo) Task() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("task"))
+func (v VMUProcInfo) CompareByName(name objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareByName:"), name)
 	return rv
 }
-func (v VMUProcInfo) RequestedAppName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("requestedAppName"))
+func (v VMUProcInfo) CompareByUserAppName(name objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareByUserAppName:"), name)
+	return rv
+}
+func (v VMUProcInfo) CpuType() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("cpuType"))
+	return rv
+}
+func (v VMUProcInfo) EnvVars() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("envVars"))
 	return objectivec.Object{ID: rv}
+}
+func (v VMUProcInfo) FirstArgument() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("firstArgument"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUProcInfo) IsApp() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isApp"))
+	return rv
 }
 func (v VMUProcInfo) IsCFM() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isCFM"))
 	return rv
 }
+func (v VMUProcInfo) IsMachO() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isMachO"))
+	return rv
+}
+func (v VMUProcInfo) IsNative() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isNative"))
+	return rv
+}
+func (v VMUProcInfo) IsRunning() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isRunning"))
+	return rv
+}
+func (v VMUProcInfo) IsZombie() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isZombie"))
+	return rv
+}
+func (v VMUProcInfo) Name() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUProcInfo) Pid() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("pid"))
+	return rv
+}
+func (v VMUProcInfo) Platform() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("platform"))
+	return rv
+}
+func (v VMUProcInfo) PlatformName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("platformName"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUProcInfo) Ppid() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("ppid"))
+	return rv
+}
+func (v VMUProcInfo) ProcTableName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("procTableName"))
+	return objectivec.Object{ID: rv}
+}
 func (v VMUProcInfo) RealAppName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("realAppName"))
 	return objectivec.Object{ID: rv}
 }
-func (v VMUProcInfo) CpuType() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("cpuType"))
+func (v VMUProcInfo) RequestedAppName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("requestedAppName"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUProcInfo) Signal(signal int32) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("signal:"), signal)
 	return rv
+}
+func (v VMUProcInfo) StartTime() Timeval {
+	rv := objc.SendIfResponds[Timeval](v.ID, objc.Sel("startTime"))
+	return Timeval(rv)
+}
+func (v VMUProcInfo) Task() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("task"))
+	return rv
+}
+func (v VMUProcInfo) Terminate() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("terminate"))
+	return rv
+}
+func (v VMUProcInfo) Update() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("update"))
+}
+func (v VMUProcInfo) UserAppName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("userAppName"))
+	return objectivec.Object{ID: rv}
 }
 func (v VMUProcInfo) ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("valueForEnvVar:"), var_)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUProcInfo) Pid() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("pid"))
-	return rv
-}
-func (v VMUProcInfo) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUProcInfo) Update() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("update"))
-}
-func (v VMUProcInfo) InitWithPid(pid int) VMUProcInfo {
+func (v VMUProcInfo) InitWithPid(pid int32) VMUProcInfo {
 	rv := objc.SendIfResponds[VMUProcInfo](v.ID, objc.Sel("initWithPid:"), pid)
-	return rv
-}
-func (v VMUProcInfo) InitWithVMUTask(vmutask objectivec.IObject) VMUProcInfo {
-	rv := objc.SendIfResponds[VMUProcInfo](v.ID, objc.Sel("initWithVMUTask:"), vmutask)
 	return rv
 }
 func (v VMUProcInfo) InitWithTask(task uint32) VMUProcInfo {
 	rv := objc.SendIfResponds[VMUProcInfo](v.ID, objc.Sel("initWithTask:"), task)
+	return rv
+}
+func (v VMUProcInfo) InitWithVMUTask(vMUTask objectivec.IObject) VMUProcInfo {
+	rv := objc.SendIfResponds[VMUProcInfo](v.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return rv
 }
 
@@ -362,20 +355,20 @@ func (_VMUProcInfoClass VMUProcInfoClass) GetProcessIds() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUProcInfoClass.class), objc.Sel("getProcessIds"))
 	return objectivec.Object{ID: rv}
 }
-func (_VMUProcInfoClass VMUProcInfoClass) ProcessParentId(id int) int {
-	rv := objc.SendIfResponds[int](objc.ID(_VMUProcInfoClass.class), objc.Sel("processParentId:"), id)
+func (_VMUProcInfoClass VMUProcInfoClass) ProcessParentId(id int32) int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_VMUProcInfoClass.class), objc.Sel("processParentId:"), id)
 	return rv
 }
 
-func (v VMUProcInfo) ShouldAnalyzeWithCorpse() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("shouldAnalyzeWithCorpse"))
-	return rv
-}
 func (v VMUProcInfo) IsSemiCriticalProcess() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSemiCriticalProcess"))
 	return rv
 }
 func (v VMUProcInfo) IsSemiCriticalProcessWithNoTimeLimit() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSemiCriticalProcessWithNoTimeLimit"))
+	return rv
+}
+func (v VMUProcInfo) ShouldAnalyzeWithCorpse() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("shouldAnalyzeWithCorpse"))
 	return rv
 }

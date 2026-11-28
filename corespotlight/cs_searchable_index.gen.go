@@ -104,10 +104,6 @@ func (cc CSSearchableIndexClass) Alloc() CSSearchableIndex {
 //
 //   - [CSSearchableIndex.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler]: Fetches data from an external provider.
 //
-// # Getting the protection class
-//
-//   - [CSSearchableIndex.ProtectionClass]
-//
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex
 //
 // [AppEntity]: https://developer.apple.com/documentation/AppIntents/AppEntity
@@ -155,10 +151,6 @@ func CSSearchableIndexFromID(id objc.ID) CSSearchableIndex {
 //
 //   - [ICSSearchableIndex.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler]: Fetches data from an external provider.
 //
-// # Getting the protection class
-//
-//   - [ICSSearchableIndex.ProtectionClass]
-//
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex
 type ICSSearchableIndex interface {
 	objectivec.IObject
@@ -202,10 +194,6 @@ type ICSSearchableIndex interface {
 
 	// Fetches data from an external provider.
 	FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier string, itemIdentifier string, contentType uniformtypeidentifiers.UTType, completionHandler DataErrorHandler)
-
-	// Topic: Getting the protection class
-
-	ProtectionClass() foundation.FileProtectionType
 }
 
 // Init initializes the instance.
@@ -579,12 +567,6 @@ func (c CSSearchableIndex) IndexDelegate() CSSearchableIndexDelegate {
 }
 func (c CSSearchableIndex) SetIndexDelegate(value CSSearchableIndexDelegate) {
 	objc.Send[struct{}](c.ID, objc.Sel("setIndexDelegate:"), value)
-}
-
-// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/protectionClass
-func (c CSSearchableIndex) ProtectionClass() foundation.FileProtectionType {
-	rv := objc.Send[foundation.NSFileProtectionType](c.ID, objc.Sel("protectionClass"))
-	return foundation.FileProtectionType(rv)
 }
 
 // DeleteAllSearchableItems is a synchronous wrapper around [CSSearchableIndex.DeleteAllSearchableItemsWithCompletionHandler].

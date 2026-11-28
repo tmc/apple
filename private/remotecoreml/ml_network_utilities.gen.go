@@ -80,10 +80,10 @@ func NewMLNetworkUtilities() MLNetworkUtilities {
 }
 
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) BindEndPointsLocalAddrLocalPort(points objectivec.IObject, addr string, port string) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("bindEndPoints:localAddr:localPort:"), points, unsafe.Pointer(unsafe.StringData(addr+"\x00")), unsafe.Pointer(unsafe.StringData(port+"\x00")))
+	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("bindEndPoints:localAddr:localPort:"), points, unsafe.Pointer(unsafe.StringData(addr+"\x00")), unsafe.Pointer(unsafe.StringData(port+"\x00")))
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) ConfigureTLS(tls objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("configureTLS:"), tls)
+	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("configureTLS:"), tls)
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) CreateSecureConnectionParameterUseUDP(parameter VoidHandler, udp bool) objectivec.IObject {
 	_block0, _ := NewVoidBlock(parameter)
@@ -95,15 +95,15 @@ func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) DoInitNetwork(network ob
 	return objectivec.Object{ID: rv}
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) SetAWDLUseAWDL(awdl objectivec.IObject, awdl2 bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setAWDL:useAWDL:"), awdl, awdl2)
+	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setAWDL:useAWDL:"), awdl, awdl2)
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) SetProtocolStackFamily(stack objectivec.IObject, family uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setProtocolStack:family:"), stack, family)
 	return objectivec.Object{ID: rv}
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) SetupBonjourNameUseBonjourUseUDP(bonjour objectivec.IObject, name string, bonjour2 bool, udp bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setupBonjour:name:useBonjour:useUDP:"), bonjour, unsafe.Pointer(unsafe.StringData(name+"\x00")), bonjour2, udp)
+	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setupBonjour:name:useBonjour:useUDP:"), bonjour, unsafe.Pointer(unsafe.StringData(name+"\x00")), bonjour2, udp)
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) SetupListenerStateChangeHandlerUseUDP(handler objectivec.IObject, udp bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setupListenerStateChangeHandler:useUDP:"), handler, udp)
+	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("setupListenerStateChangeHandler:useUDP:"), handler, udp)
 }

@@ -55,8 +55,8 @@ func GTServiceProviderReplyStreamFromID(id objc.ID) GTServiceProviderReplyStream
 	return GTServiceProviderReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTServiceProviderReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTServiceProviderReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTServiceProviderReplyStream implements IGTServiceProviderReplyStream.
+var _ IGTServiceProviderReplyStream = GTServiceProviderReplyStream{}
 
 // An interface definition for the [GTServiceProviderReplyStream] class.
 //
@@ -65,7 +65,7 @@ func GTServiceProviderReplyStreamFromID(id objc.ID) GTServiceProviderReplyStream
 //   - [IGTServiceProviderReplyStream.NotifyServiceListChanged_ReplyConnection]
 //   - [IGTServiceProviderReplyStream.InitWithObserver]
 type IGTServiceProviderReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

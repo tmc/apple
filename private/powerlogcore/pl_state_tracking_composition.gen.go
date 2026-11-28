@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,32 +46,32 @@ func (pc PLStateTrackingCompositionClass) Alloc() PLStateTrackingComposition {
 
 // # Methods
 //
-//   - [PLStateTrackingComposition.HandleStateChange]
-//   - [PLStateTrackingComposition.InitializeState]
+//   - [PLStateTrackingComposition.EntryKeyToStateMap]
+//   - [PLStateTrackingComposition.SetEntryKeyToStateMap]
+//   - [PLStateTrackingComposition.ExecuteBlockCache]
+//   - [PLStateTrackingComposition.SetExecuteBlockCache]
 //   - [PLStateTrackingComposition.GetCurrState]
 //   - [PLStateTrackingComposition.GetLastState]
 //   - [PLStateTrackingComposition.GetStateBeforeDate]
 //   - [PLStateTrackingComposition.GetStateBeforeSystemStateChange]
 //   - [PLStateTrackingComposition.GetStateChangeTime]
 //   - [PLStateTrackingComposition.GetSystemStateChangeTime]
+//   - [PLStateTrackingComposition.HandleStateChange]
+//   - [PLStateTrackingComposition.InitializeState]
 //   - [PLStateTrackingComposition.RegisterForListeners]
 //   - [PLStateTrackingComposition.RegisterForStatesWithOperatorWithBlock]
+//   - [PLStateTrackingComposition.StateChangeMask]
+//   - [PLStateTrackingComposition.SetStateChangeMask]
+//   - [PLStateTrackingComposition.StateChangeNotifications]
+//   - [PLStateTrackingComposition.SetStateChangeNotifications]
 //   - [PLStateTrackingComposition.StateChanged]
+//   - [PLStateTrackingComposition.StateIDToStateMap]
+//   - [PLStateTrackingComposition.SetStateIDToStateMap]
+//   - [PLStateTrackingComposition.SystemStateChangeTime]
+//   - [PLStateTrackingComposition.SetSystemStateChangeTime]
 //   - [PLStateTrackingComposition.TriggerBlocks]
 //   - [PLStateTrackingComposition.WorkQueue]
 //   - [PLStateTrackingComposition.SetWorkQueue]
-//   - [PLStateTrackingComposition.ExecuteBlockCache]
-//   - [PLStateTrackingComposition.SetExecuteBlockCache]
-//   - [PLStateTrackingComposition.StateChangeNotifications]
-//   - [PLStateTrackingComposition.SetStateChangeNotifications]
-//   - [PLStateTrackingComposition.StateChangeMask]
-//   - [PLStateTrackingComposition.SetStateChangeMask]
-//   - [PLStateTrackingComposition.SystemStateChangeTime]
-//   - [PLStateTrackingComposition.SetSystemStateChangeTime]
-//   - [PLStateTrackingComposition.StateIDToStateMap]
-//   - [PLStateTrackingComposition.SetStateIDToStateMap]
-//   - [PLStateTrackingComposition.EntryKeyToStateMap]
-//   - [PLStateTrackingComposition.SetEntryKeyToStateMap]
 type PLStateTrackingComposition struct {
 	objectivec.Object
 }
@@ -88,63 +88,63 @@ var _ IPLStateTrackingComposition = PLStateTrackingComposition{}
 //
 // # Methods
 //
-//   - [IPLStateTrackingComposition.HandleStateChange]
-//   - [IPLStateTrackingComposition.InitializeState]
+//   - [IPLStateTrackingComposition.EntryKeyToStateMap]
+//   - [IPLStateTrackingComposition.SetEntryKeyToStateMap]
+//   - [IPLStateTrackingComposition.ExecuteBlockCache]
+//   - [IPLStateTrackingComposition.SetExecuteBlockCache]
 //   - [IPLStateTrackingComposition.GetCurrState]
 //   - [IPLStateTrackingComposition.GetLastState]
 //   - [IPLStateTrackingComposition.GetStateBeforeDate]
 //   - [IPLStateTrackingComposition.GetStateBeforeSystemStateChange]
 //   - [IPLStateTrackingComposition.GetStateChangeTime]
 //   - [IPLStateTrackingComposition.GetSystemStateChangeTime]
+//   - [IPLStateTrackingComposition.HandleStateChange]
+//   - [IPLStateTrackingComposition.InitializeState]
 //   - [IPLStateTrackingComposition.RegisterForListeners]
 //   - [IPLStateTrackingComposition.RegisterForStatesWithOperatorWithBlock]
+//   - [IPLStateTrackingComposition.StateChangeMask]
+//   - [IPLStateTrackingComposition.SetStateChangeMask]
+//   - [IPLStateTrackingComposition.StateChangeNotifications]
+//   - [IPLStateTrackingComposition.SetStateChangeNotifications]
 //   - [IPLStateTrackingComposition.StateChanged]
+//   - [IPLStateTrackingComposition.StateIDToStateMap]
+//   - [IPLStateTrackingComposition.SetStateIDToStateMap]
+//   - [IPLStateTrackingComposition.SystemStateChangeTime]
+//   - [IPLStateTrackingComposition.SetSystemStateChangeTime]
 //   - [IPLStateTrackingComposition.TriggerBlocks]
 //   - [IPLStateTrackingComposition.WorkQueue]
 //   - [IPLStateTrackingComposition.SetWorkQueue]
-//   - [IPLStateTrackingComposition.ExecuteBlockCache]
-//   - [IPLStateTrackingComposition.SetExecuteBlockCache]
-//   - [IPLStateTrackingComposition.StateChangeNotifications]
-//   - [IPLStateTrackingComposition.SetStateChangeNotifications]
-//   - [IPLStateTrackingComposition.StateChangeMask]
-//   - [IPLStateTrackingComposition.SetStateChangeMask]
-//   - [IPLStateTrackingComposition.SystemStateChangeTime]
-//   - [IPLStateTrackingComposition.SetSystemStateChangeTime]
-//   - [IPLStateTrackingComposition.StateIDToStateMap]
-//   - [IPLStateTrackingComposition.SetStateIDToStateMap]
-//   - [IPLStateTrackingComposition.EntryKeyToStateMap]
-//   - [IPLStateTrackingComposition.SetEntryKeyToStateMap]
 type IPLStateTrackingComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	HandleStateChange(change objectivec.IObject)
-	InitializeState() PLStateTrackingComposition
+	EntryKeyToStateMap() foundation.INSDictionary
+	SetEntryKeyToStateMap(value foundation.INSDictionary)
+	ExecuteBlockCache() foundation.INSDictionary
+	SetExecuteBlockCache(value foundation.INSDictionary)
 	GetCurrState(state uint64) objectivec.IObject
 	GetLastState(state uint64) objectivec.IObject
 	GetStateBeforeDate(state uint64, date objectivec.IObject) objectivec.IObject
 	GetStateBeforeSystemStateChange(change uint64) objectivec.IObject
 	GetStateChangeTime(time uint64) objectivec.IObject
 	GetSystemStateChangeTime() objectivec.IObject
+	HandleStateChange(change objectivec.IObject)
+	InitializeState()
 	RegisterForListeners()
-	RegisterForStatesWithOperatorWithBlock(states uint64, _operator objectivec.IObject, block unsafe.Pointer)
+	RegisterForStatesWithOperatorWithBlock(states uint64, operator objectivec.IObject, block VoidHandler)
+	StateChangeMask() uint64
+	SetStateChangeMask(value uint64)
+	StateChangeNotifications() foundation.INSArray
+	SetStateChangeNotifications(value foundation.INSArray)
 	StateChanged(changed uint64) bool
+	StateIDToStateMap() foundation.INSDictionary
+	SetStateIDToStateMap(value foundation.INSDictionary)
+	SystemStateChangeTime() foundation.NSDate
+	SetSystemStateChangeTime(value foundation.NSDate)
 	TriggerBlocks()
 	WorkQueue() objectivec.Object
 	SetWorkQueue(value objectivec.Object)
-	ExecuteBlockCache() foundation.INSDictionary
-	SetExecuteBlockCache(value foundation.INSDictionary)
-	StateChangeNotifications() foundation.INSArray
-	SetStateChangeNotifications(value foundation.INSArray)
-	StateChangeMask() uint64
-	SetStateChangeMask(value uint64)
-	SystemStateChangeTime() foundation.NSDate
-	SetSystemStateChangeTime(value foundation.NSDate)
-	StateIDToStateMap() foundation.INSDictionary
-	SetStateIDToStateMap(value foundation.INSDictionary)
-	EntryKeyToStateMap() foundation.INSDictionary
-	SetEntryKeyToStateMap(value foundation.INSDictionary)
 }
 
 // Init initializes the instance.
@@ -166,13 +166,6 @@ func NewPLStateTrackingComposition() PLStateTrackingComposition {
 	return rv
 }
 
-func (p PLStateTrackingComposition) HandleStateChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleStateChange:"), change)
-}
-func (p PLStateTrackingComposition) InitializeState() PLStateTrackingComposition {
-	rv := objc.SendIfResponds[PLStateTrackingComposition](p.ID, objc.Sel("initializeState"))
-	return rv
-}
 func (p PLStateTrackingComposition) GetCurrState(state uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getCurrState:"), state)
 	return objectivec.Object{ID: rv}
@@ -197,11 +190,18 @@ func (p PLStateTrackingComposition) GetSystemStateChangeTime() objectivec.IObjec
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getSystemStateChangeTime"))
 	return objectivec.Object{ID: rv}
 }
+func (p PLStateTrackingComposition) HandleStateChange(change objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleStateChange:"), change)
+}
+func (p PLStateTrackingComposition) InitializeState() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeState"))
+}
 func (p PLStateTrackingComposition) RegisterForListeners() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForListeners"))
 }
-func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlock(states uint64, _operator objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForStates:withOperator:withBlock:"), states, _operator, block)
+func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlock(states uint64, operator objectivec.IObject, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForStates:withOperator:withBlock:"), states, operator, _block2)
 }
 func (p PLStateTrackingComposition) StateChanged(changed uint64) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("stateChanged:"), changed)
@@ -211,20 +211,20 @@ func (p PLStateTrackingComposition) TriggerBlocks() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("triggerBlocks"))
 }
 
+func (_PLStateTrackingCompositionClass PLStateTrackingCompositionClass) RegisterState(state objc.Class) {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("registerState:"), state)
+}
 func (_PLStateTrackingCompositionClass PLStateTrackingCompositionClass) SharedInstance() PLStateTrackingComposition {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("sharedInstance"))
 	return PLStateTrackingCompositionFromID(rv)
 }
-func (_PLStateTrackingCompositionClass PLStateTrackingCompositionClass) RegisterState(state objectivec.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("registerState:"), state)
-}
 
-func (p PLStateTrackingComposition) WorkQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
+func (p PLStateTrackingComposition) EntryKeyToStateMap() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryKeyToStateMap"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (p PLStateTrackingComposition) SetWorkQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
+func (p PLStateTrackingComposition) SetEntryKeyToStateMap(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEntryKeyToStateMap:"), value)
 }
 func (p PLStateTrackingComposition) ExecuteBlockCache() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("executeBlockCache"))
@@ -233,13 +233,6 @@ func (p PLStateTrackingComposition) ExecuteBlockCache() foundation.INSDictionary
 func (p PLStateTrackingComposition) SetExecuteBlockCache(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setExecuteBlockCache:"), value)
 }
-func (p PLStateTrackingComposition) StateChangeNotifications() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateChangeNotifications"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (p PLStateTrackingComposition) SetStateChangeNotifications(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateChangeNotifications:"), value)
-}
 func (p PLStateTrackingComposition) StateChangeMask() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("stateChangeMask"))
 	return rv
@@ -247,12 +240,12 @@ func (p PLStateTrackingComposition) StateChangeMask() uint64 {
 func (p PLStateTrackingComposition) SetStateChangeMask(value uint64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateChangeMask:"), value)
 }
-func (p PLStateTrackingComposition) SystemStateChangeTime() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("systemStateChangeTime"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (p PLStateTrackingComposition) StateChangeNotifications() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateChangeNotifications"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (p PLStateTrackingComposition) SetSystemStateChangeTime(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSystemStateChangeTime:"), value)
+func (p PLStateTrackingComposition) SetStateChangeNotifications(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateChangeNotifications:"), value)
 }
 func (p PLStateTrackingComposition) StateIDToStateMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateIDToStateMap"))
@@ -261,10 +254,32 @@ func (p PLStateTrackingComposition) StateIDToStateMap() foundation.INSDictionary
 func (p PLStateTrackingComposition) SetStateIDToStateMap(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateIDToStateMap:"), value)
 }
-func (p PLStateTrackingComposition) EntryKeyToStateMap() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryKeyToStateMap"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
+func (p PLStateTrackingComposition) SystemStateChangeTime() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("systemStateChangeTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (p PLStateTrackingComposition) SetEntryKeyToStateMap(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEntryKeyToStateMap:"), value)
+func (p PLStateTrackingComposition) SetSystemStateChangeTime(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSystemStateChangeTime:"), value)
+}
+func (p PLStateTrackingComposition) WorkQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLStateTrackingComposition) SetWorkQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
+}
+
+// RegisterForStatesWithOperatorWithBlockSync is a synchronous wrapper around [PLStateTrackingComposition.RegisterForStatesWithOperatorWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlockSync(ctx context.Context, states uint64, operator objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.RegisterForStatesWithOperatorWithBlock(states, operator, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

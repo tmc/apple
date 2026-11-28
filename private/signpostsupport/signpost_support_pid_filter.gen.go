@@ -45,12 +45,12 @@ func (sc SignpostSupportPIDFilterClass) Alloc() SignpostSupportPIDFilter {
 
 // # Methods
 //
+//   - [SignpostSupportPIDFilter._compoundPredicateType]
+//   - [SignpostSupportPIDFilter._wantsNotEqual]
 //   - [SignpostSupportPIDFilter._wantsNotSubsystem]
 //   - [SignpostSupportPIDFilter.AddPIDNumber]
 //   - [SignpostSupportPIDFilter.AddPIDNumberSet]
 //   - [SignpostSupportPIDFilter.PassesPIDNumber]
-//   - [SignpostSupportPIDFilter._compoundPredicateType]
-//   - [SignpostSupportPIDFilter._wantsNotEqual]
 //   - [SignpostSupportPIDFilter.PidSet]
 //   - [SignpostSupportPIDFilter.PredicateEquivalent]
 type SignpostSupportPIDFilter struct {
@@ -69,12 +69,12 @@ var _ ISignpostSupportPIDFilter = SignpostSupportPIDFilter{}
 //
 // # Methods
 //
+//   - [ISignpostSupportPIDFilter._compoundPredicateType]
+//   - [ISignpostSupportPIDFilter._wantsNotEqual]
 //   - [ISignpostSupportPIDFilter._wantsNotSubsystem]
 //   - [ISignpostSupportPIDFilter.AddPIDNumber]
 //   - [ISignpostSupportPIDFilter.AddPIDNumberSet]
 //   - [ISignpostSupportPIDFilter.PassesPIDNumber]
-//   - [ISignpostSupportPIDFilter._compoundPredicateType]
-//   - [ISignpostSupportPIDFilter._wantsNotEqual]
 //   - [ISignpostSupportPIDFilter.PidSet]
 //   - [ISignpostSupportPIDFilter.PredicateEquivalent]
 type ISignpostSupportPIDFilter interface {
@@ -82,12 +82,12 @@ type ISignpostSupportPIDFilter interface {
 
 	// Topic: Methods
 
-	_wantsNotSubsystem() bool
-	AddPIDNumber(pidnumber objectivec.IObject)
-	AddPIDNumberSet(set objectivec.IObject)
-	PassesPIDNumber(pidnumber objectivec.IObject) bool
 	_compoundPredicateType() uint64
 	_wantsNotEqual() bool
+	_wantsNotSubsystem() bool
+	AddPIDNumber(pIDNumber objectivec.IObject)
+	AddPIDNumberSet(set objectivec.IObject)
+	PassesPIDNumber(pIDNumber objectivec.IObject) bool
 	PidSet() foundation.INSSet
 	PredicateEquivalent() foundation.NSPredicate
 }
@@ -129,14 +129,14 @@ func (s SignpostSupportPIDFilter) WantsNotSubsystem() (bool, error) {
 func (s SignpostSupportPIDFilter) CanWantsNotSubsystem() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_wantsNotSubsystem"))
 }
-func (s SignpostSupportPIDFilter) AddPIDNumber(pidnumber objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPIDNumber:"), pidnumber)
+func (s SignpostSupportPIDFilter) AddPIDNumber(pIDNumber objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPIDNumber:"), pIDNumber)
 }
 func (s SignpostSupportPIDFilter) AddPIDNumberSet(set objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPIDNumberSet:"), set)
 }
-func (s SignpostSupportPIDFilter) PassesPIDNumber(pidnumber objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesPIDNumber:"), pidnumber)
+func (s SignpostSupportPIDFilter) PassesPIDNumber(pIDNumber objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesPIDNumber:"), pIDNumber)
 	return rv
 }
 

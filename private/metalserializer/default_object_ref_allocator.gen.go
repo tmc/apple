@@ -45,13 +45,12 @@ func (dc DefaultObjectRefAllocatorClass) Alloc() DefaultObjectRefAllocator {
 
 // # Methods
 //
-//   - [DefaultObjectRefAllocator.Dealloc]
 //   - [DefaultObjectRefAllocator.AllocateObjectRef]
 //   - [DefaultObjectRefAllocator.ReleaseObjectRef]
+//   - [DefaultObjectRefAllocator.DebugDescription]
+//   - [DefaultObjectRefAllocator.Description]
 //   - [DefaultObjectRefAllocator.Hash]
 //   - [DefaultObjectRefAllocator.Superclass]
-//   - [DefaultObjectRefAllocator.Description]
-//   - [DefaultObjectRefAllocator.DebugDescription]
 type DefaultObjectRefAllocator struct {
 	objectivec.Object
 }
@@ -68,25 +67,23 @@ var _ IDefaultObjectRefAllocator = DefaultObjectRefAllocator{}
 //
 // # Methods
 //
-//   - [IDefaultObjectRefAllocator.Dealloc]
 //   - [IDefaultObjectRefAllocator.AllocateObjectRef]
 //   - [IDefaultObjectRefAllocator.ReleaseObjectRef]
+//   - [IDefaultObjectRefAllocator.DebugDescription]
+//   - [IDefaultObjectRefAllocator.Description]
 //   - [IDefaultObjectRefAllocator.Hash]
 //   - [IDefaultObjectRefAllocator.Superclass]
-//   - [IDefaultObjectRefAllocator.Description]
-//   - [IDefaultObjectRefAllocator.DebugDescription]
 type IDefaultObjectRefAllocator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
 	AllocateObjectRef() uint32
 	ReleaseObjectRef(ref uint32)
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -108,9 +105,6 @@ func NewDefaultObjectRefAllocator() DefaultObjectRefAllocator {
 	return rv
 }
 
-func (d DefaultObjectRefAllocator) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
 func (d DefaultObjectRefAllocator) AllocateObjectRef() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("allocateObjectRef"))
 	return rv
@@ -119,19 +113,19 @@ func (d DefaultObjectRefAllocator) ReleaseObjectRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("releaseObjectRef:"), ref)
 }
 
-func (d DefaultObjectRefAllocator) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("hash"))
-	return rv
-}
-func (d DefaultObjectRefAllocator) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](d.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (d DefaultObjectRefAllocator) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (d DefaultObjectRefAllocator) Description() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (d DefaultObjectRefAllocator) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (d DefaultObjectRefAllocator) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("hash"))
+	return rv
+}
+func (d DefaultObjectRefAllocator) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](d.ID, objc.Sel("superclass"))
+	return rv
 }

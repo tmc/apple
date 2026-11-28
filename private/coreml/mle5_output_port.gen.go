@@ -163,7 +163,7 @@ func (m MLE5OutputPort) PrepareWithOptionsError(options objectivec.IObject) (boo
 
 }
 func (m MLE5OutputPort) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLE5OutputPort) ReusableForOutputBackingWillBindDirectly(backing objectivec.IObject) (bool, bool) {
 	var directly bool

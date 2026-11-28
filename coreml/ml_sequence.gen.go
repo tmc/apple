@@ -213,7 +213,7 @@ func (s MLSequence) InitWithCoder(coder foundation.INSCoder) MLSequence {
 	return rv
 }
 func (s MLSequence) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The underlying type of the sequence’s elements.

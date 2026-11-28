@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +45,16 @@ func (gc GTReplayResponseClass) Alloc() GTReplayResponse {
 
 // # Methods
 //
+//   - [GTReplayResponse.Data]
+//   - [GTReplayResponse.SetData]
 //   - [GTReplayResponse.EncodeWithCoder]
+//   - [GTReplayResponse.Error]
+//   - [GTReplayResponse.SetError]
+//   - [GTReplayResponse.RequestID]
+//   - [GTReplayResponse.SetRequestID]
 //   - [GTReplayResponse.InitWithCoder]
 //   - [GTReplayResponse.Version]
 //   - [GTReplayResponse.SetVersion]
-//   - [GTReplayResponse.RequestID]
-//   - [GTReplayResponse.SetRequestID]
-//   - [GTReplayResponse.Data]
-//   - [GTReplayResponse.SetData]
-//   - [GTReplayResponse.Error]
-//   - [GTReplayResponse.SetError]
 type GTReplayResponse struct {
 	objectivec.Object
 }
@@ -72,31 +71,31 @@ var _ IGTReplayResponse = GTReplayResponse{}
 //
 // # Methods
 //
+//   - [IGTReplayResponse.Data]
+//   - [IGTReplayResponse.SetData]
 //   - [IGTReplayResponse.EncodeWithCoder]
+//   - [IGTReplayResponse.Error]
+//   - [IGTReplayResponse.SetError]
+//   - [IGTReplayResponse.RequestID]
+//   - [IGTReplayResponse.SetRequestID]
 //   - [IGTReplayResponse.InitWithCoder]
 //   - [IGTReplayResponse.Version]
 //   - [IGTReplayResponse.SetVersion]
-//   - [IGTReplayResponse.RequestID]
-//   - [IGTReplayResponse.SetRequestID]
-//   - [IGTReplayResponse.Data]
-//   - [IGTReplayResponse.SetData]
-//   - [IGTReplayResponse.Error]
-//   - [IGTReplayResponse.SetError]
 type IGTReplayResponse interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTReplayResponse
-	Version() unsafe.Pointer
-	SetVersion(value unsafe.Pointer)
-	RequestID() uint64
-	SetRequestID(value uint64)
 	Data() foundation.NSData
 	SetData(value foundation.NSData)
+	EncodeWithCoder(coder foundation.INSCoder)
 	Error() foundation.NSError
 	SetError(value foundation.NSError)
+	RequestID() uint64
+	SetRequestID(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTReplayResponse
+	Version() GTDataVersion
+	SetVersion(value GTDataVersion)
 }
 
 // Init initializes the instance.
@@ -137,20 +136,6 @@ func (_GTReplayResponseClass GTReplayResponseClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTReplayResponse) Version() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("version"))
-	return rv
-}
-func (g GTReplayResponse) SetVersion(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
-}
-func (g GTReplayResponse) RequestID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
-	return rv
-}
-func (g GTReplayResponse) SetRequestID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
-}
 func (g GTReplayResponse) Data() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
@@ -164,4 +149,18 @@ func (g GTReplayResponse) Error() foundation.NSError {
 }
 func (g GTReplayResponse) SetError(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+func (g GTReplayResponse) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTReplayResponse) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
+}
+func (g GTReplayResponse) Version() GTDataVersion {
+	rv := objc.SendIfResponds[GTDataVersion](g.ID, objc.Sel("version"))
+	return GTDataVersion(rv)
+}
+func (g GTReplayResponse) SetVersion(value GTDataVersion) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
 }

@@ -45,55 +45,55 @@ func (sc SSCAMetalLayerStatsClass) Alloc() SSCAMetalLayerStats {
 
 // # Methods
 //
-//   - [SSCAMetalLayerStats.DurationSeconds]
-//   - [SSCAMetalLayerStats.DurationMachContinuousTime]
-//   - [SSCAMetalLayerStats.DictionaryRepresentation]
-//   - [SSCAMetalLayerStats.DurationMs]
-//   - [SSCAMetalLayerStats.JsonDescription]
-//   - [SSCAMetalLayerStats.StartMs]
 //   - [SSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
 //   - [SSCAMetalLayerStats._dropOverallIntervals]
 //   - [SSCAMetalLayerStats._initEmpty]
 //   - [SSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation]
 //   - [SSCAMetalLayerStats.AccumulateFinishedInFlightStats]
 //   - [SSCAMetalLayerStats.AccumulateNewStats]
+//   - [SSCAMetalLayerStats.ActiveSeconds]
+//   - [SSCAMetalLayerStats.DictionaryRepresentation]
+//   - [SSCAMetalLayerStats.DurationMachContinuousTime]
+//   - [SSCAMetalLayerStats.DurationMs]
 //   - [SSCAMetalLayerStats.DurationNanoseconds]
+//   - [SSCAMetalLayerStats.DurationSeconds]
+//   - [SSCAMetalLayerStats.EndDate]
+//   - [SSCAMetalLayerStats.SetEndDate]
+//   - [SSCAMetalLayerStats.EndMachContinuousTime]
+//   - [SSCAMetalLayerStats.SetEndMachContinuousTime]
 //   - [SSCAMetalLayerStats.EndMs]
 //   - [SSCAMetalLayerStats.EndNanoseconds]
 //   - [SSCAMetalLayerStats.EndSeconds]
+//   - [SSCAMetalLayerStats.FrameOnGlassIntervalStats]
 //   - [SSCAMetalLayerStats.IncludeTimelines]
-//   - [SSCAMetalLayerStats.StartNanoseconds]
-//   - [SSCAMetalLayerStats.StartSeconds]
-//   - [SSCAMetalLayerStats.InitWithInFlightStats]
-//   - [SSCAMetalLayerStats.PresentedFrameStatsAggregation]
-//   - [SSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
-//   - [SSCAMetalLayerStats.SkippedFrameStatsAggregation]
-//   - [SSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
+//   - [SSCAMetalLayerStats.IntervalCount]
+//   - [SSCAMetalLayerStats.JsonDescription]
+//   - [SSCAMetalLayerStats.LateClientPresentStats]
 //   - [SSCAMetalLayerStats.LateClientPresentStatsAggregation]
 //   - [SSCAMetalLayerStats.SetLateClientPresentStatsAggregation]
+//   - [SSCAMetalLayerStats.LateOnGlassPresentStats]
 //   - [SSCAMetalLayerStats.LatePresentOnGlassStatsAggregation]
 //   - [SSCAMetalLayerStats.SetLatePresentOnGlassStatsAggregation]
-//   - [SSCAMetalLayerStats.StartMachContinuousTime]
-//   - [SSCAMetalLayerStats.SetStartMachContinuousTime]
-//   - [SSCAMetalLayerStats.EndMachContinuousTime]
-//   - [SSCAMetalLayerStats.SetEndMachContinuousTime]
+//   - [SSCAMetalLayerStats.PresentedFrameStats]
+//   - [SSCAMetalLayerStats.PresentedFrameStatsAggregation]
+//   - [SSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
+//   - [SSCAMetalLayerStats.SkippedFrameStats]
+//   - [SSCAMetalLayerStats.SkippedFrameStatsAggregation]
+//   - [SSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
 //   - [SSCAMetalLayerStats.StartDate]
 //   - [SSCAMetalLayerStats.SetStartDate]
-//   - [SSCAMetalLayerStats.EndDate]
-//   - [SSCAMetalLayerStats.SetEndDate]
+//   - [SSCAMetalLayerStats.StartMachContinuousTime]
+//   - [SSCAMetalLayerStats.SetStartMachContinuousTime]
+//   - [SSCAMetalLayerStats.StartMs]
+//   - [SSCAMetalLayerStats.StartNanoseconds]
+//   - [SSCAMetalLayerStats.StartSeconds]
 //   - [SSCAMetalLayerStats.TimebaseRatio]
-//   - [SSCAMetalLayerStats.IntervalCount]
 //   - [SSCAMetalLayerStats.TotalDurationSeconds]
-//   - [SSCAMetalLayerStats.ActiveSeconds]
-//   - [SSCAMetalLayerStats.PresentedFrameStats]
-//   - [SSCAMetalLayerStats.SkippedFrameStats]
-//   - [SSCAMetalLayerStats.FrameOnGlassIntervalStats]
-//   - [SSCAMetalLayerStats.LateClientPresentStats]
-//   - [SSCAMetalLayerStats.LateOnGlassPresentStats]
+//   - [SSCAMetalLayerStats.InitWithInFlightStats]
+//   - [SSCAMetalLayerStats.DebugDescription]
+//   - [SSCAMetalLayerStats.Description]
 //   - [SSCAMetalLayerStats.Hash]
 //   - [SSCAMetalLayerStats.Superclass]
-//   - [SSCAMetalLayerStats.Description]
-//   - [SSCAMetalLayerStats.DebugDescription]
 type SSCAMetalLayerStats struct {
 	objectivec.Object
 }
@@ -110,109 +110,109 @@ var _ ISSCAMetalLayerStats = SSCAMetalLayerStats{}
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerStats.DurationSeconds]
-//   - [ISSCAMetalLayerStats.DurationMachContinuousTime]
-//   - [ISSCAMetalLayerStats.DictionaryRepresentation]
-//   - [ISSCAMetalLayerStats.DurationMs]
-//   - [ISSCAMetalLayerStats.JsonDescription]
-//   - [ISSCAMetalLayerStats.StartMs]
 //   - [ISSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
 //   - [ISSCAMetalLayerStats._dropOverallIntervals]
 //   - [ISSCAMetalLayerStats._initEmpty]
 //   - [ISSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation]
 //   - [ISSCAMetalLayerStats.AccumulateFinishedInFlightStats]
 //   - [ISSCAMetalLayerStats.AccumulateNewStats]
+//   - [ISSCAMetalLayerStats.ActiveSeconds]
+//   - [ISSCAMetalLayerStats.DictionaryRepresentation]
+//   - [ISSCAMetalLayerStats.DurationMachContinuousTime]
+//   - [ISSCAMetalLayerStats.DurationMs]
 //   - [ISSCAMetalLayerStats.DurationNanoseconds]
+//   - [ISSCAMetalLayerStats.DurationSeconds]
+//   - [ISSCAMetalLayerStats.EndDate]
+//   - [ISSCAMetalLayerStats.SetEndDate]
+//   - [ISSCAMetalLayerStats.EndMachContinuousTime]
+//   - [ISSCAMetalLayerStats.SetEndMachContinuousTime]
 //   - [ISSCAMetalLayerStats.EndMs]
 //   - [ISSCAMetalLayerStats.EndNanoseconds]
 //   - [ISSCAMetalLayerStats.EndSeconds]
+//   - [ISSCAMetalLayerStats.FrameOnGlassIntervalStats]
 //   - [ISSCAMetalLayerStats.IncludeTimelines]
-//   - [ISSCAMetalLayerStats.StartNanoseconds]
-//   - [ISSCAMetalLayerStats.StartSeconds]
-//   - [ISSCAMetalLayerStats.InitWithInFlightStats]
-//   - [ISSCAMetalLayerStats.PresentedFrameStatsAggregation]
-//   - [ISSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
-//   - [ISSCAMetalLayerStats.SkippedFrameStatsAggregation]
-//   - [ISSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
+//   - [ISSCAMetalLayerStats.IntervalCount]
+//   - [ISSCAMetalLayerStats.JsonDescription]
+//   - [ISSCAMetalLayerStats.LateClientPresentStats]
 //   - [ISSCAMetalLayerStats.LateClientPresentStatsAggregation]
 //   - [ISSCAMetalLayerStats.SetLateClientPresentStatsAggregation]
+//   - [ISSCAMetalLayerStats.LateOnGlassPresentStats]
 //   - [ISSCAMetalLayerStats.LatePresentOnGlassStatsAggregation]
 //   - [ISSCAMetalLayerStats.SetLatePresentOnGlassStatsAggregation]
-//   - [ISSCAMetalLayerStats.StartMachContinuousTime]
-//   - [ISSCAMetalLayerStats.SetStartMachContinuousTime]
-//   - [ISSCAMetalLayerStats.EndMachContinuousTime]
-//   - [ISSCAMetalLayerStats.SetEndMachContinuousTime]
+//   - [ISSCAMetalLayerStats.PresentedFrameStats]
+//   - [ISSCAMetalLayerStats.PresentedFrameStatsAggregation]
+//   - [ISSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
+//   - [ISSCAMetalLayerStats.SkippedFrameStats]
+//   - [ISSCAMetalLayerStats.SkippedFrameStatsAggregation]
+//   - [ISSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
 //   - [ISSCAMetalLayerStats.StartDate]
 //   - [ISSCAMetalLayerStats.SetStartDate]
-//   - [ISSCAMetalLayerStats.EndDate]
-//   - [ISSCAMetalLayerStats.SetEndDate]
+//   - [ISSCAMetalLayerStats.StartMachContinuousTime]
+//   - [ISSCAMetalLayerStats.SetStartMachContinuousTime]
+//   - [ISSCAMetalLayerStats.StartMs]
+//   - [ISSCAMetalLayerStats.StartNanoseconds]
+//   - [ISSCAMetalLayerStats.StartSeconds]
 //   - [ISSCAMetalLayerStats.TimebaseRatio]
-//   - [ISSCAMetalLayerStats.IntervalCount]
 //   - [ISSCAMetalLayerStats.TotalDurationSeconds]
-//   - [ISSCAMetalLayerStats.ActiveSeconds]
-//   - [ISSCAMetalLayerStats.PresentedFrameStats]
-//   - [ISSCAMetalLayerStats.SkippedFrameStats]
-//   - [ISSCAMetalLayerStats.FrameOnGlassIntervalStats]
-//   - [ISSCAMetalLayerStats.LateClientPresentStats]
-//   - [ISSCAMetalLayerStats.LateOnGlassPresentStats]
+//   - [ISSCAMetalLayerStats.InitWithInFlightStats]
+//   - [ISSCAMetalLayerStats.DebugDescription]
+//   - [ISSCAMetalLayerStats.Description]
 //   - [ISSCAMetalLayerStats.Hash]
 //   - [ISSCAMetalLayerStats.Superclass]
-//   - [ISSCAMetalLayerStats.Description]
-//   - [ISSCAMetalLayerStats.DebugDescription]
 type ISSCAMetalLayerStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DurationSeconds() float32
-	DurationMachContinuousTime() uint64
-	DictionaryRepresentation() objectivec.IObject
-	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	_accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject
 	_dropOverallIntervals()
 	_initEmpty(empty float64) objectivec.IObject
 	_updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject)
 	AccumulateFinishedInFlightStats(stats objectivec.IObject) objectivec.IObject
 	AccumulateNewStats(stats objectivec.IObject) objectivec.IObject
+	ActiveSeconds() float64
+	DictionaryRepresentation() objectivec.IObject
+	DurationMachContinuousTime() uint64
+	DurationMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndDate() foundation.NSDate
+	SetEndDate(value foundation.NSDate)
+	EndMachContinuousTime() uint64
+	SetEndMachContinuousTime(value uint64)
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
+	FrameOnGlassIntervalStats() ISSCAMLDurationStats
 	IncludeTimelines() bool
-	StartNanoseconds() uint64
-	StartSeconds() float64
-	InitWithInFlightStats(stats objectivec.IObject) SSCAMetalLayerStats
-	PresentedFrameStatsAggregation() ISignpostAggregation
-	SetPresentedFrameStatsAggregation(value ISignpostAggregation)
-	SkippedFrameStatsAggregation() ISignpostAggregation
-	SetSkippedFrameStatsAggregation(value ISignpostAggregation)
+	IntervalCount() uint64
+	JsonDescription(description uint64) objectivec.IObject
+	LateClientPresentStats() ISSCAMLDurationStats
 	LateClientPresentStatsAggregation() ISignpostAggregation
 	SetLateClientPresentStatsAggregation(value ISignpostAggregation)
+	LateOnGlassPresentStats() ISSCAMLDurationStats
 	LatePresentOnGlassStatsAggregation() ISignpostAggregation
 	SetLatePresentOnGlassStatsAggregation(value ISignpostAggregation)
-	StartMachContinuousTime() uint64
-	SetStartMachContinuousTime(value uint64)
-	EndMachContinuousTime() uint64
-	SetEndMachContinuousTime(value uint64)
+	PresentedFrameStats() ISSCAMetalLayerFrameStats
+	PresentedFrameStatsAggregation() ISignpostAggregation
+	SetPresentedFrameStatsAggregation(value ISignpostAggregation)
+	SkippedFrameStats() ISSCAMetalLayerFrameStats
+	SkippedFrameStatsAggregation() ISignpostAggregation
+	SetSkippedFrameStatsAggregation(value ISignpostAggregation)
 	StartDate() foundation.NSDate
 	SetStartDate(value foundation.NSDate)
-	EndDate() foundation.NSDate
-	SetEndDate(value foundation.NSDate)
+	StartMachContinuousTime() uint64
+	SetStartMachContinuousTime(value uint64)
+	StartMs() float64
+	StartNanoseconds() uint64
+	StartSeconds() float64
 	TimebaseRatio() float64
-	IntervalCount() uint64
 	TotalDurationSeconds() float64
-	ActiveSeconds() float64
-	PresentedFrameStats() ISSCAMetalLayerFrameStats
-	SkippedFrameStats() ISSCAMetalLayerFrameStats
-	FrameOnGlassIntervalStats() ISSCAMLDurationStats
-	LateClientPresentStats() ISSCAMLDurationStats
-	LateOnGlassPresentStats() ISSCAMLDurationStats
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithInFlightStats(stats objectivec.IObject) SSCAMetalLayerStats
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -240,30 +240,6 @@ func NewSSCAMetalLayerStatsWithInFlightStats(stats objectivec.IObject) SSCAMetal
 	return SSCAMetalLayerStatsFromID(rv)
 }
 
-func (s SSCAMetalLayerStats) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
-}
-func (s SSCAMetalLayerStats) DurationMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerStats) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerStats) DurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
-	return rv
-}
-func (s SSCAMetalLayerStats) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerStats) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SSCAMetalLayerStats) _accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"), aggregations, aggregation, aggregation2, aggregation3, mct, mct2, date, date2)
 	return objectivec.Object{ID: rv}
@@ -344,8 +320,24 @@ func (s SSCAMetalLayerStats) AccumulateNewStats(stats objectivec.IObject) object
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("accumulateNewStats:"), stats)
 	return objectivec.Object{ID: rv}
 }
+func (s SSCAMetalLayerStats) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerStats) DurationMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerStats) DurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
+	return rv
+}
 func (s SSCAMetalLayerStats) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SSCAMetalLayerStats) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
 func (s SSCAMetalLayerStats) EndMs() float64 {
@@ -362,6 +354,14 @@ func (s SSCAMetalLayerStats) EndSeconds() float64 {
 }
 func (s SSCAMetalLayerStats) IncludeTimelines() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+	return rv
+}
+func (s SSCAMetalLayerStats) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerStats) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SSCAMetalLayerStats) StartNanoseconds() uint64 {
@@ -382,54 +382,17 @@ func (_SSCAMetalLayerStatsClass SSCAMetalLayerStatsClass) TotalStatsFromStatsArr
 	return objectivec.Object{ID: rv}
 }
 
-func (s SSCAMetalLayerStats) PresentedFrameStatsAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedFrameStatsAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SetPresentedFrameStatsAggregation(value ISignpostAggregation) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedFrameStatsAggregation:"), value)
-}
-func (s SSCAMetalLayerStats) SkippedFrameStatsAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStatsAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SetSkippedFrameStatsAggregation(value ISignpostAggregation) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSkippedFrameStatsAggregation:"), value)
-}
-func (s SSCAMetalLayerStats) LateClientPresentStatsAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateClientPresentStatsAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SetLateClientPresentStatsAggregation(value ISignpostAggregation) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLateClientPresentStatsAggregation:"), value)
-}
-func (s SSCAMetalLayerStats) LatePresentOnGlassStatsAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latePresentOnGlassStatsAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SetLatePresentOnGlassStatsAggregation(value ISignpostAggregation) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatePresentOnGlassStatsAggregation:"), value)
-}
-func (s SSCAMetalLayerStats) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+func (s SSCAMetalLayerStats) ActiveSeconds() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("activeSeconds"))
 	return rv
 }
-func (s SSCAMetalLayerStats) SetStartMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
+func (s SSCAMetalLayerStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSCAMetalLayerStats) EndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerStats) SetEndMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndMachContinuousTime:"), value)
-}
-func (s SSCAMetalLayerStats) StartDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SetStartDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+func (s SSCAMetalLayerStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerStats) EndDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
@@ -438,55 +401,92 @@ func (s SSCAMetalLayerStats) EndDate() foundation.NSDate {
 func (s SSCAMetalLayerStats) SetEndDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndDate:"), value)
 }
-func (s SSCAMetalLayerStats) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+func (s SSCAMetalLayerStats) EndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
 }
-func (s SSCAMetalLayerStats) IntervalCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("intervalCount"))
-	return rv
-}
-func (s SSCAMetalLayerStats) TotalDurationSeconds() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationSeconds"))
-	return rv
-}
-func (s SSCAMetalLayerStats) ActiveSeconds() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("activeSeconds"))
-	return rv
-}
-func (s SSCAMetalLayerStats) PresentedFrameStats() ISSCAMetalLayerFrameStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedFrameStats"))
-	return SSCAMetalLayerFrameStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) SkippedFrameStats() ISSCAMetalLayerFrameStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStats"))
-	return SSCAMetalLayerFrameStatsFromID(objc.ID(rv))
+func (s SSCAMetalLayerStats) SetEndMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndMachContinuousTime:"), value)
 }
 func (s SSCAMetalLayerStats) FrameOnGlassIntervalStats() ISSCAMLDurationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameOnGlassIntervalStats"))
-	return SSCAMLDurationStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) LateClientPresentStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateClientPresentStats"))
-	return SSCAMLDurationStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerStats) LateOnGlassPresentStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateOnGlassPresentStats"))
 	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerStats) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SSCAMetalLayerStats) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SSCAMetalLayerStats) IntervalCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("intervalCount"))
+	return rv
 }
-func (s SSCAMetalLayerStats) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerStats) LateClientPresentStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateClientPresentStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerStats) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerStats) LateClientPresentStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateClientPresentStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetLateClientPresentStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLateClientPresentStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) LateOnGlassPresentStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("lateOnGlassPresentStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) LatePresentOnGlassStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latePresentOnGlassStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetLatePresentOnGlassStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatePresentOnGlassStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) PresentedFrameStats() ISSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedFrameStats"))
+	return SSCAMetalLayerFrameStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) PresentedFrameStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedFrameStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetPresentedFrameStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedFrameStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) SkippedFrameStats() ISSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStats"))
+	return SSCAMetalLayerFrameStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SkippedFrameStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetSkippedFrameStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSkippedFrameStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) StartDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetStartDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+}
+func (s SSCAMetalLayerStats) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+	return rv
+}
+func (s SSCAMetalLayerStats) SetStartMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
+}
+func (s SSCAMetalLayerStats) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SSCAMetalLayerStats) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
+}
+func (s SSCAMetalLayerStats) TotalDurationSeconds() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationSeconds"))
+	return rv
 }

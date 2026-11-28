@@ -161,7 +161,7 @@ func (m MLBackgroundRunner) Start() byte {
 	return rv
 }
 func (m MLBackgroundRunner) Stop() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("stop"))
 }
 
 func (m MLBackgroundRunner) Activity() unsafe.Pointer {

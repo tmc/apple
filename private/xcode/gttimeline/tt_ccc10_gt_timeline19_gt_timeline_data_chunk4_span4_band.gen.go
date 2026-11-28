@@ -51,29 +51,16 @@ func BandFromID(id objc.ID) Band {
 	return Band{objectivec.Object{ID: id}}
 }
 
-// NOTE: Band struct embeds objectivec.Object (parent type unavailable) but
-// IBand embeds the parent interface; skip compile-time assertion.
+// Ensure Band implements IBand.
+var _ IBand = Band{}
 
 // An interface definition for the [Band] class.
 type IBand interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (b Band) Init() Band {
-	rv := objc.SendIfResponds[Band](b.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (b Band) Autorelease() Band {
 	rv := objc.SendIfResponds[Band](b.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewBand creates a new Band instance.
-func NewBand() Band {
-	class := getBandClass()
-	rv := objc.SendIfResponds[Band](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

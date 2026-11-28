@@ -3,10 +3,11 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/iokit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,21 +47,19 @@ func (pc PLIOHIDOperatorCompositionClass) Alloc() PLIOHIDOperatorComposition {
 
 // # Methods
 //
-//   - [PLIOHIDOperatorComposition.DoubleForKey]
 //   - [PLIOHIDOperatorComposition.DictionaryForKey]
-//   - [PLIOHIDOperatorComposition.Dealloc]
-//   - [PLIOHIDOperatorComposition.InitWithOperatorForService]
-//   - [PLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock]
-//   - [PLIOHIDOperatorComposition.Operator]
-//   - [PLIOHIDOperatorComposition.SetOperator]
+//   - [PLIOHIDOperatorComposition.DoubleForKey]
 //   - [PLIOHIDOperatorComposition.EventSystemClient]
 //   - [PLIOHIDOperatorComposition.SetEventSystemClient]
+//   - [PLIOHIDOperatorComposition.Operator]
+//   - [PLIOHIDOperatorComposition.SetOperator]
 //   - [PLIOHIDOperatorComposition.ServiceClients]
 //   - [PLIOHIDOperatorComposition.SetServiceClients]
 //   - [PLIOHIDOperatorComposition.ServiceName]
 //   - [PLIOHIDOperatorComposition.SetServiceName]
-//   - [PLIOHIDOperatorComposition.OperatorBlock]
 //   - [PLIOHIDOperatorComposition.SetOperatorBlock]
+//   - [PLIOHIDOperatorComposition.InitWithOperatorForService]
+//   - [PLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock]
 type PLIOHIDOperatorComposition struct {
 	objectivec.Object
 }
@@ -77,41 +76,37 @@ var _ IPLIOHIDOperatorComposition = PLIOHIDOperatorComposition{}
 //
 // # Methods
 //
-//   - [IPLIOHIDOperatorComposition.DoubleForKey]
 //   - [IPLIOHIDOperatorComposition.DictionaryForKey]
-//   - [IPLIOHIDOperatorComposition.Dealloc]
-//   - [IPLIOHIDOperatorComposition.InitWithOperatorForService]
-//   - [IPLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock]
-//   - [IPLIOHIDOperatorComposition.Operator]
-//   - [IPLIOHIDOperatorComposition.SetOperator]
+//   - [IPLIOHIDOperatorComposition.DoubleForKey]
 //   - [IPLIOHIDOperatorComposition.EventSystemClient]
 //   - [IPLIOHIDOperatorComposition.SetEventSystemClient]
+//   - [IPLIOHIDOperatorComposition.Operator]
+//   - [IPLIOHIDOperatorComposition.SetOperator]
 //   - [IPLIOHIDOperatorComposition.ServiceClients]
 //   - [IPLIOHIDOperatorComposition.SetServiceClients]
 //   - [IPLIOHIDOperatorComposition.ServiceName]
 //   - [IPLIOHIDOperatorComposition.SetServiceName]
-//   - [IPLIOHIDOperatorComposition.OperatorBlock]
 //   - [IPLIOHIDOperatorComposition.SetOperatorBlock]
+//   - [IPLIOHIDOperatorComposition.InitWithOperatorForService]
+//   - [IPLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock]
 type IPLIOHIDOperatorComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DoubleForKey(key objectivec.IObject) float64
 	DictionaryForKey(key objectivec.IObject) objectivec.IObject
-	Dealloc()
-	InitWithOperatorForService(_operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition
-	InitWithOperatorForServiceWithBlock(_operator objectivec.IObject, service objectivec.IObject, block unsafe.Pointer) PLIOHIDOperatorComposition
+	DoubleForKey(key objectivec.IObject) float64
+	EventSystemClient() iokit.IOHIDEventSystemClientRef
+	SetEventSystemClient(value iokit.IOHIDEventSystemClientRef)
 	Operator() IPLOperator
 	SetOperator(value IPLOperator)
-	EventSystemClient() unsafe.Pointer
-	SetEventSystemClient(value unsafe.Pointer)
 	ServiceClients() foundation.INSArray
 	SetServiceClients(value foundation.INSArray)
 	ServiceName() string
 	SetServiceName(value string)
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	SetOperatorBlock(block VoidHandler)
+	InitWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition
+	InitWithOperatorForServiceWithBlock(operator objectivec.IObject, service objectivec.IObject, block VoidHandler) PLIOHIDOperatorComposition
 }
 
 // Init initializes the instance.
@@ -133,51 +128,50 @@ func NewPLIOHIDOperatorComposition() PLIOHIDOperatorComposition {
 	return rv
 }
 
-func NewPLIOHIDOperatorCompositionWithOperatorForService(_operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
+func NewPLIOHIDOperatorCompositionWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
 	instance := getPLIOHIDOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forService:"), _operator, service)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forService:"), operator, service)
 	return PLIOHIDOperatorCompositionFromID(rv)
 }
 
-func NewPLIOHIDOperatorCompositionWithOperatorForServiceWithBlock(_operator objectivec.IObject, service objectivec.IObject, block unsafe.Pointer) PLIOHIDOperatorComposition {
-	instance := getPLIOHIDOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forService:withBlock:"), _operator, service, block)
-	return PLIOHIDOperatorCompositionFromID(rv)
-}
-
-func (p PLIOHIDOperatorComposition) DoubleForKey(key objectivec.IObject) float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("doubleForKey:"), key)
-	return rv
-}
 func (p PLIOHIDOperatorComposition) DictionaryForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dictionaryForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (p PLIOHIDOperatorComposition) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
-func (p PLIOHIDOperatorComposition) InitWithOperatorForService(_operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
-	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:"), _operator, service)
-	return rv
-}
-func (p PLIOHIDOperatorComposition) InitWithOperatorForServiceWithBlock(_operator objectivec.IObject, service objectivec.IObject, block unsafe.Pointer) PLIOHIDOperatorComposition {
-	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:withBlock:"), _operator, service, block)
+func (p PLIOHIDOperatorComposition) DoubleForKey(key objectivec.IObject) float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("doubleForKey:"), key)
 	return rv
 }
 
+var _pliohidoperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLIOHIDOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+}
+func (p PLIOHIDOperatorComposition) InitWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
+	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:"), operator, service)
+	return rv
+}
+func (p PLIOHIDOperatorComposition) InitWithOperatorForServiceWithBlock(operator objectivec.IObject, service objectivec.IObject, block VoidHandler) PLIOHIDOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:withBlock:"), operator, service, _block2)
+	return rv
+}
+
+func (p PLIOHIDOperatorComposition) EventSystemClient() iokit.IOHIDEventSystemClientRef {
+	rv := objc.SendIfResponds[iokit.IOHIDEventSystemClientRef](p.ID, objc.Sel("eventSystemClient"))
+	return iokit.IOHIDEventSystemClientRef(rv)
+}
+func (p PLIOHIDOperatorComposition) SetEventSystemClient(value iokit.IOHIDEventSystemClientRef) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEventSystemClient:"), value)
+}
 func (p PLIOHIDOperatorComposition) Operator() IPLOperator {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("operator"))
 	return PLOperatorFromID(objc.ID(rv))
 }
 func (p PLIOHIDOperatorComposition) SetOperator(value IPLOperator) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperator:"), value)
-}
-func (p PLIOHIDOperatorComposition) EventSystemClient() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("eventSystemClient"))
-	return rv
-}
-func (p PLIOHIDOperatorComposition) SetEventSystemClient(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEventSystemClient:"), value)
 }
 func (p PLIOHIDOperatorComposition) ServiceClients() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("serviceClients"))
@@ -193,10 +187,33 @@ func (p PLIOHIDOperatorComposition) ServiceName() string {
 func (p PLIOHIDOperatorComposition) SetServiceName(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setServiceName:"), objc.String(value))
 }
-func (p PLIOHIDOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
-	return rv
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLIOHIDOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLIOHIDOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLIOHIDOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithOperatorForServiceWithBlockSync is a synchronous wrapper around [PLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLIOHIDOperatorComposition) InitWithOperatorForServiceWithBlockSync(ctx context.Context, operator objectivec.IObject, service objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorForServiceWithBlock(operator, service, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

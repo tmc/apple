@@ -45,35 +45,34 @@ func (sc SignpostSupportValueStatsClass) Alloc() SignpostSupportValueStats {
 
 // # Methods
 //
-//   - [SignpostSupportValueStats.AddValuesCount]
-//   - [SignpostSupportValueStats.AddValue]
-//   - [SignpostSupportValueStats.Dealloc]
-//   - [SignpostSupportValueStats.DictionaryRepresentation]
-//   - [SignpostSupportValueStats.AddValues]
-//   - [SignpostSupportValueStats.JsonDescription]
 //   - [SignpostSupportValueStats._percentile]
 //   - [SignpostSupportValueStats._sortValuesIfNeeded]
-//   - [SignpostSupportValueStats.ValueForPercentile]
-//   - [SignpostSupportValueStats.InitWithCapacityUnitsLabel]
-//   - [SignpostSupportValueStats.InitWithValuesUnitsLabelSupportsDynamicPercentiles]
-//   - [SignpostSupportValueStats.Count]
-//   - [SignpostSupportValueStats.Sum]
+//   - [SignpostSupportValueStats.AddValue]
+//   - [SignpostSupportValueStats.AddValues]
+//   - [SignpostSupportValueStats.AddValuesCount]
 //   - [SignpostSupportValueStats.Average]
-//   - [SignpostSupportValueStats.Min]
+//   - [SignpostSupportValueStats.Count]
+//   - [SignpostSupportValueStats.DictionaryRepresentation]
+//   - [SignpostSupportValueStats.JsonDescription]
 //   - [SignpostSupportValueStats.Max]
-//   - [SignpostSupportValueStats.Variance]
-//   - [SignpostSupportValueStats.Stddev]
+//   - [SignpostSupportValueStats.Min]
 //   - [SignpostSupportValueStats.P50]
 //   - [SignpostSupportValueStats.P90]
 //   - [SignpostSupportValueStats.P95]
 //   - [SignpostSupportValueStats.P99]
+//   - [SignpostSupportValueStats.Stddev]
+//   - [SignpostSupportValueStats.Sum]
 //   - [SignpostSupportValueStats.SupportsDynamicPercentiles]
 //   - [SignpostSupportValueStats.SetSupportsDynamicPercentiles]
 //   - [SignpostSupportValueStats.UnitsLabel]
+//   - [SignpostSupportValueStats.ValueForPercentile]
+//   - [SignpostSupportValueStats.Variance]
+//   - [SignpostSupportValueStats.InitWithCapacityUnitsLabel]
+//   - [SignpostSupportValueStats.InitWithValuesUnitsLabelSupportsDynamicPercentiles]
+//   - [SignpostSupportValueStats.DebugDescription]
+//   - [SignpostSupportValueStats.Description]
 //   - [SignpostSupportValueStats.Hash]
 //   - [SignpostSupportValueStats.Superclass]
-//   - [SignpostSupportValueStats.Description]
-//   - [SignpostSupportValueStats.DebugDescription]
 type SignpostSupportValueStats struct {
 	objectivec.Object
 }
@@ -90,69 +89,67 @@ var _ ISignpostSupportValueStats = SignpostSupportValueStats{}
 //
 // # Methods
 //
-//   - [ISignpostSupportValueStats.AddValuesCount]
-//   - [ISignpostSupportValueStats.AddValue]
-//   - [ISignpostSupportValueStats.Dealloc]
-//   - [ISignpostSupportValueStats.DictionaryRepresentation]
-//   - [ISignpostSupportValueStats.AddValues]
-//   - [ISignpostSupportValueStats.JsonDescription]
 //   - [ISignpostSupportValueStats._percentile]
 //   - [ISignpostSupportValueStats._sortValuesIfNeeded]
-//   - [ISignpostSupportValueStats.ValueForPercentile]
-//   - [ISignpostSupportValueStats.InitWithCapacityUnitsLabel]
-//   - [ISignpostSupportValueStats.InitWithValuesUnitsLabelSupportsDynamicPercentiles]
-//   - [ISignpostSupportValueStats.Count]
-//   - [ISignpostSupportValueStats.Sum]
+//   - [ISignpostSupportValueStats.AddValue]
+//   - [ISignpostSupportValueStats.AddValues]
+//   - [ISignpostSupportValueStats.AddValuesCount]
 //   - [ISignpostSupportValueStats.Average]
-//   - [ISignpostSupportValueStats.Min]
+//   - [ISignpostSupportValueStats.Count]
+//   - [ISignpostSupportValueStats.DictionaryRepresentation]
+//   - [ISignpostSupportValueStats.JsonDescription]
 //   - [ISignpostSupportValueStats.Max]
-//   - [ISignpostSupportValueStats.Variance]
-//   - [ISignpostSupportValueStats.Stddev]
+//   - [ISignpostSupportValueStats.Min]
 //   - [ISignpostSupportValueStats.P50]
 //   - [ISignpostSupportValueStats.P90]
 //   - [ISignpostSupportValueStats.P95]
 //   - [ISignpostSupportValueStats.P99]
+//   - [ISignpostSupportValueStats.Stddev]
+//   - [ISignpostSupportValueStats.Sum]
 //   - [ISignpostSupportValueStats.SupportsDynamicPercentiles]
 //   - [ISignpostSupportValueStats.SetSupportsDynamicPercentiles]
 //   - [ISignpostSupportValueStats.UnitsLabel]
+//   - [ISignpostSupportValueStats.ValueForPercentile]
+//   - [ISignpostSupportValueStats.Variance]
+//   - [ISignpostSupportValueStats.InitWithCapacityUnitsLabel]
+//   - [ISignpostSupportValueStats.InitWithValuesUnitsLabelSupportsDynamicPercentiles]
+//   - [ISignpostSupportValueStats.DebugDescription]
+//   - [ISignpostSupportValueStats.Description]
 //   - [ISignpostSupportValueStats.Hash]
 //   - [ISignpostSupportValueStats.Superclass]
-//   - [ISignpostSupportValueStats.Description]
-//   - [ISignpostSupportValueStats.DebugDescription]
 type ISignpostSupportValueStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AddValuesCount(values []float64, count uint64)
-	AddValue(value float64)
-	Dealloc()
-	DictionaryRepresentation() objectivec.IObject
-	AddValues(values objectivec.IObject)
-	JsonDescription(description uint64) objectivec.IObject
 	_percentile(_percentile float64) float64
 	_sortValuesIfNeeded()
-	ValueForPercentile(percentile float64) objectivec.IObject
-	InitWithCapacityUnitsLabel(capacity uint64, label objectivec.IObject) SignpostSupportValueStats
-	InitWithValuesUnitsLabelSupportsDynamicPercentiles(values objectivec.IObject, label objectivec.IObject, percentiles bool) SignpostSupportValueStats
-	Count() uint64
-	Sum() float64
+	AddValue(value float64)
+	AddValues(values objectivec.IObject)
+	AddValuesCount(values []float64, count uint64)
 	Average() float64
-	Min() float64
+	Count() uint64
+	DictionaryRepresentation() objectivec.IObject
+	JsonDescription(description uint64) objectivec.IObject
 	Max() float64
-	Variance() float64
-	Stddev() float64
+	Min() float64
 	P50() float64
 	P90() float64
 	P95() float64
 	P99() float64
+	Stddev() float64
+	Sum() float64
 	SupportsDynamicPercentiles() bool
 	SetSupportsDynamicPercentiles(value bool)
 	UnitsLabel() string
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	ValueForPercentile(percentile float64) objectivec.IObject
+	Variance() float64
+	InitWithCapacityUnitsLabel(capacity uint64, label objectivec.IObject) SignpostSupportValueStats
+	InitWithValuesUnitsLabelSupportsDynamicPercentiles(values objectivec.IObject, label objectivec.IObject, percentiles bool) SignpostSupportValueStats
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -186,26 +183,6 @@ func NewSignpostSupportValueStatsWithValuesUnitsLabelSupportsDynamicPercentiles(
 	return SignpostSupportValueStatsFromID(rv)
 }
 
-func (s SignpostSupportValueStats) AddValuesCount(values []float64, count uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:count:"), objc.CArray(values), count)
-}
-func (s SignpostSupportValueStats) AddValue(value float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValue:"), value)
-}
-func (s SignpostSupportValueStats) Dealloc() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dealloc"))
-}
-func (s SignpostSupportValueStats) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostSupportValueStats) AddValues(values objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:"), values)
-}
-func (s SignpostSupportValueStats) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostSupportValueStats) _percentile(_percentile float64) float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("_percentile:"), _percentile)
 	return rv
@@ -242,6 +219,23 @@ func (s SignpostSupportValueStats) SortValuesIfNeeded() error {
 func (s SignpostSupportValueStats) CanSortValuesIfNeeded() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_sortValuesIfNeeded"))
 }
+func (s SignpostSupportValueStats) AddValue(value float64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValue:"), value)
+}
+func (s SignpostSupportValueStats) AddValues(values objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:"), values)
+}
+func (s SignpostSupportValueStats) AddValuesCount(values []float64, count uint64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:count:"), objc.CArray(values), count)
+}
+func (s SignpostSupportValueStats) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostSupportValueStats) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
 func (s SignpostSupportValueStats) ValueForPercentile(percentile float64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("valueForPercentile:"), percentile)
 	return objectivec.Object{ID: rv}
@@ -255,32 +249,32 @@ func (s SignpostSupportValueStats) InitWithValuesUnitsLabelSupportsDynamicPercen
 	return rv
 }
 
-func (s SignpostSupportValueStats) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
-	return rv
-}
-func (s SignpostSupportValueStats) Sum() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("sum"))
-	return rv
-}
 func (s SignpostSupportValueStats) Average() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("average"))
 	return rv
 }
-func (s SignpostSupportValueStats) Min() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("min"))
+func (s SignpostSupportValueStats) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
+	return rv
+}
+func (s SignpostSupportValueStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostSupportValueStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostSupportValueStats) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
 func (s SignpostSupportValueStats) Max() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("max"))
 	return rv
 }
-func (s SignpostSupportValueStats) Variance() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("variance"))
-	return rv
-}
-func (s SignpostSupportValueStats) Stddev() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddev"))
+func (s SignpostSupportValueStats) Min() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("min"))
 	return rv
 }
 func (s SignpostSupportValueStats) P50() float64 {
@@ -299,6 +293,18 @@ func (s SignpostSupportValueStats) P99() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("p99"))
 	return rv
 }
+func (s SignpostSupportValueStats) Stddev() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("stddev"))
+	return rv
+}
+func (s SignpostSupportValueStats) Sum() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("sum"))
+	return rv
+}
+func (s SignpostSupportValueStats) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
 func (s SignpostSupportValueStats) SupportsDynamicPercentiles() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("supportsDynamicPercentiles"))
 	return rv
@@ -310,19 +316,7 @@ func (s SignpostSupportValueStats) UnitsLabel() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unitsLabel"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostSupportValueStats) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+func (s SignpostSupportValueStats) Variance() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("variance"))
 	return rv
-}
-func (s SignpostSupportValueStats) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SignpostSupportValueStats) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostSupportValueStats) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

@@ -137,8 +137,8 @@ func (_DVTKTraceSessionConfigurationClass DVTKTraceSessionConfigurationClass) Su
 }
 
 func (d DVTKTraceSessionConfiguration) Bitmap() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("bitmap"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("bitmap"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DVTKTraceSessionConfiguration) SetBitmap(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBitmap:"), value)

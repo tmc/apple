@@ -490,6 +490,10 @@ type MessageInitData struct {
 	Field1 unsafe.Pointer
 }
 
+// NSZone
+type NSZone struct {
+}
+
 // OpaqueCUIRendererRef
 type OpaqueCUIRendererRef struct {
 }

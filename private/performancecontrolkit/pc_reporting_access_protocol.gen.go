@@ -11,26 +11,26 @@ import (
 type CLPCReportingAccess interface {
 	objectivec.IObject
 
-	// ReadDeltaStats protocol.
-	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
-
 	// EnableStatsError protocol.
 	EnableStatsError(stats objectivec.IObject) (bool, error)
 
-	// SetNumberOfThreadGroupsError protocol.
-	SetNumberOfThreadGroupsError(groups objectivec.IObject) error
-
-	// SetPreviousTimestampError protocol.
-	SetPreviousTimestampError(timestamp objectivec.IObject) error
-
 	// EnabledStats protocol.
 	EnabledStats() objectivec.IObject
+
+	// ReadDeltaStats protocol.
+	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
 
 	// ReadStats protocol.
 	ReadStats(stats []objectivec.IObject) objectivec.IObject
 
 	// SchemaIDForStatIDError protocol.
 	SchemaIDForStatIDError(id uint64) (uint64, error)
+
+	// SetNumberOfThreadGroupsError protocol.
+	SetNumberOfThreadGroupsError(groups objectivec.IObject) error
+
+	// SetPreviousTimestampError protocol.
+	SetPreviousTimestampError(timestamp objectivec.IObject) error
 
 	// SetTGSortingMetricError protocol.
 	SetTGSortingMetricError(metric uint64) (bool, error)
@@ -56,10 +56,6 @@ func CLPCReportingAccessObjectFromID(id objc.ID) CLPCReportingAccessObject {
 	}
 }
 
-func (o CLPCReportingAccessObject) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
-	return objectivec.Object{ID: rv}
-}
 func (o CLPCReportingAccessObject) EnableStatsError(stats objectivec.IObject) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("enableStats:error:"), stats)
 	if err != nil {
@@ -67,14 +63,12 @@ func (o CLPCReportingAccessObject) EnableStatsError(stats objectivec.IObject) (b
 	}
 	return rv, nil
 }
-func (o CLPCReportingAccessObject) SetNumberOfThreadGroupsError(groups objectivec.IObject) error {
-	return objc.CallWithError(o.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups)
-}
-func (o CLPCReportingAccessObject) SetPreviousTimestampError(timestamp objectivec.IObject) error {
-	return objc.CallWithError(o.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp)
-}
 func (o CLPCReportingAccessObject) EnabledStats() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("enabledStats"))
+	return objectivec.Object{ID: rv}
+}
+func (o CLPCReportingAccessObject) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
 	return objectivec.Object{ID: rv}
 }
 func (o CLPCReportingAccessObject) ReadStats(stats []objectivec.IObject) objectivec.IObject {
@@ -87,6 +81,12 @@ func (o CLPCReportingAccessObject) SchemaIDForStatIDError(id uint64) (uint64, er
 		return 0, err
 	}
 	return rv, nil
+}
+func (o CLPCReportingAccessObject) SetNumberOfThreadGroupsError(groups objectivec.IObject) error {
+	return objc.CallWithError(o.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups)
+}
+func (o CLPCReportingAccessObject) SetPreviousTimestampError(timestamp objectivec.IObject) error {
+	return objc.CallWithError(o.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp)
 }
 func (o CLPCReportingAccessObject) SetTGSortingMetricError(metric uint64) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setTGSortingMetric:error:"), metric)

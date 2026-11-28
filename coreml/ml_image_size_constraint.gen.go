@@ -182,7 +182,7 @@ func (i MLImageSizeConstraint) InitWithCoder(coder foundation.INSCoder) MLImageS
 	return rv
 }
 func (i MLImageSizeConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Indicator of which properties to inspect for this image size constraint.

@@ -3,8 +3,7 @@
 package ganache
 
 import (
-	"unsafe"
-
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -13,17 +12,17 @@ import (
 type NSDraggingSource interface {
 	objectivec.IObject
 
+	// DraggingSessionEndedAtPointOperation protocol.
+	DraggingSessionEndedAtPointOperation(session objectivec.IObject, point corefoundation.CGPoint, operation uint64)
+
+	// DraggingSessionMovedToPoint protocol.
+	DraggingSessionMovedToPoint(session objectivec.IObject, point corefoundation.CGPoint)
+
 	// DraggingSessionSourceOperationMaskForDraggingContext protocol.
 	DraggingSessionSourceOperationMaskForDraggingContext(session objectivec.IObject, context int64) uint64
 
 	// DraggingSessionWillBeginAtPoint protocol.
-	DraggingSessionWillBeginAtPoint(session objectivec.IObject, point unsafe.Pointer)
-
-	// DraggingSessionMovedToPoint protocol.
-	DraggingSessionMovedToPoint(session objectivec.IObject, point unsafe.Pointer)
-
-	// DraggingSessionEndedAtPointOperation protocol.
-	DraggingSessionEndedAtPointOperation(session objectivec.IObject, point unsafe.Pointer, operation uint64)
+	DraggingSessionWillBeginAtPoint(session objectivec.IObject, point corefoundation.CGPoint)
 
 	// IgnoreModifierKeysForDraggingSession protocol.
 	IgnoreModifierKeysForDraggingSession(session objectivec.IObject) bool
@@ -46,18 +45,18 @@ func NSDraggingSourceObjectFromID(id objc.ID) NSDraggingSourceObject {
 	}
 }
 
+func (o NSDraggingSourceObject) DraggingSessionEndedAtPointOperation(session objectivec.IObject, point corefoundation.CGPoint, operation uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, point, operation)
+}
+func (o NSDraggingSourceObject) DraggingSessionMovedToPoint(session objectivec.IObject, point corefoundation.CGPoint) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("draggingSession:movedToPoint:"), session, point)
+}
 func (o NSDraggingSourceObject) DraggingSessionSourceOperationMaskForDraggingContext(session objectivec.IObject, context int64) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("draggingSession:sourceOperationMaskForDraggingContext:"), session, context)
 	return rv
 }
-func (o NSDraggingSourceObject) DraggingSessionWillBeginAtPoint(session objectivec.IObject, point unsafe.Pointer) {
+func (o NSDraggingSourceObject) DraggingSessionWillBeginAtPoint(session objectivec.IObject, point corefoundation.CGPoint) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, point)
-}
-func (o NSDraggingSourceObject) DraggingSessionMovedToPoint(session objectivec.IObject, point unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("draggingSession:movedToPoint:"), session, point)
-}
-func (o NSDraggingSourceObject) DraggingSessionEndedAtPointOperation(session objectivec.IObject, point unsafe.Pointer, operation uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, point, operation)
 }
 func (o NSDraggingSourceObject) IgnoreModifierKeysForDraggingSession(session objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("ignoreModifierKeysForDraggingSession:"), session)

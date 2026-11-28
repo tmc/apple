@@ -1,3 +1,5 @@
+//go:build darwin && arm64
+
 #include "textflag.h"
 
 // func cvtF32ToF16(dst *byte, src *float32, n int)

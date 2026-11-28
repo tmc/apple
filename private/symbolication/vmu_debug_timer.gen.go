@@ -45,12 +45,12 @@ func (vc VMUDebugTimerClass) Alloc() VMUDebugTimer {
 
 // # Methods
 //
-//   - [VMUDebugTimer.Stop]
 //   - [VMUDebugTimer.EndEvent]
-//   - [VMUDebugTimer.StartWithCategoryMessage]
-//   - [VMUDebugTimer.StartWithMessage]
 //   - [VMUDebugTimer.LogHandle]
 //   - [VMUDebugTimer.SignpostID]
+//   - [VMUDebugTimer.StartWithCategoryMessage]
+//   - [VMUDebugTimer.StartWithMessage]
+//   - [VMUDebugTimer.Stop]
 type VMUDebugTimer struct {
 	objectivec.Object
 }
@@ -67,23 +67,23 @@ var _ IVMUDebugTimer = VMUDebugTimer{}
 //
 // # Methods
 //
-//   - [IVMUDebugTimer.Stop]
 //   - [IVMUDebugTimer.EndEvent]
-//   - [IVMUDebugTimer.StartWithCategoryMessage]
-//   - [IVMUDebugTimer.StartWithMessage]
 //   - [IVMUDebugTimer.LogHandle]
 //   - [IVMUDebugTimer.SignpostID]
+//   - [IVMUDebugTimer.StartWithCategoryMessage]
+//   - [IVMUDebugTimer.StartWithMessage]
+//   - [IVMUDebugTimer.Stop]
 type IVMUDebugTimer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Stop()
 	EndEvent(event string)
-	StartWithCategoryMessage(category string, message string)
-	StartWithMessage(message string)
 	LogHandle() objectivec.Object
 	SignpostID() uint64
+	StartWithCategoryMessage(category string, message string)
+	StartWithMessage(message string)
+	Stop()
 }
 
 // Init initializes the instance.
@@ -105,9 +105,6 @@ func NewVMUDebugTimer() VMUDebugTimer {
 	return rv
 }
 
-func (v VMUDebugTimer) Stop() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stop"))
-}
 func (v VMUDebugTimer) EndEvent(event string) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("endEvent:"), unsafe.Pointer(unsafe.StringData(event+"\x00")))
 }
@@ -117,13 +114,16 @@ func (v VMUDebugTimer) StartWithCategoryMessage(category string, message string)
 func (v VMUDebugTimer) StartWithMessage(message string) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("startWithMessage:"), unsafe.Pointer(unsafe.StringData(message+"\x00")))
 }
-
-func (_VMUDebugTimerClass VMUDebugTimerClass) SharedTimerIfCreated() VMUDebugTimer {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUDebugTimerClass.class), objc.Sel("sharedTimerIfCreated"))
-	return VMUDebugTimerFromID(rv)
+func (v VMUDebugTimer) Stop() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stop"))
 }
+
 func (_VMUDebugTimerClass VMUDebugTimerClass) SharedTimer() VMUDebugTimer {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUDebugTimerClass.class), objc.Sel("sharedTimer"))
+	return VMUDebugTimerFromID(rv)
+}
+func (_VMUDebugTimerClass VMUDebugTimerClass) SharedTimerIfCreated() VMUDebugTimer {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUDebugTimerClass.class), objc.Sel("sharedTimerIfCreated"))
 	return VMUDebugTimerFromID(rv)
 }
 

@@ -70,8 +70,8 @@ type ITTSRegexCaptureGroup interface {
 
 	// Topic: Methods
 
-	Utf8Range() foundation.Range
-	SetUtf8Range(value foundation.Range)
+	Utf8Range() foundation.NSRange
+	SetUtf8Range(value foundation.NSRange)
 }
 
 // Init initializes the instance.
@@ -93,10 +93,10 @@ func NewTTSRegexCaptureGroup() TTSRegexCaptureGroup {
 	return rv
 }
 
-func (t TTSRegexCaptureGroup) Utf8Range() foundation.Range {
+func (t TTSRegexCaptureGroup) Utf8Range() foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("utf8Range"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t TTSRegexCaptureGroup) SetUtf8Range(value foundation.Range) {
+func (t TTSRegexCaptureGroup) SetUtf8Range(value foundation.NSRange) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setUtf8Range:"), value)
 }

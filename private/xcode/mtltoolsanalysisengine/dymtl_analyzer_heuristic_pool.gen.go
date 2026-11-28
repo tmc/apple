@@ -4,6 +4,7 @@ package mtltoolsanalysisengine
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,6 +45,7 @@ func (dc DYMTLAnalyzerHeuristicPoolClass) Alloc() DYMTLAnalyzerHeuristicPool {
 
 // # Methods
 //
+//   - [DYMTLAnalyzerHeuristicPool.ProcessPreMirrorHeuristicsCaptureBlockModeFunctionIndex]
 //   - [DYMTLAnalyzerHeuristicPool.InitWithEngineGraphicsEngineID]
 type DYMTLAnalyzerHeuristicPool struct {
 	objectivec.Object
@@ -54,20 +56,23 @@ func DYMTLAnalyzerHeuristicPoolFromID(id objc.ID) DYMTLAnalyzerHeuristicPool {
 	return DYMTLAnalyzerHeuristicPool{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLAnalyzerHeuristicPool struct embeds objectivec.Object (parent type unavailable) but
-// IDYMTLAnalyzerHeuristicPool embeds the parent interface; skip compile-time assertion.
+// NOTE: DYMTLAnalyzerHeuristicPool embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLAnalyzerHeuristicPool embeds IDYAnalyzerHeuristicPool, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLAnalyzerHeuristicPool] class.
 //
 // # Methods
 //
+//   - [IDYMTLAnalyzerHeuristicPool.ProcessPreMirrorHeuristicsCaptureBlockModeFunctionIndex]
 //   - [IDYMTLAnalyzerHeuristicPool.InitWithEngineGraphicsEngineID]
 type IDYMTLAnalyzerHeuristicPool interface {
 	IDYAnalyzerHeuristicPool
 
 	// Topic: Methods
 
-	InitWithEngineGraphicsEngineID(engine objectivec.IObject, graphicsEngineID uint64) DYMTLAnalyzerHeuristicPool
+	ProcessPreMirrorHeuristicsCaptureBlockModeFunctionIndex(heuristics *Function, mode int32, index int32)
+	InitWithEngineGraphicsEngineID(engine objectivec.IObject, id uint64) DYMTLAnalyzerHeuristicPool
 }
 
 // Init initializes the instance.
@@ -89,13 +94,16 @@ func NewDYMTLAnalyzerHeuristicPool() DYMTLAnalyzerHeuristicPool {
 	return rv
 }
 
-func NewDYMTLAnalyzerHeuristicPoolWithEngineGraphicsEngineID(engine objectivec.IObject, graphicsEngineID uint64) DYMTLAnalyzerHeuristicPool {
+func NewDYMTLAnalyzerHeuristicPoolWithEngineGraphicsEngineID(engine objectivec.IObject, id uint64) DYMTLAnalyzerHeuristicPool {
 	instance := getDYMTLAnalyzerHeuristicPoolClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:graphicsEngineID:"), engine, graphicsEngineID)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEngine:graphicsEngineID:"), engine, id)
 	return DYMTLAnalyzerHeuristicPoolFromID(rv)
 }
 
-func (d DYMTLAnalyzerHeuristicPool) InitWithEngineGraphicsEngineID(engine objectivec.IObject, graphicsEngineID uint64) DYMTLAnalyzerHeuristicPool {
-	rv := objc.SendIfResponds[DYMTLAnalyzerHeuristicPool](d.ID, objc.Sel("initWithEngine:graphicsEngineID:"), engine, graphicsEngineID)
+func (d DYMTLAnalyzerHeuristicPool) ProcessPreMirrorHeuristicsCaptureBlockModeFunctionIndex(heuristics *Function, mode int32, index int32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processPreMirrorHeuristics:captureBlockMode:functionIndex:"), unsafe.Pointer(heuristics), mode, index)
+}
+func (d DYMTLAnalyzerHeuristicPool) InitWithEngineGraphicsEngineID(engine objectivec.IObject, id uint64) DYMTLAnalyzerHeuristicPool {
+	rv := objc.SendIfResponds[DYMTLAnalyzerHeuristicPool](d.ID, objc.Sel("initWithEngine:graphicsEngineID:"), engine, id)
 	return rv
 }

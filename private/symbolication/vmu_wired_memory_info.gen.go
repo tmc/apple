@@ -45,14 +45,13 @@ func (vc VMUWiredMemoryInfoClass) Alloc() VMUWiredMemoryInfo {
 
 // # Methods
 //
-//   - [VMUWiredMemoryInfo.Sample]
-//   - [VMUWiredMemoryInfo.Dealloc]
 //   - [VMUWiredMemoryInfo.CounterInfo]
-//   - [VMUWiredMemoryInfo.VmRegionInfo]
-//   - [VMUWiredMemoryInfo.ZoneInfo]
 //   - [VMUWiredMemoryInfo.GetCounterNameForSite]
 //   - [VMUWiredMemoryInfo.GetTagNameForSite]
 //   - [VMUWiredMemoryInfo.ResetMachInfo]
+//   - [VMUWiredMemoryInfo.Sample]
+//   - [VMUWiredMemoryInfo.VmRegionInfo]
+//   - [VMUWiredMemoryInfo.ZoneInfo]
 //   - [VMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
 type VMUWiredMemoryInfo struct {
 	objectivec.Object
@@ -70,29 +69,27 @@ var _ IVMUWiredMemoryInfo = VMUWiredMemoryInfo{}
 //
 // # Methods
 //
-//   - [IVMUWiredMemoryInfo.Sample]
-//   - [IVMUWiredMemoryInfo.Dealloc]
 //   - [IVMUWiredMemoryInfo.CounterInfo]
-//   - [IVMUWiredMemoryInfo.VmRegionInfo]
-//   - [IVMUWiredMemoryInfo.ZoneInfo]
 //   - [IVMUWiredMemoryInfo.GetCounterNameForSite]
 //   - [IVMUWiredMemoryInfo.GetTagNameForSite]
 //   - [IVMUWiredMemoryInfo.ResetMachInfo]
+//   - [IVMUWiredMemoryInfo.Sample]
+//   - [IVMUWiredMemoryInfo.VmRegionInfo]
+//   - [IVMUWiredMemoryInfo.ZoneInfo]
 //   - [IVMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
 type IVMUWiredMemoryInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Sample() bool
-	Dealloc()
 	CounterInfo() objectivec.IObject
-	VmRegionInfo() objectivec.IObject
-	ZoneInfo() objectivec.IObject
 	GetCounterNameForSite(site uint64) objectivec.IObject
 	GetTagNameForSite(site uint64) objectivec.IObject
 	ResetMachInfo()
-	InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names unsafe.Pointer, count uint32, info unsafe.Pointer, count2 uint32, info2 unsafe.Pointer, count3 uint32) VMUWiredMemoryInfo
+	Sample() bool
+	VmRegionInfo() objectivec.IObject
+	ZoneInfo() objectivec.IObject
+	InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) VMUWiredMemoryInfo
 }
 
 // Init initializes the instance.
@@ -114,29 +111,14 @@ func NewVMUWiredMemoryInfo() VMUWiredMemoryInfo {
 	return rv
 }
 
-func NewVMUWiredMemoryInfoWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names unsafe.Pointer, count uint32, info unsafe.Pointer, count2 uint32, info2 unsafe.Pointer, count3 uint32) VMUWiredMemoryInfo {
+func NewVMUWiredMemoryInfoWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) VMUWiredMemoryInfo {
 	instance := getVMUWiredMemoryInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), names, count, info, count2, info2, count3)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), unsafe.Pointer(names), count, unsafe.Pointer(info), count2, unsafe.Pointer(info2), count3)
 	return VMUWiredMemoryInfoFromID(rv)
 }
 
-func (v VMUWiredMemoryInfo) Sample() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sample"))
-	return rv
-}
-func (v VMUWiredMemoryInfo) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUWiredMemoryInfo) CounterInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("counterInfo"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUWiredMemoryInfo) VmRegionInfo() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("vmRegionInfo"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUWiredMemoryInfo) ZoneInfo() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("zoneInfo"))
 	return objectivec.Object{ID: rv}
 }
 func (v VMUWiredMemoryInfo) GetCounterNameForSite(site uint64) objectivec.IObject {
@@ -150,7 +132,19 @@ func (v VMUWiredMemoryInfo) GetTagNameForSite(site uint64) objectivec.IObject {
 func (v VMUWiredMemoryInfo) ResetMachInfo() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resetMachInfo"))
 }
-func (v VMUWiredMemoryInfo) InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names unsafe.Pointer, count uint32, info unsafe.Pointer, count2 uint32, info2 unsafe.Pointer, count3 uint32) VMUWiredMemoryInfo {
-	rv := objc.SendIfResponds[VMUWiredMemoryInfo](v.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), names, count, info, count2, info2, count3)
+func (v VMUWiredMemoryInfo) Sample() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sample"))
+	return rv
+}
+func (v VMUWiredMemoryInfo) VmRegionInfo() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("vmRegionInfo"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUWiredMemoryInfo) ZoneInfo() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("zoneInfo"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUWiredMemoryInfo) InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) VMUWiredMemoryInfo {
+	rv := objc.SendIfResponds[VMUWiredMemoryInfo](v.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), unsafe.Pointer(names), count, unsafe.Pointer(info), count2, unsafe.Pointer(info2), count3)
 	return rv
 }

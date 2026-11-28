@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -14,7 +12,7 @@ type GTBulkDataService interface {
 	objectivec.IObject
 
 	// DownloadDataUsingTransferOptionsChunkHandler protocol.
-	DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler unsafe.Pointer)
+	DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler DataBoolErrorHandler)
 
 	// NewUploadWithDescriptorError protocol.
 	NewUploadWithDescriptorError(descriptor objectivec.IObject) (uint64, error)
@@ -40,8 +38,9 @@ func GTBulkDataServiceObjectFromID(id objc.ID) GTBulkDataServiceObject {
 	}
 }
 
-func (o GTBulkDataServiceObject) DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, handler)
+func (o GTBulkDataServiceObject) DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler DataBoolErrorHandler) {
+	_block2, _ := NewDataBoolErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, _block2)
 }
 func (o GTBulkDataServiceObject) NewUploadWithDescriptorError(descriptor objectivec.IObject) (uint64, error) {
 	rv, err := objc.SendWithError[uint64](o.ID, objc.Sel("newUploadWithDescriptor:error:"), descriptor)

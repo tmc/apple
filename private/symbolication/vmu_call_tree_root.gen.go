@@ -46,7 +46,6 @@ func (vc VMUCallTreeRootClass) Alloc() VMUCallTreeRoot {
 
 // # Methods
 //
-//   - [VMUCallTreeRoot.SetStackLogReader]
 //   - [VMUCallTreeRoot.AddBacktrace]
 //   - [VMUCallTreeRoot.AddBacktraceCountNumBytes]
 //   - [VMUCallTreeRoot.AddChildCountsIntoNode]
@@ -54,13 +53,14 @@ func (vc VMUCallTreeRootClass) Alloc() VMUCallTreeRoot {
 //   - [VMUCallTreeRoot.AddUniqueChildWithNameAddressCountNumBytesToNode]
 //   - [VMUCallTreeRoot.AddUniqueChildWithNameAddressCountNumBytesToNodeIsLeafNode]
 //   - [VMUCallTreeRoot.AllBacktracesHaveBeenAdded]
+//   - [VMUCallTreeRoot.BinaryImagesDescription]
+//   - [VMUCallTreeRoot.SetBinaryImagesDescription]
 //   - [VMUCallTreeRoot.DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion]
+//   - [VMUCallTreeRoot.SetStackLogReader]
 //   - [VMUCallTreeRoot.SetVMRegions]
 //   - [VMUCallTreeRoot.InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList]
 //   - [VMUCallTreeRoot.InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError]
 //   - [VMUCallTreeRoot.InitWithSymbolicatorSamplerOptions]
-//   - [VMUCallTreeRoot.BinaryImagesDescription]
-//   - [VMUCallTreeRoot.SetBinaryImagesDescription]
 type VMUCallTreeRoot struct {
 	VMUCallTreeNode
 }
@@ -77,7 +77,6 @@ var _ IVMUCallTreeRoot = VMUCallTreeRoot{}
 //
 // # Methods
 //
-//   - [IVMUCallTreeRoot.SetStackLogReader]
 //   - [IVMUCallTreeRoot.AddBacktrace]
 //   - [IVMUCallTreeRoot.AddBacktraceCountNumBytes]
 //   - [IVMUCallTreeRoot.AddChildCountsIntoNode]
@@ -85,19 +84,19 @@ var _ IVMUCallTreeRoot = VMUCallTreeRoot{}
 //   - [IVMUCallTreeRoot.AddUniqueChildWithNameAddressCountNumBytesToNode]
 //   - [IVMUCallTreeRoot.AddUniqueChildWithNameAddressCountNumBytesToNodeIsLeafNode]
 //   - [IVMUCallTreeRoot.AllBacktracesHaveBeenAdded]
+//   - [IVMUCallTreeRoot.BinaryImagesDescription]
+//   - [IVMUCallTreeRoot.SetBinaryImagesDescription]
 //   - [IVMUCallTreeRoot.DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion]
+//   - [IVMUCallTreeRoot.SetStackLogReader]
 //   - [IVMUCallTreeRoot.SetVMRegions]
 //   - [IVMUCallTreeRoot.InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList]
 //   - [IVMUCallTreeRoot.InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError]
 //   - [IVMUCallTreeRoot.InitWithSymbolicatorSamplerOptions]
-//   - [IVMUCallTreeRoot.BinaryImagesDescription]
-//   - [IVMUCallTreeRoot.SetBinaryImagesDescription]
 type IVMUCallTreeRoot interface {
 	IVMUCallTreeNode
 
 	// Topic: Methods
 
-	SetStackLogReader(reader objectivec.IObject)
 	AddBacktrace(backtrace objectivec.IObject) objectivec.IObject
 	AddBacktraceCountNumBytes(backtrace objectivec.IObject, count uint32, bytes uint64) objectivec.IObject
 	AddChildCountsIntoNode()
@@ -105,13 +104,14 @@ type IVMUCallTreeRoot interface {
 	AddUniqueChildWithNameAddressCountNumBytesToNode(name objectivec.IObject, address []uint64, count uint32, bytes uint64, node objectivec.IObject) objectivec.IObject
 	AddUniqueChildWithNameAddressCountNumBytesToNodeIsLeafNode(name objectivec.IObject, address []uint64, count uint32, bytes uint64, node objectivec.IObject, node2 bool) objectivec.IObject
 	AllBacktracesHaveBeenAdded()
-	DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject
-	SetVMRegions(vmregions objectivec.IObject)
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error)
-	InitWithSymbolicatorSamplerOptions(symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) VMUCallTreeRoot
 	BinaryImagesDescription() string
 	SetBinaryImagesDescription(value string)
+	DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject
+	SetStackLogReader(reader objectivec.IObject)
+	SetVMRegions(vMRegions objectivec.IObject)
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error)
+	InitWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) VMUCallTreeRoot
 }
 
 // Init initializes the instance.
@@ -159,15 +159,12 @@ func NewVMUCallTreeRootWithNameAddressCountNumBytes(name objectivec.IObject, add
 	return VMUCallTreeRootFromID(rv)
 }
 
-func NewVMUCallTreeRootWithSymbolicatorSamplerOptions(symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) VMUCallTreeRoot {
+func NewVMUCallTreeRootWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) VMUCallTreeRoot {
 	instance := getVMUCallTreeRootClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:sampler:options:"), symbolicator, sampler, options)
 	return VMUCallTreeRootFromID(rv)
 }
 
-func (v VMUCallTreeRoot) SetStackLogReader(reader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setStackLogReader:"), reader)
-}
 func (v VMUCallTreeRoot) AddBacktrace(backtrace objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addBacktrace:"), backtrace)
 	return objectivec.Object{ID: rv}
@@ -198,8 +195,11 @@ func (v VMUCallTreeRoot) DescriptionStringForAddressAtTimeLeafFrameStartOfRecurs
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionStringForAddress:atTime:leafFrame:startOfRecursion:"), address, time, frame, recursion)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUCallTreeRoot) SetVMRegions(vmregions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegions:"), vmregions)
+func (v VMUCallTreeRoot) SetStackLogReader(reader objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setStackLogReader:"), reader)
+}
+func (v VMUCallTreeRoot) SetVMRegions(vMRegions objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegions:"), vMRegions)
 }
 func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot {
 	rv := objc.SendIfResponds[VMUCallTreeRoot](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
@@ -207,7 +207,7 @@ func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryIm
 }
 func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUCallTreeRoot{}, foundation.NSErrorFrom(errorPtr)
@@ -215,7 +215,7 @@ func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryIm
 	return VMUCallTreeRootFromID(rv), nil
 
 }
-func (v VMUCallTreeRoot) InitWithSymbolicatorSamplerOptions(symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) VMUCallTreeRoot {
+func (v VMUCallTreeRoot) InitWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) VMUCallTreeRoot {
 	rv := objc.SendIfResponds[VMUCallTreeRoot](v.ID, objc.Sel("initWithSymbolicator:sampler:options:"), symbolicator, sampler, options)
 	return rv
 }

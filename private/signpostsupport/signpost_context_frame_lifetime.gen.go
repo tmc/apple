@@ -44,10 +44,10 @@ func (sc SignpostContextFrameLifetimeClass) Alloc() SignpostContextFrameLifetime
 
 // # Methods
 //
-//   - [SignpostContextFrameLifetime.InitWithFrameLifetimeContextInfo]
+//   - [SignpostContextFrameLifetime.ContextInfo]
 //   - [SignpostContextFrameLifetime.FrameSeed]
 //   - [SignpostContextFrameLifetime.ParentFrameLifetime]
-//   - [SignpostContextFrameLifetime.ContextInfo]
+//   - [SignpostContextFrameLifetime.InitWithFrameLifetimeContextInfo]
 type SignpostContextFrameLifetime struct {
 	SignpostAnimationSubInterval
 }
@@ -64,19 +64,19 @@ var _ ISignpostContextFrameLifetime = SignpostContextFrameLifetime{}
 //
 // # Methods
 //
-//   - [ISignpostContextFrameLifetime.InitWithFrameLifetimeContextInfo]
+//   - [ISignpostContextFrameLifetime.ContextInfo]
 //   - [ISignpostContextFrameLifetime.FrameSeed]
 //   - [ISignpostContextFrameLifetime.ParentFrameLifetime]
-//   - [ISignpostContextFrameLifetime.ContextInfo]
+//   - [ISignpostContextFrameLifetime.InitWithFrameLifetimeContextInfo]
 type ISignpostContextFrameLifetime interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	InitWithFrameLifetimeContextInfo(lifetime objectivec.IObject, info objectivec.IObject) SignpostContextFrameLifetime
+	ContextInfo() ISignpostContextInfo
 	FrameSeed() uint32
 	ParentFrameLifetime() ISignpostFrameLifetimeInterval
-	ContextInfo() ISignpostContextInfo
+	InitWithFrameLifetimeContextInfo(lifetime objectivec.IObject, info objectivec.IObject) SignpostContextFrameLifetime
 }
 
 // Init initializes the instance.
@@ -121,6 +121,10 @@ func (s SignpostContextFrameLifetime) InitWithFrameLifetimeContextInfo(lifetime 
 	return rv
 }
 
+func (s SignpostContextFrameLifetime) ContextInfo() ISignpostContextInfo {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contextInfo"))
+	return SignpostContextInfoFromID(objc.ID(rv))
+}
 func (s SignpostContextFrameLifetime) FrameSeed() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
 	return rv
@@ -128,8 +132,4 @@ func (s SignpostContextFrameLifetime) FrameSeed() uint32 {
 func (s SignpostContextFrameLifetime) ParentFrameLifetime() ISignpostFrameLifetimeInterval {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentFrameLifetime"))
 	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
-}
-func (s SignpostContextFrameLifetime) ContextInfo() ISignpostContextInfo {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contextInfo"))
-	return SignpostContextInfoFromID(objc.ID(rv))
 }

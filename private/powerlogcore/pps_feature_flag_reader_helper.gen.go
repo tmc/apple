@@ -46,10 +46,10 @@ func (pc PPSFeatureFlagReaderHelperClass) Alloc() PPSFeatureFlagReaderHelper {
 // # Methods
 //
 //   - [PPSFeatureFlagReaderHelper.CloseXPCConnection]
-//   - [PPSFeatureFlagReaderHelper.CreateXPCConnection]
-//   - [PPSFeatureFlagReaderHelper.GetFeatureFlags]
 //   - [PPSFeatureFlagReaderHelper.ConnectionToServer]
 //   - [PPSFeatureFlagReaderHelper.SetConnectionToServer]
+//   - [PPSFeatureFlagReaderHelper.CreateXPCConnection]
+//   - [PPSFeatureFlagReaderHelper.GetFeatureFlags]
 type PPSFeatureFlagReaderHelper struct {
 	objectivec.Object
 }
@@ -67,20 +67,20 @@ var _ IPPSFeatureFlagReaderHelper = PPSFeatureFlagReaderHelper{}
 // # Methods
 //
 //   - [IPPSFeatureFlagReaderHelper.CloseXPCConnection]
-//   - [IPPSFeatureFlagReaderHelper.CreateXPCConnection]
-//   - [IPPSFeatureFlagReaderHelper.GetFeatureFlags]
 //   - [IPPSFeatureFlagReaderHelper.ConnectionToServer]
 //   - [IPPSFeatureFlagReaderHelper.SetConnectionToServer]
+//   - [IPPSFeatureFlagReaderHelper.CreateXPCConnection]
+//   - [IPPSFeatureFlagReaderHelper.GetFeatureFlags]
 type IPPSFeatureFlagReaderHelper interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	CloseXPCConnection()
-	CreateXPCConnection() objectivec.IObject
-	GetFeatureFlags() objectivec.IObject
 	ConnectionToServer() foundation.NSXPCConnection
 	SetConnectionToServer(value foundation.NSXPCConnection)
+	CreateXPCConnection() objectivec.IObject
+	GetFeatureFlags() objectivec.IObject
 }
 
 // Init initializes the instance.

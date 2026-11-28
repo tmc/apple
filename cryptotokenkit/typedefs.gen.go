@@ -24,9 +24,9 @@ type TKTokenInstanceID = string
 // TKTokenObjectID is a unique and persistent identifier of a particular token object.
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKToken/ObjectID
-type TKTokenObjectID = objectivec.Object
+type TKTokenObjectID = objectivec.Id
 
 // TKTokenOperationConstraint is a token’s authentication constraint for a specific operation.
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenOperationConstraint
-type TKTokenOperationConstraint = objectivec.Object
+type TKTokenOperationConstraint = objectivec.Id

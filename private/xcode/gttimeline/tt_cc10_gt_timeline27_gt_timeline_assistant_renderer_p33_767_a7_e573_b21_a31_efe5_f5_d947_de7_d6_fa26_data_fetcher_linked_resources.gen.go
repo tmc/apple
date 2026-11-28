@@ -51,29 +51,16 @@ func DataFetcherLinkedResourcesFromID(id objc.ID) DataFetcherLinkedResources {
 	return DataFetcherLinkedResources{objectivec.Object{ID: id}}
 }
 
-// NOTE: DataFetcherLinkedResources struct embeds objectivec.Object (parent type unavailable) but
-// IDataFetcherLinkedResources embeds the parent interface; skip compile-time assertion.
+// Ensure DataFetcherLinkedResources implements IDataFetcherLinkedResources.
+var _ IDataFetcherLinkedResources = DataFetcherLinkedResources{}
 
 // An interface definition for the [DataFetcherLinkedResources] class.
 type IDataFetcherLinkedResources interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (d DataFetcherLinkedResources) Init() DataFetcherLinkedResources {
-	rv := objc.SendIfResponds[DataFetcherLinkedResources](d.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (d DataFetcherLinkedResources) Autorelease() DataFetcherLinkedResources {
 	rv := objc.SendIfResponds[DataFetcherLinkedResources](d.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewDataFetcherLinkedResources creates a new DataFetcherLinkedResources instance.
-func NewDataFetcherLinkedResources() DataFetcherLinkedResources {
-	class := getDataFetcherLinkedResourcesClass()
-	rv := objc.SendIfResponds[DataFetcherLinkedResources](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

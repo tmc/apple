@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,28 +47,23 @@ func (dc DvtVMUAutoreleasePoolsAnalyzerClass) Alloc() DvtVMUAutoreleasePoolsAnal
 
 // # Methods
 //
-//   - [DvtVMUAutoreleasePoolsAnalyzer.FindHottestEmptyAutoreleasePoolPage]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.MemoryTreeHeldByAutoreleasedNodeNode]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.ReattachAutoreleasePoolsChainFromHottestToColdest]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.IterateThroughPoolsPerThreadWithBlock]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.Dealloc]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.PopulateAutoreleasePoolsDetails]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.UnreferencedAutoreleasePoolNodes]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.SetUnreferencedAutoreleasePoolNodes]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.Detector]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolNodesByThreadIndex]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolNodesByThreadIndex]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolChain]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolChain]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.Offsets]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolNodesByThreadIndex]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolNodesByThreadIndex]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.Detector]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.FindHottestEmptyAutoreleasePoolPage]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.IterateThroughPoolsPerThreadWithBlock]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.MemoryTreeHeldByAutoreleasedNodeNode]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.PopulateAutoreleasePoolsDetails]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.ReachableOutsideOfAutoreleasePoolsMap]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.SetReachableOutsideOfAutoreleasePoolsMap]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.ReattachAutoreleasePoolsChainFromHottestToColdest]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.ThreadNamesByThreadIndex]
 //   - [DvtVMUAutoreleasePoolsAnalyzer.SetThreadNamesByThreadIndex]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.Options]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.SetOptions]
-//   - [DvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolsStatsInfo]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.UnreferencedAutoreleasePoolNodes]
+//   - [DvtVMUAutoreleasePoolsAnalyzer.SetUnreferencedAutoreleasePoolNodes]
 type DvtVMUAutoreleasePoolsAnalyzer struct {
 	DvtVMUAnalyzerBase
 }
@@ -89,55 +85,45 @@ var _ IDvtVMUAutoreleasePoolsAnalyzer = DvtVMUAutoreleasePoolsAnalyzer{}
 //
 // # Methods
 //
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.FindHottestEmptyAutoreleasePoolPage]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.MemoryTreeHeldByAutoreleasedNodeNode]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.ReattachAutoreleasePoolsChainFromHottestToColdest]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.IterateThroughPoolsPerThreadWithBlock]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.Dealloc]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.PopulateAutoreleasePoolsDetails]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.UnreferencedAutoreleasePoolNodes]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.SetUnreferencedAutoreleasePoolNodes]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.Detector]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolNodesByThreadIndex]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolNodesByThreadIndex]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolChain]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolChain]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.Offsets]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolNodesByThreadIndex]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.SetAutoreleasePoolNodesByThreadIndex]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.Detector]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.FindHottestEmptyAutoreleasePoolPage]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.IterateThroughPoolsPerThreadWithBlock]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.MemoryTreeHeldByAutoreleasedNodeNode]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.PopulateAutoreleasePoolsDetails]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.ReachableOutsideOfAutoreleasePoolsMap]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.SetReachableOutsideOfAutoreleasePoolsMap]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.ReattachAutoreleasePoolsChainFromHottestToColdest]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.ThreadNamesByThreadIndex]
 //   - [IDvtVMUAutoreleasePoolsAnalyzer.SetThreadNamesByThreadIndex]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.Options]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.SetOptions]
-//   - [IDvtVMUAutoreleasePoolsAnalyzer.AutoreleasePoolsStatsInfo]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.UnreferencedAutoreleasePoolNodes]
+//   - [IDvtVMUAutoreleasePoolsAnalyzer.SetUnreferencedAutoreleasePoolNodes]
 type IDvtVMUAutoreleasePoolsAnalyzer interface {
 	IDvtVMUAnalyzerBase
 
 	// Topic: Methods
 
-	FindHottestEmptyAutoreleasePoolPage(page uint32) uint32
-	MemoryTreeHeldByAutoreleasedNodeNode(node []objectivec.IObject, node2 uint32) objectivec.IObject
-	ReattachAutoreleasePoolsChainFromHottestToColdest(coldest uint32) uint32
-	IterateThroughPoolsPerThreadWithBlock(thread uint32, block unsafe.Pointer)
-	Dealloc()
-	IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block unsafe.Pointer)
-	PopulateAutoreleasePoolsDetails()
-	UnreferencedAutoreleasePoolNodes() foundation.INSSet
-	SetUnreferencedAutoreleasePoolNodes(value foundation.INSSet)
-	Detector() IDvtVMULeakDetector
-	AutoreleasePoolNodesByThreadIndex() unsafe.Pointer
-	SetAutoreleasePoolNodesByThreadIndex(value *uint32)
 	AutoreleasePoolChain() unsafe.Pointer
-	SetAutoreleasePoolChain(value *uint32)
-	Offsets() unsafe.Pointer
+	SetAutoreleasePoolChain(value unsafe.Pointer)
+	AutoreleasePoolNodesByThreadIndex() unsafe.Pointer
+	SetAutoreleasePoolNodesByThreadIndex(value unsafe.Pointer)
+	Detector() IDvtVMULeakDetector
+	FindHottestEmptyAutoreleasePoolPage(page uint32) uint32
+	IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block VoidHandler)
+	IterateThroughPoolsPerThreadWithBlock(thread uint32, block VoidHandler)
+	MemoryTreeHeldByAutoreleasedNodeNode(node []objectivec.IObject, node2 uint32) objectivec.IObject
+	PopulateAutoreleasePoolsDetails()
 	ReachableOutsideOfAutoreleasePoolsMap() unsafe.Pointer
 	SetReachableOutsideOfAutoreleasePoolsMap(value unsafe.Pointer)
+	ReattachAutoreleasePoolsChainFromHottestToColdest(coldest uint32) uint32
 	ThreadNamesByThreadIndex() foundation.INSArray
 	SetThreadNamesByThreadIndex(value foundation.INSArray)
-	Options() unsafe.Pointer
-	SetOptions(value unsafe.Pointer)
-	AutoreleasePoolsStatsInfo() unsafe.Pointer
+	UnreferencedAutoreleasePoolNodes() foundation.INSSet
+	SetUnreferencedAutoreleasePoolNodes(value foundation.INSSet)
 }
 
 // Init initializes the instance.
@@ -159,7 +145,7 @@ func NewDvtVMUAutoreleasePoolsAnalyzer() DvtVMUAutoreleasePoolsAnalyzer {
 	return rv
 }
 
-func NewDVT_VMUAutoreleasePoolsAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAutoreleasePoolsAnalyzer {
+func NewDvtVMUAutoreleasePoolsAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAutoreleasePoolsAnalyzer {
 	instance := getDvtVMUAutoreleasePoolsAnalyzerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUAutoreleasePoolsAnalyzerFromID(rv)
@@ -169,55 +155,43 @@ func (d DvtVMUAutoreleasePoolsAnalyzer) FindHottestEmptyAutoreleasePoolPage(page
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("findHottestEmptyAutoreleasePoolPage:"), page)
 	return rv
 }
+func (d DvtVMUAutoreleasePoolsAnalyzer) IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block VoidHandler) {
+	_block3, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("iterateAutoreleasePoolsInThreadsGroupingByType:showVirtualSize:extraReleasesCount:withBlock:"), type_, size, count, _block3)
+}
+func (d DvtVMUAutoreleasePoolsAnalyzer) IterateThroughPoolsPerThreadWithBlock(thread uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("iterateThroughPoolsPerThread:withBlock:"), thread, _block1)
+}
 func (d DvtVMUAutoreleasePoolsAnalyzer) MemoryTreeHeldByAutoreleasedNodeNode(node []objectivec.IObject, node2 uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("memoryTreeHeldByAutoreleasedNode:node:"), objectivec.IObjectSliceToNSArray(node), node2)
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUAutoreleasePoolsAnalyzer) PopulateAutoreleasePoolsDetails() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateAutoreleasePoolsDetails"))
 }
 func (d DvtVMUAutoreleasePoolsAnalyzer) ReattachAutoreleasePoolsChainFromHottestToColdest(coldest uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("reattachAutoreleasePoolsChainFromHottestToColdest:"), coldest)
 	return rv
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) IterateThroughPoolsPerThreadWithBlock(thread uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("iterateThroughPoolsPerThread:withBlock:"), thread, block)
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("iterateAutoreleasePoolsInThreadsGroupingByType:showVirtualSize:extraReleasesCount:withBlock:"), type_, size, unsafe.Pointer(count), block)
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) PopulateAutoreleasePoolsDetails() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateAutoreleasePoolsDetails"))
-}
 
-func (d DvtVMUAutoreleasePoolsAnalyzer) UnreferencedAutoreleasePoolNodes() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unreferencedAutoreleasePoolNodes"))
-	return foundation.NSSetFromID(objc.ID(rv))
+func (d DvtVMUAutoreleasePoolsAnalyzer) AutoreleasePoolChain() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("autoreleasePoolChain"))
+	return rv
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) SetUnreferencedAutoreleasePoolNodes(value foundation.INSSet) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setUnreferencedAutoreleasePoolNodes:"), value)
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) Detector() IDvtVMULeakDetector {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("detector"))
-	return DvtVMULeakDetectorFromID(objc.ID(rv))
+func (d DvtVMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolChain(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAutoreleasePoolChain:"), value)
 }
 func (d DvtVMUAutoreleasePoolsAnalyzer) AutoreleasePoolNodesByThreadIndex() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("autoreleasePoolNodesByThreadIndex"))
 	return rv
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolNodesByThreadIndex(value *uint32) {
+func (d DvtVMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolNodesByThreadIndex(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAutoreleasePoolNodesByThreadIndex:"), value)
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) AutoreleasePoolChain() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("autoreleasePoolChain"))
-	return rv
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolChain(value *uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAutoreleasePoolChain:"), value)
-}
-func (d DvtVMUAutoreleasePoolsAnalyzer) Offsets() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("offsets"))
-	return rv
+func (d DvtVMUAutoreleasePoolsAnalyzer) Detector() IDvtVMULeakDetector {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("detector"))
+	return DvtVMULeakDetectorFromID(objc.ID(rv))
 }
 func (d DvtVMUAutoreleasePoolsAnalyzer) ReachableOutsideOfAutoreleasePoolsMap() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("reachableOutsideOfAutoreleasePoolsMap"))
@@ -233,14 +207,40 @@ func (d DvtVMUAutoreleasePoolsAnalyzer) ThreadNamesByThreadIndex() foundation.IN
 func (d DvtVMUAutoreleasePoolsAnalyzer) SetThreadNamesByThreadIndex(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setThreadNamesByThreadIndex:"), value)
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) Options() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("options"))
-	return rv
+func (d DvtVMUAutoreleasePoolsAnalyzer) UnreferencedAutoreleasePoolNodes() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unreferencedAutoreleasePoolNodes"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) SetOptions(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOptions:"), value)
+func (d DvtVMUAutoreleasePoolsAnalyzer) SetUnreferencedAutoreleasePoolNodes(value foundation.INSSet) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setUnreferencedAutoreleasePoolNodes:"), value)
 }
-func (d DvtVMUAutoreleasePoolsAnalyzer) AutoreleasePoolsStatsInfo() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("autoreleasePoolsStatsInfo"))
-	return rv
+
+// IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlockSync is a synchronous wrapper around [DvtVMUAutoreleasePoolsAnalyzer.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUAutoreleasePoolsAnalyzer) IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlockSync(ctx context.Context, type_ bool, size bool, count *uint32) error {
+	done := make(chan struct{}, 1)
+	d.IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_, size, count, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// IterateThroughPoolsPerThreadWithBlockSync is a synchronous wrapper around [DvtVMUAutoreleasePoolsAnalyzer.IterateThroughPoolsPerThreadWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUAutoreleasePoolsAnalyzer) IterateThroughPoolsPerThreadWithBlockSync(ctx context.Context, thread uint32) error {
+	done := make(chan struct{}, 1)
+	d.IterateThroughPoolsPerThreadWithBlock(thread, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

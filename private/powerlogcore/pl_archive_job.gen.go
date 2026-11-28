@@ -45,11 +45,19 @@ func (pc PLArchiveJobClass) Alloc() PLArchiveJob {
 
 // # Methods
 //
-//   - [PLArchiveJob.Run]
+//   - [PLArchiveJob.ArchiveEntry]
+//   - [PLArchiveJob.SetArchiveEntry]
+//   - [PLArchiveJob.Manager]
+//   - [PLArchiveJob.SetManager]
+//   - [PLArchiveJob.NumAttempts]
+//   - [PLArchiveJob.SetNumAttempts]
 //   - [PLArchiveJob.Recover]
 //   - [PLArchiveJob.RecoverCompress]
 //   - [PLArchiveJob.RecoverCopy]
 //   - [PLArchiveJob.RecoverTrim]
+//   - [PLArchiveJob.Run]
+//   - [PLArchiveJob.Stage]
+//   - [PLArchiveJob.SetStage]
 //   - [PLArchiveJob.StageCompress]
 //   - [PLArchiveJob.StageCopy]
 //   - [PLArchiveJob.StageRemove]
@@ -57,17 +65,9 @@ func (pc PLArchiveJobClass) Alloc() PLArchiveJob {
 //   - [PLArchiveJob.StageTrim]
 //   - [PLArchiveJob.StartWatchdog]
 //   - [PLArchiveJob.StopWatchdog]
-//   - [PLArchiveJob.InitWithManagerAndArchiveEntry]
 //   - [PLArchiveJob.Watchdog]
 //   - [PLArchiveJob.SetWatchdog]
-//   - [PLArchiveJob.Manager]
-//   - [PLArchiveJob.SetManager]
-//   - [PLArchiveJob.ArchiveEntry]
-//   - [PLArchiveJob.SetArchiveEntry]
-//   - [PLArchiveJob.Stage]
-//   - [PLArchiveJob.SetStage]
-//   - [PLArchiveJob.NumAttempts]
-//   - [PLArchiveJob.SetNumAttempts]
+//   - [PLArchiveJob.InitWithManagerAndArchiveEntry]
 type PLArchiveJob struct {
 	objectivec.Object
 }
@@ -84,11 +84,19 @@ var _ IPLArchiveJob = PLArchiveJob{}
 //
 // # Methods
 //
-//   - [IPLArchiveJob.Run]
+//   - [IPLArchiveJob.ArchiveEntry]
+//   - [IPLArchiveJob.SetArchiveEntry]
+//   - [IPLArchiveJob.Manager]
+//   - [IPLArchiveJob.SetManager]
+//   - [IPLArchiveJob.NumAttempts]
+//   - [IPLArchiveJob.SetNumAttempts]
 //   - [IPLArchiveJob.Recover]
 //   - [IPLArchiveJob.RecoverCompress]
 //   - [IPLArchiveJob.RecoverCopy]
 //   - [IPLArchiveJob.RecoverTrim]
+//   - [IPLArchiveJob.Run]
+//   - [IPLArchiveJob.Stage]
+//   - [IPLArchiveJob.SetStage]
 //   - [IPLArchiveJob.StageCompress]
 //   - [IPLArchiveJob.StageCopy]
 //   - [IPLArchiveJob.StageRemove]
@@ -96,27 +104,27 @@ var _ IPLArchiveJob = PLArchiveJob{}
 //   - [IPLArchiveJob.StageTrim]
 //   - [IPLArchiveJob.StartWatchdog]
 //   - [IPLArchiveJob.StopWatchdog]
-//   - [IPLArchiveJob.InitWithManagerAndArchiveEntry]
 //   - [IPLArchiveJob.Watchdog]
 //   - [IPLArchiveJob.SetWatchdog]
-//   - [IPLArchiveJob.Manager]
-//   - [IPLArchiveJob.SetManager]
-//   - [IPLArchiveJob.ArchiveEntry]
-//   - [IPLArchiveJob.SetArchiveEntry]
-//   - [IPLArchiveJob.Stage]
-//   - [IPLArchiveJob.SetStage]
-//   - [IPLArchiveJob.NumAttempts]
-//   - [IPLArchiveJob.SetNumAttempts]
+//   - [IPLArchiveJob.InitWithManagerAndArchiveEntry]
 type IPLArchiveJob interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Run()
+	ArchiveEntry() IPLArchiveEntry
+	SetArchiveEntry(value IPLArchiveEntry)
+	Manager() unsafe.Pointer
+	SetManager(value unsafe.Pointer)
+	NumAttempts() uint64
+	SetNumAttempts(value uint64)
 	Recover()
 	RecoverCompress()
 	RecoverCopy()
 	RecoverTrim()
+	Run()
+	Stage() int64
+	SetStage(value int64)
 	StageCompress()
 	StageCopy()
 	StageRemove()
@@ -124,17 +132,9 @@ type IPLArchiveJob interface {
 	StageTrim()
 	StartWatchdog()
 	StopWatchdog()
-	InitWithManagerAndArchiveEntry(manager objectivec.IObject, entry objectivec.IObject) PLArchiveJob
 	Watchdog() IPLTimer
 	SetWatchdog(value IPLTimer)
-	Manager() unsafe.Pointer
-	SetManager(value unsafe.Pointer)
-	ArchiveEntry() IPLArchiveEntry
-	SetArchiveEntry(value IPLArchiveEntry)
-	Stage() int64
-	SetStage(value int64)
-	NumAttempts() uint64
-	SetNumAttempts(value uint64)
+	InitWithManagerAndArchiveEntry(manager objectivec.IObject, entry objectivec.IObject) PLArchiveJob
 }
 
 // Init initializes the instance.
@@ -162,9 +162,6 @@ func NewPLArchiveJobWithManagerAndArchiveEntry(manager objectivec.IObject, entry
 	return PLArchiveJobFromID(rv)
 }
 
-func (p PLArchiveJob) Run() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("run"))
-}
 func (p PLArchiveJob) Recover() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recover"))
 }
@@ -176,6 +173,9 @@ func (p PLArchiveJob) RecoverCopy() {
 }
 func (p PLArchiveJob) RecoverTrim() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recoverTrim"))
+}
+func (p PLArchiveJob) Run() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("run"))
 }
 func (p PLArchiveJob) StageCompress() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageCompress"))
@@ -203,25 +203,25 @@ func (p PLArchiveJob) InitWithManagerAndArchiveEntry(manager objectivec.IObject,
 	return rv
 }
 
+func (_PLArchiveJobClass PLArchiveJobClass) RecoverSelectorForStage(stage int64) objc.SEL {
+	rv := objc.SendIfResponds[objc.SEL](objc.ID(_PLArchiveJobClass.class), objc.Sel("recoverSelectorForStage:"), stage)
+	return rv
+}
+func (_PLArchiveJobClass PLArchiveJobClass) RunSelectorForStage(stage int64) objc.SEL {
+	rv := objc.SendIfResponds[objc.SEL](objc.ID(_PLArchiveJobClass.class), objc.Sel("runSelectorForStage:"), stage)
+	return rv
+}
 func (_PLArchiveJobClass PLArchiveJobClass) StorageQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveJobClass.class), objc.Sel("storageQueue"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLArchiveJobClass PLArchiveJobClass) RecoverSelectorForStage(stage int64) objectivec.SEL {
-	rv := objc.SendIfResponds[objc.SEL](objc.ID(_PLArchiveJobClass.class), objc.Sel("recoverSelectorForStage:"), stage)
-	return objectivec.SEL(rv)
-}
-func (_PLArchiveJobClass PLArchiveJobClass) RunSelectorForStage(stage int64) objectivec.SEL {
-	rv := objc.SendIfResponds[objc.SEL](objc.ID(_PLArchiveJobClass.class), objc.Sel("runSelectorForStage:"), stage)
-	return objectivec.SEL(rv)
-}
 
-func (p PLArchiveJob) Watchdog() IPLTimer {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("watchdog"))
-	return PLTimerFromID(objc.ID(rv))
+func (p PLArchiveJob) ArchiveEntry() IPLArchiveEntry {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("archiveEntry"))
+	return PLArchiveEntryFromID(objc.ID(rv))
 }
-func (p PLArchiveJob) SetWatchdog(value IPLTimer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWatchdog:"), value)
+func (p PLArchiveJob) SetArchiveEntry(value IPLArchiveEntry) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setArchiveEntry:"), value)
 }
 func (p PLArchiveJob) Manager() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("manager"))
@@ -230,12 +230,12 @@ func (p PLArchiveJob) Manager() unsafe.Pointer {
 func (p PLArchiveJob) SetManager(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setManager:"), value)
 }
-func (p PLArchiveJob) ArchiveEntry() IPLArchiveEntry {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("archiveEntry"))
-	return PLArchiveEntryFromID(objc.ID(rv))
+func (p PLArchiveJob) NumAttempts() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("numAttempts"))
+	return rv
 }
-func (p PLArchiveJob) SetArchiveEntry(value IPLArchiveEntry) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setArchiveEntry:"), value)
+func (p PLArchiveJob) SetNumAttempts(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNumAttempts:"), value)
 }
 func (p PLArchiveJob) Stage() int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("stage"))
@@ -244,10 +244,10 @@ func (p PLArchiveJob) Stage() int64 {
 func (p PLArchiveJob) SetStage(value int64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStage:"), value)
 }
-func (p PLArchiveJob) NumAttempts() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("numAttempts"))
-	return rv
+func (p PLArchiveJob) Watchdog() IPLTimer {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("watchdog"))
+	return PLTimerFromID(objc.ID(rv))
 }
-func (p PLArchiveJob) SetNumAttempts(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNumAttempts:"), value)
+func (p PLArchiveJob) SetWatchdog(value IPLTimer) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWatchdog:"), value)
 }

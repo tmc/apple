@@ -55,8 +55,8 @@ func GTErrorReportServiceReplyStreamFromID(id objc.ID) GTErrorReportServiceReply
 	return GTErrorReportServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTErrorReportServiceReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTErrorReportServiceReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTErrorReportServiceReplyStream implements IGTErrorReportServiceReplyStream.
+var _ IGTErrorReportServiceReplyStream = GTErrorReportServiceReplyStream{}
 
 // An interface definition for the [GTErrorReportServiceReplyStream] class.
 //
@@ -65,7 +65,7 @@ func GTErrorReportServiceReplyStreamFromID(id objc.ID) GTErrorReportServiceReply
 //   - [IGTErrorReportServiceReplyStream.NotifyRejectedConnections_ReplyConnection]
 //   - [IGTErrorReportServiceReplyStream.InitWithObserver]
 type IGTErrorReportServiceReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

@@ -141,8 +141,8 @@ type ITTSSubstitution interface {
 	SetOriginalString(value string)
 	Phonemes() string
 	SetPhonemes(value string)
-	ReplacementRange() foundation.Range
-	SetReplacementRange(value foundation.Range)
+	ReplacementRange() foundation.NSRange
+	SetReplacementRange(value foundation.NSRange)
 	ReplacementString() string
 	SetReplacementString(value string)
 	Uuid() foundation.NSUUID
@@ -254,11 +254,11 @@ func (t TTSSubstitution) Phonemes() string {
 func (t TTSSubstitution) SetPhonemes(value string) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setPhonemes:"), objc.String(value))
 }
-func (t TTSSubstitution) ReplacementRange() foundation.Range {
+func (t TTSSubstitution) ReplacementRange() foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("replacementRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t TTSSubstitution) SetReplacementRange(value foundation.Range) {
+func (t TTSSubstitution) SetReplacementRange(value foundation.NSRange) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setReplacementRange:"), value)
 }
 func (t TTSSubstitution) ReplacementString() string {

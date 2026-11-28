@@ -2528,6 +2528,15 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActive() bool {
 	return rv
 }
 
+// IsEdgeLightActiveChecked calls IsEdgeLightActive if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActiveChecked() (bool, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightActive")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightActive"}
+	}
+	return _AVCaptureDeviceClass.IsEdgeLightActive(), nil
+}
+
 // A class property indicating whether the Edge Light feature is currently
 // enabled in Control Center.
 //
@@ -2540,6 +2549,15 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightActive() bool {
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightEnabled() bool {
 	rv := objc.Send[bool](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightEnabled"))
 	return rv
+}
+
+// IsEdgeLightEnabledChecked calls IsEdgeLightEnabled if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsEdgeLightEnabledChecked() (bool, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVCaptureDeviceClass.class), objc.Sel("isEdgeLightEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightEnabled"}
+	}
+	return _AVCaptureDeviceClass.IsEdgeLightEnabled(), nil
 }
 
 // The device’s active microphone mode.

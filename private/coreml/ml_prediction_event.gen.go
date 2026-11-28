@@ -122,7 +122,7 @@ func (m MLPredictionEvent) LastReportedMetric() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (m MLPredictionEvent) MaybeLogPredictionEvent(event uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("maybeLogPredictionEvent:"), event)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("maybeLogPredictionEvent:"), event)
 }
 
 func (m MLPredictionEvent) BundleIdentifier() string {

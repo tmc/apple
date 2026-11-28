@@ -1809,12 +1809,12 @@ func GetNextProcess(pPSN *ProcessSerialNumber) int16 {
 	return result
 }
 
-var _getProcessBundleLocation func(psn *ProcessSerialNumber, location *uintptr) int32
+var _getProcessBundleLocation func(psn *ProcessSerialNumber, location *coreservices.FSRef) int32
 var _getProcessBundleLocationErr error
 
 // TryGetProcessBundleLocation is like [GetProcessBundleLocation] but returns an error
 // instead of panicking if GetProcessBundleLocation is unavailable at run time.
-func TryGetProcessBundleLocation(psn *ProcessSerialNumber, location *uintptr) (int32, error) {
+func TryGetProcessBundleLocation(psn *ProcessSerialNumber, location *coreservices.FSRef) (int32, error) {
 	if _getProcessBundleLocation == nil {
 		return 0, symbolCallError("GetProcessBundleLocation", "10.0", _getProcessBundleLocationErr)
 	}
@@ -1829,7 +1829,7 @@ func TryGetProcessBundleLocation(psn *ProcessSerialNumber, location *uintptr) (i
 // Deprecated: Deprecated since macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1501092-getprocessbundlelocation
-func GetProcessBundleLocation(psn *ProcessSerialNumber, location *uintptr) int32 {
+func GetProcessBundleLocation(psn *ProcessSerialNumber, location *coreservices.FSRef) int32 {
 	result, callErr := TryGetProcessBundleLocation(psn, location)
 	if callErr != nil {
 		panic(callErr)
@@ -2988,12 +2988,12 @@ func ICCountProfiles(inst ICInstance, count *int) int32 {
 	return result
 }
 
-var _iCCreateGURLEvent func(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) int32
+var _iCCreateGURLEvent func(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) int32
 var _iCCreateGURLEventErr error
 
 // TryICCreateGURLEvent is like [ICCreateGURLEvent] but returns an error
 // instead of panicking if ICCreateGURLEvent is unavailable at run time.
-func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) (int32, error) {
+func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) (int32, error) {
 	if _iCCreateGURLEvent == nil {
 		return 0, symbolCallError("ICCreateGURLEvent", "10.0", _iCCreateGURLEventErr)
 	}
@@ -3008,7 +3008,7 @@ func TryICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Han
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578532-iccreategurlevent
-func ICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AEDesc) int32 {
+func ICCreateGURLEvent(inst ICInstance, helperCreator uint32, urlH kernel.Handle, theEvent *coreservices.AppleEvent) int32 {
 	result, callErr := TryICCreateGURLEvent(inst, helperCreator, urlH, theEvent)
 	if callErr != nil {
 		panic(callErr)
@@ -3716,12 +3716,12 @@ func ICParseURL(inst ICInstance, hint unsafe.Pointer, data unsafe.Pointer, len_ 
 	return result
 }
 
-var _iCSendGURLEvent func(inst ICInstance, theEvent *coreservices.AEDesc) int32
+var _iCSendGURLEvent func(inst ICInstance, theEvent *coreservices.AppleEvent) int32
 var _iCSendGURLEventErr error
 
 // TryICSendGURLEvent is like [ICSendGURLEvent] but returns an error
 // instead of panicking if ICSendGURLEvent is unavailable at run time.
-func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AEDesc) (int32, error) {
+func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AppleEvent) (int32, error) {
 	if _iCSendGURLEvent == nil {
 		return 0, symbolCallError("ICSendGURLEvent", "10.0", _iCSendGURLEventErr)
 	}
@@ -3736,7 +3736,7 @@ func TryICSendGURLEvent(inst ICInstance, theEvent *coreservices.AEDesc) (int32, 
 // Deprecated: Deprecated since macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/applicationservices/1578487-icsendgurlevent
-func ICSendGURLEvent(inst ICInstance, theEvent *coreservices.AEDesc) int32 {
+func ICSendGURLEvent(inst ICInstance, theEvent *coreservices.AppleEvent) int32 {
 	result, callErr := TryICSendGURLEvent(inst, theEvent)
 	if callErr != nil {
 		panic(callErr)

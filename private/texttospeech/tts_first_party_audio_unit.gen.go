@@ -5,6 +5,7 @@ package texttospeech
 import (
 	"sync"
 
+	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -48,22 +49,20 @@ func (tc TTSFirstPartyAudioUnitClass) Alloc() TTSFirstPartyAudioUnit {
 //   - [TTSFirstPartyAudioUnit.SetChannel]
 //   - [TTSFirstPartyAudioUnit.DefaultSettingsForVoice]
 //   - [TTSFirstPartyAudioUnit.Echo]
-//   - [TTSFirstPartyAudioUnit.MessageChannelFor]
 //   - [TTSFirstPartyAudioUnit.PrewarmWithVoice]
 //   - [TTSFirstPartyAudioUnit.RequireFirstUnlockForVoiceLoad]
 //   - [TTSFirstPartyAudioUnit.VoicesExternallyManaged]
 type TTSFirstPartyAudioUnit struct {
-	objectivec.Object
+	avfaudio.AVSpeechSynthesisProviderAudioUnit
 }
 
 // TTSFirstPartyAudioUnitFromID constructs a [TTSFirstPartyAudioUnit] from an objc.ID.
 func TTSFirstPartyAudioUnitFromID(id objc.ID) TTSFirstPartyAudioUnit {
-	return TTSFirstPartyAudioUnit{objectivec.Object{ID: id}}
+	return TTSFirstPartyAudioUnit{AVSpeechSynthesisProviderAudioUnit: avfaudio.AVSpeechSynthesisProviderAudioUnitFromID(id)}
 }
 
-// NOTE: TTSFirstPartyAudioUnit embeds objectivec.Object because the parent type is
-// unavailable, but ITTSFirstPartyAudioUnit embeds IAVSpeechSynthesisProviderAudioUnit, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure TTSFirstPartyAudioUnit implements ITTSFirstPartyAudioUnit.
+var _ ITTSFirstPartyAudioUnit = TTSFirstPartyAudioUnit{}
 
 // An interface definition for the [TTSFirstPartyAudioUnit] class.
 //
@@ -73,12 +72,11 @@ func TTSFirstPartyAudioUnitFromID(id objc.ID) TTSFirstPartyAudioUnit {
 //   - [ITTSFirstPartyAudioUnit.SetChannel]
 //   - [ITTSFirstPartyAudioUnit.DefaultSettingsForVoice]
 //   - [ITTSFirstPartyAudioUnit.Echo]
-//   - [ITTSFirstPartyAudioUnit.MessageChannelFor]
 //   - [ITTSFirstPartyAudioUnit.PrewarmWithVoice]
 //   - [ITTSFirstPartyAudioUnit.RequireFirstUnlockForVoiceLoad]
 //   - [ITTSFirstPartyAudioUnit.VoicesExternallyManaged]
 type ITTSFirstPartyAudioUnit interface {
-	IAVSpeechSynthesisProviderAudioUnit
+	avfaudio.IAVSpeechSynthesisProviderAudioUnit
 
 	// Topic: Methods
 
@@ -86,7 +84,6 @@ type ITTSFirstPartyAudioUnit interface {
 	SetChannel(value ITTSAUMessagingAU)
 	DefaultSettingsForVoice(voice objectivec.IObject) objectivec.IObject
 	Echo(echo objectivec.IObject) objectivec.IObject
-	MessageChannelFor(for_ objectivec.IObject) objectivec.IObject
 	PrewarmWithVoice(voice objectivec.IObject)
 	RequireFirstUnlockForVoiceLoad() objectivec.IObject
 	VoicesExternallyManaged() objectivec.IObject
@@ -117,10 +114,6 @@ func (t TTSFirstPartyAudioUnit) DefaultSettingsForVoice(voice objectivec.IObject
 }
 func (t TTSFirstPartyAudioUnit) Echo(echo objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("echo:"), echo)
-	return objectivec.Object{ID: rv}
-}
-func (t TTSFirstPartyAudioUnit) MessageChannelFor(for_ objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("messageChannelFor:"), for_)
 	return objectivec.Object{ID: rv}
 }
 func (t TTSFirstPartyAudioUnit) PrewarmWithVoice(voice objectivec.IObject) {

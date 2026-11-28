@@ -45,29 +45,29 @@ func (pc PLSubmissionFileClass) Alloc() PLSubmissionFile {
 
 // # Methods
 //
-//   - [PLSubmissionFile.FileType]
-//   - [PLSubmissionFile.FilePath]
-//   - [PLSubmissionFile.Submit]
-//   - [PLSubmissionFile.FileExtension]
-//   - [PLSubmissionFile.CreateTagFileWithPathWithInfo]
-//   - [PLSubmissionFile.SubmitLogToiCloudWithWithCompress]
 //   - [PLSubmissionFile.CleanupTmpDirectory]
 //   - [PLSubmissionFile.CreateTagFileWithPath]
+//   - [PLSubmissionFile.CreateTagFileWithPathWithInfo]
 //   - [PLSubmissionFile.DecorateFile]
 //   - [PLSubmissionFile.DecorateFileAtPath]
-//   - [PLSubmissionFile.LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys]
-//   - [PLSubmissionFile.SetFileNameWithSubmissionTypeWithID]
-//   - [PLSubmissionFile.SubmitLogToDAWithBugType]
-//   - [PLSubmissionFile.SubmitLogToiCloudWithCompressWithCompress]
-//   - [PLSubmissionFile.InitWithConfig]
-//   - [PLSubmissionFile.TaskingConfig]
-//   - [PLSubmissionFile.SetTaskingConfig]
 //   - [PLSubmissionFile.Directory]
 //   - [PLSubmissionFile.SetDirectory]
+//   - [PLSubmissionFile.FileExtension]
 //   - [PLSubmissionFile.FileName]
 //   - [PLSubmissionFile.SetFileName]
+//   - [PLSubmissionFile.FilePath]
+//   - [PLSubmissionFile.FileType]
 //   - [PLSubmissionFile.ICloudUploadEnabled]
 //   - [PLSubmissionFile.SetICloudUploadEnabled]
+//   - [PLSubmissionFile.LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys]
+//   - [PLSubmissionFile.SetFileNameWithSubmissionTypeWithID]
+//   - [PLSubmissionFile.Submit]
+//   - [PLSubmissionFile.SubmitLogToDAWithBugType]
+//   - [PLSubmissionFile.SubmitLogToiCloudWithWithCompress]
+//   - [PLSubmissionFile.SubmitLogToiCloudWithCompressWithCompress]
+//   - [PLSubmissionFile.TaskingConfig]
+//   - [PLSubmissionFile.SetTaskingConfig]
+//   - [PLSubmissionFile.InitWithConfig]
 type PLSubmissionFile struct {
 	objectivec.Object
 }
@@ -84,57 +84,57 @@ var _ IPLSubmissionFile = PLSubmissionFile{}
 //
 // # Methods
 //
-//   - [IPLSubmissionFile.FileType]
-//   - [IPLSubmissionFile.FilePath]
-//   - [IPLSubmissionFile.Submit]
-//   - [IPLSubmissionFile.FileExtension]
-//   - [IPLSubmissionFile.CreateTagFileWithPathWithInfo]
-//   - [IPLSubmissionFile.SubmitLogToiCloudWithWithCompress]
 //   - [IPLSubmissionFile.CleanupTmpDirectory]
 //   - [IPLSubmissionFile.CreateTagFileWithPath]
+//   - [IPLSubmissionFile.CreateTagFileWithPathWithInfo]
 //   - [IPLSubmissionFile.DecorateFile]
 //   - [IPLSubmissionFile.DecorateFileAtPath]
-//   - [IPLSubmissionFile.LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys]
-//   - [IPLSubmissionFile.SetFileNameWithSubmissionTypeWithID]
-//   - [IPLSubmissionFile.SubmitLogToDAWithBugType]
-//   - [IPLSubmissionFile.SubmitLogToiCloudWithCompressWithCompress]
-//   - [IPLSubmissionFile.InitWithConfig]
-//   - [IPLSubmissionFile.TaskingConfig]
-//   - [IPLSubmissionFile.SetTaskingConfig]
 //   - [IPLSubmissionFile.Directory]
 //   - [IPLSubmissionFile.SetDirectory]
+//   - [IPLSubmissionFile.FileExtension]
 //   - [IPLSubmissionFile.FileName]
 //   - [IPLSubmissionFile.SetFileName]
+//   - [IPLSubmissionFile.FilePath]
+//   - [IPLSubmissionFile.FileType]
 //   - [IPLSubmissionFile.ICloudUploadEnabled]
 //   - [IPLSubmissionFile.SetICloudUploadEnabled]
+//   - [IPLSubmissionFile.LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys]
+//   - [IPLSubmissionFile.SetFileNameWithSubmissionTypeWithID]
+//   - [IPLSubmissionFile.Submit]
+//   - [IPLSubmissionFile.SubmitLogToDAWithBugType]
+//   - [IPLSubmissionFile.SubmitLogToiCloudWithWithCompress]
+//   - [IPLSubmissionFile.SubmitLogToiCloudWithCompressWithCompress]
+//   - [IPLSubmissionFile.TaskingConfig]
+//   - [IPLSubmissionFile.SetTaskingConfig]
+//   - [IPLSubmissionFile.InitWithConfig]
 type IPLSubmissionFile interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	FileType() objectivec.IObject
-	FilePath() objectivec.IObject
-	Submit()
-	FileExtension() objectivec.IObject
-	CreateTagFileWithPathWithInfo(path objectivec.IObject, info objectivec.IObject) bool
-	SubmitLogToiCloudWithWithCompress(cloud objectivec.IObject, compress bool)
 	CleanupTmpDirectory()
 	CreateTagFileWithPath(path objectivec.IObject) bool
+	CreateTagFileWithPathWithInfo(path objectivec.IObject, info objectivec.IObject) bool
 	DecorateFile()
 	DecorateFileAtPath(path objectivec.IObject)
-	LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys(type_ int, type_2 objectivec.IObject, keys objectivec.IObject)
-	SetFileNameWithSubmissionTypeWithID(type_ objectivec.IObject, id objectivec.IObject)
-	SubmitLogToDAWithBugType(type_ objectivec.IObject) int
-	SubmitLogToiCloudWithCompressWithCompress(compress bool)
-	InitWithConfig(config objectivec.IObject) PLSubmissionFile
-	TaskingConfig() IPLSubmissionConfig
-	SetTaskingConfig(value IPLSubmissionConfig)
 	Directory() string
 	SetDirectory(value string)
+	FileExtension() objectivec.IObject
 	FileName() string
 	SetFileName(value string)
+	FilePath() objectivec.IObject
+	FileType() objectivec.IObject
 	ICloudUploadEnabled() bool
 	SetICloudUploadEnabled(value bool)
+	LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys(type_ int32, type_2 objectivec.IObject, keys objectivec.IObject)
+	SetFileNameWithSubmissionTypeWithID(type_ objectivec.IObject, id objectivec.IObject)
+	Submit()
+	SubmitLogToDAWithBugType(type_ objectivec.IObject) int32
+	SubmitLogToiCloudWithWithCompress(cloud objectivec.IObject, compress bool)
+	SubmitLogToiCloudWithCompressWithCompress(compress bool)
+	TaskingConfig() IPLSubmissionConfig
+	SetTaskingConfig(value IPLSubmissionConfig)
+	InitWithConfig(config objectivec.IObject) PLSubmissionFile
 }
 
 // Init initializes the instance.
@@ -162,33 +162,15 @@ func NewPLSubmissionFileWithConfig(config objectivec.IObject) PLSubmissionFile {
 	return PLSubmissionFileFromID(rv)
 }
 
-func (p PLSubmissionFile) FileType() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileType"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLSubmissionFile) FilePath() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("filePath"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLSubmissionFile) Submit() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submit"))
-}
-func (p PLSubmissionFile) FileExtension() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileExtension"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLSubmissionFile) CreateTagFileWithPathWithInfo(path objectivec.IObject, info objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("createTagFileWithPath:withInfo:"), path, info)
-	return rv
-}
-func (p PLSubmissionFile) SubmitLogToiCloudWithWithCompress(cloud objectivec.IObject, compress bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitLogToiCloud:WithCompress:"), cloud, compress)
-}
 func (p PLSubmissionFile) CleanupTmpDirectory() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanupTmpDirectory"))
 }
 func (p PLSubmissionFile) CreateTagFileWithPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("createTagFileWithPath:"), path)
+	return rv
+}
+func (p PLSubmissionFile) CreateTagFileWithPathWithInfo(path objectivec.IObject, info objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("createTagFileWithPath:withInfo:"), path, info)
 	return rv
 }
 func (p PLSubmissionFile) DecorateFile() {
@@ -197,15 +179,33 @@ func (p PLSubmissionFile) DecorateFile() {
 func (p PLSubmissionFile) DecorateFileAtPath(path objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("decorateFileAtPath:"), path)
 }
-func (p PLSubmissionFile) LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys(type_ int, type_2 objectivec.IObject, keys objectivec.IObject) {
+func (p PLSubmissionFile) FileExtension() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileExtension"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLSubmissionFile) FilePath() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("filePath"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLSubmissionFile) FileType() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileType"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLSubmissionFile) LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys(type_ int32, type_2 objectivec.IObject, keys objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSubmissionResultToCAWithErrorType:withFileType:withOverrideKeys:"), type_, type_2, keys)
 }
 func (p PLSubmissionFile) SetFileNameWithSubmissionTypeWithID(type_ objectivec.IObject, id objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setFileNameWithSubmissionType:withID:"), type_, id)
 }
-func (p PLSubmissionFile) SubmitLogToDAWithBugType(type_ objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("submitLogToDAWithBugType:"), type_)
+func (p PLSubmissionFile) Submit() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submit"))
+}
+func (p PLSubmissionFile) SubmitLogToDAWithBugType(type_ objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("submitLogToDAWithBugType:"), type_)
 	return rv
+}
+func (p PLSubmissionFile) SubmitLogToiCloudWithWithCompress(cloud objectivec.IObject, compress bool) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitLogToiCloud:WithCompress:"), cloud, compress)
 }
 func (p PLSubmissionFile) SubmitLogToiCloudWithCompressWithCompress(compress bool) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitLogToiCloudWithCompress:"), compress)
@@ -215,13 +215,6 @@ func (p PLSubmissionFile) InitWithConfig(config objectivec.IObject) PLSubmission
 	return rv
 }
 
-func (p PLSubmissionFile) TaskingConfig() IPLSubmissionConfig {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingConfig"))
-	return PLSubmissionConfigFromID(objc.ID(rv))
-}
-func (p PLSubmissionFile) SetTaskingConfig(value IPLSubmissionConfig) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingConfig:"), value)
-}
 func (p PLSubmissionFile) Directory() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("directory"))
 	return foundation.NSStringFromID(rv).String()
@@ -242,4 +235,11 @@ func (p PLSubmissionFile) ICloudUploadEnabled() bool {
 }
 func (p PLSubmissionFile) SetICloudUploadEnabled(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setICloudUploadEnabled:"), value)
+}
+func (p PLSubmissionFile) TaskingConfig() IPLSubmissionConfig {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingConfig"))
+	return PLSubmissionConfigFromID(objc.ID(rv))
+}
+func (p PLSubmissionFile) SetTaskingConfig(value IPLSubmissionConfig) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingConfig:"), value)
 }

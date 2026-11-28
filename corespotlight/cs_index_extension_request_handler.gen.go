@@ -95,7 +95,6 @@ type ICSIndexExtensionRequestHandler interface {
 	SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex ICSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler)
 	// Tells the delegate that the framework updated the list of searchable items.
 	SearchableItemsDidUpdate(items []CSSearchableItem)
-	SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler)
 	// Requests that the delegate provide searchable items for the provided identifiers.
 	SearchableItemsForIdentifiersSearchableItemsHandler(identifiers []string, searchableItemsHandler CSSearchableItemArrayHandler)
 }
@@ -249,12 +248,6 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexReindexSearchableItemsWit
 // [CSSearchableItem.UpdateListenerOptions]: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableItem/UpdateListenerOptions-swift.struct
 func (c CSIndexExtensionRequestHandler) SearchableItemsDidUpdate(items []CSSearchableItem) {
 	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsDidUpdate:"), objectivec.IObjectSliceToNSArray(items))
-}
-
-// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:protectionClass:searchableItemsHandler:)
-func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) {
-	_block2, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
 }
 
 // Requests that the delegate provide searchable items for the provided

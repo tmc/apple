@@ -121,7 +121,7 @@ type ITTSSpeechString interface {
 	_insertTransformationForEncapsulatedTerminator(transformation objectivec.IObject, terminator bool)
 	_rangeIsValid(valid foundation.NSRange) bool
 	_transformedStringNonMutating() objectivec.IObject
-	_translateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) foundation.Range
+	_translateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) foundation.NSRange
 	DefrostedTransformedString() string
 	EncapsulateSubstringAtRangeWithPrefixAndSuffix(range_ foundation.NSRange, prefix objectivec.IObject, suffix objectivec.IObject) bool
 	Finalized() bool
@@ -136,7 +136,7 @@ type ITTSSpeechString interface {
 	SetTransformations(value foundation.INSArray)
 	TransformedString() string
 	SetTransformedString(value string)
-	TranslateRangeInTransformedString(string_ foundation.NSRange) foundation.Range
+	TranslateRangeInTransformedString(string_ foundation.NSRange) foundation.NSRange
 	Type() uint64
 	SetType(value uint64)
 	XmlEscaped() objectivec.IObject
@@ -237,16 +237,16 @@ func (t TTSSpeechString) TransformedStringNonMutating() (objectivec.IObject, err
 func (t TTSSpeechString) CanTransformedStringNonMutating() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_transformedStringNonMutating"))
 }
-func (t TTSSpeechString) _translateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) foundation.Range {
+func (t TTSSpeechString) _translateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("_translateRangeInTransformedString:withParent:"), string_, parent)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // TranslateRangeInTransformedStringWithParent is an exported wrapper for the private method _translateRangeInTransformedStringWithParent.
-func (t TTSSpeechString) TranslateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) (foundation.Range, error) {
+func (t TTSSpeechString) TranslateRangeInTransformedStringWithParent(string_ foundation.NSRange, parent objectivec.IObject) (foundation.NSRange, error) {
 	if !objc.RespondsToSelector(t.ID, objc.Sel("_translateRangeInTransformedString:withParent:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_translateRangeInTransformedString:withParent:"}
-		return *new(foundation.Range), err
+		return foundation.NSRange{}, err
 	}
 	return t._translateRangeInTransformedStringWithParent(string_, parent), nil
 }
@@ -270,9 +270,9 @@ func (t TTSSpeechString) TransformRangeTo(range_ foundation.NSRange, to objectiv
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("transformRange:to:"), range_, to)
 	return rv
 }
-func (t TTSSpeechString) TranslateRangeInTransformedString(string_ foundation.NSRange) foundation.Range {
+func (t TTSSpeechString) TranslateRangeInTransformedString(string_ foundation.NSRange) foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("translateRangeInTransformedString:"), string_)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 func (t TTSSpeechString) XmlEscaped() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("xmlEscaped"))

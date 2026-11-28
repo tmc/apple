@@ -406,7 +406,7 @@ func (m MLE5OutputPortBinder) BindAndReturnError() (bool, error) {
 
 }
 func (m MLE5OutputPortBinder) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLE5OutputPortBinder) ReusableForOutputBackingWillBindDirectly(backing objectivec.IObject) (bool, bool) {
 	var directly bool

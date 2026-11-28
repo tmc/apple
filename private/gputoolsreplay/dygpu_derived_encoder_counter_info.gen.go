@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +46,16 @@ func (dc DYGPUDerivedEncoderCounterInfoClass) Alloc() DYGPUDerivedEncoderCounter
 
 // # Methods
 //
-//   - [DYGPUDerivedEncoderCounterInfo.EncodeWithCoder]
 //   - [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedData]
 //   - [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedDataAtIndexWithBlock]
-//   - [DYGPUDerivedEncoderCounterInfo.InitWithCoder]
 //   - [DYGPUDerivedEncoderCounterInfo.DerivedCounterNames]
 //   - [DYGPUDerivedEncoderCounterInfo.SetDerivedCounterNames]
 //   - [DYGPUDerivedEncoderCounterInfo.DerivedCounters]
 //   - [DYGPUDerivedEncoderCounterInfo.SetDerivedCounters]
+//   - [DYGPUDerivedEncoderCounterInfo.EncodeWithCoder]
 //   - [DYGPUDerivedEncoderCounterInfo.EncoderInfos]
 //   - [DYGPUDerivedEncoderCounterInfo.SetEncoderInfos]
+//   - [DYGPUDerivedEncoderCounterInfo.InitWithCoder]
 type DYGPUDerivedEncoderCounterInfo struct {
 	objectivec.Object
 }
@@ -72,31 +72,31 @@ var _ IDYGPUDerivedEncoderCounterInfo = DYGPUDerivedEncoderCounterInfo{}
 //
 // # Methods
 //
-//   - [IDYGPUDerivedEncoderCounterInfo.EncodeWithCoder]
 //   - [IDYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedData]
 //   - [IDYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedDataAtIndexWithBlock]
-//   - [IDYGPUDerivedEncoderCounterInfo.InitWithCoder]
 //   - [IDYGPUDerivedEncoderCounterInfo.DerivedCounterNames]
 //   - [IDYGPUDerivedEncoderCounterInfo.SetDerivedCounterNames]
 //   - [IDYGPUDerivedEncoderCounterInfo.DerivedCounters]
 //   - [IDYGPUDerivedEncoderCounterInfo.SetDerivedCounters]
+//   - [IDYGPUDerivedEncoderCounterInfo.EncodeWithCoder]
 //   - [IDYGPUDerivedEncoderCounterInfo.EncoderInfos]
 //   - [IDYGPUDerivedEncoderCounterInfo.SetEncoderInfos]
+//   - [IDYGPUDerivedEncoderCounterInfo.InitWithCoder]
 type IDYGPUDerivedEncoderCounterInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	_enumerateEncoderDerivedData(data unsafe.Pointer)
-	_enumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block unsafe.Pointer)
-	InitWithCoder(coder foundation.INSCoder) DYGPUDerivedEncoderCounterInfo
+	_enumerateEncoderDerivedData(data VoidHandler)
+	_enumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler)
 	DerivedCounterNames() foundation.INSArray
 	SetDerivedCounterNames(value foundation.INSArray)
 	DerivedCounters() foundation.NSData
 	SetDerivedCounters(value foundation.NSData)
+	EncodeWithCoder(coder foundation.INSCoder)
 	EncoderInfos() foundation.NSData
 	SetEncoderInfos(value foundation.NSData)
+	InitWithCoder(coder foundation.INSCoder) DYGPUDerivedEncoderCounterInfo
 }
 
 // Init initializes the instance.
@@ -124,15 +124,13 @@ func NewDYGPUDerivedEncoderCounterInfoWithCoder(coder objectivec.IObject) DYGPUD
 	return DYGPUDerivedEncoderCounterInfoFromID(rv)
 }
 
-func (d DYGPUDerivedEncoderCounterInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enumerateEncoderDerivedData:"), data)
+func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedData(data VoidHandler) {
+	_block0, _ := NewVoidBlock(data)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enumerateEncoderDerivedData:"), _block0)
 }
 
 // EnumerateEncoderDerivedData is an exported wrapper for the private method _enumerateEncoderDerivedData.
-func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedData(data unsafe.Pointer) error {
+func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedData(data VoidHandler) error {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_enumerateEncoderDerivedData:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_enumerateEncoderDerivedData:"}
 		return err
@@ -145,12 +143,13 @@ func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedData(data unsafe.
 func (d DYGPUDerivedEncoderCounterInfo) CanEnumerateEncoderDerivedData() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_enumerateEncoderDerivedData:"))
 }
-func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enumerateEncoderDerivedDataAtIndex:withBlock:"), index, block)
+func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
 }
 
 // EnumerateEncoderDerivedDataAtIndexWithBlock is an exported wrapper for the private method _enumerateEncoderDerivedDataAtIndexWithBlock.
-func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block unsafe.Pointer) error {
+func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) error {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_enumerateEncoderDerivedDataAtIndex:withBlock:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_enumerateEncoderDerivedDataAtIndex:withBlock:"}
 		return err
@@ -162,6 +161,9 @@ func (d DYGPUDerivedEncoderCounterInfo) EnumerateEncoderDerivedDataAtIndexWithBl
 // CanEnumerateEncoderDerivedDataAtIndexWithBlock reports whether the receiver responds to the private selector _enumerateEncoderDerivedDataAtIndex:withBlock:.
 func (d DYGPUDerivedEncoderCounterInfo) CanEnumerateEncoderDerivedDataAtIndexWithBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_enumerateEncoderDerivedDataAtIndex:withBlock:"))
+}
+func (d DYGPUDerivedEncoderCounterInfo) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGPUDerivedEncoderCounterInfo) InitWithCoder(coder foundation.INSCoder) DYGPUDerivedEncoderCounterInfo {
 	rv := objc.SendIfResponds[DYGPUDerivedEncoderCounterInfo](d.ID, objc.Sel("initWithCoder:"), coder)
@@ -193,4 +195,34 @@ func (d DYGPUDerivedEncoderCounterInfo) EncoderInfos() foundation.NSData {
 }
 func (d DYGPUDerivedEncoderCounterInfo) SetEncoderInfos(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEncoderInfos:"), value)
+}
+
+// _enumerateEncoderDerivedDataSync is a synchronous wrapper around [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedData].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d._enumerateEncoderDerivedData(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// _enumerateEncoderDerivedDataAtIndexWithBlockSync is a synchronous wrapper around [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedDataAtIndexWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataAtIndexWithBlockSync(ctx context.Context, index uint32) error {
+	done := make(chan struct{}, 1)
+	d._enumerateEncoderDerivedDataAtIndexWithBlock(index, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

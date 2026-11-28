@@ -3,8 +3,8 @@
 package signpostcollection
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -50,26 +50,24 @@ func (sc SignpostSupportObjectSerializerClass) Alloc() SignpostSupportObjectSeri
 //   - [SignpostSupportObjectSerializer._dataArrayForSignpostSupportObjectArrayErrorOut]
 //   - [SignpostSupportObjectSerializer._hasProcessingBlocks]
 //   - [SignpostSupportObjectSerializer._sanityCheckParameters]
-//   - [SignpostSupportObjectSerializer.SerializeLogArchiveWithPathStartDateEndDateErrorOut]
-//   - [SignpostSupportObjectSerializer.SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut]
-//   - [SignpostSupportObjectSerializer.OutstandingSignpostObjects]
-//   - [SignpostSupportObjectSerializer.SetOutstandingSignpostObjects]
-//   - [SignpostSupportObjectSerializer.OutstandingLogMessage]
-//   - [SignpostSupportObjectSerializer.SetOutstandingLogMessage]
 //   - [SignpostSupportObjectSerializer.Extractor]
 //   - [SignpostSupportObjectSerializer.SetExtractor]
+//   - [SignpostSupportObjectSerializer.FilterConfiguration]
+//   - [SignpostSupportObjectSerializer.SetFilterConfiguration]
 //   - [SignpostSupportObjectSerializer.MaxBatchSize]
 //   - [SignpostSupportObjectSerializer.SetMaxBatchSize]
 //   - [SignpostSupportObjectSerializer.MaxBytesSize]
 //   - [SignpostSupportObjectSerializer.SetMaxBytesSize]
-//   - [SignpostSupportObjectSerializer.SerializedSignpostEventBlock]
-//   - [SignpostSupportObjectSerializer.SetSerializedSignpostEventBlock]
-//   - [SignpostSupportObjectSerializer.SerializedLogMessageBlock]
-//   - [SignpostSupportObjectSerializer.SetSerializedLogMessageBlock]
+//   - [SignpostSupportObjectSerializer.OutstandingLogMessage]
+//   - [SignpostSupportObjectSerializer.SetOutstandingLogMessage]
+//   - [SignpostSupportObjectSerializer.OutstandingSignpostObjects]
+//   - [SignpostSupportObjectSerializer.SetOutstandingSignpostObjects]
 //   - [SignpostSupportObjectSerializer.RedactPrivacySensitiveData]
 //   - [SignpostSupportObjectSerializer.SetRedactPrivacySensitiveData]
-//   - [SignpostSupportObjectSerializer.FilterConfiguration]
-//   - [SignpostSupportObjectSerializer.SetFilterConfiguration]
+//   - [SignpostSupportObjectSerializer.SerializeLogArchiveWithPathStartDateEndDateErrorOut]
+//   - [SignpostSupportObjectSerializer.SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut]
+//   - [SignpostSupportObjectSerializer.SetSerializedLogMessageBlock]
+//   - [SignpostSupportObjectSerializer.SetSerializedSignpostEventBlock]
 type SignpostSupportObjectSerializer struct {
 	objectivec.Object
 }
@@ -89,26 +87,24 @@ var _ ISignpostSupportObjectSerializer = SignpostSupportObjectSerializer{}
 //   - [ISignpostSupportObjectSerializer._dataArrayForSignpostSupportObjectArrayErrorOut]
 //   - [ISignpostSupportObjectSerializer._hasProcessingBlocks]
 //   - [ISignpostSupportObjectSerializer._sanityCheckParameters]
-//   - [ISignpostSupportObjectSerializer.SerializeLogArchiveWithPathStartDateEndDateErrorOut]
-//   - [ISignpostSupportObjectSerializer.SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut]
-//   - [ISignpostSupportObjectSerializer.OutstandingSignpostObjects]
-//   - [ISignpostSupportObjectSerializer.SetOutstandingSignpostObjects]
-//   - [ISignpostSupportObjectSerializer.OutstandingLogMessage]
-//   - [ISignpostSupportObjectSerializer.SetOutstandingLogMessage]
 //   - [ISignpostSupportObjectSerializer.Extractor]
 //   - [ISignpostSupportObjectSerializer.SetExtractor]
+//   - [ISignpostSupportObjectSerializer.FilterConfiguration]
+//   - [ISignpostSupportObjectSerializer.SetFilterConfiguration]
 //   - [ISignpostSupportObjectSerializer.MaxBatchSize]
 //   - [ISignpostSupportObjectSerializer.SetMaxBatchSize]
 //   - [ISignpostSupportObjectSerializer.MaxBytesSize]
 //   - [ISignpostSupportObjectSerializer.SetMaxBytesSize]
-//   - [ISignpostSupportObjectSerializer.SerializedSignpostEventBlock]
-//   - [ISignpostSupportObjectSerializer.SetSerializedSignpostEventBlock]
-//   - [ISignpostSupportObjectSerializer.SerializedLogMessageBlock]
-//   - [ISignpostSupportObjectSerializer.SetSerializedLogMessageBlock]
+//   - [ISignpostSupportObjectSerializer.OutstandingLogMessage]
+//   - [ISignpostSupportObjectSerializer.SetOutstandingLogMessage]
+//   - [ISignpostSupportObjectSerializer.OutstandingSignpostObjects]
+//   - [ISignpostSupportObjectSerializer.SetOutstandingSignpostObjects]
 //   - [ISignpostSupportObjectSerializer.RedactPrivacySensitiveData]
 //   - [ISignpostSupportObjectSerializer.SetRedactPrivacySensitiveData]
-//   - [ISignpostSupportObjectSerializer.FilterConfiguration]
-//   - [ISignpostSupportObjectSerializer.SetFilterConfiguration]
+//   - [ISignpostSupportObjectSerializer.SerializeLogArchiveWithPathStartDateEndDateErrorOut]
+//   - [ISignpostSupportObjectSerializer.SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut]
+//   - [ISignpostSupportObjectSerializer.SetSerializedLogMessageBlock]
+//   - [ISignpostSupportObjectSerializer.SetSerializedSignpostEventBlock]
 type ISignpostSupportObjectSerializer interface {
 	objectivec.IObject
 
@@ -117,26 +113,24 @@ type ISignpostSupportObjectSerializer interface {
 	_dataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out []objectivec.IObject) objectivec.IObject
 	_hasProcessingBlocks() bool
 	_sanityCheckParameters() objectivec.IObject
-	SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) bool
-	SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out []objectivec.IObject) bool
-	OutstandingSignpostObjects() foundation.INSArray
-	SetOutstandingSignpostObjects(value foundation.INSArray)
-	OutstandingLogMessage() foundation.INSArray
-	SetOutstandingLogMessage(value foundation.INSArray)
 	Extractor() signpostsupport.SignpostSupportObjectExtractor
 	SetExtractor(value signpostsupport.SignpostSupportObjectExtractor)
+	FilterConfiguration() ISignpostSerializationFilterConfiguration
+	SetFilterConfiguration(value ISignpostSerializationFilterConfiguration)
 	MaxBatchSize() uint64
 	SetMaxBatchSize(value uint64)
 	MaxBytesSize() uint64
 	SetMaxBytesSize(value uint64)
-	SerializedSignpostEventBlock() unsafe.Pointer
-	SetSerializedSignpostEventBlock(value unsafe.Pointer)
-	SerializedLogMessageBlock() unsafe.Pointer
-	SetSerializedLogMessageBlock(value unsafe.Pointer)
+	OutstandingLogMessage() foundation.INSArray
+	SetOutstandingLogMessage(value foundation.INSArray)
+	OutstandingSignpostObjects() foundation.INSArray
+	SetOutstandingSignpostObjects(value foundation.INSArray)
 	RedactPrivacySensitiveData() bool
 	SetRedactPrivacySensitiveData(value bool)
-	FilterConfiguration() ISignpostSerializationFilterConfiguration
-	SetFilterConfiguration(value ISignpostSerializationFilterConfiguration)
+	SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) bool
+	SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out []objectivec.IObject) bool
+	SetSerializedLogMessageBlock(block VoidHandler)
+	SetSerializedSignpostEventBlock(block VoidHandler)
 }
 
 // Init initializes the instance.
@@ -221,26 +215,33 @@ func (s SignpostSupportObjectSerializer) SerializeNotificationsWithIntervalTimeo
 	return rv
 }
 
-func (s SignpostSupportObjectSerializer) OutstandingSignpostObjects() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("outstandingSignpostObjects"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+var _signpostsupportobjectserializer_setserializedlogmessageblock_p0_key byte
+
+func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSerializedLogMessageBlock:"), _block0)
 }
-func (s SignpostSupportObjectSerializer) SetOutstandingSignpostObjects(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOutstandingSignpostObjects:"), value)
+
+var _signpostsupportobjectserializer_setserializedsignposteventblock_p0_key byte
+
+func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSerializedSignpostEventBlock:"), _block0)
 }
-func (s SignpostSupportObjectSerializer) OutstandingLogMessage() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("outstandingLogMessage"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostSupportObjectSerializer) SetOutstandingLogMessage(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOutstandingLogMessage:"), value)
-}
+
 func (s SignpostSupportObjectSerializer) Extractor() signpostsupport.SignpostSupportObjectExtractor {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("extractor"))
 	return signpostsupport.SignpostSupportObjectExtractorFromID(objc.ID(rv))
 }
 func (s SignpostSupportObjectSerializer) SetExtractor(value signpostsupport.SignpostSupportObjectExtractor) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setExtractor:"), value)
+}
+func (s SignpostSupportObjectSerializer) FilterConfiguration() ISignpostSerializationFilterConfiguration {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("filterConfiguration"))
+	return SignpostSerializationFilterConfigurationFromID(objc.ID(rv))
+}
+func (s SignpostSupportObjectSerializer) SetFilterConfiguration(value ISignpostSerializationFilterConfiguration) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFilterConfiguration:"), value)
 }
 func (s SignpostSupportObjectSerializer) MaxBatchSize() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("maxBatchSize"))
@@ -256,19 +257,19 @@ func (s SignpostSupportObjectSerializer) MaxBytesSize() uint64 {
 func (s SignpostSupportObjectSerializer) SetMaxBytesSize(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMaxBytesSize:"), value)
 }
-func (s SignpostSupportObjectSerializer) SerializedSignpostEventBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("serializedSignpostEventBlock"))
-	return rv
+func (s SignpostSupportObjectSerializer) OutstandingLogMessage() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("outstandingLogMessage"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedSignpostEventBlock:"), value)
+func (s SignpostSupportObjectSerializer) SetOutstandingLogMessage(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOutstandingLogMessage:"), value)
 }
-func (s SignpostSupportObjectSerializer) SerializedLogMessageBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("serializedLogMessageBlock"))
-	return rv
+func (s SignpostSupportObjectSerializer) OutstandingSignpostObjects() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("outstandingSignpostObjects"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedLogMessageBlock:"), value)
+func (s SignpostSupportObjectSerializer) SetOutstandingSignpostObjects(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOutstandingSignpostObjects:"), value)
 }
 func (s SignpostSupportObjectSerializer) RedactPrivacySensitiveData() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("redactPrivacySensitiveData"))
@@ -277,10 +278,33 @@ func (s SignpostSupportObjectSerializer) RedactPrivacySensitiveData() bool {
 func (s SignpostSupportObjectSerializer) SetRedactPrivacySensitiveData(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRedactPrivacySensitiveData:"), value)
 }
-func (s SignpostSupportObjectSerializer) FilterConfiguration() ISignpostSerializationFilterConfiguration {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("filterConfiguration"))
-	return SignpostSerializationFilterConfigurationFromID(objc.ID(rv))
+
+// SetSerializedLogMessageBlockSync is a synchronous wrapper around [SignpostSupportObjectSerializer.SetSerializedLogMessageBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetSerializedLogMessageBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostSupportObjectSerializer) SetFilterConfiguration(value ISignpostSerializationFilterConfiguration) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFilterConfiguration:"), value)
+
+// SetSerializedSignpostEventBlockSync is a synchronous wrapper around [SignpostSupportObjectSerializer.SetSerializedSignpostEventBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetSerializedSignpostEventBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -116,7 +116,7 @@ func NewANEIOSurfaceOutputSetsWithstatsSurRefOutputBuffer(ref iosurface.IOSurfac
 }
 
 func (a ANEIOSurfaceOutputSets) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEIOSurfaceOutputSets) InitWithCoder(coder foundation.INSCoder) ANEIOSurfaceOutputSets {
 	rv := objc.SendIfResponds[ANEIOSurfaceOutputSets](a.ID, objc.Sel("initWithCoder:"), coder)

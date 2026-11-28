@@ -44,15 +44,14 @@ func (pc ProgramAddressTableCollectorClass) Alloc() ProgramAddressTableCollector
 
 // # Methods
 //
-//   - [ProgramAddressTableCollector.Mappings]
-//   - [ProgramAddressTableCollector.Dealloc]
-//   - [ProgramAddressTableCollector.AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType]
 //   - [ProgramAddressTableCollector.AddBinaries]
 //   - [ProgramAddressTableCollector.AddBinaryMappingForEncoderAtEncoderIndexForIndex]
+//   - [ProgramAddressTableCollector.AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType]
 //   - [ProgramAddressTableCollector.AddProgramAddressTableForEncoderAtEncoderIndex]
 //   - [ProgramAddressTableCollector.AddSampledCallFunctionIndex]
 //   - [ProgramAddressTableCollector.AddSampledCallFunctionIndexForIndexForEncoderAtEncoderIndexForType]
 //   - [ProgramAddressTableCollector.Binaries]
+//   - [ProgramAddressTableCollector.Mappings]
 //   - [ProgramAddressTableCollector.InitForHarvestingBinaries]
 type ProgramAddressTableCollector struct {
 	objectivec.Object
@@ -70,30 +69,28 @@ var _ IProgramAddressTableCollector = ProgramAddressTableCollector{}
 //
 // # Methods
 //
-//   - [IProgramAddressTableCollector.Mappings]
-//   - [IProgramAddressTableCollector.Dealloc]
-//   - [IProgramAddressTableCollector.AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType]
 //   - [IProgramAddressTableCollector.AddBinaries]
 //   - [IProgramAddressTableCollector.AddBinaryMappingForEncoderAtEncoderIndexForIndex]
+//   - [IProgramAddressTableCollector.AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType]
 //   - [IProgramAddressTableCollector.AddProgramAddressTableForEncoderAtEncoderIndex]
 //   - [IProgramAddressTableCollector.AddSampledCallFunctionIndex]
 //   - [IProgramAddressTableCollector.AddSampledCallFunctionIndexForIndexForEncoderAtEncoderIndexForType]
 //   - [IProgramAddressTableCollector.Binaries]
+//   - [IProgramAddressTableCollector.Mappings]
 //   - [IProgramAddressTableCollector.InitForHarvestingBinaries]
 type IProgramAddressTableCollector interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Mappings() objectivec.IObject
-	Dealloc()
-	AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType(index uint64, encoder uint32, index2 uint32, type_ objectivec.IObject)
 	AddBinaries(binaries objectivec.IObject)
 	AddBinaryMappingForEncoderAtEncoderIndexForIndex(mapping objectivec.IObject, encoder uint32, index uint32, index2 uint32)
+	AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType(index uint64, encoder uint32, index2 uint32, type_ objectivec.IObject)
 	AddProgramAddressTableForEncoderAtEncoderIndex(table objectivec.IObject, encoder uint32, index uint32)
 	AddSampledCallFunctionIndex(index uint64)
 	AddSampledCallFunctionIndexForIndexForEncoderAtEncoderIndexForType(index uint64, index2 uint32, encoder uint32, index3 uint32, type_ objectivec.IObject)
 	Binaries() objectivec.IObject
+	Mappings() objectivec.IObject
 	InitForHarvestingBinaries() ProgramAddressTableCollector
 }
 
@@ -122,21 +119,14 @@ func NewProgramAddressTableCollectorForHarvestingBinaries() ProgramAddressTableC
 	return ProgramAddressTableCollectorFromID(rv)
 }
 
-func (p ProgramAddressTableCollector) Mappings() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("mappings"))
-	return objectivec.Object{ID: rv}
-}
-func (p ProgramAddressTableCollector) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
-func (p ProgramAddressTableCollector) AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType(index uint64, encoder uint32, index2 uint32, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addOtherEncoderFunctionIndex:forEncoder:atEncoderIndex:forType:"), index, encoder, index2, type_)
-}
 func (p ProgramAddressTableCollector) AddBinaries(binaries objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addBinaries:"), binaries)
 }
 func (p ProgramAddressTableCollector) AddBinaryMappingForEncoderAtEncoderIndexForIndex(mapping objectivec.IObject, encoder uint32, index uint32, index2 uint32) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addBinaryMapping:forEncoder:atEncoderIndex:forIndex:"), mapping, encoder, index, index2)
+}
+func (p ProgramAddressTableCollector) AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType(index uint64, encoder uint32, index2 uint32, type_ objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addOtherEncoderFunctionIndex:forEncoder:atEncoderIndex:forType:"), index, encoder, index2, type_)
 }
 func (p ProgramAddressTableCollector) AddProgramAddressTableForEncoderAtEncoderIndex(table objectivec.IObject, encoder uint32, index uint32) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addProgramAddressTable:forEncoder:atEncoderIndex:"), table, encoder, index)
@@ -149,6 +139,10 @@ func (p ProgramAddressTableCollector) AddSampledCallFunctionIndexForIndexForEnco
 }
 func (p ProgramAddressTableCollector) Binaries() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("binaries"))
+	return objectivec.Object{ID: rv}
+}
+func (p ProgramAddressTableCollector) Mappings() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("mappings"))
 	return objectivec.Object{ID: rv}
 }
 func (p ProgramAddressTableCollector) InitForHarvestingBinaries() ProgramAddressTableCollector {

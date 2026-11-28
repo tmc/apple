@@ -45,13 +45,13 @@ func (gc GTMTLFXTracingDelegateClass) Alloc() GTMTLFXTracingDelegate {
 
 // # Methods
 //
-//   - [GTMTLFXTracingDelegate.ScalerDidCreateBlitCommandEncoderForEncode]
-//   - [GTMTLFXTracingDelegate.ScalerDidCreateComputeCommandEncoderForEncode]
-//   - [GTMTLFXTracingDelegate.ScalerDidCreateRenderCommandEncoderForEncode]
 //   - [GTMTLFXTracingDelegate._addEncoderInfo]
 //   - [GTMTLFXTracingDelegate.FunctionIndex]
 //   - [GTMTLFXTracingDelegate.SetFunctionIndex]
 //   - [GTMTLFXTracingDelegate.MtlfxTracingInfo]
+//   - [GTMTLFXTracingDelegate.ScalerDidCreateBlitCommandEncoderForEncode]
+//   - [GTMTLFXTracingDelegate.ScalerDidCreateComputeCommandEncoderForEncode]
+//   - [GTMTLFXTracingDelegate.ScalerDidCreateRenderCommandEncoderForEncode]
 type GTMTLFXTracingDelegate struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ IGTMTLFXTracingDelegate = GTMTLFXTracingDelegate{}
 //
 // # Methods
 //
-//   - [IGTMTLFXTracingDelegate.ScalerDidCreateBlitCommandEncoderForEncode]
-//   - [IGTMTLFXTracingDelegate.ScalerDidCreateComputeCommandEncoderForEncode]
-//   - [IGTMTLFXTracingDelegate.ScalerDidCreateRenderCommandEncoderForEncode]
 //   - [IGTMTLFXTracingDelegate._addEncoderInfo]
 //   - [IGTMTLFXTracingDelegate.FunctionIndex]
 //   - [IGTMTLFXTracingDelegate.SetFunctionIndex]
 //   - [IGTMTLFXTracingDelegate.MtlfxTracingInfo]
+//   - [IGTMTLFXTracingDelegate.ScalerDidCreateBlitCommandEncoderForEncode]
+//   - [IGTMTLFXTracingDelegate.ScalerDidCreateComputeCommandEncoderForEncode]
+//   - [IGTMTLFXTracingDelegate.ScalerDidCreateRenderCommandEncoderForEncode]
 type IGTMTLFXTracingDelegate interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ScalerDidCreateBlitCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
-	ScalerDidCreateComputeCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
-	ScalerDidCreateRenderCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
 	_addEncoderInfo(info uint32)
 	FunctionIndex() uint64
 	SetFunctionIndex(value uint64)
 	MtlfxTracingInfo() foundation.NSData
+	ScalerDidCreateBlitCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
+	ScalerDidCreateComputeCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
+	ScalerDidCreateRenderCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64)
 }
 
 // Init initializes the instance.
@@ -108,15 +108,6 @@ func NewGTMTLFXTracingDelegate() GTMTLFXTracingDelegate {
 	return rv
 }
 
-func (g GTMTLFXTracingDelegate) ScalerDidCreateBlitCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateBlitCommandEncoder:forEncode:"), scaler, encoder, encode)
-}
-func (g GTMTLFXTracingDelegate) ScalerDidCreateComputeCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateComputeCommandEncoder:forEncode:"), scaler, encoder, encode)
-}
-func (g GTMTLFXTracingDelegate) ScalerDidCreateRenderCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateRenderCommandEncoder:forEncode:"), scaler, encoder, encode)
-}
 func (g GTMTLFXTracingDelegate) _addEncoderInfo(info uint32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_addEncoderInfo:"), info)
 }
@@ -134,6 +125,15 @@ func (g GTMTLFXTracingDelegate) AddEncoderInfo(info uint32) error {
 // CanAddEncoderInfo reports whether the receiver responds to the private selector _addEncoderInfo:.
 func (g GTMTLFXTracingDelegate) CanAddEncoderInfo() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_addEncoderInfo:"))
+}
+func (g GTMTLFXTracingDelegate) ScalerDidCreateBlitCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateBlitCommandEncoder:forEncode:"), scaler, encoder, encode)
+}
+func (g GTMTLFXTracingDelegate) ScalerDidCreateComputeCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateComputeCommandEncoder:forEncode:"), scaler, encoder, encode)
+}
+func (g GTMTLFXTracingDelegate) ScalerDidCreateRenderCommandEncoderForEncode(scaler objectivec.IObject, encoder objectivec.IObject, encode uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scaler:didCreateRenderCommandEncoder:forEncode:"), scaler, encoder, encode)
 }
 
 func (g GTMTLFXTracingDelegate) FunctionIndex() uint64 {

@@ -46,13 +46,13 @@ func (dc DvtVMUSimpleDeserializerClass) Alloc() DvtVMUSimpleDeserializer {
 
 // # Methods
 //
+//   - [DvtVMUSimpleDeserializer._deserializeValuesError]
+//   - [DvtVMUSimpleDeserializer.CopyDeserializedNullTerminatedBytesWithError]
+//   - [DvtVMUSimpleDeserializer.CopyDeserializedStringWithError]
+//   - [DvtVMUSimpleDeserializer.CopyDeserializedStringWithIDError]
 //   - [DvtVMUSimpleDeserializer.Deserialize32WithError]
 //   - [DvtVMUSimpleDeserializer.Deserialize64WithError]
 //   - [DvtVMUSimpleDeserializer.SkipFields]
-//   - [DvtVMUSimpleDeserializer.CopyDeserializedStringWithIDError]
-//   - [DvtVMUSimpleDeserializer.CopyDeserializedStringWithError]
-//   - [DvtVMUSimpleDeserializer.CopyDeserializedNullTerminatedBytesWithError]
-//   - [DvtVMUSimpleDeserializer._deserializeValuesError]
 //   - [DvtVMUSimpleDeserializer.InitWithData]
 type DvtVMUSimpleDeserializer struct {
 	DvtVMUAbstractSerializer
@@ -75,26 +75,26 @@ var _ IDvtVMUSimpleDeserializer = DvtVMUSimpleDeserializer{}
 //
 // # Methods
 //
+//   - [IDvtVMUSimpleDeserializer._deserializeValuesError]
+//   - [IDvtVMUSimpleDeserializer.CopyDeserializedNullTerminatedBytesWithError]
+//   - [IDvtVMUSimpleDeserializer.CopyDeserializedStringWithError]
+//   - [IDvtVMUSimpleDeserializer.CopyDeserializedStringWithIDError]
 //   - [IDvtVMUSimpleDeserializer.Deserialize32WithError]
 //   - [IDvtVMUSimpleDeserializer.Deserialize64WithError]
 //   - [IDvtVMUSimpleDeserializer.SkipFields]
-//   - [IDvtVMUSimpleDeserializer.CopyDeserializedStringWithIDError]
-//   - [IDvtVMUSimpleDeserializer.CopyDeserializedStringWithError]
-//   - [IDvtVMUSimpleDeserializer.CopyDeserializedNullTerminatedBytesWithError]
-//   - [IDvtVMUSimpleDeserializer._deserializeValuesError]
 //   - [IDvtVMUSimpleDeserializer.InitWithData]
 type IDvtVMUSimpleDeserializer interface {
 	IDvtVMUAbstractSerializer
 
 	// Topic: Methods
 
+	_deserializeValuesError(values uint32) (unsafe.Pointer, error)
+	CopyDeserializedNullTerminatedBytesWithError() (string, error)
+	CopyDeserializedStringWithError() (objectivec.IObject, error)
+	CopyDeserializedStringWithIDError(id uint32) (objectivec.IObject, error)
 	Deserialize32WithError() (uint32, error)
 	Deserialize64WithError() (uint64, error)
 	SkipFields(fields uint32)
-	CopyDeserializedStringWithIDError(id uint32) (objectivec.IObject, error)
-	CopyDeserializedStringWithError() (objectivec.IObject, error)
-	CopyDeserializedNullTerminatedBytesWithError() (string, error)
-	_deserializeValuesError(values uint32) (unsafe.Pointer, error)
 	InitWithData(data objectivec.IObject) DvtVMUSimpleDeserializer
 }
 
@@ -117,68 +117,15 @@ func NewDvtVMUSimpleDeserializer() DvtVMUSimpleDeserializer {
 	return rv
 }
 
-func NewDVT_VMUSimpleDeserializerWithData(data objectivec.IObject) DvtVMUSimpleDeserializer {
+func NewDvtVMUSimpleDeserializerWithData(data objectivec.IObject) DvtVMUSimpleDeserializer {
 	instance := getDvtVMUSimpleDeserializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return DvtVMUSimpleDeserializerFromID(rv)
 }
 
-func (d DvtVMUSimpleDeserializer) Deserialize32WithError() (uint32, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[uint32](d.ID, objc.Sel("deserialize32WithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return 0, foundation.NSErrorFrom(errorPtr)
-	}
-	return rv, nil
-
-}
-func (d DvtVMUSimpleDeserializer) Deserialize64WithError() (uint64, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[uint64](d.ID, objc.Sel("deserialize64WithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return 0, foundation.NSErrorFrom(errorPtr)
-	}
-	return rv, nil
-
-}
-func (d DvtVMUSimpleDeserializer) SkipFields(fields uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("skipFields:"), fields)
-}
-func (d DvtVMUSimpleDeserializer) CopyDeserializedStringWithIDError(id uint32) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("copyDeserializedStringWithID:error:"), id, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (d DvtVMUSimpleDeserializer) CopyDeserializedStringWithError() (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("copyDeserializedStringWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
-func (d DvtVMUSimpleDeserializer) CopyDeserializedNullTerminatedBytesWithError() (string, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("copyDeserializedNullTerminatedBytesWithError:"), unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return "", foundation.NSErrorFrom(errorPtr)
-	}
-	return objc.IDToString(rv), nil
-
-}
 func (d DvtVMUSimpleDeserializer) _deserializeValuesError(values uint32) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[unsafe.Pointer](d.ID, objc.Sel("_deserializeValues:error:"), values, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_deserializeValues:error:"), values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -199,6 +146,59 @@ func (d DvtVMUSimpleDeserializer) DeserializeValuesError(values uint32) (unsafe.
 // CanDeserializeValuesError reports whether the receiver responds to the private selector _deserializeValues:error:.
 func (d DvtVMUSimpleDeserializer) CanDeserializeValuesError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_deserializeValues:error:"))
+}
+func (d DvtVMUSimpleDeserializer) CopyDeserializedNullTerminatedBytesWithError() (string, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyDeserializedNullTerminatedBytesWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return "", foundation.NSErrorFrom(errorPtr)
+	}
+	return objc.IDToString(rv), nil
+
+}
+func (d DvtVMUSimpleDeserializer) CopyDeserializedStringWithError() (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyDeserializedStringWithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (d DvtVMUSimpleDeserializer) CopyDeserializedStringWithIDError(id uint32) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyDeserializedStringWithID:error:"), id, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (d DvtVMUSimpleDeserializer) Deserialize32WithError() (uint32, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("deserialize32WithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
+func (d DvtVMUSimpleDeserializer) Deserialize64WithError() (uint64, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("deserialize64WithError:"), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
+func (d DvtVMUSimpleDeserializer) SkipFields(fields uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("skipFields:"), fields)
 }
 func (d DvtVMUSimpleDeserializer) InitWithData(data objectivec.IObject) DvtVMUSimpleDeserializer {
 	rv := objc.SendIfResponds[DvtVMUSimpleDeserializer](d.ID, objc.Sel("initWithData:"), data)

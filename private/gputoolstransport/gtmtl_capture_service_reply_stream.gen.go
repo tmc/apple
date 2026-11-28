@@ -58,8 +58,8 @@ func GTMTLCaptureServiceReplyStreamFromID(id objc.ID) GTMTLCaptureServiceReplySt
 	return GTMTLCaptureServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTMTLCaptureServiceReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTMTLCaptureServiceReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTMTLCaptureServiceReplyStream implements IGTMTLCaptureServiceReplyStream.
+var _ IGTMTLCaptureServiceReplyStream = GTMTLCaptureServiceReplyStream{}
 
 // An interface definition for the [GTMTLCaptureServiceReplyStream] class.
 //
@@ -71,7 +71,7 @@ func GTMTLCaptureServiceReplyStreamFromID(id objc.ID) GTMTLCaptureServiceReplySt
 //   - [IGTMTLCaptureServiceReplyStream.NotifyUnsupportedFenum_ReplyConnection]
 //   - [IGTMTLCaptureServiceReplyStream.InitWithObserver]
 type IGTMTLCaptureServiceReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

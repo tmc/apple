@@ -133,7 +133,7 @@ func NewMLPowBroadcastableBrickWithParameters(parameters objectivec.IObject) MLP
 }
 
 func (m MLPowBroadcastableBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
 func (m MLPowBroadcastableBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))

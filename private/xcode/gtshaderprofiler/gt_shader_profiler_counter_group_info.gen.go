@@ -96,7 +96,7 @@ type IGTShaderProfilerCounterGroupInfo interface {
 	Name() string
 	ResourceLink() uint64
 	SumCounterIndex() uint64
-	ValueRange() foundation.Range
+	ValueRange() foundation.NSRange
 	InitWithSpecParent(spec objectivec.IObject, parent objectivec.IObject) GTShaderProfilerCounterGroupInfo
 	Description() string
 }
@@ -172,7 +172,7 @@ func (g GTShaderProfilerCounterGroupInfo) SumCounterIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sumCounterIndex"))
 	return rv
 }
-func (g GTShaderProfilerCounterGroupInfo) ValueRange() foundation.Range {
+func (g GTShaderProfilerCounterGroupInfo) ValueRange() foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("valueRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }

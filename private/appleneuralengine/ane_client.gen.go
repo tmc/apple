@@ -486,13 +486,13 @@ func (a ANEClient) PrepareChainingWithModelOptionsChainingReqQosError(model obje
 
 }
 func (a ANEClient) PurgeCompiledModel(model objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("purgeCompiledModel:"), model)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModel:"), model)
 }
 func (a ANEClient) PurgeCompiledModelMatchingHash(hash objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("purgeCompiledModelMatchingHash:"), hash)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModelMatchingHash:"), hash)
 }
 func (a ANEClient) ReportEvaluateFailureFailureReasonQIdx(failure objectivec.IObject, reason uint32, idx uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("reportEvaluateFailure:failureReason:qIdx:"), failure, reason, idx)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("reportEvaluateFailure:failureReason:qIdx:"), failure, reason, idx)
 }
 func (a ANEClient) SessionHintWithModelHintOptionsReportError(model objectivec.IObject, hint objectivec.IObject, options objectivec.IObject, report objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -534,7 +534,7 @@ func (a ANEClient) UnloadRealTimeModelOptionsQosError(model objectivec.IObject, 
 
 }
 func (a ANEClient) UnmapIOSurfacesWithModelRequest(model objectivec.IObject, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("unmapIOSurfacesWithModel:request:"), model, request)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("unmapIOSurfacesWithModel:request:"), model, request)
 }
 func (a ANEClient) InitWithRestrictedAccessAllowed(allowed bool) ANEClient {
 	rv := objc.SendIfResponds[ANEClient](a.ID, objc.Sel("initWithRestrictedAccessAllowed:"), allowed)

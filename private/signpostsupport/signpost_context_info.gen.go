@@ -46,17 +46,17 @@ func (sc SignpostContextInfoClass) Alloc() SignpostContextInfo {
 
 // # Methods
 //
-//   - [SignpostContextInfo.InitWithContextInfoEvent]
-//   - [SignpostContextInfo.InitWithContextInfoEventContributor]
+//   - [SignpostContextInfo.ContextId]
+//   - [SignpostContextInfo.EarliestMCT]
+//   - [SignpostContextInfo.ExecutablePath]
+//   - [SignpostContextInfo.FrameSeed]
 //   - [SignpostContextInfo.InProcessAnimationDisplayTargetMCT]
 //   - [SignpostContextInfo.Pid]
-//   - [SignpostContextInfo.FrameSeed]
-//   - [SignpostContextInfo.ContextId]
-//   - [SignpostContextInfo.TransactionSeed]
-//   - [SignpostContextInfo.EarliestMCT]
 //   - [SignpostContextInfo.PreviousPresentationMCT]
-//   - [SignpostContextInfo.ExecutablePath]
 //   - [SignpostContextInfo.ProcessName]
+//   - [SignpostContextInfo.TransactionSeed]
+//   - [SignpostContextInfo.InitWithContextInfoEvent]
+//   - [SignpostContextInfo.InitWithContextInfoEventContributor]
 type SignpostContextInfo struct {
 	objectivec.Object
 }
@@ -73,33 +73,33 @@ var _ ISignpostContextInfo = SignpostContextInfo{}
 //
 // # Methods
 //
-//   - [ISignpostContextInfo.InitWithContextInfoEvent]
-//   - [ISignpostContextInfo.InitWithContextInfoEventContributor]
+//   - [ISignpostContextInfo.ContextId]
+//   - [ISignpostContextInfo.EarliestMCT]
+//   - [ISignpostContextInfo.ExecutablePath]
+//   - [ISignpostContextInfo.FrameSeed]
 //   - [ISignpostContextInfo.InProcessAnimationDisplayTargetMCT]
 //   - [ISignpostContextInfo.Pid]
-//   - [ISignpostContextInfo.FrameSeed]
-//   - [ISignpostContextInfo.ContextId]
-//   - [ISignpostContextInfo.TransactionSeed]
-//   - [ISignpostContextInfo.EarliestMCT]
 //   - [ISignpostContextInfo.PreviousPresentationMCT]
-//   - [ISignpostContextInfo.ExecutablePath]
 //   - [ISignpostContextInfo.ProcessName]
+//   - [ISignpostContextInfo.TransactionSeed]
+//   - [ISignpostContextInfo.InitWithContextInfoEvent]
+//   - [ISignpostContextInfo.InitWithContextInfoEventContributor]
 type ISignpostContextInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ContextId() uint32
+	EarliestMCT() uint64
+	ExecutablePath() string
+	FrameSeed() uint32
+	InProcessAnimationDisplayTargetMCT() uint64
+	Pid() int32
+	PreviousPresentationMCT() uint64
+	ProcessName() string
+	TransactionSeed() uint32
 	InitWithContextInfoEvent(event objectivec.IObject) SignpostContextInfo
 	InitWithContextInfoEventContributor(event objectivec.IObject, contributor unsafe.Pointer) SignpostContextInfo
-	InProcessAnimationDisplayTargetMCT() uint64
-	Pid() int
-	FrameSeed() uint32
-	ContextId() uint32
-	TransactionSeed() uint32
-	EarliestMCT() uint64
-	PreviousPresentationMCT() uint64
-	ExecutablePath() string
-	ProcessName() string
 }
 
 // Init initializes the instance.
@@ -142,39 +142,39 @@ func (s SignpostContextInfo) InitWithContextInfoEventContributor(event objective
 	return rv
 }
 
-func (s SignpostContextInfo) InProcessAnimationDisplayTargetMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("inProcessAnimationDisplayTargetMCT"))
-	return rv
-}
-func (s SignpostContextInfo) Pid() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("pid"))
-	return rv
-}
-func (s SignpostContextInfo) FrameSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
-	return rv
-}
 func (s SignpostContextInfo) ContextId() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("contextId"))
-	return rv
-}
-func (s SignpostContextInfo) TransactionSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
 	return rv
 }
 func (s SignpostContextInfo) EarliestMCT() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("earliestMCT"))
 	return rv
 }
-func (s SignpostContextInfo) PreviousPresentationMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("previousPresentationMCT"))
-	return rv
-}
 func (s SignpostContextInfo) ExecutablePath() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (s SignpostContextInfo) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+	return rv
+}
+func (s SignpostContextInfo) InProcessAnimationDisplayTargetMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("inProcessAnimationDisplayTargetMCT"))
+	return rv
+}
+func (s SignpostContextInfo) Pid() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
+	return rv
+}
+func (s SignpostContextInfo) PreviousPresentationMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("previousPresentationMCT"))
+	return rv
+}
 func (s SignpostContextInfo) ProcessName() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostContextInfo) TransactionSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
+	return rv
 }

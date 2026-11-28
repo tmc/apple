@@ -3,8 +3,8 @@
 package signpostsupport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,35 +46,33 @@ func (sc SSCAMetalLayerClientSessionAccumulatorClass) Alloc() SSCAMetalLayerClie
 
 // # Methods
 //
-//   - [SSCAMetalLayerClientSessionAccumulator.ProcessEvent]
-//   - [SSCAMetalLayerClientSessionAccumulator.DictionaryRepresentation]
-//   - [SSCAMetalLayerClientSessionAccumulator.JsonDescription]
 //   - [SSCAMetalLayerClientSessionAccumulator._processFPEvent]
 //   - [SSCAMetalLayerClientSessionAccumulator._processFPInterval]
 //   - [SSCAMetalLayerClientSessionAccumulator._processLayerMetadata]
 //   - [SSCAMetalLayerClientSessionAccumulator._processOnGlassDrawableInterval]
+//   - [SSCAMetalLayerClientSessionAccumulator.BootSessions]
 //   - [SSCAMetalLayerClientSessionAccumulator.ConfiguredExtractor]
 //   - [SSCAMetalLayerClientSessionAccumulator.CoreAnalyticsEvents]
-//   - [SSCAMetalLayerClientSessionAccumulator.ProcessDeviceReboot]
-//   - [SSCAMetalLayerClientSessionAccumulator.ProcessInterval]
-//   - [SSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
+//   - [SSCAMetalLayerClientSessionAccumulator.DictionaryRepresentation]
+//   - [SSCAMetalLayerClientSessionAccumulator.EarliestDateProcessed]
+//   - [SSCAMetalLayerClientSessionAccumulator.IncludeTimelines]
+//   - [SSCAMetalLayerClientSessionAccumulator.JsonDescription]
+//   - [SSCAMetalLayerClientSessionAccumulator.LatestDateProcessed]
 //   - [SSCAMetalLayerClientSessionAccumulator.MutableBootSessions]
 //   - [SSCAMetalLayerClientSessionAccumulator.MutableProcessingErrors]
-//   - [SSCAMetalLayerClientSessionAccumulator.BootSessions]
+//   - [SSCAMetalLayerClientSessionAccumulator.ProcessDeviceReboot]
+//   - [SSCAMetalLayerClientSessionAccumulator.ProcessEvent]
+//   - [SSCAMetalLayerClientSessionAccumulator.ProcessInterval]
 //   - [SSCAMetalLayerClientSessionAccumulator.ProcessNameToClientSessions]
-//   - [SSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
-//   - [SSCAMetalLayerClientSessionAccumulator.EarliestDateProcessed]
-//   - [SSCAMetalLayerClientSessionAccumulator.LatestDateProcessed]
-//   - [SSCAMetalLayerClientSessionAccumulator.LayerStatsProcessingBlock]
-//   - [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
-//   - [SSCAMetalLayerClientSessionAccumulator.ResourceUsageStatsProcessingBlock]
-//   - [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
 //   - [SSCAMetalLayerClientSessionAccumulator.ProcessingBlockTargetQueue]
-//   - [SSCAMetalLayerClientSessionAccumulator.IncludeTimelines]
+//   - [SSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
+//   - [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
+//   - [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
+//   - [SSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
+//   - [SSCAMetalLayerClientSessionAccumulator.DebugDescription]
+//   - [SSCAMetalLayerClientSessionAccumulator.Description]
 //   - [SSCAMetalLayerClientSessionAccumulator.Hash]
 //   - [SSCAMetalLayerClientSessionAccumulator.Superclass]
-//   - [SSCAMetalLayerClientSessionAccumulator.Description]
-//   - [SSCAMetalLayerClientSessionAccumulator.DebugDescription]
 type SSCAMetalLayerClientSessionAccumulator struct {
 	objectivec.Object
 }
@@ -91,69 +89,65 @@ var _ ISSCAMetalLayerClientSessionAccumulator = SSCAMetalLayerClientSessionAccum
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessEvent]
-//   - [ISSCAMetalLayerClientSessionAccumulator.DictionaryRepresentation]
-//   - [ISSCAMetalLayerClientSessionAccumulator.JsonDescription]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processFPEvent]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processFPInterval]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processLayerMetadata]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processOnGlassDrawableInterval]
+//   - [ISSCAMetalLayerClientSessionAccumulator.BootSessions]
 //   - [ISSCAMetalLayerClientSessionAccumulator.ConfiguredExtractor]
 //   - [ISSCAMetalLayerClientSessionAccumulator.CoreAnalyticsEvents]
-//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessDeviceReboot]
-//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessInterval]
-//   - [ISSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
+//   - [ISSCAMetalLayerClientSessionAccumulator.DictionaryRepresentation]
+//   - [ISSCAMetalLayerClientSessionAccumulator.EarliestDateProcessed]
+//   - [ISSCAMetalLayerClientSessionAccumulator.IncludeTimelines]
+//   - [ISSCAMetalLayerClientSessionAccumulator.JsonDescription]
+//   - [ISSCAMetalLayerClientSessionAccumulator.LatestDateProcessed]
 //   - [ISSCAMetalLayerClientSessionAccumulator.MutableBootSessions]
 //   - [ISSCAMetalLayerClientSessionAccumulator.MutableProcessingErrors]
-//   - [ISSCAMetalLayerClientSessionAccumulator.BootSessions]
+//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessDeviceReboot]
+//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessEvent]
+//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessInterval]
 //   - [ISSCAMetalLayerClientSessionAccumulator.ProcessNameToClientSessions]
-//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
-//   - [ISSCAMetalLayerClientSessionAccumulator.EarliestDateProcessed]
-//   - [ISSCAMetalLayerClientSessionAccumulator.LatestDateProcessed]
-//   - [ISSCAMetalLayerClientSessionAccumulator.LayerStatsProcessingBlock]
-//   - [ISSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
-//   - [ISSCAMetalLayerClientSessionAccumulator.ResourceUsageStatsProcessingBlock]
-//   - [ISSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
 //   - [ISSCAMetalLayerClientSessionAccumulator.ProcessingBlockTargetQueue]
-//   - [ISSCAMetalLayerClientSessionAccumulator.IncludeTimelines]
+//   - [ISSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
+//   - [ISSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
+//   - [ISSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
+//   - [ISSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
+//   - [ISSCAMetalLayerClientSessionAccumulator.DebugDescription]
+//   - [ISSCAMetalLayerClientSessionAccumulator.Description]
 //   - [ISSCAMetalLayerClientSessionAccumulator.Hash]
 //   - [ISSCAMetalLayerClientSessionAccumulator.Superclass]
-//   - [ISSCAMetalLayerClientSessionAccumulator.Description]
-//   - [ISSCAMetalLayerClientSessionAccumulator.DebugDescription]
 type ISSCAMetalLayerClientSessionAccumulator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ProcessEvent(event objectivec.IObject)
-	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	_processFPEvent(fpevent objectivec.IObject)
-	_processFPInterval(fpinterval objectivec.IObject)
+	_processFPEvent(fPEvent objectivec.IObject)
+	_processFPInterval(fPInterval objectivec.IObject)
 	_processLayerMetadata(metadata objectivec.IObject)
 	_processOnGlassDrawableInterval(interval objectivec.IObject)
+	BootSessions() foundation.INSArray
 	ConfiguredExtractor() objectivec.IObject
 	CoreAnalyticsEvents() objectivec.IObject
-	ProcessDeviceReboot()
-	ProcessInterval(interval objectivec.IObject)
-	InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator
+	DictionaryRepresentation() objectivec.IObject
+	EarliestDateProcessed() foundation.NSDate
+	IncludeTimelines() bool
+	JsonDescription(description uint64) objectivec.IObject
+	LatestDateProcessed() foundation.NSDate
 	MutableBootSessions() foundation.INSArray
 	MutableProcessingErrors() foundation.INSArray
-	BootSessions() foundation.INSArray
+	ProcessDeviceReboot()
+	ProcessEvent(event objectivec.IObject)
+	ProcessInterval(interval objectivec.IObject)
 	ProcessNameToClientSessions() foundation.INSDictionary
-	ProcessingErrors() foundation.INSArray
-	EarliestDateProcessed() foundation.NSDate
-	LatestDateProcessed() foundation.NSDate
-	LayerStatsProcessingBlock() unsafe.Pointer
-	SetLayerStatsProcessingBlock(value unsafe.Pointer)
-	ResourceUsageStatsProcessingBlock() unsafe.Pointer
-	SetResourceUsageStatsProcessingBlock(value unsafe.Pointer)
 	ProcessingBlockTargetQueue() objectivec.Object
-	IncludeTimelines() bool
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	ProcessingErrors() foundation.INSArray
+	SetLayerStatsProcessingBlock(block VoidHandler)
+	SetResourceUsageStatsProcessingBlock(block VoidHandler)
+	InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -181,28 +175,17 @@ func NewSSCAMetalLayerClientSessionAccumulatorWithIncludeTimelines(timelines boo
 	return SSCAMetalLayerClientSessionAccumulatorFromID(rv)
 }
 
-func (s SSCAMetalLayerClientSessionAccumulator) ProcessEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEvent:"), event)
-}
-func (s SSCAMetalLayerClientSessionAccumulator) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerClientSessionAccumulator) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerClientSessionAccumulator) _processFPEvent(fpevent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPEvent:"), fpevent)
+func (s SSCAMetalLayerClientSessionAccumulator) _processFPEvent(fPEvent objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPEvent:"), fPEvent)
 }
 
 // ProcessFPEvent is an exported wrapper for the private method _processFPEvent.
-func (s SSCAMetalLayerClientSessionAccumulator) ProcessFPEvent(fpevent objectivec.IObject) error {
+func (s SSCAMetalLayerClientSessionAccumulator) ProcessFPEvent(fPEvent objectivec.IObject) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_processFPEvent:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_processFPEvent:"}
 		return err
 	}
-	s._processFPEvent(fpevent)
+	s._processFPEvent(fPEvent)
 	return nil
 }
 
@@ -210,17 +193,17 @@ func (s SSCAMetalLayerClientSessionAccumulator) ProcessFPEvent(fpevent objective
 func (s SSCAMetalLayerClientSessionAccumulator) CanProcessFPEvent() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processFPEvent:"))
 }
-func (s SSCAMetalLayerClientSessionAccumulator) _processFPInterval(fpinterval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPInterval:"), fpinterval)
+func (s SSCAMetalLayerClientSessionAccumulator) _processFPInterval(fPInterval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPInterval:"), fPInterval)
 }
 
 // ProcessFPInterval is an exported wrapper for the private method _processFPInterval.
-func (s SSCAMetalLayerClientSessionAccumulator) ProcessFPInterval(fpinterval objectivec.IObject) error {
+func (s SSCAMetalLayerClientSessionAccumulator) ProcessFPInterval(fPInterval objectivec.IObject) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_processFPInterval:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_processFPInterval:"}
 		return err
 	}
-	s._processFPInterval(fpinterval)
+	s._processFPInterval(fPInterval)
 	return nil
 }
 
@@ -272,23 +255,48 @@ func (s SSCAMetalLayerClientSessionAccumulator) CoreAnalyticsEvents() objectivec
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("coreAnalyticsEvents"))
 	return objectivec.Object{ID: rv}
 }
+func (s SSCAMetalLayerClientSessionAccumulator) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerClientSessionAccumulator) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessDeviceReboot() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processDeviceReboot"))
 }
+func (s SSCAMetalLayerClientSessionAccumulator) ProcessEvent(event objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEvent:"), event)
+}
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessInterval(interval objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processInterval:"), interval)
+}
+
+var _sscametallayerclientsessionaccumulator_setlayerstatsprocessingblock_p0_key byte
+
+func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setLayerStatsProcessingBlock:"), _block0)
+}
+
+var _sscametallayerclientsessionaccumulator_setresourceusagestatsprocessingblock_p0_key byte
+
+func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setResourceUsageStatsProcessingBlock:"), _block0)
 }
 func (s SSCAMetalLayerClientSessionAccumulator) InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator {
 	rv := objc.SendIfResponds[SSCAMetalLayerClientSessionAccumulator](s.ID, objc.Sel("initWithIncludeTimelines:"), timelines)
 	return rv
 }
 
+func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) AddNeededSCToAllowlist(allowlist objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
+}
 func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) CoreAnalyticsEventName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("coreAnalyticsEventName"))
 	return objectivec.Object{ID: rv}
-}
-func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) AddNeededSCToAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
 }
 func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) CoreAnalyticsProcessingMetadataName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("coreAnalyticsProcessingMetadataName"))
@@ -299,6 +307,34 @@ func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAc
 	return rv
 }
 
+func (s SSCAMetalLayerClientSessionAccumulator) BootSessions() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bootSessions"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientSessionAccumulator) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSessionAccumulator) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSessionAccumulator) EarliestDateProcessed() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestDateProcessed"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientSessionAccumulator) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SSCAMetalLayerClientSessionAccumulator) IncludeTimelines() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+	return rv
+}
+func (s SSCAMetalLayerClientSessionAccumulator) LatestDateProcessed() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDateProcessed"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientSessionAccumulator) MutableBootSessions() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableBootSessions"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -307,61 +343,49 @@ func (s SSCAMetalLayerClientSessionAccumulator) MutableProcessingErrors() founda
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableProcessingErrors"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerClientSessionAccumulator) BootSessions() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bootSessions"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessNameToClientSessions() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameToClientSessions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientSessionAccumulator) ProcessingErrors() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processingErrors"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientSessionAccumulator) EarliestDateProcessed() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestDateProcessed"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientSessionAccumulator) LatestDateProcessed() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDateProcessed"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientSessionAccumulator) LayerStatsProcessingBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("layerStatsProcessingBlock"))
-	return rv
-}
-func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLayerStatsProcessingBlock:"), value)
-}
-func (s SSCAMetalLayerClientSessionAccumulator) ResourceUsageStatsProcessingBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("resourceUsageStatsProcessingBlock"))
-	return rv
-}
-func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setResourceUsageStatsProcessingBlock:"), value)
 }
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessingBlockTargetQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processingBlockTargetQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerClientSessionAccumulator) IncludeTimelines() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+func (s SSCAMetalLayerClientSessionAccumulator) ProcessingErrors() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processingErrors"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientSessionAccumulator) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
 }
-func (s SSCAMetalLayerClientSessionAccumulator) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
+
+// SetLayerStatsProcessingBlockSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetLayerStatsProcessingBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SSCAMetalLayerClientSessionAccumulator) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSCAMetalLayerClientSessionAccumulator) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMetalLayerClientSessionAccumulator) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+
+// SetResourceUsageStatsProcessingBlockSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetResourceUsageStatsProcessingBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

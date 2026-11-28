@@ -133,7 +133,7 @@ func (i MLImageSize) InitWithCoder(coder foundation.INSCoder) MLImageSize {
 	return rv
 }
 func (i MLImageSize) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The height of an image feature in pixels.

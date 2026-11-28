@@ -11,11 +11,11 @@ import (
 type GTObservableService interface {
 	objectivec.IObject
 
-	// RegisterObserver protocol.
-	RegisterObserver(observer objectivec.IObject) uint64
-
 	// DeregisterObserver protocol.
 	DeregisterObserver(observer uint64)
+
+	// RegisterObserver protocol.
+	RegisterObserver(observer objectivec.IObject) uint64
 }
 
 // GTObservableServiceObject wraps an existing Objective-C object that conforms to the GTObservableService protocol.
@@ -35,10 +35,10 @@ func GTObservableServiceObjectFromID(id objc.ID) GTObservableServiceObject {
 	}
 }
 
+func (o GTObservableServiceObject) DeregisterObserver(observer uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deregisterObserver:"), observer)
+}
 func (o GTObservableServiceObject) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("registerObserver:"), observer)
 	return rv
-}
-func (o GTObservableServiceObject) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deregisterObserver:"), observer)
 }

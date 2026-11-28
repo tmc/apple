@@ -45,8 +45,8 @@ func (gc GTRemoteDeviceBrowserXPCProxyClass) Alloc() GTRemoteDeviceBrowserXPCPro
 // # Methods
 //
 //   - [GTRemoteDeviceBrowserXPCProxy.AllDevices]
-//   - [GTRemoteDeviceBrowserXPCProxy.RegisterObserver]
 //   - [GTRemoteDeviceBrowserXPCProxy.DeregisterObserver]
+//   - [GTRemoteDeviceBrowserXPCProxy.RegisterObserver]
 //   - [GTRemoteDeviceBrowserXPCProxy.InitWithConnectionRemoteProperties]
 type GTRemoteDeviceBrowserXPCProxy struct {
 	objectivec.Object
@@ -65,8 +65,8 @@ var _ IGTRemoteDeviceBrowserXPCProxy = GTRemoteDeviceBrowserXPCProxy{}
 // # Methods
 //
 //   - [IGTRemoteDeviceBrowserXPCProxy.AllDevices]
-//   - [IGTRemoteDeviceBrowserXPCProxy.RegisterObserver]
 //   - [IGTRemoteDeviceBrowserXPCProxy.DeregisterObserver]
+//   - [IGTRemoteDeviceBrowserXPCProxy.RegisterObserver]
 //   - [IGTRemoteDeviceBrowserXPCProxy.InitWithConnectionRemoteProperties]
 type IGTRemoteDeviceBrowserXPCProxy interface {
 	objectivec.IObject
@@ -74,8 +74,8 @@ type IGTRemoteDeviceBrowserXPCProxy interface {
 	// Topic: Methods
 
 	AllDevices() objectivec.IObject
-	RegisterObserver(observer objectivec.IObject) uint64
 	DeregisterObserver(observer uint64)
+	RegisterObserver(observer objectivec.IObject) uint64
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTRemoteDeviceBrowserXPCProxy
 }
 
@@ -108,12 +108,12 @@ func (g GTRemoteDeviceBrowserXPCProxy) AllDevices() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("allDevices"))
 	return objectivec.Object{ID: rv}
 }
+func (g GTRemoteDeviceBrowserXPCProxy) DeregisterObserver(observer uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+}
 func (g GTRemoteDeviceBrowserXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
 	return rv
-}
-func (g GTRemoteDeviceBrowserXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTRemoteDeviceBrowserXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTRemoteDeviceBrowserXPCProxy {
 	rv := objc.SendIfResponds[GTRemoteDeviceBrowserXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)

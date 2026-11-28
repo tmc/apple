@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,14 +47,13 @@ func (gc GTCaptureRequestBatchClass) Alloc() GTCaptureRequestBatch {
 // # Methods
 //
 //   - [GTCaptureRequestBatch.EncodeWithCoder]
-//   - [GTCaptureRequestBatch.InitWithRequestID]
-//   - [GTCaptureRequestBatch.InitWithCoder]
 //   - [GTCaptureRequestBatch.RequestID]
 //   - [GTCaptureRequestBatch.SetRequestID]
 //   - [GTCaptureRequestBatch.Requests]
 //   - [GTCaptureRequestBatch.SetRequests]
-//   - [GTCaptureRequestBatch.CompletionHandler]
 //   - [GTCaptureRequestBatch.SetCompletionHandler]
+//   - [GTCaptureRequestBatch.InitWithCoder]
+//   - [GTCaptureRequestBatch.InitWithRequestID]
 type GTCaptureRequestBatch struct {
 	objectivec.Object
 }
@@ -72,28 +71,26 @@ var _ IGTCaptureRequestBatch = GTCaptureRequestBatch{}
 // # Methods
 //
 //   - [IGTCaptureRequestBatch.EncodeWithCoder]
-//   - [IGTCaptureRequestBatch.InitWithRequestID]
-//   - [IGTCaptureRequestBatch.InitWithCoder]
 //   - [IGTCaptureRequestBatch.RequestID]
 //   - [IGTCaptureRequestBatch.SetRequestID]
 //   - [IGTCaptureRequestBatch.Requests]
 //   - [IGTCaptureRequestBatch.SetRequests]
-//   - [IGTCaptureRequestBatch.CompletionHandler]
 //   - [IGTCaptureRequestBatch.SetCompletionHandler]
+//   - [IGTCaptureRequestBatch.InitWithCoder]
+//   - [IGTCaptureRequestBatch.InitWithRequestID]
 type IGTCaptureRequestBatch interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithRequestID(id uint64) GTCaptureRequestBatch
-	InitWithCoder(coder foundation.INSCoder) GTCaptureRequestBatch
 	RequestID() uint64
 	SetRequestID(value uint64)
 	Requests() foundation.INSArray
 	SetRequests(value foundation.INSArray)
-	CompletionHandler() unsafe.Pointer
-	SetCompletionHandler(value unsafe.Pointer)
+	SetCompletionHandler(handler ErrorHandler)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureRequestBatch
+	InitWithRequestID(id uint64) GTCaptureRequestBatch
 }
 
 // Init initializes the instance.
@@ -130,12 +127,16 @@ func NewGTCaptureRequestBatchWithRequestID(id uint64) GTCaptureRequestBatch {
 func (g GTCaptureRequestBatch) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (g GTCaptureRequestBatch) InitWithRequestID(id uint64) GTCaptureRequestBatch {
-	rv := objc.SendIfResponds[GTCaptureRequestBatch](g.ID, objc.Sel("initWithRequestID:"), id)
-	return rv
+func (g GTCaptureRequestBatch) SetCompletionHandler(handler ErrorHandler) {
+	_block0, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (g GTCaptureRequestBatch) InitWithCoder(coder foundation.INSCoder) GTCaptureRequestBatch {
 	rv := objc.SendIfResponds[GTCaptureRequestBatch](g.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+func (g GTCaptureRequestBatch) InitWithRequestID(id uint64) GTCaptureRequestBatch {
+	rv := objc.SendIfResponds[GTCaptureRequestBatch](g.ID, objc.Sel("initWithRequestID:"), id)
 	return rv
 }
 
@@ -153,10 +154,18 @@ func (g GTCaptureRequestBatch) Requests() foundation.INSArray {
 func (g GTCaptureRequestBatch) SetRequests(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequests:"), value)
 }
-func (g GTCaptureRequestBatch) CompletionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("completionHandler"))
-	return rv
-}
-func (g GTCaptureRequestBatch) SetCompletionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), value)
+
+// Set is a synchronous wrapper around [GTCaptureRequestBatch.SetCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTCaptureRequestBatch) Set(ctx context.Context) error {
+	done := make(chan error, 1)
+	g.SetCompletionHandler(func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

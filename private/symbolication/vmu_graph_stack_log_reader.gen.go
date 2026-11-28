@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,28 +47,28 @@ func (vc VMUGraphStackLogReaderClass) Alloc() VMUGraphStackLogReader {
 
 // # Methods
 //
-//   - [VMUGraphStackLogReader.SourceLineRangeContainingPCaddress]
 //   - [VMUGraphStackLogReader._parseSourceInfoStringIntoComponents]
-//   - [VMUGraphStackLogReader.CopyOriginalUniquingTable]
-//   - [VMUGraphStackLogReader.SymbolicateBacktraceUniquingTable]
-//   - [VMUGraphStackLogReader.PopulateBacktraceUniquingTableWithStackLogs]
-//   - [VMUGraphStackLogReader.StackIDForNode]
 //   - [VMUGraphStackLogReader._setFunctionNameForPCAddressRange]
 //   - [VMUGraphStackLogReader._setSourcePathLineNumberForPCAddressRange]
-//   - [VMUGraphStackLogReader.TimestampForNode]
-//   - [VMUGraphStackLogReader.EnumerateUniquingTable]
-//   - [VMUGraphStackLogReader.Dealloc]
 //   - [VMUGraphStackLogReader.ContainsTimestampsByNode]
-//   - [VMUGraphStackLogReader.PopulateBacktraceUniquingTableWithCoreZonesZonesCount]
-//   - [VMUGraphStackLogReader.StreamFullStackLogsToBlock]
-//   - [VMUGraphStackLogReader.InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount]
-//   - [VMUGraphStackLogReader.InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs]
-//   - [VMUGraphStackLogReader.Graph]
-//   - [VMUGraphStackLogReader.SetGraph]
+//   - [VMUGraphStackLogReader.CopyOriginalUniquingTable]
 //   - [VMUGraphStackLogReader.DiskLogs]
 //   - [VMUGraphStackLogReader.SetDiskLogs]
+//   - [VMUGraphStackLogReader.EnumerateUniquingTable]
+//   - [VMUGraphStackLogReader.Graph]
+//   - [VMUGraphStackLogReader.SetGraph]
 //   - [VMUGraphStackLogReader.MaxTimestampDelta]
 //   - [VMUGraphStackLogReader.MslRecordsCount]
+//   - [VMUGraphStackLogReader.NodesInUniquingTable]
+//   - [VMUGraphStackLogReader.PopulateBacktraceUniquingTableWithCoreZonesZonesCount]
+//   - [VMUGraphStackLogReader.PopulateBacktraceUniquingTableWithStackLogs]
+//   - [VMUGraphStackLogReader.SourceLineRangeContainingPCaddress]
+//   - [VMUGraphStackLogReader.StackIDForNode]
+//   - [VMUGraphStackLogReader.StreamFullStackLogsToBlock]
+//   - [VMUGraphStackLogReader.SymbolicateBacktraceUniquingTable]
+//   - [VMUGraphStackLogReader.TimestampForNode]
+//   - [VMUGraphStackLogReader.InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount]
+//   - [VMUGraphStackLogReader.InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs]
 type VMUGraphStackLogReader struct {
 	VMUStackLogReaderBase
 }
@@ -84,55 +85,55 @@ var _ IVMUGraphStackLogReader = VMUGraphStackLogReader{}
 //
 // # Methods
 //
-//   - [IVMUGraphStackLogReader.SourceLineRangeContainingPCaddress]
 //   - [IVMUGraphStackLogReader._parseSourceInfoStringIntoComponents]
-//   - [IVMUGraphStackLogReader.CopyOriginalUniquingTable]
-//   - [IVMUGraphStackLogReader.SymbolicateBacktraceUniquingTable]
-//   - [IVMUGraphStackLogReader.PopulateBacktraceUniquingTableWithStackLogs]
-//   - [IVMUGraphStackLogReader.StackIDForNode]
 //   - [IVMUGraphStackLogReader._setFunctionNameForPCAddressRange]
 //   - [IVMUGraphStackLogReader._setSourcePathLineNumberForPCAddressRange]
-//   - [IVMUGraphStackLogReader.TimestampForNode]
-//   - [IVMUGraphStackLogReader.EnumerateUniquingTable]
-//   - [IVMUGraphStackLogReader.Dealloc]
 //   - [IVMUGraphStackLogReader.ContainsTimestampsByNode]
-//   - [IVMUGraphStackLogReader.PopulateBacktraceUniquingTableWithCoreZonesZonesCount]
-//   - [IVMUGraphStackLogReader.StreamFullStackLogsToBlock]
-//   - [IVMUGraphStackLogReader.InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount]
-//   - [IVMUGraphStackLogReader.InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs]
-//   - [IVMUGraphStackLogReader.Graph]
-//   - [IVMUGraphStackLogReader.SetGraph]
+//   - [IVMUGraphStackLogReader.CopyOriginalUniquingTable]
 //   - [IVMUGraphStackLogReader.DiskLogs]
 //   - [IVMUGraphStackLogReader.SetDiskLogs]
+//   - [IVMUGraphStackLogReader.EnumerateUniquingTable]
+//   - [IVMUGraphStackLogReader.Graph]
+//   - [IVMUGraphStackLogReader.SetGraph]
 //   - [IVMUGraphStackLogReader.MaxTimestampDelta]
 //   - [IVMUGraphStackLogReader.MslRecordsCount]
+//   - [IVMUGraphStackLogReader.NodesInUniquingTable]
+//   - [IVMUGraphStackLogReader.PopulateBacktraceUniquingTableWithCoreZonesZonesCount]
+//   - [IVMUGraphStackLogReader.PopulateBacktraceUniquingTableWithStackLogs]
+//   - [IVMUGraphStackLogReader.SourceLineRangeContainingPCaddress]
+//   - [IVMUGraphStackLogReader.StackIDForNode]
+//   - [IVMUGraphStackLogReader.StreamFullStackLogsToBlock]
+//   - [IVMUGraphStackLogReader.SymbolicateBacktraceUniquingTable]
+//   - [IVMUGraphStackLogReader.TimestampForNode]
+//   - [IVMUGraphStackLogReader.InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount]
+//   - [IVMUGraphStackLogReader.InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs]
 type IVMUGraphStackLogReader interface {
 	IVMUStackLogReaderBase
 
 	// Topic: Methods
 
-	SourceLineRangeContainingPCaddress(pcaddress uint64) unsafe.Pointer
 	_parseSourceInfoStringIntoComponents(string_ objectivec.IObject, components *uint32)
-	CopyOriginalUniquingTable(table objectivec.IObject) bool
-	SymbolicateBacktraceUniquingTable()
-	PopulateBacktraceUniquingTableWithStackLogs(logs objectivec.IObject)
-	StackIDForNode(node uint32) uint64
-	_setFunctionNameForPCAddressRange(name objectivec.IObject, range_ unsafe.Pointer)
-	_setSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ unsafe.Pointer)
-	TimestampForNode(node uint32) uint64
-	EnumerateUniquingTable(table unsafe.Pointer)
-	Dealloc()
+	_setFunctionNameForPCAddressRange(name objectivec.IObject, range_ VMURange)
+	_setSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ VMURange)
 	ContainsTimestampsByNode() bool
-	PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *uintptr, count uint32) bool
-	StreamFullStackLogsToBlock(block unsafe.Pointer) int
-	InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, zones *uintptr, count uint32) VMUGraphStackLogReader
-	InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader
-	Graph() IVMUProcessObjectGraph
-	SetGraph(value IVMUProcessObjectGraph)
+	CopyOriginalUniquingTable(table objectivec.IObject) bool
 	DiskLogs() foundation.NSData
 	SetDiskLogs(value foundation.NSData)
+	EnumerateUniquingTable(table VoidHandler)
+	Graph() IVMUProcessObjectGraph
+	SetGraph(value IVMUProcessObjectGraph)
 	MaxTimestampDelta() uint64
 	MslRecordsCount() uint64
+	NodesInUniquingTable() uint64
+	PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *VMUZoneNode, count uint32) bool
+	PopulateBacktraceUniquingTableWithStackLogs(logs objectivec.IObject)
+	SourceLineRangeContainingPCaddress(pCaddress uint64) VMURange
+	StackIDForNode(node uint32) uint64
+	StreamFullStackLogsToBlock(block VoidHandler) int32
+	SymbolicateBacktraceUniquingTable()
+	TimestampForNode(node uint32) uint64
+	InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, zones *VMUZoneNode, count uint32) VMUGraphStackLogReader
+	InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader
 }
 
 // Init initializes the instance.
@@ -160,24 +161,20 @@ func NewVMUGraphStackLogReaderWithCoder(coder objectivec.IObject) VMUGraphStackL
 	return VMUGraphStackLogReaderFromID(rv)
 }
 
-func NewVMUGraphStackLogReaderWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, zones *uintptr, count uint32) VMUGraphStackLogReader {
+func NewVMUGraphStackLogReaderWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, zones *VMUZoneNode, count uint32) VMUGraphStackLogReader {
 	instance := getVMUGraphStackLogReaderClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:"), core, symbolicator, graph, timer, zones, count)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:"), core, symbolicator, graph, timer, unsafe.Pointer(zones), count)
 	return VMUGraphStackLogReaderFromID(rv)
 }
 
-func NewVMUGraphStackLogReaderWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader {
+func NewVMUGraphStackLogReaderWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader {
 	instance := getVMUGraphStackLogReaderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:graph:debugTimer:collectDisklogs:"), task, symbolicator, graph, timer, disklogs)
 	return VMUGraphStackLogReaderFromID(rv)
 }
 
-func (v VMUGraphStackLogReader) SourceLineRangeContainingPCaddress(pcaddress uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("sourceLineRangeContainingPCaddress:"), pcaddress)
-	return rv
-}
 func (v VMUGraphStackLogReader) _parseSourceInfoStringIntoComponents(string_ objectivec.IObject, components *uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"), string_, unsafe.Pointer(components))
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"), string_, components)
 }
 
 // ParseSourceInfoStringIntoComponents is an exported wrapper for the private method _parseSourceInfoStringIntoComponents.
@@ -194,26 +191,12 @@ func (v VMUGraphStackLogReader) ParseSourceInfoStringIntoComponents(string_ obje
 func (v VMUGraphStackLogReader) CanParseSourceInfoStringIntoComponents() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"))
 }
-func (v VMUGraphStackLogReader) CopyOriginalUniquingTable(table objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyOriginalUniquingTable:"), table)
-	return rv
-}
-func (v VMUGraphStackLogReader) SymbolicateBacktraceUniquingTable() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolicateBacktraceUniquingTable"))
-}
-func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithStackLogs(logs objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("populateBacktraceUniquingTableWithStackLogs:"), logs)
-}
-func (v VMUGraphStackLogReader) StackIDForNode(node uint32) uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("stackIDForNode:"), node)
-	return rv
-}
-func (v VMUGraphStackLogReader) _setFunctionNameForPCAddressRange(name objectivec.IObject, range_ unsafe.Pointer) {
+func (v VMUGraphStackLogReader) _setFunctionNameForPCAddressRange(name objectivec.IObject, range_ VMURange) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFunctionName:forPCAddressRange:"), name, range_)
 }
 
 // SetFunctionNameForPCAddressRange is an exported wrapper for the private method _setFunctionNameForPCAddressRange.
-func (v VMUGraphStackLogReader) SetFunctionNameForPCAddressRange(name objectivec.IObject, range_ unsafe.Pointer) error {
+func (v VMUGraphStackLogReader) SetFunctionNameForPCAddressRange(name objectivec.IObject, range_ VMURange) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFunctionName:forPCAddressRange:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setFunctionName:forPCAddressRange:"}
 		return err
@@ -226,12 +209,12 @@ func (v VMUGraphStackLogReader) SetFunctionNameForPCAddressRange(name objectivec
 func (v VMUGraphStackLogReader) CanSetFunctionNameForPCAddressRange() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFunctionName:forPCAddressRange:"))
 }
-func (v VMUGraphStackLogReader) _setSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ unsafe.Pointer) {
+func (v VMUGraphStackLogReader) _setSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ VMURange) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSourcePath:lineNumber:forPCAddressRange:"), path, number, range_)
 }
 
 // SetSourcePathLineNumberForPCAddressRange is an exported wrapper for the private method _setSourcePathLineNumberForPCAddressRange.
-func (v VMUGraphStackLogReader) SetSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ unsafe.Pointer) error {
+func (v VMUGraphStackLogReader) SetSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ VMURange) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSourcePath:lineNumber:forPCAddressRange:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setSourcePath:lineNumber:forPCAddressRange:"}
 		return err
@@ -244,33 +227,50 @@ func (v VMUGraphStackLogReader) SetSourcePathLineNumberForPCAddressRange(path ob
 func (v VMUGraphStackLogReader) CanSetSourcePathLineNumberForPCAddressRange() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSourcePath:lineNumber:forPCAddressRange:"))
 }
-func (v VMUGraphStackLogReader) TimestampForNode(node uint32) uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("timestampForNode:"), node)
-	return rv
-}
-func (v VMUGraphStackLogReader) EnumerateUniquingTable(table unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateUniquingTable:"), table)
-}
-func (v VMUGraphStackLogReader) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUGraphStackLogReader) ContainsTimestampsByNode() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("containsTimestampsByNode"))
 	return rv
 }
-func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *uintptr, count uint32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("populateBacktraceUniquingTableWithCore:zones:zonesCount:"), core, zones, count)
+func (v VMUGraphStackLogReader) CopyOriginalUniquingTable(table objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyOriginalUniquingTable:"), table)
 	return rv
 }
-func (v VMUGraphStackLogReader) StreamFullStackLogsToBlock(block unsafe.Pointer) int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("streamFullStackLogsToBlock:"), block)
+func (v VMUGraphStackLogReader) EnumerateUniquingTable(table VoidHandler) {
+	_block0, _ := NewVoidBlock(table)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateUniquingTable:"), _block0)
+}
+func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *VMUZoneNode, count uint32) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("populateBacktraceUniquingTableWithCore:zones:zonesCount:"), core, unsafe.Pointer(zones), count)
 	return rv
 }
-func (v VMUGraphStackLogReader) InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, zones *uintptr, count uint32) VMUGraphStackLogReader {
-	rv := objc.SendIfResponds[VMUGraphStackLogReader](v.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:"), core, symbolicator, graph, timer, zones, count)
+func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithStackLogs(logs objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("populateBacktraceUniquingTableWithStackLogs:"), logs)
+}
+func (v VMUGraphStackLogReader) SourceLineRangeContainingPCaddress(pCaddress uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("sourceLineRangeContainingPCaddress:"), pCaddress)
+	return VMURange(rv)
+}
+func (v VMUGraphStackLogReader) StackIDForNode(node uint32) uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("stackIDForNode:"), node)
 	return rv
 }
-func (v VMUGraphStackLogReader) InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator unsafe.Pointer, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader {
+func (v VMUGraphStackLogReader) StreamFullStackLogsToBlock(block VoidHandler) int32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("streamFullStackLogsToBlock:"), _block0)
+	return rv
+}
+func (v VMUGraphStackLogReader) SymbolicateBacktraceUniquingTable() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolicateBacktraceUniquingTable"))
+}
+func (v VMUGraphStackLogReader) TimestampForNode(node uint32) uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("timestampForNode:"), node)
+	return rv
+}
+func (v VMUGraphStackLogReader) InitWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, zones *VMUZoneNode, count uint32) VMUGraphStackLogReader {
+	rv := objc.SendIfResponds[VMUGraphStackLogReader](v.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:"), core, symbolicator, graph, timer, unsafe.Pointer(zones), count)
+	return rv
+}
+func (v VMUGraphStackLogReader) InitWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) VMUGraphStackLogReader {
 	rv := objc.SendIfResponds[VMUGraphStackLogReader](v.ID, objc.Sel("initWithTask:symbolicator:graph:debugTimer:collectDisklogs:"), task, symbolicator, graph, timer, disklogs)
 	return rv
 }
@@ -280,19 +280,19 @@ func (_VMUGraphStackLogReaderClass VMUGraphStackLogReaderClass) SupportsSecureCo
 	return rv
 }
 
-func (v VMUGraphStackLogReader) Graph() IVMUProcessObjectGraph {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("graph"))
-	return VMUProcessObjectGraphFromID(objc.ID(rv))
-}
-func (v VMUGraphStackLogReader) SetGraph(value IVMUProcessObjectGraph) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGraph:"), value)
-}
 func (v VMUGraphStackLogReader) DiskLogs() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("diskLogs"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (v VMUGraphStackLogReader) SetDiskLogs(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDiskLogs:"), value)
+}
+func (v VMUGraphStackLogReader) Graph() IVMUProcessObjectGraph {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("graph"))
+	return VMUProcessObjectGraphFromID(objc.ID(rv))
+}
+func (v VMUGraphStackLogReader) SetGraph(value IVMUProcessObjectGraph) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGraph:"), value)
 }
 func (v VMUGraphStackLogReader) MaxTimestampDelta() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("maxTimestampDelta"))
@@ -301,4 +301,38 @@ func (v VMUGraphStackLogReader) MaxTimestampDelta() uint64 {
 func (v VMUGraphStackLogReader) MslRecordsCount() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("mslRecordsCount"))
 	return rv
+}
+func (v VMUGraphStackLogReader) NodesInUniquingTable() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("nodesInUniquingTable"))
+	return rv
+}
+
+// EnumerateUniquingTableSync is a synchronous wrapper around [VMUGraphStackLogReader.EnumerateUniquingTable].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphStackLogReader) EnumerateUniquingTableSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateUniquingTable(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StreamFullStackLogsToBlockSync is a synchronous wrapper around [VMUGraphStackLogReader.StreamFullStackLogsToBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGraphStackLogReader) StreamFullStackLogsToBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.StreamFullStackLogsToBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

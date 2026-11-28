@@ -44,10 +44,10 @@ func (sc SignpostSupportMessageArgumentClass) Alloc() SignpostSupportMessageArgu
 
 // # Methods
 //
-//   - [SignpostSupportMessageArgument.InitWithArgumentObjectPrivacy]
-//   - [SignpostSupportMessageArgument.Type]
 //   - [SignpostSupportMessageArgument.ArgumentObject]
 //   - [SignpostSupportMessageArgument.PrivacyLevel]
+//   - [SignpostSupportMessageArgument.Type]
+//   - [SignpostSupportMessageArgument.InitWithArgumentObjectPrivacy]
 type SignpostSupportMessageArgument struct {
 	objectivec.Object
 }
@@ -64,19 +64,19 @@ var _ ISignpostSupportMessageArgument = SignpostSupportMessageArgument{}
 //
 // # Methods
 //
-//   - [ISignpostSupportMessageArgument.InitWithArgumentObjectPrivacy]
-//   - [ISignpostSupportMessageArgument.Type]
 //   - [ISignpostSupportMessageArgument.ArgumentObject]
 //   - [ISignpostSupportMessageArgument.PrivacyLevel]
+//   - [ISignpostSupportMessageArgument.Type]
+//   - [ISignpostSupportMessageArgument.InitWithArgumentObjectPrivacy]
 type ISignpostSupportMessageArgument interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithArgumentObjectPrivacy(object objectivec.IObject, privacy objectivec.IObject) SignpostSupportMessageArgument
-	Type() byte
 	ArgumentObject() objectivec.Object
 	PrivacyLevel() byte
+	Type() byte
+	InitWithArgumentObjectPrivacy(object objectivec.IObject, privacy objectivec.IObject) SignpostSupportMessageArgument
 }
 
 // Init initializes the instance.
@@ -109,15 +109,15 @@ func (s SignpostSupportMessageArgument) InitWithArgumentObjectPrivacy(object obj
 	return rv
 }
 
-func (s SignpostSupportMessageArgument) Type() byte {
-	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("type"))
-	return rv
-}
 func (s SignpostSupportMessageArgument) ArgumentObject() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("argumentObject"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 func (s SignpostSupportMessageArgument) PrivacyLevel() byte {
 	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("privacyLevel"))
+	return rv
+}
+func (s SignpostSupportMessageArgument) Type() byte {
+	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("type"))
 	return rv
 }

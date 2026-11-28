@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -42,6 +43,10 @@ func (cc CaptureMPSExternalMatrixVectorMultiplicationClass) Alloc() CaptureMPSEx
 	return rv
 }
 
+// # Methods
+//
+//   - [CaptureMPSExternalMatrixVectorMultiplication.EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructure]
+//   - [CaptureMPSExternalMatrixVectorMultiplication.EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructurePredicationBufferPredicationOffset]
 type CaptureMPSExternalMatrixVectorMultiplication struct {
 	CaptureMPSExternalPluginBase
 }
@@ -55,8 +60,18 @@ func CaptureMPSExternalMatrixVectorMultiplicationFromID(id objc.ID) CaptureMPSEx
 var _ ICaptureMPSExternalMatrixVectorMultiplication = CaptureMPSExternalMatrixVectorMultiplication{}
 
 // An interface definition for the [CaptureMPSExternalMatrixVectorMultiplication] class.
+//
+// # Methods
+//
+//   - [ICaptureMPSExternalMatrixVectorMultiplication.EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructure]
+//   - [ICaptureMPSExternalMatrixVectorMultiplication.EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructurePredicationBufferPredicationOffset]
 type ICaptureMPSExternalMatrixVectorMultiplication interface {
 	ICaptureMPSExternalPluginBase
+
+	// Topic: Methods
+
+	EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructure(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, structure unsafe.Pointer, vector objectivec.IObject, structure2 unsafe.Pointer, result objectivec.IObject, structure3 unsafe.Pointer) uint64
+	EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructurePredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, structure unsafe.Pointer, vector objectivec.IObject, structure2 unsafe.Pointer, result objectivec.IObject, structure3 unsafe.Pointer, buffer2 objectivec.IObject, offset uint64) uint64
 }
 
 // Init initializes the instance.
@@ -82,4 +97,13 @@ func NewCaptureMPSExternalMatrixVectorMultiplicationWithBaseObjectCaptureDevice(
 	instance := getCaptureMPSExternalMatrixVectorMultiplicationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalMatrixVectorMultiplicationFromID(rv)
+}
+
+func (c CaptureMPSExternalMatrixVectorMultiplication) EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructure(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, structure unsafe.Pointer, vector objectivec.IObject, structure2 unsafe.Pointer, result objectivec.IObject, structure3 unsafe.Pointer) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:encoder:options:batchSize:matrix:matrixStructure:vector:vectorStructure:result:resultStructure:"), buffer, encoder, options, size, matrix, structure, vector, structure2, result, structure3)
+	return rv
+}
+func (c CaptureMPSExternalMatrixVectorMultiplication) EncodeToCommandBufferEncoderOptionsBatchSizeMatrixMatrixStructureVectorVectorStructureResultResultStructurePredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, structure unsafe.Pointer, vector objectivec.IObject, structure2 unsafe.Pointer, result objectivec.IObject, structure3 unsafe.Pointer, buffer2 objectivec.IObject, offset uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:encoder:options:batchSize:matrix:matrixStructure:vector:vectorStructure:result:resultStructure:predicationBuffer:predicationOffset:"), buffer, encoder, options, size, matrix, structure, vector, structure2, result, structure3, buffer2, offset)
+	return rv
 }

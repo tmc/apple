@@ -3,6 +3,8 @@
 package signpostsupport
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -10,6 +12,9 @@ import (
 // SignpostIntervalBuilderSource protocol.
 type SignpostIntervalBuilderSource interface {
 	objectivec.IObject
+
+	// IntervalReconstructionProcessingBlock protocol.
+	IntervalReconstructionProcessingBlock() unsafe.Pointer
 
 	// ProcessIntervalIsAnimation protocol.
 	ProcessIntervalIsAnimation(interval objectivec.IObject, animation bool) bool
@@ -35,6 +40,10 @@ func SignpostIntervalBuilderSourceObjectFromID(id objc.ID) SignpostIntervalBuild
 	}
 }
 
+func (o SignpostIntervalBuilderSourceObject) IntervalReconstructionProcessingBlock() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("intervalReconstructionProcessingBlock"))
+	return rv
+}
 func (o SignpostIntervalBuilderSourceObject) ProcessIntervalIsAnimation(interval objectivec.IObject, animation bool) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("processInterval:isAnimation:"), interval, animation)
 	return rv

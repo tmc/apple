@@ -45,14 +45,14 @@ func (sc SignpostSupportCompositorIntervalClass) Alloc() SignpostSupportComposit
 
 // # Methods
 //
-//   - [SignpostSupportCompositorInterval.HumanReadableType]
+//   - [SignpostSupportCompositorInterval.ContributingPids]
+//   - [SignpostSupportCompositorInterval.SetContributingPids]
 //   - [SignpostSupportCompositorInterval.HumanReadableDictionaryRepresentation]
+//   - [SignpostSupportCompositorInterval.HumanReadableType]
 //   - [SignpostSupportCompositorInterval.IsEqualToSignpostSupportCompositorInterval]
 //   - [SignpostSupportCompositorInterval.SerializeableDictionaryWithShouldRedact]
 //   - [SignpostSupportCompositorInterval.InitWithDictionary]
 //   - [SignpostSupportCompositorInterval.InitWithStartContinuousTimeEndContinuousTimeTimebaseRatioContributingPids]
-//   - [SignpostSupportCompositorInterval.ContributingPids]
-//   - [SignpostSupportCompositorInterval.SetContributingPids]
 type SignpostSupportCompositorInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -69,27 +69,27 @@ var _ ISignpostSupportCompositorInterval = SignpostSupportCompositorInterval{}
 //
 // # Methods
 //
-//   - [ISignpostSupportCompositorInterval.HumanReadableType]
+//   - [ISignpostSupportCompositorInterval.ContributingPids]
+//   - [ISignpostSupportCompositorInterval.SetContributingPids]
 //   - [ISignpostSupportCompositorInterval.HumanReadableDictionaryRepresentation]
+//   - [ISignpostSupportCompositorInterval.HumanReadableType]
 //   - [ISignpostSupportCompositorInterval.IsEqualToSignpostSupportCompositorInterval]
 //   - [ISignpostSupportCompositorInterval.SerializeableDictionaryWithShouldRedact]
 //   - [ISignpostSupportCompositorInterval.InitWithDictionary]
 //   - [ISignpostSupportCompositorInterval.InitWithStartContinuousTimeEndContinuousTimeTimebaseRatioContributingPids]
-//   - [ISignpostSupportCompositorInterval.ContributingPids]
-//   - [ISignpostSupportCompositorInterval.SetContributingPids]
 type ISignpostSupportCompositorInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	HumanReadableType() objectivec.IObject
+	ContributingPids() foundation.INSArray
+	SetContributingPids(value foundation.INSArray)
 	HumanReadableDictionaryRepresentation() objectivec.IObject
+	HumanReadableType() objectivec.IObject
 	IsEqualToSignpostSupportCompositorInterval(interval objectivec.IObject) bool
 	SerializeableDictionaryWithShouldRedact(redact bool) objectivec.IObject
 	InitWithDictionary(dictionary objectivec.IObject) SignpostSupportCompositorInterval
 	InitWithStartContinuousTimeEndContinuousTimeTimebaseRatioContributingPids(time uint64, time2 uint64, ratio float64, pids objectivec.IObject) SignpostSupportCompositorInterval
-	ContributingPids() foundation.INSArray
-	SetContributingPids(value foundation.INSArray)
 }
 
 // Init initializes the instance.
@@ -135,12 +135,12 @@ func NewSignpostSupportCompositorIntervalWithStartMCTEndMCTTimebaseRatio(mct uin
 	return SignpostSupportCompositorIntervalFromID(rv)
 }
 
-func (s SignpostSupportCompositorInterval) HumanReadableType() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("humanReadableType"))
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostSupportCompositorInterval) HumanReadableDictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("humanReadableDictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostSupportCompositorInterval) HumanReadableType() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("humanReadableType"))
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostSupportCompositorInterval) IsEqualToSignpostSupportCompositorInterval(interval objectivec.IObject) bool {

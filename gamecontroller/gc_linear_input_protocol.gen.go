@@ -32,12 +32,12 @@ type GCLinearInput interface {
 	// The time of the most recent value change.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCLinearInput/lastValueTimestamp
-	LastValueTimestamp() foundation.TimeInterval
+	LastValueTimestamp() foundation.NSTimeInterval
 
 	// The time in seconds between the last value change and the current time.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCLinearInput/lastValueLatency
-	LastValueLatency() foundation.TimeInterval
+	LastValueLatency() foundation.NSTimeInterval
 
 	// One or more physical actions the user performs to manipulate the input.
 	//
@@ -100,9 +100,9 @@ func (o GCLinearInputObject) Value() float32 {
 // between value changes, subtract a previous time from the current time.
 //
 // See: https://developer.apple.com/documentation/GameController/GCLinearInput/lastValueTimestamp
-func (o GCLinearInputObject) LastValueTimestamp() foundation.TimeInterval {
+func (o GCLinearInputObject) LastValueTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastValueTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time in seconds between the last value change and the current time.
@@ -113,9 +113,9 @@ func (o GCLinearInputObject) LastValueTimestamp() foundation.TimeInterval {
 // that accrues on the device or when it transmits the event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCLinearInput/lastValueLatency
-func (o GCLinearInputObject) LastValueLatency() foundation.TimeInterval {
+func (o GCLinearInputObject) LastValueLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastValueLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // One or more physical actions the user performs to manipulate the input.

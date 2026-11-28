@@ -214,7 +214,7 @@ func (s SLDisplayPresetDevice) ContainerId() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLDisplayPresetDevice) CopyCFContainerId() corefoundation.CFUUID {
-	rv := objc.SendIfResponds[corefoundation.CFUUIDRef](s.ID, objc.Sel("copyCFContainerId"))
+	rv := objc.SendIfResponds[corefoundation.CFUUID](s.ID, objc.Sel("copyCFContainerId"))
 	return corefoundation.CFUUID(rv)
 }
 func (s SLDisplayPresetDevice) CopyCalibrationInfo() objectivec.IObject {

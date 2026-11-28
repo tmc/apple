@@ -4,7 +4,6 @@ package metalperformanceshaders
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -301,7 +300,7 @@ func (r MPSRNNMatrixInferenceLayer) EncodeSequenceToCommandBufferSourceMatricesD
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/encodeSequence(commandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:)
 func (r MPSRNNMatrixInferenceLayer) EncodeSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsRecurrentInputStateRecurrentOutputStates(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, sourceOffsets *uint, destinationMatrices []MPSMatrix, destinationOffsets *uint, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), unsafe.Pointer(sourceOffsets), objectivec.IObjectSliceToNSArray(destinationMatrices), unsafe.Pointer(destinationOffsets), recurrentInputState, recurrentOutputStates)
+	objc.Send[objc.ID](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), sourceOffsets, objectivec.IObjectSliceToNSArray(destinationMatrices), destinationOffsets, recurrentInputState, recurrentOutputStates)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/bidirectionalCombineMode

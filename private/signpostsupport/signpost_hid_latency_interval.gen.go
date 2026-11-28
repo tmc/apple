@@ -44,8 +44,8 @@ func (sc SignpostHIDLatencyIntervalClass) Alloc() SignpostHIDLatencyInterval {
 
 // # Methods
 //
-//   - [SignpostHIDLatencyInterval.SwapId]
 //   - [SignpostHIDLatencyInterval.FrameSeed]
+//   - [SignpostHIDLatencyInterval.SwapId]
 type SignpostHIDLatencyInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -62,15 +62,15 @@ var _ ISignpostHIDLatencyInterval = SignpostHIDLatencyInterval{}
 //
 // # Methods
 //
-//   - [ISignpostHIDLatencyInterval.SwapId]
 //   - [ISignpostHIDLatencyInterval.FrameSeed]
+//   - [ISignpostHIDLatencyInterval.SwapId]
 type ISignpostHIDLatencyInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	SwapId() uint32
 	FrameSeed() uint32
+	SwapId() uint32
 }
 
 // Init initializes the instance.
@@ -104,11 +104,11 @@ func NewSignpostHIDLatencyIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mc
 	return SignpostHIDLatencyIntervalFromID(rv)
 }
 
-func (s SignpostHIDLatencyInterval) SwapId() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapId"))
-	return rv
-}
 func (s SignpostHIDLatencyInterval) FrameSeed() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+	return rv
+}
+func (s SignpostHIDLatencyInterval) SwapId() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapId"))
 	return rv
 }

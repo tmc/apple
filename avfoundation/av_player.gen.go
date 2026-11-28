@@ -1638,8 +1638,27 @@ func (p AVPlayer) AllowsCaptureOfClearKeyVideo() bool {
 	rv := objc.Send[bool](p.ID, objc.Sel("allowsCaptureOfClearKeyVideo"))
 	return rv
 }
+
+// AllowsCaptureOfClearKeyVideoChecked calls AllowsCaptureOfClearKeyVideo if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayer) AllowsCaptureOfClearKeyVideoChecked() (bool, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("allowsCaptureOfClearKeyVideo")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "allowsCaptureOfClearKeyVideo"}
+	}
+	return p.AllowsCaptureOfClearKeyVideo(), nil
+}
 func (p AVPlayer) SetAllowsCaptureOfClearKeyVideo(value bool) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAllowsCaptureOfClearKeyVideo:"), value)
+}
+
+// SetAllowsCaptureOfClearKeyVideoChecked calls SetAllowsCaptureOfClearKeyVideo if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayer) SetAllowsCaptureOfClearKeyVideoChecked(value bool) error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("setAllowsCaptureOfClearKeyVideo:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setAllowsCaptureOfClearKeyVideo:"}
+	}
+	p.SetAllowsCaptureOfClearKeyVideo(value)
+	return nil
 }
 
 // A Boolean value that indicates whether the current device can present

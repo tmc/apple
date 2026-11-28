@@ -44,10 +44,10 @@ func (gc GTDisplayRequestTokenClass) Alloc() GTDisplayRequestToken {
 
 // # Methods
 //
-//   - [GTDisplayRequestToken.WaitUntilCompleted]
 //   - [GTDisplayRequestToken.Completed]
-//   - [GTDisplayRequestToken.InitWithID]
 //   - [GTDisplayRequestToken.RequestID]
+//   - [GTDisplayRequestToken.WaitUntilCompleted]
+//   - [GTDisplayRequestToken.InitWithID]
 type GTDisplayRequestToken struct {
 	objectivec.Object
 }
@@ -64,19 +64,19 @@ var _ IGTDisplayRequestToken = GTDisplayRequestToken{}
 //
 // # Methods
 //
-//   - [IGTDisplayRequestToken.WaitUntilCompleted]
 //   - [IGTDisplayRequestToken.Completed]
-//   - [IGTDisplayRequestToken.InitWithID]
 //   - [IGTDisplayRequestToken.RequestID]
+//   - [IGTDisplayRequestToken.WaitUntilCompleted]
+//   - [IGTDisplayRequestToken.InitWithID]
 type IGTDisplayRequestToken interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	WaitUntilCompleted()
 	Completed()
-	InitWithID(id uint64) GTDisplayRequestToken
 	RequestID() uint64
+	WaitUntilCompleted()
+	InitWithID(id uint64) GTDisplayRequestToken
 }
 
 // Init initializes the instance.
@@ -104,11 +104,11 @@ func NewGTDisplayRequestTokenWithID(id uint64) GTDisplayRequestToken {
 	return GTDisplayRequestTokenFromID(rv)
 }
 
-func (g GTDisplayRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
-}
 func (g GTDisplayRequestToken) Completed() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+}
+func (g GTDisplayRequestToken) WaitUntilCompleted() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTDisplayRequestToken) InitWithID(id uint64) GTDisplayRequestToken {
 	rv := objc.SendIfResponds[GTDisplayRequestToken](g.ID, objc.Sel("initWithID:"), id)

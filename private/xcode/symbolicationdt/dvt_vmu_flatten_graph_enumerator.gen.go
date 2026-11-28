@@ -44,7 +44,6 @@ func (dc DvtVMUFlattenGraphEnumeratorClass) Alloc() DvtVMUFlattenGraphEnumerator
 
 // # Methods
 //
-//   - [DvtVMUFlattenGraphEnumerator.Dealloc]
 //   - [DvtVMUFlattenGraphEnumerator.InitWithGraphGraphEnumerator]
 type DvtVMUFlattenGraphEnumerator struct {
 	DvtVMUGraphEnumerator
@@ -67,14 +66,12 @@ var _ IDvtVMUFlattenGraphEnumerator = DvtVMUFlattenGraphEnumerator{}
 //
 // # Methods
 //
-//   - [IDvtVMUFlattenGraphEnumerator.Dealloc]
 //   - [IDvtVMUFlattenGraphEnumerator.InitWithGraphGraphEnumerator]
 type IDvtVMUFlattenGraphEnumerator interface {
 	IDvtVMUGraphEnumerator
 
 	// Topic: Methods
 
-	Dealloc()
 	InitWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) DvtVMUFlattenGraphEnumerator
 }
 
@@ -97,21 +94,18 @@ func NewDvtVMUFlattenGraphEnumerator() DvtVMUFlattenGraphEnumerator {
 	return rv
 }
 
-func NewDVT_VMUFlattenGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUFlattenGraphEnumerator {
+func NewDvtVMUFlattenGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUFlattenGraphEnumerator {
 	instance := getDvtVMUFlattenGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUFlattenGraphEnumeratorFromID(rv)
 }
 
-func NewDVT_VMUFlattenGraphEnumeratorWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) DvtVMUFlattenGraphEnumerator {
+func NewDvtVMUFlattenGraphEnumeratorWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) DvtVMUFlattenGraphEnumerator {
 	instance := getDvtVMUFlattenGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:graphEnumerator:"), graph, enumerator)
 	return DvtVMUFlattenGraphEnumeratorFromID(rv)
 }
 
-func (d DvtVMUFlattenGraphEnumerator) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
 func (d DvtVMUFlattenGraphEnumerator) InitWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) DvtVMUFlattenGraphEnumerator {
 	rv := objc.SendIfResponds[DvtVMUFlattenGraphEnumerator](d.ID, objc.Sel("initWithGraph:graphEnumerator:"), graph, enumerator)
 	return rv

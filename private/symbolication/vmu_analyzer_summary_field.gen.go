@@ -45,17 +45,17 @@ func (vc VMUAnalyzerSummaryFieldClass) Alloc() VMUAnalyzerSummaryField {
 
 // # Methods
 //
-//   - [VMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
+//   - [VMUAnalyzerSummaryField.FieldType]
+//   - [VMUAnalyzerSummaryField.SetFieldType]
+//   - [VMUAnalyzerSummaryField.FormattedValue]
+//   - [VMUAnalyzerSummaryField.SetFormattedValue]
 //   - [VMUAnalyzerSummaryField.Key]
 //   - [VMUAnalyzerSummaryField.SetKey]
 //   - [VMUAnalyzerSummaryField.NumericalValue]
 //   - [VMUAnalyzerSummaryField.SetNumericalValue]
 //   - [VMUAnalyzerSummaryField.ObjectValue]
 //   - [VMUAnalyzerSummaryField.SetObjectValue]
-//   - [VMUAnalyzerSummaryField.FieldType]
-//   - [VMUAnalyzerSummaryField.SetFieldType]
-//   - [VMUAnalyzerSummaryField.FormattedValue]
-//   - [VMUAnalyzerSummaryField.SetFormattedValue]
+//   - [VMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
 type VMUAnalyzerSummaryField struct {
 	objectivec.Object
 }
@@ -72,33 +72,33 @@ var _ IVMUAnalyzerSummaryField = VMUAnalyzerSummaryField{}
 //
 // # Methods
 //
-//   - [IVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
+//   - [IVMUAnalyzerSummaryField.FieldType]
+//   - [IVMUAnalyzerSummaryField.SetFieldType]
+//   - [IVMUAnalyzerSummaryField.FormattedValue]
+//   - [IVMUAnalyzerSummaryField.SetFormattedValue]
 //   - [IVMUAnalyzerSummaryField.Key]
 //   - [IVMUAnalyzerSummaryField.SetKey]
 //   - [IVMUAnalyzerSummaryField.NumericalValue]
 //   - [IVMUAnalyzerSummaryField.SetNumericalValue]
 //   - [IVMUAnalyzerSummaryField.ObjectValue]
 //   - [IVMUAnalyzerSummaryField.SetObjectValue]
-//   - [IVMUAnalyzerSummaryField.FieldType]
-//   - [IVMUAnalyzerSummaryField.SetFieldType]
-//   - [IVMUAnalyzerSummaryField.FormattedValue]
-//   - [IVMUAnalyzerSummaryField.SetFormattedValue]
+//   - [IVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
 type IVMUAnalyzerSummaryField interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) VMUAnalyzerSummaryField
+	FieldType() int32
+	SetFieldType(value int32)
+	FormattedValue() string
+	SetFormattedValue(value string)
 	Key() string
 	SetKey(value string)
 	NumericalValue() uint64
 	SetNumericalValue(value uint64)
 	ObjectValue() objectivec.Object
 	SetObjectValue(value objectivec.Object)
-	FieldType() int
-	SetFieldType(value int)
-	FormattedValue() string
-	SetFormattedValue(value string)
+	InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) VMUAnalyzerSummaryField
 }
 
 // Init initializes the instance.
@@ -120,17 +120,31 @@ func NewVMUAnalyzerSummaryField() VMUAnalyzerSummaryField {
 	return rv
 }
 
-func NewVMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) VMUAnalyzerSummaryField {
+func NewVMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) VMUAnalyzerSummaryField {
 	instance := getVMUAnalyzerSummaryFieldClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return VMUAnalyzerSummaryFieldFromID(rv)
 }
 
-func (v VMUAnalyzerSummaryField) InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) VMUAnalyzerSummaryField {
+func (v VMUAnalyzerSummaryField) InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) VMUAnalyzerSummaryField {
 	rv := objc.SendIfResponds[VMUAnalyzerSummaryField](v.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return rv
 }
 
+func (v VMUAnalyzerSummaryField) FieldType() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("fieldType"))
+	return rv
+}
+func (v VMUAnalyzerSummaryField) SetFieldType(value int32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFieldType:"), value)
+}
+func (v VMUAnalyzerSummaryField) FormattedValue() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("formattedValue"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUAnalyzerSummaryField) SetFormattedValue(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFormattedValue:"), objc.String(value))
+}
 func (v VMUAnalyzerSummaryField) Key() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("key"))
 	return foundation.NSStringFromID(rv).String()
@@ -151,18 +165,4 @@ func (v VMUAnalyzerSummaryField) ObjectValue() objectivec.Object {
 }
 func (v VMUAnalyzerSummaryField) SetObjectValue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setObjectValue:"), value)
-}
-func (v VMUAnalyzerSummaryField) FieldType() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("fieldType"))
-	return rv
-}
-func (v VMUAnalyzerSummaryField) SetFieldType(value int) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFieldType:"), value)
-}
-func (v VMUAnalyzerSummaryField) FormattedValue() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("formattedValue"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VMUAnalyzerSummaryField) SetFormattedValue(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFormattedValue:"), objc.String(value))
 }

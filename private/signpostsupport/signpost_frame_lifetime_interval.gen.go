@@ -54,60 +54,58 @@ func (sc SignpostFrameLifetimeIntervalClass) Alloc() SignpostFrameLifetimeInterv
 //   - [SignpostFrameLifetimeInterval._inProcessGlitchIntervalWithTargetMCTPreviousMCTHasLongUpdateSequence]
 //   - [SignpostFrameLifetimeInterval._isLongMCTExpectedFrameLatency]
 //   - [SignpostFrameLifetimeInterval._overrunBeginMCT]
-//   - [SignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCTForContributingPID]
-//   - [SignpostFrameLifetimeInterval.IsPotentiallyLong]
-//   - [SignpostFrameLifetimeInterval.OverrunIntervalOfTypeContributingPID]
-//   - [SignpostFrameLifetimeInterval.OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID]
-//   - [SignpostFrameLifetimeInterval.PidToContextIDtoContextFrameLifetimeDict]
-//   - [SignpostFrameLifetimeInterval.PreviousFramePresentationMCTForContributingPID]
-//   - [SignpostFrameLifetimeInterval.UpdateIntervalsForPID]
-//   - [SignpostFrameLifetimeInterval.InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals]
-//   - [SignpostFrameLifetimeInterval.InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval]
+//   - [SignpostFrameLifetimeInterval.BufferCount]
 //   - [SignpostFrameLifetimeInterval.Commits]
-//   - [SignpostFrameLifetimeInterval.SetCommits]
-//   - [SignpostFrameLifetimeInterval.UpdateIntervals]
-//   - [SignpostFrameLifetimeInterval.SetUpdateIntervals]
-//   - [SignpostFrameLifetimeInterval.FrameLatencyInterval]
-//   - [SignpostFrameLifetimeInterval.SetFrameLatencyInterval]
-//   - [SignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCT]
-//   - [SignpostFrameLifetimeInterval.PreviousFrameBufferCount]
-//   - [SignpostFrameLifetimeInterval.SetPreviousFrameBufferCount]
-//   - [SignpostFrameLifetimeInterval.NextFrameBufferCount]
-//   - [SignpostFrameLifetimeInterval.SetNextFrameBufferCount]
-//   - [SignpostFrameLifetimeInterval.IsMaintaningFrameCadanceWithPreviousFrameLifetime]
-//   - [SignpostFrameLifetimeInterval.SetIsMaintaningFrameCadanceWithPreviousFrameLifetime]
-//   - [SignpostFrameLifetimeInterval.ProcessNameToPidsDict]
-//   - [SignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
-//   - [SignpostFrameLifetimeInterval.FrameSeed]
-//   - [SignpostFrameLifetimeInterval.SwapID]
-//   - [SignpostFrameLifetimeInterval.SurfaceID]
+//   - [SignpostFrameLifetimeInterval.ContextInfoForHIDInput]
+//   - [SignpostFrameLifetimeInterval.ContributingPIDs]
+//   - [SignpostFrameLifetimeInterval.DiscrepancyFrameOverrunInactiveDisplayInterval]
 //   - [SignpostFrameLifetimeInterval.DisplayID]
 //   - [SignpostFrameLifetimeInterval.DisplayIDNum]
 //   - [SignpostFrameLifetimeInterval.DisplayRefreshIntervalDurationMachTime]
-//   - [SignpostFrameLifetimeInterval.BufferCount]
-//   - [SignpostFrameLifetimeInterval.FrameStallSkipRequest]
-//   - [SignpostFrameLifetimeInterval.MissedVBLCount]
-//   - [SignpostFrameLifetimeInterval.PreviousFramePresentationMCT]
-//   - [SignpostFrameLifetimeInterval.FrameOverrunInterval]
-//   - [SignpostFrameLifetimeInterval.FrameOverrunInactiveDisplayInterval]
-//   - [SignpostFrameLifetimeInterval.UserVisibleGlitchInterval]
-//   - [SignpostFrameLifetimeInterval.DiscrepancyFrameOverrunInactiveDisplayInterval]
-//   - [SignpostFrameLifetimeInterval.PreviousFrameOnScreenInterval]
-//   - [SignpostFrameLifetimeInterval.ContributingPIDs]
-//   - [SignpostFrameLifetimeInterval.HasRenderServerUpdateOnly]
-//   - [SignpostFrameLifetimeInterval.PidToContextInfoArrayDict]
-//   - [SignpostFrameLifetimeInterval.HidLatencyInterval]
-//   - [SignpostFrameLifetimeInterval.RenderInterval]
-//   - [SignpostFrameLifetimeInterval.GpuInterval]
-//   - [SignpostFrameLifetimeInterval.SkippedRenders]
-//   - [SignpostFrameLifetimeInterval.LifetimeIsLong]
-//   - [SignpostFrameLifetimeInterval.HidLatencyIsLong]
-//   - [SignpostFrameLifetimeInterval.RenderIntervalIsLong]
-//   - [SignpostFrameLifetimeInterval.FrameLatencyIsLong]
 //   - [SignpostFrameLifetimeInterval.EarliestTimeContextInfo]
-//   - [SignpostFrameLifetimeInterval.ContextInfoForHIDInput]
+//   - [SignpostFrameLifetimeInterval.FrameLatencyInterval]
+//   - [SignpostFrameLifetimeInterval.SetFrameLatencyInterval]
+//   - [SignpostFrameLifetimeInterval.FrameLatencyIsLong]
+//   - [SignpostFrameLifetimeInterval.FrameOverrunInactiveDisplayInterval]
+//   - [SignpostFrameLifetimeInterval.FrameOverrunInterval]
+//   - [SignpostFrameLifetimeInterval.FrameSeed]
+//   - [SignpostFrameLifetimeInterval.FrameStallSkipRequest]
+//   - [SignpostFrameLifetimeInterval.GpuInterval]
+//   - [SignpostFrameLifetimeInterval.HasRenderServerUpdateOnly]
+//   - [SignpostFrameLifetimeInterval.HidLatencyInterval]
+//   - [SignpostFrameLifetimeInterval.HidLatencyIsLong]
+//   - [SignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCT]
+//   - [SignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCTForContributingPID]
+//   - [SignpostFrameLifetimeInterval.IsMaintaningFrameCadanceWithPreviousFrameLifetime]
+//   - [SignpostFrameLifetimeInterval.SetIsMaintaningFrameCadanceWithPreviousFrameLifetime]
+//   - [SignpostFrameLifetimeInterval.LifetimeIsLong]
 //   - [SignpostFrameLifetimeInterval.MayBeFirstFrame]
-//   - [SignpostFrameLifetimeInterval.PotentiallyLong]
+//   - [SignpostFrameLifetimeInterval.MissedVBLCount]
+//   - [SignpostFrameLifetimeInterval.NextFrameBufferCount]
+//   - [SignpostFrameLifetimeInterval.SetNextFrameBufferCount]
+//   - [SignpostFrameLifetimeInterval.OverrunIntervalOfTypeContributingPID]
+//   - [SignpostFrameLifetimeInterval.OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID]
+//   - [SignpostFrameLifetimeInterval.PidToContextIDtoContextFrameLifetimeDict]
+//   - [SignpostFrameLifetimeInterval.PidToContextInfoArrayDict]
+//   - [SignpostFrameLifetimeInterval.PreviousFrameBufferCount]
+//   - [SignpostFrameLifetimeInterval.SetPreviousFrameBufferCount]
+//   - [SignpostFrameLifetimeInterval.PreviousFrameOnScreenInterval]
+//   - [SignpostFrameLifetimeInterval.PreviousFramePresentationMCT]
+//   - [SignpostFrameLifetimeInterval.PreviousFramePresentationMCTForContributingPID]
+//   - [SignpostFrameLifetimeInterval.ProcessNameToPidsDict]
+//   - [SignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
+//   - [SignpostFrameLifetimeInterval.RenderInterval]
+//   - [SignpostFrameLifetimeInterval.RenderIntervalIsLong]
+//   - [SignpostFrameLifetimeInterval.SkippedRenders]
+//   - [SignpostFrameLifetimeInterval.SurfaceID]
+//   - [SignpostFrameLifetimeInterval.SwapID]
+//   - [SignpostFrameLifetimeInterval.UpdateIntervals]
+//   - [SignpostFrameLifetimeInterval.SetUpdateIntervals]
+//   - [SignpostFrameLifetimeInterval.UpdateIntervalsForPID]
+//   - [SignpostFrameLifetimeInterval.UserVisibleGlitchInterval]
+//   - [SignpostFrameLifetimeInterval.InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals]
+//   - [SignpostFrameLifetimeInterval.InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval]
+//   - [SignpostFrameLifetimeInterval.IsPotentiallyLong]
 type SignpostFrameLifetimeInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -132,127 +130,123 @@ var _ ISignpostFrameLifetimeInterval = SignpostFrameLifetimeInterval{}
 //   - [ISignpostFrameLifetimeInterval._inProcessGlitchIntervalWithTargetMCTPreviousMCTHasLongUpdateSequence]
 //   - [ISignpostFrameLifetimeInterval._isLongMCTExpectedFrameLatency]
 //   - [ISignpostFrameLifetimeInterval._overrunBeginMCT]
-//   - [ISignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCTForContributingPID]
-//   - [ISignpostFrameLifetimeInterval.IsPotentiallyLong]
-//   - [ISignpostFrameLifetimeInterval.OverrunIntervalOfTypeContributingPID]
-//   - [ISignpostFrameLifetimeInterval.OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID]
-//   - [ISignpostFrameLifetimeInterval.PidToContextIDtoContextFrameLifetimeDict]
-//   - [ISignpostFrameLifetimeInterval.PreviousFramePresentationMCTForContributingPID]
-//   - [ISignpostFrameLifetimeInterval.UpdateIntervalsForPID]
-//   - [ISignpostFrameLifetimeInterval.InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals]
-//   - [ISignpostFrameLifetimeInterval.InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval]
+//   - [ISignpostFrameLifetimeInterval.BufferCount]
 //   - [ISignpostFrameLifetimeInterval.Commits]
-//   - [ISignpostFrameLifetimeInterval.SetCommits]
-//   - [ISignpostFrameLifetimeInterval.UpdateIntervals]
-//   - [ISignpostFrameLifetimeInterval.SetUpdateIntervals]
-//   - [ISignpostFrameLifetimeInterval.FrameLatencyInterval]
-//   - [ISignpostFrameLifetimeInterval.SetFrameLatencyInterval]
-//   - [ISignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCT]
-//   - [ISignpostFrameLifetimeInterval.PreviousFrameBufferCount]
-//   - [ISignpostFrameLifetimeInterval.SetPreviousFrameBufferCount]
-//   - [ISignpostFrameLifetimeInterval.NextFrameBufferCount]
-//   - [ISignpostFrameLifetimeInterval.SetNextFrameBufferCount]
-//   - [ISignpostFrameLifetimeInterval.IsMaintaningFrameCadanceWithPreviousFrameLifetime]
-//   - [ISignpostFrameLifetimeInterval.SetIsMaintaningFrameCadanceWithPreviousFrameLifetime]
-//   - [ISignpostFrameLifetimeInterval.ProcessNameToPidsDict]
-//   - [ISignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
-//   - [ISignpostFrameLifetimeInterval.FrameSeed]
-//   - [ISignpostFrameLifetimeInterval.SwapID]
-//   - [ISignpostFrameLifetimeInterval.SurfaceID]
+//   - [ISignpostFrameLifetimeInterval.ContextInfoForHIDInput]
+//   - [ISignpostFrameLifetimeInterval.ContributingPIDs]
+//   - [ISignpostFrameLifetimeInterval.DiscrepancyFrameOverrunInactiveDisplayInterval]
 //   - [ISignpostFrameLifetimeInterval.DisplayID]
 //   - [ISignpostFrameLifetimeInterval.DisplayIDNum]
 //   - [ISignpostFrameLifetimeInterval.DisplayRefreshIntervalDurationMachTime]
-//   - [ISignpostFrameLifetimeInterval.BufferCount]
-//   - [ISignpostFrameLifetimeInterval.FrameStallSkipRequest]
-//   - [ISignpostFrameLifetimeInterval.MissedVBLCount]
-//   - [ISignpostFrameLifetimeInterval.PreviousFramePresentationMCT]
-//   - [ISignpostFrameLifetimeInterval.FrameOverrunInterval]
-//   - [ISignpostFrameLifetimeInterval.FrameOverrunInactiveDisplayInterval]
-//   - [ISignpostFrameLifetimeInterval.UserVisibleGlitchInterval]
-//   - [ISignpostFrameLifetimeInterval.DiscrepancyFrameOverrunInactiveDisplayInterval]
-//   - [ISignpostFrameLifetimeInterval.PreviousFrameOnScreenInterval]
-//   - [ISignpostFrameLifetimeInterval.ContributingPIDs]
-//   - [ISignpostFrameLifetimeInterval.HasRenderServerUpdateOnly]
-//   - [ISignpostFrameLifetimeInterval.PidToContextInfoArrayDict]
-//   - [ISignpostFrameLifetimeInterval.HidLatencyInterval]
-//   - [ISignpostFrameLifetimeInterval.RenderInterval]
-//   - [ISignpostFrameLifetimeInterval.GpuInterval]
-//   - [ISignpostFrameLifetimeInterval.SkippedRenders]
-//   - [ISignpostFrameLifetimeInterval.LifetimeIsLong]
-//   - [ISignpostFrameLifetimeInterval.HidLatencyIsLong]
-//   - [ISignpostFrameLifetimeInterval.RenderIntervalIsLong]
-//   - [ISignpostFrameLifetimeInterval.FrameLatencyIsLong]
 //   - [ISignpostFrameLifetimeInterval.EarliestTimeContextInfo]
-//   - [ISignpostFrameLifetimeInterval.ContextInfoForHIDInput]
+//   - [ISignpostFrameLifetimeInterval.FrameLatencyInterval]
+//   - [ISignpostFrameLifetimeInterval.SetFrameLatencyInterval]
+//   - [ISignpostFrameLifetimeInterval.FrameLatencyIsLong]
+//   - [ISignpostFrameLifetimeInterval.FrameOverrunInactiveDisplayInterval]
+//   - [ISignpostFrameLifetimeInterval.FrameOverrunInterval]
+//   - [ISignpostFrameLifetimeInterval.FrameSeed]
+//   - [ISignpostFrameLifetimeInterval.FrameStallSkipRequest]
+//   - [ISignpostFrameLifetimeInterval.GpuInterval]
+//   - [ISignpostFrameLifetimeInterval.HasRenderServerUpdateOnly]
+//   - [ISignpostFrameLifetimeInterval.HidLatencyInterval]
+//   - [ISignpostFrameLifetimeInterval.HidLatencyIsLong]
+//   - [ISignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCT]
+//   - [ISignpostFrameLifetimeInterval.InProcessAnimationDisplayTargetMCTForContributingPID]
+//   - [ISignpostFrameLifetimeInterval.IsMaintaningFrameCadanceWithPreviousFrameLifetime]
+//   - [ISignpostFrameLifetimeInterval.SetIsMaintaningFrameCadanceWithPreviousFrameLifetime]
+//   - [ISignpostFrameLifetimeInterval.LifetimeIsLong]
 //   - [ISignpostFrameLifetimeInterval.MayBeFirstFrame]
-//   - [ISignpostFrameLifetimeInterval.PotentiallyLong]
+//   - [ISignpostFrameLifetimeInterval.MissedVBLCount]
+//   - [ISignpostFrameLifetimeInterval.NextFrameBufferCount]
+//   - [ISignpostFrameLifetimeInterval.SetNextFrameBufferCount]
+//   - [ISignpostFrameLifetimeInterval.OverrunIntervalOfTypeContributingPID]
+//   - [ISignpostFrameLifetimeInterval.OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID]
+//   - [ISignpostFrameLifetimeInterval.PidToContextIDtoContextFrameLifetimeDict]
+//   - [ISignpostFrameLifetimeInterval.PidToContextInfoArrayDict]
+//   - [ISignpostFrameLifetimeInterval.PreviousFrameBufferCount]
+//   - [ISignpostFrameLifetimeInterval.SetPreviousFrameBufferCount]
+//   - [ISignpostFrameLifetimeInterval.PreviousFrameOnScreenInterval]
+//   - [ISignpostFrameLifetimeInterval.PreviousFramePresentationMCT]
+//   - [ISignpostFrameLifetimeInterval.PreviousFramePresentationMCTForContributingPID]
+//   - [ISignpostFrameLifetimeInterval.ProcessNameToPidsDict]
+//   - [ISignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
+//   - [ISignpostFrameLifetimeInterval.RenderInterval]
+//   - [ISignpostFrameLifetimeInterval.RenderIntervalIsLong]
+//   - [ISignpostFrameLifetimeInterval.SkippedRenders]
+//   - [ISignpostFrameLifetimeInterval.SurfaceID]
+//   - [ISignpostFrameLifetimeInterval.SwapID]
+//   - [ISignpostFrameLifetimeInterval.UpdateIntervals]
+//   - [ISignpostFrameLifetimeInterval.SetUpdateIntervals]
+//   - [ISignpostFrameLifetimeInterval.UpdateIntervalsForPID]
+//   - [ISignpostFrameLifetimeInterval.UserVisibleGlitchInterval]
+//   - [ISignpostFrameLifetimeInterval.InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals]
+//   - [ISignpostFrameLifetimeInterval.InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval]
+//   - [ISignpostFrameLifetimeInterval.IsPotentiallyLong]
 type ISignpostFrameLifetimeInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
 	_displayID() uint32
-	_glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(time *uint64, up bool, mct uint64, sequence bool) bool
+	_glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(up bool, mct uint64, sequence bool) (uint64, bool)
 	_glitchIntervalWithRoundingUpPreviousMCTHasLongUpdateSequence(up bool, mct uint64, sequence bool) objectivec.IObject
 	_hasDisplayID() bool
-	_inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(time *uint64, mct uint64, mct2 uint64, sequence bool) bool
+	_inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(mct uint64, mct2 uint64, sequence bool) (uint64, bool)
 	_inProcessGlitchIntervalWithTargetMCTPreviousMCTHasLongUpdateSequence(mct uint64, mct2 uint64, sequence bool) objectivec.IObject
 	_isLongMCTExpectedFrameLatency(mct uint64, latency byte) bool
 	_overrunBeginMCT() uint64
-	InProcessAnimationDisplayTargetMCTForContributingPID(pid objectivec.IObject) uint64
-	IsPotentiallyLong() bool
-	OverrunIntervalOfTypeContributingPID(type_ uint64, pid objectivec.IObject) objectivec.IObject
-	OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID(type_ uint64, _class uint64, frame bool, pid objectivec.IObject) objectivec.IObject
-	PidToContextIDtoContextFrameLifetimeDict() objectivec.IObject
-	PreviousFramePresentationMCTForContributingPID(pid objectivec.IObject) uint64
-	UpdateIntervalsForPID(pid int) objectivec.IObject
-	InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, _long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval
-	InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, _long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval
+	BufferCount() byte
 	Commits() foundation.INSArray
-	SetCommits(value foundation.INSArray)
-	UpdateIntervals() foundation.INSArray
-	SetUpdateIntervals(value foundation.INSArray)
-	FrameLatencyInterval() ISignpostFrameLatencyInterval
-	SetFrameLatencyInterval(value ISignpostFrameLatencyInterval)
-	InProcessAnimationDisplayTargetMCT() uint64
-	PreviousFrameBufferCount() byte
-	SetPreviousFrameBufferCount(value byte)
-	NextFrameBufferCount() byte
-	SetNextFrameBufferCount(value byte)
-	IsMaintaningFrameCadanceWithPreviousFrameLifetime() bool
-	SetIsMaintaningFrameCadanceWithPreviousFrameLifetime(value bool)
-	ProcessNameToPidsDict() foundation.INSDictionary
-	SetProcessNameToPidsDict(value foundation.INSDictionary)
-	FrameSeed() uint32
-	SwapID() uint32
-	SurfaceID() uint32
+	ContextInfoForHIDInput() ISignpostContextInfo
+	ContributingPIDs() foundation.INSSet
+	DiscrepancyFrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval
 	DisplayID() uint32
 	DisplayIDNum() foundation.NSNumber
 	DisplayRefreshIntervalDurationMachTime() uint64
-	BufferCount() byte
-	FrameStallSkipRequest() bool
-	MissedVBLCount() uint64
-	PreviousFramePresentationMCT() uint64
-	FrameOverrunInterval() ISignpostFrameOverrunInterval
-	FrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval
-	UserVisibleGlitchInterval() ISignpostFrameOverrunInterval
-	DiscrepancyFrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval
-	PreviousFrameOnScreenInterval() unsafe.Pointer
-	ContributingPIDs() foundation.INSSet
-	HasRenderServerUpdateOnly() bool
-	PidToContextInfoArrayDict() foundation.INSDictionary
-	HidLatencyInterval() ISignpostHIDLatencyInterval
-	RenderInterval() ISignpostRenderServerRenderInterval
-	GpuInterval() ISignpostGPURenderInterval
-	SkippedRenders() foundation.INSArray
-	LifetimeIsLong() bool
-	HidLatencyIsLong() bool
-	RenderIntervalIsLong() bool
-	FrameLatencyIsLong() bool
 	EarliestTimeContextInfo() ISignpostContextInfo
-	ContextInfoForHIDInput() ISignpostContextInfo
+	FrameLatencyInterval() ISignpostFrameLatencyInterval
+	SetFrameLatencyInterval(value ISignpostFrameLatencyInterval)
+	FrameLatencyIsLong() bool
+	FrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval
+	FrameOverrunInterval() ISignpostFrameOverrunInterval
+	FrameSeed() uint32
+	FrameStallSkipRequest() bool
+	GpuInterval() ISignpostGPURenderInterval
+	HasRenderServerUpdateOnly() bool
+	HidLatencyInterval() ISignpostHIDLatencyInterval
+	HidLatencyIsLong() bool
+	InProcessAnimationDisplayTargetMCT() uint64
+	InProcessAnimationDisplayTargetMCTForContributingPID(pid objectivec.IObject) uint64
+	IsMaintaningFrameCadanceWithPreviousFrameLifetime() bool
+	SetIsMaintaningFrameCadanceWithPreviousFrameLifetime(value bool)
+	LifetimeIsLong() bool
 	MayBeFirstFrame() bool
-	PotentiallyLong() bool
+	MissedVBLCount() uint64
+	NextFrameBufferCount() byte
+	SetNextFrameBufferCount(value byte)
+	OverrunIntervalOfTypeContributingPID(type_ uint64, pid objectivec.IObject) objectivec.IObject
+	OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID(type_ uint64, class uint64, frame bool, pid objectivec.IObject) objectivec.IObject
+	PidToContextIDtoContextFrameLifetimeDict() objectivec.IObject
+	PidToContextInfoArrayDict() foundation.INSDictionary
+	PreviousFrameBufferCount() byte
+	SetPreviousFrameBufferCount(value byte)
+	PreviousFrameOnScreenInterval() unsafe.Pointer
+	PreviousFramePresentationMCT() uint64
+	PreviousFramePresentationMCTForContributingPID(pid objectivec.IObject) uint64
+	ProcessNameToPidsDict() foundation.INSDictionary
+	SetProcessNameToPidsDict(value foundation.INSDictionary)
+	RenderInterval() ISignpostRenderServerRenderInterval
+	RenderIntervalIsLong() bool
+	SkippedRenders() foundation.INSArray
+	SurfaceID() uint32
+	SwapID() uint32
+	UpdateIntervals() foundation.INSArray
+	SetUpdateIntervals(value foundation.INSArray)
+	UpdateIntervalsForPID(pid int32) objectivec.IObject
+	UserVisibleGlitchInterval() ISignpostFrameOverrunInterval
+	InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval
+	InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval
+	IsPotentiallyLong() bool
 }
 
 // Init initializes the instance.
@@ -280,15 +274,15 @@ func NewSignpostFrameLifetimeIntervalWithInterval(interval objectivec.IObject) S
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
-func NewSignpostFrameLifetimeIntervalWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, _long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval {
+func NewSignpostFrameLifetimeIntervalWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:"), interval, array, _long, interval2, interval3, intervals)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:"), interval, array, long, interval2, interval3, intervals)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
-func NewSignpostFrameLifetimeIntervalWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, _long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval {
+func NewSignpostFrameLifetimeIntervalWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:"), interval, id, id2, seed, id3, requested, count, interval2, mct, mct2, array, _long, interval3, interval4)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:"), interval, id, id2, seed, id3, requested, count, interval2, mct, mct2, array, long, interval3, interval4)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
@@ -302,18 +296,20 @@ func (s SignpostFrameLifetimeInterval) _displayID() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("_displayID"))
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) _glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(time *uint64, up bool, mct uint64, sequence bool) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_glitchIntervalBeginTime:roundingUp:previousMCT:hasLongUpdateSequence:"), unsafe.Pointer(time), up, mct, sequence)
-	return rv
+func (s SignpostFrameLifetimeInterval) _glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(up bool, mct uint64, sequence bool) (uint64, bool) {
+	var time uint64
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_glitchIntervalBeginTime:roundingUp:previousMCT:hasLongUpdateSequence:"), unsafe.Pointer(&time), up, mct, sequence)
+	return time, rv
 }
 
 // GlitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence is an exported wrapper for the private method _glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence.
-func (s SignpostFrameLifetimeInterval) GlitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(time *uint64, up bool, mct uint64, sequence bool) (bool, error) {
+func (s SignpostFrameLifetimeInterval) GlitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(up bool, mct uint64, sequence bool) (uint64, bool, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_glitchIntervalBeginTime:roundingUp:previousMCT:hasLongUpdateSequence:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_glitchIntervalBeginTime:roundingUp:previousMCT:hasLongUpdateSequence:"}
-		return false, err
+		return 0, false, err
 	}
-	return s._glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(time, up, mct, sequence), nil
+	time, ok := s._glitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence(up, mct, sequence)
+	return time, ok, nil
 }
 
 // CanGlitchIntervalBeginTimeRoundingUpPreviousMCTHasLongUpdateSequence reports whether the receiver responds to the private selector _glitchIntervalBeginTime:roundingUp:previousMCT:hasLongUpdateSequence:.
@@ -356,18 +352,20 @@ func (s SignpostFrameLifetimeInterval) HasDisplayID() (bool, error) {
 func (s SignpostFrameLifetimeInterval) CanHasDisplayID() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_hasDisplayID"))
 }
-func (s SignpostFrameLifetimeInterval) _inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(time *uint64, mct uint64, mct2 uint64, sequence bool) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_inProcessGlitchIntervalBeginTime:targetMCT:previousMCT:hasLongUpdateSequence:"), unsafe.Pointer(time), mct, mct2, sequence)
-	return rv
+func (s SignpostFrameLifetimeInterval) _inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(mct uint64, mct2 uint64, sequence bool) (uint64, bool) {
+	var time uint64
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_inProcessGlitchIntervalBeginTime:targetMCT:previousMCT:hasLongUpdateSequence:"), unsafe.Pointer(&time), mct, mct2, sequence)
+	return time, rv
 }
 
 // InProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence is an exported wrapper for the private method _inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence.
-func (s SignpostFrameLifetimeInterval) InProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(time *uint64, mct uint64, mct2 uint64, sequence bool) (bool, error) {
+func (s SignpostFrameLifetimeInterval) InProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(mct uint64, mct2 uint64, sequence bool) (uint64, bool, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_inProcessGlitchIntervalBeginTime:targetMCT:previousMCT:hasLongUpdateSequence:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_inProcessGlitchIntervalBeginTime:targetMCT:previousMCT:hasLongUpdateSequence:"}
-		return false, err
+		return 0, false, err
 	}
-	return s._inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(time, mct, mct2, sequence), nil
+	time, ok := s._inProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence(mct, mct2, sequence)
+	return time, ok, nil
 }
 
 // CanInProcessGlitchIntervalBeginTimeTargetMCTPreviousMCTHasLongUpdateSequence reports whether the receiver responds to the private selector _inProcessGlitchIntervalBeginTime:targetMCT:previousMCT:hasLongUpdateSequence:.
@@ -432,16 +430,12 @@ func (s SignpostFrameLifetimeInterval) InProcessAnimationDisplayTargetMCTForCont
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("inProcessAnimationDisplayTargetMCTForContributingPID:"), pid)
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) IsPotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
-	return rv
-}
 func (s SignpostFrameLifetimeInterval) OverrunIntervalOfTypeContributingPID(type_ uint64, pid objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervalOfType:contributingPID:"), type_, pid)
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostFrameLifetimeInterval) OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID(type_ uint64, _class uint64, frame bool, pid objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervalOfType:overrunClass:maybeFirstFrame:contributingPID:"), type_, _class, frame, pid)
+func (s SignpostFrameLifetimeInterval) OverrunIntervalOfTypeOverrunClassMaybeFirstFrameContributingPID(type_ uint64, class uint64, frame bool, pid objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("overrunIntervalOfType:overrunClass:maybeFirstFrame:contributingPID:"), type_, class, frame, pid)
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostFrameLifetimeInterval) PidToContextIDtoContextFrameLifetimeDict() objectivec.IObject {
@@ -452,16 +446,16 @@ func (s SignpostFrameLifetimeInterval) PreviousFramePresentationMCTForContributi
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("previousFramePresentationMCTForContributingPID:"), pid)
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) UpdateIntervalsForPID(pid int) objectivec.IObject {
+func (s SignpostFrameLifetimeInterval) UpdateIntervalsForPID(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateIntervalsForPID:"), pid)
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostFrameLifetimeInterval) InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, _long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[SignpostFrameLifetimeInterval](s.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:"), interval, array, _long, interval2, interval3, intervals)
+func (s SignpostFrameLifetimeInterval) InitWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[SignpostFrameLifetimeInterval](s.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:"), interval, array, long, interval2, interval3, intervals)
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, _long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[SignpostFrameLifetimeInterval](s.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:"), interval, id, id2, seed, id3, requested, count, interval2, mct, mct2, array, _long, interval3, interval4)
+func (s SignpostFrameLifetimeInterval) InitWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[SignpostFrameLifetimeInterval](s.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:"), interval, id, id2, seed, id3, requested, count, interval2, mct, mct2, array, long, interval3, interval4)
 	return rv
 }
 
@@ -484,70 +478,25 @@ func (_SignpostFrameLifetimeIntervalClass SignpostFrameLifetimeIntervalClass) Ca
 	return objc.RespondsToSelector(objc.ID(_SignpostFrameLifetimeIntervalClass.class), objc.Sel("_frameSeedForLifetimeIntervalBegin:"))
 }
 
+func (s SignpostFrameLifetimeInterval) BufferCount() byte {
+	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("bufferCount"))
+	return rv
+}
 func (s SignpostFrameLifetimeInterval) Commits() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("commits"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) SetCommits(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommits:"), value)
+func (s SignpostFrameLifetimeInterval) ContextInfoForHIDInput() ISignpostContextInfo {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contextInfoForHIDInput"))
+	return SignpostContextInfoFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) UpdateIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (s SignpostFrameLifetimeInterval) ContributingPIDs() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPIDs"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) SetUpdateIntervals(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUpdateIntervals:"), value)
-}
-func (s SignpostFrameLifetimeInterval) FrameLatencyInterval() ISignpostFrameLatencyInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLatencyInterval"))
-	return SignpostFrameLatencyIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) SetFrameLatencyInterval(value ISignpostFrameLatencyInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatencyInterval:"), value)
-}
-func (s SignpostFrameLifetimeInterval) InProcessAnimationDisplayTargetMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("inProcessAnimationDisplayTargetMCT"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) PreviousFrameBufferCount() byte {
-	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("previousFrameBufferCount"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) SetPreviousFrameBufferCount(value byte) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPreviousFrameBufferCount:"), value)
-}
-func (s SignpostFrameLifetimeInterval) NextFrameBufferCount() byte {
-	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("nextFrameBufferCount"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) SetNextFrameBufferCount(value byte) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNextFrameBufferCount:"), value)
-}
-func (s SignpostFrameLifetimeInterval) IsMaintaningFrameCadanceWithPreviousFrameLifetime() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMaintaningFrameCadanceWithPreviousFrameLifetime"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) SetIsMaintaningFrameCadanceWithPreviousFrameLifetime(value bool) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsMaintaningFrameCadanceWithPreviousFrameLifetime:"), value)
-}
-func (s SignpostFrameLifetimeInterval) ProcessNameToPidsDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameToPidsDict"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) SetProcessNameToPidsDict(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessNameToPidsDict:"), value)
-}
-func (s SignpostFrameLifetimeInterval) FrameSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) SwapID() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapID"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) SurfaceID() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("surfaceID"))
-	return rv
+func (s SignpostFrameLifetimeInterval) DiscrepancyFrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("discrepancyFrameOverrunInactiveDisplayInterval"))
+	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
 }
 func (s SignpostFrameLifetimeInterval) DisplayID() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("displayID"))
@@ -561,99 +510,141 @@ func (s SignpostFrameLifetimeInterval) DisplayRefreshIntervalDurationMachTime() 
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("displayRefreshIntervalDurationMachTime"))
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) BufferCount() byte {
-	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("bufferCount"))
+func (s SignpostFrameLifetimeInterval) EarliestTimeContextInfo() ISignpostContextInfo {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestTimeContextInfo"))
+	return SignpostContextInfoFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) FrameLatencyInterval() ISignpostFrameLatencyInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLatencyInterval"))
+	return SignpostFrameLatencyIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) SetFrameLatencyInterval(value ISignpostFrameLatencyInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatencyInterval:"), value)
+}
+func (s SignpostFrameLifetimeInterval) FrameLatencyIsLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("frameLatencyIsLong"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) FrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameOverrunInactiveDisplayInterval"))
+	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) FrameOverrunInterval() ISignpostFrameOverrunInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameOverrunInterval"))
+	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
 	return rv
 }
 func (s SignpostFrameLifetimeInterval) FrameStallSkipRequest() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("frameStallSkipRequest"))
 	return rv
 }
+func (s SignpostFrameLifetimeInterval) GpuInterval() ISignpostGPURenderInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuInterval"))
+	return SignpostGPURenderIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) HasRenderServerUpdateOnly() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasRenderServerUpdateOnly"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) HidLatencyInterval() ISignpostHIDLatencyInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("hidLatencyInterval"))
+	return SignpostHIDLatencyIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) HidLatencyIsLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hidLatencyIsLong"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) InProcessAnimationDisplayTargetMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("inProcessAnimationDisplayTargetMCT"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) IsMaintaningFrameCadanceWithPreviousFrameLifetime() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMaintaningFrameCadanceWithPreviousFrameLifetime"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) SetIsMaintaningFrameCadanceWithPreviousFrameLifetime(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsMaintaningFrameCadanceWithPreviousFrameLifetime:"), value)
+}
+func (s SignpostFrameLifetimeInterval) LifetimeIsLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("lifetimeIsLong"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) MayBeFirstFrame() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("mayBeFirstFrame"))
+	return rv
+}
 func (s SignpostFrameLifetimeInterval) MissedVBLCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("missedVBLCount"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) NextFrameBufferCount() byte {
+	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("nextFrameBufferCount"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) SetNextFrameBufferCount(value byte) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNextFrameBufferCount:"), value)
+}
+func (s SignpostFrameLifetimeInterval) PidToContextInfoArrayDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pidToContextInfoArrayDict"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (s SignpostFrameLifetimeInterval) IsPotentiallyLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) PreviousFrameBufferCount() byte {
+	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("previousFrameBufferCount"))
+	return rv
+}
+func (s SignpostFrameLifetimeInterval) SetPreviousFrameBufferCount(value byte) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPreviousFrameBufferCount:"), value)
+}
+func (s SignpostFrameLifetimeInterval) PreviousFrameOnScreenInterval() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("previousFrameOnScreenInterval"))
 	return rv
 }
 func (s SignpostFrameLifetimeInterval) PreviousFramePresentationMCT() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("previousFramePresentationMCT"))
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) FrameOverrunInterval() ISignpostFrameOverrunInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameOverrunInterval"))
-	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) FrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameOverrunInactiveDisplayInterval"))
-	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) UserVisibleGlitchInterval() ISignpostFrameOverrunInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("userVisibleGlitchInterval"))
-	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) DiscrepancyFrameOverrunInactiveDisplayInterval() ISignpostFrameOverrunInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("discrepancyFrameOverrunInactiveDisplayInterval"))
-	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) PreviousFrameOnScreenInterval() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("previousFrameOnScreenInterval"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) ContributingPIDs() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPIDs"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) HasRenderServerUpdateOnly() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasRenderServerUpdateOnly"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) PidToContextInfoArrayDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pidToContextInfoArrayDict"))
+func (s SignpostFrameLifetimeInterval) ProcessNameToPidsDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameToPidsDict"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) HidLatencyInterval() ISignpostHIDLatencyInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("hidLatencyInterval"))
-	return SignpostHIDLatencyIntervalFromID(objc.ID(rv))
+func (s SignpostFrameLifetimeInterval) SetProcessNameToPidsDict(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessNameToPidsDict:"), value)
 }
 func (s SignpostFrameLifetimeInterval) RenderInterval() ISignpostRenderServerRenderInterval {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderInterval"))
 	return SignpostRenderServerRenderIntervalFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) GpuInterval() ISignpostGPURenderInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuInterval"))
-	return SignpostGPURenderIntervalFromID(objc.ID(rv))
+func (s SignpostFrameLifetimeInterval) RenderIntervalIsLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("renderIntervalIsLong"))
+	return rv
 }
 func (s SignpostFrameLifetimeInterval) SkippedRenders() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedRenders"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) LifetimeIsLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("lifetimeIsLong"))
+func (s SignpostFrameLifetimeInterval) SurfaceID() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("surfaceID"))
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) HidLatencyIsLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hidLatencyIsLong"))
+func (s SignpostFrameLifetimeInterval) SwapID() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapID"))
 	return rv
 }
-func (s SignpostFrameLifetimeInterval) RenderIntervalIsLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("renderIntervalIsLong"))
-	return rv
+func (s SignpostFrameLifetimeInterval) UpdateIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostFrameLifetimeInterval) FrameLatencyIsLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("frameLatencyIsLong"))
-	return rv
+func (s SignpostFrameLifetimeInterval) SetUpdateIntervals(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUpdateIntervals:"), value)
 }
-func (s SignpostFrameLifetimeInterval) EarliestTimeContextInfo() ISignpostContextInfo {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestTimeContextInfo"))
-	return SignpostContextInfoFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) ContextInfoForHIDInput() ISignpostContextInfo {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contextInfoForHIDInput"))
-	return SignpostContextInfoFromID(objc.ID(rv))
-}
-func (s SignpostFrameLifetimeInterval) MayBeFirstFrame() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("mayBeFirstFrame"))
-	return rv
-}
-func (s SignpostFrameLifetimeInterval) PotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("potentiallyLong"))
-	return rv
+func (s SignpostFrameLifetimeInterval) UserVisibleGlitchInterval() ISignpostFrameOverrunInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("userVisibleGlitchInterval"))
+	return SignpostFrameOverrunIntervalFromID(objc.ID(rv))
 }

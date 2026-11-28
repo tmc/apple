@@ -51,29 +51,16 @@ func ValueElementFromID(id objc.ID) ValueElement {
 	return ValueElement{objectivec.Object{ID: id}}
 }
 
-// NOTE: ValueElement struct embeds objectivec.Object (parent type unavailable) but
-// IValueElement embeds the parent interface; skip compile-time assertion.
+// Ensure ValueElement implements IValueElement.
+var _ IValueElement = ValueElement{}
 
 // An interface definition for the [ValueElement] class.
 type IValueElement interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (v ValueElement) Init() ValueElement {
-	rv := objc.SendIfResponds[ValueElement](v.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (v ValueElement) Autorelease() ValueElement {
 	rv := objc.SendIfResponds[ValueElement](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewValueElement creates a new ValueElement instance.
-func NewValueElement() ValueElement {
-	class := getValueElementClass()
-	rv := objc.SendIfResponds[ValueElement](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -44,11 +44,11 @@ func (vc VMUProgressBarClass) Alloc() VMUProgressBar {
 
 // # Methods
 //
-//   - [VMUProgressBar.Colorize]
-//   - [VMUProgressBar.UpdateItemName]
 //   - [VMUProgressBar._printProgressBar]
+//   - [VMUProgressBar.Colorize]
 //   - [VMUProgressBar.ItemCompleteWithStatus]
 //   - [VMUProgressBar.SetTitleWithTotalItems]
+//   - [VMUProgressBar.UpdateItemName]
 type VMUProgressBar struct {
 	objectivec.Object
 }
@@ -65,21 +65,21 @@ var _ IVMUProgressBar = VMUProgressBar{}
 //
 // # Methods
 //
-//   - [IVMUProgressBar.Colorize]
-//   - [IVMUProgressBar.UpdateItemName]
 //   - [IVMUProgressBar._printProgressBar]
+//   - [IVMUProgressBar.Colorize]
 //   - [IVMUProgressBar.ItemCompleteWithStatus]
 //   - [IVMUProgressBar.SetTitleWithTotalItems]
+//   - [IVMUProgressBar.UpdateItemName]
 type IVMUProgressBar interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Colorize(colorize uint32)
-	UpdateItemName(name objectivec.IObject)
 	_printProgressBar()
+	Colorize(colorize uint32)
 	ItemCompleteWithStatus(status bool)
 	SetTitleWithTotalItems(title objectivec.IObject, items uint64)
+	UpdateItemName(name objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -101,12 +101,6 @@ func NewVMUProgressBar() VMUProgressBar {
 	return rv
 }
 
-func (v VMUProgressBar) Colorize(colorize uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("colorize:"), colorize)
-}
-func (v VMUProgressBar) UpdateItemName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateItemName:"), name)
-}
 func (v VMUProgressBar) _printProgressBar() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_printProgressBar"))
 }
@@ -125,9 +119,15 @@ func (v VMUProgressBar) PrintProgressBar() error {
 func (v VMUProgressBar) CanPrintProgressBar() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_printProgressBar"))
 }
+func (v VMUProgressBar) Colorize(colorize uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("colorize:"), colorize)
+}
 func (v VMUProgressBar) ItemCompleteWithStatus(status bool) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("itemCompleteWithStatus:"), status)
 }
 func (v VMUProgressBar) SetTitleWithTotalItems(title objectivec.IObject, items uint64) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setTitle:withTotalItems:"), title, items)
+}
+func (v VMUProgressBar) UpdateItemName(name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateItemName:"), name)
 }

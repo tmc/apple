@@ -6,9 +6,11 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	"github.com/tmc/apple/quartzcore"
 )
 
 // The class instance for the [GTMTLTextureRenderEncoder] class.
@@ -46,20 +48,20 @@ func (gc GTMTLTextureRenderEncoderClass) Alloc() GTMTLTextureRenderEncoder {
 
 // # Methods
 //
-//   - [GTMTLTextureRenderEncoder.SetAnchor]
-//   - [GTMTLTextureRenderEncoder.SetTransform]
-//   - [GTMTLTextureRenderEncoder.Reset]
-//   - [GTMTLTextureRenderEncoder.ResetCommand]
+//   - [GTMTLTextureRenderEncoder.Commands]
+//   - [GTMTLTextureRenderEncoder.Device]
 //   - [GTMTLTextureRenderEncoder.DrawOverlayColorShrinkToFit]
 //   - [GTMTLTextureRenderEncoder.DrawOverlayColorShrinkToFitWaitEventWaitValue]
 //   - [GTMTLTextureRenderEncoder.DrawTextureIsDepthStencilShrinkToFit]
 //   - [GTMTLTextureRenderEncoder.DrawTextureIsDepthStencilShrinkToFitWaitEventWaitValue]
+//   - [GTMTLTextureRenderEncoder.Reset]
+//   - [GTMTLTextureRenderEncoder.ResetCommand]
+//   - [GTMTLTextureRenderEncoder.SetAnchor]
 //   - [GTMTLTextureRenderEncoder.SetBoundsContentsScale]
+//   - [GTMTLTextureRenderEncoder.SetTransform]
 //   - [GTMTLTextureRenderEncoder.SetWaitForEventValue]
 //   - [GTMTLTextureRenderEncoder.SubmitCommand]
 //   - [GTMTLTextureRenderEncoder.InitWithDevice]
-//   - [GTMTLTextureRenderEncoder.Device]
-//   - [GTMTLTextureRenderEncoder.Commands]
 type GTMTLTextureRenderEncoder struct {
 	objectivec.Object
 }
@@ -76,39 +78,39 @@ var _ IGTMTLTextureRenderEncoder = GTMTLTextureRenderEncoder{}
 //
 // # Methods
 //
-//   - [IGTMTLTextureRenderEncoder.SetAnchor]
-//   - [IGTMTLTextureRenderEncoder.SetTransform]
-//   - [IGTMTLTextureRenderEncoder.Reset]
-//   - [IGTMTLTextureRenderEncoder.ResetCommand]
+//   - [IGTMTLTextureRenderEncoder.Commands]
+//   - [IGTMTLTextureRenderEncoder.Device]
 //   - [IGTMTLTextureRenderEncoder.DrawOverlayColorShrinkToFit]
 //   - [IGTMTLTextureRenderEncoder.DrawOverlayColorShrinkToFitWaitEventWaitValue]
 //   - [IGTMTLTextureRenderEncoder.DrawTextureIsDepthStencilShrinkToFit]
 //   - [IGTMTLTextureRenderEncoder.DrawTextureIsDepthStencilShrinkToFitWaitEventWaitValue]
+//   - [IGTMTLTextureRenderEncoder.Reset]
+//   - [IGTMTLTextureRenderEncoder.ResetCommand]
+//   - [IGTMTLTextureRenderEncoder.SetAnchor]
 //   - [IGTMTLTextureRenderEncoder.SetBoundsContentsScale]
+//   - [IGTMTLTextureRenderEncoder.SetTransform]
 //   - [IGTMTLTextureRenderEncoder.SetWaitForEventValue]
 //   - [IGTMTLTextureRenderEncoder.SubmitCommand]
 //   - [IGTMTLTextureRenderEncoder.InitWithDevice]
-//   - [IGTMTLTextureRenderEncoder.Device]
-//   - [IGTMTLTextureRenderEncoder.Commands]
 type IGTMTLTextureRenderEncoder interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetAnchor(anchor unsafe.Pointer)
-	SetTransform(transform unsafe.Pointer)
-	Reset()
-	ResetCommand()
+	Commands() foundation.INSArray
+	Device() unsafe.Pointer
 	DrawOverlayColorShrinkToFit(overlay objectivec.IObject, color uint32, fit bool)
 	DrawOverlayColorShrinkToFitWaitEventWaitValue(overlay objectivec.IObject, color uint32, fit bool, event objectivec.IObject, value uint64)
 	DrawTextureIsDepthStencilShrinkToFit(texture objectivec.IObject, stencil bool, fit bool)
 	DrawTextureIsDepthStencilShrinkToFitWaitEventWaitValue(texture objectivec.IObject, stencil bool, fit bool, event objectivec.IObject, value uint64)
-	SetBoundsContentsScale(bounds unsafe.Pointer, scale float64)
+	Reset()
+	ResetCommand()
+	SetAnchor(anchor corefoundation.CGPoint)
+	SetBoundsContentsScale(bounds corefoundation.CGRect, scale float64)
+	SetTransform(transform quartzcore.CATransform3D)
 	SetWaitForEventValue(event objectivec.IObject, value uint64)
 	SubmitCommand()
 	InitWithDevice(device objectivec.IObject) GTMTLTextureRenderEncoder
-	Device() unsafe.Pointer
-	Commands() foundation.INSArray
 }
 
 // Init initializes the instance.
@@ -136,18 +138,6 @@ func NewGTMTLTextureRenderEncoderWithDevice(device objectivec.IObject) GTMTLText
 	return GTMTLTextureRenderEncoderFromID(rv)
 }
 
-func (g GTMTLTextureRenderEncoder) SetAnchor(anchor unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setAnchor:"), anchor)
-}
-func (g GTMTLTextureRenderEncoder) SetTransform(transform unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTransform:"), transform)
-}
-func (g GTMTLTextureRenderEncoder) Reset() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
-}
-func (g GTMTLTextureRenderEncoder) ResetCommand() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resetCommand"))
-}
 func (g GTMTLTextureRenderEncoder) DrawOverlayColorShrinkToFit(overlay objectivec.IObject, color uint32, fit bool) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawOverlay:color:shrinkToFit:"), overlay, color, fit)
 }
@@ -160,8 +150,20 @@ func (g GTMTLTextureRenderEncoder) DrawTextureIsDepthStencilShrinkToFit(texture 
 func (g GTMTLTextureRenderEncoder) DrawTextureIsDepthStencilShrinkToFitWaitEventWaitValue(texture objectivec.IObject, stencil bool, fit bool, event objectivec.IObject, value uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawTexture:isDepthStencil:shrinkToFit:waitEvent:waitValue:"), texture, stencil, fit, event, value)
 }
-func (g GTMTLTextureRenderEncoder) SetBoundsContentsScale(bounds unsafe.Pointer, scale float64) {
+func (g GTMTLTextureRenderEncoder) Reset() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
+}
+func (g GTMTLTextureRenderEncoder) ResetCommand() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resetCommand"))
+}
+func (g GTMTLTextureRenderEncoder) SetAnchor(anchor corefoundation.CGPoint) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setAnchor:"), anchor)
+}
+func (g GTMTLTextureRenderEncoder) SetBoundsContentsScale(bounds corefoundation.CGRect, scale float64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBounds:contentsScale:"), bounds, scale)
+}
+func (g GTMTLTextureRenderEncoder) SetTransform(transform quartzcore.CATransform3D) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTransform:"), transform)
 }
 func (g GTMTLTextureRenderEncoder) SetWaitForEventValue(event objectivec.IObject, value uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setWaitForEvent:value:"), event, value)
@@ -174,11 +176,11 @@ func (g GTMTLTextureRenderEncoder) InitWithDevice(device objectivec.IObject) GTM
 	return rv
 }
 
-func (g GTMTLTextureRenderEncoder) Device() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("device"))
-	return rv
-}
 func (g GTMTLTextureRenderEncoder) Commands() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commands"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTMTLTextureRenderEncoder) Device() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("device"))
+	return rv
 }

@@ -16,6 +16,9 @@ type PLTimeReferenceManager interface {
 
 	// HourBucketBaseSnapOffsetWithMonotonicTimeNow protocol.
 	HourBucketBaseSnapOffsetWithMonotonicTimeNow(now int64) float64
+
+	// InitialMonotonicTime protocol.
+	InitialMonotonicTime() objectivec.IObject
 }
 
 // PLTimeReferenceManagerObject wraps an existing Objective-C object that conforms to the PLTimeReferenceManager protocol.
@@ -42,4 +45,8 @@ func (o PLTimeReferenceManagerObject) CurrentTimeFromTimeReferenceToTimeReferenc
 func (o PLTimeReferenceManagerObject) HourBucketBaseSnapOffsetWithMonotonicTimeNow(now int64) float64 {
 	rv := objc.SendIfResponds[float64](o.ID, objc.Sel("hourBucketBaseSnapOffsetWithMonotonicTimeNow:"), now)
 	return rv
+}
+func (o PLTimeReferenceManagerObject) InitialMonotonicTime() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("initialMonotonicTime"))
+	return objectivec.Object{ID: rv}
 }

@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,7 +47,6 @@ func (gc GTMutableShaderProfilerStreamDataClass) Alloc() GTMutableShaderProfiler
 // # Methods
 //
 //   - [GTMutableShaderProfilerStreamData._commonInit]
-//   - [GTMutableShaderProfilerStreamData.AddString]
 //   - [GTMutableShaderProfilerStreamData._copyForAddAPSDataPrefix]
 //   - [GTMutableShaderProfilerStreamData.AddAPSCounterData]
 //   - [GTMutableShaderProfilerStreamData.AddAPSData]
@@ -60,9 +60,11 @@ func (gc GTMutableShaderProfilerStreamDataClass) Alloc() GTMutableShaderProfiler
 //   - [GTMutableShaderProfilerStreamData.AddPipelineStatesCount]
 //   - [GTMutableShaderProfilerStreamData.AddShaderFunctionInfoCount]
 //   - [GTMutableShaderProfilerStreamData.AddShaderProfilerData]
+//   - [GTMutableShaderProfilerStreamData.AddString]
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSCounterData]
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSData]
 //   - [GTMutableShaderProfilerStreamData.RemoveAPSTimelineData]
+//   - [GTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [GTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [GTMutableShaderProfilerStreamData.SetNumBlitCalls]
 type GTMutableShaderProfilerStreamData struct {
@@ -82,7 +84,6 @@ var _ IGTMutableShaderProfilerStreamData = GTMutableShaderProfilerStreamData{}
 // # Methods
 //
 //   - [IGTMutableShaderProfilerStreamData._commonInit]
-//   - [IGTMutableShaderProfilerStreamData.AddString]
 //   - [IGTMutableShaderProfilerStreamData._copyForAddAPSDataPrefix]
 //   - [IGTMutableShaderProfilerStreamData.AddAPSCounterData]
 //   - [IGTMutableShaderProfilerStreamData.AddAPSData]
@@ -96,9 +97,11 @@ var _ IGTMutableShaderProfilerStreamData = GTMutableShaderProfilerStreamData{}
 //   - [IGTMutableShaderProfilerStreamData.AddPipelineStatesCount]
 //   - [IGTMutableShaderProfilerStreamData.AddShaderFunctionInfoCount]
 //   - [IGTMutableShaderProfilerStreamData.AddShaderProfilerData]
+//   - [IGTMutableShaderProfilerStreamData.AddString]
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSCounterData]
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSData]
 //   - [IGTMutableShaderProfilerStreamData.RemoveAPSTimelineData]
+//   - [IGTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [IGTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [IGTMutableShaderProfilerStreamData.SetNumBlitCalls]
 type IGTMutableShaderProfilerStreamData interface {
@@ -107,24 +110,25 @@ type IGTMutableShaderProfilerStreamData interface {
 	// Topic: Methods
 
 	_commonInit()
-	AddString(string_ objectivec.IObject) uint64
-	_copyForAddAPSDataPrefix(apsdata objectivec.IObject, prefix objectivec.IObject) objectivec.IObject
+	_copyForAddAPSDataPrefix(aPSData objectivec.IObject, prefix objectivec.IObject) objectivec.IObject
 	AddAPSCounterData(data objectivec.IObject) bool
-	AddAPSData(apsdata objectivec.IObject) bool
+	AddAPSData(aPSData objectivec.IObject) bool
 	AddAPSTimelineData(data objectivec.IObject) bool
 	AddBatchIdFilteredCounterData(data objectivec.IObject) bool
 	AddCommandBuffersCount(buffers unsafe.Pointer, count uint64)
 	AddEncodersCount(encoders unsafe.Pointer, count uint64)
-	AddGPUCommandsCount(gpucommands unsafe.Pointer, count uint64)
+	AddGPUCommandsCount(gPUCommands unsafe.Pointer, count uint64)
 	AddGPUTimelineData(data objectivec.IObject) bool
 	AddPipelinePerformanceStatisticsData(data objectivec.IObject)
 	AddPipelineStatesCount(states unsafe.Pointer, count uint64)
 	AddShaderFunctionInfoCount(info unsafe.Pointer, count uint64)
 	AddShaderProfilerData(data objectivec.IObject) bool
+	AddString(string_ objectivec.IObject) uint64
 	RemoveAPSCounterData()
 	RemoveAPSData()
 	RemoveAPSTimelineData()
-	SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ unsafe.Pointer)
+	SetBatchIdFilterableCounters(counters objectivec.IObject)
+	SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange)
 	SetNumBlitCalls(calls uint64)
 }
 
@@ -153,9 +157,9 @@ func NewGTMutableShaderProfilerStreamDataWithCoder(coder objectivec.IObject) GTM
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
-func NewGTMutableShaderProfilerStreamDataWithNewFileFormatV2Support(support bool) GTMutableShaderProfilerStreamData {
+func NewGTMutableShaderProfilerStreamDataWithNewFileFormatV2Support(v2Support bool) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), support)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
@@ -183,22 +187,18 @@ func (g GTMutableShaderProfilerStreamData) CommonInit() error {
 func (g GTMutableShaderProfilerStreamData) CanCommonInit() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_commonInit"))
 }
-func (g GTMutableShaderProfilerStreamData) AddString(string_ objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("addString:"), string_)
-	return rv
-}
-func (g GTMutableShaderProfilerStreamData) _copyForAddAPSDataPrefix(apsdata objectivec.IObject, prefix objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyForAddAPSData:prefix:"), apsdata, prefix)
+func (g GTMutableShaderProfilerStreamData) _copyForAddAPSDataPrefix(aPSData objectivec.IObject, prefix objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyForAddAPSData:prefix:"), aPSData, prefix)
 	return objectivec.Object{ID: rv}
 }
 
 // CopyForAddAPSDataPrefix is an exported wrapper for the private method _copyForAddAPSDataPrefix.
-func (g GTMutableShaderProfilerStreamData) CopyForAddAPSDataPrefix(apsdata objectivec.IObject, prefix objectivec.IObject) (objectivec.IObject, error) {
+func (g GTMutableShaderProfilerStreamData) CopyForAddAPSDataPrefix(aPSData objectivec.IObject, prefix objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_copyForAddAPSData:prefix:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_copyForAddAPSData:prefix:"}
 		return nil, err
 	}
-	return g._copyForAddAPSDataPrefix(apsdata, prefix), nil
+	return g._copyForAddAPSDataPrefix(aPSData, prefix), nil
 }
 
 // CanCopyForAddAPSDataPrefix reports whether the receiver responds to the private selector _copyForAddAPSData:prefix:.
@@ -209,8 +209,8 @@ func (g GTMutableShaderProfilerStreamData) AddAPSCounterData(data objectivec.IOb
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addAPSCounterData:"), data)
 	return rv
 }
-func (g GTMutableShaderProfilerStreamData) AddAPSData(apsdata objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addAPSData:"), apsdata)
+func (g GTMutableShaderProfilerStreamData) AddAPSData(aPSData objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addAPSData:"), aPSData)
 	return rv
 }
 func (g GTMutableShaderProfilerStreamData) AddAPSTimelineData(data objectivec.IObject) bool {
@@ -227,8 +227,8 @@ func (g GTMutableShaderProfilerStreamData) AddCommandBuffersCount(buffers unsafe
 func (g GTMutableShaderProfilerStreamData) AddEncodersCount(encoders unsafe.Pointer, count uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addEncoders:count:"), objc.CArray(encoders), count)
 }
-func (g GTMutableShaderProfilerStreamData) AddGPUCommandsCount(gpucommands unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGPUCommands:count:"), objc.CArray(gpucommands), count)
+func (g GTMutableShaderProfilerStreamData) AddGPUCommandsCount(gPUCommands unsafe.Pointer, count uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGPUCommands:count:"), objc.CArray(gPUCommands), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddGPUTimelineData(data objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addGPUTimelineData:"), data)
@@ -247,6 +247,10 @@ func (g GTMutableShaderProfilerStreamData) AddShaderProfilerData(data objectivec
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addShaderProfilerData:"), data)
 	return rv
 }
+func (g GTMutableShaderProfilerStreamData) AddString(string_ objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("addString:"), string_)
+	return rv
+}
 func (g GTMutableShaderProfilerStreamData) RemoveAPSCounterData() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSCounterData"))
 }
@@ -256,7 +260,10 @@ func (g GTMutableShaderProfilerStreamData) RemoveAPSData() {
 func (g GTMutableShaderProfilerStreamData) RemoveAPSTimelineData() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSTimelineData"))
 }
-func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ unsafe.Pointer) {
+func (g GTMutableShaderProfilerStreamData) SetBatchIdFilterableCounters(counters objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBatchIdFilterableCounters:"), counters)
+}
+func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDataSourceHasUnusedResources:captureRange:"), resources, range_)
 }
 func (g GTMutableShaderProfilerStreamData) SetNumBlitCalls(calls uint64) {

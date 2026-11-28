@@ -5,6 +5,7 @@ package gputoolsreplay
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,6 +48,7 @@ func (gc GTUNIXDomainSocketTransportReplayerClass) Alloc() GTUNIXDomainSocketTra
 //   - [GTUNIXDomainSocketTransportReplayer._connectClientFuture]
 //   - [GTUNIXDomainSocketTransportReplayer._connectServerFuture]
 //   - [GTUNIXDomainSocketTransportReplayer.InitWithMode]
+//   - [GTUNIXDomainSocketTransportReplayer.SetUrl]
 type GTUNIXDomainSocketTransportReplayer struct {
 	GTBaseSocketTransportReplayer
 }
@@ -71,6 +73,7 @@ var _ IGTUNIXDomainSocketTransportReplayer = GTUNIXDomainSocketTransportReplayer
 //   - [IGTUNIXDomainSocketTransportReplayer._connectClientFuture]
 //   - [IGTUNIXDomainSocketTransportReplayer._connectServerFuture]
 //   - [IGTUNIXDomainSocketTransportReplayer.InitWithMode]
+//   - [IGTUNIXDomainSocketTransportReplayer.SetUrl]
 type IGTUNIXDomainSocketTransportReplayer interface {
 	IGTBaseSocketTransportReplayer
 
@@ -78,7 +81,8 @@ type IGTUNIXDomainSocketTransportReplayer interface {
 
 	_connectClientFuture(client objectivec.IObject, future objectivec.IObject)
 	_connectServerFuture(server objectivec.IObject, future objectivec.IObject)
-	InitWithMode(mode int) GTUNIXDomainSocketTransportReplayer
+	InitWithMode(mode int32) GTUNIXDomainSocketTransportReplayer
+	SetUrl(value foundation.NSURL)
 }
 
 // Init initializes the instance.
@@ -100,7 +104,7 @@ func NewGTUNIXDomainSocketTransportReplayer() GTUNIXDomainSocketTransportReplaye
 	return rv
 }
 
-func NewGTUNIXDomainSocketTransport_replayerWithMode(mode int) GTUNIXDomainSocketTransportReplayer {
+func NewGTUNIXDomainSocketTransportReplayerWithMode(mode int32) GTUNIXDomainSocketTransportReplayer {
 	instance := getGTUNIXDomainSocketTransportReplayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:"), mode)
 	return GTUNIXDomainSocketTransportReplayerFromID(rv)
@@ -142,7 +146,14 @@ func (g GTUNIXDomainSocketTransportReplayer) ConnectServerFuture(server objectiv
 func (g GTUNIXDomainSocketTransportReplayer) CanConnectServerFuture() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_connectServer:future:"))
 }
-func (g GTUNIXDomainSocketTransportReplayer) InitWithMode(mode int) GTUNIXDomainSocketTransportReplayer {
+func (g GTUNIXDomainSocketTransportReplayer) InitWithMode(mode int32) GTUNIXDomainSocketTransportReplayer {
 	rv := objc.SendIfResponds[GTUNIXDomainSocketTransportReplayer](g.ID, objc.Sel("initWithMode:"), mode)
 	return rv
+}
+
+// SetUrl sets the url property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/GPUToolsReplay/GTUNIXDomainSocketTransport_replayer/url
+func (g GTUNIXDomainSocketTransportReplayer) SetUrl(value foundation.NSURL) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUrl:"), value)
 }

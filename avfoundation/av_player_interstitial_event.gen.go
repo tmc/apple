@@ -640,3 +640,12 @@ func (p AVPlayerInterstitialEvent) ScheduleIdentifier() string {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("scheduleIdentifier"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// ScheduleIdentifierChecked calls ScheduleIdentifier if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerInterstitialEvent) ScheduleIdentifierChecked() (string, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("scheduleIdentifier")) {
+		return "", &objc.UnrecognizedSelectorError{Selector: "scheduleIdentifier"}
+	}
+	return p.ScheduleIdentifier(), nil
+}

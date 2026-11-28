@@ -45,11 +45,10 @@ func (gc GPURawCounterClass) Alloc() GPURawCounter {
 
 // # Methods
 //
-//   - [GPURawCounter.Dealloc]
-//   - [GPURawCounter.InitWithNameDescriptionValueType]
-//   - [GPURawCounter.Name]
-//   - [GPURawCounter.Description]
 //   - [GPURawCounter.CounterValueType]
+//   - [GPURawCounter.Name]
+//   - [GPURawCounter.InitWithNameDescriptionValueType]
+//   - [GPURawCounter.Description]
 type GPURawCounter struct {
 	objectivec.Object
 }
@@ -66,21 +65,19 @@ var _ IGPURawCounter = GPURawCounter{}
 //
 // # Methods
 //
-//   - [IGPURawCounter.Dealloc]
-//   - [IGPURawCounter.InitWithNameDescriptionValueType]
-//   - [IGPURawCounter.Name]
-//   - [IGPURawCounter.Description]
 //   - [IGPURawCounter.CounterValueType]
+//   - [IGPURawCounter.Name]
+//   - [IGPURawCounter.InitWithNameDescriptionValueType]
+//   - [IGPURawCounter.Description]
 type IGPURawCounter interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter
-	Name() string
-	Description() string
 	CounterValueType() uint64
+	Name() string
+	InitWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter
+	Description() string
 }
 
 // Init initializes the instance.
@@ -108,23 +105,20 @@ func NewGPURawCounterWithNameDescriptionValueType(name objectivec.IObject, descr
 	return GPURawCounterFromID(rv)
 }
 
-func (g GPURawCounter) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GPURawCounter) InitWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter {
 	rv := objc.SendIfResponds[GPURawCounter](g.ID, objc.Sel("initWithName:description:valueType:"), name, description, type_)
 	return rv
 }
 
-func (g GPURawCounter) Name() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
+func (g GPURawCounter) CounterValueType() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("counterValueType"))
+	return rv
 }
 func (g GPURawCounter) Description() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GPURawCounter) CounterValueType() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("counterValueType"))
-	return rv
+func (g GPURawCounter) Name() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
 }

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +45,12 @@ func (gc GTReplayFetchMLGraphDataClass) Alloc() GTReplayFetchMLGraphData {
 
 // # Methods
 //
-//   - [GTReplayFetchMLGraphData.DispatchUID]
-//   - [GTReplayFetchMLGraphData.SetDispatchUID]
-//   - [GTReplayFetchMLGraphData.PipelineRef]
-//   - [GTReplayFetchMLGraphData.SetPipelineRef]
 //   - [GTReplayFetchMLGraphData.MlModuleKey]
 //   - [GTReplayFetchMLGraphData.SetMlModuleKey]
 //   - [GTReplayFetchMLGraphData.MlResourceKey]
 //   - [GTReplayFetchMLGraphData.SetMlResourceKey]
+//   - [GTReplayFetchMLGraphData.PipelineRef]
+//   - [GTReplayFetchMLGraphData.SetPipelineRef]
 type GTReplayFetchMLGraphData struct {
 	GTReplayRequest
 }
@@ -70,27 +67,23 @@ var _ IGTReplayFetchMLGraphData = GTReplayFetchMLGraphData{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchMLGraphData.DispatchUID]
-//   - [IGTReplayFetchMLGraphData.SetDispatchUID]
-//   - [IGTReplayFetchMLGraphData.PipelineRef]
-//   - [IGTReplayFetchMLGraphData.SetPipelineRef]
 //   - [IGTReplayFetchMLGraphData.MlModuleKey]
 //   - [IGTReplayFetchMLGraphData.SetMlModuleKey]
 //   - [IGTReplayFetchMLGraphData.MlResourceKey]
 //   - [IGTReplayFetchMLGraphData.SetMlResourceKey]
+//   - [IGTReplayFetchMLGraphData.PipelineRef]
+//   - [IGTReplayFetchMLGraphData.SetPipelineRef]
 type IGTReplayFetchMLGraphData interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	PipelineRef() uint64
-	SetPipelineRef(value uint64)
 	MlModuleKey() string
 	SetMlModuleKey(value string)
 	MlResourceKey() string
 	SetMlResourceKey(value string)
+	PipelineRef() uint64
+	SetPipelineRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -124,20 +117,6 @@ func NewGTReplayFetchMLGraphDataWithCoder(coder objectivec.IObject) GTReplayFetc
 	return GTReplayFetchMLGraphDataFromID(rv)
 }
 
-func (g GTReplayFetchMLGraphData) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchMLGraphData) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTReplayFetchMLGraphData) PipelineRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineRef"))
-	return rv
-}
-func (g GTReplayFetchMLGraphData) SetPipelineRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPipelineRef:"), value)
-}
 func (g GTReplayFetchMLGraphData) MlModuleKey() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mlModuleKey"))
 	return foundation.NSStringFromID(rv).String()
@@ -151,4 +130,11 @@ func (g GTReplayFetchMLGraphData) MlResourceKey() string {
 }
 func (g GTReplayFetchMLGraphData) SetMlResourceKey(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMlResourceKey:"), objc.String(value))
+}
+func (g GTReplayFetchMLGraphData) PipelineRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineRef"))
+	return rv
+}
+func (g GTReplayFetchMLGraphData) SetPipelineRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPipelineRef:"), value)
 }

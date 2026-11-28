@@ -4,7 +4,6 @@ package symbolicationdt
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -47,9 +46,9 @@ func (dc DvtVMUVMRegionRangeInfoClass) Alloc() DvtVMUVMRegionRangeInfo {
 //
 //   - [DvtVMUVMRegionRangeInfo.Address]
 //   - [DvtVMUVMRegionRangeInfo.SetAddress]
+//   - [DvtVMUVMRegionRangeInfo.Range]
 //   - [DvtVMUVMRegionRangeInfo.Size]
 //   - [DvtVMUVMRegionRangeInfo.SetSize]
-//   - [DvtVMUVMRegionRangeInfo.Range]
 //   - [DvtVMUVMRegionRangeInfo.StackIdentifier]
 //   - [DvtVMUVMRegionRangeInfo.SetStackIdentifier]
 //   - [DvtVMUVMRegionRangeInfo.UserTag]
@@ -77,9 +76,9 @@ var _ IDvtVMUVMRegionRangeInfo = DvtVMUVMRegionRangeInfo{}
 //
 //   - [IDvtVMUVMRegionRangeInfo.Address]
 //   - [IDvtVMUVMRegionRangeInfo.SetAddress]
+//   - [IDvtVMUVMRegionRangeInfo.Range]
 //   - [IDvtVMUVMRegionRangeInfo.Size]
 //   - [IDvtVMUVMRegionRangeInfo.SetSize]
-//   - [IDvtVMUVMRegionRangeInfo.Range]
 //   - [IDvtVMUVMRegionRangeInfo.StackIdentifier]
 //   - [IDvtVMUVMRegionRangeInfo.SetStackIdentifier]
 //   - [IDvtVMUVMRegionRangeInfo.UserTag]
@@ -91,9 +90,9 @@ type IDvtVMUVMRegionRangeInfo interface {
 
 	Address() uint64
 	SetAddress(value uint64)
+	Range() VMURange
 	Size() uint64
 	SetSize(value uint64)
-	Range() unsafe.Pointer
 	StackIdentifier() uint64
 	SetStackIdentifier(value uint64)
 	UserTag() uint32
@@ -126,16 +125,16 @@ func (d DvtVMUVMRegionRangeInfo) Address() uint64 {
 func (d DvtVMUVMRegionRangeInfo) SetAddress(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAddress:"), value)
 }
+func (d DvtVMUVMRegionRangeInfo) Range() VMURange {
+	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("range"))
+	return VMURange(rv)
+}
 func (d DvtVMUVMRegionRangeInfo) Size() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("size"))
 	return rv
 }
 func (d DvtVMUVMRegionRangeInfo) SetSize(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSize:"), value)
-}
-func (d DvtVMUVMRegionRangeInfo) Range() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("range"))
-	return rv
 }
 func (d DvtVMUVMRegionRangeInfo) StackIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("stackIdentifier"))

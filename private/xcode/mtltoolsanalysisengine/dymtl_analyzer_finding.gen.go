@@ -4,6 +4,7 @@ package mtltoolsanalysisengine
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,17 +45,19 @@ func (dc DYMTLAnalyzerFindingClass) Alloc() DYMTLAnalyzerFinding {
 
 // # Methods
 //
-//   - [DYMTLAnalyzerFinding.Synopsis]
-//   - [DYMTLAnalyzerFinding.LocalizedKind]
-//   - [DYMTLAnalyzerFinding.IsFrameStatistics]
+//   - [DYMTLAnalyzerFinding._getLocalizedStringFromBundleWithKeyTable]
+//   - [DYMTLAnalyzerFinding.IsBufferDataCompletelyUpdated]
+//   - [DYMTLAnalyzerFinding.IsDataRestoreUnnecessaryForFuncTargetArgIndexObjectTypeAnalyzerEngine]
 //   - [DYMTLAnalyzerFinding.IsEncoderStatistics]
+//   - [DYMTLAnalyzerFinding.IsFrameStatistics]
+//   - [DYMTLAnalyzerFinding.IsInefficientStateUpdate]
 //   - [DYMTLAnalyzerFinding.IsRedundantCall]
 //   - [DYMTLAnalyzerFinding.IsRedundantCallOrQuery]
-//   - [DYMTLAnalyzerFinding.IsInefficientStateUpdate]
-//   - [DYMTLAnalyzerFinding.IsBufferDataCompletelyUpdated]
 //   - [DYMTLAnalyzerFinding.IsTextureImageCompletelyUpdated]
-//   - [DYMTLAnalyzerFinding.InitWithPlatformUnsorted]
+//   - [DYMTLAnalyzerFinding.LocalizedKind]
+//   - [DYMTLAnalyzerFinding.Synopsis]
 //   - [DYMTLAnalyzerFinding.InitWithPlatform]
+//   - [DYMTLAnalyzerFinding.InitWithPlatformUnsorted]
 type DYMTLAnalyzerFinding struct {
 	objectivec.Object
 }
@@ -64,40 +67,45 @@ func DYMTLAnalyzerFindingFromID(id objc.ID) DYMTLAnalyzerFinding {
 	return DYMTLAnalyzerFinding{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLAnalyzerFinding struct embeds objectivec.Object (parent type unavailable) but
-// IDYMTLAnalyzerFinding embeds the parent interface; skip compile-time assertion.
+// NOTE: DYMTLAnalyzerFinding embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLAnalyzerFinding embeds IDYAnalyzerFinding, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLAnalyzerFinding] class.
 //
 // # Methods
 //
-//   - [IDYMTLAnalyzerFinding.Synopsis]
-//   - [IDYMTLAnalyzerFinding.LocalizedKind]
-//   - [IDYMTLAnalyzerFinding.IsFrameStatistics]
+//   - [IDYMTLAnalyzerFinding._getLocalizedStringFromBundleWithKeyTable]
+//   - [IDYMTLAnalyzerFinding.IsBufferDataCompletelyUpdated]
+//   - [IDYMTLAnalyzerFinding.IsDataRestoreUnnecessaryForFuncTargetArgIndexObjectTypeAnalyzerEngine]
 //   - [IDYMTLAnalyzerFinding.IsEncoderStatistics]
+//   - [IDYMTLAnalyzerFinding.IsFrameStatistics]
+//   - [IDYMTLAnalyzerFinding.IsInefficientStateUpdate]
 //   - [IDYMTLAnalyzerFinding.IsRedundantCall]
 //   - [IDYMTLAnalyzerFinding.IsRedundantCallOrQuery]
-//   - [IDYMTLAnalyzerFinding.IsInefficientStateUpdate]
-//   - [IDYMTLAnalyzerFinding.IsBufferDataCompletelyUpdated]
 //   - [IDYMTLAnalyzerFinding.IsTextureImageCompletelyUpdated]
-//   - [IDYMTLAnalyzerFinding.InitWithPlatformUnsorted]
+//   - [IDYMTLAnalyzerFinding.LocalizedKind]
+//   - [IDYMTLAnalyzerFinding.Synopsis]
 //   - [IDYMTLAnalyzerFinding.InitWithPlatform]
+//   - [IDYMTLAnalyzerFinding.InitWithPlatformUnsorted]
 type IDYMTLAnalyzerFinding interface {
 	IDYAnalyzerFinding
 
 	// Topic: Methods
 
-	Synopsis() objectivec.IObject
-	LocalizedKind() objectivec.IObject
-	IsFrameStatistics() bool
+	_getLocalizedStringFromBundleWithKeyTable(bundle objectivec.IObject, key objectivec.IObject, table objectivec.IObject) objectivec.IObject
+	IsBufferDataCompletelyUpdated() bool
+	IsDataRestoreUnnecessaryForFuncTargetArgIndexObjectTypeAnalyzerEngine(func_ *Function, index int32, type_ uint32, engine objectivec.IObject) bool
 	IsEncoderStatistics() bool
+	IsFrameStatistics() bool
+	IsInefficientStateUpdate() bool
 	IsRedundantCall() bool
 	IsRedundantCallOrQuery() bool
-	IsInefficientStateUpdate() bool
-	IsBufferDataCompletelyUpdated() bool
 	IsTextureImageCompletelyUpdated() bool
-	InitWithPlatformUnsorted(platform int, unsorted bool) DYMTLAnalyzerFinding
-	InitWithPlatform(platform int) DYMTLAnalyzerFinding
+	LocalizedKind() objectivec.IObject
+	Synopsis() objectivec.IObject
+	InitWithPlatform(platform int32) DYMTLAnalyzerFinding
+	InitWithPlatformUnsorted(platform int32, unsorted bool) DYMTLAnalyzerFinding
 }
 
 // Init initializes the instance.
@@ -119,32 +127,54 @@ func NewDYMTLAnalyzerFinding() DYMTLAnalyzerFinding {
 	return rv
 }
 
-func NewDYMTLAnalyzerFindingWithPlatform(platform int) DYMTLAnalyzerFinding {
+func NewDYMTLAnalyzerFindingWithPlatform(platform int32) DYMTLAnalyzerFinding {
 	instance := getDYMTLAnalyzerFindingClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlatform:"), platform)
 	return DYMTLAnalyzerFindingFromID(rv)
 }
 
-func NewDYMTLAnalyzerFindingWithPlatformUnsorted(platform int, unsorted bool) DYMTLAnalyzerFinding {
+func NewDYMTLAnalyzerFindingWithPlatformUnsorted(platform int32, unsorted bool) DYMTLAnalyzerFinding {
 	instance := getDYMTLAnalyzerFindingClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlatform:unsorted:"), platform, unsorted)
 	return DYMTLAnalyzerFindingFromID(rv)
 }
 
-func (d DYMTLAnalyzerFinding) Synopsis() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("synopsis"))
+func (d DYMTLAnalyzerFinding) _getLocalizedStringFromBundleWithKeyTable(bundle objectivec.IObject, key objectivec.IObject, table objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_getLocalizedStringFromBundle:withKey:table:"), bundle, key, table)
 	return objectivec.Object{ID: rv}
 }
-func (d DYMTLAnalyzerFinding) LocalizedKind() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("localizedKind"))
-	return objectivec.Object{ID: rv}
+
+// GetLocalizedStringFromBundleWithKeyTable is an exported wrapper for the private method _getLocalizedStringFromBundleWithKeyTable.
+func (d DYMTLAnalyzerFinding) GetLocalizedStringFromBundleWithKeyTable(bundle objectivec.IObject, key objectivec.IObject, table objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_getLocalizedStringFromBundle:withKey:table:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getLocalizedStringFromBundle:withKey:table:"}
+		return nil, err
+	}
+	return d._getLocalizedStringFromBundleWithKeyTable(bundle, key, table), nil
+}
+
+// CanGetLocalizedStringFromBundleWithKeyTable reports whether the receiver responds to the private selector _getLocalizedStringFromBundle:withKey:table:.
+func (d DYMTLAnalyzerFinding) CanGetLocalizedStringFromBundleWithKeyTable() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_getLocalizedStringFromBundle:withKey:table:"))
+}
+func (d DYMTLAnalyzerFinding) IsBufferDataCompletelyUpdated() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isBufferDataCompletelyUpdated"))
+	return rv
+}
+func (d DYMTLAnalyzerFinding) IsDataRestoreUnnecessaryForFuncTargetArgIndexObjectTypeAnalyzerEngine(func_ *Function, index int32, type_ uint32, engine objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDataRestoreUnnecessaryForFunc:targetArgIndex:objectType:analyzerEngine:"), unsafe.Pointer(func_), index, type_, engine)
+	return rv
+}
+func (d DYMTLAnalyzerFinding) IsEncoderStatistics() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isEncoderStatistics"))
+	return rv
 }
 func (d DYMTLAnalyzerFinding) IsFrameStatistics() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isFrameStatistics"))
 	return rv
 }
-func (d DYMTLAnalyzerFinding) IsEncoderStatistics() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isEncoderStatistics"))
+func (d DYMTLAnalyzerFinding) IsInefficientStateUpdate() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isInefficientStateUpdate"))
 	return rv
 }
 func (d DYMTLAnalyzerFinding) IsRedundantCall() bool {
@@ -155,23 +185,23 @@ func (d DYMTLAnalyzerFinding) IsRedundantCallOrQuery() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRedundantCallOrQuery"))
 	return rv
 }
-func (d DYMTLAnalyzerFinding) IsInefficientStateUpdate() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isInefficientStateUpdate"))
-	return rv
-}
-func (d DYMTLAnalyzerFinding) IsBufferDataCompletelyUpdated() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isBufferDataCompletelyUpdated"))
-	return rv
-}
 func (d DYMTLAnalyzerFinding) IsTextureImageCompletelyUpdated() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTextureImageCompletelyUpdated"))
 	return rv
 }
-func (d DYMTLAnalyzerFinding) InitWithPlatformUnsorted(platform int, unsorted bool) DYMTLAnalyzerFinding {
-	rv := objc.SendIfResponds[DYMTLAnalyzerFinding](d.ID, objc.Sel("initWithPlatform:unsorted:"), platform, unsorted)
+func (d DYMTLAnalyzerFinding) LocalizedKind() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("localizedKind"))
+	return objectivec.Object{ID: rv}
+}
+func (d DYMTLAnalyzerFinding) Synopsis() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("synopsis"))
+	return objectivec.Object{ID: rv}
+}
+func (d DYMTLAnalyzerFinding) InitWithPlatform(platform int32) DYMTLAnalyzerFinding {
+	rv := objc.SendIfResponds[DYMTLAnalyzerFinding](d.ID, objc.Sel("initWithPlatform:"), platform)
 	return rv
 }
-func (d DYMTLAnalyzerFinding) InitWithPlatform(platform int) DYMTLAnalyzerFinding {
-	rv := objc.SendIfResponds[DYMTLAnalyzerFinding](d.ID, objc.Sel("initWithPlatform:"), platform)
+func (d DYMTLAnalyzerFinding) InitWithPlatformUnsorted(platform int32, unsorted bool) DYMTLAnalyzerFinding {
+	rv := objc.SendIfResponds[DYMTLAnalyzerFinding](d.ID, objc.Sel("initWithPlatform:unsorted:"), platform, unsorted)
 	return rv
 }

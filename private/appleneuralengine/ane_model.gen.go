@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/os"
 )
 
 // The class instance for the [ANEModel] class.
@@ -169,8 +168,8 @@ type IANEModel interface {
 	SetIntermediateBufferHandle(value uint64)
 	IsEqualToModel(model objectivec.IObject) bool
 	Key() string
-	L() os.OSUnfairLockS
-	SetL(value os.OSUnfairLockS)
+	L() OSUnfairLockS
+	SetL(value OSUnfairLockS)
 	Mapper() IANEProgramIOSurfacesMapper
 	SetMapper(value IANEProgramIOSurfacesMapper)
 	ModelAttributes() foundation.INSDictionary
@@ -254,7 +253,7 @@ func NewANEModelWithModelIdentifier(identifier objectivec.IObject) ANEModel {
 }
 
 func (a ANEModel) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEModel) GetCacheURLIdentifier() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getCacheURLIdentifier"))
@@ -281,7 +280,7 @@ func (a ANEModel) ProcedureInfoForProcedureIndex(index uint32) objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (a ANEModel) ResetOnUnload() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("resetOnUnload"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("resetOnUnload"))
 }
 func (a ANEModel) ShallowCopy() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("shallowCopy"))
@@ -292,10 +291,10 @@ func (a ANEModel) SymbolIndicesForProcedureIndexIndexArrayKey(index uint32, key 
 	return objectivec.Object{ID: rv}
 }
 func (a ANEModel) UpdateModelAttributesState(attributes objectivec.IObject, state uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateModelAttributes:state:"), attributes, state)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateModelAttributes:state:"), attributes, state)
 }
 func (a ANEModel) UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepth(attributes objectivec.IObject, state uint64, handle uint64, handle2 uint64, depth int8) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:"), attributes, state, handle, handle2, depth)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateModelAttributes:state:programHandle:intermediateBufferHandle:queueDepth:"), attributes, state, handle, handle2, depth)
 }
 func (a ANEModel) InitWithCoder(coder foundation.INSCoder) ANEModel {
 	rv := objc.SendIfResponds[ANEModel](a.ID, objc.Sel("initWithCoder:"), coder)
@@ -389,11 +388,11 @@ func (a ANEModel) Key() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("key"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (a ANEModel) L() os.OSUnfairLockS {
-	rv := objc.SendIfResponds[os.OSUnfairLockS](a.ID, objc.Sel("l"))
-	return os.OSUnfairLockS(rv)
+func (a ANEModel) L() OSUnfairLockS {
+	rv := objc.SendIfResponds[OSUnfairLockS](a.ID, objc.Sel("l"))
+	return OSUnfairLockS(rv)
 }
-func (a ANEModel) SetL(value os.OSUnfairLockS) {
+func (a ANEModel) SetL(value OSUnfairLockS) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setL:"), value)
 }
 func (a ANEModel) Mapper() IANEProgramIOSurfacesMapper {

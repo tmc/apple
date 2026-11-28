@@ -3,8 +3,8 @@
 package signpostsupport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -53,21 +53,21 @@ func (sc SignpostCAProcessStallAggregationClass) Alloc() SignpostCAProcessStallA
 //   - [SignpostCAProcessStallAggregation._iterateTypeStatsWithBlock]
 //   - [SignpostCAProcessStallAggregation._statsForTypeInitIfMissing]
 //   - [SignpostCAProcessStallAggregation._totalStallDurationNs]
-//   - [SignpostCAProcessStallAggregation.IsSystemAggregation]
-//   - [SignpostCAProcessStallAggregation.ProcessName]
-//   - [SignpostCAProcessStallAggregation.ProcessExecutablePath]
-//   - [SignpostCAProcessStallAggregation.Pids]
-//   - [SignpostCAProcessStallAggregation.LongCommitStats]
-//   - [SignpostCAProcessStallAggregation.LongTransactionLifetimeStats]
-//   - [SignpostCAProcessStallAggregation.LongHIDLatencyStats]
-//   - [SignpostCAProcessStallAggregation.LongFrameLatencyStats]
-//   - [SignpostCAProcessStallAggregation.LongRenderForTimeStats]
-//   - [SignpostCAProcessStallAggregation.LongFrameLifetimeStats]
-//   - [SignpostCAProcessStallAggregation.LongResponsibleFrameLifetimeStats]
-//   - [SignpostCAProcessStallAggregation.GlitchStats]
-//   - [SignpostCAProcessStallAggregation.ResponsibleGlitchStats]
 //   - [SignpostCAProcessStallAggregation.FirstFrameGlitchStats]
+//   - [SignpostCAProcessStallAggregation.GlitchStats]
+//   - [SignpostCAProcessStallAggregation.IsSystemAggregation]
+//   - [SignpostCAProcessStallAggregation.LongCommitStats]
+//   - [SignpostCAProcessStallAggregation.LongFrameLatencyStats]
+//   - [SignpostCAProcessStallAggregation.LongFrameLifetimeStats]
+//   - [SignpostCAProcessStallAggregation.LongHIDLatencyStats]
+//   - [SignpostCAProcessStallAggregation.LongRenderForTimeStats]
+//   - [SignpostCAProcessStallAggregation.LongResponsibleFrameLifetimeStats]
+//   - [SignpostCAProcessStallAggregation.LongTransactionLifetimeStats]
+//   - [SignpostCAProcessStallAggregation.Pids]
+//   - [SignpostCAProcessStallAggregation.ProcessExecutablePath]
+//   - [SignpostCAProcessStallAggregation.ProcessName]
 //   - [SignpostCAProcessStallAggregation.ResponsibleFirstFrameGlitchStats]
+//   - [SignpostCAProcessStallAggregation.ResponsibleGlitchStats]
 //   - [SignpostCAProcessStallAggregation.ResponsibleNonFirstFrameNonSkipGlitchStats]
 //   - [SignpostCAProcessStallAggregation.ResponsibleNonFirstFrameNonSkipPerceivedGlitchStats]
 type SignpostCAProcessStallAggregation struct {
@@ -93,21 +93,21 @@ var _ ISignpostCAProcessStallAggregation = SignpostCAProcessStallAggregation{}
 //   - [ISignpostCAProcessStallAggregation._iterateTypeStatsWithBlock]
 //   - [ISignpostCAProcessStallAggregation._statsForTypeInitIfMissing]
 //   - [ISignpostCAProcessStallAggregation._totalStallDurationNs]
-//   - [ISignpostCAProcessStallAggregation.IsSystemAggregation]
-//   - [ISignpostCAProcessStallAggregation.ProcessName]
-//   - [ISignpostCAProcessStallAggregation.ProcessExecutablePath]
-//   - [ISignpostCAProcessStallAggregation.Pids]
-//   - [ISignpostCAProcessStallAggregation.LongCommitStats]
-//   - [ISignpostCAProcessStallAggregation.LongTransactionLifetimeStats]
-//   - [ISignpostCAProcessStallAggregation.LongHIDLatencyStats]
-//   - [ISignpostCAProcessStallAggregation.LongFrameLatencyStats]
-//   - [ISignpostCAProcessStallAggregation.LongRenderForTimeStats]
-//   - [ISignpostCAProcessStallAggregation.LongFrameLifetimeStats]
-//   - [ISignpostCAProcessStallAggregation.LongResponsibleFrameLifetimeStats]
-//   - [ISignpostCAProcessStallAggregation.GlitchStats]
-//   - [ISignpostCAProcessStallAggregation.ResponsibleGlitchStats]
 //   - [ISignpostCAProcessStallAggregation.FirstFrameGlitchStats]
+//   - [ISignpostCAProcessStallAggregation.GlitchStats]
+//   - [ISignpostCAProcessStallAggregation.IsSystemAggregation]
+//   - [ISignpostCAProcessStallAggregation.LongCommitStats]
+//   - [ISignpostCAProcessStallAggregation.LongFrameLatencyStats]
+//   - [ISignpostCAProcessStallAggregation.LongFrameLifetimeStats]
+//   - [ISignpostCAProcessStallAggregation.LongHIDLatencyStats]
+//   - [ISignpostCAProcessStallAggregation.LongRenderForTimeStats]
+//   - [ISignpostCAProcessStallAggregation.LongResponsibleFrameLifetimeStats]
+//   - [ISignpostCAProcessStallAggregation.LongTransactionLifetimeStats]
+//   - [ISignpostCAProcessStallAggregation.Pids]
+//   - [ISignpostCAProcessStallAggregation.ProcessExecutablePath]
+//   - [ISignpostCAProcessStallAggregation.ProcessName]
 //   - [ISignpostCAProcessStallAggregation.ResponsibleFirstFrameGlitchStats]
+//   - [ISignpostCAProcessStallAggregation.ResponsibleGlitchStats]
 //   - [ISignpostCAProcessStallAggregation.ResponsibleNonFirstFrameNonSkipGlitchStats]
 //   - [ISignpostCAProcessStallAggregation.ResponsibleNonFirstFrameNonSkipPerceivedGlitchStats]
 type ISignpostCAProcessStallAggregation interface {
@@ -118,25 +118,25 @@ type ISignpostCAProcessStallAggregation interface {
 	_addDurationOfType(duration uint64, type_ byte)
 	_addOtherProcessStallAggregation(aggregation objectivec.IObject)
 	_initAsSystemAggregation() objectivec.IObject
-	_initWithProcessExecutablePathPid(path objectivec.IObject, pid int) objectivec.IObject
-	_iterateTypeStatsWithBlock(block unsafe.Pointer)
+	_initWithProcessExecutablePathPid(path objectivec.IObject, pid int32) objectivec.IObject
+	_iterateTypeStatsWithBlock(block VoidHandler)
 	_statsForTypeInitIfMissing(type_ byte, missing bool) objectivec.IObject
 	_totalStallDurationNs() uint64
-	IsSystemAggregation() bool
-	ProcessName() string
-	ProcessExecutablePath() string
-	Pids() foundation.INSSet
-	LongCommitStats() ISignpostCAIntervalAggregationStats
-	LongTransactionLifetimeStats() ISignpostCAIntervalAggregationStats
-	LongHIDLatencyStats() ISignpostCAIntervalAggregationStats
-	LongFrameLatencyStats() ISignpostCAIntervalAggregationStats
-	LongRenderForTimeStats() ISignpostCAIntervalAggregationStats
-	LongFrameLifetimeStats() ISignpostCAIntervalAggregationStats
-	LongResponsibleFrameLifetimeStats() ISignpostCAIntervalAggregationStats
-	GlitchStats() ISignpostCAIntervalAggregationStats
-	ResponsibleGlitchStats() ISignpostCAIntervalAggregationStats
 	FirstFrameGlitchStats() ISignpostCAIntervalAggregationStats
+	GlitchStats() ISignpostCAIntervalAggregationStats
+	IsSystemAggregation() bool
+	LongCommitStats() ISignpostCAIntervalAggregationStats
+	LongFrameLatencyStats() ISignpostCAIntervalAggregationStats
+	LongFrameLifetimeStats() ISignpostCAIntervalAggregationStats
+	LongHIDLatencyStats() ISignpostCAIntervalAggregationStats
+	LongRenderForTimeStats() ISignpostCAIntervalAggregationStats
+	LongResponsibleFrameLifetimeStats() ISignpostCAIntervalAggregationStats
+	LongTransactionLifetimeStats() ISignpostCAIntervalAggregationStats
+	Pids() foundation.INSSet
+	ProcessExecutablePath() string
+	ProcessName() string
 	ResponsibleFirstFrameGlitchStats() ISignpostCAIntervalAggregationStats
+	ResponsibleGlitchStats() ISignpostCAIntervalAggregationStats
 	ResponsibleNonFirstFrameNonSkipGlitchStats() ISignpostCAIntervalAggregationStats
 	ResponsibleNonFirstFrameNonSkipPerceivedGlitchStats() ISignpostCAIntervalAggregationStats
 }
@@ -214,13 +214,13 @@ func (s SignpostCAProcessStallAggregation) InitAsSystemAggregation() (objectivec
 func (s SignpostCAProcessStallAggregation) CanInitAsSystemAggregation() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initAsSystemAggregation"))
 }
-func (s SignpostCAProcessStallAggregation) _initWithProcessExecutablePathPid(path objectivec.IObject, pid int) objectivec.IObject {
+func (s SignpostCAProcessStallAggregation) _initWithProcessExecutablePathPid(path objectivec.IObject, pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithProcessExecutablePath:pid:"), path, pid)
 	return objectivec.Object{ID: rv}
 }
 
 // InitWithProcessExecutablePathPid is an exported wrapper for the private method _initWithProcessExecutablePathPid.
-func (s SignpostCAProcessStallAggregation) InitWithProcessExecutablePathPid(path objectivec.IObject, pid int) (objectivec.IObject, error) {
+func (s SignpostCAProcessStallAggregation) InitWithProcessExecutablePathPid(path objectivec.IObject, pid int32) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_initWithProcessExecutablePath:pid:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_initWithProcessExecutablePath:pid:"}
 		return nil, err
@@ -232,12 +232,13 @@ func (s SignpostCAProcessStallAggregation) InitWithProcessExecutablePathPid(path
 func (s SignpostCAProcessStallAggregation) CanInitWithProcessExecutablePathPid() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithProcessExecutablePath:pid:"))
 }
-func (s SignpostCAProcessStallAggregation) _iterateTypeStatsWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_iterateTypeStatsWithBlock:"), block)
+func (s SignpostCAProcessStallAggregation) _iterateTypeStatsWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_iterateTypeStatsWithBlock:"), _block0)
 }
 
 // IterateTypeStatsWithBlock is an exported wrapper for the private method _iterateTypeStatsWithBlock.
-func (s SignpostCAProcessStallAggregation) IterateTypeStatsWithBlock(block unsafe.Pointer) error {
+func (s SignpostCAProcessStallAggregation) IterateTypeStatsWithBlock(block VoidHandler) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_iterateTypeStatsWithBlock:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_iterateTypeStatsWithBlock:"}
 		return err
@@ -287,64 +288,64 @@ func (s SignpostCAProcessStallAggregation) CanTotalStallDurationNs() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_totalStallDurationNs"))
 }
 
-func (s SignpostCAProcessStallAggregation) IsSystemAggregation() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSystemAggregation"))
-	return rv
-}
-func (s SignpostCAProcessStallAggregation) ProcessName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostCAProcessStallAggregation) ProcessExecutablePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processExecutablePath"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostCAProcessStallAggregation) Pids() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pids"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongCommitStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longCommitStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongTransactionLifetimeStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longTransactionLifetimeStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongHIDLatencyStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longHIDLatencyStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongFrameLatencyStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLatencyStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongRenderForTimeStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longRenderForTimeStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongFrameLifetimeStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLifetimeStats"))
-	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
-}
-func (s SignpostCAProcessStallAggregation) LongResponsibleFrameLifetimeStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longResponsibleFrameLifetimeStats"))
+func (s SignpostCAProcessStallAggregation) FirstFrameGlitchStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameGlitchStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
 }
 func (s SignpostCAProcessStallAggregation) GlitchStats() ISignpostCAIntervalAggregationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("glitchStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
 }
-func (s SignpostCAProcessStallAggregation) ResponsibleGlitchStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("responsibleGlitchStats"))
+func (s SignpostCAProcessStallAggregation) IsSystemAggregation() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSystemAggregation"))
+	return rv
+}
+func (s SignpostCAProcessStallAggregation) LongCommitStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longCommitStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
 }
-func (s SignpostCAProcessStallAggregation) FirstFrameGlitchStats() ISignpostCAIntervalAggregationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameGlitchStats"))
+func (s SignpostCAProcessStallAggregation) LongFrameLatencyStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLatencyStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) LongFrameLifetimeStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longFrameLifetimeStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) LongHIDLatencyStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longHIDLatencyStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) LongRenderForTimeStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longRenderForTimeStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) LongResponsibleFrameLifetimeStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longResponsibleFrameLifetimeStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) LongTransactionLifetimeStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("longTransactionLifetimeStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) Pids() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pids"))
+	return foundation.NSSetFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) ProcessExecutablePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processExecutablePath"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostCAProcessStallAggregation) ProcessName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostCAProcessStallAggregation) ResponsibleFirstFrameGlitchStats() ISignpostCAIntervalAggregationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("responsibleFirstFrameGlitchStats"))
+	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+func (s SignpostCAProcessStallAggregation) ResponsibleGlitchStats() ISignpostCAIntervalAggregationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("responsibleGlitchStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
 }
 func (s SignpostCAProcessStallAggregation) ResponsibleNonFirstFrameNonSkipGlitchStats() ISignpostCAIntervalAggregationStats {
@@ -354,4 +355,19 @@ func (s SignpostCAProcessStallAggregation) ResponsibleNonFirstFrameNonSkipGlitch
 func (s SignpostCAProcessStallAggregation) ResponsibleNonFirstFrameNonSkipPerceivedGlitchStats() ISignpostCAIntervalAggregationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("responsibleNonFirstFrameNonSkipPerceivedGlitchStats"))
 	return SignpostCAIntervalAggregationStatsFromID(objc.ID(rv))
+}
+
+// _iterateTypeStatsWithBlockSync is a synchronous wrapper around [SignpostCAProcessStallAggregation._iterateTypeStatsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAProcessStallAggregation) _iterateTypeStatsWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s._iterateTypeStatsWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

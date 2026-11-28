@@ -54,8 +54,9 @@ func DYMTLAnalyzerArchiveVisitorFromID(id objc.ID) DYMTLAnalyzerArchiveVisitor {
 	return DYMTLAnalyzerArchiveVisitor{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLAnalyzerArchiveVisitor struct embeds objectivec.Object (parent type unavailable) but
-// IDYMTLAnalyzerArchiveVisitor embeds the parent interface; skip compile-time assertion.
+// NOTE: DYMTLAnalyzerArchiveVisitor embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLAnalyzerArchiveVisitor embeds IDYAnalyzerArchiveVisitor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLAnalyzerArchiveVisitor] class.
 //
@@ -67,7 +68,7 @@ type IDYMTLAnalyzerArchiveVisitor interface {
 
 	// Topic: Methods
 
-	GenerateFindingsAndAddToSingleFrameMode(findings objectivec.IObject, singleFrameMode bool) objectivec.IObject
+	GenerateFindingsAndAddToSingleFrameMode(to objectivec.IObject, mode bool) objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -89,7 +90,7 @@ func NewDYMTLAnalyzerArchiveVisitor() DYMTLAnalyzerArchiveVisitor {
 	return rv
 }
 
-func (d DYMTLAnalyzerArchiveVisitor) GenerateFindingsAndAddToSingleFrameMode(findings objectivec.IObject, singleFrameMode bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("generateFindingsAndAddTo:singleFrameMode:"), findings, singleFrameMode)
+func (d DYMTLAnalyzerArchiveVisitor) GenerateFindingsAndAddToSingleFrameMode(to objectivec.IObject, mode bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("generateFindingsAndAddTo:singleFrameMode:"), to, mode)
 	return objectivec.Object{ID: rv}
 }

@@ -4,7 +4,6 @@ package coreml
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -77,16 +76,4 @@ func NewMLCompilerNeuralNetworkOutput() MLCompilerNeuralNetworkOutput {
 	class := getMLCompilerNeuralNetworkOutputClass()
 	rv := objc.SendIfResponds[MLCompilerNeuralNetworkOutput](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewMLCompilerNeuralNetworkOutputWithEspressoNetwork(network unsafe.Pointer) MLCompilerNeuralNetworkOutput {
-	instance := getMLCompilerNeuralNetworkOutputClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEspressoNetwork:"), network)
-	return MLCompilerNeuralNetworkOutputFromID(rv)
-}
-
-func NewMLCompilerNeuralNetworkOutputWithMILProgram(mILProgram unsafe.Pointer) MLCompilerNeuralNetworkOutput {
-	instance := getMLCompilerNeuralNetworkOutputClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMILProgram:"), mILProgram)
-	return MLCompilerNeuralNetworkOutputFromID(rv)
 }

@@ -139,10 +139,10 @@ func NewANEWeightWithWeightSymbolAndURLWeightURL(url foundation.NSURL, url2 foun
 }
 
 func (a ANEWeight) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEWeight) UpdateWeightURL(url foundation.NSURL) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateWeightURL:"), url)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateWeightURL:"), url)
 }
 func (a ANEWeight) InitWithCoder(coder foundation.INSCoder) ANEWeight {
 	rv := objc.SendIfResponds[ANEWeight](a.ID, objc.Sel("initWithCoder:"), coder)

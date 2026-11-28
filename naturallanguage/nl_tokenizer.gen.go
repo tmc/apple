@@ -119,9 +119,9 @@ type INLTokenizer interface {
 	// Enumerates over a given range of the string and calls the specified block for each token.
 	EnumerateTokensInRangeUsingBlock(range_ foundation.NSRange, block NSRangeNLTokenizerAttributesBoolHandler)
 	// Finds the range of the token at the given index.
-	TokenRangeAtIndex(characterIndex uint) foundation.Range
+	TokenRangeAtIndex(characterIndex uint) foundation.NSRange
 	// Finds the entire range of all tokens contained completely or partially within the specified range.
-	TokenRangeForRange(range_ foundation.NSRange) foundation.Range
+	TokenRangeForRange(range_ foundation.NSRange) foundation.NSRange
 	// Tokenizes the string within the provided range.
 	TokensForRange(range_ foundation.NSRange) []foundation.NSValue
 }
@@ -209,9 +209,9 @@ func (t NLTokenizer) EnumerateTokensInRangeUsingBlock(range_ foundation.NSRange,
 // The range of the token at the given location.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTokenizer/tokenRangeAtIndex:
-func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.Range {
+func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeAtIndex:"), characterIndex)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Finds the entire range of all tokens contained completely or partially
@@ -228,9 +228,9 @@ func (t NLTokenizer) TokenRangeAtIndex(characterIndex uint) foundation.Range {
 // [NLTokenizer.TokenRangeAtIndex].
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTokenizer/tokenRangeForRange:
-func (t NLTokenizer) TokenRangeForRange(range_ foundation.NSRange) foundation.Range {
+func (t NLTokenizer) TokenRangeForRange(range_ foundation.NSRange) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeForRange:"), range_)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Tokenizes the string within the provided range.

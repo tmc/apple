@@ -4,7 +4,6 @@ package gputoolsreplay
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,13 +46,13 @@ func (gc GTRasterMapLayerClass) Alloc() GTRasterMapLayer {
 // # Methods
 //
 //   - [GTRasterMapLayer.EncodeWithCoder]
-//   - [GTRasterMapLayer.InitWithCoder]
-//   - [GTRasterMapLayer.Size]
-//   - [GTRasterMapLayer.SetSize]
 //   - [GTRasterMapLayer.HorizontalLogicalCoordinatesAtPhysicalTileBoundaries]
 //   - [GTRasterMapLayer.SetHorizontalLogicalCoordinatesAtPhysicalTileBoundaries]
+//   - [GTRasterMapLayer.Size]
+//   - [GTRasterMapLayer.SetSize]
 //   - [GTRasterMapLayer.VerticalLogicalCoordinatesAtPhysicalTileBoundaries]
 //   - [GTRasterMapLayer.SetVerticalLogicalCoordinatesAtPhysicalTileBoundaries]
+//   - [GTRasterMapLayer.InitWithCoder]
 type GTRasterMapLayer struct {
 	objectivec.Object
 }
@@ -71,26 +70,26 @@ var _ IGTRasterMapLayer = GTRasterMapLayer{}
 // # Methods
 //
 //   - [IGTRasterMapLayer.EncodeWithCoder]
-//   - [IGTRasterMapLayer.InitWithCoder]
-//   - [IGTRasterMapLayer.Size]
-//   - [IGTRasterMapLayer.SetSize]
 //   - [IGTRasterMapLayer.HorizontalLogicalCoordinatesAtPhysicalTileBoundaries]
 //   - [IGTRasterMapLayer.SetHorizontalLogicalCoordinatesAtPhysicalTileBoundaries]
+//   - [IGTRasterMapLayer.Size]
+//   - [IGTRasterMapLayer.SetSize]
 //   - [IGTRasterMapLayer.VerticalLogicalCoordinatesAtPhysicalTileBoundaries]
 //   - [IGTRasterMapLayer.SetVerticalLogicalCoordinatesAtPhysicalTileBoundaries]
+//   - [IGTRasterMapLayer.InitWithCoder]
 type IGTRasterMapLayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTRasterMapLayer
-	Size() unsafe.Pointer
-	SetSize(value unsafe.Pointer)
 	HorizontalLogicalCoordinatesAtPhysicalTileBoundaries() foundation.INSArray
 	SetHorizontalLogicalCoordinatesAtPhysicalTileBoundaries(value foundation.INSArray)
+	Size() GTSize
+	SetSize(value GTSize)
 	VerticalLogicalCoordinatesAtPhysicalTileBoundaries() foundation.INSArray
 	SetVerticalLogicalCoordinatesAtPhysicalTileBoundaries(value foundation.INSArray)
+	InitWithCoder(coder foundation.INSCoder) GTRasterMapLayer
 }
 
 // Init initializes the instance.
@@ -131,19 +130,19 @@ func (_GTRasterMapLayerClass GTRasterMapLayerClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTRasterMapLayer) Size() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("size"))
-	return rv
-}
-func (g GTRasterMapLayer) SetSize(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSize:"), value)
-}
 func (g GTRasterMapLayer) HorizontalLogicalCoordinatesAtPhysicalTileBoundaries() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("horizontalLogicalCoordinatesAtPhysicalTileBoundaries"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (g GTRasterMapLayer) SetHorizontalLogicalCoordinatesAtPhysicalTileBoundaries(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHorizontalLogicalCoordinatesAtPhysicalTileBoundaries:"), value)
+}
+func (g GTRasterMapLayer) Size() GTSize {
+	rv := objc.SendIfResponds[GTSize](g.ID, objc.Sel("size"))
+	return GTSize(rv)
+}
+func (g GTRasterMapLayer) SetSize(value GTSize) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSize:"), value)
 }
 func (g GTRasterMapLayer) VerticalLogicalCoordinatesAtPhysicalTileBoundaries() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("verticalLogicalCoordinatesAtPhysicalTileBoundaries"))

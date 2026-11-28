@@ -215,8 +215,8 @@ type INSDatePicker interface {
 	DateValue() foundation.NSDate
 	SetDateValue(value foundation.NSDate)
 	// The time interval selected by the date picker.
-	TimeInterval() foundation.TimeInterval
-	SetTimeInterval(value foundation.TimeInterval)
+	TimeInterval() foundation.NSTimeInterval
+	SetTimeInterval(value foundation.NSTimeInterval)
 
 	// Topic: Constraining the Displayable/Selectable Range
 
@@ -502,11 +502,11 @@ func (d NSDatePicker) SetDateValue(value foundation.NSDate) {
 // returns 0 when the receiver is not in the NSRangeDateMode mode.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDatePicker/timeInterval
-func (d NSDatePicker) TimeInterval() foundation.TimeInterval {
+func (d NSDatePicker) TimeInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("timeInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (d NSDatePicker) SetTimeInterval(value foundation.TimeInterval) {
+func (d NSDatePicker) SetTimeInterval(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeInterval:"), value)
 }
 

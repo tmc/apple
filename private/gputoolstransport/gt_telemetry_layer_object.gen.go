@@ -46,13 +46,13 @@ func (gc GTTelemetryLayerObjectClass) Alloc() GTTelemetryLayerObject {
 // # Methods
 //
 //   - [GTTelemetryLayerObject.EncodeWithCoder]
-//   - [GTTelemetryLayerObject.InitWithCoder]
-//   - [GTTelemetryLayerObject.StreamRef]
-//   - [GTTelemetryLayerObject.SetStreamRef]
-//   - [GTTelemetryLayerObject.Frames]
-//   - [GTTelemetryLayerObject.SetFrames]
 //   - [GTTelemetryLayerObject.Fps]
 //   - [GTTelemetryLayerObject.SetFps]
+//   - [GTTelemetryLayerObject.Frames]
+//   - [GTTelemetryLayerObject.SetFrames]
+//   - [GTTelemetryLayerObject.StreamRef]
+//   - [GTTelemetryLayerObject.SetStreamRef]
+//   - [GTTelemetryLayerObject.InitWithCoder]
 type GTTelemetryLayerObject struct {
 	objectivec.Object
 }
@@ -70,26 +70,26 @@ var _ IGTTelemetryLayerObject = GTTelemetryLayerObject{}
 // # Methods
 //
 //   - [IGTTelemetryLayerObject.EncodeWithCoder]
-//   - [IGTTelemetryLayerObject.InitWithCoder]
-//   - [IGTTelemetryLayerObject.StreamRef]
-//   - [IGTTelemetryLayerObject.SetStreamRef]
-//   - [IGTTelemetryLayerObject.Frames]
-//   - [IGTTelemetryLayerObject.SetFrames]
 //   - [IGTTelemetryLayerObject.Fps]
 //   - [IGTTelemetryLayerObject.SetFps]
+//   - [IGTTelemetryLayerObject.Frames]
+//   - [IGTTelemetryLayerObject.SetFrames]
+//   - [IGTTelemetryLayerObject.StreamRef]
+//   - [IGTTelemetryLayerObject.SetStreamRef]
+//   - [IGTTelemetryLayerObject.InitWithCoder]
 type IGTTelemetryLayerObject interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryLayerObject
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	Frames() uint64
-	SetFrames(value uint64)
 	Fps() IGTTelemetryRecordObject
 	SetFps(value IGTTelemetryRecordObject)
+	Frames() uint64
+	SetFrames(value uint64)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryLayerObject
 }
 
 // Init initializes the instance.
@@ -130,12 +130,12 @@ func (_GTTelemetryLayerObjectClass GTTelemetryLayerObjectClass) SupportsSecureCo
 	return rv
 }
 
-func (g GTTelemetryLayerObject) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
+func (g GTTelemetryLayerObject) Fps() IGTTelemetryRecordObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fps"))
+	return GTTelemetryRecordObjectFromID(objc.ID(rv))
 }
-func (g GTTelemetryLayerObject) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
+func (g GTTelemetryLayerObject) SetFps(value IGTTelemetryRecordObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFps:"), value)
 }
 func (g GTTelemetryLayerObject) Frames() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("frames"))
@@ -144,10 +144,10 @@ func (g GTTelemetryLayerObject) Frames() uint64 {
 func (g GTTelemetryLayerObject) SetFrames(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrames:"), value)
 }
-func (g GTTelemetryLayerObject) Fps() IGTTelemetryRecordObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fps"))
-	return GTTelemetryRecordObjectFromID(objc.ID(rv))
+func (g GTTelemetryLayerObject) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
 }
-func (g GTTelemetryLayerObject) SetFps(value IGTTelemetryRecordObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFps:"), value)
+func (g GTTelemetryLayerObject) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

@@ -3,8 +3,8 @@
 package signpostsupport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,9 +45,9 @@ func (sc SignpostSupportObjectFilterClass) Alloc() SignpostSupportObjectFilter {
 
 // # Methods
 //
+//   - [SignpostSupportObjectFilter.FilterBlock]
 //   - [SignpostSupportObjectFilter.PassesObject]
 //   - [SignpostSupportObjectFilter.InitWithFilterBlock]
-//   - [SignpostSupportObjectFilter.FilterBlock]
 type SignpostSupportObjectFilter struct {
 	objectivec.Object
 }
@@ -64,17 +64,17 @@ var _ ISignpostSupportObjectFilter = SignpostSupportObjectFilter{}
 //
 // # Methods
 //
+//   - [ISignpostSupportObjectFilter.FilterBlock]
 //   - [ISignpostSupportObjectFilter.PassesObject]
 //   - [ISignpostSupportObjectFilter.InitWithFilterBlock]
-//   - [ISignpostSupportObjectFilter.FilterBlock]
 type ISignpostSupportObjectFilter interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	FilterBlock() VoidHandler
 	PassesObject(object objectivec.IObject) bool
-	InitWithFilterBlock(block unsafe.Pointer) SignpostSupportObjectFilter
-	FilterBlock() unsafe.Pointer
+	InitWithFilterBlock(block VoidHandler) SignpostSupportObjectFilter
 }
 
 // Init initializes the instance.
@@ -96,22 +96,33 @@ func NewSignpostSupportObjectFilter() SignpostSupportObjectFilter {
 	return rv
 }
 
-func NewSignpostSupportObjectFilterWithFilterBlock(block unsafe.Pointer) SignpostSupportObjectFilter {
-	instance := getSignpostSupportObjectFilterClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilterBlock:"), block)
-	return SignpostSupportObjectFilterFromID(rv)
-}
-
 func (s SignpostSupportObjectFilter) PassesObject(object objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesObject:"), object)
 	return rv
 }
-func (s SignpostSupportObjectFilter) InitWithFilterBlock(block unsafe.Pointer) SignpostSupportObjectFilter {
-	rv := objc.SendIfResponds[SignpostSupportObjectFilter](s.ID, objc.Sel("initWithFilterBlock:"), block)
+func (s SignpostSupportObjectFilter) InitWithFilterBlock(block VoidHandler) SignpostSupportObjectFilter {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[SignpostSupportObjectFilter](s.ID, objc.Sel("initWithFilterBlock:"), _block0)
 	return rv
 }
 
-func (s SignpostSupportObjectFilter) FilterBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("filterBlock"))
-	return rv
+func (s SignpostSupportObjectFilter) FilterBlock() VoidHandler {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("filterBlock"))
+	_ = rv
+	return nil
+}
+
+// InitWithFilterBlockSync is a synchronous wrapper around [SignpostSupportObjectFilter.InitWithFilterBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostSupportObjectFilter) InitWithFilterBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.InitWithFilterBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -4,7 +4,6 @@ package symbolicationdt
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -44,13 +43,11 @@ func (dc DvtVMUTaskStackLogReaderClass) Alloc() DvtVMUTaskStackLogReader {
 
 // # Methods
 //
-//   - [DvtVMUTaskStackLogReader.Dealloc]
-//   - [DvtVMUTaskStackLogReader.LiteMSLPayloadforMallocAddressSize]
-//   - [DvtVMUTaskStackLogReader.LiteMSLPayloadforVMregionAddress]
-//   - [DvtVMUTaskStackLogReader.InitWithTask]
-//   - [DvtVMUTaskStackLogReader.InitWithTaskSymbolicator]
+//   - [DvtVMUTaskStackLogReader.NodesInUniquingTable]
 //   - [DvtVMUTaskStackLogReader.Scanner]
 //   - [DvtVMUTaskStackLogReader.SetScanner]
+//   - [DvtVMUTaskStackLogReader.InitWithTask]
+//   - [DvtVMUTaskStackLogReader.InitWithTaskSymbolicator]
 type DvtVMUTaskStackLogReader struct {
 	DvtVMUStackLogReaderBase
 }
@@ -72,25 +69,21 @@ var _ IDvtVMUTaskStackLogReader = DvtVMUTaskStackLogReader{}
 //
 // # Methods
 //
-//   - [IDvtVMUTaskStackLogReader.Dealloc]
-//   - [IDvtVMUTaskStackLogReader.LiteMSLPayloadforMallocAddressSize]
-//   - [IDvtVMUTaskStackLogReader.LiteMSLPayloadforVMregionAddress]
-//   - [IDvtVMUTaskStackLogReader.InitWithTask]
-//   - [IDvtVMUTaskStackLogReader.InitWithTaskSymbolicator]
+//   - [IDvtVMUTaskStackLogReader.NodesInUniquingTable]
 //   - [IDvtVMUTaskStackLogReader.Scanner]
 //   - [IDvtVMUTaskStackLogReader.SetScanner]
+//   - [IDvtVMUTaskStackLogReader.InitWithTask]
+//   - [IDvtVMUTaskStackLogReader.InitWithTaskSymbolicator]
 type IDvtVMUTaskStackLogReader interface {
 	IDvtVMUStackLogReaderBase
 
 	// Topic: Methods
 
-	Dealloc()
-	LiteMSLPayloadforMallocAddressSize(address uint64, size uint64) unsafe.Pointer
-	LiteMSLPayloadforVMregionAddress(address uint64) unsafe.Pointer
-	InitWithTask(task uint32) DvtVMUTaskStackLogReader
-	InitWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) DvtVMUTaskStackLogReader
+	NodesInUniquingTable() uint64
 	Scanner() IDvtVMUTaskMemoryScanner
 	SetScanner(value IDvtVMUTaskMemoryScanner)
+	InitWithTask(task uint32) DvtVMUTaskStackLogReader
+	InitWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) DvtVMUTaskStackLogReader
 }
 
 // Init initializes the instance.
@@ -112,38 +105,31 @@ func NewDvtVMUTaskStackLogReader() DvtVMUTaskStackLogReader {
 	return rv
 }
 
-func NewDVT_VMUTaskStackLogReaderWithTask(task uint32) DvtVMUTaskStackLogReader {
+func NewDvtVMUTaskStackLogReaderWithTask(task uint32) DvtVMUTaskStackLogReader {
 	instance := getDvtVMUTaskStackLogReaderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUTaskStackLogReaderFromID(rv)
 }
 
-func NewDVT_VMUTaskStackLogReaderWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) DvtVMUTaskStackLogReader {
+func NewDvtVMUTaskStackLogReaderWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) DvtVMUTaskStackLogReader {
 	instance := getDvtVMUTaskStackLogReaderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
 	return DvtVMUTaskStackLogReaderFromID(rv)
 }
 
-func (d DvtVMUTaskStackLogReader) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUTaskStackLogReader) LiteMSLPayloadforMallocAddressSize(address uint64, size uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("liteMSLPayloadforMallocAddress:size:"), address, size)
-	return rv
-}
-func (d DvtVMUTaskStackLogReader) LiteMSLPayloadforVMregionAddress(address uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("liteMSLPayloadforVMregionAddress:"), address)
-	return rv
-}
 func (d DvtVMUTaskStackLogReader) InitWithTask(task uint32) DvtVMUTaskStackLogReader {
 	rv := objc.SendIfResponds[DvtVMUTaskStackLogReader](d.ID, objc.Sel("initWithTask:"), task)
 	return rv
 }
-func (d DvtVMUTaskStackLogReader) InitWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) DvtVMUTaskStackLogReader {
+func (d DvtVMUTaskStackLogReader) InitWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) DvtVMUTaskStackLogReader {
 	rv := objc.SendIfResponds[DvtVMUTaskStackLogReader](d.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
 	return rv
 }
 
+func (d DvtVMUTaskStackLogReader) NodesInUniquingTable() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("nodesInUniquingTable"))
+	return rv
+}
 func (d DvtVMUTaskStackLogReader) Scanner() IDvtVMUTaskMemoryScanner {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("scanner"))
 	return DvtVMUTaskMemoryScannerFromID(objc.ID(rv))

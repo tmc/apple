@@ -47,11 +47,11 @@ func (cc CLPCUserClientClass) Alloc() CLPCUserClient {
 
 // # Methods
 //
-//   - [CLPCUserClient.IsInIntelligentBatteryLifeMode]
 //   - [CLPCUserClient.IsInContextualPowerMode]
 //   - [CLPCUserClient.IsInDockMode]
 //   - [CLPCUserClient.IsInGameMode]
 //   - [CLPCUserClient.IsInHotInPocketMode]
+//   - [CLPCUserClient.IsInIntelligentBatteryLifeMode]
 //   - [CLPCUserClient.IsInLowPowerMode]
 //   - [CLPCUserClient.IsInSustainableMode]
 //   - [CLPCUserClient.IsInTaskingMode]
@@ -84,11 +84,11 @@ var _ ICLPCUserClient = CLPCUserClient{}
 //
 // # Methods
 //
-//   - [ICLPCUserClient.IsInIntelligentBatteryLifeMode]
 //   - [ICLPCUserClient.IsInContextualPowerMode]
 //   - [ICLPCUserClient.IsInDockMode]
 //   - [ICLPCUserClient.IsInGameMode]
 //   - [ICLPCUserClient.IsInHotInPocketMode]
+//   - [ICLPCUserClient.IsInIntelligentBatteryLifeMode]
 //   - [ICLPCUserClient.IsInLowPowerMode]
 //   - [ICLPCUserClient.IsInSustainableMode]
 //   - [ICLPCUserClient.IsInTaskingMode]
@@ -110,11 +110,11 @@ type ICLPCUserClient interface {
 
 	// Topic: Methods
 
-	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
 	IsInContextualPowerMode(mode []objectivec.IObject) uint64
 	IsInDockMode(mode []objectivec.IObject) uint64
 	IsInGameMode(mode []objectivec.IObject) uint64
 	IsInHotInPocketMode(mode []objectivec.IObject) uint64
+	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
 	IsInLowPowerMode(mode []objectivec.IObject) uint64
 	IsInSustainableMode(mode []objectivec.IObject) uint64
 	IsInTaskingMode(mode []objectivec.IObject) uint64
@@ -122,11 +122,11 @@ type ICLPCUserClient interface {
 	SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error)
 	SetDockModeOptionsError(mode bool, options uint64) (bool, error)
 	SetGameModeOptionsError(mode bool, options uint64) (bool, error)
-	SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int, options uint64) (bool, error)
+	SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error)
 	SetHotInPocketModeOptionsError(mode bool, options uint64) (bool, error)
 	SetIntelligentBatteryLifeModeOptionsError(mode bool, options uint64) (bool, error)
 	SetLowPowerModeOptionsError(mode bool, options uint64) (bool, error)
-	SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int) (bool, error)
+	SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int32) (bool, error)
 	SetSustainableModeOptionsError(mode bool, options uint64) (bool, error)
 	SetTaskingModeOptionsError(mode bool, options uint64) (bool, error)
 	SetWorkloadPowerBudgetOptionsError(budget float32, options uint64) (bool, error)
@@ -152,16 +152,12 @@ func NewCLPCUserClient() CLPCUserClient {
 	return rv
 }
 
-func NewPCUserClientWithValue(init_ []objectivec.IObject) CLPCUserClient {
+func NewCLPCUserClientWithValue(init_ []objectivec.IObject) CLPCUserClient {
 	instance := getCLPCUserClientClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
 	return CLPCUserClientFromID(rv)
 }
 
-func (c CLPCUserClient) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
-	return rv
-}
 func (c CLPCUserClient) IsInContextualPowerMode(mode []objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInContextualPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
 	return rv
@@ -176,6 +172,10 @@ func (c CLPCUserClient) IsInGameMode(mode []objectivec.IObject) uint64 {
 }
 func (c CLPCUserClient) IsInHotInPocketMode(mode []objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInHotInPocketMode:"), objectivec.IObjectSliceToNSArray(mode))
+	return rv
+}
+func (c CLPCUserClient) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
 	return rv
 }
 func (c CLPCUserClient) IsInLowPowerMode(mode []objectivec.IObject) uint64 {
@@ -196,7 +196,7 @@ func (c CLPCUserClient) ReportingObfuscationData(data []objectivec.IObject) obje
 }
 func (c CLPCUserClient) SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setContextualPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setContextualPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -209,7 +209,7 @@ func (c CLPCUserClient) SetContextualPowerModeOptionsError(mode bool, options ui
 }
 func (c CLPCUserClient) SetDockModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setDockMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setDockMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -222,7 +222,7 @@ func (c CLPCUserClient) SetDockModeOptionsError(mode bool, options uint64) (bool
 }
 func (c CLPCUserClient) SetGameModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setGameMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGameMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -233,9 +233,9 @@ func (c CLPCUserClient) SetGameModeOptionsError(mode bool, options uint64) (bool
 	return rv, nil
 
 }
-func (c CLPCUserClient) SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int, options uint64) (bool, error) {
+func (c CLPCUserClient) SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:"), process, process2, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:"), process, process2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -248,7 +248,7 @@ func (c CLPCUserClient) SetGameModeOnProcessTargetProcessOptionsError(process bo
 }
 func (c CLPCUserClient) SetHotInPocketModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setHotInPocketMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setHotInPocketMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -261,7 +261,7 @@ func (c CLPCUserClient) SetHotInPocketModeOptionsError(mode bool, options uint64
 }
 func (c CLPCUserClient) SetIntelligentBatteryLifeModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setIntelligentBatteryLifeMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setIntelligentBatteryLifeMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -274,7 +274,7 @@ func (c CLPCUserClient) SetIntelligentBatteryLifeModeOptionsError(mode bool, opt
 }
 func (c CLPCUserClient) SetLowPowerModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setLowPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setLowPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -285,9 +285,9 @@ func (c CLPCUserClient) SetLowPowerModeOptionsError(mode bool, options uint64) (
 	return rv, nil
 
 }
-func (c CLPCUserClient) SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int) (bool, error) {
+func (c CLPCUserClient) SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:"), target, watts, code, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:"), target, watts, code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -300,7 +300,7 @@ func (c CLPCUserClient) SetPowerTargetToTargetWattsWithReasonCodeError(target ui
 }
 func (c CLPCUserClient) SetSustainableModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setSustainableMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setSustainableMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -313,7 +313,7 @@ func (c CLPCUserClient) SetSustainableModeOptionsError(mode bool, options uint64
 }
 func (c CLPCUserClient) SetTaskingModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setTaskingMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setTaskingMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -326,7 +326,7 @@ func (c CLPCUserClient) SetTaskingModeOptionsError(mode bool, options uint64) (b
 }
 func (c CLPCUserClient) SetWorkloadPowerBudgetOptionsError(budget float32, options uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](c.ID, objc.Sel("setWorkloadPowerBudget:options:error:"), budget, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setWorkloadPowerBudget:options:error:"), budget, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

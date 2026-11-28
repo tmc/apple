@@ -3,8 +3,10 @@
 package gpurawcounter
 
 import (
+	"errors"
 	"unsafe"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -13,23 +15,8 @@ import (
 type GPURawCounterSourceProtocol interface {
 	objectivec.IObject
 
-	// SetEnabled protocol.
-	SetEnabled(enabled bool) bool
-
 	// AvailableCounters protocol.
 	AvailableCounters() objectivec.IObject
-
-	// IsEnabled protocol.
-	IsEnabled() bool
-
-	// SetEnabledError protocol.
-	SetEnabledError(enabled bool) (bool, error)
-
-	// PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast protocol.
-	PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(index uint32, source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) bool
-
-	// PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError protocol.
-	PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) (bool, error)
 
 	// AvailableTriggers protocol.
 	AvailableTriggers() objectivec.IObject
@@ -40,38 +27,56 @@ type GPURawCounterSourceProtocol interface {
 	// DrainRingBufferAtIndexDataSizeError protocol.
 	DrainRingBufferAtIndexDataSizeError(index uint32, size uint32) (uint32, error)
 
+	// Features protocol.
+	Features() objectivec.IObject
+
 	// FlushRingBuffers protocol.
 	FlushRingBuffers()
 
+	// IsEnabled protocol.
+	IsEnabled() bool
+
+	// Name protocol.
+	Name() objectivec.IObject
+
+	// Options protocol.
+	Options() objectivec.IObject
+
 	// PollCountersAtBufferIndexWithBlock protocol.
-	PollCountersAtBufferIndexWithBlock(index uint32, block unsafe.Pointer) bool
+	PollCountersAtBufferIndexWithBlock(index uint32, block Uint64Uint64Uint64Handler) bool
 
 	// PollCountersAtBufferIndexWithBlockError protocol.
-	PollCountersAtBufferIndexWithBlockError(index uint32, block unsafe.Pointer) (bool, error)
+	PollCountersAtBufferIndexWithBlockError(index uint32, block func(*uint64, uint64, uint64)) (bool, error)
+
+	// PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast protocol.
+	PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(index uint32, source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, bool)
 
 	// PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError protocol.
-	PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(index uint32, source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) (bool, error)
+	PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(index uint32, source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, error)
 
 	// PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast protocol.
-	PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) bool
+	PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, bool)
+
+	// PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError protocol.
+	PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, error)
 
 	// PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLast protocol.
-	PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLast(source string, size uint64, read *uint64, output string, size2 uint64, written *uint64, last bool) bool
+	PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLast(source string, size uint64, output string, size2 uint64, last bool) (uint64, uint64, bool)
 
 	// PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLastError protocol.
-	PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLastError(source string, size uint64, read *uint64, output string, size2 uint64, written *uint64, last bool) (bool, error)
+	PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLastError(source string, size uint64, output string, size2 uint64, last bool) (uint64, uint64, error)
 
 	// RequestCountersFirstErrorIndex protocol.
-	RequestCountersFirstErrorIndex(counters objectivec.IObject, index *uint64) bool
+	RequestCountersFirstErrorIndex(counters objectivec.IObject) (uint64, bool)
 
 	// RequestCountersFirstErrorIndexError protocol.
-	RequestCountersFirstErrorIndexError(counters objectivec.IObject, index *uint64) (bool, error)
+	RequestCountersFirstErrorIndexError(counters objectivec.IObject) (uint64, error)
 
 	// RequestTriggersFirstErrorIndex protocol.
-	RequestTriggersFirstErrorIndex(triggers objectivec.IObject, index *uint64) bool
+	RequestTriggersFirstErrorIndex(triggers objectivec.IObject) (uint64, bool)
 
 	// RequestTriggersFirstErrorIndexError protocol.
-	RequestTriggersFirstErrorIndexError(triggers objectivec.IObject, index *uint64) (bool, error)
+	RequestTriggersFirstErrorIndexError(triggers objectivec.IObject) (uint64, error)
 
 	// ResetRawDataPostProcessor protocol.
 	ResetRawDataPostProcessor()
@@ -90,6 +95,18 @@ type GPURawCounterSourceProtocol interface {
 
 	// SelectedTriggers protocol.
 	SelectedTriggers() objectivec.IObject
+
+	// SetEnabled protocol.
+	SetEnabled(enabled bool) bool
+
+	// SetEnabledError protocol.
+	SetEnabledError(enabled bool) (bool, error)
+
+	// SetOptions protocol.
+	SetOptions(options objectivec.IObject)
+
+	// SourceGroup protocol.
+	SourceGroup() objectivec.IObject
 }
 
 // GPURawCounterSourceProtocolObject wraps an existing Objective-C object that conforms to the GPURawCounterSourceProtocol protocol.
@@ -109,35 +126,9 @@ func GPURawCounterSourceProtocolObjectFromID(id objc.ID) GPURawCounterSourceProt
 	}
 }
 
-func (o GPURawCounterSourceProtocolObject) SetEnabled(enabled bool) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("setEnabled:"), enabled)
-	return rv
-}
 func (o GPURawCounterSourceProtocolObject) AvailableCounters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("availableCounters"))
 	return objectivec.Object{ID: rv}
-}
-func (o GPURawCounterSourceProtocolObject) IsEnabled() bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("isEnabled"))
-	return rv
-}
-func (o GPURawCounterSourceProtocolObject) SetEnabledError(enabled bool) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setEnabled:error:"), enabled)
-	if err != nil {
-		return false, err
-	}
-	return rv, nil
-}
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(index uint32, source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:"), index, unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), write, unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, read2, unsafe.Pointer(write2), last)
-	return rv
-}
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), write, unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, read2, unsafe.Pointer(write2), last)
-	if err != nil {
-		return false, err
-	}
-	return rv, nil
 }
 func (o GPURawCounterSourceProtocolObject) AvailableTriggers() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("availableTriggers"))
@@ -154,73 +145,144 @@ func (o GPURawCounterSourceProtocolObject) DrainRingBufferAtIndexDataSizeError(i
 	}
 	return rv, nil
 }
+func (o GPURawCounterSourceProtocolObject) Features() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("features"))
+	return objectivec.Object{ID: rv}
+}
 func (o GPURawCounterSourceProtocolObject) FlushRingBuffers() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("flushRingBuffers"))
 }
-func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlock(index uint32, block unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:"), index, block)
+func (o GPURawCounterSourceProtocolObject) IsEnabled() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("isEnabled"))
 	return rv
 }
-func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlockError(index uint32, block unsafe.Pointer) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:error:"), index, block)
+func (o GPURawCounterSourceProtocolObject) Name() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("name"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceProtocolObject) Options() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("options"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlock(index uint32, block Uint64Uint64Uint64Handler) bool {
+	_block1, _cleanup1 := NewUint64Uint64Uint64Block(block)
+	defer _cleanup1()
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:"), index, objc.ID(_block1))
+	return rv
+}
+func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlockError(index uint32, block func(*uint64, uint64, uint64)) (bool, error) {
+	_block1, _ := NewUint64Uint64Uint64Block(block)
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:error:"), index, _block1)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
 }
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(index uint32, source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), index, unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), write, unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, read2, unsafe.Pointer(write2), last)
-	if err != nil {
-		return false, err
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(index uint32, source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, bool) {
+	var read uint64
+	var write2 uint64
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:"), index, source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last)
+	return read, write2, rv
+}
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferIndexSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(index uint32, source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, error) {
+	var read uint64
+	var write2 uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), index, source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
-}
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(source string, size uint64, read *uint64, write uint64, output string, size2 uint64, read2 uint64, write2 *uint64, last bool) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:"), unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), write, unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, read2, unsafe.Pointer(write2), last)
-	return rv
-}
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLast(source string, size uint64, read *uint64, output string, size2 uint64, written *uint64, last bool) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:"), unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, unsafe.Pointer(written), last)
-	return rv
-}
-func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLastError(source string, size uint64, read *uint64, output string, size2 uint64, written *uint64, last bool) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:error:"), unsafe.Pointer(unsafe.StringData(source+"\x00")), size, unsafe.Pointer(read), unsafe.Pointer(unsafe.StringData(output+"\x00")), size2, unsafe.Pointer(written), last)
-	if err != nil {
-		return false, err
+	if !rv {
+		return 0, 0, errors.New("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error: returned NO with nil NSError")
 	}
-	return rv, nil
+	return read, write2, nil
 }
-func (o GPURawCounterSourceProtocolObject) RequestCountersFirstErrorIndex(counters objectivec.IObject, index *uint64) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestCounters:firstErrorIndex:"), counters, unsafe.Pointer(index))
-	return rv
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLast(source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, bool) {
+	var read uint64
+	var write2 uint64
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:"), source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last)
+	return read, write2, rv
 }
-func (o GPURawCounterSourceProtocolObject) RequestCountersFirstErrorIndexError(counters objectivec.IObject, index *uint64) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("requestCounters:firstErrorIndex:error:"), counters, unsafe.Pointer(index))
-	if err != nil {
-		return false, err
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferSourceSourceSizeSourceReadSourceWriteOutputOutputSizeOutputReadOutputWriteIsLastError(source string, size uint64, write uint64, output string, size2 uint64, read2 uint64, last bool) (uint64, uint64, error) {
+	var read uint64
+	var write2 uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
-	return rv, nil
-}
-func (o GPURawCounterSourceProtocolObject) RequestTriggersFirstErrorIndex(triggers objectivec.IObject, index *uint64) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestTriggers:firstErrorIndex:"), triggers, unsafe.Pointer(index))
-	return rv
-}
-func (o GPURawCounterSourceProtocolObject) RequestTriggersFirstErrorIndexError(triggers objectivec.IObject, index *uint64) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("requestTriggers:firstErrorIndex:error:"), triggers, unsafe.Pointer(index))
-	if err != nil {
-		return false, err
+	if !rv {
+		return 0, 0, errors.New("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error: returned NO with nil NSError")
 	}
-	return rv, nil
+	return read, write2, nil
+}
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLast(source string, size uint64, output string, size2 uint64, last bool) (uint64, uint64, bool) {
+	var read uint64
+	var written uint64
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:"), source, size, unsafe.Pointer(&read), output, size2, unsafe.Pointer(&written), last)
+	return read, written, rv
+}
+func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithSourceSourceSizeSourceReadOutputOutputSizeOutputWrittenIsLastError(source string, size uint64, output string, size2 uint64, last bool) (uint64, uint64, error) {
+	var read uint64
+	var written uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:error:"), source, size, unsafe.Pointer(&read), output, size2, unsafe.Pointer(&written), last, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, 0, errors.New("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:error: returned NO with nil NSError")
+	}
+	return read, written, nil
+}
+func (o GPURawCounterSourceProtocolObject) RequestCountersFirstErrorIndex(counters objectivec.IObject) (uint64, bool) {
+	var index uint64
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestCounters:firstErrorIndex:"), counters, unsafe.Pointer(&index))
+	return index, rv
+}
+func (o GPURawCounterSourceProtocolObject) RequestCountersFirstErrorIndexError(counters objectivec.IObject) (uint64, error) {
+	var index uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestCounters:firstErrorIndex:error:"), counters, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("requestCounters:firstErrorIndex:error: returned NO with nil NSError")
+	}
+	return index, nil
+}
+func (o GPURawCounterSourceProtocolObject) RequestTriggersFirstErrorIndex(triggers objectivec.IObject) (uint64, bool) {
+	var index uint64
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestTriggers:firstErrorIndex:"), triggers, unsafe.Pointer(&index))
+	return index, rv
+}
+func (o GPURawCounterSourceProtocolObject) RequestTriggersFirstErrorIndexError(triggers objectivec.IObject) (uint64, error) {
+	var index uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestTriggers:firstErrorIndex:error:"), triggers, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("requestTriggers:firstErrorIndex:error: returned NO with nil NSError")
+	}
+	return index, nil
 }
 func (o GPURawCounterSourceProtocolObject) ResetRawDataPostProcessor() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("resetRawDataPostProcessor"))
 }
 func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffsetDataSize(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, size, offset, size2)
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffsetDataSizeError(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, size, offset, size2)
 	if err != nil {
 		return false, err
 	}
@@ -236,5 +298,23 @@ func (o GPURawCounterSourceProtocolObject) SelectedCounters() objectivec.IObject
 }
 func (o GPURawCounterSourceProtocolObject) SelectedTriggers() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("selectedTriggers"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterSourceProtocolObject) SetEnabled(enabled bool) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("setEnabled:"), enabled)
+	return rv
+}
+func (o GPURawCounterSourceProtocolObject) SetEnabledError(enabled bool) (bool, error) {
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setEnabled:error:"), enabled)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
+func (o GPURawCounterSourceProtocolObject) SetOptions(options objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOptions:"), options)
+}
+func (o GPURawCounterSourceProtocolObject) SourceGroup() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sourceGroup"))
 	return objectivec.Object{ID: rv}
 }

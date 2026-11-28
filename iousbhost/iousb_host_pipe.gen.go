@@ -149,7 +149,7 @@ type IIOUSBHostPipe interface {
 	// Sets the desired idle suspend timeout for the interface.
 	SetIdleTimeoutError(idleTimeout foundation.NSTimeInterval) (bool, error)
 	// A property that retrieves the current idle suspend timeout.
-	IdleTimeout() foundation.TimeInterval
+	IdleTimeout() foundation.NSTimeInterval
 
 	// Topic: Managing Streams
 
@@ -452,7 +452,7 @@ func (u IOUSBHostPipe) OriginalDescriptors() *IOUSBHostIOSourceDescriptors {
 // device.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostPipe/idleTimeout
-func (u IOUSBHostPipe) IdleTimeout() foundation.TimeInterval {
+func (u IOUSBHostPipe) IdleTimeout() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("idleTimeout"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }

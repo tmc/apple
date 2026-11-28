@@ -3,8 +3,7 @@
 package ganacheimageviewer
 
 import (
-	"unsafe"
-
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -14,10 +13,10 @@ type NSTextFieldDelegate interface {
 	objectivec.IObject
 
 	// TextFieldTextViewCandidatesForSelectedRange protocol.
-	TextFieldTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, range_ unsafe.Pointer) objectivec.IObject
+	TextFieldWithTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, candidates objectivec.IObject, range_ foundation.NSRange) objectivec.IObject
 
 	// TextFieldTextViewCandidatesForSelectedRange protocol.
-	TextFieldWithTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, candidates objectivec.IObject, range_ unsafe.Pointer) objectivec.IObject
+	TextFieldTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, range_ foundation.NSRange) objectivec.IObject
 
 	// TextFieldTextViewShouldSelectCandidateAtIndex protocol.
 	TextFieldTextViewShouldSelectCandidateAtIndex(field objectivec.IObject, view objectivec.IObject, index uint64) bool
@@ -40,12 +39,12 @@ func NSTextFieldDelegateObjectFromID(id objc.ID) NSTextFieldDelegateObject {
 	}
 }
 
-func (o NSTextFieldDelegateObject) TextFieldTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, range_ unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("textField:textView:candidatesForSelectedRange:"), field, view, range_)
+func (o NSTextFieldDelegateObject) TextFieldWithTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, candidates objectivec.IObject, range_ foundation.NSRange) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("textField:textView:candidates:forSelectedRange:"), field, view, candidates, range_)
 	return objectivec.Object{ID: rv}
 }
-func (o NSTextFieldDelegateObject) TextFieldWithTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, candidates objectivec.IObject, range_ unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("textField:textView:candidates:forSelectedRange:"), field, view, candidates, range_)
+func (o NSTextFieldDelegateObject) TextFieldTextViewCandidatesForSelectedRange(field objectivec.IObject, view objectivec.IObject, range_ foundation.NSRange) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("textField:textView:candidatesForSelectedRange:"), field, view, range_)
 	return objectivec.Object{ID: rv}
 }
 func (o NSTextFieldDelegateObject) TextFieldTextViewShouldSelectCandidateAtIndex(field objectivec.IObject, view objectivec.IObject, index uint64) bool {

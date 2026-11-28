@@ -130,7 +130,7 @@ func NewMLClipBrickWithParameters(parameters objectivec.IObject) MLClipBrick {
 }
 
 func (m MLClipBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
 func (m MLClipBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))

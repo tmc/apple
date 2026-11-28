@@ -192,7 +192,6 @@ type IAVAudioFormat interface {
 	SetMagicCookie(value foundation.NSData)
 
 	InitWithCoder(coder foundation.INSCoder) AVAudioFormat
-	InitWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -389,28 +388,6 @@ func NewAVAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format A
 //go:fix inline
 func NewAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format AVAudioCommonFormat, sampleRate float64, interleaved bool, layout IAVAudioChannelLayout) AVAudioFormat {
 	return NewAVAudioFormatWithCommonFormatSampleRateInterleavedChannelLayout(format, sampleRate, interleaved, layout)
-}
-
-// formatDescription: The CMAudioFormatDescriptionRef.
-//
-// # Discussion
-//
-// Initialize from a CMAudioFormatDescriptionRef.
-//
-// If formatDescription is invalid, this method fails (returns nil).
-//
-// See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(formatDescription:)
-func NewAVAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
-	instance := getAVAudioFormatClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
-	return AVAudioFormatFromID(rv)
-}
-
-// Deprecated: Use [NewAVAudioFormatWithFormatDescription] instead.
-//
-//go:fix inline
-func NewAudioFormatWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
-	return NewAVAudioFormatWithFormatDescription(formatDescription)
 }
 
 // Creates an audio format instance using the specified settings dictionary.
@@ -697,20 +674,6 @@ func (a AVAudioFormat) InitWithCMAudioFormatDescription(formatDescription coreme
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(coder:)
 func (a AVAudioFormat) InitWithCoder(coder foundation.INSCoder) AVAudioFormat {
 	rv := objc.Send[AVAudioFormat](a.ID, objc.Sel("initWithCoder:"), coder)
-	return rv
-}
-
-// formatDescription: The CMAudioFormatDescriptionRef.
-//
-// # Discussion
-//
-// Initialize from a CMAudioFormatDescriptionRef.
-//
-// If formatDescription is invalid, this method fails (returns nil).
-//
-// See: https://developer.apple.com/documentation/AVFAudio/AVAudioFormat/init(formatDescription:)
-func (a AVAudioFormat) InitWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
-	rv := objc.Send[AVAudioFormat](a.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
 	return rv
 }
 func (a AVAudioFormat) EncodeWithCoder(coder foundation.INSCoder) {

@@ -45,14 +45,14 @@ func (dc DYTimelineCounterGroupClass) Alloc() DYTimelineCounterGroup {
 
 // # Methods
 //
-//   - [DYTimelineCounterGroup.EncodeWithCoder]
-//   - [DYTimelineCounterGroup.InitWithCoder]
-//   - [DYTimelineCounterGroup.Timestamps]
-//   - [DYTimelineCounterGroup.SetTimestamps]
-//   - [DYTimelineCounterGroup.Counters]
-//   - [DYTimelineCounterGroup.SetCounters]
 //   - [DYTimelineCounterGroup.CounterNames]
 //   - [DYTimelineCounterGroup.SetCounterNames]
+//   - [DYTimelineCounterGroup.Counters]
+//   - [DYTimelineCounterGroup.SetCounters]
+//   - [DYTimelineCounterGroup.EncodeWithCoder]
+//   - [DYTimelineCounterGroup.Timestamps]
+//   - [DYTimelineCounterGroup.SetTimestamps]
+//   - [DYTimelineCounterGroup.InitWithCoder]
 type DYTimelineCounterGroup struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IDYTimelineCounterGroup = DYTimelineCounterGroup{}
 //
 // # Methods
 //
-//   - [IDYTimelineCounterGroup.EncodeWithCoder]
-//   - [IDYTimelineCounterGroup.InitWithCoder]
-//   - [IDYTimelineCounterGroup.Timestamps]
-//   - [IDYTimelineCounterGroup.SetTimestamps]
-//   - [IDYTimelineCounterGroup.Counters]
-//   - [IDYTimelineCounterGroup.SetCounters]
 //   - [IDYTimelineCounterGroup.CounterNames]
 //   - [IDYTimelineCounterGroup.SetCounterNames]
+//   - [IDYTimelineCounterGroup.Counters]
+//   - [IDYTimelineCounterGroup.SetCounters]
+//   - [IDYTimelineCounterGroup.EncodeWithCoder]
+//   - [IDYTimelineCounterGroup.Timestamps]
+//   - [IDYTimelineCounterGroup.SetTimestamps]
+//   - [IDYTimelineCounterGroup.InitWithCoder]
 type IDYTimelineCounterGroup interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYTimelineCounterGroup
-	Timestamps() foundation.NSData
-	SetTimestamps(value foundation.NSData)
-	Counters() foundation.INSArray
-	SetCounters(value foundation.INSArray)
 	CounterNames() foundation.INSArray
 	SetCounterNames(value foundation.INSArray)
+	Counters() foundation.INSArray
+	SetCounters(value foundation.INSArray)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Timestamps() foundation.NSData
+	SetTimestamps(value foundation.NSData)
+	InitWithCoder(coder foundation.INSCoder) DYTimelineCounterGroup
 }
 
 // Init initializes the instance.
@@ -130,12 +130,12 @@ func (_DYTimelineCounterGroupClass DYTimelineCounterGroupClass) SupportsSecureCo
 	return rv
 }
 
-func (d DYTimelineCounterGroup) Timestamps() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timestamps"))
-	return foundation.NSDataFromID(objc.ID(rv))
+func (d DYTimelineCounterGroup) CounterNames() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterNames"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (d DYTimelineCounterGroup) SetTimestamps(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamps:"), value)
+func (d DYTimelineCounterGroup) SetCounterNames(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounterNames:"), value)
 }
 func (d DYTimelineCounterGroup) Counters() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counters"))
@@ -144,10 +144,10 @@ func (d DYTimelineCounterGroup) Counters() foundation.INSArray {
 func (d DYTimelineCounterGroup) SetCounters(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounters:"), value)
 }
-func (d DYTimelineCounterGroup) CounterNames() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterNames"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (d DYTimelineCounterGroup) Timestamps() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timestamps"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (d DYTimelineCounterGroup) SetCounterNames(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounterNames:"), value)
+func (d DYTimelineCounterGroup) SetTimestamps(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamps:"), value)
 }

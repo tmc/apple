@@ -4,7 +4,6 @@ package symbolicationdt
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,13 +44,13 @@ func (dc DvtVMUNonOverlappingRangeArrayClass) Alloc() DvtVMUNonOverlappingRangeA
 
 // # Methods
 //
-//   - [DvtVMUNonOverlappingRangeArray.AddOrExtendRange]
-//   - [DvtVMUNonOverlappingRangeArray.SortAndMergeRanges]
-//   - [DvtVMUNonOverlappingRangeArray.MergeRange]
-//   - [DvtVMUNonOverlappingRangeArray.MergeRanges]
-//   - [DvtVMUNonOverlappingRangeArray.MergeRangeExcludingRanges]
-//   - [DvtVMUNonOverlappingRangeArray.MergeRangesExcludingRanges]
 //   - [DvtVMUNonOverlappingRangeArray._mergeAllBitsOfRangeExcludingRangesMergeRanges]
+//   - [DvtVMUNonOverlappingRangeArray.AddOrExtendRange]
+//   - [DvtVMUNonOverlappingRangeArray.MergeRange]
+//   - [DvtVMUNonOverlappingRangeArray.MergeRangeExcludingRanges]
+//   - [DvtVMUNonOverlappingRangeArray.MergeRanges]
+//   - [DvtVMUNonOverlappingRangeArray.MergeRangesExcludingRanges]
+//   - [DvtVMUNonOverlappingRangeArray.SortAndMergeRanges]
 //   - [DvtVMUNonOverlappingRangeArray.SubtractMergeRanges]
 type DvtVMUNonOverlappingRangeArray struct {
 	DvtVMURangeArray
@@ -74,26 +73,26 @@ var _ IDvtVMUNonOverlappingRangeArray = DvtVMUNonOverlappingRangeArray{}
 //
 // # Methods
 //
-//   - [IDvtVMUNonOverlappingRangeArray.AddOrExtendRange]
-//   - [IDvtVMUNonOverlappingRangeArray.SortAndMergeRanges]
-//   - [IDvtVMUNonOverlappingRangeArray.MergeRange]
-//   - [IDvtVMUNonOverlappingRangeArray.MergeRanges]
-//   - [IDvtVMUNonOverlappingRangeArray.MergeRangeExcludingRanges]
-//   - [IDvtVMUNonOverlappingRangeArray.MergeRangesExcludingRanges]
 //   - [IDvtVMUNonOverlappingRangeArray._mergeAllBitsOfRangeExcludingRangesMergeRanges]
+//   - [IDvtVMUNonOverlappingRangeArray.AddOrExtendRange]
+//   - [IDvtVMUNonOverlappingRangeArray.MergeRange]
+//   - [IDvtVMUNonOverlappingRangeArray.MergeRangeExcludingRanges]
+//   - [IDvtVMUNonOverlappingRangeArray.MergeRanges]
+//   - [IDvtVMUNonOverlappingRangeArray.MergeRangesExcludingRanges]
+//   - [IDvtVMUNonOverlappingRangeArray.SortAndMergeRanges]
 //   - [IDvtVMUNonOverlappingRangeArray.SubtractMergeRanges]
 type IDvtVMUNonOverlappingRangeArray interface {
 	IDvtVMURangeArray
 
 	// Topic: Methods
 
-	AddOrExtendRange(range_ unsafe.Pointer)
-	SortAndMergeRanges()
-	MergeRange(range_ unsafe.Pointer)
+	_mergeAllBitsOfRangeExcludingRangesMergeRanges(range_ VMURange, ranges objectivec.IObject, ranges2 bool)
+	AddOrExtendRange(range_ VMURange)
+	MergeRange(range_ VMURange)
+	MergeRangeExcludingRanges(range_ VMURange, ranges objectivec.IObject)
 	MergeRanges(ranges objectivec.IObject)
-	MergeRangeExcludingRanges(range_ unsafe.Pointer, ranges objectivec.IObject)
 	MergeRangesExcludingRanges(ranges objectivec.IObject, ranges2 objectivec.IObject)
-	_mergeAllBitsOfRangeExcludingRangesMergeRanges(range_ unsafe.Pointer, ranges objectivec.IObject, ranges2 bool)
+	SortAndMergeRanges()
 	SubtractMergeRanges(subtract objectivec.IObject, ranges bool) objectivec.IObject
 }
 
@@ -116,36 +115,18 @@ func NewDvtVMUNonOverlappingRangeArray() DvtVMUNonOverlappingRangeArray {
 	return rv
 }
 
-func NewDVT_VMUNonOverlappingRangeArrayWithRangesCount(ranges []uintptr, count uint32) DvtVMUNonOverlappingRangeArray {
+func NewDvtVMUNonOverlappingRangeArrayWithRangesCount(ranges []VMURange, count uint32) DvtVMUNonOverlappingRangeArray {
 	instance := getDvtVMUNonOverlappingRangeArrayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRanges:count:"), objc.CArray(ranges), count)
 	return DvtVMUNonOverlappingRangeArrayFromID(rv)
 }
 
-func (d DvtVMUNonOverlappingRangeArray) AddOrExtendRange(range_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addOrExtendRange:"), range_)
-}
-func (d DvtVMUNonOverlappingRangeArray) SortAndMergeRanges() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sortAndMergeRanges"))
-}
-func (d DvtVMUNonOverlappingRangeArray) MergeRange(range_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRange:"), range_)
-}
-func (d DvtVMUNonOverlappingRangeArray) MergeRanges(ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRanges:"), ranges)
-}
-func (d DvtVMUNonOverlappingRangeArray) MergeRangeExcludingRanges(range_ unsafe.Pointer, ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRange:excludingRanges:"), range_, ranges)
-}
-func (d DvtVMUNonOverlappingRangeArray) MergeRangesExcludingRanges(ranges objectivec.IObject, ranges2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRanges:excludingRanges:"), ranges, ranges2)
-}
-func (d DvtVMUNonOverlappingRangeArray) _mergeAllBitsOfRangeExcludingRangesMergeRanges(range_ unsafe.Pointer, ranges objectivec.IObject, ranges2 bool) {
+func (d DvtVMUNonOverlappingRangeArray) _mergeAllBitsOfRangeExcludingRangesMergeRanges(range_ VMURange, ranges objectivec.IObject, ranges2 bool) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:"), range_, ranges, ranges2)
 }
 
 // MergeAllBitsOfRangeExcludingRangesMergeRanges is an exported wrapper for the private method _mergeAllBitsOfRangeExcludingRangesMergeRanges.
-func (d DvtVMUNonOverlappingRangeArray) MergeAllBitsOfRangeExcludingRangesMergeRanges(range_ unsafe.Pointer, ranges objectivec.IObject, ranges2 bool) error {
+func (d DvtVMUNonOverlappingRangeArray) MergeAllBitsOfRangeExcludingRangesMergeRanges(range_ VMURange, ranges objectivec.IObject, ranges2 bool) error {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_mergeAllBitsOfRange:excludingRanges:mergeRanges:"}
 		return err
@@ -157,6 +138,24 @@ func (d DvtVMUNonOverlappingRangeArray) MergeAllBitsOfRangeExcludingRangesMergeR
 // CanMergeAllBitsOfRangeExcludingRangesMergeRanges reports whether the receiver responds to the private selector _mergeAllBitsOfRange:excludingRanges:mergeRanges:.
 func (d DvtVMUNonOverlappingRangeArray) CanMergeAllBitsOfRangeExcludingRangesMergeRanges() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:"))
+}
+func (d DvtVMUNonOverlappingRangeArray) AddOrExtendRange(range_ VMURange) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addOrExtendRange:"), range_)
+}
+func (d DvtVMUNonOverlappingRangeArray) MergeRange(range_ VMURange) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRange:"), range_)
+}
+func (d DvtVMUNonOverlappingRangeArray) MergeRangeExcludingRanges(range_ VMURange, ranges objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRange:excludingRanges:"), range_, ranges)
+}
+func (d DvtVMUNonOverlappingRangeArray) MergeRanges(ranges objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRanges:"), ranges)
+}
+func (d DvtVMUNonOverlappingRangeArray) MergeRangesExcludingRanges(ranges objectivec.IObject, ranges2 objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeRanges:excludingRanges:"), ranges, ranges2)
+}
+func (d DvtVMUNonOverlappingRangeArray) SortAndMergeRanges() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sortAndMergeRanges"))
 }
 func (d DvtVMUNonOverlappingRangeArray) SubtractMergeRanges(subtract objectivec.IObject, ranges bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subtract:mergeRanges:"), subtract, ranges)

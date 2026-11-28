@@ -46,10 +46,10 @@ func (sc SignpostStackFrameClass) Alloc() SignpostStackFrame {
 // # Methods
 //
 //   - [SignpostStackFrame._serializableArrayRepresentation]
-//   - [SignpostStackFrame.InitWithUUIDOffset]
-//   - [SignpostStackFrame.InitWithArrayRepresentation]
-//   - [SignpostStackFrame.SymbolOwnerUUID]
 //   - [SignpostStackFrame.Offset]
+//   - [SignpostStackFrame.SymbolOwnerUUID]
+//   - [SignpostStackFrame.InitWithArrayRepresentation]
+//   - [SignpostStackFrame.InitWithUUIDOffset]
 type SignpostStackFrame struct {
 	objectivec.Object
 }
@@ -67,20 +67,20 @@ var _ ISignpostStackFrame = SignpostStackFrame{}
 // # Methods
 //
 //   - [ISignpostStackFrame._serializableArrayRepresentation]
-//   - [ISignpostStackFrame.InitWithUUIDOffset]
-//   - [ISignpostStackFrame.InitWithArrayRepresentation]
-//   - [ISignpostStackFrame.SymbolOwnerUUID]
 //   - [ISignpostStackFrame.Offset]
+//   - [ISignpostStackFrame.SymbolOwnerUUID]
+//   - [ISignpostStackFrame.InitWithArrayRepresentation]
+//   - [ISignpostStackFrame.InitWithUUIDOffset]
 type ISignpostStackFrame interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	_serializableArrayRepresentation() objectivec.IObject
-	InitWithUUIDOffset(uuid objectivec.IObject, offset uint64) SignpostStackFrame
-	InitWithArrayRepresentation(representation objectivec.IObject) SignpostStackFrame
-	SymbolOwnerUUID() foundation.NSUUID
 	Offset() uint64
+	SymbolOwnerUUID() foundation.NSUUID
+	InitWithArrayRepresentation(representation objectivec.IObject) SignpostStackFrame
+	InitWithUUIDOffset(uuid objectivec.IObject, offset uint64) SignpostStackFrame
 }
 
 // Init initializes the instance.
@@ -132,20 +132,20 @@ func (s SignpostStackFrame) SerializableArrayRepresentation() (objectivec.IObjec
 func (s SignpostStackFrame) CanSerializableArrayRepresentation() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_serializableArrayRepresentation"))
 }
-func (s SignpostStackFrame) InitWithUUIDOffset(uuid objectivec.IObject, offset uint64) SignpostStackFrame {
-	rv := objc.SendIfResponds[SignpostStackFrame](s.ID, objc.Sel("initWithUUID:offset:"), uuid, offset)
-	return rv
-}
 func (s SignpostStackFrame) InitWithArrayRepresentation(representation objectivec.IObject) SignpostStackFrame {
 	rv := objc.SendIfResponds[SignpostStackFrame](s.ID, objc.Sel("initWithArrayRepresentation:"), representation)
 	return rv
 }
-
-func (s SignpostStackFrame) SymbolOwnerUUID() foundation.NSUUID {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("symbolOwnerUUID"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+func (s SignpostStackFrame) InitWithUUIDOffset(uuid objectivec.IObject, offset uint64) SignpostStackFrame {
+	rv := objc.SendIfResponds[SignpostStackFrame](s.ID, objc.Sel("initWithUUID:offset:"), uuid, offset)
+	return rv
 }
+
 func (s SignpostStackFrame) Offset() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("offset"))
 	return rv
+}
+func (s SignpostStackFrame) SymbolOwnerUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("symbolOwnerUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }

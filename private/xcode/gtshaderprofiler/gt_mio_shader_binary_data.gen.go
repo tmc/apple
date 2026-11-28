@@ -313,11 +313,11 @@ func (g GTMioShaderBinaryData) CachedISAFileURL() foundation.NSURL {
 	return foundation.NSURLFromID(rv)
 }
 func (g GTMioShaderBinaryData) CostForBinaryRangeScopeScopeIdentifierCostNumInstructions(range_ uint32, scope uint16, identifier uint64, cost *GTMioCostInfo, instructions *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForBinaryRange:scope:scopeIdentifier:cost:numInstructions:"), range_, scope, identifier, unsafe.Pointer(cost), unsafe.Pointer(instructions))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForBinaryRange:scope:scopeIdentifier:cost:numInstructions:"), range_, scope, identifier, unsafe.Pointer(cost), instructions)
 	return rv
 }
 func (g GTMioShaderBinaryData) CostForLineFullPathIndexScopeScopeIdentifierCostNumInstructions(line uint32, index uint32, scope uint16, identifier uint64, cost *GTMioCostInfo, instructions *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForLine:fullPathIndex:scope:scopeIdentifier:cost:numInstructions:"), line, index, scope, identifier, unsafe.Pointer(cost), unsafe.Pointer(instructions))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForLine:fullPathIndex:scope:scopeIdentifier:cost:numInstructions:"), line, index, scope, identifier, unsafe.Pointer(cost), instructions)
 	return rv
 }
 func (g GTMioShaderBinaryData) CostForScopeScopeIdentifierCost(scope uint16, identifier uint64, cost *GTMioCostInfo) bool {
@@ -433,7 +433,7 @@ func (g GTMioShaderBinaryData) TotalCostForScopeScopeIdentifierDataMaster(scope 
 	return rv
 }
 func (g GTMioShaderBinaryData) TracesForProgramTypeCount(type_ uint16, count *uint64) *GTMioBinaryTrace {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tracesForProgramType:count:"), type_, unsafe.Pointer(count))
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tracesForProgramType:count:"), type_, count)
 	return (*GTMioBinaryTrace)(rv)
 }
 func (g GTMioShaderBinaryData) UsedInDataMaster(master uint16) bool {

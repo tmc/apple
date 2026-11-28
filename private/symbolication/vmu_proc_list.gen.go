@@ -44,19 +44,19 @@ func (vc VMUProcListClass) Alloc() VMUProcList {
 
 // # Methods
 //
-//   - [VMUProcList.Count]
-//   - [VMUProcList.Update]
-//   - [VMUProcList.AllNames]
-//   - [VMUProcList.RemoveProcInfo]
-//   - [VMUProcList.AllPIDs]
 //   - [VMUProcList._populateFromSystem]
 //   - [VMUProcList.AddProcInfo]
+//   - [VMUProcList.AllNames]
+//   - [VMUProcList.AllPIDs]
 //   - [VMUProcList.AllPathNames]
 //   - [VMUProcList.AllProcInfos]
+//   - [VMUProcList.Count]
 //   - [VMUProcList.NewestProcInfo]
 //   - [VMUProcList.NewestProcInfoWithName]
 //   - [VMUProcList.ProcInfoWithPID]
+//   - [VMUProcList.RemoveProcInfo]
 //   - [VMUProcList.SetProcInfos]
+//   - [VMUProcList.Update]
 //   - [VMUProcList.UpdateFromSystem]
 type VMUProcList struct {
 	objectivec.Object
@@ -74,38 +74,38 @@ var _ IVMUProcList = VMUProcList{}
 //
 // # Methods
 //
-//   - [IVMUProcList.Count]
-//   - [IVMUProcList.Update]
-//   - [IVMUProcList.AllNames]
-//   - [IVMUProcList.RemoveProcInfo]
-//   - [IVMUProcList.AllPIDs]
 //   - [IVMUProcList._populateFromSystem]
 //   - [IVMUProcList.AddProcInfo]
+//   - [IVMUProcList.AllNames]
+//   - [IVMUProcList.AllPIDs]
 //   - [IVMUProcList.AllPathNames]
 //   - [IVMUProcList.AllProcInfos]
+//   - [IVMUProcList.Count]
 //   - [IVMUProcList.NewestProcInfo]
 //   - [IVMUProcList.NewestProcInfoWithName]
 //   - [IVMUProcList.ProcInfoWithPID]
+//   - [IVMUProcList.RemoveProcInfo]
 //   - [IVMUProcList.SetProcInfos]
+//   - [IVMUProcList.Update]
 //   - [IVMUProcList.UpdateFromSystem]
 type IVMUProcList interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Count() uint64
-	Update() bool
-	AllNames() objectivec.IObject
-	RemoveProcInfo(info objectivec.IObject)
-	AllPIDs() objectivec.IObject
 	_populateFromSystem()
 	AddProcInfo(info objectivec.IObject)
+	AllNames() objectivec.IObject
+	AllPIDs() objectivec.IObject
 	AllPathNames() objectivec.IObject
 	AllProcInfos() objectivec.IObject
+	Count() uint64
 	NewestProcInfo() objectivec.IObject
 	NewestProcInfoWithName(name objectivec.IObject) objectivec.IObject
-	ProcInfoWithPID(pid int) objectivec.IObject
+	ProcInfoWithPID(pid int32) objectivec.IObject
+	RemoveProcInfo(info objectivec.IObject)
 	SetProcInfos(infos objectivec.IObject)
+	Update() bool
 	UpdateFromSystem() bool
 }
 
@@ -128,25 +128,6 @@ func NewVMUProcList() VMUProcList {
 	return rv
 }
 
-func (v VMUProcList) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("count"))
-	return rv
-}
-func (v VMUProcList) Update() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("update"))
-	return rv
-}
-func (v VMUProcList) AllNames() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allNames"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUProcList) RemoveProcInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeProcInfo:"), info)
-}
-func (v VMUProcList) AllPIDs() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allPIDs"))
-	return objectivec.Object{ID: rv}
-}
 func (v VMUProcList) _populateFromSystem() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_populateFromSystem"))
 }
@@ -168,6 +149,14 @@ func (v VMUProcList) CanPopulateFromSystem() bool {
 func (v VMUProcList) AddProcInfo(info objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addProcInfo:"), info)
 }
+func (v VMUProcList) AllNames() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allNames"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUProcList) AllPIDs() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allPIDs"))
+	return objectivec.Object{ID: rv}
+}
 func (v VMUProcList) AllPathNames() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allPathNames"))
 	return objectivec.Object{ID: rv}
@@ -175,6 +164,10 @@ func (v VMUProcList) AllPathNames() objectivec.IObject {
 func (v VMUProcList) AllProcInfos() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allProcInfos"))
 	return objectivec.Object{ID: rv}
+}
+func (v VMUProcList) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("count"))
+	return rv
 }
 func (v VMUProcList) NewestProcInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("newestProcInfo"))
@@ -184,12 +177,19 @@ func (v VMUProcList) NewestProcInfoWithName(name objectivec.IObject) objectivec.
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("newestProcInfoWithName:"), name)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUProcList) ProcInfoWithPID(pid int) objectivec.IObject {
+func (v VMUProcList) ProcInfoWithPID(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("procInfoWithPID:"), pid)
 	return objectivec.Object{ID: rv}
 }
+func (v VMUProcList) RemoveProcInfo(info objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeProcInfo:"), info)
+}
 func (v VMUProcList) SetProcInfos(infos objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setProcInfos:"), infos)
+}
+func (v VMUProcList) Update() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("update"))
+	return rv
 }
 func (v VMUProcList) UpdateFromSystem() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("updateFromSystem"))

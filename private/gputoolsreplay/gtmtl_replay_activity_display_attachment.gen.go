@@ -4,7 +4,6 @@ package gputoolsreplay
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -43,9 +42,6 @@ func (gc GTMTLReplayActivityDisplayAttachmentClass) Alloc() GTMTLReplayActivityD
 	return rv
 }
 
-// # Methods
-//
-//   - [GTMTLReplayActivityDisplayAttachment.InitWithIndex]
 type GTMTLReplayActivityDisplayAttachment struct {
 	GTMTLReplayActivity
 }
@@ -59,16 +55,8 @@ func GTMTLReplayActivityDisplayAttachmentFromID(id objc.ID) GTMTLReplayActivityD
 var _ IGTMTLReplayActivityDisplayAttachment = GTMTLReplayActivityDisplayAttachment{}
 
 // An interface definition for the [GTMTLReplayActivityDisplayAttachment] class.
-//
-// # Methods
-//
-//   - [IGTMTLReplayActivityDisplayAttachment.InitWithIndex]
 type IGTMTLReplayActivityDisplayAttachment interface {
 	IGTMTLReplayActivity
-
-	// Topic: Methods
-
-	InitWithIndex(index unsafe.Pointer) GTMTLReplayActivityDisplayAttachment
 }
 
 // Init initializes the instance.
@@ -90,19 +78,8 @@ func NewGTMTLReplayActivityDisplayAttachment() GTMTLReplayActivityDisplayAttachm
 	return rv
 }
 
-func NewGTMTLReplayActivityDisplayAttachmentWithIndex(index unsafe.Pointer) GTMTLReplayActivityDisplayAttachment {
-	instance := getGTMTLReplayActivityDisplayAttachmentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIndex:"), index)
-	return GTMTLReplayActivityDisplayAttachmentFromID(rv)
-}
-
 func NewGTMTLReplayActivityDisplayAttachmentWithType(type_ objectivec.IObject) GTMTLReplayActivityDisplayAttachment {
 	instance := getGTMTLReplayActivityDisplayAttachmentClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityDisplayAttachmentFromID(rv)
-}
-
-func (g GTMTLReplayActivityDisplayAttachment) InitWithIndex(index unsafe.Pointer) GTMTLReplayActivityDisplayAttachment {
-	rv := objc.SendIfResponds[GTMTLReplayActivityDisplayAttachment](g.ID, objc.Sel("initWithIndex:"), index)
-	return rv
 }

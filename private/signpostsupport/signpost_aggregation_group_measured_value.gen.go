@@ -45,30 +45,30 @@ func (sc SignpostAggregationGroupMeasuredValueClass) Alloc() SignpostAggregation
 
 // # Methods
 //
-//   - [SignpostAggregationGroupMeasuredValue._dictionaryRepresentation]
 //   - [SignpostAggregationGroupMeasuredValue._coreAnalyticsMaxFieldName]
 //   - [SignpostAggregationGroupMeasuredValue._coreAnalyticsMinFieldName]
 //   - [SignpostAggregationGroupMeasuredValue._coreAnalyticsStdDevFieldName]
 //   - [SignpostAggregationGroupMeasuredValue._coreAnalyticsTotalFieldName]
+//   - [SignpostAggregationGroupMeasuredValue._dictionaryRepresentation]
 //   - [SignpostAggregationGroupMeasuredValue._initWithParser]
+//   - [SignpostAggregationGroupMeasuredValue.Average]
+//   - [SignpostAggregationGroupMeasuredValue.Count]
+//   - [SignpostAggregationGroupMeasuredValue.GroupName]
+//   - [SignpostAggregationGroupMeasuredValue.Max]
+//   - [SignpostAggregationGroupMeasuredValue.Min]
 //   - [SignpostAggregationGroupMeasuredValue.ShouldAdd]
-//   - [SignpostAggregationGroupMeasuredValue.InitWithGroupNameTypeUnit]
 //   - [SignpostAggregationGroupMeasuredValue.Stats]
+//   - [SignpostAggregationGroupMeasuredValue.Stddev]
 //   - [SignpostAggregationGroupMeasuredValue.TelemetryEnabled]
 //   - [SignpostAggregationGroupMeasuredValue.SetTelemetryEnabled]
-//   - [SignpostAggregationGroupMeasuredValue.GroupName]
+//   - [SignpostAggregationGroupMeasuredValue.Total]
 //   - [SignpostAggregationGroupMeasuredValue.Type]
 //   - [SignpostAggregationGroupMeasuredValue.Unit]
-//   - [SignpostAggregationGroupMeasuredValue.Count]
-//   - [SignpostAggregationGroupMeasuredValue.Average]
-//   - [SignpostAggregationGroupMeasuredValue.Total]
-//   - [SignpostAggregationGroupMeasuredValue.Min]
-//   - [SignpostAggregationGroupMeasuredValue.Max]
-//   - [SignpostAggregationGroupMeasuredValue.Stddev]
+//   - [SignpostAggregationGroupMeasuredValue.InitWithGroupNameTypeUnit]
+//   - [SignpostAggregationGroupMeasuredValue.DebugDescription]
+//   - [SignpostAggregationGroupMeasuredValue.Description]
 //   - [SignpostAggregationGroupMeasuredValue.Hash]
 //   - [SignpostAggregationGroupMeasuredValue.Superclass]
-//   - [SignpostAggregationGroupMeasuredValue.Description]
-//   - [SignpostAggregationGroupMeasuredValue.DebugDescription]
 type SignpostAggregationGroupMeasuredValue struct {
 	objectivec.Object
 }
@@ -85,59 +85,59 @@ var _ ISignpostAggregationGroupMeasuredValue = SignpostAggregationGroupMeasuredV
 //
 // # Methods
 //
-//   - [ISignpostAggregationGroupMeasuredValue._dictionaryRepresentation]
 //   - [ISignpostAggregationGroupMeasuredValue._coreAnalyticsMaxFieldName]
 //   - [ISignpostAggregationGroupMeasuredValue._coreAnalyticsMinFieldName]
 //   - [ISignpostAggregationGroupMeasuredValue._coreAnalyticsStdDevFieldName]
 //   - [ISignpostAggregationGroupMeasuredValue._coreAnalyticsTotalFieldName]
+//   - [ISignpostAggregationGroupMeasuredValue._dictionaryRepresentation]
 //   - [ISignpostAggregationGroupMeasuredValue._initWithParser]
+//   - [ISignpostAggregationGroupMeasuredValue.Average]
+//   - [ISignpostAggregationGroupMeasuredValue.Count]
+//   - [ISignpostAggregationGroupMeasuredValue.GroupName]
+//   - [ISignpostAggregationGroupMeasuredValue.Max]
+//   - [ISignpostAggregationGroupMeasuredValue.Min]
 //   - [ISignpostAggregationGroupMeasuredValue.ShouldAdd]
-//   - [ISignpostAggregationGroupMeasuredValue.InitWithGroupNameTypeUnit]
 //   - [ISignpostAggregationGroupMeasuredValue.Stats]
+//   - [ISignpostAggregationGroupMeasuredValue.Stddev]
 //   - [ISignpostAggregationGroupMeasuredValue.TelemetryEnabled]
 //   - [ISignpostAggregationGroupMeasuredValue.SetTelemetryEnabled]
-//   - [ISignpostAggregationGroupMeasuredValue.GroupName]
+//   - [ISignpostAggregationGroupMeasuredValue.Total]
 //   - [ISignpostAggregationGroupMeasuredValue.Type]
 //   - [ISignpostAggregationGroupMeasuredValue.Unit]
-//   - [ISignpostAggregationGroupMeasuredValue.Count]
-//   - [ISignpostAggregationGroupMeasuredValue.Average]
-//   - [ISignpostAggregationGroupMeasuredValue.Total]
-//   - [ISignpostAggregationGroupMeasuredValue.Min]
-//   - [ISignpostAggregationGroupMeasuredValue.Max]
-//   - [ISignpostAggregationGroupMeasuredValue.Stddev]
+//   - [ISignpostAggregationGroupMeasuredValue.InitWithGroupNameTypeUnit]
+//   - [ISignpostAggregationGroupMeasuredValue.DebugDescription]
+//   - [ISignpostAggregationGroupMeasuredValue.Description]
 //   - [ISignpostAggregationGroupMeasuredValue.Hash]
 //   - [ISignpostAggregationGroupMeasuredValue.Superclass]
-//   - [ISignpostAggregationGroupMeasuredValue.Description]
-//   - [ISignpostAggregationGroupMeasuredValue.DebugDescription]
 type ISignpostAggregationGroupMeasuredValue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_dictionaryRepresentation() objectivec.IObject
 	_coreAnalyticsMaxFieldName() objectivec.IObject
 	_coreAnalyticsMinFieldName() objectivec.IObject
 	_coreAnalyticsStdDevFieldName() objectivec.IObject
 	_coreAnalyticsTotalFieldName() objectivec.IObject
+	_dictionaryRepresentation() objectivec.IObject
 	_initWithParser(parser objectivec.IObject) objectivec.IObject
+	Average() foundation.NSNumber
+	Count() uint64
+	GroupName() string
+	Max() foundation.NSNumber
+	Min() foundation.NSNumber
 	ShouldAdd() bool
-	InitWithGroupNameTypeUnit(name objectivec.IObject, type_ objectivec.IObject, unit objectivec.IObject) SignpostAggregationGroupMeasuredValue
 	Stats() ISignpostAggregationValueStats
+	Stddev() foundation.NSNumber
 	TelemetryEnabled() bool
 	SetTelemetryEnabled(value bool)
-	GroupName() string
+	Total() foundation.NSNumber
 	Type() string
 	Unit() string
-	Count() uint64
-	Average() foundation.NSNumber
-	Total() foundation.NSNumber
-	Min() foundation.NSNumber
-	Max() foundation.NSNumber
-	Stddev() foundation.NSNumber
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithGroupNameTypeUnit(name objectivec.IObject, type_ objectivec.IObject, unit objectivec.IObject) SignpostAggregationGroupMeasuredValue
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -165,24 +165,6 @@ func NewSignpostAggregationGroupMeasuredValueWithGroupNameTypeUnit(name objectiv
 	return SignpostAggregationGroupMeasuredValueFromID(rv)
 }
 
-func (s SignpostAggregationGroupMeasuredValue) _dictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-
-// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
-func (s SignpostAggregationGroupMeasuredValue) DictionaryRepresentation() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
-		return nil, err
-	}
-	return s._dictionaryRepresentation(), nil
-}
-
-// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
-func (s SignpostAggregationGroupMeasuredValue) CanDictionaryRepresentation() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
-}
 func (s SignpostAggregationGroupMeasuredValue) _coreAnalyticsMaxFieldName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_coreAnalyticsMaxFieldName"))
 	return objectivec.Object{ID: rv}
@@ -255,6 +237,24 @@ func (s SignpostAggregationGroupMeasuredValue) CoreAnalyticsTotalFieldName() (ob
 func (s SignpostAggregationGroupMeasuredValue) CanCoreAnalyticsTotalFieldName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_coreAnalyticsTotalFieldName"))
 }
+func (s SignpostAggregationGroupMeasuredValue) _dictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+
+// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
+func (s SignpostAggregationGroupMeasuredValue) DictionaryRepresentation() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
+		return nil, err
+	}
+	return s._dictionaryRepresentation(), nil
+}
+
+// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
+func (s SignpostAggregationGroupMeasuredValue) CanDictionaryRepresentation() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
+}
 func (s SignpostAggregationGroupMeasuredValue) _initWithParser(parser objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithParser:"), parser)
 	return objectivec.Object{ID: rv}
@@ -301,9 +301,49 @@ func (_SignpostAggregationGroupMeasuredValueClass SignpostAggregationGroupMeasur
 	return objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupMeasuredValueClass.class), objc.Sel("_sumOfValue0:value1:errorOut:"))
 }
 
+func (s SignpostAggregationGroupMeasuredValue) Average() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("average"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupMeasuredValue) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
+	return rv
+}
+func (s SignpostAggregationGroupMeasuredValue) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupMeasuredValue) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupMeasuredValue) GroupName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("groupName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupMeasuredValue) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SignpostAggregationGroupMeasuredValue) Max() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("max"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupMeasuredValue) Min() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("min"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SignpostAggregationGroupMeasuredValue) Stats() ISignpostAggregationValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stats"))
 	return SignpostAggregationValueStatsFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupMeasuredValue) Stddev() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stddev"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupMeasuredValue) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 func (s SignpostAggregationGroupMeasuredValue) TelemetryEnabled() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
@@ -312,9 +352,9 @@ func (s SignpostAggregationGroupMeasuredValue) TelemetryEnabled() bool {
 func (s SignpostAggregationGroupMeasuredValue) SetTelemetryEnabled(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTelemetryEnabled:"), value)
 }
-func (s SignpostAggregationGroupMeasuredValue) GroupName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("groupName"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostAggregationGroupMeasuredValue) Total() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("total"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SignpostAggregationGroupMeasuredValue) Type() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
@@ -322,45 +362,5 @@ func (s SignpostAggregationGroupMeasuredValue) Type() string {
 }
 func (s SignpostAggregationGroupMeasuredValue) Unit() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unit"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroupMeasuredValue) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("count"))
-	return rv
-}
-func (s SignpostAggregationGroupMeasuredValue) Average() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("average"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupMeasuredValue) Total() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("total"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupMeasuredValue) Min() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("min"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupMeasuredValue) Max() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("max"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupMeasuredValue) Stddev() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stddev"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupMeasuredValue) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SignpostAggregationGroupMeasuredValue) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SignpostAggregationGroupMeasuredValue) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroupMeasuredValue) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }

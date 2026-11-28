@@ -4,7 +4,6 @@ package powerlogcore
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,18 +44,16 @@ func (pc PLSQLStatementClass) Alloc() PLSQLStatement {
 
 // # Methods
 //
-//   - [PLSQLStatement.Finalize]
 //   - [PLSQLStatement.BindValueWithFormaterAtPosition]
-//   - [PLSQLStatement.Perform]
-//   - [PLSQLStatement.Dealloc]
-//   - [PLSQLStatement.Reset]
-//   - [PLSQLStatement.InitWithSQLQueryForDatabaseWithDBSemResult]
-//   - [PLSQLStatement.Statement]
-//   - [PLSQLStatement.SetStatement]
-//   - [PLSQLStatement.IsInsert]
-//   - [PLSQLStatement.IsDelete]
 //   - [PLSQLStatement.DbSem]
 //   - [PLSQLStatement.SetDbSem]
+//   - [PLSQLStatement.IsDelete]
+//   - [PLSQLStatement.IsInsert]
+//   - [PLSQLStatement.Perform]
+//   - [PLSQLStatement.Reset]
+//   - [PLSQLStatement.Statement]
+//   - [PLSQLStatement.SetStatement]
+//   - [PLSQLStatement.InitWithSQLQueryForDatabaseWithDBSemResult]
 type PLSQLStatement struct {
 	objectivec.Object
 }
@@ -73,35 +70,31 @@ var _ IPLSQLStatement = PLSQLStatement{}
 //
 // # Methods
 //
-//   - [IPLSQLStatement.Finalize]
 //   - [IPLSQLStatement.BindValueWithFormaterAtPosition]
-//   - [IPLSQLStatement.Perform]
-//   - [IPLSQLStatement.Dealloc]
-//   - [IPLSQLStatement.Reset]
-//   - [IPLSQLStatement.InitWithSQLQueryForDatabaseWithDBSemResult]
-//   - [IPLSQLStatement.Statement]
-//   - [IPLSQLStatement.SetStatement]
-//   - [IPLSQLStatement.IsInsert]
-//   - [IPLSQLStatement.IsDelete]
 //   - [IPLSQLStatement.DbSem]
 //   - [IPLSQLStatement.SetDbSem]
+//   - [IPLSQLStatement.IsDelete]
+//   - [IPLSQLStatement.IsInsert]
+//   - [IPLSQLStatement.Perform]
+//   - [IPLSQLStatement.Reset]
+//   - [IPLSQLStatement.Statement]
+//   - [IPLSQLStatement.SetStatement]
+//   - [IPLSQLStatement.InitWithSQLQueryForDatabaseWithDBSemResult]
 type IPLSQLStatement interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Finalize()
-	BindValueWithFormaterAtPosition(value objectivec.IObject, formater int16, position int) int
-	Perform() objectivec.IObject
-	Dealloc()
-	Reset()
-	InitWithSQLQueryForDatabaseWithDBSemResult(sqlquery objectivec.IObject, database unsafe.Pointer, dbsem objectivec.IObject, result *int32) PLSQLStatement
-	Statement() unsafe.Pointer
-	SetStatement(value unsafe.Pointer)
-	IsInsert() bool
-	IsDelete() bool
+	BindValueWithFormaterAtPosition(value objectivec.IObject, formater int16, position int32) int32
 	DbSem() objectivec.Object
 	SetDbSem(value objectivec.Object)
+	IsDelete() bool
+	IsInsert() bool
+	Perform() objectivec.IObject
+	Reset()
+	Statement() Sqlite3StmtRef
+	SetStatement(value Sqlite3StmtRef)
+	InitWithSQLQueryForDatabaseWithDBSemResult(sQLQuery objectivec.IObject, database Sqlite3Ref, dBSem objectivec.IObject, result *int32) PLSQLStatement
 }
 
 // Init initializes the instance.
@@ -123,53 +116,47 @@ func NewPLSQLStatement() PLSQLStatement {
 	return rv
 }
 
-func NewPLSQLStatementWithSQLQueryForDatabaseWithDBSemResult(sqlquery objectivec.IObject, database unsafe.Pointer, dbsem objectivec.IObject, result *int32) PLSQLStatement {
+func NewPLSQLStatementWithSQLQueryForDatabaseWithDBSemResult(sQLQuery objectivec.IObject, database Sqlite3Ref, dBSem objectivec.IObject, result *int32) PLSQLStatement {
 	instance := getPLSQLStatementClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sqlquery, database, dbsem, result)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sQLQuery, database, dBSem, result)
 	return PLSQLStatementFromID(rv)
 }
 
-func (p PLSQLStatement) Finalize() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("finalize"))
-}
-func (p PLSQLStatement) BindValueWithFormaterAtPosition(value objectivec.IObject, formater int16, position int) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("bindValue:withFormater:atPosition:"), value, formater, position)
+func (p PLSQLStatement) BindValueWithFormaterAtPosition(value objectivec.IObject, formater int16, position int32) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("bindValue:withFormater:atPosition:"), value, formater, position)
 	return rv
 }
 func (p PLSQLStatement) Perform() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("perform"))
 	return objectivec.Object{ID: rv}
 }
-func (p PLSQLStatement) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
 func (p PLSQLStatement) Reset() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("reset"))
 }
-func (p PLSQLStatement) InitWithSQLQueryForDatabaseWithDBSemResult(sqlquery objectivec.IObject, database unsafe.Pointer, dbsem objectivec.IObject, result *int32) PLSQLStatement {
-	rv := objc.SendIfResponds[PLSQLStatement](p.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sqlquery, database, dbsem, result)
+func (p PLSQLStatement) InitWithSQLQueryForDatabaseWithDBSemResult(sQLQuery objectivec.IObject, database Sqlite3Ref, dBSem objectivec.IObject, result *int32) PLSQLStatement {
+	rv := objc.SendIfResponds[PLSQLStatement](p.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sQLQuery, database, dBSem, result)
 	return rv
 }
 
-func (p PLSQLStatement) Statement() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("statement"))
-	return rv
-}
-func (p PLSQLStatement) SetStatement(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStatement:"), value)
-}
-func (p PLSQLStatement) IsInsert() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isInsert"))
-	return rv
-}
-func (p PLSQLStatement) IsDelete() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isDelete"))
-	return rv
-}
 func (p PLSQLStatement) DbSem() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dbSem"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 func (p PLSQLStatement) SetDbSem(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setDbSem:"), value)
+}
+func (p PLSQLStatement) IsDelete() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isDelete"))
+	return rv
+}
+func (p PLSQLStatement) IsInsert() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isInsert"))
+	return rv
+}
+func (p PLSQLStatement) Statement() Sqlite3StmtRef {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("statement"))
+	return Sqlite3StmtRef(rv)
+}
+func (p PLSQLStatement) SetStatement(value Sqlite3StmtRef) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStatement:"), value)
 }

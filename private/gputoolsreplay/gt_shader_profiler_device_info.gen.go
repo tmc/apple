@@ -45,18 +45,18 @@ func (gc GTShaderProfilerDeviceInfoClass) Alloc() GTShaderProfilerDeviceInfo {
 
 // # Methods
 //
-//   - [GTShaderProfilerDeviceInfo.EncodeWithCoder]
-//   - [GTShaderProfilerDeviceInfo.InitWithCoder]
-//   - [GTShaderProfilerDeviceInfo.Name]
-//   - [GTShaderProfilerDeviceInfo.SetName]
 //   - [GTShaderProfilerDeviceInfo.Build]
 //   - [GTShaderProfilerDeviceInfo.SetBuild]
-//   - [GTShaderProfilerDeviceInfo.Version]
-//   - [GTShaderProfilerDeviceInfo.SetVersion]
+//   - [GTShaderProfilerDeviceInfo.EncodeWithCoder]
 //   - [GTShaderProfilerDeviceInfo.MetalVersion]
 //   - [GTShaderProfilerDeviceInfo.SetMetalVersion]
+//   - [GTShaderProfilerDeviceInfo.Name]
+//   - [GTShaderProfilerDeviceInfo.SetName]
 //   - [GTShaderProfilerDeviceInfo.Platform]
 //   - [GTShaderProfilerDeviceInfo.SetPlatform]
+//   - [GTShaderProfilerDeviceInfo.InitWithCoder]
+//   - [GTShaderProfilerDeviceInfo.Version]
+//   - [GTShaderProfilerDeviceInfo.SetVersion]
 type GTShaderProfilerDeviceInfo struct {
 	objectivec.Object
 }
@@ -73,35 +73,35 @@ var _ IGTShaderProfilerDeviceInfo = GTShaderProfilerDeviceInfo{}
 //
 // # Methods
 //
-//   - [IGTShaderProfilerDeviceInfo.EncodeWithCoder]
-//   - [IGTShaderProfilerDeviceInfo.InitWithCoder]
-//   - [IGTShaderProfilerDeviceInfo.Name]
-//   - [IGTShaderProfilerDeviceInfo.SetName]
 //   - [IGTShaderProfilerDeviceInfo.Build]
 //   - [IGTShaderProfilerDeviceInfo.SetBuild]
-//   - [IGTShaderProfilerDeviceInfo.Version]
-//   - [IGTShaderProfilerDeviceInfo.SetVersion]
+//   - [IGTShaderProfilerDeviceInfo.EncodeWithCoder]
 //   - [IGTShaderProfilerDeviceInfo.MetalVersion]
 //   - [IGTShaderProfilerDeviceInfo.SetMetalVersion]
+//   - [IGTShaderProfilerDeviceInfo.Name]
+//   - [IGTShaderProfilerDeviceInfo.SetName]
 //   - [IGTShaderProfilerDeviceInfo.Platform]
 //   - [IGTShaderProfilerDeviceInfo.SetPlatform]
+//   - [IGTShaderProfilerDeviceInfo.InitWithCoder]
+//   - [IGTShaderProfilerDeviceInfo.Version]
+//   - [IGTShaderProfilerDeviceInfo.SetVersion]
 type IGTShaderProfilerDeviceInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerDeviceInfo
-	Name() string
-	SetName(value string)
 	Build() string
 	SetBuild(value string)
-	Version() string
-	SetVersion(value string)
+	EncodeWithCoder(coder foundation.INSCoder)
 	MetalVersion() string
 	SetMetalVersion(value string)
-	Platform() int
-	SetPlatform(value int)
+	Name() string
+	SetName(value string)
+	Platform() int32
+	SetPlatform(value int32)
+	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerDeviceInfo
+	Version() string
+	SetVersion(value string)
 }
 
 // Init initializes the instance.
@@ -142,26 +142,12 @@ func (_GTShaderProfilerDeviceInfoClass GTShaderProfilerDeviceInfoClass) Supports
 	return rv
 }
 
-func (g GTShaderProfilerDeviceInfo) Name() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTShaderProfilerDeviceInfo) SetName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setName:"), objc.String(value))
-}
 func (g GTShaderProfilerDeviceInfo) Build() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("build"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (g GTShaderProfilerDeviceInfo) SetBuild(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBuild:"), objc.String(value))
-}
-func (g GTShaderProfilerDeviceInfo) Version() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("version"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTShaderProfilerDeviceInfo) SetVersion(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), objc.String(value))
 }
 func (g GTShaderProfilerDeviceInfo) MetalVersion() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalVersion"))
@@ -170,10 +156,24 @@ func (g GTShaderProfilerDeviceInfo) MetalVersion() string {
 func (g GTShaderProfilerDeviceInfo) SetMetalVersion(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalVersion:"), objc.String(value))
 }
-func (g GTShaderProfilerDeviceInfo) Platform() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("platform"))
+func (g GTShaderProfilerDeviceInfo) Name() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTShaderProfilerDeviceInfo) SetName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setName:"), objc.String(value))
+}
+func (g GTShaderProfilerDeviceInfo) Platform() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("platform"))
 	return rv
 }
-func (g GTShaderProfilerDeviceInfo) SetPlatform(value int) {
+func (g GTShaderProfilerDeviceInfo) SetPlatform(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlatform:"), value)
+}
+func (g GTShaderProfilerDeviceInfo) Version() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("version"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTShaderProfilerDeviceInfo) SetVersion(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), objc.String(value))
 }

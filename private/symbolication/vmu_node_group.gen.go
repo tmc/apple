@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,14 +47,13 @@ func (vc VMUNodeGroupClass) Alloc() VMUNodeGroup {
 
 // # Methods
 //
-//   - [VMUNodeGroup.Count]
-//   - [VMUNodeGroup.Dealloc]
-//   - [VMUNodeGroup.EnumerateNodesWithBlock]
-//   - [VMUNodeGroup.AddNode]
-//   - [VMUNodeGroup.Nodes]
 //   - [VMUNodeGroup._createGroup]
-//   - [VMUNodeGroup.InitWithNameGraph]
+//   - [VMUNodeGroup.AddNode]
+//   - [VMUNodeGroup.Count]
+//   - [VMUNodeGroup.EnumerateNodesWithBlock]
 //   - [VMUNodeGroup.Name]
+//   - [VMUNodeGroup.Nodes]
+//   - [VMUNodeGroup.InitWithNameGraph]
 type VMUNodeGroup struct {
 	objectivec.Object
 }
@@ -70,27 +70,25 @@ var _ IVMUNodeGroup = VMUNodeGroup{}
 //
 // # Methods
 //
-//   - [IVMUNodeGroup.Count]
-//   - [IVMUNodeGroup.Dealloc]
-//   - [IVMUNodeGroup.EnumerateNodesWithBlock]
-//   - [IVMUNodeGroup.AddNode]
-//   - [IVMUNodeGroup.Nodes]
 //   - [IVMUNodeGroup._createGroup]
-//   - [IVMUNodeGroup.InitWithNameGraph]
+//   - [IVMUNodeGroup.AddNode]
+//   - [IVMUNodeGroup.Count]
+//   - [IVMUNodeGroup.EnumerateNodesWithBlock]
 //   - [IVMUNodeGroup.Name]
+//   - [IVMUNodeGroup.Nodes]
+//   - [IVMUNodeGroup.InitWithNameGraph]
 type IVMUNodeGroup interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Count() int64
-	Dealloc()
-	EnumerateNodesWithBlock(block unsafe.Pointer)
-	AddNode(node uint32)
-	Nodes() unsafe.Pointer
 	_createGroup()
-	InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) VMUNodeGroup
+	AddNode(node uint32)
+	Count() int64
+	EnumerateNodesWithBlock(block VoidHandler)
 	Name() string
+	Nodes() unsafe.Pointer
+	InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) VMUNodeGroup
 }
 
 // Init initializes the instance.
@@ -118,23 +116,6 @@ func NewVMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.IObj
 	return VMUNodeGroupFromID(rv)
 }
 
-func (v VMUNodeGroup) Count() int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("count"))
-	return rv
-}
-func (v VMUNodeGroup) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUNodeGroup) EnumerateNodesWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateNodesWithBlock:"), block)
-}
-func (v VMUNodeGroup) AddNode(node uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addNode:"), node)
-}
-func (v VMUNodeGroup) Nodes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("nodes"))
-	return rv
-}
 func (v VMUNodeGroup) _createGroup() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createGroup"))
 }
@@ -153,6 +134,21 @@ func (v VMUNodeGroup) CreateGroup() error {
 func (v VMUNodeGroup) CanCreateGroup() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createGroup"))
 }
+func (v VMUNodeGroup) AddNode(node uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addNode:"), node)
+}
+func (v VMUNodeGroup) Count() int64 {
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("count"))
+	return rv
+}
+func (v VMUNodeGroup) EnumerateNodesWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
+}
+func (v VMUNodeGroup) Nodes() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("nodes"))
+	return rv
+}
 func (v VMUNodeGroup) InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) VMUNodeGroup {
 	rv := objc.SendIfResponds[VMUNodeGroup](v.ID, objc.Sel("initWithName:graph:"), name, graph)
 	return rv
@@ -161,4 +157,19 @@ func (v VMUNodeGroup) InitWithNameGraph(name objectivec.IObject, graph objective
 func (v VMUNodeGroup) Name() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// EnumerateNodesWithBlockSync is a synchronous wrapper around [VMUNodeGroup.EnumerateNodesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUNodeGroup) EnumerateNodesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateNodesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

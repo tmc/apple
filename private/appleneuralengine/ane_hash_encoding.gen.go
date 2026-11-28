@@ -84,7 +84,7 @@ func (_ANEHashEncodingClass ANEHashEncodingClass) ConvertToHexStringLength(strin
 	return objectivec.Object{ID: rv}
 }
 func (_ANEHashEncodingClass ANEHashEncodingClass) CopySHA256ForToBuffer(sHA256For objectivec.IObject, buffer string) {
-	objc.SendIfResponds[objc.ID](objc.ID(_ANEHashEncodingClass.class), objc.Sel("copySHA256For:toBuffer:"), sHA256For, unsafe.Pointer(unsafe.StringData(buffer+"\x00")))
+	objc.SendIfResponds[struct{}](objc.ID(_ANEHashEncodingClass.class), objc.Sel("copySHA256For:toBuffer:"), sHA256For, unsafe.Pointer(unsafe.StringData(buffer+"\x00")))
 }
 func (_ANEHashEncodingClass ANEHashEncodingClass) HashForStringSeed(string_ objectivec.IObject, seed uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_ANEHashEncodingClass.class), objc.Sel("hashForString:seed:"), string_, seed)

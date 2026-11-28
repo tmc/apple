@@ -45,13 +45,13 @@ func (gc GTReplayRequestClass) Alloc() GTReplayRequest {
 
 // # Methods
 //
-//   - [GTReplayRequest.EncodeWithCoder]
 //   - [GTReplayRequest.DecodeXPCOnlyObjects]
+//   - [GTReplayRequest.EncodeWithCoder]
 //   - [GTReplayRequest.EncodeXPCOnlyObjects]
-//   - [GTReplayRequest.InitWithCoder]
-//   - [GTReplayRequest.InitNoRequestID]
 //   - [GTReplayRequest.RequestID]
 //   - [GTReplayRequest.SetRequestID]
+//   - [GTReplayRequest.InitNoRequestID]
+//   - [GTReplayRequest.InitWithCoder]
 type GTReplayRequest struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ IGTReplayRequest = GTReplayRequest{}
 //
 // # Methods
 //
-//   - [IGTReplayRequest.EncodeWithCoder]
 //   - [IGTReplayRequest.DecodeXPCOnlyObjects]
+//   - [IGTReplayRequest.EncodeWithCoder]
 //   - [IGTReplayRequest.EncodeXPCOnlyObjects]
-//   - [IGTReplayRequest.InitWithCoder]
-//   - [IGTReplayRequest.InitNoRequestID]
 //   - [IGTReplayRequest.RequestID]
 //   - [IGTReplayRequest.SetRequestID]
+//   - [IGTReplayRequest.InitNoRequestID]
+//   - [IGTReplayRequest.InitWithCoder]
 type IGTReplayRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
 	DecodeXPCOnlyObjects(objects objectivec.IObject)
+	EncodeWithCoder(coder foundation.INSCoder)
 	EncodeXPCOnlyObjects(objects objectivec.IObject)
-	InitWithCoder(coder foundation.INSCoder) GTReplayRequest
-	InitNoRequestID() GTReplayRequest
 	RequestID() uint64
 	SetRequestID(value uint64)
+	InitNoRequestID() GTReplayRequest
+	InitWithCoder(coder foundation.INSCoder) GTReplayRequest
 }
 
 // Init initializes the instance.
@@ -120,21 +120,21 @@ func NewGTReplayRequestWithCoder(coder objectivec.IObject) GTReplayRequest {
 	return GTReplayRequestFromID(rv)
 }
 
-func (g GTReplayRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (g GTReplayRequest) DecodeXPCOnlyObjects(objects objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("decodeXPCOnlyObjects:"), objects)
+}
+func (g GTReplayRequest) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTReplayRequest) EncodeXPCOnlyObjects(objects objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeXPCOnlyObjects:"), objects)
 }
-func (g GTReplayRequest) InitWithCoder(coder foundation.INSCoder) GTReplayRequest {
-	rv := objc.SendIfResponds[GTReplayRequest](g.ID, objc.Sel("initWithCoder:"), coder)
-	return rv
-}
 func (g GTReplayRequest) InitNoRequestID() GTReplayRequest {
 	rv := objc.SendIfResponds[GTReplayRequest](g.ID, objc.Sel("initNoRequestID"))
+	return rv
+}
+func (g GTReplayRequest) InitWithCoder(coder foundation.INSCoder) GTReplayRequest {
+	rv := objc.SendIfResponds[GTReplayRequest](g.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 

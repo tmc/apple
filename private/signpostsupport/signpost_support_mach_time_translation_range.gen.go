@@ -44,21 +44,21 @@ func (sc SignpostSupportMachTimeTranslationRangeClass) Alloc() SignpostSupportMa
 
 // # Methods
 //
-//   - [SignpostSupportMachTimeTranslationRange.SerializableArrayRepresentation]
+//   - [SignpostSupportMachTimeTranslationRange.AbsoluteMinusContinuousDelta]
 //   - [SignpostSupportMachTimeTranslationRange.ContainsMachAbsoluteTime]
 //   - [SignpostSupportMachTimeTranslationRange.ContainsMachContinuousTime]
+//   - [SignpostSupportMachTimeTranslationRange.ContinuousMinusAbsoluteDelta]
+//   - [SignpostSupportMachTimeTranslationRange.EndMachAbsoluteTime]
+//   - [SignpostSupportMachTimeTranslationRange.EndMachContinuousTime]
 //   - [SignpostSupportMachTimeTranslationRange.MachAbsoluteTimeForMachContinuousTime]
+//   - [SignpostSupportMachTimeTranslationRange.MachContinuousTimeDuration]
 //   - [SignpostSupportMachTimeTranslationRange.MachContinuousTimeForMachAbsoluteTime]
+//   - [SignpostSupportMachTimeTranslationRange.SerializableArrayRepresentation]
 //   - [SignpostSupportMachTimeTranslationRange.SetEndMachAbsoluteTimestampEndMachContinuousTime]
+//   - [SignpostSupportMachTimeTranslationRange.StartMachAbsoluteTime]
+//   - [SignpostSupportMachTimeTranslationRange.StartMachContinuousTime]
 //   - [SignpostSupportMachTimeTranslationRange.InitWithArrayRepresentation]
 //   - [SignpostSupportMachTimeTranslationRange.InitWithStartMachAbsoluteTimeStartContinuousTime]
-//   - [SignpostSupportMachTimeTranslationRange.StartMachAbsoluteTime]
-//   - [SignpostSupportMachTimeTranslationRange.EndMachAbsoluteTime]
-//   - [SignpostSupportMachTimeTranslationRange.StartMachContinuousTime]
-//   - [SignpostSupportMachTimeTranslationRange.EndMachContinuousTime]
-//   - [SignpostSupportMachTimeTranslationRange.AbsoluteMinusContinuousDelta]
-//   - [SignpostSupportMachTimeTranslationRange.ContinuousMinusAbsoluteDelta]
-//   - [SignpostSupportMachTimeTranslationRange.MachContinuousTimeDuration]
 type SignpostSupportMachTimeTranslationRange struct {
 	objectivec.Object
 }
@@ -75,41 +75,41 @@ var _ ISignpostSupportMachTimeTranslationRange = SignpostSupportMachTimeTranslat
 //
 // # Methods
 //
-//   - [ISignpostSupportMachTimeTranslationRange.SerializableArrayRepresentation]
+//   - [ISignpostSupportMachTimeTranslationRange.AbsoluteMinusContinuousDelta]
 //   - [ISignpostSupportMachTimeTranslationRange.ContainsMachAbsoluteTime]
 //   - [ISignpostSupportMachTimeTranslationRange.ContainsMachContinuousTime]
+//   - [ISignpostSupportMachTimeTranslationRange.ContinuousMinusAbsoluteDelta]
+//   - [ISignpostSupportMachTimeTranslationRange.EndMachAbsoluteTime]
+//   - [ISignpostSupportMachTimeTranslationRange.EndMachContinuousTime]
 //   - [ISignpostSupportMachTimeTranslationRange.MachAbsoluteTimeForMachContinuousTime]
+//   - [ISignpostSupportMachTimeTranslationRange.MachContinuousTimeDuration]
 //   - [ISignpostSupportMachTimeTranslationRange.MachContinuousTimeForMachAbsoluteTime]
+//   - [ISignpostSupportMachTimeTranslationRange.SerializableArrayRepresentation]
 //   - [ISignpostSupportMachTimeTranslationRange.SetEndMachAbsoluteTimestampEndMachContinuousTime]
+//   - [ISignpostSupportMachTimeTranslationRange.StartMachAbsoluteTime]
+//   - [ISignpostSupportMachTimeTranslationRange.StartMachContinuousTime]
 //   - [ISignpostSupportMachTimeTranslationRange.InitWithArrayRepresentation]
 //   - [ISignpostSupportMachTimeTranslationRange.InitWithStartMachAbsoluteTimeStartContinuousTime]
-//   - [ISignpostSupportMachTimeTranslationRange.StartMachAbsoluteTime]
-//   - [ISignpostSupportMachTimeTranslationRange.EndMachAbsoluteTime]
-//   - [ISignpostSupportMachTimeTranslationRange.StartMachContinuousTime]
-//   - [ISignpostSupportMachTimeTranslationRange.EndMachContinuousTime]
-//   - [ISignpostSupportMachTimeTranslationRange.AbsoluteMinusContinuousDelta]
-//   - [ISignpostSupportMachTimeTranslationRange.ContinuousMinusAbsoluteDelta]
-//   - [ISignpostSupportMachTimeTranslationRange.MachContinuousTimeDuration]
 type ISignpostSupportMachTimeTranslationRange interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SerializableArrayRepresentation() objectivec.IObject
+	AbsoluteMinusContinuousDelta() int64
 	ContainsMachAbsoluteTime(time uint64) bool
 	ContainsMachContinuousTime(time uint64) bool
+	ContinuousMinusAbsoluteDelta() int64
+	EndMachAbsoluteTime() uint64
+	EndMachContinuousTime() uint64
 	MachAbsoluteTimeForMachContinuousTime(time uint64) uint64
+	MachContinuousTimeDuration() uint64
 	MachContinuousTimeForMachAbsoluteTime(time uint64) uint64
+	SerializableArrayRepresentation() objectivec.IObject
 	SetEndMachAbsoluteTimestampEndMachContinuousTime(timestamp uint64, time uint64) bool
+	StartMachAbsoluteTime() uint64
+	StartMachContinuousTime() uint64
 	InitWithArrayRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslationRange
 	InitWithStartMachAbsoluteTimeStartContinuousTime(time uint64, time2 uint64) SignpostSupportMachTimeTranslationRange
-	StartMachAbsoluteTime() uint64
-	EndMachAbsoluteTime() uint64
-	StartMachContinuousTime() uint64
-	EndMachContinuousTime() uint64
-	AbsoluteMinusContinuousDelta() int64
-	ContinuousMinusAbsoluteDelta() int64
-	MachContinuousTimeDuration() uint64
 }
 
 // Init initializes the instance.
@@ -143,10 +143,6 @@ func NewSignpostSupportMachTimeTranslationRangeWithStartMachAbsoluteTimeStartCon
 	return SignpostSupportMachTimeTranslationRangeFromID(rv)
 }
 
-func (s SignpostSupportMachTimeTranslationRange) SerializableArrayRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("serializableArrayRepresentation"))
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostSupportMachTimeTranslationRange) ContainsMachAbsoluteTime(time uint64) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("containsMachAbsoluteTime:"), time)
 	return rv
@@ -163,6 +159,10 @@ func (s SignpostSupportMachTimeTranslationRange) MachContinuousTimeForMachAbsolu
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("machContinuousTimeForMachAbsoluteTime:"), time)
 	return rv
 }
+func (s SignpostSupportMachTimeTranslationRange) SerializableArrayRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("serializableArrayRepresentation"))
+	return objectivec.Object{ID: rv}
+}
 func (s SignpostSupportMachTimeTranslationRange) SetEndMachAbsoluteTimestampEndMachContinuousTime(timestamp uint64, time uint64) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setEndMachAbsoluteTimestamp:endMachContinuousTime:"), timestamp, time)
 	return rv
@@ -176,22 +176,6 @@ func (s SignpostSupportMachTimeTranslationRange) InitWithStartMachAbsoluteTimeSt
 	return rv
 }
 
-func (s SignpostSupportMachTimeTranslationRange) StartMachAbsoluteTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachAbsoluteTime"))
-	return rv
-}
-func (s SignpostSupportMachTimeTranslationRange) EndMachAbsoluteTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachAbsoluteTime"))
-	return rv
-}
-func (s SignpostSupportMachTimeTranslationRange) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SignpostSupportMachTimeTranslationRange) EndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
-	return rv
-}
 func (s SignpostSupportMachTimeTranslationRange) AbsoluteMinusContinuousDelta() int64 {
 	rv := objc.SendIfResponds[int64](s.ID, objc.Sel("absoluteMinusContinuousDelta"))
 	return rv
@@ -200,7 +184,23 @@ func (s SignpostSupportMachTimeTranslationRange) ContinuousMinusAbsoluteDelta() 
 	rv := objc.SendIfResponds[int64](s.ID, objc.Sel("continuousMinusAbsoluteDelta"))
 	return rv
 }
+func (s SignpostSupportMachTimeTranslationRange) EndMachAbsoluteTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachAbsoluteTime"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslationRange) EndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
+	return rv
+}
 func (s SignpostSupportMachTimeTranslationRange) MachContinuousTimeDuration() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("machContinuousTimeDuration"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslationRange) StartMachAbsoluteTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachAbsoluteTime"))
+	return rv
+}
+func (s SignpostSupportMachTimeTranslationRange) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
 	return rv
 }

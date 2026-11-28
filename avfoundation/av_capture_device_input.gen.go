@@ -644,8 +644,27 @@ func (c AVCaptureDeviceInput) IsAudioZoomEnabled() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isAudioZoomEnabled"))
 	return rv
 }
+
+// IsAudioZoomEnabledChecked calls IsAudioZoomEnabled if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureDeviceInput) IsAudioZoomEnabledChecked() (bool, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("isAudioZoomEnabled")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isAudioZoomEnabled"}
+	}
+	return c.IsAudioZoomEnabled(), nil
+}
 func (c AVCaptureDeviceInput) SetAudioZoomEnabled(value bool) {
 	objc.Send[struct{}](c.ID, objc.Sel("setAudioZoomEnabled:"), value)
+}
+
+// SetAudioZoomEnabledChecked calls SetAudioZoomEnabled if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureDeviceInput) SetAudioZoomEnabledChecked(value bool) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("setAudioZoomEnabled:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setAudioZoomEnabled:"}
+	}
+	c.SetAudioZoomEnabled(value)
+	return nil
 }
 
 // Whether or not audio zoom is supported.
@@ -658,4 +677,13 @@ func (c AVCaptureDeviceInput) SetAudioZoomEnabled(value bool) {
 func (c AVCaptureDeviceInput) IsAudioZoomSupported() bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("isAudioZoomSupported"))
 	return rv
+}
+
+// IsAudioZoomSupportedChecked calls IsAudioZoomSupported if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureDeviceInput) IsAudioZoomSupportedChecked() (bool, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("isAudioZoomSupported")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isAudioZoomSupported"}
+	}
+	return c.IsAudioZoomSupported(), nil
 }

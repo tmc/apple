@@ -7148,13 +7148,6 @@ type Ifnet_ref_t = uintptr
 // See: https://developer.apple.com/documentation/kernel/ifnet_t
 type Ifnet_t = uintptr
 
-// See: https://developer.apple.com/documentation/kernel/in6_addr_t
-// In6_addr_t is opaque storage with the size and alignment C gives in6_addr_t:
-// 16 bytes. C declares a record here, not a handle, so a
-// pointer-width rendering would hand the framework eight bytes to write
-// 16 into.
-type In6_addr_t [4]uint32
-
 // See: https://developer.apple.com/documentation/kernel/in6_clat46_evhdlr_code_t
 type In6_clat46_evhdlr_code_t = uint32
 
@@ -8119,6 +8112,9 @@ type Mach_thread_flavor_t = uint32
 // pointer-width rendering would hand the framework eight bytes to write
 // 8 into.
 type Mach_timebase_info_data_t [2]uint32
+
+// See: https://developer.apple.com/documentation/kernel/mach_timebase_info_t
+type Mach_timebase_info_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/mach_timespec_t
 // Mach_timespec_t is opaque storage with the size and alignment C gives mach_timespec_t:
@@ -9308,8 +9304,14 @@ type So_gen_t = uint64
 // See: https://developer.apple.com/documentation/kernel/sock_storage
 type Sock_storage = uint32
 
+// See: https://developer.apple.com/documentation/kernel/sockaddr_bptr_t
+type Sockaddr_bptr_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/sockaddr_ptr_ref_t
 type Sockaddr_ptr_ref_t = uintptr
+
+// See: https://developer.apple.com/documentation/kernel/sockaddr_ptr_t
+type Sockaddr_ptr_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/sockaddr_ref_ptr_t
 type Sockaddr_ref_ptr_t = uintptr
@@ -9321,8 +9323,14 @@ type Sockaddr_ref_ref_t = uintptr
 // Sockaddr_ref_t is an unresolved C aggregate typedef.
 type Sockaddr_ref_t unsafe.Pointer
 
+// See: https://developer.apple.com/documentation/kernel/sockaddr_storage_bptr_t
+type Sockaddr_storage_bptr_t = uintptr
+
 // See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ptr_ref_t
 type Sockaddr_storage_ptr_ref_t = uintptr
+
+// See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ptr_t
+type Sockaddr_storage_ptr_t = uintptr
 
 // See: https://developer.apple.com/documentation/kernel/sockaddr_storage_ref_ptr_t
 type Sockaddr_storage_ref_ptr_t = uintptr
@@ -12264,9 +12272,6 @@ type IfnetRefRef = Ifnet_ref_ref_t
 // IfnetRef is a Go-name alias for Ifnet_ref_t.
 type IfnetRef = Ifnet_ref_t
 
-// In6Addr is a Go-name alias for In6_addr_t.
-type In6Addr = In6_addr_t
-
 // In6Clat46EvhdlrCode is a Go-name alias for In6_clat46_evhdlr_code_t.
 type In6Clat46EvhdlrCode = In6_clat46_evhdlr_code_t
 
@@ -12947,6 +12952,9 @@ type MachThreadFlavor = Mach_thread_flavor_t
 
 // MachTimebaseInfoData is a Go-name alias for Mach_timebase_info_data_t.
 type MachTimebaseInfoData = Mach_timebase_info_data_t
+
+// MachTimebaseInfo is a Go-name alias for Mach_timebase_info_t.
+type MachTimebaseInfo = Mach_timebase_info_t
 
 // MachTimespec is a Go-name alias for Mach_timespec_t.
 type MachTimespec = Mach_timespec_t
@@ -13854,8 +13862,14 @@ type SoGen = So_gen_t
 // SockStorage is a Go-name alias for Sock_storage.
 type SockStorage = Sock_storage
 
+// SockaddrBptr is a Go-name alias for Sockaddr_bptr_t.
+type SockaddrBptr = Sockaddr_bptr_t
+
 // SockaddrPtrRef is a Go-name alias for Sockaddr_ptr_ref_t.
 type SockaddrPtrRef = Sockaddr_ptr_ref_t
+
+// SockaddrPtr is a Go-name alias for Sockaddr_ptr_t.
+type SockaddrPtr = Sockaddr_ptr_t
 
 // SockaddrRefPtr is a Go-name alias for Sockaddr_ref_ptr_t.
 type SockaddrRefPtr = Sockaddr_ref_ptr_t
@@ -13866,8 +13880,14 @@ type SockaddrRefRef = Sockaddr_ref_ref_t
 // SockaddrRef is a Go-name alias for Sockaddr_ref_t.
 type SockaddrRef = Sockaddr_ref_t
 
+// SockaddrStorageBptr is a Go-name alias for Sockaddr_storage_bptr_t.
+type SockaddrStorageBptr = Sockaddr_storage_bptr_t
+
 // SockaddrStoragePtrRef is a Go-name alias for Sockaddr_storage_ptr_ref_t.
 type SockaddrStoragePtrRef = Sockaddr_storage_ptr_ref_t
+
+// SockaddrStoragePtr is a Go-name alias for Sockaddr_storage_ptr_t.
+type SockaddrStoragePtr = Sockaddr_storage_ptr_t
 
 // SockaddrStorageRefPtr is a Go-name alias for Sockaddr_storage_ref_ptr_t.
 type SockaddrStorageRefPtr = Sockaddr_storage_ref_ptr_t

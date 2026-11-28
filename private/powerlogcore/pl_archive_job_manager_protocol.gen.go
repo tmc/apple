@@ -11,11 +11,11 @@ import (
 type PLArchiveJobManager interface {
 	objectivec.IObject
 
-	// IsInterrupted protocol.
-	IsInterrupted() bool
-
 	// HandleFailureForArchiveEntry protocol.
 	HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject)
+
+	// IsInterrupted protocol.
+	IsInterrupted() bool
 }
 
 // PLArchiveJobManagerObject wraps an existing Objective-C object that conforms to the PLArchiveJobManager protocol.
@@ -35,10 +35,10 @@ func PLArchiveJobManagerObjectFromID(id objc.ID) PLArchiveJobManagerObject {
 	}
 }
 
+func (o PLArchiveJobManagerObject) HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
+}
 func (o PLArchiveJobManagerObject) IsInterrupted() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("isInterrupted"))
 	return rv
-}
-func (o PLArchiveJobManagerObject) HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
 }

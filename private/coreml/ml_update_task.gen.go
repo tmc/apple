@@ -170,7 +170,7 @@ func NewMLUpdateTaskWithState(state int64) MLUpdateTask {
 }
 
 func (m MLUpdateTask) _completionHandlerBlock() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_completionHandlerBlock"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_completionHandlerBlock"))
 }
 
 // CompletionHandlerBlock is an exported wrapper for the private method _completionHandlerBlock.
@@ -188,7 +188,7 @@ func (m MLUpdateTask) CanCompletionHandlerBlock() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_completionHandlerBlock"))
 }
 func (m MLUpdateTask) _invokeProgressHandlerForContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_invokeProgressHandlerForContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_invokeProgressHandlerForContext:"), context)
 }
 
 // InvokeProgressHandlerForContext is an exported wrapper for the private method _invokeProgressHandlerForContext.
@@ -206,7 +206,7 @@ func (m MLUpdateTask) CanInvokeProgressHandlerForContext() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_invokeProgressHandlerForContext:"))
 }
 func (m MLUpdateTask) _progressHandlerBlock() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_progressHandlerBlock"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_progressHandlerBlock"))
 }
 
 // ProgressHandlerBlock is an exported wrapper for the private method _progressHandlerBlock.
@@ -224,19 +224,19 @@ func (m MLUpdateTask) CanProgressHandlerBlock() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_progressHandlerBlock"))
 }
 func (m MLUpdateTask) OnCancellation() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("onCancellation"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("onCancellation"))
 }
 func (m MLUpdateTask) OnCompletionWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("onCompletionWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("onCompletionWithTaskContext:"), context)
 }
 func (m MLUpdateTask) OnFailureWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("onFailureWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("onFailureWithTaskContext:"), context)
 }
 func (m MLUpdateTask) OnResumptionWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("onResumptionWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("onResumptionWithTaskContext:"), context)
 }
 func (m MLUpdateTask) OnSuspensionWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("onSuspensionWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("onSuspensionWithTaskContext:"), context)
 }
 func (m MLUpdateTask) InitWithModelAtURLTrainingDataConfigurationProgressHandlersError(url foundation.NSURL, data objectivec.IObject, configuration objectivec.IObject, handlers objectivec.IObject) (MLUpdateTask, error) {
 	var errorPtr objc.ID

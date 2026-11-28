@@ -11,9 +11,6 @@ import (
 type CLPCPolicyAccess interface {
 	objectivec.IObject
 
-	// IsInIntelligentBatteryLifeMode protocol.
-	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
-
 	// IsInContextualPowerMode protocol.
 	IsInContextualPowerMode(mode []objectivec.IObject) uint64
 
@@ -25,6 +22,9 @@ type CLPCPolicyAccess interface {
 
 	// IsInHotInPocketMode protocol.
 	IsInHotInPocketMode(mode []objectivec.IObject) uint64
+
+	// IsInIntelligentBatteryLifeMode protocol.
+	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
 
 	// IsInLowPowerMode protocol.
 	IsInLowPowerMode(mode []objectivec.IObject) uint64
@@ -51,7 +51,7 @@ type CLPCPolicyAccess interface {
 	SetGameModeOptionsError(mode bool, options uint64) (bool, error)
 
 	// SetGameModeOnProcessTargetProcessOptionsError protocol.
-	SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int, options uint64) (bool, error)
+	SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error)
 
 	// SetHotInPocketModeOptionsError protocol.
 	SetHotInPocketModeOptionsError(mode bool, options uint64) (bool, error)
@@ -63,7 +63,7 @@ type CLPCPolicyAccess interface {
 	SetLowPowerModeOptionsError(mode bool, options uint64) (bool, error)
 
 	// SetPowerTargetToTargetWattsWithReasonCodeError protocol.
-	SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int) (bool, error)
+	SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int32) (bool, error)
 
 	// SetSustainableModeOptionsError protocol.
 	SetSustainableModeOptionsError(mode bool, options uint64) (bool, error)
@@ -92,10 +92,6 @@ func CLPCPolicyAccessObjectFromID(id objc.ID) CLPCPolicyAccessObject {
 	}
 }
 
-func (o CLPCPolicyAccessObject) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
-	return rv
-}
 func (o CLPCPolicyAccessObject) IsInContextualPowerMode(mode []objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInContextualPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
 	return rv
@@ -110,6 +106,10 @@ func (o CLPCPolicyAccessObject) IsInGameMode(mode []objectivec.IObject) uint64 {
 }
 func (o CLPCPolicyAccessObject) IsInHotInPocketMode(mode []objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInHotInPocketMode:"), objectivec.IObjectSliceToNSArray(mode))
+	return rv
+}
+func (o CLPCPolicyAccessObject) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
 	return rv
 }
 func (o CLPCPolicyAccessObject) IsInLowPowerMode(mode []objectivec.IObject) uint64 {
@@ -159,7 +159,7 @@ func (o CLPCPolicyAccessObject) SetGameModeOptionsError(mode bool, options uint6
 	}
 	return rv, nil
 }
-func (o CLPCPolicyAccessObject) SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int, options uint64) (bool, error) {
+func (o CLPCPolicyAccessObject) SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:"), process, process2, options)
 	if err != nil {
 		return false, err
@@ -187,7 +187,7 @@ func (o CLPCPolicyAccessObject) SetLowPowerModeOptionsError(mode bool, options u
 	}
 	return rv, nil
 }
-func (o CLPCPolicyAccessObject) SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int) (bool, error) {
+func (o CLPCPolicyAccessObject) SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int32) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:"), target, watts, code)
 	if err != nil {
 		return false, err

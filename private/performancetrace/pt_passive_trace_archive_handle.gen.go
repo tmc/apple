@@ -45,8 +45,8 @@ func (pc PTPassiveTraceArchiveHandleClass) Alloc() PTPassiveTraceArchiveHandle {
 
 // # Methods
 //
-//   - [PTPassiveTraceArchiveHandle.SandboxToken]
 //   - [PTPassiveTraceArchiveHandle.AarPath]
+//   - [PTPassiveTraceArchiveHandle.SandboxToken]
 type PTPassiveTraceArchiveHandle struct {
 	objectivec.Object
 }
@@ -63,15 +63,15 @@ var _ IPTPassiveTraceArchiveHandle = PTPassiveTraceArchiveHandle{}
 //
 // # Methods
 //
-//   - [IPTPassiveTraceArchiveHandle.SandboxToken]
 //   - [IPTPassiveTraceArchiveHandle.AarPath]
+//   - [IPTPassiveTraceArchiveHandle.SandboxToken]
 type IPTPassiveTraceArchiveHandle interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SandboxToken() int64
 	AarPath() string
+	SandboxToken() int64
 }
 
 // Init initializes the instance.
@@ -93,11 +93,11 @@ func NewPTPassiveTraceArchiveHandle() PTPassiveTraceArchiveHandle {
 	return rv
 }
 
-func (p PTPassiveTraceArchiveHandle) SandboxToken() int64 {
-	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("sandboxToken"))
-	return rv
-}
 func (p PTPassiveTraceArchiveHandle) AarPath() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aarPath"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (p PTPassiveTraceArchiveHandle) SandboxToken() int64 {
+	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("sandboxToken"))
+	return rv
 }

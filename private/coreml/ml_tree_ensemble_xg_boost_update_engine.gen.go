@@ -208,22 +208,8 @@ func NewMLTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError(a
 	return MLTreeEnsembleXGBoostUpdateEngineFromID(rv), nil
 }
 
-func NewMLTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description objectivec.IObject, configuration objectivec.IObject, array unsafe.Pointer, array2 unsafe.Pointer, url foundation.NSURL) (MLTreeEnsembleXGBoostUpdateEngine, error) {
-	var errorPtr objc.ID
-	instance := getMLTreeEnsembleXGBoostUpdateEngineClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:indexToStringLabelArray:indexToIntLabelArray:modelURL:error:"), description, configuration, array, array2, url, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLTreeEnsembleXGBoostUpdateEngine{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return MLTreeEnsembleXGBoostUpdateEngine{}, objc.ErrInitFailed
-	}
-	return MLTreeEnsembleXGBoostUpdateEngineFromID(rv), nil
-}
-
 func (m MLTreeEnsembleXGBoostUpdateEngine) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) LoadParameterDescriptionsAndContainerFromConfigurationModelDescriptionError(configuration objectivec.IObject, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -250,10 +236,10 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) ParameterValueForKeyError(key objecti
 
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) SetBoosterParametersError(parameters unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
@@ -269,10 +255,10 @@ func (m MLTreeEnsembleXGBoostUpdateEngine) SetBoosterParametersError(parameters 
 
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLTreeEnsembleXGBoostUpdateEngine) UpdateParameters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateParameters"))

@@ -413,23 +413,23 @@ var (
 	// ErrorMergePolicy is the default merge policy for all managed object contexts.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSErrorMergePolicy
-	ErrorMergePolicy objectivec.Object
+	ErrorMergePolicy objectivec.Id
 	// MergeByPropertyObjectTrumpMergePolicy is a property-based merge policy that applies in-memory changes.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSMergeByPropertyObjectTrumpMergePolicy
-	MergeByPropertyObjectTrumpMergePolicy objectivec.Object
+	MergeByPropertyObjectTrumpMergePolicy objectivec.Id
 	// MergeByPropertyStoreTrumpMergePolicy is a property-based merge policy that applies external changes.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSMergeByPropertyStoreTrumpMergePolicy
-	MergeByPropertyStoreTrumpMergePolicy objectivec.Object
+	MergeByPropertyStoreTrumpMergePolicy objectivec.Id
 	// OverwriteMergePolicy is a merge policy that overwrites the entire stored object.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSOverwriteMergePolicy
-	OverwriteMergePolicy objectivec.Object
+	OverwriteMergePolicy objectivec.Id
 	// RollbackMergePolicy is a merge policy that discards unsaved changes.
 	//
 	// See: https://developer.apple.com/documentation/CoreData/NSRollbackMergePolicy
-	RollbackMergePolicy objectivec.Object
+	RollbackMergePolicy objectivec.Id
 )
 
 func init() {
@@ -572,7 +572,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSErrorMergePolicy"); err == nil && ptr != 0 {
-		ErrorMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		ErrorMergePolicy = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSExternalRecordExtensionOption"); err == nil && ptr != 0 {
@@ -746,11 +746,11 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMergeByPropertyObjectTrumpMergePolicy"); err == nil && ptr != 0 {
-		MergeByPropertyObjectTrumpMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		MergeByPropertyObjectTrumpMergePolicy = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMergeByPropertyStoreTrumpMergePolicy"); err == nil && ptr != 0 {
-		MergeByPropertyStoreTrumpMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		MergeByPropertyStoreTrumpMergePolicy = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMigratePersistentStoresAutomaticallyOption"); err == nil && ptr != 0 {
@@ -844,7 +844,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSOverwriteMergePolicy"); err == nil && ptr != 0 {
-		OverwriteMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		OverwriteMergePolicy = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSPersistentCloudKitContainerEventChangedNotification"); err == nil && ptr != 0 {
@@ -1148,7 +1148,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSRollbackMergePolicy"); err == nil && ptr != 0 {
-		RollbackMergePolicy = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		RollbackMergePolicy = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSSQLiteAnalyzeOption"); err == nil && ptr != 0 {

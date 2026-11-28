@@ -83,7 +83,7 @@ func NewDvtVMUOSTransactionsAnalyzer() DvtVMUOSTransactionsAnalyzer {
 	return rv
 }
 
-func NewDVT_VMUOSTransactionsAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUOSTransactionsAnalyzer {
+func NewDvtVMUOSTransactionsAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUOSTransactionsAnalyzer {
 	instance := getDvtVMUOSTransactionsAnalyzerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUOSTransactionsAnalyzerFromID(rv)

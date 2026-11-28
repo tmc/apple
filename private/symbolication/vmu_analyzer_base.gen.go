@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -47,9 +48,9 @@ func (vc VMUAnalyzerBaseClass) Alloc() VMUAnalyzerBase {
 // # Methods
 //
 //   - [VMUAnalyzerBase.AnalysisSummaryWithError]
+//   - [VMUAnalyzerBase.AnalyzerName]
 //   - [VMUAnalyzerBase.FullAnalysisWithBlock]
 //   - [VMUAnalyzerBase.InitWithGraphRegionIdentifierDebugTimer]
-//   - [VMUAnalyzerBase.AnalyzerName]
 type VMUAnalyzerBase struct {
 	objectivec.Object
 }
@@ -67,18 +68,18 @@ var _ IVMUAnalyzerBase = VMUAnalyzerBase{}
 // # Methods
 //
 //   - [IVMUAnalyzerBase.AnalysisSummaryWithError]
+//   - [IVMUAnalyzerBase.AnalyzerName]
 //   - [IVMUAnalyzerBase.FullAnalysisWithBlock]
 //   - [IVMUAnalyzerBase.InitWithGraphRegionIdentifierDebugTimer]
-//   - [IVMUAnalyzerBase.AnalyzerName]
 type IVMUAnalyzerBase interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	AnalysisSummaryWithError() (objectivec.IObject, error)
-	FullAnalysisWithBlock(block unsafe.Pointer)
+	AnalyzerName() objectivec.IObject
+	FullAnalysisWithBlock(block VoidHandler)
 	InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) VMUAnalyzerBase
-	AnalyzerName() string
 }
 
 // Init initializes the instance.
@@ -108,7 +109,7 @@ func NewVMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.IObj
 
 func (v VMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("analysisSummaryWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analysisSummaryWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -116,8 +117,9 @@ func (v VMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, error) 
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (v VMUAnalyzerBase) FullAnalysisWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fullAnalysisWithBlock:"), block)
+func (v VMUAnalyzerBase) FullAnalysisWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
 }
 func (v VMUAnalyzerBase) InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) VMUAnalyzerBase {
 	rv := objc.SendIfResponds[VMUAnalyzerBase](v.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
@@ -129,7 +131,22 @@ func (_VMUAnalyzerBaseClass VMUAnalyzerBaseClass) AnalyzerClasses() objectivec.I
 	return objectivec.Object{ID: rv}
 }
 
-func (v VMUAnalyzerBase) AnalyzerName() string {
-	rv := objc.SendIfResponds[*byte](v.ID, objc.Sel("analyzerName"))
-	return objc.GoString(rv)
+func (v VMUAnalyzerBase) AnalyzerName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analyzerName"))
+	return objectivec.Object{ID: rv}
+}
+
+// FullAnalysisWithBlockSync is a synchronous wrapper around [VMUAnalyzerBase.FullAnalysisWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUAnalyzerBase) FullAnalysisWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.FullAnalysisWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

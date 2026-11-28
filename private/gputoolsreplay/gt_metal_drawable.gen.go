@@ -45,8 +45,8 @@ func (gc GTMetalDrawableClass) Alloc() GTMetalDrawable {
 // # Methods
 //
 //   - [GTMetalDrawable.Texture]
-//   - [GTMetalDrawable.InitWithTexture]
 //   - [GTMetalDrawable.InitWithObjectMapTextureStreamRef]
+//   - [GTMetalDrawable.InitWithTexture]
 type GTMetalDrawable struct {
 	objectivec.Object
 }
@@ -64,16 +64,16 @@ var _ IGTMetalDrawable = GTMetalDrawable{}
 // # Methods
 //
 //   - [IGTMetalDrawable.Texture]
-//   - [IGTMetalDrawable.InitWithTexture]
 //   - [IGTMetalDrawable.InitWithObjectMapTextureStreamRef]
+//   - [IGTMetalDrawable.InitWithTexture]
 type IGTMetalDrawable interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	Texture() objectivec.IObject
-	InitWithTexture(texture objectivec.IObject) GTMetalDrawable
 	InitWithObjectMapTextureStreamRef(map_ objectivec.IObject, ref uint64) GTMetalDrawable
+	InitWithTexture(texture objectivec.IObject) GTMetalDrawable
 }
 
 // Init initializes the instance.
@@ -111,11 +111,11 @@ func (g GTMetalDrawable) Texture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("texture"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTMetalDrawable) InitWithTexture(texture objectivec.IObject) GTMetalDrawable {
-	rv := objc.SendIfResponds[GTMetalDrawable](g.ID, objc.Sel("initWithTexture:"), texture)
-	return rv
-}
 func (g GTMetalDrawable) InitWithObjectMapTextureStreamRef(map_ objectivec.IObject, ref uint64) GTMetalDrawable {
 	rv := objc.SendIfResponds[GTMetalDrawable](g.ID, objc.Sel("initWithObjectMap:textureStreamRef:"), map_, ref)
+	return rv
+}
+func (g GTMetalDrawable) InitWithTexture(texture objectivec.IObject) GTMetalDrawable {
+	rv := objc.SendIfResponds[GTMetalDrawable](g.ID, objc.Sel("initWithTexture:"), texture)
 	return rv
 }

@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -45,10 +46,10 @@ func (dc DvtVMUGroupByClass) Alloc() DvtVMUGroupBy {
 
 // # Methods
 //
-//   - [DvtVMUGroupBy.TypeNameForNode]
 //   - [DvtVMUGroupBy.EnumerateGroupsWithBlock]
-//   - [DvtVMUGroupBy.InitWithGraph]
 //   - [DvtVMUGroupBy.Graph]
+//   - [DvtVMUGroupBy.TypeNameForNode]
+//   - [DvtVMUGroupBy.InitWithGraph]
 type DvtVMUGroupBy struct {
 	objectivec.Object
 }
@@ -68,19 +69,19 @@ var _ IDvtVMUGroupBy = DvtVMUGroupBy{}
 //
 // # Methods
 //
-//   - [IDvtVMUGroupBy.TypeNameForNode]
 //   - [IDvtVMUGroupBy.EnumerateGroupsWithBlock]
-//   - [IDvtVMUGroupBy.InitWithGraph]
 //   - [IDvtVMUGroupBy.Graph]
+//   - [IDvtVMUGroupBy.TypeNameForNode]
+//   - [IDvtVMUGroupBy.InitWithGraph]
 type IDvtVMUGroupBy interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TypeNameForNode(node uint32) objectivec.IObject
-	EnumerateGroupsWithBlock(groups unsafe.Pointer, block unsafe.Pointer)
-	InitWithGraph(graph objectivec.IObject) DvtVMUGroupBy
+	EnumerateGroupsWithBlock(groups unsafe.Pointer, block VoidHandler)
 	Graph() IDvtVMUProcessObjectGraph
+	TypeNameForNode(node uint32) objectivec.IObject
+	InitWithGraph(graph objectivec.IObject) DvtVMUGroupBy
 }
 
 // Init initializes the instance.
@@ -102,18 +103,19 @@ func NewDvtVMUGroupBy() DvtVMUGroupBy {
 	return rv
 }
 
-func NewDVT_VMUGroupByWithGraph(graph objectivec.IObject) DvtVMUGroupBy {
+func NewDvtVMUGroupByWithGraph(graph objectivec.IObject) DvtVMUGroupBy {
 	instance := getDvtVMUGroupByClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUGroupByFromID(rv)
 }
 
+func (d DvtVMUGroupBy) EnumerateGroupsWithBlock(groups unsafe.Pointer, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateGroups:withBlock:"), groups, _block1)
+}
 func (d DvtVMUGroupBy) TypeNameForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("typeNameForNode:"), node)
 	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUGroupBy) EnumerateGroupsWithBlock(groups unsafe.Pointer, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateGroups:withBlock:"), groups, block)
 }
 func (d DvtVMUGroupBy) InitWithGraph(graph objectivec.IObject) DvtVMUGroupBy {
 	rv := objc.SendIfResponds[DvtVMUGroupBy](d.ID, objc.Sel("initWithGraph:"), graph)
@@ -123,4 +125,19 @@ func (d DvtVMUGroupBy) InitWithGraph(graph objectivec.IObject) DvtVMUGroupBy {
 func (d DvtVMUGroupBy) Graph() IDvtVMUProcessObjectGraph {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("graph"))
 	return DvtVMUProcessObjectGraphFromID(objc.ID(rv))
+}
+
+// EnumerateGroupsWithBlockSync is a synchronous wrapper around [DvtVMUGroupBy.EnumerateGroupsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUGroupBy) EnumerateGroupsWithBlockSync(ctx context.Context, groups unsafe.Pointer) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateGroupsWithBlock(groups, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

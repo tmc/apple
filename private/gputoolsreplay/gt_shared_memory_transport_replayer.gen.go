@@ -47,29 +47,30 @@ func (gc GTSharedMemoryTransportReplayerClass) Alloc() GTSharedMemoryTransportRe
 
 // # Methods
 //
-//   - [GTSharedMemoryTransportReplayer._clientConnect]
-//   - [GTSharedMemoryTransportReplayer._copyToSMSize]
-//   - [GTSharedMemoryTransportReplayer._getSharedMemoryNameWithSuffix]
-//   - [GTSharedMemoryTransportReplayer._serverConnect]
-//   - [GTSharedMemoryTransportReplayer._setupIOBuffers]
 //   - [GTSharedMemoryTransportReplayer._accumulateMessageBytes]
 //   - [GTSharedMemoryTransportReplayer._calculateVMRegionMapSize]
+//   - [GTSharedMemoryTransportReplayer._clientConnect]
 //   - [GTSharedMemoryTransportReplayer._computeBytesAvailableToRead]
 //   - [GTSharedMemoryTransportReplayer._computeBytesAvailableToWrite]
 //   - [GTSharedMemoryTransportReplayer._copyFromSMSize]
+//   - [GTSharedMemoryTransportReplayer._copyToSMSize]
 //   - [GTSharedMemoryTransportReplayer._createAndRunSources]
 //   - [GTSharedMemoryTransportReplayer._dequeueIncomingMessages]
 //   - [GTSharedMemoryTransportReplayer._dequeuePacket]
+//   - [GTSharedMemoryTransportReplayer._getSharedMemoryNameWithSuffix]
 //   - [GTSharedMemoryTransportReplayer._initializeSMRegionSizeNameError]
 //   - [GTSharedMemoryTransportReplayer._mapSharedMemoryFileSizeError]
 //   - [GTSharedMemoryTransportReplayer._openSMRegionSizeNameError]
 //   - [GTSharedMemoryTransportReplayer._relayPacket]
+//   - [GTSharedMemoryTransportReplayer._serverConnect]
+//   - [GTSharedMemoryTransportReplayer._setupIOBuffers]
 //   - [GTSharedMemoryTransportReplayer._tearDownSharedMemory]
 //   - [GTSharedMemoryTransportReplayer._updateReaderOffset]
+//   - [GTSharedMemoryTransportReplayer.Deferred]
 //   - [GTSharedMemoryTransportReplayer.SetRelayTransport]
 //   - [GTSharedMemoryTransportReplayer.InitWithMode]
 //   - [GTSharedMemoryTransportReplayer.InitWithModeInitialMessageSerial]
-//   - [GTSharedMemoryTransportReplayer.Deferred]
+//   - [GTSharedMemoryTransportReplayer.SetUrl]
 type GTSharedMemoryTransportReplayer struct {
 	GTBaseStreamTransportReplayer
 }
@@ -91,57 +92,59 @@ var _ IGTSharedMemoryTransportReplayer = GTSharedMemoryTransportReplayer{}
 //
 // # Methods
 //
-//   - [IGTSharedMemoryTransportReplayer._clientConnect]
-//   - [IGTSharedMemoryTransportReplayer._copyToSMSize]
-//   - [IGTSharedMemoryTransportReplayer._getSharedMemoryNameWithSuffix]
-//   - [IGTSharedMemoryTransportReplayer._serverConnect]
-//   - [IGTSharedMemoryTransportReplayer._setupIOBuffers]
 //   - [IGTSharedMemoryTransportReplayer._accumulateMessageBytes]
 //   - [IGTSharedMemoryTransportReplayer._calculateVMRegionMapSize]
+//   - [IGTSharedMemoryTransportReplayer._clientConnect]
 //   - [IGTSharedMemoryTransportReplayer._computeBytesAvailableToRead]
 //   - [IGTSharedMemoryTransportReplayer._computeBytesAvailableToWrite]
 //   - [IGTSharedMemoryTransportReplayer._copyFromSMSize]
+//   - [IGTSharedMemoryTransportReplayer._copyToSMSize]
 //   - [IGTSharedMemoryTransportReplayer._createAndRunSources]
 //   - [IGTSharedMemoryTransportReplayer._dequeueIncomingMessages]
 //   - [IGTSharedMemoryTransportReplayer._dequeuePacket]
+//   - [IGTSharedMemoryTransportReplayer._getSharedMemoryNameWithSuffix]
 //   - [IGTSharedMemoryTransportReplayer._initializeSMRegionSizeNameError]
 //   - [IGTSharedMemoryTransportReplayer._mapSharedMemoryFileSizeError]
 //   - [IGTSharedMemoryTransportReplayer._openSMRegionSizeNameError]
 //   - [IGTSharedMemoryTransportReplayer._relayPacket]
+//   - [IGTSharedMemoryTransportReplayer._serverConnect]
+//   - [IGTSharedMemoryTransportReplayer._setupIOBuffers]
 //   - [IGTSharedMemoryTransportReplayer._tearDownSharedMemory]
 //   - [IGTSharedMemoryTransportReplayer._updateReaderOffset]
+//   - [IGTSharedMemoryTransportReplayer.Deferred]
 //   - [IGTSharedMemoryTransportReplayer.SetRelayTransport]
 //   - [IGTSharedMemoryTransportReplayer.InitWithMode]
 //   - [IGTSharedMemoryTransportReplayer.InitWithModeInitialMessageSerial]
-//   - [IGTSharedMemoryTransportReplayer.Deferred]
+//   - [IGTSharedMemoryTransportReplayer.SetUrl]
 type IGTSharedMemoryTransportReplayer interface {
 	IGTBaseStreamTransportReplayer
 
 	// Topic: Methods
 
-	_clientConnect(connect []objectivec.IObject) bool
-	_copyToSMSize(sm unsafe.Pointer, size int64)
-	_getSharedMemoryNameWithSuffix(suffix objectivec.IObject) objectivec.IObject
-	_serverConnect(connect []objectivec.IObject) bool
-	_setupIOBuffers()
 	_accumulateMessageBytes()
 	_calculateVMRegionMapSize(size uint64) uint64
+	_clientConnect(connect []objectivec.IObject) bool
 	_computeBytesAvailableToRead() uint64
 	_computeBytesAvailableToWrite() uint64
 	_copyFromSMSize(sm unsafe.Pointer, size uint64)
+	_copyToSMSize(sm unsafe.Pointer, size int64)
 	_createAndRunSources(sources []objectivec.IObject) bool
 	_dequeueIncomingMessages()
 	_dequeuePacket()
-	_initializeSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error)
-	_mapSharedMemoryFileSizeError(file int, size uint64) (unsafe.Pointer, error)
-	_openSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error)
+	_getSharedMemoryNameWithSuffix(suffix objectivec.IObject) objectivec.IObject
+	_initializeSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error)
+	_mapSharedMemoryFileSizeError(file int32, size uint64) (unsafe.Pointer, error)
+	_openSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error)
 	_relayPacket()
+	_serverConnect(connect []objectivec.IObject) bool
+	_setupIOBuffers()
 	_tearDownSharedMemory()
 	_updateReaderOffset(offset uint64)
-	SetRelayTransport(transport objectivec.IObject)
-	InitWithMode(mode int) GTSharedMemoryTransportReplayer
-	InitWithModeInitialMessageSerial(mode int, serial uint32) GTSharedMemoryTransportReplayer
 	Deferred() bool
+	SetRelayTransport(transport objectivec.IObject)
+	InitWithMode(mode int32) GTSharedMemoryTransportReplayer
+	InitWithModeInitialMessageSerial(mode int32, serial uint32) GTSharedMemoryTransportReplayer
+	SetUrl(value foundation.NSURL)
 }
 
 // Init initializes the instance.
@@ -163,108 +166,18 @@ func NewGTSharedMemoryTransportReplayer() GTSharedMemoryTransportReplayer {
 	return rv
 }
 
-func NewGTSharedMemoryTransport_replayerWithMode(mode int) GTSharedMemoryTransportReplayer {
+func NewGTSharedMemoryTransportReplayerWithMode(mode int32) GTSharedMemoryTransportReplayer {
 	instance := getGTSharedMemoryTransportReplayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:"), mode)
 	return GTSharedMemoryTransportReplayerFromID(rv)
 }
 
-func NewGTSharedMemoryTransport_replayerWithModeInitialMessageSerial(mode int, serial uint32) GTSharedMemoryTransportReplayer {
+func NewGTSharedMemoryTransportReplayerWithModeInitialMessageSerial(mode int32, serial uint32) GTSharedMemoryTransportReplayer {
 	instance := getGTSharedMemoryTransportReplayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:initialMessageSerial:"), mode, serial)
 	return GTSharedMemoryTransportReplayerFromID(rv)
 }
 
-func (g GTSharedMemoryTransportReplayer) _clientConnect(connect []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_clientConnect:"), objectivec.IObjectSliceToNSArray(connect))
-	return rv
-}
-
-// ClientConnect is an exported wrapper for the private method _clientConnect.
-func (g GTSharedMemoryTransportReplayer) ClientConnect(connect []objectivec.IObject) (bool, error) {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_clientConnect:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_clientConnect:"}
-		return false, err
-	}
-	return g._clientConnect(connect), nil
-}
-
-// CanClientConnect reports whether the receiver responds to the private selector _clientConnect:.
-func (g GTSharedMemoryTransportReplayer) CanClientConnect() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_clientConnect:"))
-}
-func (g GTSharedMemoryTransportReplayer) _copyToSMSize(sm unsafe.Pointer, size int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyToSM:size:"), sm, size)
-}
-
-// CopyToSMSize is an exported wrapper for the private method _copyToSMSize.
-func (g GTSharedMemoryTransportReplayer) CopyToSMSize(sm unsafe.Pointer, size int64) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_copyToSM:size:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_copyToSM:size:"}
-		return err
-	}
-	g._copyToSMSize(sm, size)
-	return nil
-}
-
-// CanCopyToSMSize reports whether the receiver responds to the private selector _copyToSM:size:.
-func (g GTSharedMemoryTransportReplayer) CanCopyToSMSize() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_copyToSM:size:"))
-}
-func (g GTSharedMemoryTransportReplayer) _getSharedMemoryNameWithSuffix(suffix objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:"), suffix)
-	return objectivec.Object{ID: rv}
-}
-
-// GetSharedMemoryNameWithSuffix is an exported wrapper for the private method _getSharedMemoryNameWithSuffix.
-func (g GTSharedMemoryTransportReplayer) GetSharedMemoryNameWithSuffix(suffix objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_getSharedMemoryNameWithSuffix:"}
-		return nil, err
-	}
-	return g._getSharedMemoryNameWithSuffix(suffix), nil
-}
-
-// CanGetSharedMemoryNameWithSuffix reports whether the receiver responds to the private selector _getSharedMemoryNameWithSuffix:.
-func (g GTSharedMemoryTransportReplayer) CanGetSharedMemoryNameWithSuffix() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:"))
-}
-func (g GTSharedMemoryTransportReplayer) _serverConnect(connect []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serverConnect:"), objectivec.IObjectSliceToNSArray(connect))
-	return rv
-}
-
-// ServerConnect is an exported wrapper for the private method _serverConnect.
-func (g GTSharedMemoryTransportReplayer) ServerConnect(connect []objectivec.IObject) (bool, error) {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_serverConnect:"}
-		return false, err
-	}
-	return g._serverConnect(connect), nil
-}
-
-// CanServerConnect reports whether the receiver responds to the private selector _serverConnect:.
-func (g GTSharedMemoryTransportReplayer) CanServerConnect() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:"))
-}
-func (g GTSharedMemoryTransportReplayer) _setupIOBuffers() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setupIOBuffers"))
-}
-
-// SetupIOBuffers is an exported wrapper for the private method _setupIOBuffers.
-func (g GTSharedMemoryTransportReplayer) SetupIOBuffers() error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_setupIOBuffers")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_setupIOBuffers"}
-		return err
-	}
-	g._setupIOBuffers()
-	return nil
-}
-
-// CanSetupIOBuffers reports whether the receiver responds to the private selector _setupIOBuffers.
-func (g GTSharedMemoryTransportReplayer) CanSetupIOBuffers() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_setupIOBuffers"))
-}
 func (g GTSharedMemoryTransportReplayer) _accumulateMessageBytes() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_accumulateMessageBytes"))
 }
@@ -300,6 +213,24 @@ func (g GTSharedMemoryTransportReplayer) CalculateVMRegionMapSize(size uint64) (
 // CanCalculateVMRegionMapSize reports whether the receiver responds to the private selector _calculateVMRegionMapSize:.
 func (g GTSharedMemoryTransportReplayer) CanCalculateVMRegionMapSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateVMRegionMapSize:"))
+}
+func (g GTSharedMemoryTransportReplayer) _clientConnect(connect []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_clientConnect:"), objectivec.IObjectSliceToNSArray(connect))
+	return rv
+}
+
+// ClientConnect is an exported wrapper for the private method _clientConnect.
+func (g GTSharedMemoryTransportReplayer) ClientConnect(connect []objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_clientConnect:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_clientConnect:"}
+		return false, err
+	}
+	return g._clientConnect(connect), nil
+}
+
+// CanClientConnect reports whether the receiver responds to the private selector _clientConnect:.
+func (g GTSharedMemoryTransportReplayer) CanClientConnect() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_clientConnect:"))
 }
 func (g GTSharedMemoryTransportReplayer) _computeBytesAvailableToRead() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("_computeBytesAvailableToRead"))
@@ -355,6 +286,24 @@ func (g GTSharedMemoryTransportReplayer) CopyFromSMSize(sm unsafe.Pointer, size 
 func (g GTSharedMemoryTransportReplayer) CanCopyFromSMSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_copyFromSM:size:"))
 }
+func (g GTSharedMemoryTransportReplayer) _copyToSMSize(sm unsafe.Pointer, size int64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyToSM:size:"), sm, size)
+}
+
+// CopyToSMSize is an exported wrapper for the private method _copyToSMSize.
+func (g GTSharedMemoryTransportReplayer) CopyToSMSize(sm unsafe.Pointer, size int64) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_copyToSM:size:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_copyToSM:size:"}
+		return err
+	}
+	g._copyToSMSize(sm, size)
+	return nil
+}
+
+// CanCopyToSMSize reports whether the receiver responds to the private selector _copyToSM:size:.
+func (g GTSharedMemoryTransportReplayer) CanCopyToSMSize() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_copyToSM:size:"))
+}
 func (g GTSharedMemoryTransportReplayer) _createAndRunSources(sources []objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_createAndRunSources:"), objectivec.IObjectSliceToNSArray(sources))
 	return rv
@@ -409,9 +358,27 @@ func (g GTSharedMemoryTransportReplayer) DequeuePacket() error {
 func (g GTSharedMemoryTransportReplayer) CanDequeuePacket() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dequeuePacket"))
 }
-func (g GTSharedMemoryTransportReplayer) _initializeSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error) {
+func (g GTSharedMemoryTransportReplayer) _getSharedMemoryNameWithSuffix(suffix objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:"), suffix)
+	return objectivec.Object{ID: rv}
+}
+
+// GetSharedMemoryNameWithSuffix is an exported wrapper for the private method _getSharedMemoryNameWithSuffix.
+func (g GTSharedMemoryTransportReplayer) GetSharedMemoryNameWithSuffix(suffix objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getSharedMemoryNameWithSuffix:"}
+		return nil, err
+	}
+	return g._getSharedMemoryNameWithSuffix(suffix), nil
+}
+
+// CanGetSharedMemoryNameWithSuffix reports whether the receiver responds to the private selector _getSharedMemoryNameWithSuffix:.
+func (g GTSharedMemoryTransportReplayer) CanGetSharedMemoryNameWithSuffix() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_getSharedMemoryNameWithSuffix:"))
+}
+func (g GTSharedMemoryTransportReplayer) _initializeSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("_initializeSMRegion:size:name:error:"), smregion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_initializeSMRegion:size:name:error:"), sMRegion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -424,21 +391,21 @@ func (g GTSharedMemoryTransportReplayer) _initializeSMRegionSizeNameError(smregi
 }
 
 // InitializeSMRegionSizeNameError is an exported wrapper for the private method _initializeSMRegionSizeNameError.
-func (g GTSharedMemoryTransportReplayer) InitializeSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error) {
+func (g GTSharedMemoryTransportReplayer) InitializeSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_initializeSMRegion:size:name:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_initializeSMRegion:size:name:error:"}
 		return false, err
 	}
-	return g._initializeSMRegionSizeNameError(smregion, size, name)
+	return g._initializeSMRegionSizeNameError(sMRegion, size, name)
 }
 
 // CanInitializeSMRegionSizeNameError reports whether the receiver responds to the private selector _initializeSMRegion:size:name:error:.
 func (g GTSharedMemoryTransportReplayer) CanInitializeSMRegionSizeNameError() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initializeSMRegion:size:name:error:"))
 }
-func (g GTSharedMemoryTransportReplayer) _mapSharedMemoryFileSizeError(file int, size uint64) (unsafe.Pointer, error) {
+func (g GTSharedMemoryTransportReplayer) _mapSharedMemoryFileSizeError(file int32, size uint64) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("_mapSharedMemoryFile:size:error:"), file, size, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("_mapSharedMemoryFile:size:error:"), file, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -448,7 +415,7 @@ func (g GTSharedMemoryTransportReplayer) _mapSharedMemoryFileSizeError(file int,
 }
 
 // MapSharedMemoryFileSizeError is an exported wrapper for the private method _mapSharedMemoryFileSizeError.
-func (g GTSharedMemoryTransportReplayer) MapSharedMemoryFileSizeError(file int, size uint64) (unsafe.Pointer, error) {
+func (g GTSharedMemoryTransportReplayer) MapSharedMemoryFileSizeError(file int32, size uint64) (unsafe.Pointer, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_mapSharedMemoryFile:size:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_mapSharedMemoryFile:size:error:"}
 		return nil, err
@@ -460,9 +427,9 @@ func (g GTSharedMemoryTransportReplayer) MapSharedMemoryFileSizeError(file int, 
 func (g GTSharedMemoryTransportReplayer) CanMapSharedMemoryFileSizeError() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_mapSharedMemoryFile:size:error:"))
 }
-func (g GTSharedMemoryTransportReplayer) _openSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error) {
+func (g GTSharedMemoryTransportReplayer) _openSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("_openSMRegion:size:name:error:"), smregion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_openSMRegion:size:name:error:"), sMRegion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -475,12 +442,12 @@ func (g GTSharedMemoryTransportReplayer) _openSMRegionSizeNameError(smregion uns
 }
 
 // OpenSMRegionSizeNameError is an exported wrapper for the private method _openSMRegionSizeNameError.
-func (g GTSharedMemoryTransportReplayer) OpenSMRegionSizeNameError(smregion unsafe.Pointer, size uint64, name string) (bool, error) {
+func (g GTSharedMemoryTransportReplayer) OpenSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_openSMRegion:size:name:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_openSMRegion:size:name:error:"}
 		return false, err
 	}
-	return g._openSMRegionSizeNameError(smregion, size, name)
+	return g._openSMRegionSizeNameError(sMRegion, size, name)
 }
 
 // CanOpenSMRegionSizeNameError reports whether the receiver responds to the private selector _openSMRegion:size:name:error:.
@@ -504,6 +471,42 @@ func (g GTSharedMemoryTransportReplayer) RelayPacket() error {
 // CanRelayPacket reports whether the receiver responds to the private selector _relayPacket.
 func (g GTSharedMemoryTransportReplayer) CanRelayPacket() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_relayPacket"))
+}
+func (g GTSharedMemoryTransportReplayer) _serverConnect(connect []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serverConnect:"), objectivec.IObjectSliceToNSArray(connect))
+	return rv
+}
+
+// ServerConnect is an exported wrapper for the private method _serverConnect.
+func (g GTSharedMemoryTransportReplayer) ServerConnect(connect []objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_serverConnect:"}
+		return false, err
+	}
+	return g._serverConnect(connect), nil
+}
+
+// CanServerConnect reports whether the receiver responds to the private selector _serverConnect:.
+func (g GTSharedMemoryTransportReplayer) CanServerConnect() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:"))
+}
+func (g GTSharedMemoryTransportReplayer) _setupIOBuffers() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setupIOBuffers"))
+}
+
+// SetupIOBuffers is an exported wrapper for the private method _setupIOBuffers.
+func (g GTSharedMemoryTransportReplayer) SetupIOBuffers() error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_setupIOBuffers")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_setupIOBuffers"}
+		return err
+	}
+	g._setupIOBuffers()
+	return nil
+}
+
+// CanSetupIOBuffers reports whether the receiver responds to the private selector _setupIOBuffers.
+func (g GTSharedMemoryTransportReplayer) CanSetupIOBuffers() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_setupIOBuffers"))
 }
 func (g GTSharedMemoryTransportReplayer) _tearDownSharedMemory() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_tearDownSharedMemory"))
@@ -544,11 +547,11 @@ func (g GTSharedMemoryTransportReplayer) CanUpdateReaderOffset() bool {
 func (g GTSharedMemoryTransportReplayer) SetRelayTransport(transport objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRelayTransport:"), transport)
 }
-func (g GTSharedMemoryTransportReplayer) InitWithMode(mode int) GTSharedMemoryTransportReplayer {
+func (g GTSharedMemoryTransportReplayer) InitWithMode(mode int32) GTSharedMemoryTransportReplayer {
 	rv := objc.SendIfResponds[GTSharedMemoryTransportReplayer](g.ID, objc.Sel("initWithMode:"), mode)
 	return rv
 }
-func (g GTSharedMemoryTransportReplayer) InitWithModeInitialMessageSerial(mode int, serial uint32) GTSharedMemoryTransportReplayer {
+func (g GTSharedMemoryTransportReplayer) InitWithModeInitialMessageSerial(mode int32, serial uint32) GTSharedMemoryTransportReplayer {
 	rv := objc.SendIfResponds[GTSharedMemoryTransportReplayer](g.ID, objc.Sel("initWithMode:initialMessageSerial:"), mode, serial)
 	return rv
 }
@@ -556,4 +559,11 @@ func (g GTSharedMemoryTransportReplayer) InitWithModeInitialMessageSerial(mode i
 func (g GTSharedMemoryTransportReplayer) Deferred() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("deferred"))
 	return rv
+}
+
+// SetUrl sets the url property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/GPUToolsReplay/GTSharedMemoryTransport_replayer/url
+func (g GTSharedMemoryTransportReplayer) SetUrl(value foundation.NSURL) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUrl:"), value)
 }

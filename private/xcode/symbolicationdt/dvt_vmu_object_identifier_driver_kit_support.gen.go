@@ -6,7 +6,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,19 +45,18 @@ func (dc DvtVMUObjectIdentifierDriverKitSupportClass) Alloc() DvtVMUObjectIdenti
 
 // # Methods
 //
-//   - [DvtVMUObjectIdentifierDriverKitSupport.Dealloc]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsFromStructureLayoutWithOffset]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsOfLegacyOSObject]
+//   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsOfLocalDriverKitOSObject]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsOfOSObjectStartOffset]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsOfRemoteDriverKitOSObject]
-//   - [DvtVMUObjectIdentifierDriverKitSupport._fieldsOfLocalDriverKitOSObject]
-//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSClassScan]
-//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClassPrivate]
-//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClass]
-//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress]
-//   - [DvtVMUObjectIdentifierDriverKitSupport.DriverKitClassInfoForMemoryLengthRemoteAddress]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._labelForDriverKitOSClassLoadInformationLengthRemoteAddress]
 //   - [DvtVMUObjectIdentifierDriverKitSupport._labelForDriverKitOSMetaClassLengthRemoteAddress]
+//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress]
+//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSClassScan]
+//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClass]
+//   - [DvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClassPrivate]
+//   - [DvtVMUObjectIdentifierDriverKitSupport.DriverKitClassInfoForMemoryLengthRemoteAddress]
 //   - [DvtVMUObjectIdentifierDriverKitSupport.LabelForDriverKitMemoryLengthRemoteAddressClass]
 //   - [DvtVMUObjectIdentifierDriverKitSupport.InitWithObjectIdentifier]
 type DvtVMUObjectIdentifierDriverKitSupport struct {
@@ -82,19 +80,18 @@ var _ IDvtVMUObjectIdentifierDriverKitSupport = DvtVMUObjectIdentifierDriverKitS
 //
 // # Methods
 //
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.Dealloc]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsFromStructureLayoutWithOffset]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsOfLegacyOSObject]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsOfLocalDriverKitOSObject]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsOfOSObjectStartOffset]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsOfRemoteDriverKitOSObject]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport._fieldsOfLocalDriverKitOSObject]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSClassScan]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClassPrivate]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClass]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress]
-//   - [IDvtVMUObjectIdentifierDriverKitSupport.DriverKitClassInfoForMemoryLengthRemoteAddress]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._labelForDriverKitOSClassLoadInformationLengthRemoteAddress]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport._labelForDriverKitOSMetaClassLengthRemoteAddress]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSClassScan]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClass]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport.ClassInfoForDriverKitOSMetaClassPrivate]
+//   - [IDvtVMUObjectIdentifierDriverKitSupport.DriverKitClassInfoForMemoryLengthRemoteAddress]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport.LabelForDriverKitMemoryLengthRemoteAddressClass]
 //   - [IDvtVMUObjectIdentifierDriverKitSupport.InitWithObjectIdentifier]
 type IDvtVMUObjectIdentifierDriverKitSupport interface {
@@ -102,20 +99,19 @@ type IDvtVMUObjectIdentifierDriverKitSupport interface {
 
 	// Topic: Methods
 
-	Dealloc()
-	_fieldsFromStructureLayoutWithOffset(layout *kernel.ID, offset uint64) objectivec.IObject
-	_fieldsOfLegacyOSObject(osobject objectivec.IObject) objectivec.IObject
-	_fieldsOfOSObjectStartOffset(osobject objectivec.IObject, offset uint64) objectivec.IObject
-	_fieldsOfRemoteDriverKitOSObject(osobject objectivec.IObject) objectivec.IObject
-	_fieldsOfLocalDriverKitOSObject(osobject objectivec.IObject) objectivec.IObject
-	ClassInfoForDriverKitOSClassScan() objectivec.IObject
-	ClassInfoForDriverKitOSMetaClassPrivate() objectivec.IObject
-	ClassInfoForDriverKitOSMetaClass() objectivec.IObject
-	ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress(memory unsafe.Pointer, length uint64, offset uint64, isa uint64, symbol unsafe.Pointer, address uint64) objectivec.IObject
-	DriverKitClassInfoForMemoryLengthRemoteAddress(memory unsafe.Pointer, length uint64, address uint64) objectivec.IObject
+	_fieldsFromStructureLayoutWithOffset(layout unsafe.Pointer, offset uint64) objectivec.IObject
+	_fieldsOfLegacyOSObject(oSObject objectivec.IObject) objectivec.IObject
+	_fieldsOfLocalDriverKitOSObject(oSObject objectivec.IObject) objectivec.IObject
+	_fieldsOfOSObjectStartOffset(oSObject objectivec.IObject, offset uint64) objectivec.IObject
+	_fieldsOfRemoteDriverKitOSObject(oSObject objectivec.IObject) objectivec.IObject
 	_labelForDriverKitOSClassLoadInformationLengthRemoteAddress(information unsafe.Pointer, length uint64, address uint64) objectivec.IObject
-	_labelForDriverKitOSMetaClassLengthRemoteAddress(_class unsafe.Pointer, length uint64, address uint64) objectivec.IObject
-	LabelForDriverKitMemoryLengthRemoteAddressClass(memory unsafe.Pointer, length uint64, address uint64, _class objectivec.IObject) objectivec.IObject
+	_labelForDriverKitOSMetaClassLengthRemoteAddress(class unsafe.Pointer, length uint64, address uint64) objectivec.IObject
+	ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress(memory unsafe.Pointer, length uint64, offset uint64, isa uint64, symbol CSTypeRef, address uint64) objectivec.IObject
+	ClassInfoForDriverKitOSClassScan() objectivec.IObject
+	ClassInfoForDriverKitOSMetaClass() objectivec.IObject
+	ClassInfoForDriverKitOSMetaClassPrivate() objectivec.IObject
+	DriverKitClassInfoForMemoryLengthRemoteAddress(memory unsafe.Pointer, length uint64, address uint64) objectivec.IObject
+	LabelForDriverKitMemoryLengthRemoteAddressClass(memory unsafe.Pointer, length uint64, address uint64, class objectivec.IObject) objectivec.IObject
 	InitWithObjectIdentifier(identifier objectivec.IObject) DvtVMUObjectIdentifierDriverKitSupport
 }
 
@@ -138,22 +134,19 @@ func NewDvtVMUObjectIdentifierDriverKitSupport() DvtVMUObjectIdentifierDriverKit
 	return rv
 }
 
-func NewDVT_VMUObjectIdentifierDriverKitSupportWithObjectIdentifier(identifier objectivec.IObject) DvtVMUObjectIdentifierDriverKitSupport {
+func NewDvtVMUObjectIdentifierDriverKitSupportWithObjectIdentifier(identifier objectivec.IObject) DvtVMUObjectIdentifierDriverKitSupport {
 	instance := getDvtVMUObjectIdentifierDriverKitSupportClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectIdentifier:"), identifier)
 	return DvtVMUObjectIdentifierDriverKitSupportFromID(rv)
 }
 
-func (d DvtVMUObjectIdentifierDriverKitSupport) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsFromStructureLayoutWithOffset(layout *kernel.ID, offset uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsFromStructureLayout:withOffset:"), unsafe.Pointer(layout), offset)
+func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsFromStructureLayoutWithOffset(layout unsafe.Pointer, offset uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsFromStructureLayout:withOffset:"), layout, offset)
 	return objectivec.Object{ID: rv}
 }
 
 // FieldsFromStructureLayoutWithOffset is an exported wrapper for the private method _fieldsFromStructureLayoutWithOffset.
-func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsFromStructureLayoutWithOffset(layout *kernel.ID, offset uint64) (objectivec.IObject, error) {
+func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsFromStructureLayoutWithOffset(layout unsafe.Pointer, offset uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsFromStructureLayout:withOffset:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsFromStructureLayout:withOffset:"}
 		return nil, err
@@ -165,97 +158,77 @@ func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsFromStructureLayoutWithOff
 func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsFromStructureLayoutWithOffset() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsFromStructureLayout:withOffset:"))
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfLegacyOSObject(osobject objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfLegacyOSObject:"), osobject)
+func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfLegacyOSObject(oSObject objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfLegacyOSObject:"), oSObject)
 	return objectivec.Object{ID: rv}
 }
 
 // FieldsOfLegacyOSObject is an exported wrapper for the private method _fieldsOfLegacyOSObject.
-func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfLegacyOSObject(osobject objectivec.IObject) (objectivec.IObject, error) {
+func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfLegacyOSObject(oSObject objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfLegacyOSObject:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfLegacyOSObject:"}
 		return nil, err
 	}
-	return d._fieldsOfLegacyOSObject(osobject), nil
+	return d._fieldsOfLegacyOSObject(oSObject), nil
 }
 
 // CanFieldsOfLegacyOSObject reports whether the receiver responds to the private selector _fieldsOfLegacyOSObject:.
 func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfLegacyOSObject() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfLegacyOSObject:"))
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfOSObjectStartOffset(osobject objectivec.IObject, offset uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfOSObject:startOffset:"), osobject, offset)
-	return objectivec.Object{ID: rv}
-}
-
-// FieldsOfOSObjectStartOffset is an exported wrapper for the private method _fieldsOfOSObjectStartOffset.
-func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfOSObjectStartOffset(osobject objectivec.IObject, offset uint64) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfOSObject:startOffset:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfOSObject:startOffset:"}
-		return nil, err
-	}
-	return d._fieldsOfOSObjectStartOffset(osobject, offset), nil
-}
-
-// CanFieldsOfOSObjectStartOffset reports whether the receiver responds to the private selector _fieldsOfOSObject:startOffset:.
-func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfOSObjectStartOffset() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfOSObject:startOffset:"))
-}
-func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfRemoteDriverKitOSObject(osobject objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:"), osobject)
-	return objectivec.Object{ID: rv}
-}
-
-// FieldsOfRemoteDriverKitOSObject is an exported wrapper for the private method _fieldsOfRemoteDriverKitOSObject.
-func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfRemoteDriverKitOSObject(osobject objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfRemoteDriverKitOSObject:"}
-		return nil, err
-	}
-	return d._fieldsOfRemoteDriverKitOSObject(osobject), nil
-}
-
-// CanFieldsOfRemoteDriverKitOSObject reports whether the receiver responds to the private selector _fieldsOfRemoteDriverKitOSObject:.
-func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfRemoteDriverKitOSObject() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:"))
-}
-func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfLocalDriverKitOSObject(osobject objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfLocalDriverKitOSObject:"), osobject)
+func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfLocalDriverKitOSObject(oSObject objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfLocalDriverKitOSObject:"), oSObject)
 	return objectivec.Object{ID: rv}
 }
 
 // FieldsOfLocalDriverKitOSObject is an exported wrapper for the private method _fieldsOfLocalDriverKitOSObject.
-func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfLocalDriverKitOSObject(osobject objectivec.IObject) (objectivec.IObject, error) {
+func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfLocalDriverKitOSObject(oSObject objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfLocalDriverKitOSObject:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfLocalDriverKitOSObject:"}
 		return nil, err
 	}
-	return d._fieldsOfLocalDriverKitOSObject(osobject), nil
+	return d._fieldsOfLocalDriverKitOSObject(oSObject), nil
 }
 
 // CanFieldsOfLocalDriverKitOSObject reports whether the receiver responds to the private selector _fieldsOfLocalDriverKitOSObject:.
 func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfLocalDriverKitOSObject() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfLocalDriverKitOSObject:"))
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSClassScan() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSClassScan"))
+func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfOSObjectStartOffset(oSObject objectivec.IObject, offset uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfOSObject:startOffset:"), oSObject, offset)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSMetaClassPrivate() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSMetaClassPrivate"))
+
+// FieldsOfOSObjectStartOffset is an exported wrapper for the private method _fieldsOfOSObjectStartOffset.
+func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfOSObjectStartOffset(oSObject objectivec.IObject, offset uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfOSObject:startOffset:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfOSObject:startOffset:"}
+		return nil, err
+	}
+	return d._fieldsOfOSObjectStartOffset(oSObject, offset), nil
+}
+
+// CanFieldsOfOSObjectStartOffset reports whether the receiver responds to the private selector _fieldsOfOSObject:startOffset:.
+func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfOSObjectStartOffset() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfOSObject:startOffset:"))
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) _fieldsOfRemoteDriverKitOSObject(oSObject objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:"), oSObject)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSMetaClass() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSMetaClass"))
-	return objectivec.Object{ID: rv}
+
+// FieldsOfRemoteDriverKitOSObject is an exported wrapper for the private method _fieldsOfRemoteDriverKitOSObject.
+func (d DvtVMUObjectIdentifierDriverKitSupport) FieldsOfRemoteDriverKitOSObject(oSObject objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_fieldsOfRemoteDriverKitOSObject:"}
+		return nil, err
+	}
+	return d._fieldsOfRemoteDriverKitOSObject(oSObject), nil
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress(memory unsafe.Pointer, length uint64, offset uint64, isa uint64, symbol unsafe.Pointer, address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitMemory:length:atOffset:translatedIsa:symbol:remoteAddress:"), memory, length, offset, isa, symbol, address)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUObjectIdentifierDriverKitSupport) DriverKitClassInfoForMemoryLengthRemoteAddress(memory unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("driverKitClassInfoForMemory:length:remoteAddress:"), memory, length, address)
-	return objectivec.Object{ID: rv}
+
+// CanFieldsOfRemoteDriverKitOSObject reports whether the receiver responds to the private selector _fieldsOfRemoteDriverKitOSObject:.
+func (d DvtVMUObjectIdentifierDriverKitSupport) CanFieldsOfRemoteDriverKitOSObject() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_fieldsOfRemoteDriverKitOSObject:"))
 }
 func (d DvtVMUObjectIdentifierDriverKitSupport) _labelForDriverKitOSClassLoadInformationLengthRemoteAddress(information unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_labelForDriverKitOSClassLoadInformation:length:remoteAddress:"), information, length, address)
@@ -275,26 +248,46 @@ func (d DvtVMUObjectIdentifierDriverKitSupport) LabelForDriverKitOSClassLoadInfo
 func (d DvtVMUObjectIdentifierDriverKitSupport) CanLabelForDriverKitOSClassLoadInformationLengthRemoteAddress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_labelForDriverKitOSClassLoadInformation:length:remoteAddress:"))
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) _labelForDriverKitOSMetaClassLengthRemoteAddress(_class unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_labelForDriverKitOSMetaClass:length:remoteAddress:"), _class, length, address)
+func (d DvtVMUObjectIdentifierDriverKitSupport) _labelForDriverKitOSMetaClassLengthRemoteAddress(class unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_labelForDriverKitOSMetaClass:length:remoteAddress:"), class, length, address)
 	return objectivec.Object{ID: rv}
 }
 
 // LabelForDriverKitOSMetaClassLengthRemoteAddress is an exported wrapper for the private method _labelForDriverKitOSMetaClassLengthRemoteAddress.
-func (d DvtVMUObjectIdentifierDriverKitSupport) LabelForDriverKitOSMetaClassLengthRemoteAddress(_class unsafe.Pointer, length uint64, address uint64) (objectivec.IObject, error) {
+func (d DvtVMUObjectIdentifierDriverKitSupport) LabelForDriverKitOSMetaClassLengthRemoteAddress(class unsafe.Pointer, length uint64, address uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_labelForDriverKitOSMetaClass:length:remoteAddress:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_labelForDriverKitOSMetaClass:length:remoteAddress:"}
 		return nil, err
 	}
-	return d._labelForDriverKitOSMetaClassLengthRemoteAddress(_class, length, address), nil
+	return d._labelForDriverKitOSMetaClassLengthRemoteAddress(class, length, address), nil
 }
 
 // CanLabelForDriverKitOSMetaClassLengthRemoteAddress reports whether the receiver responds to the private selector _labelForDriverKitOSMetaClass:length:remoteAddress:.
 func (d DvtVMUObjectIdentifierDriverKitSupport) CanLabelForDriverKitOSMetaClassLengthRemoteAddress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_labelForDriverKitOSMetaClass:length:remoteAddress:"))
 }
-func (d DvtVMUObjectIdentifierDriverKitSupport) LabelForDriverKitMemoryLengthRemoteAddressClass(memory unsafe.Pointer, length uint64, address uint64, _class objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("labelForDriverKitMemory:length:remoteAddress:class:"), memory, length, address, _class)
+func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitMemoryLengthAtOffsetTranslatedIsaSymbolRemoteAddress(memory unsafe.Pointer, length uint64, offset uint64, isa uint64, symbol CSTypeRef, address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitMemory:length:atOffset:translatedIsa:symbol:remoteAddress:"), memory, length, offset, isa, symbol, address)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSClassScan() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSClassScan"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSMetaClass() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSMetaClass"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) ClassInfoForDriverKitOSMetaClassPrivate() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForDriverKitOSMetaClassPrivate"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) DriverKitClassInfoForMemoryLengthRemoteAddress(memory unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("driverKitClassInfoForMemory:length:remoteAddress:"), memory, length, address)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectIdentifierDriverKitSupport) LabelForDriverKitMemoryLengthRemoteAddressClass(memory unsafe.Pointer, length uint64, address uint64, class objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("labelForDriverKitMemory:length:remoteAddress:class:"), memory, length, address, class)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectIdentifierDriverKitSupport) InitWithObjectIdentifier(identifier objectivec.IObject) DvtVMUObjectIdentifierDriverKitSupport {

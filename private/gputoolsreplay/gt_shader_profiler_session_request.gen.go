@@ -45,12 +45,12 @@ func (gc GTShaderProfilerSessionRequestClass) Alloc() GTShaderProfilerSessionReq
 
 // # Methods
 //
-//   - [GTShaderProfilerSessionRequest.ProfilerMode]
-//   - [GTShaderProfilerSessionRequest.SetProfilerMode]
-//   - [GTShaderProfilerSessionRequest.PerformanceState]
-//   - [GTShaderProfilerSessionRequest.SetPerformanceState]
 //   - [GTShaderProfilerSessionRequest.ExecutionMode]
 //   - [GTShaderProfilerSessionRequest.SetExecutionMode]
+//   - [GTShaderProfilerSessionRequest.PerformanceState]
+//   - [GTShaderProfilerSessionRequest.SetPerformanceState]
+//   - [GTShaderProfilerSessionRequest.ProfilerMode]
+//   - [GTShaderProfilerSessionRequest.SetProfilerMode]
 //   - [GTShaderProfilerSessionRequest.StreamDataToLoad]
 //   - [GTShaderProfilerSessionRequest.SetStreamDataToLoad]
 type GTShaderProfilerSessionRequest struct {
@@ -69,12 +69,12 @@ var _ IGTShaderProfilerSessionRequest = GTShaderProfilerSessionRequest{}
 //
 // # Methods
 //
-//   - [IGTShaderProfilerSessionRequest.ProfilerMode]
-//   - [IGTShaderProfilerSessionRequest.SetProfilerMode]
-//   - [IGTShaderProfilerSessionRequest.PerformanceState]
-//   - [IGTShaderProfilerSessionRequest.SetPerformanceState]
 //   - [IGTShaderProfilerSessionRequest.ExecutionMode]
 //   - [IGTShaderProfilerSessionRequest.SetExecutionMode]
+//   - [IGTShaderProfilerSessionRequest.PerformanceState]
+//   - [IGTShaderProfilerSessionRequest.SetPerformanceState]
+//   - [IGTShaderProfilerSessionRequest.ProfilerMode]
+//   - [IGTShaderProfilerSessionRequest.SetProfilerMode]
 //   - [IGTShaderProfilerSessionRequest.StreamDataToLoad]
 //   - [IGTShaderProfilerSessionRequest.SetStreamDataToLoad]
 type IGTShaderProfilerSessionRequest interface {
@@ -82,12 +82,12 @@ type IGTShaderProfilerSessionRequest interface {
 
 	// Topic: Methods
 
-	ProfilerMode() uint32
-	SetProfilerMode(value uint32)
-	PerformanceState() uint32
-	SetPerformanceState(value uint32)
 	ExecutionMode() uint32
 	SetExecutionMode(value uint32)
+	PerformanceState() uint32
+	SetPerformanceState(value uint32)
+	ProfilerMode() uint32
+	SetProfilerMode(value uint32)
 	StreamDataToLoad() foundation.NSURL
 	SetStreamDataToLoad(value foundation.NSURL)
 }
@@ -111,12 +111,12 @@ func NewGTShaderProfilerSessionRequest() GTShaderProfilerSessionRequest {
 	return rv
 }
 
-func (g GTShaderProfilerSessionRequest) ProfilerMode() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("profilerMode"))
+func (g GTShaderProfilerSessionRequest) ExecutionMode() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("executionMode"))
 	return rv
 }
-func (g GTShaderProfilerSessionRequest) SetProfilerMode(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfilerMode:"), value)
+func (g GTShaderProfilerSessionRequest) SetExecutionMode(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExecutionMode:"), value)
 }
 func (g GTShaderProfilerSessionRequest) PerformanceState() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("performanceState"))
@@ -125,12 +125,12 @@ func (g GTShaderProfilerSessionRequest) PerformanceState() uint32 {
 func (g GTShaderProfilerSessionRequest) SetPerformanceState(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPerformanceState:"), value)
 }
-func (g GTShaderProfilerSessionRequest) ExecutionMode() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("executionMode"))
+func (g GTShaderProfilerSessionRequest) ProfilerMode() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("profilerMode"))
 	return rv
 }
-func (g GTShaderProfilerSessionRequest) SetExecutionMode(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExecutionMode:"), value)
+func (g GTShaderProfilerSessionRequest) SetProfilerMode(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProfilerMode:"), value)
 }
 func (g GTShaderProfilerSessionRequest) StreamDataToLoad() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("streamDataToLoad"))

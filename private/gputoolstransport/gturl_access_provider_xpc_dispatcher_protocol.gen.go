@@ -11,9 +11,6 @@ import (
 type GTURLAccessProviderXPCDispatcher interface {
 	objectivec.IObject
 
-	// TransferIdentifier_toDevice_completionHandler_ReplyConnection protocol.
-	TransferIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
-
 	// CopyIdentifier_toDevice_completionHandler_ReplyConnection protocol.
 	CopyIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
 
@@ -25,6 +22,9 @@ type GTURLAccessProviderXPCDispatcher interface {
 
 	// SecurityScopedURLFromSandboxID_completionHandler_ReplyConnection protocol.
 	SecurityScopedURLFromSandboxID_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
+
+	// TransferIdentifier_toDevice_completionHandler_ReplyConnection protocol.
+	TransferIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
 
 	// UrlForPath_ReplyConnection protocol.
 	UrlForPath_ReplyConnection(path_ objectivec.IObject, connection objectivec.IObject)
@@ -47,9 +47,6 @@ func GTURLAccessProviderXPCDispatcherObjectFromID(id objc.ID) GTURLAccessProvide
 	}
 }
 
-func (o GTURLAccessProviderXPCDispatcherObject) TransferIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("transferIdentifier_toDevice_completionHandler_:replyConnection:"), handler_, connection)
-}
 func (o GTURLAccessProviderXPCDispatcherObject) CopyIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier_toDevice_completionHandler_:replyConnection:"), handler_, connection)
 }
@@ -61,6 +58,9 @@ func (o GTURLAccessProviderXPCDispatcherObject) MakeURL_ReplyConnection(url_ obj
 }
 func (o GTURLAccessProviderXPCDispatcherObject) SecurityScopedURLFromSandboxID_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("securityScopedURLFromSandboxID_completionHandler_:replyConnection:"), handler_, connection)
+}
+func (o GTURLAccessProviderXPCDispatcherObject) TransferIdentifier_toDevice_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("transferIdentifier_toDevice_completionHandler_:replyConnection:"), handler_, connection)
 }
 func (o GTURLAccessProviderXPCDispatcherObject) UrlForPath_ReplyConnection(path_ objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("urlForPath_:replyConnection:"), path_, connection)

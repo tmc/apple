@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,12 +44,10 @@ func (gc GTReplayFetchPostVertexClass) Alloc() GTReplayFetchPostVertex {
 
 // # Methods
 //
-//   - [GTReplayFetchPostVertex.DispatchUID]
-//   - [GTReplayFetchPostVertex.SetDispatchUID]
-//   - [GTReplayFetchPostVertex.ObjectShaderThreadgroupBoundsPresent]
-//   - [GTReplayFetchPostVertex.SetObjectShaderThreadgroupBoundsPresent]
 //   - [GTReplayFetchPostVertex.ObjectShaderThreadgroupBeginBounds]
 //   - [GTReplayFetchPostVertex.SetObjectShaderThreadgroupBeginBounds]
+//   - [GTReplayFetchPostVertex.ObjectShaderThreadgroupBoundsPresent]
+//   - [GTReplayFetchPostVertex.SetObjectShaderThreadgroupBoundsPresent]
 //   - [GTReplayFetchPostVertex.ObjectShaderThreadgroupEndBounds]
 //   - [GTReplayFetchPostVertex.SetObjectShaderThreadgroupEndBounds]
 type GTReplayFetchPostVertex struct {
@@ -69,12 +66,10 @@ var _ IGTReplayFetchPostVertex = GTReplayFetchPostVertex{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchPostVertex.DispatchUID]
-//   - [IGTReplayFetchPostVertex.SetDispatchUID]
-//   - [IGTReplayFetchPostVertex.ObjectShaderThreadgroupBoundsPresent]
-//   - [IGTReplayFetchPostVertex.SetObjectShaderThreadgroupBoundsPresent]
 //   - [IGTReplayFetchPostVertex.ObjectShaderThreadgroupBeginBounds]
 //   - [IGTReplayFetchPostVertex.SetObjectShaderThreadgroupBeginBounds]
+//   - [IGTReplayFetchPostVertex.ObjectShaderThreadgroupBoundsPresent]
+//   - [IGTReplayFetchPostVertex.SetObjectShaderThreadgroupBoundsPresent]
 //   - [IGTReplayFetchPostVertex.ObjectShaderThreadgroupEndBounds]
 //   - [IGTReplayFetchPostVertex.SetObjectShaderThreadgroupEndBounds]
 type IGTReplayFetchPostVertex interface {
@@ -82,14 +77,12 @@ type IGTReplayFetchPostVertex interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
+	ObjectShaderThreadgroupBeginBounds() GTPoint3D
+	SetObjectShaderThreadgroupBeginBounds(value GTPoint3D)
 	ObjectShaderThreadgroupBoundsPresent() bool
 	SetObjectShaderThreadgroupBoundsPresent(value bool)
-	ObjectShaderThreadgroupBeginBounds() unsafe.Pointer
-	SetObjectShaderThreadgroupBeginBounds(value unsafe.Pointer)
-	ObjectShaderThreadgroupEndBounds() unsafe.Pointer
-	SetObjectShaderThreadgroupEndBounds(value unsafe.Pointer)
+	ObjectShaderThreadgroupEndBounds() GTPoint3D
+	SetObjectShaderThreadgroupEndBounds(value GTPoint3D)
 }
 
 // Init initializes the instance.
@@ -123,12 +116,12 @@ func NewGTReplayFetchPostVertexWithCoder(coder objectivec.IObject) GTReplayFetch
 	return GTReplayFetchPostVertexFromID(rv)
 }
 
-func (g GTReplayFetchPostVertex) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupBeginBounds() GTPoint3D {
+	rv := objc.SendIfResponds[GTPoint3D](g.ID, objc.Sel("objectShaderThreadgroupBeginBounds"))
+	return GTPoint3D(rv)
 }
-func (g GTReplayFetchPostVertex) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayFetchPostVertex) SetObjectShaderThreadgroupBeginBounds(value GTPoint3D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectShaderThreadgroupBeginBounds:"), value)
 }
 func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupBoundsPresent() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("objectShaderThreadgroupBoundsPresent"))
@@ -137,17 +130,10 @@ func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupBoundsPresent() bool {
 func (g GTReplayFetchPostVertex) SetObjectShaderThreadgroupBoundsPresent(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectShaderThreadgroupBoundsPresent:"), value)
 }
-func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupBeginBounds() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("objectShaderThreadgroupBeginBounds"))
-	return rv
+func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupEndBounds() GTPoint3D {
+	rv := objc.SendIfResponds[GTPoint3D](g.ID, objc.Sel("objectShaderThreadgroupEndBounds"))
+	return GTPoint3D(rv)
 }
-func (g GTReplayFetchPostVertex) SetObjectShaderThreadgroupBeginBounds(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectShaderThreadgroupBeginBounds:"), value)
-}
-func (g GTReplayFetchPostVertex) ObjectShaderThreadgroupEndBounds() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("objectShaderThreadgroupEndBounds"))
-	return rv
-}
-func (g GTReplayFetchPostVertex) SetObjectShaderThreadgroupEndBounds(value unsafe.Pointer) {
+func (g GTReplayFetchPostVertex) SetObjectShaderThreadgroupEndBounds(value GTPoint3D) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectShaderThreadgroupEndBounds:"), value)
 }

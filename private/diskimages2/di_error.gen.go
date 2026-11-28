@@ -165,9 +165,9 @@ func (_DIErrorClass DIErrorClass) FailWithEnumValueVerboseInfoError(value int64,
 	return rv, nil
 
 }
-func (_DIErrorClass DIErrorClass) FailWithInErrorOutError(error_ objectivec.IObject) (bool, error) {
+func (_DIErrorClass DIErrorClass) FailWithInErrorOutError(inError objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithInError:outError:"), error_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DIErrorClass.class), objc.Sel("failWithInError:outError:"), inError, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

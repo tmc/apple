@@ -96,13 +96,13 @@ func (_VMUProcessLedgerClass VMUProcessLedgerClass) GetProcessLedgerDictFromCras
 func (_VMUProcessLedgerClass VMUProcessLedgerClass) CanGetProcessLedgerDictFromCrashInfoDataSize() bool {
 	return objc.RespondsToSelector(objc.ID(_VMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromCrashInfo:DataSize:"))
 }
-func (_VMUProcessLedgerClass VMUProcessLedgerClass) _getProcessLedgerDictFromKernelLedger(ledger int) objectivec.IObject {
+func (_VMUProcessLedgerClass VMUProcessLedgerClass) _getProcessLedgerDictFromKernelLedger(ledger int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:"), ledger)
 	return objectivec.Object{ID: rv}
 }
 
 // GetProcessLedgerDictFromKernelLedger is an exported wrapper for the private method _getProcessLedgerDictFromKernelLedger.
-func (_VMUProcessLedgerClass VMUProcessLedgerClass) GetProcessLedgerDictFromKernelLedger(ledger int) (objectivec.IObject, error) {
+func (_VMUProcessLedgerClass VMUProcessLedgerClass) GetProcessLedgerDictFromKernelLedger(ledger int32) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_VMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerDictFromKernelLedger:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_getProcessLedgerDictFromKernelLedger:"}
 		return nil, err
@@ -132,7 +132,7 @@ func (_VMUProcessLedgerClass VMUProcessLedgerClass) GetProcessLedgerForCore(core
 func (_VMUProcessLedgerClass VMUProcessLedgerClass) CanGetProcessLedgerForCore() bool {
 	return objc.RespondsToSelector(objc.ID(_VMUProcessLedgerClass.class), objc.Sel("_getProcessLedgerForCore:"))
 }
-func (_VMUProcessLedgerClass VMUProcessLedgerClass) LedgerForVMUTask(vmutask objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUProcessLedgerClass.class), objc.Sel("ledgerForVMUTask:"), vmutask)
+func (_VMUProcessLedgerClass VMUProcessLedgerClass) LedgerForVMUTask(vMUTask objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUProcessLedgerClass.class), objc.Sel("ledgerForVMUTask:"), vMUTask)
 	return objectivec.Object{ID: rv}
 }

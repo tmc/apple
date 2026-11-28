@@ -44,20 +44,20 @@ func (dc DvtVMUProcListClass) Alloc() DvtVMUProcList {
 
 // # Methods
 //
-//   - [DvtVMUProcList.SetProcInfos]
-//   - [DvtVMUProcList.AddProcInfo]
-//   - [DvtVMUProcList.RemoveProcInfo]
-//   - [DvtVMUProcList.Update]
 //   - [DvtVMUProcList._populateFromSystem]
-//   - [DvtVMUProcList.UpdateFromSystem]
-//   - [DvtVMUProcList.Count]
-//   - [DvtVMUProcList.AllProcInfos]
-//   - [DvtVMUProcList.AllPIDs]
+//   - [DvtVMUProcList.AddProcInfo]
 //   - [DvtVMUProcList.AllNames]
+//   - [DvtVMUProcList.AllPIDs]
 //   - [DvtVMUProcList.AllPathNames]
+//   - [DvtVMUProcList.AllProcInfos]
+//   - [DvtVMUProcList.Count]
 //   - [DvtVMUProcList.NewestProcInfo]
 //   - [DvtVMUProcList.NewestProcInfoWithName]
 //   - [DvtVMUProcList.ProcInfoWithPID]
+//   - [DvtVMUProcList.RemoveProcInfo]
+//   - [DvtVMUProcList.SetProcInfos]
+//   - [DvtVMUProcList.Update]
+//   - [DvtVMUProcList.UpdateFromSystem]
 type DvtVMUProcList struct {
 	objectivec.Object
 }
@@ -77,39 +77,39 @@ var _ IDvtVMUProcList = DvtVMUProcList{}
 //
 // # Methods
 //
-//   - [IDvtVMUProcList.SetProcInfos]
-//   - [IDvtVMUProcList.AddProcInfo]
-//   - [IDvtVMUProcList.RemoveProcInfo]
-//   - [IDvtVMUProcList.Update]
 //   - [IDvtVMUProcList._populateFromSystem]
-//   - [IDvtVMUProcList.UpdateFromSystem]
-//   - [IDvtVMUProcList.Count]
-//   - [IDvtVMUProcList.AllProcInfos]
-//   - [IDvtVMUProcList.AllPIDs]
+//   - [IDvtVMUProcList.AddProcInfo]
 //   - [IDvtVMUProcList.AllNames]
+//   - [IDvtVMUProcList.AllPIDs]
 //   - [IDvtVMUProcList.AllPathNames]
+//   - [IDvtVMUProcList.AllProcInfos]
+//   - [IDvtVMUProcList.Count]
 //   - [IDvtVMUProcList.NewestProcInfo]
 //   - [IDvtVMUProcList.NewestProcInfoWithName]
 //   - [IDvtVMUProcList.ProcInfoWithPID]
+//   - [IDvtVMUProcList.RemoveProcInfo]
+//   - [IDvtVMUProcList.SetProcInfos]
+//   - [IDvtVMUProcList.Update]
+//   - [IDvtVMUProcList.UpdateFromSystem]
 type IDvtVMUProcList interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetProcInfos(infos objectivec.IObject)
-	AddProcInfo(info objectivec.IObject)
-	RemoveProcInfo(info objectivec.IObject)
-	Update() bool
 	_populateFromSystem()
-	UpdateFromSystem() bool
-	Count() uint64
-	AllProcInfos() objectivec.IObject
-	AllPIDs() objectivec.IObject
+	AddProcInfo(info objectivec.IObject)
 	AllNames() objectivec.IObject
+	AllPIDs() objectivec.IObject
 	AllPathNames() objectivec.IObject
+	AllProcInfos() objectivec.IObject
+	Count() uint64
 	NewestProcInfo() objectivec.IObject
 	NewestProcInfoWithName(name objectivec.IObject) objectivec.IObject
-	ProcInfoWithPID(pid int) objectivec.IObject
+	ProcInfoWithPID(pid int32) objectivec.IObject
+	RemoveProcInfo(info objectivec.IObject)
+	SetProcInfos(infos objectivec.IObject)
+	Update() bool
+	UpdateFromSystem() bool
 }
 
 // Init initializes the instance.
@@ -131,19 +131,6 @@ func NewDvtVMUProcList() DvtVMUProcList {
 	return rv
 }
 
-func (d DvtVMUProcList) SetProcInfos(infos objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setProcInfos:"), infos)
-}
-func (d DvtVMUProcList) AddProcInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addProcInfo:"), info)
-}
-func (d DvtVMUProcList) RemoveProcInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeProcInfo:"), info)
-}
-func (d DvtVMUProcList) Update() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("update"))
-	return rv
-}
 func (d DvtVMUProcList) _populateFromSystem() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_populateFromSystem"))
 }
@@ -162,29 +149,28 @@ func (d DvtVMUProcList) PopulateFromSystem() error {
 func (d DvtVMUProcList) CanPopulateFromSystem() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_populateFromSystem"))
 }
-func (d DvtVMUProcList) UpdateFromSystem() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updateFromSystem"))
-	return rv
+func (d DvtVMUProcList) AddProcInfo(info objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addProcInfo:"), info)
 }
-func (d DvtVMUProcList) Count() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("count"))
-	return rv
-}
-func (d DvtVMUProcList) AllProcInfos() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allProcInfos"))
+func (d DvtVMUProcList) AllNames() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allNames"))
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUProcList) AllPIDs() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allPIDs"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUProcList) AllNames() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allNames"))
-	return objectivec.Object{ID: rv}
-}
 func (d DvtVMUProcList) AllPathNames() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allPathNames"))
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUProcList) AllProcInfos() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allProcInfos"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUProcList) Count() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("count"))
+	return rv
 }
 func (d DvtVMUProcList) NewestProcInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newestProcInfo"))
@@ -194,7 +180,21 @@ func (d DvtVMUProcList) NewestProcInfoWithName(name objectivec.IObject) objectiv
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newestProcInfoWithName:"), name)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUProcList) ProcInfoWithPID(pid int) objectivec.IObject {
+func (d DvtVMUProcList) ProcInfoWithPID(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("procInfoWithPID:"), pid)
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUProcList) RemoveProcInfo(info objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeProcInfo:"), info)
+}
+func (d DvtVMUProcList) SetProcInfos(infos objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setProcInfos:"), infos)
+}
+func (d DvtVMUProcList) Update() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("update"))
+	return rv
+}
+func (d DvtVMUProcList) UpdateFromSystem() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updateFromSystem"))
+	return rv
 }

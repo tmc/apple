@@ -151,8 +151,8 @@ func (d DTAssetResponse) IsCompleted() bool {
 	return rv
 }
 func (d DTAssetResponse) Data() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("data"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("data"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DTAssetResponse) Identifier() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifier"))

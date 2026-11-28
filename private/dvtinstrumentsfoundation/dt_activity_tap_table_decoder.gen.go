@@ -269,8 +269,8 @@ func (d DTActivityTapTableDecoder) Time() uint64 {
 	return rv
 }
 func (d DTActivityTapTableDecoder) TimeZone() foundation.NSTimeZone {
-	rv := objc.SendIfResponds[foundation.NSTimeZone](d.ID, objc.Sel("timeZone"))
-	return foundation.NSTimeZone(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timeZone"))
+	return foundation.NSTimeZoneFromID(objc.ID(rv))
 }
 func (d DTActivityTapTableDecoder) UnixTimeInterval() float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("unixTimeInterval"))

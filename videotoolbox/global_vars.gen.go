@@ -110,8 +110,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/VideoToolbox/kVTCompressionPropertyKey_ConstantBitRate
 	KVTCompressionPropertyKey_ConstantBitRate string
-	// See: https://developer.apple.com/documentation/VideoToolbox/kVTCompressionPropertyKey_ConstantQualityFactor
-	KVTCompressionPropertyKey_ConstantQualityFactor string
 	// See: https://developer.apple.com/documentation/VideoToolbox/kVTCompressionPropertyKey_ContentLightLevelInfo
 	KVTCompressionPropertyKey_ContentLightLevelInfo string
 	// KVTCompressionPropertyKey_DataRateLimits is zero, one, or two hard limits on data rate.
@@ -1413,16 +1411,6 @@ func init() {
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KVTCompressionPropertyKey_ConstantBitRate = objc.GoString(cstr)
-			}
-		}
-	}
-
-	if ptr, err := purego.Dlsym(frameworkHandle, "kVTCompressionPropertyKey_ConstantQualityFactor"); err == nil && ptr != 0 {
-		nsStringID := objc.IDValueAt(ptr)
-		if nsStringID != 0 {
-			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
-			if cstr != nil {
-				KVTCompressionPropertyKey_ConstantQualityFactor = objc.GoString(cstr)
 			}
 		}
 	}

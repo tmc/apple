@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,11 +46,11 @@ func (vc VMUStackLogConsolidatorClass) Alloc() VMUStackLogConsolidator {
 // # Methods
 //
 //   - [VMUStackLogConsolidator.CallTreeWithOptionsNodeFilter]
+//   - [VMUStackLogConsolidator.DebugTimer]
+//   - [VMUStackLogConsolidator.SetDebugTimer]
 //   - [VMUStackLogConsolidator.StackIDsToNodesFilteredBy]
 //   - [VMUStackLogConsolidator.InitWithGraphStackLogReader]
 //   - [VMUStackLogConsolidator.InitWithScannerOrGraphStackLogReader]
-//   - [VMUStackLogConsolidator.DebugTimer]
-//   - [VMUStackLogConsolidator.SetDebugTimer]
 type VMUStackLogConsolidator struct {
 	objectivec.Object
 }
@@ -68,22 +68,22 @@ var _ IVMUStackLogConsolidator = VMUStackLogConsolidator{}
 // # Methods
 //
 //   - [IVMUStackLogConsolidator.CallTreeWithOptionsNodeFilter]
+//   - [IVMUStackLogConsolidator.DebugTimer]
+//   - [IVMUStackLogConsolidator.SetDebugTimer]
 //   - [IVMUStackLogConsolidator.StackIDsToNodesFilteredBy]
 //   - [IVMUStackLogConsolidator.InitWithGraphStackLogReader]
 //   - [IVMUStackLogConsolidator.InitWithScannerOrGraphStackLogReader]
-//   - [IVMUStackLogConsolidator.DebugTimer]
-//   - [IVMUStackLogConsolidator.SetDebugTimer]
 type IVMUStackLogConsolidator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	CallTreeWithOptionsNodeFilter(options uint64, filter unsafe.Pointer) objectivec.IObject
-	StackIDsToNodesFilteredBy(by unsafe.Pointer) objectivec.IObject
-	InitWithGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator
-	InitWithScannerOrGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator
+	CallTreeWithOptionsNodeFilter(options uint64, filter VoidHandler) objectivec.IObject
 	DebugTimer() IVMUDebugTimer
 	SetDebugTimer(value IVMUDebugTimer)
+	StackIDsToNodesFilteredBy(by VoidHandler) objectivec.IObject
+	InitWithGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator
+	InitWithScannerOrGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator
 }
 
 // Init initializes the instance.
@@ -117,12 +117,14 @@ func NewVMUStackLogConsolidatorWithScannerOrGraphStackLogReader(graph objectivec
 	return VMUStackLogConsolidatorFromID(rv)
 }
 
-func (v VMUStackLogConsolidator) CallTreeWithOptionsNodeFilter(options uint64, filter unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("callTreeWithOptions:nodeFilter:"), options, filter)
+func (v VMUStackLogConsolidator) CallTreeWithOptionsNodeFilter(options uint64, filter VoidHandler) objectivec.IObject {
+	_block1, _ := NewVoidBlock(filter)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("callTreeWithOptions:nodeFilter:"), options, _block1)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUStackLogConsolidator) StackIDsToNodesFilteredBy(by unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stackIDsToNodesFilteredBy:"), by)
+func (v VMUStackLogConsolidator) StackIDsToNodesFilteredBy(by VoidHandler) objectivec.IObject {
+	_block0, _ := NewVoidBlock(by)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stackIDsToNodesFilteredBy:"), _block0)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUStackLogConsolidator) InitWithGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator {
@@ -140,4 +142,34 @@ func (v VMUStackLogConsolidator) DebugTimer() IVMUDebugTimer {
 }
 func (v VMUStackLogConsolidator) SetDebugTimer(value IVMUDebugTimer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDebugTimer:"), value)
+}
+
+// CallTreeWithOptionsNodeFilterSync is a synchronous wrapper around [VMUStackLogConsolidator.CallTreeWithOptionsNodeFilter].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUStackLogConsolidator) CallTreeWithOptionsNodeFilterSync(ctx context.Context, options uint64) error {
+	done := make(chan struct{}, 1)
+	v.CallTreeWithOptionsNodeFilter(options, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StackIDsToNodesFilteredBySync is a synchronous wrapper around [VMUStackLogConsolidator.StackIDsToNodesFilteredBy].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUStackLogConsolidator) StackIDsToNodesFilteredBySync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.StackIDsToNodesFilteredBy(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

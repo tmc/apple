@@ -46,9 +46,19 @@ func (vc VMUMutableFieldInfoClass) Alloc() VMUMutableFieldInfo {
 
 // # Methods
 //
-//   - [VMUMutableFieldInfo.ReplaceFieldRecursivelyAtOffsetWithField]
-//   - [VMUMutableFieldInfo.MutateTypeFieldsRecursivelyWithBlockParentOffset]
 //   - [VMUMutableFieldInfo.AddSubField]
+//   - [VMUMutableFieldInfo.MutateTypeFieldsRecursivelyWithBlockParentOffset]
+//   - [VMUMutableFieldInfo.ReplaceFieldRecursivelyAtOffsetWithField]
+//   - [VMUMutableFieldInfo.SetKind]
+//   - [VMUMutableFieldInfo.SetOffset]
+//   - [VMUMutableFieldInfo.SetSize]
+//   - [VMUMutableFieldInfo.SetFlags]
+//   - [VMUMutableFieldInfo.SetIsByref]
+//   - [VMUMutableFieldInfo.SetIsCapture]
+//   - [VMUMutableFieldInfo.SetIvarName]
+//   - [VMUMutableFieldInfo.SetScanType]
+//   - [VMUMutableFieldInfo.SetScannableSize]
+//   - [VMUMutableFieldInfo.SetStride]
 type VMUMutableFieldInfo struct {
 	VMUFieldInfo
 }
@@ -65,17 +75,37 @@ var _ IVMUMutableFieldInfo = VMUMutableFieldInfo{}
 //
 // # Methods
 //
-//   - [IVMUMutableFieldInfo.ReplaceFieldRecursivelyAtOffsetWithField]
-//   - [IVMUMutableFieldInfo.MutateTypeFieldsRecursivelyWithBlockParentOffset]
 //   - [IVMUMutableFieldInfo.AddSubField]
+//   - [IVMUMutableFieldInfo.MutateTypeFieldsRecursivelyWithBlockParentOffset]
+//   - [IVMUMutableFieldInfo.ReplaceFieldRecursivelyAtOffsetWithField]
+//   - [IVMUMutableFieldInfo.SetKind]
+//   - [IVMUMutableFieldInfo.SetOffset]
+//   - [IVMUMutableFieldInfo.SetSize]
+//   - [IVMUMutableFieldInfo.SetFlags]
+//   - [IVMUMutableFieldInfo.SetIsByref]
+//   - [IVMUMutableFieldInfo.SetIsCapture]
+//   - [IVMUMutableFieldInfo.SetIvarName]
+//   - [IVMUMutableFieldInfo.SetScanType]
+//   - [IVMUMutableFieldInfo.SetScannableSize]
+//   - [IVMUMutableFieldInfo.SetStride]
 type IVMUMutableFieldInfo interface {
 	IVMUFieldInfo
 
 	// Topic: Methods
 
-	ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) bool
-	MutateTypeFieldsRecursivelyWithBlockParentOffset(block unsafe.Pointer, offset uint32)
 	AddSubField(field objectivec.IObject)
+	MutateTypeFieldsRecursivelyWithBlockParentOffset(block VoidHandler, offset uint32)
+	ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) bool
+	SetKind(kind uint32)
+	SetOffset(offset uint32)
+	SetSize(size uint32)
+	SetFlags(value uint32)
+	SetIsByref(value bool)
+	SetIsCapture(value bool)
+	SetIvarName(value string)
+	SetScanType(value uint32)
+	SetScannableSize(value uint32)
+	SetStride(value uint32)
 }
 
 // Init initializes the instance.
@@ -111,13 +141,13 @@ func NewVMUMutableFieldInfoStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideS
 
 func NewVMUMutableFieldInfoSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUMutableFieldInfo {
 	instance := getVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
 	return VMUMutableFieldInfoFromID(rv)
 }
 
 func NewVMUMutableFieldInfoWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUMutableFieldInfo {
 	instance := getVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
 	return VMUMutableFieldInfoFromID(rv)
 }
 
@@ -127,7 +157,7 @@ func NewVMUMutableFieldInfoWithNameTypeScanOffsetSize(name objectivec.IObject, t
 	return VMUMutableFieldInfoFromID(rv)
 }
 
-func NewVMUMutableFieldInfoWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar unsafe.Pointer, size uint32, offset uint32, name string, arc bool, bit bool) VMUMutableFieldInfo {
+func NewVMUMutableFieldInfoWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar ObjcIvarRef, size uint32, offset uint32, name string, arc bool, bit bool) VMUMutableFieldInfo {
 	instance := getVMUMutableFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjcIvar:size:offset:ivarName:isARC:is64Bit:"), ivar, size, offset, unsafe.Pointer(unsafe.StringData(name+"\x00")), arc, bit)
 	return VMUMutableFieldInfoFromID(rv)
@@ -150,7 +180,7 @@ func NewVMUMutableFieldInfoWithSerializerClassMapVersionError(serializer objecti
 func NewVMUMutableFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (VMUMutableFieldInfo, error) {
 	var errorPtr objc.ID
 	instance := getVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUMutableFieldInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -161,13 +191,72 @@ func NewVMUMutableFieldInfoWithSerializerClassMapVersionReturnedDestinationLayou
 	return VMUMutableFieldInfoFromID(rv), nil
 }
 
+func (v VMUMutableFieldInfo) AddSubField(field objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addSubField:"), field)
+}
+func (v VMUMutableFieldInfo) MutateTypeFieldsRecursivelyWithBlockParentOffset(block VoidHandler, offset uint32) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:parentOffset:"), _block0, offset)
+}
 func (v VMUMutableFieldInfo) ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
 	return rv
 }
-func (v VMUMutableFieldInfo) MutateTypeFieldsRecursivelyWithBlockParentOffset(block unsafe.Pointer, offset uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:parentOffset:"), block, offset)
+func (v VMUMutableFieldInfo) SetKind(kind uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setKind:"), kind)
 }
-func (v VMUMutableFieldInfo) AddSubField(field objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addSubField:"), field)
+func (v VMUMutableFieldInfo) SetOffset(offset uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setOffset:"), offset)
+}
+func (v VMUMutableFieldInfo) SetSize(size uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setSize:"), size)
+}
+
+// SetFlags sets the flags property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/flags
+func (v VMUMutableFieldInfo) SetFlags(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFlags:"), value)
+}
+
+// SetIsByref sets the isByref property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/isByref
+func (v VMUMutableFieldInfo) SetIsByref(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIsByref:"), value)
+}
+
+// SetIsCapture sets the isCapture property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/isCapture
+func (v VMUMutableFieldInfo) SetIsCapture(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIsCapture:"), value)
+}
+
+// SetIvarName sets the ivarName property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/ivarName
+func (v VMUMutableFieldInfo) SetIvarName(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIvarName:"), objc.String(value))
+}
+
+// SetScanType sets the scanType property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/scanType
+func (v VMUMutableFieldInfo) SetScanType(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setScanType:"), value)
+}
+
+// SetScannableSize sets the scannableSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/scannableSize
+func (v VMUMutableFieldInfo) SetScannableSize(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setScannableSize:"), value)
+}
+
+// SetStride sets the stride property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/Symbolication/VMUMutableFieldInfo/stride
+func (v VMUMutableFieldInfo) SetStride(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setStride:"), value)
 }

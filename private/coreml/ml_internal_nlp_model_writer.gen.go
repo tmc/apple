@@ -4,6 +4,7 @@ package coreml
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -79,19 +80,19 @@ func NewMLInternalNLPModelWriter() MLInternalNLPModelWriter {
 	return rv
 }
 
-func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSentenceClassifierModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSentenceClassifierModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, objectivec.IObjectSliceToNSArray(sError))
+func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSentenceClassifierModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSentenceClassifierModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, unsafe.Pointer(sError))
 	return rv
 }
-func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSentenceModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSentenceModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, objectivec.IObjectSliceToNSArray(sError))
+func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSentenceModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSentenceModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, unsafe.Pointer(sError))
 	return rv
 }
-func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSequenceModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSequenceModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, objectivec.IObjectSliceToNSArray(sError))
+func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomSequenceModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomSequenceModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, unsafe.Pointer(sError))
 	return rv
 }
-func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomWordTaggingModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomWordTaggingModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, objectivec.IObjectSliceToNSArray(sError))
+func (_MLInternalNLPModelWriterClass MLInternalNLPModelWriterClass) SaveCustomWordTaggingModelToURLModelDataStringInputNameClassnameNSError(url foundation.NSURL, data objectivec.IObject, name objectivec.IObject, classname objectivec.IObject, sError *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_MLInternalNLPModelWriterClass.class), objc.Sel("saveCustomWordTaggingModelToURL:modelData:stringInputName:classname:NSError:"), url, data, name, classname, unsafe.Pointer(sError))
 	return rv
 }

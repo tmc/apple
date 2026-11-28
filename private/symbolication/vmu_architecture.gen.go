@@ -45,12 +45,12 @@ func (vc VMUArchitectureClass) Alloc() VMUArchitecture {
 
 // # Methods
 //
-//   - [VMUArchitecture.Is64Bit]
-//   - [VMUArchitecture.EncodeWithCoder]
 //   - [VMUArchitecture.CpuSubtype]
 //   - [VMUArchitecture.CpuType]
-//   - [VMUArchitecture.IsBigEndian]
+//   - [VMUArchitecture.EncodeWithCoder]
 //   - [VMUArchitecture.Is32Bit]
+//   - [VMUArchitecture.Is64Bit]
+//   - [VMUArchitecture.IsBigEndian]
 //   - [VMUArchitecture.IsEqualToArchitecture]
 //   - [VMUArchitecture.IsLittleEndian]
 //   - [VMUArchitecture.MatchesArchitecture]
@@ -72,12 +72,12 @@ var _ IVMUArchitecture = VMUArchitecture{}
 //
 // # Methods
 //
-//   - [IVMUArchitecture.Is64Bit]
-//   - [IVMUArchitecture.EncodeWithCoder]
 //   - [IVMUArchitecture.CpuSubtype]
 //   - [IVMUArchitecture.CpuType]
-//   - [IVMUArchitecture.IsBigEndian]
+//   - [IVMUArchitecture.EncodeWithCoder]
 //   - [IVMUArchitecture.Is32Bit]
+//   - [IVMUArchitecture.Is64Bit]
+//   - [IVMUArchitecture.IsBigEndian]
 //   - [IVMUArchitecture.IsEqualToArchitecture]
 //   - [IVMUArchitecture.IsLittleEndian]
 //   - [IVMUArchitecture.MatchesArchitecture]
@@ -88,17 +88,17 @@ type IVMUArchitecture interface {
 
 	// Topic: Methods
 
-	Is64Bit() bool
+	CpuSubtype() int32
+	CpuType() int32
 	EncodeWithCoder(coder foundation.INSCoder)
-	CpuSubtype() int
-	CpuType() int
-	IsBigEndian() bool
 	Is32Bit() bool
+	Is64Bit() bool
+	IsBigEndian() bool
 	IsEqualToArchitecture(architecture objectivec.IObject) bool
 	IsLittleEndian() bool
 	MatchesArchitecture(architecture objectivec.IObject) bool
 	InitWithCoder(coder foundation.INSCoder) VMUArchitecture
-	InitWithCpuTypeCpuSubtype(type_ int, subtype int) VMUArchitecture
+	InitWithCpuTypeCpuSubtype(type_ int32, subtype int32) VMUArchitecture
 }
 
 // Init initializes the instance.
@@ -126,33 +126,33 @@ func NewVMUArchitectureWithCoder(coder objectivec.IObject) VMUArchitecture {
 	return VMUArchitectureFromID(rv)
 }
 
-func NewVMUArchitectureWithCpuTypeCpuSubtype(type_ int, subtype int) VMUArchitecture {
+func NewVMUArchitectureWithCpuTypeCpuSubtype(type_ int32, subtype int32) VMUArchitecture {
 	instance := getVMUArchitectureClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCpuType:cpuSubtype:"), type_, subtype)
 	return VMUArchitectureFromID(rv)
 }
 
-func (v VMUArchitecture) Is64Bit() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("is64Bit"))
+func (v VMUArchitecture) CpuSubtype() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("cpuSubtype"))
+	return rv
+}
+func (v VMUArchitecture) CpuType() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("cpuType"))
 	return rv
 }
 func (v VMUArchitecture) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (v VMUArchitecture) CpuSubtype() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("cpuSubtype"))
+func (v VMUArchitecture) Is32Bit() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("is32Bit"))
 	return rv
 }
-func (v VMUArchitecture) CpuType() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("cpuType"))
+func (v VMUArchitecture) Is64Bit() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("is64Bit"))
 	return rv
 }
 func (v VMUArchitecture) IsBigEndian() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isBigEndian"))
-	return rv
-}
-func (v VMUArchitecture) Is32Bit() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("is32Bit"))
 	return rv
 }
 func (v VMUArchitecture) IsEqualToArchitecture(architecture objectivec.IObject) bool {
@@ -171,25 +171,21 @@ func (v VMUArchitecture) InitWithCoder(coder foundation.INSCoder) VMUArchitectur
 	rv := objc.SendIfResponds[VMUArchitecture](v.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (v VMUArchitecture) InitWithCpuTypeCpuSubtype(type_ int, subtype int) VMUArchitecture {
+func (v VMUArchitecture) InitWithCpuTypeCpuSubtype(type_ int32, subtype int32) VMUArchitecture {
 	rv := objc.SendIfResponds[VMUArchitecture](v.ID, objc.Sel("initWithCpuType:cpuSubtype:"), type_, subtype)
 	return rv
 }
 
-func (_VMUArchitectureClass VMUArchitectureClass) ArmArchitecture() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("armArchitecture"))
-	return objectivec.Object{ID: rv}
-}
 func (_VMUArchitectureClass VMUArchitectureClass) AnyArchitecture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("anyArchitecture"))
 	return objectivec.Object{ID: rv}
 }
-func (_VMUArchitectureClass VMUArchitectureClass) PpcArchitecture() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("ppcArchitecture"))
+func (_VMUArchitectureClass VMUArchitectureClass) ArchitectureWithCpuTypeCpuSubtype(type_ int32, subtype int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("architectureWithCpuType:cpuSubtype:"), type_, subtype)
 	return objectivec.Object{ID: rv}
 }
-func (_VMUArchitectureClass VMUArchitectureClass) ArchitectureWithCpuTypeCpuSubtype(type_ int, subtype int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("architectureWithCpuType:cpuSubtype:"), type_, subtype)
+func (_VMUArchitectureClass VMUArchitectureClass) ArmArchitecture() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("armArchitecture"))
 	return objectivec.Object{ID: rv}
 }
 func (_VMUArchitectureClass VMUArchitectureClass) CurrentArchitecture() objectivec.IObject {
@@ -206,6 +202,10 @@ func (_VMUArchitectureClass VMUArchitectureClass) Ppc32Architecture() objectivec
 }
 func (_VMUArchitectureClass VMUArchitectureClass) Ppc64Architecture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("ppc64Architecture"))
+	return objectivec.Object{ID: rv}
+}
+func (_VMUArchitectureClass VMUArchitectureClass) PpcArchitecture() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUArchitectureClass.class), objc.Sel("ppcArchitecture"))
 	return objectivec.Object{ID: rv}
 }
 func (_VMUArchitectureClass VMUArchitectureClass) X86_32Architecture() objectivec.IObject {

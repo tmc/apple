@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,19 +48,17 @@ func (pc PLNSNotificationOperatorCompositionClass) Alloc() PLNSNotificationOpera
 //
 //   - [PLNSNotificationOperatorComposition.ListenForNotifications]
 //   - [PLNSNotificationOperatorComposition.Notification]
-//   - [PLNSNotificationOperatorComposition.Dealloc]
-//   - [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock]
-//   - [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock]
-//   - [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock]
-//   - [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock]
+//   - [PLNSNotificationOperatorComposition.NotificationName]
+//   - [PLNSNotificationOperatorComposition.NotificationNames]
 //   - [PLNSNotificationOperatorComposition.Operator]
 //   - [PLNSNotificationOperatorComposition.SetOperator]
+//   - [PLNSNotificationOperatorComposition.SetOperatorBlock]
 //   - [PLNSNotificationOperatorComposition.WorkQueue]
 //   - [PLNSNotificationOperatorComposition.SetWorkQueue]
-//   - [PLNSNotificationOperatorComposition.NotificationNames]
-//   - [PLNSNotificationOperatorComposition.NotificationName]
-//   - [PLNSNotificationOperatorComposition.OperatorBlock]
-//   - [PLNSNotificationOperatorComposition.SetOperatorBlock]
+//   - [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock]
+//   - [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock]
+//   - [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock]
+//   - [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock]
 type PLNSNotificationOperatorComposition struct {
 	objectivec.Object
 }
@@ -79,19 +77,17 @@ var _ IPLNSNotificationOperatorComposition = PLNSNotificationOperatorComposition
 //
 //   - [IPLNSNotificationOperatorComposition.ListenForNotifications]
 //   - [IPLNSNotificationOperatorComposition.Notification]
-//   - [IPLNSNotificationOperatorComposition.Dealloc]
-//   - [IPLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock]
-//   - [IPLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock]
-//   - [IPLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock]
-//   - [IPLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock]
+//   - [IPLNSNotificationOperatorComposition.NotificationName]
+//   - [IPLNSNotificationOperatorComposition.NotificationNames]
 //   - [IPLNSNotificationOperatorComposition.Operator]
 //   - [IPLNSNotificationOperatorComposition.SetOperator]
+//   - [IPLNSNotificationOperatorComposition.SetOperatorBlock]
 //   - [IPLNSNotificationOperatorComposition.WorkQueue]
 //   - [IPLNSNotificationOperatorComposition.SetWorkQueue]
-//   - [IPLNSNotificationOperatorComposition.NotificationNames]
-//   - [IPLNSNotificationOperatorComposition.NotificationName]
-//   - [IPLNSNotificationOperatorComposition.OperatorBlock]
-//   - [IPLNSNotificationOperatorComposition.SetOperatorBlock]
+//   - [IPLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock]
+//   - [IPLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock]
+//   - [IPLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock]
+//   - [IPLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock]
 type IPLNSNotificationOperatorComposition interface {
 	objectivec.IObject
 
@@ -99,19 +95,17 @@ type IPLNSNotificationOperatorComposition interface {
 
 	ListenForNotifications(notifications bool)
 	Notification(notification objectivec.IObject)
-	Dealloc()
-	InitWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition
-	InitWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition
-	InitWithOperatorForNotificationWithBlock(_operator objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition
-	InitWithOperatorForNotificationsWithBlock(_operator objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition
+	NotificationName() string
+	NotificationNames() foundation.INSArray
 	Operator() IPLOperator
 	SetOperator(value IPLOperator)
+	SetOperatorBlock(block VoidHandler)
 	WorkQueue() objectivec.Object
 	SetWorkQueue(value objectivec.Object)
-	NotificationNames() foundation.INSArray
-	NotificationName() string
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	InitWithOperatorForNotificationWithBlock(operator objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition
+	InitWithOperatorForNotificationsWithBlock(operator objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition
+	InitWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition
+	InitWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition
 }
 
 // Init initializes the instance.
@@ -133,56 +127,48 @@ func NewPLNSNotificationOperatorComposition() PLNSNotificationOperatorCompositio
 	return rv
 }
 
-func NewPLNSNotificationOperatorCompositionWithOperatorForNotificationWithBlock(_operator objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	instance := getPLNSNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forNotification:withBlock:"), _operator, notification, block)
-	return PLNSNotificationOperatorCompositionFromID(rv)
-}
-
-func NewPLNSNotificationOperatorCompositionWithOperatorForNotificationsWithBlock(_operator objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	instance := getPLNSNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forNotifications:withBlock:"), _operator, notifications, block)
-	return PLNSNotificationOperatorCompositionFromID(rv)
-}
-
-func NewPLNSNotificationOperatorCompositionWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	instance := getPLNSNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWorkQueue:forNotification:withBlock:"), queue, notification, block)
-	return PLNSNotificationOperatorCompositionFromID(rv)
-}
-
-func NewPLNSNotificationOperatorCompositionWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	instance := getPLNSNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWorkQueue:forNotifications:withBlock:"), queue, notifications, block)
-	return PLNSNotificationOperatorCompositionFromID(rv)
-}
-
 func (p PLNSNotificationOperatorComposition) ListenForNotifications(notifications bool) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("listenForNotifications:"), notifications)
 }
 func (p PLNSNotificationOperatorComposition) Notification(notification objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notification:"), notification)
 }
-func (p PLNSNotificationOperatorComposition) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
+
+var _plnsnotificationoperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLNSNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
-func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotifications:withBlock:"), queue, notifications, block)
+func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlock(operator objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:withBlock:"), operator, notification, _block2)
 	return rv
 }
-func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:withBlock:"), queue, notification, block)
+func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationsWithBlock(operator objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotifications:withBlock:"), operator, notifications, _block2)
 	return rv
 }
-func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlock(_operator objectivec.IObject, notification objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:withBlock:"), _operator, notification, block)
+func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:withBlock:"), queue, notification, _block2)
 	return rv
 }
-func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationsWithBlock(_operator objectivec.IObject, notifications objectivec.IObject, block unsafe.Pointer) PLNSNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotifications:withBlock:"), _operator, notifications, block)
+func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotifications:withBlock:"), queue, notifications, _block2)
 	return rv
 }
 
+func (p PLNSNotificationOperatorComposition) NotificationName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLNSNotificationOperatorComposition) NotificationNames() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationNames"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
 func (p PLNSNotificationOperatorComposition) Operator() IPLOperator {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("operator"))
 	return PLOperatorFromID(objc.ID(rv))
@@ -197,18 +183,78 @@ func (p PLNSNotificationOperatorComposition) WorkQueue() objectivec.Object {
 func (p PLNSNotificationOperatorComposition) SetWorkQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
 }
-func (p PLNSNotificationOperatorComposition) NotificationNames() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationNames"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLNSNotificationOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLNSNotificationOperatorComposition) NotificationName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationName"))
-	return foundation.NSStringFromID(rv).String()
+
+// InitWithOperatorForNotificationWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlockSync(ctx context.Context, operator objectivec.IObject, notification objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorForNotificationWithBlock(operator, notification, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLNSNotificationOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
-	return rv
+
+// InitWithOperatorForNotificationsWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationsWithBlockSync(ctx context.Context, operator objectivec.IObject, notifications objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorForNotificationsWithBlock(operator, notifications, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLNSNotificationOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithWorkQueueForNotificationWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationWithBlockSync(ctx context.Context, queue objectivec.IObject, notification objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithWorkQueueForNotificationWithBlock(queue, notification, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithWorkQueueForNotificationsWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationsWithBlockSync(ctx context.Context, queue objectivec.IObject, notifications objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithWorkQueueForNotificationsWithBlock(queue, notifications, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

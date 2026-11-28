@@ -44,10 +44,10 @@ func (gc GTMTLCaptureResourcePoolClass) Alloc() GTMTLCaptureResourcePool {
 
 // # Methods
 //
-//   - [GTMTLCaptureResourcePool.AcquireCommandAllocator]
-//   - [GTMTLCaptureResourcePool.ReleaseCommandAllocator]
 //   - [GTMTLCaptureResourcePool.AcquireBufferWithByteCount]
+//   - [GTMTLCaptureResourcePool.AcquireCommandAllocator]
 //   - [GTMTLCaptureResourcePool.ReleaseBuffer]
+//   - [GTMTLCaptureResourcePool.ReleaseCommandAllocator]
 //   - [GTMTLCaptureResourcePool.InitWithDevice]
 type GTMTLCaptureResourcePool struct {
 	objectivec.Object
@@ -65,20 +65,20 @@ var _ IGTMTLCaptureResourcePool = GTMTLCaptureResourcePool{}
 //
 // # Methods
 //
-//   - [IGTMTLCaptureResourcePool.AcquireCommandAllocator]
-//   - [IGTMTLCaptureResourcePool.ReleaseCommandAllocator]
 //   - [IGTMTLCaptureResourcePool.AcquireBufferWithByteCount]
+//   - [IGTMTLCaptureResourcePool.AcquireCommandAllocator]
 //   - [IGTMTLCaptureResourcePool.ReleaseBuffer]
+//   - [IGTMTLCaptureResourcePool.ReleaseCommandAllocator]
 //   - [IGTMTLCaptureResourcePool.InitWithDevice]
 type IGTMTLCaptureResourcePool interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AcquireCommandAllocator() objectivec.IObject
-	ReleaseCommandAllocator(allocator objectivec.IObject)
 	AcquireBufferWithByteCount(count uint64) objectivec.IObject
+	AcquireCommandAllocator() objectivec.IObject
 	ReleaseBuffer(buffer objectivec.IObject)
+	ReleaseCommandAllocator(allocator objectivec.IObject)
 	InitWithDevice(device objectivec.IObject) GTMTLCaptureResourcePool
 }
 
@@ -107,19 +107,19 @@ func NewGTMTLCaptureResourcePoolWithDevice(device objectivec.IObject) GTMTLCaptu
 	return GTMTLCaptureResourcePoolFromID(rv)
 }
 
-func (g GTMTLCaptureResourcePool) AcquireCommandAllocator() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("acquireCommandAllocator"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLCaptureResourcePool) ReleaseCommandAllocator(allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseCommandAllocator:"), allocator)
-}
 func (g GTMTLCaptureResourcePool) AcquireBufferWithByteCount(count uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("acquireBufferWithByteCount:"), count)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLCaptureResourcePool) AcquireCommandAllocator() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("acquireCommandAllocator"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLCaptureResourcePool) ReleaseBuffer(buffer objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseBuffer:"), buffer)
+}
+func (g GTMTLCaptureResourcePool) ReleaseCommandAllocator(allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseCommandAllocator:"), allocator)
 }
 func (g GTMTLCaptureResourcePool) InitWithDevice(device objectivec.IObject) GTMTLCaptureResourcePool {
 	rv := objc.SendIfResponds[GTMTLCaptureResourcePool](g.ID, objc.Sel("initWithDevice:"), device)

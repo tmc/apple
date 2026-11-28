@@ -45,28 +45,27 @@ func (sc SignpostRenderServerRenderIntervalClass) Alloc() SignpostRenderServerRe
 
 // # Methods
 //
-//   - [SignpostRenderServerRenderInterval.IsPotentiallyLong]
-//   - [SignpostRenderServerRenderInterval.InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount]
-//   - [SignpostRenderServerRenderInterval.InitWithRenderServerRenderInterval]
-//   - [SignpostRenderServerRenderInterval.FrameLifetime]
-//   - [SignpostRenderServerRenderInterval.SetFrameLifetime]
-//   - [SignpostRenderServerRenderInterval.ImageQueueSampleEvents]
-//   - [SignpostRenderServerRenderInterval.SetImageQueueSampleEvents]
+//   - [SignpostRenderServerRenderInterval.CachingLayersRerenderCount]
 //   - [SignpostRenderServerRenderInterval.ClientDrawableIntervals]
 //   - [SignpostRenderServerRenderInterval.SetClientDrawableIntervals]
-//   - [SignpostRenderServerRenderInterval.FrameSeed]
-//   - [SignpostRenderServerRenderInterval.DisplayRefreshIntervalMachContinuousTime]
-//   - [SignpostRenderServerRenderInterval.DisplayID]
-//   - [SignpostRenderServerRenderInterval.HasOffScreenPassCount]
-//   - [SignpostRenderServerRenderInterval.OffScreenPassCount]
 //   - [SignpostRenderServerRenderInterval.DidSkipRender]
-//   - [SignpostRenderServerRenderInterval.RenderSkipReason]
+//   - [SignpostRenderServerRenderInterval.DisplayID]
+//   - [SignpostRenderServerRenderInterval.DisplayRefreshIntervalMachContinuousTime]
+//   - [SignpostRenderServerRenderInterval.FallbackShaderDrawCount]
+//   - [SignpostRenderServerRenderInterval.FrameLifetime]
+//   - [SignpostRenderServerRenderInterval.SetFrameLifetime]
+//   - [SignpostRenderServerRenderInterval.FrameSeed]
+//   - [SignpostRenderServerRenderInterval.HasOffScreenPassCount]
+//   - [SignpostRenderServerRenderInterval.ImageQueueSampleEvents]
+//   - [SignpostRenderServerRenderInterval.SetImageQueueSampleEvents]
+//   - [SignpostRenderServerRenderInterval.OffScreenPassCount]
 //   - [SignpostRenderServerRenderInterval.RenderServerPID]
 //   - [SignpostRenderServerRenderInterval.RenderServerTID]
+//   - [SignpostRenderServerRenderInterval.RenderSkipReason]
 //   - [SignpostRenderServerRenderInterval.SynchronousMetalShaderCompileCount]
-//   - [SignpostRenderServerRenderInterval.CachingLayersRerenderCount]
-//   - [SignpostRenderServerRenderInterval.FallbackShaderDrawCount]
-//   - [SignpostRenderServerRenderInterval.PotentiallyLong]
+//   - [SignpostRenderServerRenderInterval.InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount]
+//   - [SignpostRenderServerRenderInterval.InitWithRenderServerRenderInterval]
+//   - [SignpostRenderServerRenderInterval.IsPotentiallyLong]
 type SignpostRenderServerRenderInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -83,55 +82,53 @@ var _ ISignpostRenderServerRenderInterval = SignpostRenderServerRenderInterval{}
 //
 // # Methods
 //
-//   - [ISignpostRenderServerRenderInterval.IsPotentiallyLong]
-//   - [ISignpostRenderServerRenderInterval.InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount]
-//   - [ISignpostRenderServerRenderInterval.InitWithRenderServerRenderInterval]
-//   - [ISignpostRenderServerRenderInterval.FrameLifetime]
-//   - [ISignpostRenderServerRenderInterval.SetFrameLifetime]
-//   - [ISignpostRenderServerRenderInterval.ImageQueueSampleEvents]
-//   - [ISignpostRenderServerRenderInterval.SetImageQueueSampleEvents]
+//   - [ISignpostRenderServerRenderInterval.CachingLayersRerenderCount]
 //   - [ISignpostRenderServerRenderInterval.ClientDrawableIntervals]
 //   - [ISignpostRenderServerRenderInterval.SetClientDrawableIntervals]
-//   - [ISignpostRenderServerRenderInterval.FrameSeed]
-//   - [ISignpostRenderServerRenderInterval.DisplayRefreshIntervalMachContinuousTime]
-//   - [ISignpostRenderServerRenderInterval.DisplayID]
-//   - [ISignpostRenderServerRenderInterval.HasOffScreenPassCount]
-//   - [ISignpostRenderServerRenderInterval.OffScreenPassCount]
 //   - [ISignpostRenderServerRenderInterval.DidSkipRender]
-//   - [ISignpostRenderServerRenderInterval.RenderSkipReason]
+//   - [ISignpostRenderServerRenderInterval.DisplayID]
+//   - [ISignpostRenderServerRenderInterval.DisplayRefreshIntervalMachContinuousTime]
+//   - [ISignpostRenderServerRenderInterval.FallbackShaderDrawCount]
+//   - [ISignpostRenderServerRenderInterval.FrameLifetime]
+//   - [ISignpostRenderServerRenderInterval.SetFrameLifetime]
+//   - [ISignpostRenderServerRenderInterval.FrameSeed]
+//   - [ISignpostRenderServerRenderInterval.HasOffScreenPassCount]
+//   - [ISignpostRenderServerRenderInterval.ImageQueueSampleEvents]
+//   - [ISignpostRenderServerRenderInterval.SetImageQueueSampleEvents]
+//   - [ISignpostRenderServerRenderInterval.OffScreenPassCount]
 //   - [ISignpostRenderServerRenderInterval.RenderServerPID]
 //   - [ISignpostRenderServerRenderInterval.RenderServerTID]
+//   - [ISignpostRenderServerRenderInterval.RenderSkipReason]
 //   - [ISignpostRenderServerRenderInterval.SynchronousMetalShaderCompileCount]
-//   - [ISignpostRenderServerRenderInterval.CachingLayersRerenderCount]
-//   - [ISignpostRenderServerRenderInterval.FallbackShaderDrawCount]
-//   - [ISignpostRenderServerRenderInterval.PotentiallyLong]
+//   - [ISignpostRenderServerRenderInterval.InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount]
+//   - [ISignpostRenderServerRenderInterval.InitWithRenderServerRenderInterval]
+//   - [ISignpostRenderServerRenderInterval.IsPotentiallyLong]
 type ISignpostRenderServerRenderInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	IsPotentiallyLong() bool
-	InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount(interval objectivec.IObject, seed uint32, reason objectivec.IObject, interval2 uint64, id uint32, count uint16, count2 byte, count3 byte, count4 byte) SignpostRenderServerRenderInterval
-	InitWithRenderServerRenderInterval(interval objectivec.IObject) SignpostRenderServerRenderInterval
-	FrameLifetime() ISignpostFrameLifetimeInterval
-	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
-	ImageQueueSampleEvents() foundation.INSArray
-	SetImageQueueSampleEvents(value foundation.INSArray)
+	CachingLayersRerenderCount() foundation.NSNumber
 	ClientDrawableIntervals() foundation.INSArray
 	SetClientDrawableIntervals(value foundation.INSArray)
-	FrameSeed() uint32
-	DisplayRefreshIntervalMachContinuousTime() uint64
-	DisplayID() uint32
-	HasOffScreenPassCount() bool
-	OffScreenPassCount() uint32
 	DidSkipRender() bool
-	RenderSkipReason() string
-	RenderServerPID() int
-	RenderServerTID() uint64
-	SynchronousMetalShaderCompileCount() foundation.NSNumber
-	CachingLayersRerenderCount() foundation.NSNumber
+	DisplayID() uint32
+	DisplayRefreshIntervalMachContinuousTime() uint64
 	FallbackShaderDrawCount() foundation.NSNumber
-	PotentiallyLong() bool
+	FrameLifetime() ISignpostFrameLifetimeInterval
+	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
+	FrameSeed() uint32
+	HasOffScreenPassCount() bool
+	ImageQueueSampleEvents() foundation.INSArray
+	SetImageQueueSampleEvents(value foundation.INSArray)
+	OffScreenPassCount() uint32
+	RenderServerPID() int32
+	RenderServerTID() uint64
+	RenderSkipReason() string
+	SynchronousMetalShaderCompileCount() foundation.NSNumber
+	InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount(interval objectivec.IObject, seed uint32, reason objectivec.IObject, interval2 uint64, id uint32, count uint16, count2 byte, count3 byte, count4 byte) SignpostRenderServerRenderInterval
+	InitWithRenderServerRenderInterval(interval objectivec.IObject) SignpostRenderServerRenderInterval
+	IsPotentiallyLong() bool
 }
 
 // Init initializes the instance.
@@ -177,10 +174,6 @@ func NewSignpostRenderServerRenderIntervalWithStartMCTEndMCTTimebaseRatio(mct ui
 	return SignpostRenderServerRenderIntervalFromID(rv)
 }
 
-func (s SignpostRenderServerRenderInterval) IsPotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
-	return rv
-}
 func (s SignpostRenderServerRenderInterval) InitWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount(interval objectivec.IObject, seed uint32, reason objectivec.IObject, interval2 uint64, id uint32, count uint16, count2 byte, count3 byte, count4 byte) SignpostRenderServerRenderInterval {
 	rv := objc.SendIfResponds[SignpostRenderServerRenderInterval](s.ID, objc.Sel("initWithInterval:frameSeed:renderSkipReason:refreshInterval:displayID:passCount:compileCount:cacheMissCount:fallbackDrawCount:"), interval, seed, reason, interval2, id, count, count2, count3, count4)
 	return rv
@@ -190,19 +183,9 @@ func (s SignpostRenderServerRenderInterval) InitWithRenderServerRenderInterval(i
 	return rv
 }
 
-func (s SignpostRenderServerRenderInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
-	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
-}
-func (s SignpostRenderServerRenderInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
-}
-func (s SignpostRenderServerRenderInterval) ImageQueueSampleEvents() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("imageQueueSampleEvents"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostRenderServerRenderInterval) SetImageQueueSampleEvents(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEvents:"), value)
+func (s SignpostRenderServerRenderInterval) CachingLayersRerenderCount() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cachingLayersRerenderCount"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SignpostRenderServerRenderInterval) ClientDrawableIntervals() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientDrawableIntervals"))
@@ -211,55 +194,65 @@ func (s SignpostRenderServerRenderInterval) ClientDrawableIntervals() foundation
 func (s SignpostRenderServerRenderInterval) SetClientDrawableIntervals(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervals:"), value)
 }
-func (s SignpostRenderServerRenderInterval) FrameSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
-	return rv
-}
-func (s SignpostRenderServerRenderInterval) DisplayRefreshIntervalMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("displayRefreshIntervalMachContinuousTime"))
+func (s SignpostRenderServerRenderInterval) DidSkipRender() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("didSkipRender"))
 	return rv
 }
 func (s SignpostRenderServerRenderInterval) DisplayID() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("displayID"))
 	return rv
 }
+func (s SignpostRenderServerRenderInterval) DisplayRefreshIntervalMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("displayRefreshIntervalMachContinuousTime"))
+	return rv
+}
+func (s SignpostRenderServerRenderInterval) FallbackShaderDrawCount() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("fallbackShaderDrawCount"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostRenderServerRenderInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
+	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
+}
+func (s SignpostRenderServerRenderInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
+}
+func (s SignpostRenderServerRenderInterval) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+	return rv
+}
 func (s SignpostRenderServerRenderInterval) HasOffScreenPassCount() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasOffScreenPassCount"))
 	return rv
+}
+func (s SignpostRenderServerRenderInterval) ImageQueueSampleEvents() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("imageQueueSampleEvents"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostRenderServerRenderInterval) SetImageQueueSampleEvents(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEvents:"), value)
 }
 func (s SignpostRenderServerRenderInterval) OffScreenPassCount() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("offScreenPassCount"))
 	return rv
 }
-func (s SignpostRenderServerRenderInterval) DidSkipRender() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("didSkipRender"))
+func (s SignpostRenderServerRenderInterval) IsPotentiallyLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
 	return rv
 }
-func (s SignpostRenderServerRenderInterval) RenderSkipReason() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderSkipReason"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostRenderServerRenderInterval) RenderServerPID() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("renderServerPID"))
+func (s SignpostRenderServerRenderInterval) RenderServerPID() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("renderServerPID"))
 	return rv
 }
 func (s SignpostRenderServerRenderInterval) RenderServerTID() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("renderServerTID"))
 	return rv
 }
+func (s SignpostRenderServerRenderInterval) RenderSkipReason() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderSkipReason"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (s SignpostRenderServerRenderInterval) SynchronousMetalShaderCompileCount() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("synchronousMetalShaderCompileCount"))
 	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostRenderServerRenderInterval) CachingLayersRerenderCount() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cachingLayersRerenderCount"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostRenderServerRenderInterval) FallbackShaderDrawCount() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("fallbackShaderDrawCount"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostRenderServerRenderInterval) PotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("potentiallyLong"))
-	return rv
 }

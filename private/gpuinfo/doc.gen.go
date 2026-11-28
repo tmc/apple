@@ -1,6 +1,12 @@
 // Code generated from Apple documentation for gpuinfo. DO NOT EDIT.
 
 // Package gpuinfo provides Go bindings for the gpuinfo framework.
+//
+// # Key Types
+//
+//   - [GPUDebugRetainedReportingData]
+//   - [GPURawCounterSelect]
+//   - [GPURawCounterSourceTriggerSelect]
 package gpuinfo
 
 import (

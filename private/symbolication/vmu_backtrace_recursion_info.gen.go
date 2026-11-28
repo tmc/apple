@@ -44,16 +44,16 @@ func (vc VMUBacktraceRecursionInfoClass) Alloc() VMUBacktraceRecursionInfo {
 
 // # Methods
 //
-//   - [VMUBacktraceRecursionInfo.Dictionary]
-//   - [VMUBacktraceRecursionInfo.InitWithDictionary]
-//   - [VMUBacktraceRecursionInfo.KeyPC]
-//   - [VMUBacktraceRecursionInfo.SetKeyPC]
-//   - [VMUBacktraceRecursionInfo.HottestElided]
-//   - [VMUBacktraceRecursionInfo.SetHottestElided]
 //   - [VMUBacktraceRecursionInfo.ColdestElided]
 //   - [VMUBacktraceRecursionInfo.SetColdestElided]
 //   - [VMUBacktraceRecursionInfo.Depth]
 //   - [VMUBacktraceRecursionInfo.SetDepth]
+//   - [VMUBacktraceRecursionInfo.Dictionary]
+//   - [VMUBacktraceRecursionInfo.HottestElided]
+//   - [VMUBacktraceRecursionInfo.SetHottestElided]
+//   - [VMUBacktraceRecursionInfo.KeyPC]
+//   - [VMUBacktraceRecursionInfo.SetKeyPC]
+//   - [VMUBacktraceRecursionInfo.InitWithDictionary]
 type VMUBacktraceRecursionInfo struct {
 	objectivec.Object
 }
@@ -70,31 +70,31 @@ var _ IVMUBacktraceRecursionInfo = VMUBacktraceRecursionInfo{}
 //
 // # Methods
 //
-//   - [IVMUBacktraceRecursionInfo.Dictionary]
-//   - [IVMUBacktraceRecursionInfo.InitWithDictionary]
-//   - [IVMUBacktraceRecursionInfo.KeyPC]
-//   - [IVMUBacktraceRecursionInfo.SetKeyPC]
-//   - [IVMUBacktraceRecursionInfo.HottestElided]
-//   - [IVMUBacktraceRecursionInfo.SetHottestElided]
 //   - [IVMUBacktraceRecursionInfo.ColdestElided]
 //   - [IVMUBacktraceRecursionInfo.SetColdestElided]
 //   - [IVMUBacktraceRecursionInfo.Depth]
 //   - [IVMUBacktraceRecursionInfo.SetDepth]
+//   - [IVMUBacktraceRecursionInfo.Dictionary]
+//   - [IVMUBacktraceRecursionInfo.HottestElided]
+//   - [IVMUBacktraceRecursionInfo.SetHottestElided]
+//   - [IVMUBacktraceRecursionInfo.KeyPC]
+//   - [IVMUBacktraceRecursionInfo.SetKeyPC]
+//   - [IVMUBacktraceRecursionInfo.InitWithDictionary]
 type IVMUBacktraceRecursionInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dictionary() objectivec.IObject
-	InitWithDictionary(dictionary objectivec.IObject) VMUBacktraceRecursionInfo
-	KeyPC() uint64
-	SetKeyPC(value uint64)
-	HottestElided() uint32
-	SetHottestElided(value uint32)
 	ColdestElided() uint32
 	SetColdestElided(value uint32)
 	Depth() uint32
 	SetDepth(value uint32)
+	Dictionary() objectivec.IObject
+	HottestElided() uint32
+	SetHottestElided(value uint32)
+	KeyPC() uint64
+	SetKeyPC(value uint64)
+	InitWithDictionary(dictionary objectivec.IObject) VMUBacktraceRecursionInfo
 }
 
 // Init initializes the instance.
@@ -131,20 +131,6 @@ func (v VMUBacktraceRecursionInfo) InitWithDictionary(dictionary objectivec.IObj
 	return rv
 }
 
-func (v VMUBacktraceRecursionInfo) KeyPC() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("keyPC"))
-	return rv
-}
-func (v VMUBacktraceRecursionInfo) SetKeyPC(value uint64) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setKeyPC:"), value)
-}
-func (v VMUBacktraceRecursionInfo) HottestElided() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("hottestElided"))
-	return rv
-}
-func (v VMUBacktraceRecursionInfo) SetHottestElided(value uint32) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setHottestElided:"), value)
-}
 func (v VMUBacktraceRecursionInfo) ColdestElided() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("coldestElided"))
 	return rv
@@ -158,4 +144,18 @@ func (v VMUBacktraceRecursionInfo) Depth() uint32 {
 }
 func (v VMUBacktraceRecursionInfo) SetDepth(value uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDepth:"), value)
+}
+func (v VMUBacktraceRecursionInfo) HottestElided() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("hottestElided"))
+	return rv
+}
+func (v VMUBacktraceRecursionInfo) SetHottestElided(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setHottestElided:"), value)
+}
+func (v VMUBacktraceRecursionInfo) KeyPC() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("keyPC"))
+	return rv
+}
+func (v VMUBacktraceRecursionInfo) SetKeyPC(value uint64) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setKeyPC:"), value)
 }

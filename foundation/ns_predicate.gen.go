@@ -413,6 +413,16 @@ func (p NSPredicate) AllowEvaluationWithValidatorError(validator NSPredicateVali
 
 }
 
+// AllowEvaluationWithValidatorErrorChecked calls AllowEvaluationWithValidatorError if the receiver responds to allowEvaluationWithValidator:error:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p NSPredicate) AllowEvaluationWithValidatorErrorChecked(validator NSPredicateValidating) (bool, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("allowEvaluationWithValidator:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "allowEvaluationWithValidator:error:"}
+		return false, err
+	}
+	return p.AllowEvaluationWithValidatorError(validator)
+}
+
 // Encodes the receiver using a given archiver.
 //
 // coder: An archiver object.

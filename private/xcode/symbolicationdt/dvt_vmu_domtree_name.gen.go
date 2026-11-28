@@ -45,8 +45,8 @@ func (dc DvtVMUDomtreeNameClass) Alloc() DvtVMUDomtreeName {
 // # Methods
 //
 //   - [DvtVMUDomtreeName.AsArray]
-//   - [DvtVMUDomtreeName.InitWithDict]
 //   - [DvtVMUDomtreeName.InitWithArray]
+//   - [DvtVMUDomtreeName.InitWithDict]
 type DvtVMUDomtreeName struct {
 	objectivec.Object
 }
@@ -67,16 +67,16 @@ var _ IDvtVMUDomtreeName = DvtVMUDomtreeName{}
 // # Methods
 //
 //   - [IDvtVMUDomtreeName.AsArray]
-//   - [IDvtVMUDomtreeName.InitWithDict]
 //   - [IDvtVMUDomtreeName.InitWithArray]
+//   - [IDvtVMUDomtreeName.InitWithDict]
 type IDvtVMUDomtreeName interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	AsArray() objectivec.IObject
-	InitWithDict(dict objectivec.IObject) DvtVMUDomtreeName
 	InitWithArray(array objectivec.IObject) DvtVMUDomtreeName
+	InitWithDict(dict objectivec.IObject) DvtVMUDomtreeName
 }
 
 // Init initializes the instance.
@@ -98,13 +98,13 @@ func NewDvtVMUDomtreeName() DvtVMUDomtreeName {
 	return rv
 }
 
-func NewDVT_VMUDomtreeNameWithArray(array objectivec.IObject) DvtVMUDomtreeName {
+func NewDvtVMUDomtreeNameWithArray(array objectivec.IObject) DvtVMUDomtreeName {
 	instance := getDvtVMUDomtreeNameClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:"), array)
 	return DvtVMUDomtreeNameFromID(rv)
 }
 
-func NewDVT_VMUDomtreeNameWithDict(dict objectivec.IObject) DvtVMUDomtreeName {
+func NewDvtVMUDomtreeNameWithDict(dict objectivec.IObject) DvtVMUDomtreeName {
 	instance := getDvtVMUDomtreeNameClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return DvtVMUDomtreeNameFromID(rv)
@@ -114,11 +114,11 @@ func (d DvtVMUDomtreeName) AsArray() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("asArray"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUDomtreeName) InitWithDict(dict objectivec.IObject) DvtVMUDomtreeName {
-	rv := objc.SendIfResponds[DvtVMUDomtreeName](d.ID, objc.Sel("initWithDict:"), dict)
-	return rv
-}
 func (d DvtVMUDomtreeName) InitWithArray(array objectivec.IObject) DvtVMUDomtreeName {
 	rv := objc.SendIfResponds[DvtVMUDomtreeName](d.ID, objc.Sel("initWithArray:"), array)
+	return rv
+}
+func (d DvtVMUDomtreeName) InitWithDict(dict objectivec.IObject) DvtVMUDomtreeName {
+	rv := objc.SendIfResponds[DvtVMUDomtreeName](d.ID, objc.Sel("initWithDict:"), dict)
 	return rv
 }

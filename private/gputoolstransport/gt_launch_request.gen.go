@@ -45,20 +45,20 @@ func (gc GTLaunchRequestClass) Alloc() GTLaunchRequest {
 
 // # Methods
 //
-//   - [GTLaunchRequest.EncodeWithCoder]
-//   - [GTLaunchRequest.InitWithCoder]
-//   - [GTLaunchRequest.Environment]
-//   - [GTLaunchRequest.SetEnvironment]
 //   - [GTLaunchRequest.Arguments]
 //   - [GTLaunchRequest.SetArguments]
 //   - [GTLaunchRequest.DeviceUDID]
 //   - [GTLaunchRequest.SetDeviceUDID]
-//   - [GTLaunchRequest.SessionUUID]
-//   - [GTLaunchRequest.SetSessionUUID]
-//   - [GTLaunchRequest.PreferXPCService]
-//   - [GTLaunchRequest.SetPreferXPCService]
 //   - [GTLaunchRequest.DisableDisplay]
 //   - [GTLaunchRequest.SetDisableDisplay]
+//   - [GTLaunchRequest.EncodeWithCoder]
+//   - [GTLaunchRequest.Environment]
+//   - [GTLaunchRequest.SetEnvironment]
+//   - [GTLaunchRequest.PreferXPCService]
+//   - [GTLaunchRequest.SetPreferXPCService]
+//   - [GTLaunchRequest.SessionUUID]
+//   - [GTLaunchRequest.SetSessionUUID]
+//   - [GTLaunchRequest.InitWithCoder]
 type GTLaunchRequest struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ IGTLaunchRequest = GTLaunchRequest{}
 //
 // # Methods
 //
-//   - [IGTLaunchRequest.EncodeWithCoder]
-//   - [IGTLaunchRequest.InitWithCoder]
-//   - [IGTLaunchRequest.Environment]
-//   - [IGTLaunchRequest.SetEnvironment]
 //   - [IGTLaunchRequest.Arguments]
 //   - [IGTLaunchRequest.SetArguments]
 //   - [IGTLaunchRequest.DeviceUDID]
 //   - [IGTLaunchRequest.SetDeviceUDID]
-//   - [IGTLaunchRequest.SessionUUID]
-//   - [IGTLaunchRequest.SetSessionUUID]
-//   - [IGTLaunchRequest.PreferXPCService]
-//   - [IGTLaunchRequest.SetPreferXPCService]
 //   - [IGTLaunchRequest.DisableDisplay]
 //   - [IGTLaunchRequest.SetDisableDisplay]
+//   - [IGTLaunchRequest.EncodeWithCoder]
+//   - [IGTLaunchRequest.Environment]
+//   - [IGTLaunchRequest.SetEnvironment]
+//   - [IGTLaunchRequest.PreferXPCService]
+//   - [IGTLaunchRequest.SetPreferXPCService]
+//   - [IGTLaunchRequest.SessionUUID]
+//   - [IGTLaunchRequest.SetSessionUUID]
+//   - [IGTLaunchRequest.InitWithCoder]
 type IGTLaunchRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTLaunchRequest
-	Environment() foundation.INSDictionary
-	SetEnvironment(value foundation.INSDictionary)
 	Arguments() foundation.INSArray
 	SetArguments(value foundation.INSArray)
 	DeviceUDID() string
 	SetDeviceUDID(value string)
-	SessionUUID() foundation.NSUUID
-	SetSessionUUID(value foundation.NSUUID)
-	PreferXPCService() bool
-	SetPreferXPCService(value bool)
 	DisableDisplay() bool
 	SetDisableDisplay(value bool)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Environment() foundation.INSDictionary
+	SetEnvironment(value foundation.INSDictionary)
+	PreferXPCService() bool
+	SetPreferXPCService(value bool)
+	SessionUUID() foundation.NSUUID
+	SetSessionUUID(value foundation.NSUUID)
+	InitWithCoder(coder foundation.INSCoder) GTLaunchRequest
 }
 
 // Init initializes the instance.
@@ -148,13 +148,6 @@ func (_GTLaunchRequestClass GTLaunchRequestClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (g GTLaunchRequest) Environment() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("environment"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (g GTLaunchRequest) SetEnvironment(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnvironment:"), value)
-}
 func (g GTLaunchRequest) Arguments() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("arguments"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -169,12 +162,19 @@ func (g GTLaunchRequest) DeviceUDID() string {
 func (g GTLaunchRequest) SetDeviceUDID(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDeviceUDID:"), objc.String(value))
 }
-func (g GTLaunchRequest) SessionUUID() foundation.NSUUID {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sessionUUID"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
+func (g GTLaunchRequest) DisableDisplay() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableDisplay"))
+	return rv
 }
-func (g GTLaunchRequest) SetSessionUUID(value foundation.NSUUID) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionUUID:"), value)
+func (g GTLaunchRequest) SetDisableDisplay(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableDisplay:"), value)
+}
+func (g GTLaunchRequest) Environment() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("environment"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (g GTLaunchRequest) SetEnvironment(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnvironment:"), value)
 }
 func (g GTLaunchRequest) PreferXPCService() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("preferXPCService"))
@@ -183,10 +183,10 @@ func (g GTLaunchRequest) PreferXPCService() bool {
 func (g GTLaunchRequest) SetPreferXPCService(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreferXPCService:"), value)
 }
-func (g GTLaunchRequest) DisableDisplay() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableDisplay"))
-	return rv
+func (g GTLaunchRequest) SessionUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sessionUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
 }
-func (g GTLaunchRequest) SetDisableDisplay(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableDisplay:"), value)
+func (g GTLaunchRequest) SetSessionUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionUUID:"), value)
 }

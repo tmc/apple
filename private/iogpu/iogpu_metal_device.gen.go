@@ -413,11 +413,11 @@ func (i IOGPUMetalDevice) AkResourceListPool() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffset(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:"), length, options, alignment, index, index2, unsafe.Pointer(offset))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:"), length, options, alignment, index, index2, offset)
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffsetParentAddressParentLength(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64, address uint64, length2 uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:parentAddress:parentLength:"), length, options, alignment, index, index2, unsafe.Pointer(offset), address, length2)
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:parentAddress:parentLength:"), length, options, alignment, index, index2, offset, address, length2)
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) CmdBufArgsSize() uint32 {
@@ -432,16 +432,16 @@ func (i IOGPUMetalDevice) DeviceRef() uintptr {
 	return rv
 }
 func (i IOGPUMetalDevice) GetBuiltInGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBuiltInGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
+	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBuiltInGPUProperties:transferRate:"), gPUProperties, rate)
 }
 func (i IOGPUMetalDevice) GetExternalGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getExternalGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
+	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getExternalGPUProperties:transferRate:"), gPUProperties, rate)
 }
 func (i IOGPUMetalDevice) GetSlottedGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getSlottedGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
+	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getSlottedGPUProperties:transferRate:"), gPUProperties, rate)
 }
 func (i IOGPUMetalDevice) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32 {
-	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
+	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), mode, width, height, id)
 	return rv
 }
 func (i IOGPUMetalDevice) IndirectArgumentBufferDecodingData() objectivec.IObject {

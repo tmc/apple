@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -42,6 +43,10 @@ func (cc CaptureMPSExternalMatrixFullyConnectedClass) Alloc() CaptureMPSExternal
 	return rv
 }
 
+// # Methods
+//
+//   - [CaptureMPSExternalMatrixFullyConnected.EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterC]
+//   - [CaptureMPSExternalMatrixFullyConnected.EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterCPredicationBufferPredicationOffset]
 type CaptureMPSExternalMatrixFullyConnected struct {
 	CaptureMPSExternalPluginBase
 }
@@ -55,8 +60,18 @@ func CaptureMPSExternalMatrixFullyConnectedFromID(id objc.ID) CaptureMPSExternal
 var _ ICaptureMPSExternalMatrixFullyConnected = CaptureMPSExternalMatrixFullyConnected{}
 
 // An interface definition for the [CaptureMPSExternalMatrixFullyConnected] class.
+//
+// # Methods
+//
+//   - [ICaptureMPSExternalMatrixFullyConnected.EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterC]
+//   - [ICaptureMPSExternalMatrixFullyConnected.EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterCPredicationBufferPredicationOffset]
 type ICaptureMPSExternalMatrixFullyConnected interface {
 	ICaptureMPSExternalPluginBase
+
+	// Topic: Methods
+
+	EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterC(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, info unsafe.Pointer, matrix2 objectivec.IObject, info2 unsafe.Pointer, vector objectivec.IObject, info3 unsafe.Pointer, matrix3 objectivec.IObject, info4 unsafe.Pointer, alpha float64, vectors uint64, channels uint64, channels2 uint64, type_ int32, a float32, b float32, c float32) uint64
+	EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterCPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, info unsafe.Pointer, matrix2 objectivec.IObject, info2 unsafe.Pointer, vector objectivec.IObject, info3 unsafe.Pointer, matrix3 objectivec.IObject, info4 unsafe.Pointer, alpha float64, vectors uint64, channels uint64, channels2 uint64, type_ int32, a float32, b float32, c float32, buffer2 objectivec.IObject, offset uint64) uint64
 }
 
 // Init initializes the instance.
@@ -82,4 +97,13 @@ func NewCaptureMPSExternalMatrixFullyConnectedWithBaseObjectCaptureDevice(object
 	instance := getCaptureMPSExternalMatrixFullyConnectedClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalMatrixFullyConnectedFromID(rv)
+}
+
+func (c_ CaptureMPSExternalMatrixFullyConnected) EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterC(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, info unsafe.Pointer, matrix2 objectivec.IObject, info2 unsafe.Pointer, vector objectivec.IObject, info3 unsafe.Pointer, matrix3 objectivec.IObject, info4 unsafe.Pointer, alpha float64, vectors uint64, channels uint64, channels2 uint64, type_ int32, a float32, b float32, c float32) uint64 {
+	rv := objc.SendIfResponds[uint64](c_.ID, objc.Sel("encodeToCommandBuffer:encoder:options:batchSize:inputMatrix:inputMatrixInfo:weightMatrix:weightMatrixInfo:biasVector:biasVectorInfo:resultMatrix:resultMatrixInfo:alpha:numberOfFeatureVectors:inputFeatureChannels:outputFeatureChannels:neuronType:neuronParameterA:neuronParameterB:neuronParameterC:"), buffer, encoder, options, size, matrix, info, matrix2, info2, vector, info3, matrix3, info4, alpha, vectors, channels, channels2, type_, a, b, c)
+	return rv
+}
+func (c_ CaptureMPSExternalMatrixFullyConnected) EncodeToCommandBufferEncoderOptionsBatchSizeInputMatrixInputMatrixInfoWeightMatrixWeightMatrixInfoBiasVectorBiasVectorInfoResultMatrixResultMatrixInfoAlphaNumberOfFeatureVectorsInputFeatureChannelsOutputFeatureChannelsNeuronTypeNeuronParameterANeuronParameterBNeuronParameterCPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, size uint64, matrix objectivec.IObject, info unsafe.Pointer, matrix2 objectivec.IObject, info2 unsafe.Pointer, vector objectivec.IObject, info3 unsafe.Pointer, matrix3 objectivec.IObject, info4 unsafe.Pointer, alpha float64, vectors uint64, channels uint64, channels2 uint64, type_ int32, a float32, b float32, c float32, buffer2 objectivec.IObject, offset uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c_.ID, objc.Sel("encodeToCommandBuffer:encoder:options:batchSize:inputMatrix:inputMatrixInfo:weightMatrix:weightMatrixInfo:biasVector:biasVectorInfo:resultMatrix:resultMatrixInfo:alpha:numberOfFeatureVectors:inputFeatureChannels:outputFeatureChannels:neuronType:neuronParameterA:neuronParameterB:neuronParameterC:predicationBuffer:predicationOffset:"), buffer, encoder, options, size, matrix, info, matrix2, info2, vector, info3, matrix3, info4, alpha, vectors, channels, channels2, type_, a, b, c, buffer2, offset)
+	return rv
 }

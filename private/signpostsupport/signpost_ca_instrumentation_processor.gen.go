@@ -3,8 +3,8 @@
 package signpostsupport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,62 +46,51 @@ func (sc SignpostCAInstrumentationProcessorClass) Alloc() SignpostCAInstrumentat
 
 // # Methods
 //
-//   - [SignpostCAInstrumentationProcessor.HandleSignpostInterval]
-//   - [SignpostCAInstrumentationProcessor._handleClientDrawableInterval]
-//   - [SignpostCAInstrumentationProcessor._updatesMatchingFrameLifetime]
-//   - [SignpostCAInstrumentationProcessor._handleUpdateSequenceInterval]
-//   - [SignpostCAInstrumentationProcessor.HandleDeviceReboot]
 //   - [SignpostCAInstrumentationProcessor._cleanupStateWithSeed]
-//   - [SignpostCAInstrumentationProcessor._removeOrphansFromQueuePreceedingMCTTimebaseRatio]
-//   - [SignpostCAInstrumentationProcessor._handleContextInfo]
-//   - [SignpostCAInstrumentationProcessor._handleRenderInterval]
-//   - [SignpostCAInstrumentationProcessor._handleFrameLifetimeInterval]
-//   - [SignpostCAInstrumentationProcessor._handleFrameLifetimeBeginIsLong]
-//   - [SignpostCAInstrumentationProcessor.HandleSignpostEvent]
-//   - [SignpostCAInstrumentationProcessor._handleFrameLatencyInterval]
+//   - [SignpostCAInstrumentationProcessor._handleClientDrawableInterval]
 //   - [SignpostCAInstrumentationProcessor._handleCommitInterval]
+//   - [SignpostCAInstrumentationProcessor._handleContextInfo]
+//   - [SignpostCAInstrumentationProcessor._handleFrameLatencyInterval]
+//   - [SignpostCAInstrumentationProcessor._handleFrameLifetimeBeginIsLong]
+//   - [SignpostCAInstrumentationProcessor._handleFrameLifetimeInterval]
 //   - [SignpostCAInstrumentationProcessor._handleImageQueueSampleEvent]
-//   - [SignpostCAInstrumentationProcessor._stateForFrameSeed]
-//   - [SignpostCAInstrumentationProcessor.HandleSignpostIntervalBegin]
-//   - [SignpostCAInstrumentationProcessor.NewConfiguredExtractor]
+//   - [SignpostCAInstrumentationProcessor._handleRenderInterval]
+//   - [SignpostCAInstrumentationProcessor._handleUpdateSequenceInterval]
+//   - [SignpostCAInstrumentationProcessor._removeOrphansFromQueuePreceedingMCTTimebaseRatio]
 //   - [SignpostCAInstrumentationProcessor._renderStateForFrameSeed]
-//   - [SignpostCAInstrumentationProcessor.FrameSeedToAccumulatedStateDict]
-//   - [SignpostCAInstrumentationProcessor.FrameSeedToAccumulatedRenderStateDict]
-//   - [SignpostCAInstrumentationProcessor.QueueIDToSurfaceIDToClientDrawableIntervalDict]
-//   - [SignpostCAInstrumentationProcessor.QueueCommitIntervals]
-//   - [SignpostCAInstrumentationProcessor.QueueUpdateIntervals]
-//   - [SignpostCAInstrumentationProcessor.PreviousFrameLifetime]
-//   - [SignpostCAInstrumentationProcessor.SetPreviousFrameLifetime]
-//   - [SignpostCAInstrumentationProcessor.CurLongFrameLifetimeBegin]
-//   - [SignpostCAInstrumentationProcessor.SetCurLongFrameLifetimeBegin]
+//   - [SignpostCAInstrumentationProcessor._stateForFrameSeed]
+//   - [SignpostCAInstrumentationProcessor._updatesMatchingFrameLifetime]
 //   - [SignpostCAInstrumentationProcessor.CurFrameLifetimeBegin]
 //   - [SignpostCAInstrumentationProcessor.SetCurFrameLifetimeBegin]
 //   - [SignpostCAInstrumentationProcessor.CurFrameSeed]
 //   - [SignpostCAInstrumentationProcessor.SetCurFrameSeed]
+//   - [SignpostCAInstrumentationProcessor.CurLongFrameLifetimeBegin]
+//   - [SignpostCAInstrumentationProcessor.SetCurLongFrameLifetimeBegin]
+//   - [SignpostCAInstrumentationProcessor.FrameSeedToAccumulatedRenderStateDict]
+//   - [SignpostCAInstrumentationProcessor.FrameSeedToAccumulatedStateDict]
+//   - [SignpostCAInstrumentationProcessor.HandleDeviceReboot]
+//   - [SignpostCAInstrumentationProcessor.HandleSignpostEvent]
+//   - [SignpostCAInstrumentationProcessor.HandleSignpostInterval]
+//   - [SignpostCAInstrumentationProcessor.HandleSignpostIntervalBegin]
 //   - [SignpostCAInstrumentationProcessor.IsConciseFormat]
 //   - [SignpostCAInstrumentationProcessor.SetIsConciseFormat]
-//   - [SignpostCAInstrumentationProcessor.UpdateIntervalBlock]
-//   - [SignpostCAInstrumentationProcessor.SetUpdateIntervalBlock]
-//   - [SignpostCAInstrumentationProcessor.CommitIntervalBlock]
-//   - [SignpostCAInstrumentationProcessor.SetCommitIntervalBlock]
-//   - [SignpostCAInstrumentationProcessor.ClientDrawableIntervalBlock]
+//   - [SignpostCAInstrumentationProcessor.NewConfiguredExtractor]
+//   - [SignpostCAInstrumentationProcessor.PreviousFrameLifetime]
+//   - [SignpostCAInstrumentationProcessor.SetPreviousFrameLifetime]
+//   - [SignpostCAInstrumentationProcessor.QueueCommitIntervals]
+//   - [SignpostCAInstrumentationProcessor.QueueIDToSurfaceIDToClientDrawableIntervalDict]
+//   - [SignpostCAInstrumentationProcessor.QueueUpdateIntervals]
 //   - [SignpostCAInstrumentationProcessor.SetClientDrawableIntervalBlock]
-//   - [SignpostCAInstrumentationProcessor.TransactionLifetimeBlock]
-//   - [SignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock]
-//   - [SignpostCAInstrumentationProcessor.FrameLatencyBlock]
-//   - [SignpostCAInstrumentationProcessor.SetFrameLatencyBlock]
-//   - [SignpostCAInstrumentationProcessor.HidLatencyBlock]
-//   - [SignpostCAInstrumentationProcessor.SetHidLatencyBlock]
-//   - [SignpostCAInstrumentationProcessor.RenderBlock]
-//   - [SignpostCAInstrumentationProcessor.SetRenderBlock]
-//   - [SignpostCAInstrumentationProcessor.GpuBlock]
-//   - [SignpostCAInstrumentationProcessor.SetGpuBlock]
-//   - [SignpostCAInstrumentationProcessor.FrameLifetimeBlock]
-//   - [SignpostCAInstrumentationProcessor.SetFrameLifetimeBlock]
-//   - [SignpostCAInstrumentationProcessor.ContextInfoBlock]
+//   - [SignpostCAInstrumentationProcessor.SetCommitIntervalBlock]
 //   - [SignpostCAInstrumentationProcessor.SetContextInfoBlock]
-//   - [SignpostCAInstrumentationProcessor.ImageQueueSampleEventBlock]
+//   - [SignpostCAInstrumentationProcessor.SetFrameLatencyBlock]
+//   - [SignpostCAInstrumentationProcessor.SetFrameLifetimeBlock]
+//   - [SignpostCAInstrumentationProcessor.SetGpuBlock]
+//   - [SignpostCAInstrumentationProcessor.SetHidLatencyBlock]
 //   - [SignpostCAInstrumentationProcessor.SetImageQueueSampleEventBlock]
+//   - [SignpostCAInstrumentationProcessor.SetRenderBlock]
+//   - [SignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock]
+//   - [SignpostCAInstrumentationProcessor.SetUpdateIntervalBlock]
 type SignpostCAInstrumentationProcessor struct {
 	objectivec.Object
 }
@@ -118,123 +107,101 @@ var _ ISignpostCAInstrumentationProcessor = SignpostCAInstrumentationProcessor{}
 //
 // # Methods
 //
-//   - [ISignpostCAInstrumentationProcessor.HandleSignpostInterval]
-//   - [ISignpostCAInstrumentationProcessor._handleClientDrawableInterval]
-//   - [ISignpostCAInstrumentationProcessor._updatesMatchingFrameLifetime]
-//   - [ISignpostCAInstrumentationProcessor._handleUpdateSequenceInterval]
-//   - [ISignpostCAInstrumentationProcessor.HandleDeviceReboot]
 //   - [ISignpostCAInstrumentationProcessor._cleanupStateWithSeed]
-//   - [ISignpostCAInstrumentationProcessor._removeOrphansFromQueuePreceedingMCTTimebaseRatio]
-//   - [ISignpostCAInstrumentationProcessor._handleContextInfo]
-//   - [ISignpostCAInstrumentationProcessor._handleRenderInterval]
-//   - [ISignpostCAInstrumentationProcessor._handleFrameLifetimeInterval]
-//   - [ISignpostCAInstrumentationProcessor._handleFrameLifetimeBeginIsLong]
-//   - [ISignpostCAInstrumentationProcessor.HandleSignpostEvent]
-//   - [ISignpostCAInstrumentationProcessor._handleFrameLatencyInterval]
+//   - [ISignpostCAInstrumentationProcessor._handleClientDrawableInterval]
 //   - [ISignpostCAInstrumentationProcessor._handleCommitInterval]
+//   - [ISignpostCAInstrumentationProcessor._handleContextInfo]
+//   - [ISignpostCAInstrumentationProcessor._handleFrameLatencyInterval]
+//   - [ISignpostCAInstrumentationProcessor._handleFrameLifetimeBeginIsLong]
+//   - [ISignpostCAInstrumentationProcessor._handleFrameLifetimeInterval]
 //   - [ISignpostCAInstrumentationProcessor._handleImageQueueSampleEvent]
-//   - [ISignpostCAInstrumentationProcessor._stateForFrameSeed]
-//   - [ISignpostCAInstrumentationProcessor.HandleSignpostIntervalBegin]
-//   - [ISignpostCAInstrumentationProcessor.NewConfiguredExtractor]
+//   - [ISignpostCAInstrumentationProcessor._handleRenderInterval]
+//   - [ISignpostCAInstrumentationProcessor._handleUpdateSequenceInterval]
+//   - [ISignpostCAInstrumentationProcessor._removeOrphansFromQueuePreceedingMCTTimebaseRatio]
 //   - [ISignpostCAInstrumentationProcessor._renderStateForFrameSeed]
-//   - [ISignpostCAInstrumentationProcessor.FrameSeedToAccumulatedStateDict]
-//   - [ISignpostCAInstrumentationProcessor.FrameSeedToAccumulatedRenderStateDict]
-//   - [ISignpostCAInstrumentationProcessor.QueueIDToSurfaceIDToClientDrawableIntervalDict]
-//   - [ISignpostCAInstrumentationProcessor.QueueCommitIntervals]
-//   - [ISignpostCAInstrumentationProcessor.QueueUpdateIntervals]
-//   - [ISignpostCAInstrumentationProcessor.PreviousFrameLifetime]
-//   - [ISignpostCAInstrumentationProcessor.SetPreviousFrameLifetime]
-//   - [ISignpostCAInstrumentationProcessor.CurLongFrameLifetimeBegin]
-//   - [ISignpostCAInstrumentationProcessor.SetCurLongFrameLifetimeBegin]
+//   - [ISignpostCAInstrumentationProcessor._stateForFrameSeed]
+//   - [ISignpostCAInstrumentationProcessor._updatesMatchingFrameLifetime]
 //   - [ISignpostCAInstrumentationProcessor.CurFrameLifetimeBegin]
 //   - [ISignpostCAInstrumentationProcessor.SetCurFrameLifetimeBegin]
 //   - [ISignpostCAInstrumentationProcessor.CurFrameSeed]
 //   - [ISignpostCAInstrumentationProcessor.SetCurFrameSeed]
+//   - [ISignpostCAInstrumentationProcessor.CurLongFrameLifetimeBegin]
+//   - [ISignpostCAInstrumentationProcessor.SetCurLongFrameLifetimeBegin]
+//   - [ISignpostCAInstrumentationProcessor.FrameSeedToAccumulatedRenderStateDict]
+//   - [ISignpostCAInstrumentationProcessor.FrameSeedToAccumulatedStateDict]
+//   - [ISignpostCAInstrumentationProcessor.HandleDeviceReboot]
+//   - [ISignpostCAInstrumentationProcessor.HandleSignpostEvent]
+//   - [ISignpostCAInstrumentationProcessor.HandleSignpostInterval]
+//   - [ISignpostCAInstrumentationProcessor.HandleSignpostIntervalBegin]
 //   - [ISignpostCAInstrumentationProcessor.IsConciseFormat]
 //   - [ISignpostCAInstrumentationProcessor.SetIsConciseFormat]
-//   - [ISignpostCAInstrumentationProcessor.UpdateIntervalBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetUpdateIntervalBlock]
-//   - [ISignpostCAInstrumentationProcessor.CommitIntervalBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetCommitIntervalBlock]
-//   - [ISignpostCAInstrumentationProcessor.ClientDrawableIntervalBlock]
+//   - [ISignpostCAInstrumentationProcessor.NewConfiguredExtractor]
+//   - [ISignpostCAInstrumentationProcessor.PreviousFrameLifetime]
+//   - [ISignpostCAInstrumentationProcessor.SetPreviousFrameLifetime]
+//   - [ISignpostCAInstrumentationProcessor.QueueCommitIntervals]
+//   - [ISignpostCAInstrumentationProcessor.QueueIDToSurfaceIDToClientDrawableIntervalDict]
+//   - [ISignpostCAInstrumentationProcessor.QueueUpdateIntervals]
 //   - [ISignpostCAInstrumentationProcessor.SetClientDrawableIntervalBlock]
-//   - [ISignpostCAInstrumentationProcessor.TransactionLifetimeBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock]
-//   - [ISignpostCAInstrumentationProcessor.FrameLatencyBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetFrameLatencyBlock]
-//   - [ISignpostCAInstrumentationProcessor.HidLatencyBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetHidLatencyBlock]
-//   - [ISignpostCAInstrumentationProcessor.RenderBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetRenderBlock]
-//   - [ISignpostCAInstrumentationProcessor.GpuBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetGpuBlock]
-//   - [ISignpostCAInstrumentationProcessor.FrameLifetimeBlock]
-//   - [ISignpostCAInstrumentationProcessor.SetFrameLifetimeBlock]
-//   - [ISignpostCAInstrumentationProcessor.ContextInfoBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetCommitIntervalBlock]
 //   - [ISignpostCAInstrumentationProcessor.SetContextInfoBlock]
-//   - [ISignpostCAInstrumentationProcessor.ImageQueueSampleEventBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetFrameLatencyBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetFrameLifetimeBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetGpuBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetHidLatencyBlock]
 //   - [ISignpostCAInstrumentationProcessor.SetImageQueueSampleEventBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetRenderBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock]
+//   - [ISignpostCAInstrumentationProcessor.SetUpdateIntervalBlock]
 type ISignpostCAInstrumentationProcessor interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	HandleSignpostInterval(interval objectivec.IObject) bool
-	_handleClientDrawableInterval(interval objectivec.IObject)
-	_updatesMatchingFrameLifetime(lifetime objectivec.IObject) objectivec.IObject
-	_handleUpdateSequenceInterval(interval objectivec.IObject)
-	HandleDeviceReboot()
 	_cleanupStateWithSeed(seed uint32)
-	_removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64)
-	_handleContextInfo(info objectivec.IObject)
-	_handleRenderInterval(interval objectivec.IObject)
-	_handleFrameLifetimeInterval(interval objectivec.IObject)
-	_handleFrameLifetimeBeginIsLong(begin objectivec.IObject, _long bool)
-	HandleSignpostEvent(event objectivec.IObject) bool
-	_handleFrameLatencyInterval(interval objectivec.IObject)
+	_handleClientDrawableInterval(interval objectivec.IObject)
 	_handleCommitInterval(interval objectivec.IObject)
+	_handleContextInfo(info objectivec.IObject)
+	_handleFrameLatencyInterval(interval objectivec.IObject)
+	_handleFrameLifetimeBeginIsLong(begin objectivec.IObject, long bool)
+	_handleFrameLifetimeInterval(interval objectivec.IObject)
 	_handleImageQueueSampleEvent(event objectivec.IObject)
-	_stateForFrameSeed(seed uint32) objectivec.IObject
-	HandleSignpostIntervalBegin(begin objectivec.IObject)
-	NewConfiguredExtractor() objectivec.IObject
+	_handleRenderInterval(interval objectivec.IObject)
+	_handleUpdateSequenceInterval(interval objectivec.IObject)
+	_removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64)
 	_renderStateForFrameSeed(seed uint32) objectivec.IObject
-	FrameSeedToAccumulatedStateDict() foundation.INSDictionary
-	FrameSeedToAccumulatedRenderStateDict() foundation.INSDictionary
-	QueueIDToSurfaceIDToClientDrawableIntervalDict() foundation.INSDictionary
-	QueueCommitIntervals() foundation.INSArray
-	QueueUpdateIntervals() foundation.INSArray
-	PreviousFrameLifetime() ISignpostFrameLifetimeInterval
-	SetPreviousFrameLifetime(value ISignpostFrameLifetimeInterval)
-	CurLongFrameLifetimeBegin() ISignpostEvent
-	SetCurLongFrameLifetimeBegin(value ISignpostEvent)
+	_stateForFrameSeed(seed uint32) objectivec.IObject
+	_updatesMatchingFrameLifetime(lifetime objectivec.IObject) objectivec.IObject
 	CurFrameLifetimeBegin() ISignpostEvent
 	SetCurFrameLifetimeBegin(value ISignpostEvent)
 	CurFrameSeed() uint32
 	SetCurFrameSeed(value uint32)
+	CurLongFrameLifetimeBegin() ISignpostEvent
+	SetCurLongFrameLifetimeBegin(value ISignpostEvent)
+	FrameSeedToAccumulatedRenderStateDict() foundation.INSDictionary
+	FrameSeedToAccumulatedStateDict() foundation.INSDictionary
+	HandleDeviceReboot()
+	HandleSignpostEvent(event objectivec.IObject) bool
+	HandleSignpostInterval(interval objectivec.IObject) bool
+	HandleSignpostIntervalBegin(begin objectivec.IObject)
 	IsConciseFormat() bool
 	SetIsConciseFormat(value bool)
-	UpdateIntervalBlock() unsafe.Pointer
-	SetUpdateIntervalBlock(value unsafe.Pointer)
-	CommitIntervalBlock() unsafe.Pointer
-	SetCommitIntervalBlock(value unsafe.Pointer)
-	ClientDrawableIntervalBlock() unsafe.Pointer
-	SetClientDrawableIntervalBlock(value unsafe.Pointer)
-	TransactionLifetimeBlock() unsafe.Pointer
-	SetTransactionLifetimeBlock(value unsafe.Pointer)
-	FrameLatencyBlock() unsafe.Pointer
-	SetFrameLatencyBlock(value unsafe.Pointer)
-	HidLatencyBlock() unsafe.Pointer
-	SetHidLatencyBlock(value unsafe.Pointer)
-	RenderBlock() unsafe.Pointer
-	SetRenderBlock(value unsafe.Pointer)
-	GpuBlock() unsafe.Pointer
-	SetGpuBlock(value unsafe.Pointer)
-	FrameLifetimeBlock() unsafe.Pointer
-	SetFrameLifetimeBlock(value unsafe.Pointer)
-	ContextInfoBlock() unsafe.Pointer
-	SetContextInfoBlock(value unsafe.Pointer)
-	ImageQueueSampleEventBlock() unsafe.Pointer
-	SetImageQueueSampleEventBlock(value unsafe.Pointer)
+	NewConfiguredExtractor() objectivec.IObject
+	PreviousFrameLifetime() ISignpostFrameLifetimeInterval
+	SetPreviousFrameLifetime(value ISignpostFrameLifetimeInterval)
+	QueueCommitIntervals() foundation.INSArray
+	QueueIDToSurfaceIDToClientDrawableIntervalDict() foundation.INSDictionary
+	QueueUpdateIntervals() foundation.INSArray
+	SetClientDrawableIntervalBlock(block VoidHandler)
+	SetCommitIntervalBlock(block VoidHandler)
+	SetContextInfoBlock(block VoidHandler)
+	SetFrameLatencyBlock(block VoidHandler)
+	SetFrameLifetimeBlock(block VoidHandler)
+	SetGpuBlock(block VoidHandler)
+	SetHidLatencyBlock(block VoidHandler)
+	SetImageQueueSampleEventBlock(block VoidHandler)
+	SetRenderBlock(block VoidHandler)
+	SetTransactionLifetimeBlock(block VoidHandler)
+	SetUpdateIntervalBlock(block VoidHandler)
 }
 
 // Init initializes the instance.
@@ -256,9 +223,23 @@ func NewSignpostCAInstrumentationProcessor() SignpostCAInstrumentationProcessor 
 	return rv
 }
 
-func (s SignpostCAInstrumentationProcessor) HandleSignpostInterval(interval objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("handleSignpostInterval:"), interval)
-	return rv
+func (s SignpostCAInstrumentationProcessor) _cleanupStateWithSeed(seed uint32) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_cleanupStateWithSeed:"), seed)
+}
+
+// CleanupStateWithSeed is an exported wrapper for the private method _cleanupStateWithSeed.
+func (s SignpostCAInstrumentationProcessor) CleanupStateWithSeed(seed uint32) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_cleanupStateWithSeed:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_cleanupStateWithSeed:"}
+		return err
+	}
+	s._cleanupStateWithSeed(seed)
+	return nil
+}
+
+// CanCleanupStateWithSeed reports whether the receiver responds to the private selector _cleanupStateWithSeed:.
+func (s SignpostCAInstrumentationProcessor) CanCleanupStateWithSeed() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_cleanupStateWithSeed:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleClientDrawableInterval(interval objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleClientDrawableInterval:"), interval)
@@ -278,80 +259,23 @@ func (s SignpostCAInstrumentationProcessor) HandleClientDrawableInterval(interva
 func (s SignpostCAInstrumentationProcessor) CanHandleClientDrawableInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleClientDrawableInterval:"))
 }
-func (s SignpostCAInstrumentationProcessor) _updatesMatchingFrameLifetime(lifetime objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updatesMatchingFrameLifetime:"), lifetime)
-	return objectivec.Object{ID: rv}
+func (s SignpostCAInstrumentationProcessor) _handleCommitInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleCommitInterval:"), interval)
 }
 
-// UpdatesMatchingFrameLifetime is an exported wrapper for the private method _updatesMatchingFrameLifetime.
-func (s SignpostCAInstrumentationProcessor) UpdatesMatchingFrameLifetime(lifetime objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_updatesMatchingFrameLifetime:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_updatesMatchingFrameLifetime:"}
-		return nil, err
-	}
-	return s._updatesMatchingFrameLifetime(lifetime), nil
-}
-
-// CanUpdatesMatchingFrameLifetime reports whether the receiver responds to the private selector _updatesMatchingFrameLifetime:.
-func (s SignpostCAInstrumentationProcessor) CanUpdatesMatchingFrameLifetime() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_updatesMatchingFrameLifetime:"))
-}
-func (s SignpostCAInstrumentationProcessor) _handleUpdateSequenceInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleUpdateSequenceInterval:"), interval)
-}
-
-// HandleUpdateSequenceInterval is an exported wrapper for the private method _handleUpdateSequenceInterval.
-func (s SignpostCAInstrumentationProcessor) HandleUpdateSequenceInterval(interval objectivec.IObject) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateSequenceInterval:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_handleUpdateSequenceInterval:"}
+// HandleCommitInterval is an exported wrapper for the private method _handleCommitInterval.
+func (s SignpostCAInstrumentationProcessor) HandleCommitInterval(interval objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleCommitInterval:"}
 		return err
 	}
-	s._handleUpdateSequenceInterval(interval)
+	s._handleCommitInterval(interval)
 	return nil
 }
 
-// CanHandleUpdateSequenceInterval reports whether the receiver responds to the private selector _handleUpdateSequenceInterval:.
-func (s SignpostCAInstrumentationProcessor) CanHandleUpdateSequenceInterval() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateSequenceInterval:"))
-}
-func (s SignpostCAInstrumentationProcessor) HandleDeviceReboot() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleDeviceReboot"))
-}
-func (s SignpostCAInstrumentationProcessor) _cleanupStateWithSeed(seed uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_cleanupStateWithSeed:"), seed)
-}
-
-// CleanupStateWithSeed is an exported wrapper for the private method _cleanupStateWithSeed.
-func (s SignpostCAInstrumentationProcessor) CleanupStateWithSeed(seed uint32) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_cleanupStateWithSeed:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_cleanupStateWithSeed:"}
-		return err
-	}
-	s._cleanupStateWithSeed(seed)
-	return nil
-}
-
-// CanCleanupStateWithSeed reports whether the receiver responds to the private selector _cleanupStateWithSeed:.
-func (s SignpostCAInstrumentationProcessor) CanCleanupStateWithSeed() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_cleanupStateWithSeed:"))
-}
-func (s SignpostCAInstrumentationProcessor) _removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"), queue, mct, ratio)
-}
-
-// RemoveOrphansFromQueuePreceedingMCTTimebaseRatio is an exported wrapper for the private method _removeOrphansFromQueuePreceedingMCTTimebaseRatio.
-func (s SignpostCAInstrumentationProcessor) RemoveOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"}
-		return err
-	}
-	s._removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue, mct, ratio)
-	return nil
-}
-
-// CanRemoveOrphansFromQueuePreceedingMCTTimebaseRatio reports whether the receiver responds to the private selector _removeOrphansFromQueue:preceedingMCT:timebaseRatio:.
-func (s SignpostCAInstrumentationProcessor) CanRemoveOrphansFromQueuePreceedingMCTTimebaseRatio() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"))
+// CanHandleCommitInterval reports whether the receiver responds to the private selector _handleCommitInterval:.
+func (s SignpostCAInstrumentationProcessor) CanHandleCommitInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleContextInfo(info objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleContextInfo:"), info)
@@ -371,23 +295,41 @@ func (s SignpostCAInstrumentationProcessor) HandleContextInfo(info objectivec.IO
 func (s SignpostCAInstrumentationProcessor) CanHandleContextInfo() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleContextInfo:"))
 }
-func (s SignpostCAInstrumentationProcessor) _handleRenderInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleRenderInterval:"), interval)
+func (s SignpostCAInstrumentationProcessor) _handleFrameLatencyInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLatencyInterval:"), interval)
 }
 
-// HandleRenderInterval is an exported wrapper for the private method _handleRenderInterval.
-func (s SignpostCAInstrumentationProcessor) HandleRenderInterval(interval objectivec.IObject) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderInterval:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_handleRenderInterval:"}
+// HandleFrameLatencyInterval is an exported wrapper for the private method _handleFrameLatencyInterval.
+func (s SignpostCAInstrumentationProcessor) HandleFrameLatencyInterval(interval objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatencyInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleFrameLatencyInterval:"}
 		return err
 	}
-	s._handleRenderInterval(interval)
+	s._handleFrameLatencyInterval(interval)
 	return nil
 }
 
-// CanHandleRenderInterval reports whether the receiver responds to the private selector _handleRenderInterval:.
-func (s SignpostCAInstrumentationProcessor) CanHandleRenderInterval() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderInterval:"))
+// CanHandleFrameLatencyInterval reports whether the receiver responds to the private selector _handleFrameLatencyInterval:.
+func (s SignpostCAInstrumentationProcessor) CanHandleFrameLatencyInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatencyInterval:"))
+}
+func (s SignpostCAInstrumentationProcessor) _handleFrameLifetimeBeginIsLong(begin objectivec.IObject, long bool) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"), begin, long)
+}
+
+// HandleFrameLifetimeBeginIsLong is an exported wrapper for the private method _handleFrameLifetimeBeginIsLong.
+func (s SignpostCAInstrumentationProcessor) HandleFrameLifetimeBeginIsLong(begin objectivec.IObject, long bool) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleFrameLifetimeBegin:isLong:"}
+		return err
+	}
+	s._handleFrameLifetimeBeginIsLong(begin, long)
+	return nil
+}
+
+// CanHandleFrameLifetimeBeginIsLong reports whether the receiver responds to the private selector _handleFrameLifetimeBegin:isLong:.
+func (s SignpostCAInstrumentationProcessor) CanHandleFrameLifetimeBeginIsLong() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleFrameLifetimeInterval(interval objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetimeInterval:"), interval)
@@ -407,64 +349,6 @@ func (s SignpostCAInstrumentationProcessor) HandleFrameLifetimeInterval(interval
 func (s SignpostCAInstrumentationProcessor) CanHandleFrameLifetimeInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeInterval:"))
 }
-func (s SignpostCAInstrumentationProcessor) _handleFrameLifetimeBeginIsLong(begin objectivec.IObject, _long bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"), begin, _long)
-}
-
-// HandleFrameLifetimeBeginIsLong is an exported wrapper for the private method _handleFrameLifetimeBeginIsLong.
-func (s SignpostCAInstrumentationProcessor) HandleFrameLifetimeBeginIsLong(begin objectivec.IObject, _long bool) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_handleFrameLifetimeBegin:isLong:"}
-		return err
-	}
-	s._handleFrameLifetimeBeginIsLong(begin, _long)
-	return nil
-}
-
-// CanHandleFrameLifetimeBeginIsLong reports whether the receiver responds to the private selector _handleFrameLifetimeBegin:isLong:.
-func (s SignpostCAInstrumentationProcessor) CanHandleFrameLifetimeBeginIsLong() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"))
-}
-func (s SignpostCAInstrumentationProcessor) HandleSignpostEvent(event objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("handleSignpostEvent:"), event)
-	return rv
-}
-func (s SignpostCAInstrumentationProcessor) _handleFrameLatencyInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLatencyInterval:"), interval)
-}
-
-// HandleFrameLatencyInterval is an exported wrapper for the private method _handleFrameLatencyInterval.
-func (s SignpostCAInstrumentationProcessor) HandleFrameLatencyInterval(interval objectivec.IObject) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatencyInterval:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_handleFrameLatencyInterval:"}
-		return err
-	}
-	s._handleFrameLatencyInterval(interval)
-	return nil
-}
-
-// CanHandleFrameLatencyInterval reports whether the receiver responds to the private selector _handleFrameLatencyInterval:.
-func (s SignpostCAInstrumentationProcessor) CanHandleFrameLatencyInterval() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatencyInterval:"))
-}
-func (s SignpostCAInstrumentationProcessor) _handleCommitInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleCommitInterval:"), interval)
-}
-
-// HandleCommitInterval is an exported wrapper for the private method _handleCommitInterval.
-func (s SignpostCAInstrumentationProcessor) HandleCommitInterval(interval objectivec.IObject) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_handleCommitInterval:"}
-		return err
-	}
-	s._handleCommitInterval(interval)
-	return nil
-}
-
-// CanHandleCommitInterval reports whether the receiver responds to the private selector _handleCommitInterval:.
-func (s SignpostCAInstrumentationProcessor) CanHandleCommitInterval() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:"))
-}
 func (s SignpostCAInstrumentationProcessor) _handleImageQueueSampleEvent(event objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleImageQueueSampleEvent:"), event)
 }
@@ -482,6 +366,78 @@ func (s SignpostCAInstrumentationProcessor) HandleImageQueueSampleEvent(event ob
 // CanHandleImageQueueSampleEvent reports whether the receiver responds to the private selector _handleImageQueueSampleEvent:.
 func (s SignpostCAInstrumentationProcessor) CanHandleImageQueueSampleEvent() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleImageQueueSampleEvent:"))
+}
+func (s SignpostCAInstrumentationProcessor) _handleRenderInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleRenderInterval:"), interval)
+}
+
+// HandleRenderInterval is an exported wrapper for the private method _handleRenderInterval.
+func (s SignpostCAInstrumentationProcessor) HandleRenderInterval(interval objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleRenderInterval:"}
+		return err
+	}
+	s._handleRenderInterval(interval)
+	return nil
+}
+
+// CanHandleRenderInterval reports whether the receiver responds to the private selector _handleRenderInterval:.
+func (s SignpostCAInstrumentationProcessor) CanHandleRenderInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderInterval:"))
+}
+func (s SignpostCAInstrumentationProcessor) _handleUpdateSequenceInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleUpdateSequenceInterval:"), interval)
+}
+
+// HandleUpdateSequenceInterval is an exported wrapper for the private method _handleUpdateSequenceInterval.
+func (s SignpostCAInstrumentationProcessor) HandleUpdateSequenceInterval(interval objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateSequenceInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_handleUpdateSequenceInterval:"}
+		return err
+	}
+	s._handleUpdateSequenceInterval(interval)
+	return nil
+}
+
+// CanHandleUpdateSequenceInterval reports whether the receiver responds to the private selector _handleUpdateSequenceInterval:.
+func (s SignpostCAInstrumentationProcessor) CanHandleUpdateSequenceInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateSequenceInterval:"))
+}
+func (s SignpostCAInstrumentationProcessor) _removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"), queue, mct, ratio)
+}
+
+// RemoveOrphansFromQueuePreceedingMCTTimebaseRatio is an exported wrapper for the private method _removeOrphansFromQueuePreceedingMCTTimebaseRatio.
+func (s SignpostCAInstrumentationProcessor) RemoveOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"}
+		return err
+	}
+	s._removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue, mct, ratio)
+	return nil
+}
+
+// CanRemoveOrphansFromQueuePreceedingMCTTimebaseRatio reports whether the receiver responds to the private selector _removeOrphansFromQueue:preceedingMCT:timebaseRatio:.
+func (s SignpostCAInstrumentationProcessor) CanRemoveOrphansFromQueuePreceedingMCTTimebaseRatio() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"))
+}
+func (s SignpostCAInstrumentationProcessor) _renderStateForFrameSeed(seed uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_renderStateForFrameSeed:"), seed)
+	return objectivec.Object{ID: rv}
+}
+
+// RenderStateForFrameSeed is an exported wrapper for the private method _renderStateForFrameSeed.
+func (s SignpostCAInstrumentationProcessor) RenderStateForFrameSeed(seed uint32) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_renderStateForFrameSeed:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_renderStateForFrameSeed:"}
+		return nil, err
+	}
+	return s._renderStateForFrameSeed(seed), nil
+}
+
+// CanRenderStateForFrameSeed reports whether the receiver responds to the private selector _renderStateForFrameSeed:.
+func (s SignpostCAInstrumentationProcessor) CanRenderStateForFrameSeed() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_renderStateForFrameSeed:"))
 }
 func (s SignpostCAInstrumentationProcessor) _stateForFrameSeed(seed uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_stateForFrameSeed:"), seed)
@@ -501,6 +457,35 @@ func (s SignpostCAInstrumentationProcessor) StateForFrameSeed(seed uint32) (obje
 func (s SignpostCAInstrumentationProcessor) CanStateForFrameSeed() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_stateForFrameSeed:"))
 }
+func (s SignpostCAInstrumentationProcessor) _updatesMatchingFrameLifetime(lifetime objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updatesMatchingFrameLifetime:"), lifetime)
+	return objectivec.Object{ID: rv}
+}
+
+// UpdatesMatchingFrameLifetime is an exported wrapper for the private method _updatesMatchingFrameLifetime.
+func (s SignpostCAInstrumentationProcessor) UpdatesMatchingFrameLifetime(lifetime objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_updatesMatchingFrameLifetime:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_updatesMatchingFrameLifetime:"}
+		return nil, err
+	}
+	return s._updatesMatchingFrameLifetime(lifetime), nil
+}
+
+// CanUpdatesMatchingFrameLifetime reports whether the receiver responds to the private selector _updatesMatchingFrameLifetime:.
+func (s SignpostCAInstrumentationProcessor) CanUpdatesMatchingFrameLifetime() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_updatesMatchingFrameLifetime:"))
+}
+func (s SignpostCAInstrumentationProcessor) HandleDeviceReboot() {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleDeviceReboot"))
+}
+func (s SignpostCAInstrumentationProcessor) HandleSignpostEvent(event objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("handleSignpostEvent:"), event)
+	return rv
+}
+func (s SignpostCAInstrumentationProcessor) HandleSignpostInterval(interval objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("handleSignpostInterval:"), interval)
+	return rv
+}
 func (s SignpostCAInstrumentationProcessor) HandleSignpostIntervalBegin(begin objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
 }
@@ -508,23 +493,82 @@ func (s SignpostCAInstrumentationProcessor) NewConfiguredExtractor() objectivec.
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("newConfiguredExtractor"))
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostCAInstrumentationProcessor) _renderStateForFrameSeed(seed uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_renderStateForFrameSeed:"), seed)
-	return objectivec.Object{ID: rv}
+
+var _signpostcainstrumentationprocessor_setclientdrawableintervalblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setClientDrawableIntervalBlock:"), _block0)
 }
 
-// RenderStateForFrameSeed is an exported wrapper for the private method _renderStateForFrameSeed.
-func (s SignpostCAInstrumentationProcessor) RenderStateForFrameSeed(seed uint32) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_renderStateForFrameSeed:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_renderStateForFrameSeed:"}
-		return nil, err
-	}
-	return s._renderStateForFrameSeed(seed), nil
+var _signpostcainstrumentationprocessor_setcommitintervalblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setCommitIntervalBlock:"), _block0)
 }
 
-// CanRenderStateForFrameSeed reports whether the receiver responds to the private selector _renderStateForFrameSeed:.
-func (s SignpostCAInstrumentationProcessor) CanRenderStateForFrameSeed() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_renderStateForFrameSeed:"))
+var _signpostcainstrumentationprocessor_setcontextinfoblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetContextInfoBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setContextInfoBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setframelatencyblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFrameLatencyBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setframelifetimeblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFrameLifetimeBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setgpublock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetGpuBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setGpuBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_sethidlatencyblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHidLatencyBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setimagequeuesampleeventblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setImageQueueSampleEventBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setrenderblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetRenderBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setRenderBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_settransactionlifetimeblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setTransactionLifetimeBlock:"), _block0)
+}
+
+var _signpostcainstrumentationprocessor_setupdateintervalblock_p0_key byte
+
+func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setUpdateIntervalBlock:"), _block0)
 }
 
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) _hitchesSubsystemCategoryArrayForPlatform(platform uint64) objectivec.IObject {
@@ -557,12 +601,12 @@ func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcesso
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) AddNeededSCToWhitelist(whitelist objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToWhitelist:"), whitelist)
 }
-func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAInstrumentation(cainstrumentation objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("filterPassesRequiredSCForCAInstrumentation:"), cainstrumentation)
+func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAInstrumentation(cAInstrumentation objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("filterPassesRequiredSCForCAInstrumentation:"), cAInstrumentation)
 	return rv
 }
-func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAInstrumentationPlatform(cainstrumentation objectivec.IObject, platform uint64) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("filterPassesRequiredSCForCAInstrumentation:platform:"), cainstrumentation, platform)
+func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAInstrumentationPlatform(cAInstrumentation objectivec.IObject, platform uint64) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("filterPassesRequiredSCForCAInstrumentation:platform:"), cAInstrumentation, platform)
 	return rv
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAMetalInstrumentation(instrumentation objectivec.IObject) bool {
@@ -574,40 +618,6 @@ func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcesso
 	return objectivec.Object{ID: rv}
 }
 
-func (s SignpostCAInstrumentationProcessor) FrameSeedToAccumulatedStateDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameSeedToAccumulatedStateDict"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) FrameSeedToAccumulatedRenderStateDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameSeedToAccumulatedRenderStateDict"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) QueueIDToSurfaceIDToClientDrawableIntervalDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueIDToSurfaceIDToClientDrawableIntervalDict"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) QueueCommitIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueCommitIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) QueueUpdateIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueUpdateIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) PreviousFrameLifetime() ISignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("previousFrameLifetime"))
-	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) SetPreviousFrameLifetime(value ISignpostFrameLifetimeInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPreviousFrameLifetime:"), value)
-}
-func (s SignpostCAInstrumentationProcessor) CurLongFrameLifetimeBegin() ISignpostEvent {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("curLongFrameLifetimeBegin"))
-	return SignpostEventFromID(objc.ID(rv))
-}
-func (s SignpostCAInstrumentationProcessor) SetCurLongFrameLifetimeBegin(value ISignpostEvent) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCurLongFrameLifetimeBegin:"), value)
-}
 func (s SignpostCAInstrumentationProcessor) CurFrameLifetimeBegin() ISignpostEvent {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("curFrameLifetimeBegin"))
 	return SignpostEventFromID(objc.ID(rv))
@@ -622,6 +632,21 @@ func (s SignpostCAInstrumentationProcessor) CurFrameSeed() uint32 {
 func (s SignpostCAInstrumentationProcessor) SetCurFrameSeed(value uint32) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCurFrameSeed:"), value)
 }
+func (s SignpostCAInstrumentationProcessor) CurLongFrameLifetimeBegin() ISignpostEvent {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("curLongFrameLifetimeBegin"))
+	return SignpostEventFromID(objc.ID(rv))
+}
+func (s SignpostCAInstrumentationProcessor) SetCurLongFrameLifetimeBegin(value ISignpostEvent) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCurLongFrameLifetimeBegin:"), value)
+}
+func (s SignpostCAInstrumentationProcessor) FrameSeedToAccumulatedRenderStateDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameSeedToAccumulatedRenderStateDict"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (s SignpostCAInstrumentationProcessor) FrameSeedToAccumulatedStateDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameSeedToAccumulatedStateDict"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
 func (s SignpostCAInstrumentationProcessor) IsConciseFormat() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isConciseFormat"))
 	return rv
@@ -629,80 +654,187 @@ func (s SignpostCAInstrumentationProcessor) IsConciseFormat() bool {
 func (s SignpostCAInstrumentationProcessor) SetIsConciseFormat(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsConciseFormat:"), value)
 }
-func (s SignpostCAInstrumentationProcessor) UpdateIntervalBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("updateIntervalBlock"))
-	return rv
+func (s SignpostCAInstrumentationProcessor) PreviousFrameLifetime() ISignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("previousFrameLifetime"))
+	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
 }
-func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUpdateIntervalBlock:"), value)
+func (s SignpostCAInstrumentationProcessor) SetPreviousFrameLifetime(value ISignpostFrameLifetimeInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPreviousFrameLifetime:"), value)
 }
-func (s SignpostCAInstrumentationProcessor) CommitIntervalBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("commitIntervalBlock"))
-	return rv
+func (s SignpostCAInstrumentationProcessor) QueueCommitIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueCommitIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommitIntervalBlock:"), value)
+func (s SignpostCAInstrumentationProcessor) QueueIDToSurfaceIDToClientDrawableIntervalDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueIDToSurfaceIDToClientDrawableIntervalDict"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SignpostCAInstrumentationProcessor) ClientDrawableIntervalBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("clientDrawableIntervalBlock"))
-	return rv
+func (s SignpostCAInstrumentationProcessor) QueueUpdateIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queueUpdateIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervalBlock:"), value)
+
+// SetClientDrawableIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetClientDrawableIntervalBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetClientDrawableIntervalBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) TransactionLifetimeBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("transactionLifetimeBlock"))
-	return rv
+
+// SetCommitIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetCommitIntervalBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetCommitIntervalBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTransactionLifetimeBlock:"), value)
+
+// SetContextInfoBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetContextInfoBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetContextInfoBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetContextInfoBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) FrameLatencyBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("frameLatencyBlock"))
-	return rv
+
+// SetFrameLatencyBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetFrameLatencyBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetFrameLatencyBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatencyBlock:"), value)
+
+// SetFrameLifetimeBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetFrameLifetimeBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetFrameLifetimeBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) HidLatencyBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("hidLatencyBlock"))
-	return rv
+
+// SetGpuBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetGpuBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetGpuBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetGpuBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHidLatencyBlock:"), value)
+
+// SetHidLatencyBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetHidLatencyBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetHidLatencyBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) RenderBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("renderBlock"))
-	return rv
+
+// SetImageQueueSampleEventBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetImageQueueSampleEventBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetImageQueueSampleEventBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) SetRenderBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRenderBlock:"), value)
+
+// SetRenderBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetRenderBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetRenderBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetRenderBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) GpuBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("gpuBlock"))
-	return rv
+
+// SetTransactionLifetimeBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetTransactionLifetimeBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (s SignpostCAInstrumentationProcessor) SetGpuBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGpuBlock:"), value)
-}
-func (s SignpostCAInstrumentationProcessor) FrameLifetimeBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("frameLifetimeBlock"))
-	return rv
-}
-func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetimeBlock:"), value)
-}
-func (s SignpostCAInstrumentationProcessor) ContextInfoBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("contextInfoBlock"))
-	return rv
-}
-func (s SignpostCAInstrumentationProcessor) SetContextInfoBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContextInfoBlock:"), value)
-}
-func (s SignpostCAInstrumentationProcessor) ImageQueueSampleEventBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("imageQueueSampleEventBlock"))
-	return rv
-}
-func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEventBlock:"), value)
+
+// SetUpdateIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetUpdateIntervalBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	s.SetUpdateIntervalBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

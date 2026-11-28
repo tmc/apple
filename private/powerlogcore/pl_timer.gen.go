@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -48,34 +48,32 @@ func (pc PLTimerClass) Alloc() PLTimer {
 //
 //   - [PLTimer.Arm]
 //   - [PLTimer.Fire]
-//   - [PLTimer.HandleTimerFire]
-//   - [PLTimer.Invalidate]
-//   - [PLTimer.Dealloc]
-//   - [PLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock]
-//   - [PLTimer.Queue]
-//   - [PLTimer.SetQueue]
-//   - [PLTimer.Block]
-//   - [PLTimer.SetBlock]
-//   - [PLTimer.Timer]
-//   - [PLTimer.SetTimer]
-//   - [PLTimer.Interval]
-//   - [PLTimer.SetInterval]
-//   - [PLTimer.Tolerance]
-//   - [PLTimer.SetTolerance]
-//   - [PLTimer.Repeats]
-//   - [PLTimer.SetRepeats]
-//   - [PLTimer.UserInfo]
-//   - [PLTimer.SetUserInfo]
-//   - [PLTimer.SleepEntryNotification]
-//   - [PLTimer.SetSleepEntryNotification]
-//   - [PLTimer.WakeEntryNotification]
-//   - [PLTimer.SetWakeEntryNotification]
-//   - [PLTimer.LastSleepTime]
-//   - [PLTimer.SetLastSleepTime]
-//   - [PLTimer.TimerActive]
-//   - [PLTimer.SetTimerActive]
 //   - [PLTimer.FireDate]
 //   - [PLTimer.SetFireDate]
+//   - [PLTimer.HandleTimerFire]
+//   - [PLTimer.Interval]
+//   - [PLTimer.SetInterval]
+//   - [PLTimer.Invalidate]
+//   - [PLTimer.LastSleepTime]
+//   - [PLTimer.SetLastSleepTime]
+//   - [PLTimer.Queue]
+//   - [PLTimer.SetQueue]
+//   - [PLTimer.Repeats]
+//   - [PLTimer.SetRepeats]
+//   - [PLTimer.SetBlock]
+//   - [PLTimer.SleepEntryNotification]
+//   - [PLTimer.SetSleepEntryNotification]
+//   - [PLTimer.Timer]
+//   - [PLTimer.SetTimer]
+//   - [PLTimer.TimerActive]
+//   - [PLTimer.SetTimerActive]
+//   - [PLTimer.Tolerance]
+//   - [PLTimer.SetTolerance]
+//   - [PLTimer.UserInfo]
+//   - [PLTimer.SetUserInfo]
+//   - [PLTimer.WakeEntryNotification]
+//   - [PLTimer.SetWakeEntryNotification]
+//   - [PLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock]
 type PLTimer struct {
 	objectivec.Object
 }
@@ -94,34 +92,32 @@ var _ IPLTimer = PLTimer{}
 //
 //   - [IPLTimer.Arm]
 //   - [IPLTimer.Fire]
-//   - [IPLTimer.HandleTimerFire]
-//   - [IPLTimer.Invalidate]
-//   - [IPLTimer.Dealloc]
-//   - [IPLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock]
-//   - [IPLTimer.Queue]
-//   - [IPLTimer.SetQueue]
-//   - [IPLTimer.Block]
-//   - [IPLTimer.SetBlock]
-//   - [IPLTimer.Timer]
-//   - [IPLTimer.SetTimer]
-//   - [IPLTimer.Interval]
-//   - [IPLTimer.SetInterval]
-//   - [IPLTimer.Tolerance]
-//   - [IPLTimer.SetTolerance]
-//   - [IPLTimer.Repeats]
-//   - [IPLTimer.SetRepeats]
-//   - [IPLTimer.UserInfo]
-//   - [IPLTimer.SetUserInfo]
-//   - [IPLTimer.SleepEntryNotification]
-//   - [IPLTimer.SetSleepEntryNotification]
-//   - [IPLTimer.WakeEntryNotification]
-//   - [IPLTimer.SetWakeEntryNotification]
-//   - [IPLTimer.LastSleepTime]
-//   - [IPLTimer.SetLastSleepTime]
-//   - [IPLTimer.TimerActive]
-//   - [IPLTimer.SetTimerActive]
 //   - [IPLTimer.FireDate]
 //   - [IPLTimer.SetFireDate]
+//   - [IPLTimer.HandleTimerFire]
+//   - [IPLTimer.Interval]
+//   - [IPLTimer.SetInterval]
+//   - [IPLTimer.Invalidate]
+//   - [IPLTimer.LastSleepTime]
+//   - [IPLTimer.SetLastSleepTime]
+//   - [IPLTimer.Queue]
+//   - [IPLTimer.SetQueue]
+//   - [IPLTimer.Repeats]
+//   - [IPLTimer.SetRepeats]
+//   - [IPLTimer.SetBlock]
+//   - [IPLTimer.SleepEntryNotification]
+//   - [IPLTimer.SetSleepEntryNotification]
+//   - [IPLTimer.Timer]
+//   - [IPLTimer.SetTimer]
+//   - [IPLTimer.TimerActive]
+//   - [IPLTimer.SetTimerActive]
+//   - [IPLTimer.Tolerance]
+//   - [IPLTimer.SetTolerance]
+//   - [IPLTimer.UserInfo]
+//   - [IPLTimer.SetUserInfo]
+//   - [IPLTimer.WakeEntryNotification]
+//   - [IPLTimer.SetWakeEntryNotification]
+//   - [IPLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock]
 type IPLTimer interface {
 	objectivec.IObject
 
@@ -129,34 +125,32 @@ type IPLTimer interface {
 
 	Arm()
 	Fire()
-	HandleTimerFire()
-	Invalidate()
-	Dealloc()
-	InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLTimer
-	Queue() objectivec.Object
-	SetQueue(value objectivec.Object)
-	Block() unsafe.Pointer
-	SetBlock(value unsafe.Pointer)
-	Timer() objectivec.Object
-	SetTimer(value objectivec.Object)
-	Interval() float64
-	SetInterval(value float64)
-	Tolerance() float64
-	SetTolerance(value float64)
-	Repeats() bool
-	SetRepeats(value bool)
-	UserInfo() objectivec.IObject
-	SetUserInfo(value objectivec.IObject)
-	SleepEntryNotification() IPLEntryNotificationOperatorComposition
-	SetSleepEntryNotification(value IPLEntryNotificationOperatorComposition)
-	WakeEntryNotification() IPLEntryNotificationOperatorComposition
-	SetWakeEntryNotification(value IPLEntryNotificationOperatorComposition)
-	LastSleepTime() foundation.NSDate
-	SetLastSleepTime(value foundation.NSDate)
-	TimerActive() bool
-	SetTimerActive(value bool)
 	FireDate() foundation.NSDate
 	SetFireDate(value foundation.NSDate)
+	HandleTimerFire()
+	Interval() float64
+	SetInterval(value float64)
+	Invalidate()
+	LastSleepTime() foundation.NSDate
+	SetLastSleepTime(value foundation.NSDate)
+	Queue() objectivec.Object
+	SetQueue(value objectivec.Object)
+	Repeats() bool
+	SetRepeats(value bool)
+	SetBlock(block VoidHandler)
+	SleepEntryNotification() IPLEntryNotificationOperatorComposition
+	SetSleepEntryNotification(value IPLEntryNotificationOperatorComposition)
+	Timer() objectivec.Object
+	SetTimer(value objectivec.Object)
+	TimerActive() bool
+	SetTimerActive(value bool)
+	Tolerance() float64
+	SetTolerance(value float64)
+	UserInfo() objectivec.IObject
+	SetUserInfo(value objectivec.IObject)
+	WakeEntryNotification() IPLEntryNotificationOperatorComposition
+	SetWakeEntryNotification(value IPLEntryNotificationOperatorComposition)
+	InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLTimer
 }
 
 // Init initializes the instance.
@@ -178,12 +172,6 @@ func NewPLTimer() PLTimer {
 	return rv
 }
 
-func NewPLTimerWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLTimer {
-	instance := getPLTimerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFireDate:withInterval:withTolerance:repeats:withUserInfo:withQueue:withBlock:"), date, interval, tolerance, repeats, info, queue, block)
-	return PLTimerFromID(rv)
-}
-
 func (p PLTimer) Arm() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("arm"))
 }
@@ -196,34 +184,25 @@ func (p PLTimer) HandleTimerFire() {
 func (p PLTimer) Invalidate() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("invalidate"))
 }
-func (p PLTimer) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
+
+var _pltimer_setblock_p0_key byte
+
+func (p PLTimer) SetBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setBlock:"), _block0)
 }
-func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLTimer {
-	rv := objc.SendIfResponds[PLTimer](p.ID, objc.Sel("initWithFireDate:withInterval:withTolerance:repeats:withUserInfo:withQueue:withBlock:"), date, interval, tolerance, repeats, info, queue, block)
+func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLTimer {
+	_block6, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLTimer](p.ID, objc.Sel("initWithFireDate:withInterval:withTolerance:repeats:withUserInfo:withQueue:withBlock:"), date, interval, tolerance, repeats, info, queue, _block6)
 	return rv
 }
 
-func (p PLTimer) Queue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("queue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
+func (p PLTimer) FireDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fireDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (p PLTimer) SetQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setQueue:"), value)
-}
-func (p PLTimer) Block() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("block"))
-	return rv
-}
-func (p PLTimer) SetBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBlock:"), value)
-}
-func (p PLTimer) Timer() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timer"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLTimer) SetTimer(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimer:"), value)
+func (p PLTimer) SetFireDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFireDate:"), value)
 }
 func (p PLTimer) Interval() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("interval"))
@@ -232,12 +211,19 @@ func (p PLTimer) Interval() float64 {
 func (p PLTimer) SetInterval(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterval:"), value)
 }
-func (p PLTimer) Tolerance() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("tolerance"))
-	return rv
+func (p PLTimer) LastSleepTime() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastSleepTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (p PLTimer) SetTolerance(value float64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTolerance:"), value)
+func (p PLTimer) SetLastSleepTime(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastSleepTime:"), value)
+}
+func (p PLTimer) Queue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("queue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLTimer) SetQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setQueue:"), value)
 }
 func (p PLTimer) Repeats() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("repeats"))
@@ -246,13 +232,6 @@ func (p PLTimer) Repeats() bool {
 func (p PLTimer) SetRepeats(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRepeats:"), value)
 }
-func (p PLTimer) UserInfo() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("userInfo"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLTimer) SetUserInfo(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUserInfo:"), value)
-}
 func (p PLTimer) SleepEntryNotification() IPLEntryNotificationOperatorComposition {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sleepEntryNotification"))
 	return PLEntryNotificationOperatorCompositionFromID(objc.ID(rv))
@@ -260,19 +239,12 @@ func (p PLTimer) SleepEntryNotification() IPLEntryNotificationOperatorCompositio
 func (p PLTimer) SetSleepEntryNotification(value IPLEntryNotificationOperatorComposition) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSleepEntryNotification:"), value)
 }
-func (p PLTimer) WakeEntryNotification() IPLEntryNotificationOperatorComposition {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("wakeEntryNotification"))
-	return PLEntryNotificationOperatorCompositionFromID(objc.ID(rv))
+func (p PLTimer) Timer() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timer"))
+	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (p PLTimer) SetWakeEntryNotification(value IPLEntryNotificationOperatorComposition) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWakeEntryNotification:"), value)
-}
-func (p PLTimer) LastSleepTime() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastSleepTime"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (p PLTimer) SetLastSleepTime(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastSleepTime:"), value)
+func (p PLTimer) SetTimer(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimer:"), value)
 }
 func (p PLTimer) TimerActive() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("timerActive"))
@@ -281,10 +253,54 @@ func (p PLTimer) TimerActive() bool {
 func (p PLTimer) SetTimerActive(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimerActive:"), value)
 }
-func (p PLTimer) FireDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fireDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (p PLTimer) Tolerance() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("tolerance"))
+	return rv
 }
-func (p PLTimer) SetFireDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFireDate:"), value)
+func (p PLTimer) SetTolerance(value float64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTolerance:"), value)
+}
+func (p PLTimer) UserInfo() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("userInfo"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLTimer) SetUserInfo(value objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUserInfo:"), value)
+}
+func (p PLTimer) WakeEntryNotification() IPLEntryNotificationOperatorComposition {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("wakeEntryNotification"))
+	return PLEntryNotificationOperatorCompositionFromID(objc.ID(rv))
+}
+func (p PLTimer) SetWakeEntryNotification(value IPLEntryNotificationOperatorComposition) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWakeEntryNotification:"), value)
+}
+
+// SetBlockSync is a synchronous wrapper around [PLTimer.SetBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLTimer) SetBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlockSync is a synchronous wrapper around [PLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlockSync(ctx context.Context, date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date, interval, tolerance, repeats, info, queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

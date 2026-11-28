@@ -51,29 +51,16 @@ func SpanFromID(id objc.ID) Span {
 	return Span{objectivec.Object{ID: id}}
 }
 
-// NOTE: Span struct embeds objectivec.Object (parent type unavailable) but
-// ISpan embeds the parent interface; skip compile-time assertion.
+// Ensure Span implements ISpan.
+var _ ISpan = Span{}
 
 // An interface definition for the [Span] class.
 type ISpan interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s Span) Init() Span {
-	rv := objc.SendIfResponds[Span](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s Span) Autorelease() Span {
 	rv := objc.SendIfResponds[Span](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSpan creates a new Span instance.
-func NewSpan() Span {
-	class := getSpanClass()
-	rv := objc.SendIfResponds[Span](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

@@ -44,10 +44,10 @@ func (gc GTMTLTelemetryServiceXPCProxyClass) Alloc() GTMTLTelemetryServiceXPCPro
 
 // # Methods
 //
-//   - [GTMTLTelemetryServiceXPCProxy.Update]
-//   - [GTMTLTelemetryServiceXPCProxy.RegisterObserver]
-//   - [GTMTLTelemetryServiceXPCProxy.Query]
 //   - [GTMTLTelemetryServiceXPCProxy.DeregisterObserver]
+//   - [GTMTLTelemetryServiceXPCProxy.Query]
+//   - [GTMTLTelemetryServiceXPCProxy.RegisterObserver]
+//   - [GTMTLTelemetryServiceXPCProxy.Update]
 //   - [GTMTLTelemetryServiceXPCProxy.InitWithConnectionRemoteProperties]
 type GTMTLTelemetryServiceXPCProxy struct {
 	objectivec.Object
@@ -65,20 +65,20 @@ var _ IGTMTLTelemetryServiceXPCProxy = GTMTLTelemetryServiceXPCProxy{}
 //
 // # Methods
 //
-//   - [IGTMTLTelemetryServiceXPCProxy.Update]
-//   - [IGTMTLTelemetryServiceXPCProxy.RegisterObserver]
-//   - [IGTMTLTelemetryServiceXPCProxy.Query]
 //   - [IGTMTLTelemetryServiceXPCProxy.DeregisterObserver]
+//   - [IGTMTLTelemetryServiceXPCProxy.Query]
+//   - [IGTMTLTelemetryServiceXPCProxy.RegisterObserver]
+//   - [IGTMTLTelemetryServiceXPCProxy.Update]
 //   - [IGTMTLTelemetryServiceXPCProxy.InitWithConnectionRemoteProperties]
 type IGTMTLTelemetryServiceXPCProxy interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Update(update objectivec.IObject) objectivec.IObject
-	RegisterObserver(observer objectivec.IObject) uint64
-	Query(query objectivec.IObject) objectivec.IObject
 	DeregisterObserver(observer uint64)
+	Query(query objectivec.IObject) objectivec.IObject
+	RegisterObserver(observer objectivec.IObject) uint64
+	Update(update objectivec.IObject) objectivec.IObject
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLTelemetryServiceXPCProxy
 }
 
@@ -107,20 +107,20 @@ func NewGTMTLTelemetryServiceXPCProxyWithConnectionRemoteProperties(connection o
 	return GTMTLTelemetryServiceXPCProxyFromID(rv)
 }
 
-func (g GTMTLTelemetryServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)
+func (g GTMTLTelemetryServiceXPCProxy) DeregisterObserver(observer uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+}
+func (g GTMTLTelemetryServiceXPCProxy) Query(query objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("query:"), query)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLTelemetryServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
 	return rv
 }
-func (g GTMTLTelemetryServiceXPCProxy) Query(query objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("query:"), query)
+func (g GTMTLTelemetryServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)
 	return objectivec.Object{ID: rv}
-}
-func (g GTMTLTelemetryServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLTelemetryServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLTelemetryServiceXPCProxy {
 	rv := objc.SendIfResponds[GTMTLTelemetryServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)

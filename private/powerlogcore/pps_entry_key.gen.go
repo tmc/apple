@@ -78,32 +78,16 @@ func NewPPSEntryKey() PPSEntryKey {
 	return rv
 }
 
-func (_PPSEntryKeyClass PPSEntryKeyClass) AllDynamicKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allDynamicKeysForEntryKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (_PPSEntryKeyClass PPSEntryKeyClass) AllKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allKeysForEntryKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (_PPSEntryKeyClass PPSEntryKeyClass) FilterEntryLoggingForEntryKey(key objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("filterEntryLoggingForEntryKey:"), key)
-	return rv
-}
-func (_PPSEntryKeyClass PPSEntryKeyClass) AllAppIdentiferKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allAppIdentiferKeysForEntryKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (_PPSEntryKeyClass PPSEntryKeyClass) HasDynamicKeys(keys objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasDynamicKeys:"), keys)
-	return rv
-}
-func (_PPSEntryKeyClass PPSEntryKeyClass) PPSEnabled(ppsenabled objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("PPSEnabled:"), ppsenabled)
+func (_PPSEntryKeyClass PPSEntryKeyClass) PPSEnabled(pSEnabled objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("PPSEnabled:"), pSEnabled)
 	return rv
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) AddAuxiliaryTypeWithEntryKey(type_ objectivec.IObject, key objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("addAuxiliaryType:withEntryKey:"), type_, key)
+}
+func (_PPSEntryKeyClass PPSEntryKeyClass) AllAppIdentiferKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allAppIdentiferKeysForEntryKey:"), key)
+	return objectivec.Object{ID: rv}
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) AllArrayKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allArrayKeysForEntryKey:"), key)
@@ -117,12 +101,20 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) AllDMAKeysForEntryKey(key objectivec.I
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allDMAKeysForEntryKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (_PPSEntryKeyClass PPSEntryKeyClass) AllDynamicKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allDynamicKeysForEntryKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (_PPSEntryKeyClass PPSEntryKeyClass) AllEntryKeys() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allEntryKeys"))
 	return objectivec.Object{ID: rv}
 }
-func (_PPSEntryKeyClass PPSEntryKeyClass) AllEntryKeysForStorage(storage int) objectivec.IObject {
+func (_PPSEntryKeyClass PPSEntryKeyClass) AllEntryKeysForStorage(storage int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allEntryKeysForStorage:"), storage)
+	return objectivec.Object{ID: rv}
+}
+func (_PPSEntryKeyClass PPSEntryKeyClass) AllKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allKeysForEntryKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) AllMetricsForEntryKey(key objectivec.IObject) objectivec.IObject {
@@ -145,8 +137,8 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) CategoryForEntryKey(key objectivec.IOb
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("categoryForEntryKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (_PPSEntryKeyClass PPSEntryKeyClass) DirectionalityForEntryKey(key objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](objc.ID(_PPSEntryKeyClass.class), objc.Sel("directionalityForEntryKey:"), key)
+func (_PPSEntryKeyClass PPSEntryKeyClass) DirectionalityForEntryKey(key objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_PPSEntryKeyClass.class), objc.Sel("directionalityForEntryKey:"), key)
 	return rv
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) DynamicMetricsForEntryKey(key objectivec.IObject) objectivec.IObject {
@@ -169,6 +161,10 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) EntrySelectorForMetric(metric objectiv
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("entrySelectorForMetric:"), metric)
 	return objectivec.Object{ID: rv}
 }
+func (_PPSEntryKeyClass PPSEntryKeyClass) FilterEntryLoggingForEntryKey(key objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("filterEntryLoggingForEntryKey:"), key)
+	return rv
+}
 func (_PPSEntryKeyClass PPSEntryKeyClass) HasAppIdentiferKeys(keys objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasAppIdentiferKeys:"), keys)
 	return rv
@@ -177,8 +173,12 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) HasArrayKeys(keys objectivec.IObject) 
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasArrayKeys:"), keys)
 	return rv
 }
-func (_PPSEntryKeyClass PPSEntryKeyClass) HasDMAKeys(dmakeys objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasDMAKeys:"), dmakeys)
+func (_PPSEntryKeyClass PPSEntryKeyClass) HasDMAKeys(dMAKeys objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasDMAKeys:"), dMAKeys)
+	return rv
+}
+func (_PPSEntryKeyClass PPSEntryKeyClass) HasDynamicKeys(keys objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PPSEntryKeyClass.class), objc.Sel("hasDynamicKeys:"), keys)
 	return rv
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) MetricsForEntryKey(key objectivec.IObject) objectivec.IObject {
@@ -191,8 +191,8 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) ResetMetricsForEntryKey(key objectivec
 func (_PPSEntryKeyClass PPSEntryKeyClass) SetupEntryKeyForMetric(metric objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("setupEntryKeyForMetric:"), metric)
 }
-func (_PPSEntryKeyClass PPSEntryKeyClass) StorageForEntryKey(key objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](objc.ID(_PPSEntryKeyClass.class), objc.Sel("storageForEntryKey:"), key)
+func (_PPSEntryKeyClass PPSEntryKeyClass) StorageForEntryKey(key objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_PPSEntryKeyClass.class), objc.Sel("storageForEntryKey:"), key)
 	return rv
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) SubsystemForEntryKey(key objectivec.IObject) objectivec.IObject {

@@ -51,29 +51,16 @@ func DiagnosticsFromID(id objc.ID) Diagnostics {
 	return Diagnostics{objectivec.Object{ID: id}}
 }
 
-// NOTE: Diagnostics struct embeds objectivec.Object (parent type unavailable) but
-// IDiagnostics embeds the parent interface; skip compile-time assertion.
+// Ensure Diagnostics implements IDiagnostics.
+var _ IDiagnostics = Diagnostics{}
 
 // An interface definition for the [Diagnostics] class.
 type IDiagnostics interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (d Diagnostics) Init() Diagnostics {
-	rv := objc.SendIfResponds[Diagnostics](d.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (d Diagnostics) Autorelease() Diagnostics {
 	rv := objc.SendIfResponds[Diagnostics](d.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewDiagnostics creates a new Diagnostics instance.
-func NewDiagnostics() Diagnostics {
-	class := getDiagnosticsClass()
-	rv := objc.SendIfResponds[Diagnostics](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

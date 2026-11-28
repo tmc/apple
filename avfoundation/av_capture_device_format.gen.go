@@ -775,6 +775,15 @@ func (c AVCaptureDeviceFormat) IsEdgeLightSupported() bool {
 	return rv
 }
 
+// IsEdgeLightSupportedChecked calls IsEdgeLightSupported if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureDeviceFormat) IsEdgeLightSupportedChecked() (bool, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("isEdgeLightSupported")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isEdgeLightSupported"}
+	}
+	return c.IsEdgeLightSupported(), nil
+}
+
 // The zoom factors at which this device transitions to secondary native
 // resolution modes.
 //

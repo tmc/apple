@@ -124,16 +124,16 @@ func NewMLNetworkPacket() MLNetworkPacket {
 }
 
 func (m MLNetworkPacket) CleanupDoubleBuffer() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cleanupDoubleBuffer"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cleanupDoubleBuffer"))
 }
 func (m MLNetworkPacket) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLNetworkPacket) ResetDoubleBuffer() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetDoubleBuffer"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetDoubleBuffer"))
 }
 func (m MLNetworkPacket) ResetMetadata() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetMetadata"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetMetadata"))
 }
 
 func (m MLNetworkPacket) Buffer() foundation.NSMutableData {

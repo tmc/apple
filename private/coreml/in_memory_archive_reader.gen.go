@@ -87,7 +87,7 @@ type IInMemoryArchiveReader interface {
 
 	CopyLayerShapesToContainer(container objectivec.IObject)
 	LayerInfos() foundation.INSArray
-	LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject
+	LoadUpdatableParams(params *objc.ID) objectivec.IObject
 	ModelPath() string
 	TransformParams() objectivec.IObject
 	DebugDescription() string
@@ -115,17 +115,11 @@ func NewInMemoryArchiveReader() InMemoryArchiveReader {
 	return rv
 }
 
-func NewInMemoryArchiveReaderWithNetwork(network unsafe.Pointer) InMemoryArchiveReader {
-	instance := getInMemoryArchiveReaderClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
-	return InMemoryArchiveReaderFromID(rv)
-}
-
 func (i InMemoryArchiveReader) CopyLayerShapesToContainer(container objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyLayerShapesToContainer:"), container)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyLayerShapesToContainer:"), container)
 }
-func (i InMemoryArchiveReader) LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("loadUpdatableParams:"), objectivec.IObjectSliceToNSArray(params))
+func (i InMemoryArchiveReader) LoadUpdatableParams(params *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("loadUpdatableParams:"), unsafe.Pointer(params))
 	return objectivec.Object{ID: rv}
 }
 func (i InMemoryArchiveReader) TransformParams() objectivec.IObject {

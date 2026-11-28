@@ -217,23 +217,6 @@ func (e AVAssetWriterStatus) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/AVFoundation/AVAudioMixInputParametersTrackID
-type AVAudioMixInputParametersTrackID int
-
-const (
-	// AVAudioMixInputParametersTrackMixID: Indicates that the specified input parameters should be applied to the mix of all audio tracks rather than to a single specific audio track.
-	AVAudioMixInputParametersTrackMixID AVAudioMixInputParametersTrackID = 0
-)
-
-func (e AVAudioMixInputParametersTrackID) String() string {
-	switch e {
-	case AVAudioMixInputParametersTrackMixID:
-		return "AVAudioMixInputParametersTrackMixID"
-	default:
-		return fmt.Sprintf("AVAudioMixInputParametersTrackID(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/AVFoundation/AVAudioSpatializationFormats
 type AVAudioSpatializationFormats uint
 
@@ -649,25 +632,6 @@ func (e AVCaptureAutoFocusSystem) String() string {
 		return "AVCaptureAutoFocusSystemPhaseDetection"
 	default:
 		return fmt.Sprintf("AVCaptureAutoFocusSystem(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/AVFoundation/AVCaptureBroadcastVideoOutput/DroppedFrameReplacementPolicy-swift.enum
-type AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy int
-
-const (
-	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame: Insert a black frame as replacement.
-	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 0
-	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame: Repeat the previous frame as replacement.
-	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 0
-)
-
-func (e AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy) String() string {
-	switch e {
-	case AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame:
-		return "AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame"
-	default:
-		return fmt.Sprintf("AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy(%d)", e)
 	}
 }
 

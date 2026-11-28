@@ -74,10 +74,6 @@
 //   - [KCLErrorDomain]: The domain for Core Location errors.
 //   - [KCLErrorUserInfoAlternateRegionKey]: A key in the user information dictionary of an error relating to a delayed region-monitoring response.
 //
-// # Protocols
-//
-//   - [CLBodyIdentifiable]
-//
 // # Enumerations
 //
 //   - [CLServiceSessionAuthorizationRequirement]//

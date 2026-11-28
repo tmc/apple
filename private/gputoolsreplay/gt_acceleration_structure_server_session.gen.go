@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,9 +45,8 @@ func (gc GTAccelerationStructureServerSessionClass) Alloc() GTAccelerationStruct
 
 // # Methods
 //
-//   - [GTAccelerationStructureServerSession.Dealloc]
-//   - [GTAccelerationStructureServerSession.ReceiveData]
 //   - [GTAccelerationStructureServerSession.NextSample]
+//   - [GTAccelerationStructureServerSession.ReceiveData]
 //   - [GTAccelerationStructureServerSession.RequestID]
 //   - [GTAccelerationStructureServerSession.SetRequestID]
 //   - [GTAccelerationStructureServerSession.SessionID]
@@ -68,9 +67,8 @@ var _ IGTAccelerationStructureServerSession = GTAccelerationStructureServerSessi
 //
 // # Methods
 //
-//   - [IGTAccelerationStructureServerSession.Dealloc]
-//   - [IGTAccelerationStructureServerSession.ReceiveData]
 //   - [IGTAccelerationStructureServerSession.NextSample]
+//   - [IGTAccelerationStructureServerSession.ReceiveData]
 //   - [IGTAccelerationStructureServerSession.RequestID]
 //   - [IGTAccelerationStructureServerSession.SetRequestID]
 //   - [IGTAccelerationStructureServerSession.SessionID]
@@ -80,9 +78,8 @@ type IGTAccelerationStructureServerSession interface {
 
 	// Topic: Methods
 
-	Dealloc()
-	ReceiveData(data objectivec.IObject)
 	NextSample(sample uint64)
+	ReceiveData(data objectivec.IObject)
 	RequestID() uint64
 	SetRequestID(value uint64)
 	SessionID() uint64
@@ -108,18 +105,17 @@ func NewGTAccelerationStructureServerSession() GTAccelerationStructureServerSess
 	return rv
 }
 
-func (g GTAccelerationStructureServerSession) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
+func (g GTAccelerationStructureServerSession) NextSample(sample uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextSample:"), sample)
 }
 func (g GTAccelerationStructureServerSession) ReceiveData(data objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("receiveData:"), data)
 }
-func (g GTAccelerationStructureServerSession) NextSample(sample uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextSample:"), sample)
-}
 
-func (_GTAccelerationStructureServerSessionClass GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client *uintptr, index uint64, id objectivec.IObject, transport objectivec.IObject, handler unsafe.Pointer, key uint64, handler2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, handler, key, handler2)
+func (_GTAccelerationStructureServerSessionClass GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client *GTMTLReplayClient, index uint64, id objectivec.IObject, transport objectivec.IObject, handler ErrorHandler, key uint64, handler2 ErrorHandler) {
+	_block4, _ := NewErrorBlock(handler)
+	_block6, _ := NewErrorBlock(handler2)
+	objc.SendIfResponds[objc.ID](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, _block4, key, _block6)
 }
 
 func (g GTAccelerationStructureServerSession) RequestID() uint64 {
@@ -135,4 +131,19 @@ func (g GTAccelerationStructureServerSession) SessionID() uint64 {
 }
 func (g GTAccelerationStructureServerSession) SetSessionID(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionID:"), value)
+}
+
+// SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKey is a synchronous wrapper around [GTAccelerationStructureServerSession.SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (gc GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKey(ctx context.Context, client *GTMTLReplayClient, index uint64, id objectivec.IObject, transport objectivec.IObject, handler ErrorHandler, key uint64) error {
+	done := make(chan error, 1)
+	gc.SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client, index, id, transport, handler, key, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -151,11 +151,6 @@ func (cc CLLocationManagerClass) Alloc() CLLocationManager {
 //   - [CLLocationManager.Location]: The most recently retrieved user location.
 //   - [CLLocationManager.Heading]: The most recently reported heading.
 //
-// # Instance Properties
-//
-//   - [CLLocationManager.HeadingBody]
-//   - [CLLocationManager.SetHeadingBody]
-//
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager
 //
 // [Configuring your app to use location services]: https://developer.apple.com/documentation/CoreLocation/configuring-your-app-to-use-location-services
@@ -248,11 +243,6 @@ func CLLocationManagerFromID(id objc.ID) CLLocationManager {
 //
 //   - [ICLLocationManager.Location]: The most recently retrieved user location.
 //   - [ICLLocationManager.Heading]: The most recently reported heading.
-//
-// # Instance Properties
-//
-//   - [ICLLocationManager.HeadingBody]
-//   - [ICLLocationManager.SetHeadingBody]
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager
 type ICLLocationManager interface {
@@ -360,11 +350,6 @@ type ICLLocationManager interface {
 	Location() ICLLocation
 	// The most recently reported heading.
 	Heading() ICLHeading
-
-	// Topic: Instance Properties
-
-	HeadingBody() CLBodyIdentifiable
-	SetHeadingBody(value CLBodyIdentifiable)
 
 	// A Boolean value indicating whether the location manager is able to generate heading-related events.
 	HeadingAvailable() bool
@@ -1424,15 +1409,6 @@ func (l CLLocationManager) Location() ICLLocation {
 func (l CLLocationManager) Heading() ICLHeading {
 	rv := objc.Send[objc.ID](l.ID, objc.Sel("heading"))
 	return CLHeadingFromID(objc.ID(rv))
-}
-
-// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/headingBody
-func (l CLLocationManager) HeadingBody() CLBodyIdentifiable {
-	rv := objc.Send[objc.ID](l.ID, objc.Sel("headingBody"))
-	return CLBodyIdentifiableObjectFromID(rv)
-}
-func (l CLLocationManager) SetHeadingBody(value CLBodyIdentifiable) {
-	objc.Send[struct{}](l.ID, objc.Sel("setHeadingBody:"), value)
 }
 
 // A Boolean value indicating whether the location manager is able to generate

@@ -1923,9 +1923,9 @@ func raw_xpc_string_create_with_format(fmt string) unsafe.Pointer {
 	return rawfn_xpc_string_create_with_format(fmt)
 }
 
-var rawfn_xpc_string_create_with_format_and_arguments func(fmt string, ap unsafe.Pointer) unsafe.Pointer
+var rawfn_xpc_string_create_with_format_and_arguments func(fmt string, ap uintptr) unsafe.Pointer
 
-func raw_xpc_string_create_with_format_and_arguments(fmt string, ap unsafe.Pointer) unsafe.Pointer {
+func raw_xpc_string_create_with_format_and_arguments(fmt string, ap uintptr) unsafe.Pointer {
 	if rawfn_xpc_string_create_with_format_and_arguments == nil {
 		var zero unsafe.Pointer
 		return zero

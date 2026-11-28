@@ -46,26 +46,25 @@ func (dc DvtVMUBacktraceClass) Alloc() DvtVMUBacktrace {
 
 // # Methods
 //
-//   - [DvtVMUBacktrace.EncodeWithCoder]
 //   - [DvtVMUBacktrace._symbolicator]
-//   - [DvtVMUBacktrace.Dealloc]
-//   - [DvtVMUBacktrace.FixupStackWithSamplingContextSymbolicator]
-//   - [DvtVMUBacktrace.Backtrace]
-//   - [DvtVMUBacktrace.StackFramePointers]
-//   - [DvtVMUBacktrace.BacktraceLength]
-//   - [DvtVMUBacktrace.OriginalLength]
-//   - [DvtVMUBacktrace.RecursionInfoArray]
-//   - [DvtVMUBacktrace.Thread]
-//   - [DvtVMUBacktrace.SetThreadState]
-//   - [DvtVMUBacktrace.ThreadState]
-//   - [DvtVMUBacktrace.DispatchQueueSerialNumber]
 //   - [DvtVMUBacktrace.AsyncBacktrace]
 //   - [DvtVMUBacktrace.AsyncBacktraceLength]
 //   - [DvtVMUBacktrace.AsyncRecursionInfoArray]
-//   - [DvtVMUBacktrace.InitWithCoder]
-//   - [DvtVMUBacktrace.InitWithSamplingContextThread]
+//   - [DvtVMUBacktrace.Backtrace]
+//   - [DvtVMUBacktrace.BacktraceLength]
+//   - [DvtVMUBacktrace.DispatchQueueSerialNumber]
+//   - [DvtVMUBacktrace.EncodeWithCoder]
+//   - [DvtVMUBacktrace.FixupStackWithSamplingContextSymbolicator]
+//   - [DvtVMUBacktrace.OriginalLength]
+//   - [DvtVMUBacktrace.RecursionInfoArray]
+//   - [DvtVMUBacktrace.SetThreadState]
+//   - [DvtVMUBacktrace.StackFramePointers]
+//   - [DvtVMUBacktrace.Thread]
+//   - [DvtVMUBacktrace.ThreadState]
 //   - [DvtVMUBacktrace.Timestamp]
 //   - [DvtVMUBacktrace.SetTimestamp]
+//   - [DvtVMUBacktrace.InitWithCoder]
+//   - [DvtVMUBacktrace.InitWithSamplingContextThread]
 type DvtVMUBacktrace struct {
 	objectivec.Object
 }
@@ -85,51 +84,49 @@ var _ IDvtVMUBacktrace = DvtVMUBacktrace{}
 //
 // # Methods
 //
-//   - [IDvtVMUBacktrace.EncodeWithCoder]
 //   - [IDvtVMUBacktrace._symbolicator]
-//   - [IDvtVMUBacktrace.Dealloc]
-//   - [IDvtVMUBacktrace.FixupStackWithSamplingContextSymbolicator]
-//   - [IDvtVMUBacktrace.Backtrace]
-//   - [IDvtVMUBacktrace.StackFramePointers]
-//   - [IDvtVMUBacktrace.BacktraceLength]
-//   - [IDvtVMUBacktrace.OriginalLength]
-//   - [IDvtVMUBacktrace.RecursionInfoArray]
-//   - [IDvtVMUBacktrace.Thread]
-//   - [IDvtVMUBacktrace.SetThreadState]
-//   - [IDvtVMUBacktrace.ThreadState]
-//   - [IDvtVMUBacktrace.DispatchQueueSerialNumber]
 //   - [IDvtVMUBacktrace.AsyncBacktrace]
 //   - [IDvtVMUBacktrace.AsyncBacktraceLength]
 //   - [IDvtVMUBacktrace.AsyncRecursionInfoArray]
-//   - [IDvtVMUBacktrace.InitWithCoder]
-//   - [IDvtVMUBacktrace.InitWithSamplingContextThread]
+//   - [IDvtVMUBacktrace.Backtrace]
+//   - [IDvtVMUBacktrace.BacktraceLength]
+//   - [IDvtVMUBacktrace.DispatchQueueSerialNumber]
+//   - [IDvtVMUBacktrace.EncodeWithCoder]
+//   - [IDvtVMUBacktrace.FixupStackWithSamplingContextSymbolicator]
+//   - [IDvtVMUBacktrace.OriginalLength]
+//   - [IDvtVMUBacktrace.RecursionInfoArray]
+//   - [IDvtVMUBacktrace.SetThreadState]
+//   - [IDvtVMUBacktrace.StackFramePointers]
+//   - [IDvtVMUBacktrace.Thread]
+//   - [IDvtVMUBacktrace.ThreadState]
 //   - [IDvtVMUBacktrace.Timestamp]
 //   - [IDvtVMUBacktrace.SetTimestamp]
+//   - [IDvtVMUBacktrace.InitWithCoder]
+//   - [IDvtVMUBacktrace.InitWithSamplingContextThread]
 type IDvtVMUBacktrace interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	_symbolicator() unsafe.Pointer
-	Dealloc()
-	FixupStackWithSamplingContextSymbolicator(context unsafe.Pointer, symbolicator unsafe.Pointer)
-	Backtrace() unsafe.Pointer
-	StackFramePointers() unsafe.Pointer
-	BacktraceLength() uint32
-	OriginalLength() uint32
-	RecursionInfoArray() objectivec.IObject
-	Thread() uint32
-	SetThreadState(state int)
-	ThreadState() int
-	DispatchQueueSerialNumber() uint64
+	_symbolicator() CSTypeRef
 	AsyncBacktrace() unsafe.Pointer
 	AsyncBacktraceLength() uint32
 	AsyncRecursionInfoArray() objectivec.IObject
-	InitWithCoder(coder foundation.INSCoder) DvtVMUBacktrace
-	InitWithSamplingContextThread(context unsafe.Pointer, thread uint32) DvtVMUBacktrace
+	Backtrace() unsafe.Pointer
+	BacktraceLength() uint32
+	DispatchQueueSerialNumber() uint64
+	EncodeWithCoder(coder foundation.INSCoder)
+	FixupStackWithSamplingContextSymbolicator(context SamplingContextTRef, symbolicator CSTypeRef)
+	OriginalLength() uint32
+	RecursionInfoArray() objectivec.IObject
+	SetThreadState(state int32)
+	StackFramePointers() unsafe.Pointer
+	Thread() uint32
+	ThreadState() int32
 	Timestamp() uint64
 	SetTimestamp(value uint64)
+	InitWithCoder(coder foundation.INSCoder) DvtVMUBacktrace
+	InitWithSamplingContextThread(context SamplingContextTRef, thread uint32) DvtVMUBacktrace
 }
 
 // Init initializes the instance.
@@ -151,31 +148,28 @@ func NewDvtVMUBacktrace() DvtVMUBacktrace {
 	return rv
 }
 
-func NewDVT_VMUBacktraceWithCoder(coder objectivec.IObject) DvtVMUBacktrace {
+func NewDvtVMUBacktraceWithCoder(coder objectivec.IObject) DvtVMUBacktrace {
 	instance := getDvtVMUBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUBacktraceFromID(rv)
 }
 
-func NewDVT_VMUBacktraceWithSamplingContextThread(context unsafe.Pointer, thread uint32) DvtVMUBacktrace {
+func NewDvtVMUBacktraceWithSamplingContextThread(context SamplingContextTRef, thread uint32) DvtVMUBacktrace {
 	instance := getDvtVMUBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSamplingContext:thread:"), context, thread)
 	return DvtVMUBacktraceFromID(rv)
 }
 
-func (d DvtVMUBacktrace) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (d DvtVMUBacktrace) _symbolicator() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_symbolicator"))
-	return rv
+func (d DvtVMUBacktrace) _symbolicator() CSTypeRef {
+	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("_symbolicator"))
+	return CSTypeRef(rv)
 }
 
 // Symbolicator is an exported wrapper for the private method _symbolicator.
-func (d DvtVMUBacktrace) Symbolicator() (unsafe.Pointer, error) {
+func (d DvtVMUBacktrace) Symbolicator() (CSTypeRef, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_symbolicator")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_symbolicator"}
-		return nil, err
+		return *new(CSTypeRef), err
 	}
 	return d._symbolicator(), nil
 }
@@ -183,47 +177,6 @@ func (d DvtVMUBacktrace) Symbolicator() (unsafe.Pointer, error) {
 // CanSymbolicator reports whether the receiver responds to the private selector _symbolicator.
 func (d DvtVMUBacktrace) CanSymbolicator() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_symbolicator"))
-}
-func (d DvtVMUBacktrace) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUBacktrace) FixupStackWithSamplingContextSymbolicator(context unsafe.Pointer, symbolicator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fixupStackWithSamplingContext:symbolicator:"), context, symbolicator)
-}
-func (d DvtVMUBacktrace) Backtrace() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("backtrace"))
-	return rv
-}
-func (d DvtVMUBacktrace) StackFramePointers() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("stackFramePointers"))
-	return rv
-}
-func (d DvtVMUBacktrace) BacktraceLength() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("backtraceLength"))
-	return rv
-}
-func (d DvtVMUBacktrace) OriginalLength() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("originalLength"))
-	return rv
-}
-func (d DvtVMUBacktrace) RecursionInfoArray() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("recursionInfoArray"))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUBacktrace) Thread() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("thread"))
-	return rv
-}
-func (d DvtVMUBacktrace) SetThreadState(state int) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setThreadState:"), state)
-}
-func (d DvtVMUBacktrace) ThreadState() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("threadState"))
-	return rv
-}
-func (d DvtVMUBacktrace) DispatchQueueSerialNumber() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dispatchQueueSerialNumber"))
-	return rv
 }
 func (d DvtVMUBacktrace) AsyncBacktrace() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("asyncBacktrace"))
@@ -237,11 +190,52 @@ func (d DvtVMUBacktrace) AsyncRecursionInfoArray() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("asyncRecursionInfoArray"))
 	return objectivec.Object{ID: rv}
 }
+func (d DvtVMUBacktrace) Backtrace() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("backtrace"))
+	return rv
+}
+func (d DvtVMUBacktrace) BacktraceLength() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("backtraceLength"))
+	return rv
+}
+func (d DvtVMUBacktrace) DispatchQueueSerialNumber() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dispatchQueueSerialNumber"))
+	return rv
+}
+func (d DvtVMUBacktrace) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DvtVMUBacktrace) FixupStackWithSamplingContextSymbolicator(context SamplingContextTRef, symbolicator CSTypeRef) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fixupStackWithSamplingContext:symbolicator:"), context, symbolicator)
+}
+func (d DvtVMUBacktrace) OriginalLength() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("originalLength"))
+	return rv
+}
+func (d DvtVMUBacktrace) RecursionInfoArray() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("recursionInfoArray"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUBacktrace) SetThreadState(state int32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setThreadState:"), state)
+}
+func (d DvtVMUBacktrace) StackFramePointers() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("stackFramePointers"))
+	return rv
+}
+func (d DvtVMUBacktrace) Thread() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("thread"))
+	return rv
+}
+func (d DvtVMUBacktrace) ThreadState() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("threadState"))
+	return rv
+}
 func (d DvtVMUBacktrace) InitWithCoder(coder foundation.INSCoder) DvtVMUBacktrace {
 	rv := objc.SendIfResponds[DvtVMUBacktrace](d.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (d DvtVMUBacktrace) InitWithSamplingContextThread(context unsafe.Pointer, thread uint32) DvtVMUBacktrace {
+func (d DvtVMUBacktrace) InitWithSamplingContextThread(context SamplingContextTRef, thread uint32) DvtVMUBacktrace {
 	rv := objc.SendIfResponds[DvtVMUBacktrace](d.ID, objc.Sel("initWithSamplingContext:thread:"), context, thread)
 	return rv
 }

@@ -45,45 +45,45 @@ func (sc SignpostAggregationGroupDurationClass) Alloc() SignpostAggregationGroup
 
 // # Methods
 //
-//   - [SignpostAggregationGroupDuration.Max]
-//   - [SignpostAggregationGroupDuration._dictionaryRepresentation]
-//   - [SignpostAggregationGroupDuration.Total]
-//   - [SignpostAggregationGroupDuration.Min]
 //   - [SignpostAggregationGroupDuration._coreAnalyticsMaxFieldName]
 //   - [SignpostAggregationGroupDuration._coreAnalyticsMinFieldName]
 //   - [SignpostAggregationGroupDuration._coreAnalyticsStdDevFieldName]
 //   - [SignpostAggregationGroupDuration._coreAnalyticsTotalFieldName]
+//   - [SignpostAggregationGroupDuration._dictionaryRepresentation]
+//   - [SignpostAggregationGroupDuration._durationValue]
 //   - [SignpostAggregationGroupDuration._initWithGroupType]
 //   - [SignpostAggregationGroupDuration._initWithParser]
-//   - [SignpostAggregationGroupDuration.ShouldAdd]
-//   - [SignpostAggregationGroupDuration.Stddev]
-//   - [SignpostAggregationGroupDuration.Stats]
 //   - [SignpostAggregationGroupDuration._isTotalDuration]
-//   - [SignpostAggregationGroupDuration._durationValue]
+//   - [SignpostAggregationGroupDuration.AverageDurationMs]
+//   - [SignpostAggregationGroupDuration.AverageDurationNs]
+//   - [SignpostAggregationGroupDuration.AverageDurationSeconds]
+//   - [SignpostAggregationGroupDuration.GroupName]
+//   - [SignpostAggregationGroupDuration.Max]
+//   - [SignpostAggregationGroupDuration.MaxDurationMs]
+//   - [SignpostAggregationGroupDuration.MaxDurationNs]
+//   - [SignpostAggregationGroupDuration.MaxDurationSeconds]
+//   - [SignpostAggregationGroupDuration.Min]
+//   - [SignpostAggregationGroupDuration.MinDurationMs]
+//   - [SignpostAggregationGroupDuration.MinDurationNs]
+//   - [SignpostAggregationGroupDuration.MinDurationSeconds]
+//   - [SignpostAggregationGroupDuration.ShouldAdd]
+//   - [SignpostAggregationGroupDuration.Stats]
+//   - [SignpostAggregationGroupDuration.StdDevMs]
+//   - [SignpostAggregationGroupDuration.StdDevNs]
+//   - [SignpostAggregationGroupDuration.StdDevSeconds]
+//   - [SignpostAggregationGroupDuration.Stddev]
 //   - [SignpostAggregationGroupDuration.TelemetryEnabled]
 //   - [SignpostAggregationGroupDuration.SetTelemetryEnabled]
-//   - [SignpostAggregationGroupDuration.Type]
-//   - [SignpostAggregationGroupDuration.GroupName]
-//   - [SignpostAggregationGroupDuration.TotalDurationNs]
+//   - [SignpostAggregationGroupDuration.Total]
 //   - [SignpostAggregationGroupDuration.TotalDurationMs]
+//   - [SignpostAggregationGroupDuration.TotalDurationNs]
 //   - [SignpostAggregationGroupDuration.TotalDurationSeconds]
-//   - [SignpostAggregationGroupDuration.AverageDurationNs]
-//   - [SignpostAggregationGroupDuration.AverageDurationMs]
-//   - [SignpostAggregationGroupDuration.AverageDurationSeconds]
-//   - [SignpostAggregationGroupDuration.MinDurationNs]
-//   - [SignpostAggregationGroupDuration.MinDurationMs]
-//   - [SignpostAggregationGroupDuration.MinDurationSeconds]
-//   - [SignpostAggregationGroupDuration.MaxDurationNs]
-//   - [SignpostAggregationGroupDuration.MaxDurationMs]
-//   - [SignpostAggregationGroupDuration.MaxDurationSeconds]
-//   - [SignpostAggregationGroupDuration.StdDevNs]
-//   - [SignpostAggregationGroupDuration.StdDevMs]
-//   - [SignpostAggregationGroupDuration.StdDevSeconds]
+//   - [SignpostAggregationGroupDuration.Type]
 //   - [SignpostAggregationGroupDuration.Unit]
+//   - [SignpostAggregationGroupDuration.DebugDescription]
+//   - [SignpostAggregationGroupDuration.Description]
 //   - [SignpostAggregationGroupDuration.Hash]
 //   - [SignpostAggregationGroupDuration.Superclass]
-//   - [SignpostAggregationGroupDuration.Description]
-//   - [SignpostAggregationGroupDuration.DebugDescription]
 type SignpostAggregationGroupDuration struct {
 	objectivec.Object
 }
@@ -100,89 +100,89 @@ var _ ISignpostAggregationGroupDuration = SignpostAggregationGroupDuration{}
 //
 // # Methods
 //
-//   - [ISignpostAggregationGroupDuration.Max]
-//   - [ISignpostAggregationGroupDuration._dictionaryRepresentation]
-//   - [ISignpostAggregationGroupDuration.Total]
-//   - [ISignpostAggregationGroupDuration.Min]
 //   - [ISignpostAggregationGroupDuration._coreAnalyticsMaxFieldName]
 //   - [ISignpostAggregationGroupDuration._coreAnalyticsMinFieldName]
 //   - [ISignpostAggregationGroupDuration._coreAnalyticsStdDevFieldName]
 //   - [ISignpostAggregationGroupDuration._coreAnalyticsTotalFieldName]
+//   - [ISignpostAggregationGroupDuration._dictionaryRepresentation]
+//   - [ISignpostAggregationGroupDuration._durationValue]
 //   - [ISignpostAggregationGroupDuration._initWithGroupType]
 //   - [ISignpostAggregationGroupDuration._initWithParser]
-//   - [ISignpostAggregationGroupDuration.ShouldAdd]
-//   - [ISignpostAggregationGroupDuration.Stddev]
-//   - [ISignpostAggregationGroupDuration.Stats]
 //   - [ISignpostAggregationGroupDuration._isTotalDuration]
-//   - [ISignpostAggregationGroupDuration._durationValue]
+//   - [ISignpostAggregationGroupDuration.AverageDurationMs]
+//   - [ISignpostAggregationGroupDuration.AverageDurationNs]
+//   - [ISignpostAggregationGroupDuration.AverageDurationSeconds]
+//   - [ISignpostAggregationGroupDuration.GroupName]
+//   - [ISignpostAggregationGroupDuration.Max]
+//   - [ISignpostAggregationGroupDuration.MaxDurationMs]
+//   - [ISignpostAggregationGroupDuration.MaxDurationNs]
+//   - [ISignpostAggregationGroupDuration.MaxDurationSeconds]
+//   - [ISignpostAggregationGroupDuration.Min]
+//   - [ISignpostAggregationGroupDuration.MinDurationMs]
+//   - [ISignpostAggregationGroupDuration.MinDurationNs]
+//   - [ISignpostAggregationGroupDuration.MinDurationSeconds]
+//   - [ISignpostAggregationGroupDuration.ShouldAdd]
+//   - [ISignpostAggregationGroupDuration.Stats]
+//   - [ISignpostAggregationGroupDuration.StdDevMs]
+//   - [ISignpostAggregationGroupDuration.StdDevNs]
+//   - [ISignpostAggregationGroupDuration.StdDevSeconds]
+//   - [ISignpostAggregationGroupDuration.Stddev]
 //   - [ISignpostAggregationGroupDuration.TelemetryEnabled]
 //   - [ISignpostAggregationGroupDuration.SetTelemetryEnabled]
-//   - [ISignpostAggregationGroupDuration.Type]
-//   - [ISignpostAggregationGroupDuration.GroupName]
-//   - [ISignpostAggregationGroupDuration.TotalDurationNs]
+//   - [ISignpostAggregationGroupDuration.Total]
 //   - [ISignpostAggregationGroupDuration.TotalDurationMs]
+//   - [ISignpostAggregationGroupDuration.TotalDurationNs]
 //   - [ISignpostAggregationGroupDuration.TotalDurationSeconds]
-//   - [ISignpostAggregationGroupDuration.AverageDurationNs]
-//   - [ISignpostAggregationGroupDuration.AverageDurationMs]
-//   - [ISignpostAggregationGroupDuration.AverageDurationSeconds]
-//   - [ISignpostAggregationGroupDuration.MinDurationNs]
-//   - [ISignpostAggregationGroupDuration.MinDurationMs]
-//   - [ISignpostAggregationGroupDuration.MinDurationSeconds]
-//   - [ISignpostAggregationGroupDuration.MaxDurationNs]
-//   - [ISignpostAggregationGroupDuration.MaxDurationMs]
-//   - [ISignpostAggregationGroupDuration.MaxDurationSeconds]
-//   - [ISignpostAggregationGroupDuration.StdDevNs]
-//   - [ISignpostAggregationGroupDuration.StdDevMs]
-//   - [ISignpostAggregationGroupDuration.StdDevSeconds]
+//   - [ISignpostAggregationGroupDuration.Type]
 //   - [ISignpostAggregationGroupDuration.Unit]
+//   - [ISignpostAggregationGroupDuration.DebugDescription]
+//   - [ISignpostAggregationGroupDuration.Description]
 //   - [ISignpostAggregationGroupDuration.Hash]
 //   - [ISignpostAggregationGroupDuration.Superclass]
-//   - [ISignpostAggregationGroupDuration.Description]
-//   - [ISignpostAggregationGroupDuration.DebugDescription]
 type ISignpostAggregationGroupDuration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Max() objectivec.IObject
-	_dictionaryRepresentation() objectivec.IObject
-	Total() objectivec.IObject
-	Min() objectivec.IObject
 	_coreAnalyticsMaxFieldName() objectivec.IObject
 	_coreAnalyticsMinFieldName() objectivec.IObject
 	_coreAnalyticsStdDevFieldName() objectivec.IObject
 	_coreAnalyticsTotalFieldName() objectivec.IObject
+	_dictionaryRepresentation() objectivec.IObject
+	_durationValue() foundation.NSNumber
 	_initWithGroupType(group objectivec.IObject, type_ objectivec.IObject) objectivec.IObject
 	_initWithParser(parser objectivec.IObject) objectivec.IObject
-	ShouldAdd() bool
-	Stddev() objectivec.IObject
-	Stats() ISignpostAggregationValueStats
 	_isTotalDuration() bool
-	_durationValue() foundation.NSNumber
+	AverageDurationMs() float64
+	AverageDurationNs() float64
+	AverageDurationSeconds() float64
+	GroupName() string
+	Max() objectivec.IObject
+	MaxDurationMs() foundation.NSNumber
+	MaxDurationNs() foundation.NSNumber
+	MaxDurationSeconds() foundation.NSNumber
+	Min() objectivec.IObject
+	MinDurationMs() foundation.NSNumber
+	MinDurationNs() foundation.NSNumber
+	MinDurationSeconds() foundation.NSNumber
+	ShouldAdd() bool
+	Stats() ISignpostAggregationValueStats
+	StdDevMs() foundation.NSNumber
+	StdDevNs() foundation.NSNumber
+	StdDevSeconds() foundation.NSNumber
+	Stddev() objectivec.IObject
 	TelemetryEnabled() bool
 	SetTelemetryEnabled(value bool)
-	Type() string
-	GroupName() string
-	TotalDurationNs() float64
+	Total() objectivec.IObject
 	TotalDurationMs() float64
+	TotalDurationNs() float64
 	TotalDurationSeconds() float64
-	AverageDurationNs() float64
-	AverageDurationMs() float64
-	AverageDurationSeconds() float64
-	MinDurationNs() foundation.NSNumber
-	MinDurationMs() foundation.NSNumber
-	MinDurationSeconds() foundation.NSNumber
-	MaxDurationNs() foundation.NSNumber
-	MaxDurationMs() foundation.NSNumber
-	MaxDurationSeconds() foundation.NSNumber
-	StdDevNs() foundation.NSNumber
-	StdDevMs() foundation.NSNumber
-	StdDevSeconds() foundation.NSNumber
+	Type() string
 	Unit() string
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -204,36 +204,6 @@ func NewSignpostAggregationGroupDuration() SignpostAggregationGroupDuration {
 	return rv
 }
 
-func (s SignpostAggregationGroupDuration) Max() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("max"))
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAggregationGroupDuration) _dictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-
-// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
-func (s SignpostAggregationGroupDuration) DictionaryRepresentation() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
-		return nil, err
-	}
-	return s._dictionaryRepresentation(), nil
-}
-
-// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
-func (s SignpostAggregationGroupDuration) CanDictionaryRepresentation() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
-}
-func (s SignpostAggregationGroupDuration) Total() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("total"))
-	return objectivec.Object{ID: rv}
-}
-func (s SignpostAggregationGroupDuration) Min() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("min"))
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostAggregationGroupDuration) _coreAnalyticsMaxFieldName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_coreAnalyticsMaxFieldName"))
 	return objectivec.Object{ID: rv}
@@ -306,6 +276,24 @@ func (s SignpostAggregationGroupDuration) CoreAnalyticsTotalFieldName() (objecti
 func (s SignpostAggregationGroupDuration) CanCoreAnalyticsTotalFieldName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_coreAnalyticsTotalFieldName"))
 }
+func (s SignpostAggregationGroupDuration) _dictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+
+// DictionaryRepresentation is an exported wrapper for the private method _dictionaryRepresentation.
+func (s SignpostAggregationGroupDuration) DictionaryRepresentation() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dictionaryRepresentation"}
+		return nil, err
+	}
+	return s._dictionaryRepresentation(), nil
+}
+
+// CanDictionaryRepresentation reports whether the receiver responds to the private selector _dictionaryRepresentation.
+func (s SignpostAggregationGroupDuration) CanDictionaryRepresentation() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
+}
 func (s SignpostAggregationGroupDuration) _initWithGroupType(group objectivec.IObject, type_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithGroup:type:"), group, type_)
 	return objectivec.Object{ID: rv}
@@ -342,12 +330,24 @@ func (s SignpostAggregationGroupDuration) InitWithParser(parser objectivec.IObje
 func (s SignpostAggregationGroupDuration) CanInitWithParser() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithParser:"))
 }
+func (s SignpostAggregationGroupDuration) Max() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("max"))
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAggregationGroupDuration) Min() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("min"))
+	return objectivec.Object{ID: rv}
+}
 func (s SignpostAggregationGroupDuration) ShouldAdd() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("shouldAdd"))
 	return rv
 }
 func (s SignpostAggregationGroupDuration) Stddev() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stddev"))
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostAggregationGroupDuration) Total() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("total"))
 	return objectivec.Object{ID: rv}
 }
 
@@ -370,9 +370,22 @@ func (_SignpostAggregationGroupDurationClass SignpostAggregationGroupDurationCla
 	return objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupDurationClass.class), objc.Sel("_sumOfDuration0:duration1:errorOut:"))
 }
 
-func (s SignpostAggregationGroupDuration) Stats() ISignpostAggregationValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stats"))
-	return SignpostAggregationValueStatsFromID(objc.ID(rv))
+func (s SignpostAggregationGroupDuration) _durationValue() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_durationValue"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+
+// CanDurationValue reports whether the receiver responds to the private selector _durationValue.
+func (s SignpostAggregationGroupDuration) CanDurationValue() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_durationValue"))
+}
+
+// DurationValue is an exported wrapper for the private property _durationValue.
+func (s SignpostAggregationGroupDuration) DurationValue() (foundation.NSNumber, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_durationValue")) {
+		return foundation.NSNumber{}, &objc.UnrecognizedSelectorError{Selector: "_durationValue"}
+	}
+	return s._durationValue(), nil
 }
 func (s SignpostAggregationGroupDuration) _isTotalDuration() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_isTotalDuration"))
@@ -391,22 +404,77 @@ func (s SignpostAggregationGroupDuration) IsTotalDuration() (bool, error) {
 	}
 	return s._isTotalDuration(), nil
 }
-func (s SignpostAggregationGroupDuration) _durationValue() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_durationValue"))
+func (s SignpostAggregationGroupDuration) AverageDurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationMs"))
+	return rv
+}
+func (s SignpostAggregationGroupDuration) AverageDurationNs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationNs"))
+	return rv
+}
+func (s SignpostAggregationGroupDuration) AverageDurationSeconds() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationSeconds"))
+	return rv
+}
+func (s SignpostAggregationGroupDuration) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupDuration) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupDuration) GroupName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("groupName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationGroupDuration) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SignpostAggregationGroupDuration) MaxDurationMs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationMs"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
-
-// CanDurationValue reports whether the receiver responds to the private selector _durationValue.
-func (s SignpostAggregationGroupDuration) CanDurationValue() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_durationValue"))
+func (s SignpostAggregationGroupDuration) MaxDurationNs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationNs"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
-
-// DurationValue is an exported wrapper for the private property _durationValue.
-func (s SignpostAggregationGroupDuration) DurationValue() (foundation.NSNumber, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_durationValue")) {
-		return foundation.NSNumber{}, &objc.UnrecognizedSelectorError{Selector: "_durationValue"}
-	}
-	return s._durationValue(), nil
+func (s SignpostAggregationGroupDuration) MaxDurationSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) MinDurationMs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationMs"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) MinDurationNs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationNs"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) MinDurationSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) Stats() ISignpostAggregationValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stats"))
+	return SignpostAggregationValueStatsFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) StdDevMs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevMs"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) StdDevNs() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevNs"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) StdDevSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostAggregationGroupDuration) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
 func (s SignpostAggregationGroupDuration) TelemetryEnabled() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
@@ -415,91 +483,23 @@ func (s SignpostAggregationGroupDuration) TelemetryEnabled() bool {
 func (s SignpostAggregationGroupDuration) SetTelemetryEnabled(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTelemetryEnabled:"), value)
 }
-func (s SignpostAggregationGroupDuration) Type() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroupDuration) GroupName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("groupName"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostAggregationGroupDuration) TotalDurationMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationMs"))
+	return rv
 }
 func (s SignpostAggregationGroupDuration) TotalDurationNs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationNs"))
-	return rv
-}
-func (s SignpostAggregationGroupDuration) TotalDurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationMs"))
 	return rv
 }
 func (s SignpostAggregationGroupDuration) TotalDurationSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationSeconds"))
 	return rv
 }
-func (s SignpostAggregationGroupDuration) AverageDurationNs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationNs"))
-	return rv
-}
-func (s SignpostAggregationGroupDuration) AverageDurationMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationMs"))
-	return rv
-}
-func (s SignpostAggregationGroupDuration) AverageDurationSeconds() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averageDurationSeconds"))
-	return rv
-}
-func (s SignpostAggregationGroupDuration) MinDurationNs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationNs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) MinDurationMs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationMs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) MinDurationSeconds() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("minDurationSeconds"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) MaxDurationNs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationNs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) MaxDurationMs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationMs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) MaxDurationSeconds() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("maxDurationSeconds"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) StdDevNs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevNs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) StdDevMs() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevMs"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostAggregationGroupDuration) StdDevSeconds() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stdDevSeconds"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+func (s SignpostAggregationGroupDuration) Type() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostAggregationGroupDuration) Unit() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unit"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroupDuration) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SignpostAggregationGroupDuration) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SignpostAggregationGroupDuration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationGroupDuration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }

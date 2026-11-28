@@ -45,16 +45,16 @@ func (gc GTPerfStatsHelperClass) Alloc() GTPerfStatsHelper {
 
 // # Methods
 //
-//   - [GTPerfStatsHelper.Setup]
-//   - [GTPerfStatsHelper.Reset]
 //   - [GTPerfStatsHelper._collectOperatingPoints]
 //   - [GTPerfStatsHelper._frequenciesForStateNameForReg]
 //   - [GTPerfStatsHelper.ExportStats]
 //   - [GTPerfStatsHelper.GatherStats]
+//   - [GTPerfStatsHelper.Reset]
+//   - [GTPerfStatsHelper.Setup]
 //   - [GTPerfStatsHelper.StartCollectingPerfStatsAtIntervalAndPeriodicSamplesAtInterval]
 //   - [GTPerfStatsHelper.StopCollectingStats]
-//   - [GTPerfStatsHelper.InitWithOutputPath]
 //   - [GTPerfStatsHelper.InitWithConfigurationVariables]
+//   - [GTPerfStatsHelper.InitWithOutputPath]
 type GTPerfStatsHelper struct {
 	objectivec.Object
 }
@@ -71,31 +71,31 @@ var _ IGTPerfStatsHelper = GTPerfStatsHelper{}
 //
 // # Methods
 //
-//   - [IGTPerfStatsHelper.Setup]
-//   - [IGTPerfStatsHelper.Reset]
 //   - [IGTPerfStatsHelper._collectOperatingPoints]
 //   - [IGTPerfStatsHelper._frequenciesForStateNameForReg]
 //   - [IGTPerfStatsHelper.ExportStats]
 //   - [IGTPerfStatsHelper.GatherStats]
+//   - [IGTPerfStatsHelper.Reset]
+//   - [IGTPerfStatsHelper.Setup]
 //   - [IGTPerfStatsHelper.StartCollectingPerfStatsAtIntervalAndPeriodicSamplesAtInterval]
 //   - [IGTPerfStatsHelper.StopCollectingStats]
-//   - [IGTPerfStatsHelper.InitWithOutputPath]
 //   - [IGTPerfStatsHelper.InitWithConfigurationVariables]
+//   - [IGTPerfStatsHelper.InitWithOutputPath]
 type IGTPerfStatsHelper interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Setup()
-	Reset()
 	_collectOperatingPoints() bool
 	_frequenciesForStateNameForReg(name string, reg uint32) objectivec.IObject
 	ExportStats() objectivec.IObject
 	GatherStats()
+	Reset()
+	Setup()
 	StartCollectingPerfStatsAtIntervalAndPeriodicSamplesAtInterval(interval uint64, interval2 uint64)
 	StopCollectingStats()
-	InitWithOutputPath(path objectivec.IObject) GTPerfStatsHelper
 	InitWithConfigurationVariables(variables objectivec.IObject) GTPerfStatsHelper
+	InitWithOutputPath(path objectivec.IObject) GTPerfStatsHelper
 }
 
 // Init initializes the instance.
@@ -129,12 +129,6 @@ func NewGTPerfStatsHelperWithOutputPath(path objectivec.IObject) GTPerfStatsHelp
 	return GTPerfStatsHelperFromID(rv)
 }
 
-func (g GTPerfStatsHelper) Setup() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setup"))
-}
-func (g GTPerfStatsHelper) Reset() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
-}
 func (g GTPerfStatsHelper) _collectOperatingPoints() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_collectOperatingPoints"))
 	return rv
@@ -178,17 +172,23 @@ func (g GTPerfStatsHelper) ExportStats() objectivec.IObject {
 func (g GTPerfStatsHelper) GatherStats() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gatherStats"))
 }
+func (g GTPerfStatsHelper) Reset() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
+}
+func (g GTPerfStatsHelper) Setup() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setup"))
+}
 func (g GTPerfStatsHelper) StartCollectingPerfStatsAtIntervalAndPeriodicSamplesAtInterval(interval uint64, interval2 uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startCollectingPerfStatsAtInterval:andPeriodicSamplesAtInterval:"), interval, interval2)
 }
 func (g GTPerfStatsHelper) StopCollectingStats() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stopCollectingStats"))
 }
-func (g GTPerfStatsHelper) InitWithOutputPath(path objectivec.IObject) GTPerfStatsHelper {
-	rv := objc.SendIfResponds[GTPerfStatsHelper](g.ID, objc.Sel("initWithOutputPath:"), path)
-	return rv
-}
 func (g GTPerfStatsHelper) InitWithConfigurationVariables(variables objectivec.IObject) GTPerfStatsHelper {
 	rv := objc.SendIfResponds[GTPerfStatsHelper](g.ID, objc.Sel("initWithConfigurationVariables:"), variables)
+	return rv
+}
+func (g GTPerfStatsHelper) InitWithOutputPath(path objectivec.IObject) GTPerfStatsHelper {
+	rv := objc.SendIfResponds[GTPerfStatsHelper](g.ID, objc.Sel("initWithOutputPath:"), path)
 	return rv
 }

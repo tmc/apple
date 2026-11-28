@@ -44,12 +44,12 @@ func (dc DvtVMUAnalyticsEventClass) Alloc() DvtVMUAnalyticsEvent {
 
 // # Methods
 //
-//   - [DvtVMUAnalyticsEvent.PopulateInfoFromTask]
-//   - [DvtVMUAnalyticsEvent.PopulateInfoFromGraph]
 //   - [DvtVMUAnalyticsEvent.AddEnabledOptionValue]
-//   - [DvtVMUAnalyticsEvent.Send]
 //   - [DvtVMUAnalyticsEvent.ExitStatus]
 //   - [DvtVMUAnalyticsEvent.SetExitStatus]
+//   - [DvtVMUAnalyticsEvent.PopulateInfoFromGraph]
+//   - [DvtVMUAnalyticsEvent.PopulateInfoFromTask]
+//   - [DvtVMUAnalyticsEvent.Send]
 type DvtVMUAnalyticsEvent struct {
 	objectivec.Object
 }
@@ -71,23 +71,23 @@ var _ IDvtVMUAnalyticsEvent = DvtVMUAnalyticsEvent{}
 //
 // # Methods
 //
-//   - [IDvtVMUAnalyticsEvent.PopulateInfoFromTask]
-//   - [IDvtVMUAnalyticsEvent.PopulateInfoFromGraph]
 //   - [IDvtVMUAnalyticsEvent.AddEnabledOptionValue]
-//   - [IDvtVMUAnalyticsEvent.Send]
 //   - [IDvtVMUAnalyticsEvent.ExitStatus]
 //   - [IDvtVMUAnalyticsEvent.SetExitStatus]
+//   - [IDvtVMUAnalyticsEvent.PopulateInfoFromGraph]
+//   - [IDvtVMUAnalyticsEvent.PopulateInfoFromTask]
+//   - [IDvtVMUAnalyticsEvent.Send]
 type IDvtVMUAnalyticsEvent interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	PopulateInfoFromTask(task objectivec.IObject)
-	PopulateInfoFromGraph(graph objectivec.IObject)
 	AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject)
+	ExitStatus() int32
+	SetExitStatus(value int32)
+	PopulateInfoFromGraph(graph objectivec.IObject)
+	PopulateInfoFromTask(task objectivec.IObject)
 	Send()
-	ExitStatus() int
-	SetExitStatus(value int)
 }
 
 // Init initializes the instance.
@@ -109,23 +109,23 @@ func NewDvtVMUAnalyticsEvent() DvtVMUAnalyticsEvent {
 	return rv
 }
 
-func (d DvtVMUAnalyticsEvent) PopulateInfoFromTask(task objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateInfoFromTask:"), task)
+func (d DvtVMUAnalyticsEvent) AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addEnabledOption:value:"), option, value)
 }
 func (d DvtVMUAnalyticsEvent) PopulateInfoFromGraph(graph objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateInfoFromGraph:"), graph)
 }
-func (d DvtVMUAnalyticsEvent) AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addEnabledOption:value:"), option, value)
+func (d DvtVMUAnalyticsEvent) PopulateInfoFromTask(task objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateInfoFromTask:"), task)
 }
 func (d DvtVMUAnalyticsEvent) Send() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("send"))
 }
 
-func (d DvtVMUAnalyticsEvent) ExitStatus() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("exitStatus"))
+func (d DvtVMUAnalyticsEvent) ExitStatus() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("exitStatus"))
 	return rv
 }
-func (d DvtVMUAnalyticsEvent) SetExitStatus(value int) {
+func (d DvtVMUAnalyticsEvent) SetExitStatus(value int32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExitStatus:"), value)
 }

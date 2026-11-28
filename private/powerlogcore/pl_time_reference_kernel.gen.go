@@ -46,17 +46,17 @@ func (pc PLTimeReferenceKernelClass) Alloc() PLTimeReferenceKernel {
 
 // # Methods
 //
-//   - [PLTimeReferenceKernel.QuarantineWithExitReason]
-//   - [PLTimeReferenceKernel.SetSystemReboot]
-//   - [PLTimeReferenceKernel.Resolution]
 //   - [PLTimeReferenceKernel.ContinuousTimeToAbsoluteNs]
 //   - [PLTimeReferenceKernel.GetTimebaseInfo]
-//   - [PLTimeReferenceKernel.LastSystemTimeRecalibrated]
-//   - [PLTimeReferenceKernel.SetLastSystemTimeRecalibrated]
 //   - [PLTimeReferenceKernel.LastKernelTimeRecalibrated]
 //   - [PLTimeReferenceKernel.SetLastKernelTimeRecalibrated]
+//   - [PLTimeReferenceKernel.LastSystemTimeRecalibrated]
+//   - [PLTimeReferenceKernel.SetLastSystemTimeRecalibrated]
+//   - [PLTimeReferenceKernel.QuarantineWithExitReason]
 //   - [PLTimeReferenceKernel.RebootOccurred]
 //   - [PLTimeReferenceKernel.SetRebootOccurred]
+//   - [PLTimeReferenceKernel.Resolution]
+//   - [PLTimeReferenceKernel.SetSystemReboot]
 type PLTimeReferenceKernel struct {
 	PLTimeReference
 }
@@ -73,33 +73,33 @@ var _ IPLTimeReferenceKernel = PLTimeReferenceKernel{}
 //
 // # Methods
 //
-//   - [IPLTimeReferenceKernel.QuarantineWithExitReason]
-//   - [IPLTimeReferenceKernel.SetSystemReboot]
-//   - [IPLTimeReferenceKernel.Resolution]
 //   - [IPLTimeReferenceKernel.ContinuousTimeToAbsoluteNs]
 //   - [IPLTimeReferenceKernel.GetTimebaseInfo]
-//   - [IPLTimeReferenceKernel.LastSystemTimeRecalibrated]
-//   - [IPLTimeReferenceKernel.SetLastSystemTimeRecalibrated]
 //   - [IPLTimeReferenceKernel.LastKernelTimeRecalibrated]
 //   - [IPLTimeReferenceKernel.SetLastKernelTimeRecalibrated]
+//   - [IPLTimeReferenceKernel.LastSystemTimeRecalibrated]
+//   - [IPLTimeReferenceKernel.SetLastSystemTimeRecalibrated]
+//   - [IPLTimeReferenceKernel.QuarantineWithExitReason]
 //   - [IPLTimeReferenceKernel.RebootOccurred]
 //   - [IPLTimeReferenceKernel.SetRebootOccurred]
+//   - [IPLTimeReferenceKernel.Resolution]
+//   - [IPLTimeReferenceKernel.SetSystemReboot]
 type IPLTimeReferenceKernel interface {
 	IPLTimeReference
 
 	// Topic: Methods
 
-	QuarantineWithExitReason(reason int16)
-	SetSystemReboot(reboot bool)
-	Resolution() float64
 	ContinuousTimeToAbsoluteNs(ns uint64) uint64
-	GetTimebaseInfo() unsafe.Pointer
-	LastSystemTimeRecalibrated() foundation.NSDate
-	SetLastSystemTimeRecalibrated(value foundation.NSDate)
+	GetTimebaseInfo() *MachTimebaseInfo
 	LastKernelTimeRecalibrated() foundation.NSDate
 	SetLastKernelTimeRecalibrated(value foundation.NSDate)
+	LastSystemTimeRecalibrated() foundation.NSDate
+	SetLastSystemTimeRecalibrated(value foundation.NSDate)
+	QuarantineWithExitReason(reason int16)
 	RebootOccurred() bool
 	SetRebootOccurred(value bool)
+	Resolution() float64
+	SetSystemReboot(reboot bool)
 }
 
 // Init initializes the instance.
@@ -127,38 +127,38 @@ func NewPLTimeReferenceKernelWithTimeManagerEntryDefinitionKeyTimeReferenceType(
 	return PLTimeReferenceKernelFromID(rv)
 }
 
+func (p PLTimeReferenceKernel) ContinuousTimeToAbsoluteNs(ns uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("continuousTimeToAbsoluteNs:"), ns)
+	return rv
+}
+func (p PLTimeReferenceKernel) GetTimebaseInfo() *MachTimebaseInfo {
+	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("getTimebaseInfo"))
+	return (*MachTimebaseInfo)(rv)
+}
 func (p PLTimeReferenceKernel) QuarantineWithExitReason(reason int16) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("quarantineWithExitReason:"), reason)
-}
-func (p PLTimeReferenceKernel) SetSystemReboot(reboot bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setSystemReboot:"), reboot)
 }
 func (p PLTimeReferenceKernel) Resolution() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("resolution"))
 	return rv
 }
-func (p PLTimeReferenceKernel) ContinuousTimeToAbsoluteNs(ns uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("continuousTimeToAbsoluteNs:"), ns)
-	return rv
-}
-func (p PLTimeReferenceKernel) GetTimebaseInfo() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("getTimebaseInfo"))
-	return rv
+func (p PLTimeReferenceKernel) SetSystemReboot(reboot bool) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setSystemReboot:"), reboot)
 }
 
-func (p PLTimeReferenceKernel) LastSystemTimeRecalibrated() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastSystemTimeRecalibrated"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (p PLTimeReferenceKernel) SetLastSystemTimeRecalibrated(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastSystemTimeRecalibrated:"), value)
-}
 func (p PLTimeReferenceKernel) LastKernelTimeRecalibrated() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastKernelTimeRecalibrated"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (p PLTimeReferenceKernel) SetLastKernelTimeRecalibrated(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastKernelTimeRecalibrated:"), value)
+}
+func (p PLTimeReferenceKernel) LastSystemTimeRecalibrated() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastSystemTimeRecalibrated"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLTimeReferenceKernel) SetLastSystemTimeRecalibrated(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastSystemTimeRecalibrated:"), value)
 }
 func (p PLTimeReferenceKernel) RebootOccurred() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("rebootOccurred"))

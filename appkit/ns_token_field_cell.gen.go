@@ -130,8 +130,8 @@ type INSTokenFieldCell interface {
 	// Topic: Configuring the Completion Delay
 
 	// The receiver’s completion delay to a given delay.
-	CompletionDelay() foundation.TimeInterval
-	SetCompletionDelay(value foundation.TimeInterval)
+	CompletionDelay() foundation.NSTimeInterval
+	SetCompletionDelay(value foundation.NSTimeInterval)
 
 	// Topic: Managing the Delegate
 
@@ -270,11 +270,11 @@ func (t NSTokenFieldCell) SetTokenizingCharacterSet(value foundation.NSCharacter
 // The receiver’s completion delay to a given delay.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTokenFieldCell/completionDelay
-func (t NSTokenFieldCell) CompletionDelay() foundation.TimeInterval {
+func (t NSTokenFieldCell) CompletionDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("completionDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (t NSTokenFieldCell) SetCompletionDelay(value foundation.TimeInterval) {
+func (t NSTokenFieldCell) SetCompletionDelay(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setCompletionDelay:"), value)
 }
 

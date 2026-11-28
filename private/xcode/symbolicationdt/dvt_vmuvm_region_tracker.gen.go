@@ -3,8 +3,8 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,14 @@ func (dc DvtVMUVMRegionTrackerClass) Alloc() DvtVMUVMRegionTracker {
 
 // # Methods
 //
-//   - [DvtVMUVMRegionTracker.EncodeWithCoder]
 //   - [DvtVMUVMRegionTracker._regionIndexForAddress]
-//   - [DvtVMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
 //   - [DvtVMUVMRegionTracker.ConvertStackIDs]
-//   - [DvtVMUVMRegionTracker.VmRegionRangeInfoForRange]
-//   - [DvtVMUVMRegionTracker.InitWithStackLogReader]
-//   - [DvtVMUVMRegionTracker.InitWithCoder]
+//   - [DvtVMUVMRegionTracker.EncodeWithCoder]
+//   - [DvtVMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
 //   - [DvtVMUVMRegionTracker.RegionCount]
+//   - [DvtVMUVMRegionTracker.VmRegionRangeInfoForRange]
+//   - [DvtVMUVMRegionTracker.InitWithCoder]
+//   - [DvtVMUVMRegionTracker.InitWithStackLogReader]
 type DvtVMUVMRegionTracker struct {
 	objectivec.Object
 }
@@ -75,27 +75,27 @@ var _ IDvtVMUVMRegionTracker = DvtVMUVMRegionTracker{}
 //
 // # Methods
 //
-//   - [IDvtVMUVMRegionTracker.EncodeWithCoder]
 //   - [IDvtVMUVMRegionTracker._regionIndexForAddress]
-//   - [IDvtVMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
 //   - [IDvtVMUVMRegionTracker.ConvertStackIDs]
-//   - [IDvtVMUVMRegionTracker.VmRegionRangeInfoForRange]
-//   - [IDvtVMUVMRegionTracker.InitWithStackLogReader]
-//   - [IDvtVMUVMRegionTracker.InitWithCoder]
+//   - [IDvtVMUVMRegionTracker.EncodeWithCoder]
+//   - [IDvtVMUVMRegionTracker.HandleStackLogTypeAddressSizeStackID]
 //   - [IDvtVMUVMRegionTracker.RegionCount]
+//   - [IDvtVMUVMRegionTracker.VmRegionRangeInfoForRange]
+//   - [IDvtVMUVMRegionTracker.InitWithCoder]
+//   - [IDvtVMUVMRegionTracker.InitWithStackLogReader]
 type IDvtVMUVMRegionTracker interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
 	_regionIndexForAddress(address uint64) uint64
+	ConvertStackIDs(iDs VoidHandler)
+	EncodeWithCoder(coder foundation.INSCoder)
 	HandleStackLogTypeAddressSizeStackID(type_ uint32, address uint64, size uint64, id uint64) uint64
-	ConvertStackIDs(ids unsafe.Pointer)
-	VmRegionRangeInfoForRange(range_ unsafe.Pointer) objectivec.IObject
-	InitWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker
-	InitWithCoder(coder foundation.INSCoder) DvtVMUVMRegionTracker
 	RegionCount() int64
+	VmRegionRangeInfoForRange(range_ VMURange) objectivec.IObject
+	InitWithCoder(coder foundation.INSCoder) DvtVMUVMRegionTracker
+	InitWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker
 }
 
 // Init initializes the instance.
@@ -117,21 +117,18 @@ func NewDvtVMUVMRegionTracker() DvtVMUVMRegionTracker {
 	return rv
 }
 
-func NewDVT_VMUVMRegionTrackerWithCoder(coder objectivec.IObject) DvtVMUVMRegionTracker {
+func NewDvtVMUVMRegionTrackerWithCoder(coder objectivec.IObject) DvtVMUVMRegionTracker {
 	instance := getDvtVMUVMRegionTrackerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUVMRegionTrackerFromID(rv)
 }
 
-func NewDVT_VMUVMRegionTrackerWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker {
+func NewDvtVMUVMRegionTrackerWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker {
 	instance := getDvtVMUVMRegionTrackerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStackLogReader:"), reader)
 	return DvtVMUVMRegionTrackerFromID(rv)
 }
 
-func (d DvtVMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (d DvtVMUVMRegionTracker) _regionIndexForAddress(address uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_regionIndexForAddress:"), address)
 	return rv
@@ -150,23 +147,27 @@ func (d DvtVMUVMRegionTracker) RegionIndexForAddress(address uint64) (uint64, er
 func (d DvtVMUVMRegionTracker) CanRegionIndexForAddress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_regionIndexForAddress:"))
 }
+func (d DvtVMUVMRegionTracker) ConvertStackIDs(iDs VoidHandler) {
+	_block0, _ := NewVoidBlock(iDs)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("convertStackIDs:"), _block0)
+}
+func (d DvtVMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
 func (d DvtVMUVMRegionTracker) HandleStackLogTypeAddressSizeStackID(type_ uint32, address uint64, size uint64, id uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("handleStackLogType:address:size:stackID:"), type_, address, size, id)
 	return rv
 }
-func (d DvtVMUVMRegionTracker) ConvertStackIDs(ids unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("convertStackIDs:"), ids)
-}
-func (d DvtVMUVMRegionTracker) VmRegionRangeInfoForRange(range_ unsafe.Pointer) objectivec.IObject {
+func (d DvtVMUVMRegionTracker) VmRegionRangeInfoForRange(range_ VMURange) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("vmRegionRangeInfoForRange:"), range_)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUVMRegionTracker) InitWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker {
-	rv := objc.SendIfResponds[DvtVMUVMRegionTracker](d.ID, objc.Sel("initWithStackLogReader:"), reader)
-	return rv
-}
 func (d DvtVMUVMRegionTracker) InitWithCoder(coder foundation.INSCoder) DvtVMUVMRegionTracker {
 	rv := objc.SendIfResponds[DvtVMUVMRegionTracker](d.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+func (d DvtVMUVMRegionTracker) InitWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker {
+	rv := objc.SendIfResponds[DvtVMUVMRegionTracker](d.ID, objc.Sel("initWithStackLogReader:"), reader)
 	return rv
 }
 
@@ -178,4 +179,19 @@ func (_DvtVMUVMRegionTrackerClass DvtVMUVMRegionTrackerClass) SupportsSecureCodi
 func (d DvtVMUVMRegionTracker) RegionCount() int64 {
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("regionCount"))
 	return rv
+}
+
+// ConvertStackIDsSync is a synchronous wrapper around [DvtVMUVMRegionTracker.ConvertStackIDs].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUVMRegionTracker) ConvertStackIDsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.ConvertStackIDs(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

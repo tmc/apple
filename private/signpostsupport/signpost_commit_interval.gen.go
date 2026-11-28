@@ -45,12 +45,12 @@ func (sc SignpostCommitIntervalClass) Alloc() SignpostCommitInterval {
 
 // # Methods
 //
-//   - [SignpostCommitInterval.InitWithCommitInterval]
-//   - [SignpostCommitInterval.TransactionSeed]
-//   - [SignpostCommitInterval.ThreadID]
+//   - [SignpostCommitInterval.ExecutablePath]
 //   - [SignpostCommitInterval.Pid]
 //   - [SignpostCommitInterval.ProcessName]
-//   - [SignpostCommitInterval.ExecutablePath]
+//   - [SignpostCommitInterval.ThreadID]
+//   - [SignpostCommitInterval.TransactionSeed]
+//   - [SignpostCommitInterval.InitWithCommitInterval]
 type SignpostCommitInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -67,23 +67,23 @@ var _ ISignpostCommitInterval = SignpostCommitInterval{}
 //
 // # Methods
 //
-//   - [ISignpostCommitInterval.InitWithCommitInterval]
-//   - [ISignpostCommitInterval.TransactionSeed]
-//   - [ISignpostCommitInterval.ThreadID]
+//   - [ISignpostCommitInterval.ExecutablePath]
 //   - [ISignpostCommitInterval.Pid]
 //   - [ISignpostCommitInterval.ProcessName]
-//   - [ISignpostCommitInterval.ExecutablePath]
+//   - [ISignpostCommitInterval.ThreadID]
+//   - [ISignpostCommitInterval.TransactionSeed]
+//   - [ISignpostCommitInterval.InitWithCommitInterval]
 type ISignpostCommitInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	InitWithCommitInterval(interval objectivec.IObject) SignpostCommitInterval
-	TransactionSeed() uint32
-	ThreadID() uint64
-	Pid() int
-	ProcessName() string
 	ExecutablePath() string
+	Pid() int32
+	ProcessName() string
+	ThreadID() uint64
+	TransactionSeed() uint32
+	InitWithCommitInterval(interval objectivec.IObject) SignpostCommitInterval
 }
 
 // Init initializes the instance.
@@ -128,23 +128,23 @@ func (s SignpostCommitInterval) InitWithCommitInterval(interval objectivec.IObje
 	return rv
 }
 
-func (s SignpostCommitInterval) TransactionSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
-	return rv
+func (s SignpostCommitInterval) ExecutablePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostCommitInterval) ThreadID() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
-	return rv
-}
-func (s SignpostCommitInterval) Pid() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("pid"))
+func (s SignpostCommitInterval) Pid() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
 	return rv
 }
 func (s SignpostCommitInterval) ProcessName() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostCommitInterval) ExecutablePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostCommitInterval) ThreadID() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
+	return rv
+}
+func (s SignpostCommitInterval) TransactionSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
+	return rv
 }

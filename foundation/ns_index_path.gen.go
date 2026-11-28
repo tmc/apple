@@ -4,7 +4,6 @@ package foundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -466,7 +465,7 @@ func (i NSIndexPath) IndexAtPosition(position uint) uint {
 // [NSUInteger]: https://developer.apple.com/documentation/ObjectiveC/NSUInteger
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (i NSIndexPath) GetIndexesRange(indexes *uint, positionRange NSRange) {
-	objc.Send[objc.ID](i.ID, objc.Sel("getIndexes:range:"), unsafe.Pointer(indexes), positionRange)
+	objc.Send[objc.ID](i.ID, objc.Sel("getIndexes:range:"), indexes, positionRange)
 }
 
 // Encodes the receiver using a given archiver.

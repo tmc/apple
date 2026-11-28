@@ -160,8 +160,8 @@ type IMLNeuralNetworkUpdateEngine interface {
 	CoreMLToEspressoParamsMap() foundation.INSDictionary
 	SetCoreMLToEspressoParamsMap(value foundation.INSDictionary)
 	CreateEspressoTaskFromUpdateParametersLossInputNameLossTargetNameLossOutputNameUpdatableLayerNamesConfigurationError(from objectivec.IObject, parameters unsafe.Pointer, name objectivec.IObject, name2 objectivec.IObject, name3 objectivec.IObject, names objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error)
-	LoadLossInputNameUpdatableLayerNamesFromCompiledArchive(name []objectivec.IObject, names []objectivec.IObject, archive unsafe.Pointer)
-	LoadLossTargetNameLossOutputNameFromUpdateParameters(name []objectivec.IObject, name2 []objectivec.IObject, parameters unsafe.Pointer)
+	LoadLossInputNameUpdatableLayerNamesFromCompiledArchive(name *objc.ID, names *objc.ID, archive unsafe.Pointer)
+	LoadLossTargetNameLossOutputNameFromUpdateParameters(name *objc.ID, name2 *objc.ID, parameters unsafe.Pointer)
 	LossOutputName() string
 	SetLossOutputName(value string)
 	LossTargetName() string
@@ -284,7 +284,7 @@ func (m MLNeuralNetworkUpdateEngine) BiasForLayerError(layer objectivec.IObject)
 
 }
 func (m MLNeuralNetworkUpdateEngine) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
 func (m MLNeuralNetworkUpdateEngine) CollectMetricsFromTaskContextIsInCallBack(context objectivec.IObject, back bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("collectMetricsFromTaskContext:isInCallBack:"), context, back)
@@ -300,11 +300,11 @@ func (m MLNeuralNetworkUpdateEngine) CreateEspressoTaskFromUpdateParametersLossI
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (m MLNeuralNetworkUpdateEngine) LoadLossInputNameUpdatableLayerNamesFromCompiledArchive(name []objectivec.IObject, names []objectivec.IObject, archive unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("loadLossInputName:updatableLayerNames:fromCompiledArchive:"), objectivec.IObjectSliceToNSArray(name), objectivec.IObjectSliceToNSArray(names), archive)
+func (m MLNeuralNetworkUpdateEngine) LoadLossInputNameUpdatableLayerNamesFromCompiledArchive(name *objc.ID, names *objc.ID, archive unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("loadLossInputName:updatableLayerNames:fromCompiledArchive:"), unsafe.Pointer(name), unsafe.Pointer(names), archive)
 }
-func (m MLNeuralNetworkUpdateEngine) LoadLossTargetNameLossOutputNameFromUpdateParameters(name []objectivec.IObject, name2 []objectivec.IObject, parameters unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("loadLossTargetName:lossOutputName:fromUpdateParameters:"), objectivec.IObjectSliceToNSArray(name), objectivec.IObjectSliceToNSArray(name2), parameters)
+func (m MLNeuralNetworkUpdateEngine) LoadLossTargetNameLossOutputNameFromUpdateParameters(name *objc.ID, name2 *objc.ID, parameters unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("loadLossTargetName:lossOutputName:fromUpdateParameters:"), unsafe.Pointer(name), unsafe.Pointer(name2), parameters)
 }
 func (m MLNeuralNetworkUpdateEngine) ParameterValueForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("parameterValueForKey:"), key)
@@ -321,13 +321,13 @@ func (m MLNeuralNetworkUpdateEngine) ParamsForLayerParameterTypeError(layer obje
 
 }
 func (m MLNeuralNetworkUpdateEngine) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLNeuralNetworkUpdateEngine) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLNeuralNetworkUpdateEngine) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLNeuralNetworkUpdateEngine) SetWeightsOrBiasesForLayerLayerTypeValueError(layer objectivec.IObject, type_ uint64, value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -360,7 +360,7 @@ func (m MLNeuralNetworkUpdateEngine) UpdateLearningRateWithTaskContextIsInCallBa
 
 }
 func (m MLNeuralNetworkUpdateEngine) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLNeuralNetworkUpdateEngine) UpdateParameters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateParameters"))

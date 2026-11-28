@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,26 +44,24 @@ func (gc GTDisplayShowTextureRequestClass) Alloc() GTDisplayShowTextureRequest {
 
 // # Methods
 //
-//   - [GTDisplayShowTextureRequest.ReplayServicePort]
-//   - [GTDisplayShowTextureRequest.SetReplayServicePort]
-//   - [GTDisplayShowTextureRequest.DispatchUID]
-//   - [GTDisplayShowTextureRequest.SetDispatchUID]
-//   - [GTDisplayShowTextureRequest.StreamRef]
-//   - [GTDisplayShowTextureRequest.SetStreamRef]
-//   - [GTDisplayShowTextureRequest.Slice]
-//   - [GTDisplayShowTextureRequest.SetSlice]
-//   - [GTDisplayShowTextureRequest.Level]
-//   - [GTDisplayShowTextureRequest.SetLevel]
 //   - [GTDisplayShowTextureRequest.Depth]
 //   - [GTDisplayShowTextureRequest.SetDepth]
-//   - [GTDisplayShowTextureRequest.Plane]
-//   - [GTDisplayShowTextureRequest.SetPlane]
-//   - [GTDisplayShowTextureRequest.PixelFormat]
-//   - [GTDisplayShowTextureRequest.SetPixelFormat]
-//   - [GTDisplayShowTextureRequest.Width]
-//   - [GTDisplayShowTextureRequest.SetWidth]
 //   - [GTDisplayShowTextureRequest.Height]
 //   - [GTDisplayShowTextureRequest.SetHeight]
+//   - [GTDisplayShowTextureRequest.Level]
+//   - [GTDisplayShowTextureRequest.SetLevel]
+//   - [GTDisplayShowTextureRequest.PixelFormat]
+//   - [GTDisplayShowTextureRequest.SetPixelFormat]
+//   - [GTDisplayShowTextureRequest.Plane]
+//   - [GTDisplayShowTextureRequest.SetPlane]
+//   - [GTDisplayShowTextureRequest.ReplayServicePort]
+//   - [GTDisplayShowTextureRequest.SetReplayServicePort]
+//   - [GTDisplayShowTextureRequest.Slice]
+//   - [GTDisplayShowTextureRequest.SetSlice]
+//   - [GTDisplayShowTextureRequest.StreamRef]
+//   - [GTDisplayShowTextureRequest.SetStreamRef]
+//   - [GTDisplayShowTextureRequest.Width]
+//   - [GTDisplayShowTextureRequest.SetWidth]
 type GTDisplayShowTextureRequest struct {
 	GTDisplayShowRequest
 }
@@ -81,51 +78,47 @@ var _ IGTDisplayShowTextureRequest = GTDisplayShowTextureRequest{}
 //
 // # Methods
 //
-//   - [IGTDisplayShowTextureRequest.ReplayServicePort]
-//   - [IGTDisplayShowTextureRequest.SetReplayServicePort]
-//   - [IGTDisplayShowTextureRequest.DispatchUID]
-//   - [IGTDisplayShowTextureRequest.SetDispatchUID]
-//   - [IGTDisplayShowTextureRequest.StreamRef]
-//   - [IGTDisplayShowTextureRequest.SetStreamRef]
-//   - [IGTDisplayShowTextureRequest.Slice]
-//   - [IGTDisplayShowTextureRequest.SetSlice]
-//   - [IGTDisplayShowTextureRequest.Level]
-//   - [IGTDisplayShowTextureRequest.SetLevel]
 //   - [IGTDisplayShowTextureRequest.Depth]
 //   - [IGTDisplayShowTextureRequest.SetDepth]
-//   - [IGTDisplayShowTextureRequest.Plane]
-//   - [IGTDisplayShowTextureRequest.SetPlane]
-//   - [IGTDisplayShowTextureRequest.PixelFormat]
-//   - [IGTDisplayShowTextureRequest.SetPixelFormat]
-//   - [IGTDisplayShowTextureRequest.Width]
-//   - [IGTDisplayShowTextureRequest.SetWidth]
 //   - [IGTDisplayShowTextureRequest.Height]
 //   - [IGTDisplayShowTextureRequest.SetHeight]
+//   - [IGTDisplayShowTextureRequest.Level]
+//   - [IGTDisplayShowTextureRequest.SetLevel]
+//   - [IGTDisplayShowTextureRequest.PixelFormat]
+//   - [IGTDisplayShowTextureRequest.SetPixelFormat]
+//   - [IGTDisplayShowTextureRequest.Plane]
+//   - [IGTDisplayShowTextureRequest.SetPlane]
+//   - [IGTDisplayShowTextureRequest.ReplayServicePort]
+//   - [IGTDisplayShowTextureRequest.SetReplayServicePort]
+//   - [IGTDisplayShowTextureRequest.Slice]
+//   - [IGTDisplayShowTextureRequest.SetSlice]
+//   - [IGTDisplayShowTextureRequest.StreamRef]
+//   - [IGTDisplayShowTextureRequest.SetStreamRef]
+//   - [IGTDisplayShowTextureRequest.Width]
+//   - [IGTDisplayShowTextureRequest.SetWidth]
 type IGTDisplayShowTextureRequest interface {
 	IGTDisplayShowRequest
 
 	// Topic: Methods
 
-	ReplayServicePort() uint64
-	SetReplayServicePort(value uint64)
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	Slice() uint32
-	SetSlice(value uint32)
-	Level() uint32
-	SetLevel(value uint32)
 	Depth() uint32
 	SetDepth(value uint32)
-	Plane() uint32
-	SetPlane(value uint32)
-	PixelFormat() uint64
-	SetPixelFormat(value uint64)
-	Width() uint64
-	SetWidth(value uint64)
 	Height() uint64
 	SetHeight(value uint64)
+	Level() uint32
+	SetLevel(value uint32)
+	PixelFormat() uint64
+	SetPixelFormat(value uint64)
+	Plane() uint32
+	SetPlane(value uint32)
+	ReplayServicePort() uint64
+	SetReplayServicePort(value uint64)
+	Slice() uint32
+	SetSlice(value uint32)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	Width() uint64
+	SetWidth(value uint64)
 }
 
 // Init initializes the instance.
@@ -153,33 +146,19 @@ func NewGTDisplayShowTextureRequestWithCoder(coder objectivec.IObject) GTDisplay
 	return GTDisplayShowTextureRequestFromID(rv)
 }
 
-func (g GTDisplayShowTextureRequest) ReplayServicePort() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("replayServicePort"))
+func (g GTDisplayShowTextureRequest) Depth() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("depth"))
 	return rv
 }
-func (g GTDisplayShowTextureRequest) SetReplayServicePort(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplayServicePort:"), value)
+func (g GTDisplayShowTextureRequest) SetDepth(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepth:"), value)
 }
-func (g GTDisplayShowTextureRequest) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
+func (g GTDisplayShowTextureRequest) Height() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("height"))
 	return rv
 }
-func (g GTDisplayShowTextureRequest) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTDisplayShowTextureRequest) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTDisplayShowTextureRequest) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
-func (g GTDisplayShowTextureRequest) Slice() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("slice"))
-	return rv
-}
-func (g GTDisplayShowTextureRequest) SetSlice(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
+func (g GTDisplayShowTextureRequest) SetHeight(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeight:"), value)
 }
 func (g GTDisplayShowTextureRequest) Level() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("level"))
@@ -188,12 +167,12 @@ func (g GTDisplayShowTextureRequest) Level() uint32 {
 func (g GTDisplayShowTextureRequest) SetLevel(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLevel:"), value)
 }
-func (g GTDisplayShowTextureRequest) Depth() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("depth"))
+func (g GTDisplayShowTextureRequest) PixelFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pixelFormat"))
 	return rv
 }
-func (g GTDisplayShowTextureRequest) SetDepth(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepth:"), value)
+func (g GTDisplayShowTextureRequest) SetPixelFormat(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelFormat:"), value)
 }
 func (g GTDisplayShowTextureRequest) Plane() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("plane"))
@@ -202,12 +181,26 @@ func (g GTDisplayShowTextureRequest) Plane() uint32 {
 func (g GTDisplayShowTextureRequest) SetPlane(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlane:"), value)
 }
-func (g GTDisplayShowTextureRequest) PixelFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pixelFormat"))
+func (g GTDisplayShowTextureRequest) ReplayServicePort() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("replayServicePort"))
 	return rv
 }
-func (g GTDisplayShowTextureRequest) SetPixelFormat(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelFormat:"), value)
+func (g GTDisplayShowTextureRequest) SetReplayServicePort(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplayServicePort:"), value)
+}
+func (g GTDisplayShowTextureRequest) Slice() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("slice"))
+	return rv
+}
+func (g GTDisplayShowTextureRequest) SetSlice(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
+}
+func (g GTDisplayShowTextureRequest) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTDisplayShowTextureRequest) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }
 func (g GTDisplayShowTextureRequest) Width() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("width"))
@@ -215,11 +208,4 @@ func (g GTDisplayShowTextureRequest) Width() uint64 {
 }
 func (g GTDisplayShowTextureRequest) SetWidth(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWidth:"), value)
-}
-func (g GTDisplayShowTextureRequest) Height() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("height"))
-	return rv
-}
-func (g GTDisplayShowTextureRequest) SetHeight(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeight:"), value)
 }

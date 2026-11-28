@@ -45,28 +45,28 @@ func (dc DYGTMTLCommandQueueInfoClass) Alloc() DYGTMTLCommandQueueInfo {
 
 // # Methods
 //
-//   - [DYGTMTLCommandQueueInfo.EncodeWithCoder]
-//   - [DYGTMTLCommandQueueInfo.InitWithCoder]
-//   - [DYGTMTLCommandQueueInfo.StreamRef]
-//   - [DYGTMTLCommandQueueInfo.SetStreamRef]
+//   - [DYGTMTLCommandQueueInfo.CanBeCaptured]
+//   - [DYGTMTLCommandQueueInfo.SetCanBeCaptured]
 //   - [DYGTMTLCommandQueueInfo.DeviceAddress]
 //   - [DYGTMTLCommandQueueInfo.SetDeviceAddress]
 //   - [DYGTMTLCommandQueueInfo.DeviceStreamRef]
 //   - [DYGTMTLCommandQueueInfo.SetDeviceStreamRef]
-//   - [DYGTMTLCommandQueueInfo.ToolsDeviceAddress]
-//   - [DYGTMTLCommandQueueInfo.SetToolsDeviceAddress]
-//   - [DYGTMTLCommandQueueInfo.QueueAddress]
-//   - [DYGTMTLCommandQueueInfo.SetQueueAddress]
-//   - [DYGTMTLCommandQueueInfo.ToolsQueueAddress]
-//   - [DYGTMTLCommandQueueInfo.SetToolsQueueAddress]
-//   - [DYGTMTLCommandQueueInfo.Label]
-//   - [DYGTMTLCommandQueueInfo.SetLabel]
-//   - [DYGTMTLCommandQueueInfo.CanBeCaptured]
-//   - [DYGTMTLCommandQueueInfo.SetCanBeCaptured]
-//   - [DYGTMTLCommandQueueInfo.IsOpenGLQueue]
-//   - [DYGTMTLCommandQueueInfo.SetIsOpenGLQueue]
+//   - [DYGTMTLCommandQueueInfo.EncodeWithCoder]
 //   - [DYGTMTLCommandQueueInfo.IsInternalQueue]
 //   - [DYGTMTLCommandQueueInfo.SetIsInternalQueue]
+//   - [DYGTMTLCommandQueueInfo.IsOpenGLQueue]
+//   - [DYGTMTLCommandQueueInfo.SetIsOpenGLQueue]
+//   - [DYGTMTLCommandQueueInfo.Label]
+//   - [DYGTMTLCommandQueueInfo.SetLabel]
+//   - [DYGTMTLCommandQueueInfo.QueueAddress]
+//   - [DYGTMTLCommandQueueInfo.SetQueueAddress]
+//   - [DYGTMTLCommandQueueInfo.StreamRef]
+//   - [DYGTMTLCommandQueueInfo.SetStreamRef]
+//   - [DYGTMTLCommandQueueInfo.ToolsDeviceAddress]
+//   - [DYGTMTLCommandQueueInfo.SetToolsDeviceAddress]
+//   - [DYGTMTLCommandQueueInfo.ToolsQueueAddress]
+//   - [DYGTMTLCommandQueueInfo.SetToolsQueueAddress]
+//   - [DYGTMTLCommandQueueInfo.InitWithCoder]
 type DYGTMTLCommandQueueInfo struct {
 	objectivec.Object
 }
@@ -83,55 +83,55 @@ var _ IDYGTMTLCommandQueueInfo = DYGTMTLCommandQueueInfo{}
 //
 // # Methods
 //
-//   - [IDYGTMTLCommandQueueInfo.EncodeWithCoder]
-//   - [IDYGTMTLCommandQueueInfo.InitWithCoder]
-//   - [IDYGTMTLCommandQueueInfo.StreamRef]
-//   - [IDYGTMTLCommandQueueInfo.SetStreamRef]
+//   - [IDYGTMTLCommandQueueInfo.CanBeCaptured]
+//   - [IDYGTMTLCommandQueueInfo.SetCanBeCaptured]
 //   - [IDYGTMTLCommandQueueInfo.DeviceAddress]
 //   - [IDYGTMTLCommandQueueInfo.SetDeviceAddress]
 //   - [IDYGTMTLCommandQueueInfo.DeviceStreamRef]
 //   - [IDYGTMTLCommandQueueInfo.SetDeviceStreamRef]
-//   - [IDYGTMTLCommandQueueInfo.ToolsDeviceAddress]
-//   - [IDYGTMTLCommandQueueInfo.SetToolsDeviceAddress]
-//   - [IDYGTMTLCommandQueueInfo.QueueAddress]
-//   - [IDYGTMTLCommandQueueInfo.SetQueueAddress]
-//   - [IDYGTMTLCommandQueueInfo.ToolsQueueAddress]
-//   - [IDYGTMTLCommandQueueInfo.SetToolsQueueAddress]
-//   - [IDYGTMTLCommandQueueInfo.Label]
-//   - [IDYGTMTLCommandQueueInfo.SetLabel]
-//   - [IDYGTMTLCommandQueueInfo.CanBeCaptured]
-//   - [IDYGTMTLCommandQueueInfo.SetCanBeCaptured]
-//   - [IDYGTMTLCommandQueueInfo.IsOpenGLQueue]
-//   - [IDYGTMTLCommandQueueInfo.SetIsOpenGLQueue]
+//   - [IDYGTMTLCommandQueueInfo.EncodeWithCoder]
 //   - [IDYGTMTLCommandQueueInfo.IsInternalQueue]
 //   - [IDYGTMTLCommandQueueInfo.SetIsInternalQueue]
+//   - [IDYGTMTLCommandQueueInfo.IsOpenGLQueue]
+//   - [IDYGTMTLCommandQueueInfo.SetIsOpenGLQueue]
+//   - [IDYGTMTLCommandQueueInfo.Label]
+//   - [IDYGTMTLCommandQueueInfo.SetLabel]
+//   - [IDYGTMTLCommandQueueInfo.QueueAddress]
+//   - [IDYGTMTLCommandQueueInfo.SetQueueAddress]
+//   - [IDYGTMTLCommandQueueInfo.StreamRef]
+//   - [IDYGTMTLCommandQueueInfo.SetStreamRef]
+//   - [IDYGTMTLCommandQueueInfo.ToolsDeviceAddress]
+//   - [IDYGTMTLCommandQueueInfo.SetToolsDeviceAddress]
+//   - [IDYGTMTLCommandQueueInfo.ToolsQueueAddress]
+//   - [IDYGTMTLCommandQueueInfo.SetToolsQueueAddress]
+//   - [IDYGTMTLCommandQueueInfo.InitWithCoder]
 type IDYGTMTLCommandQueueInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTMTLCommandQueueInfo
-	StreamRef() uint64
-	SetStreamRef(value uint64)
+	CanBeCaptured() bool
+	SetCanBeCaptured(value bool)
 	DeviceAddress() uint64
 	SetDeviceAddress(value uint64)
 	DeviceStreamRef() uint64
 	SetDeviceStreamRef(value uint64)
-	ToolsDeviceAddress() uint64
-	SetToolsDeviceAddress(value uint64)
-	QueueAddress() uint64
-	SetQueueAddress(value uint64)
-	ToolsQueueAddress() uint64
-	SetToolsQueueAddress(value uint64)
-	Label() string
-	SetLabel(value string)
-	CanBeCaptured() bool
-	SetCanBeCaptured(value bool)
-	IsOpenGLQueue() bool
-	SetIsOpenGLQueue(value bool)
+	EncodeWithCoder(coder foundation.INSCoder)
 	IsInternalQueue() bool
 	SetIsInternalQueue(value bool)
+	IsOpenGLQueue() bool
+	SetIsOpenGLQueue(value bool)
+	Label() string
+	SetLabel(value string)
+	QueueAddress() uint64
+	SetQueueAddress(value uint64)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	ToolsDeviceAddress() uint64
+	SetToolsDeviceAddress(value uint64)
+	ToolsQueueAddress() uint64
+	SetToolsQueueAddress(value uint64)
+	InitWithCoder(coder foundation.INSCoder) DYGTMTLCommandQueueInfo
 }
 
 // Init initializes the instance.
@@ -172,12 +172,12 @@ func (_DYGTMTLCommandQueueInfoClass DYGTMTLCommandQueueInfoClass) SupportsSecure
 	return rv
 }
 
-func (d DYGTMTLCommandQueueInfo) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("streamRef"))
+func (d DYGTMTLCommandQueueInfo) CanBeCaptured() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("canBeCaptured"))
 	return rv
 }
-func (d DYGTMTLCommandQueueInfo) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStreamRef:"), value)
+func (d DYGTMTLCommandQueueInfo) SetCanBeCaptured(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCanBeCaptured:"), value)
 }
 func (d DYGTMTLCommandQueueInfo) DeviceAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("deviceAddress"))
@@ -193,40 +193,12 @@ func (d DYGTMTLCommandQueueInfo) DeviceStreamRef() uint64 {
 func (d DYGTMTLCommandQueueInfo) SetDeviceStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDeviceStreamRef:"), value)
 }
-func (d DYGTMTLCommandQueueInfo) ToolsDeviceAddress() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("toolsDeviceAddress"))
+func (d DYGTMTLCommandQueueInfo) IsInternalQueue() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isInternalQueue"))
 	return rv
 }
-func (d DYGTMTLCommandQueueInfo) SetToolsDeviceAddress(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setToolsDeviceAddress:"), value)
-}
-func (d DYGTMTLCommandQueueInfo) QueueAddress() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("queueAddress"))
-	return rv
-}
-func (d DYGTMTLCommandQueueInfo) SetQueueAddress(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setQueueAddress:"), value)
-}
-func (d DYGTMTLCommandQueueInfo) ToolsQueueAddress() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("toolsQueueAddress"))
-	return rv
-}
-func (d DYGTMTLCommandQueueInfo) SetToolsQueueAddress(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setToolsQueueAddress:"), value)
-}
-func (d DYGTMTLCommandQueueInfo) Label() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("label"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTMTLCommandQueueInfo) SetLabel(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLabel:"), objc.String(value))
-}
-func (d DYGTMTLCommandQueueInfo) CanBeCaptured() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("canBeCaptured"))
-	return rv
-}
-func (d DYGTMTLCommandQueueInfo) SetCanBeCaptured(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCanBeCaptured:"), value)
+func (d DYGTMTLCommandQueueInfo) SetIsInternalQueue(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsInternalQueue:"), value)
 }
 func (d DYGTMTLCommandQueueInfo) IsOpenGLQueue() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isOpenGLQueue"))
@@ -235,10 +207,38 @@ func (d DYGTMTLCommandQueueInfo) IsOpenGLQueue() bool {
 func (d DYGTMTLCommandQueueInfo) SetIsOpenGLQueue(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsOpenGLQueue:"), value)
 }
-func (d DYGTMTLCommandQueueInfo) IsInternalQueue() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isInternalQueue"))
+func (d DYGTMTLCommandQueueInfo) Label() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("label"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTMTLCommandQueueInfo) SetLabel(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLabel:"), objc.String(value))
+}
+func (d DYGTMTLCommandQueueInfo) QueueAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("queueAddress"))
 	return rv
 }
-func (d DYGTMTLCommandQueueInfo) SetIsInternalQueue(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsInternalQueue:"), value)
+func (d DYGTMTLCommandQueueInfo) SetQueueAddress(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setQueueAddress:"), value)
+}
+func (d DYGTMTLCommandQueueInfo) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (d DYGTMTLCommandQueueInfo) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStreamRef:"), value)
+}
+func (d DYGTMTLCommandQueueInfo) ToolsDeviceAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("toolsDeviceAddress"))
+	return rv
+}
+func (d DYGTMTLCommandQueueInfo) SetToolsDeviceAddress(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setToolsDeviceAddress:"), value)
+}
+func (d DYGTMTLCommandQueueInfo) ToolsQueueAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("toolsQueueAddress"))
+	return rv
+}
+func (d DYGTMTLCommandQueueInfo) SetToolsQueueAddress(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setToolsQueueAddress:"), value)
 }

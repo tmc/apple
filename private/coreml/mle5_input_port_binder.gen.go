@@ -194,7 +194,7 @@ func (m MLE5InputPortBinder) CopyFeatureValueError(value objectivec.IObject) (bo
 
 }
 func (m MLE5InputPortBinder) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLE5InputPortBinder) ReusableForFeatureValueWillBindDirectly(value objectivec.IObject) (bool, bool) {
 	var directly bool

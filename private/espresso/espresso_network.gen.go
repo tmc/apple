@@ -115,7 +115,7 @@ func NewEspressoNetworkWithJSFileContextComputePath(jSFile string, context objec
 }
 
 func (e EspressoNetwork) Wipe_layers_blobs() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("wipe_layers_blobs"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("wipe_layers_blobs"))
 }
 func (e EspressoNetwork) InitWithJSFileBinSerializerIdContextComputePath(jSFile string, id string, context objectivec.IObject, path int32) EspressoNetwork {
 	rv := objc.SendIfResponds[EspressoNetwork](e.ID, objc.Sel("initWithJSFile:binSerializerId:context:computePath:"), unsafe.Pointer(unsafe.StringData(jSFile+"\x00")), unsafe.Pointer(unsafe.StringData(id+"\x00")), context, path)

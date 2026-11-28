@@ -5,15 +5,15 @@
 // # Key Types
 //
 //   - [GTDeviceProperties]
-//   - [GTMTLReplayServiceXPCProxy]
-//   - [GTServiceConnection]
 //   - [GTReplayConfiguration]
-//   - [GTLocalXPCConnection]
-//   - [GTRelayedXPCConnection]
 //   - [DYGTDeviceInfo]
-//   - [GTCaptureDescriptor]
 //   - [DYGTMTLCommandQueueInfo]
-//   - [GTBulkDataServiceXPCProxy]
+//   - [GTDiagnosticsIssue]
+//   - [GTCaptureDescriptor]
+//   - [GTMTLReplayServiceXPCProxy]
+//   - [GTDisplayShowTextureRequest]
+//   - [GTServiceConnection]
+//   - [GTReplayFetchTexture]
 package gputoolstransport
 
 import (
