@@ -200,6 +200,9 @@ func TestMLPipelineLinearReluHardware(t *testing.T) {
 
 	// Build .mtlpackage via metal-package-builder and load it.
 	if err := metal4.BuildMLPackage(mlpkgPath, mtlpkgPath); err != nil {
+		if errors.Is(err, metal4.ErrToolNotFound) {
+			t.Skip(err)
+		}
 		t.Fatalf("BuildMLPackage: %v", err)
 	}
 

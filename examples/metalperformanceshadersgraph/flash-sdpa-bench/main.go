@@ -17,6 +17,7 @@
 package main
 
 import (
+	"encoding/binary"
 	"errors"
 	"flag"
 	"fmt"
@@ -291,7 +292,7 @@ func verifySDPA(ctx *metalContext, cfg sdpaConfig) (errorStats, error) {
 }
 
 func makeDequantInputs(cfg dequantMatmulConfig, seed uint64) (
-	aU16 []uint16, wBytes []byte, scaleU16 []uint16, zpBytes []byte,
+	aU16 []uint16, wBytes []byte, scaleBytes []byte, zpBytes []byte,
 	aF64 []float64, wI8 []int8, scaleF64 []float64, zpF64 []float64,
 ) {
 	aU16 = cfg.dtype.encode(deterministicFloats(cfg.m*cfg.k, seed+1, 0.5))
@@ -322,12 +323,21 @@ func makeDequantInputs(cfg dequantMatmulConfig, seed uint64) (
 		}
 		rawScales[i] = v + scaleAmp*0.25
 	}
-	scaleEnc := cfg.dtype
 	if cfg.qbits == quantInt4 && cfg.dtype == dtypeBF16 {
-		scaleEnc = dtypeFP16
+		scaleBytes = make([]byte, len(rawScales)*4)
+		scaleF64 = make([]float64, len(rawScales))
+		for i, v := range rawScales {
+			binary.LittleEndian.PutUint32(scaleBytes[i*4:], math.Float32bits(v))
+			scaleF64[i] = float64(v)
+		}
+	} else {
+		scaleU16 := cfg.dtype.encode(rawScales)
+		scaleBytes = make([]byte, len(scaleU16)*2)
+		for i, u := range scaleU16 {
+			binary.LittleEndian.PutUint16(scaleBytes[i*2:], u)
+		}
+		scaleF64 = cfg.dtype.decodeToFloat64(scaleU16)
 	}
-	scaleU16 = scaleEnc.encode(rawScales)
-	scaleF64 = scaleEnc.decodeToFloat64(scaleU16)
 
 	zpF64 = make([]float64, axisLen)
 	for i, z := range zpI8 {
@@ -347,7 +357,7 @@ func makeDequantInputs(cfg dequantMatmulConfig, seed uint64) (
 			zpBytes[i] = byte(v)
 		}
 	}
-	return aU16, wBytes, scaleU16, zpBytes, aF64, wI8, scaleF64, zpF64
+	return aU16, wBytes, scaleBytes, zpBytes, aF64, wI8, scaleF64, zpF64
 }
 
 func verifyDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig) (errorStats, error) {
