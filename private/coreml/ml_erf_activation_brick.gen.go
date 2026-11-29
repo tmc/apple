@@ -23,26 +23,35 @@ func getMLErfActivationBrickClass() MLErfActivationBrickClass {
 	return _MLErfActivationBrickClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLErfActivationBrickClass returns the class object for MLErfActivationBrick.
 func GetMLErfActivationBrickClass() MLErfActivationBrickClass {
 	return getMLErfActivationBrickClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLErfActivationBrickClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLErfActivationBrickClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLErfActivationBrickClass) Alloc() MLErfActivationBrick {
 	rv := objc.SendIfResponds[MLErfActivationBrick](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLErfActivationBrick.ComputeOnCPUWithInputTensorsOutputTensors]
@@ -58,6 +67,8 @@ type MLErfActivationBrick struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLErfActivationBrickFromID constructs a [MLErfActivationBrick] from an objc.ID.
 func MLErfActivationBrickFromID(id objc.ID) MLErfActivationBrick {
 	return MLErfActivationBrick{objectivec.Object{ID: id}}
@@ -66,6 +77,8 @@ func MLErfActivationBrickFromID(id objc.ID) MLErfActivationBrick {
 // Ensure MLErfActivationBrick implements IMLErfActivationBrick.
 var _ IMLErfActivationBrick = MLErfActivationBrick{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLErfActivationBrick] class.
 //
 // # Methods
@@ -95,18 +108,24 @@ type IMLErfActivationBrick interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLErfActivationBrick) Init() MLErfActivationBrick {
 	rv := objc.SendIfResponds[MLErfActivationBrick](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLErfActivationBrick) Autorelease() MLErfActivationBrick {
 	rv := objc.SendIfResponds[MLErfActivationBrick](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLErfActivationBrick creates a new MLErfActivationBrick instance.
 func NewMLErfActivationBrick() MLErfActivationBrick {
 	class := getMLErfActivationBrickClass()
@@ -114,44 +133,61 @@ func NewMLErfActivationBrick() MLErfActivationBrick {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLErfActivationBrickWithParameters(parameters objectivec.IObject) MLErfActivationBrick {
 	instance := getMLErfActivationBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLErfActivationBrickFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) SetupForInputShapesWithParameters(shapes objectivec.IObject, parameters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setupForInputShapes:withParameters:"), shapes, parameters)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) InitWithParameters(parameters objectivec.IObject) MLErfActivationBrick {
 	rv := objc.SendIfResponds[MLErfActivationBrick](m.ID, objc.Sel("initWithParameters:"), parameters)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) Size() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("size"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLErfActivationBrick) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -23,26 +24,35 @@ func getMLModelAssetModelStructureVendorClass() MLModelAssetModelStructureVendor
 	return _MLModelAssetModelStructureVendorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetModelStructureVendorClass returns the class object for MLModelAssetModelStructureVendor.
 func GetMLModelAssetModelStructureVendorClass() MLModelAssetModelStructureVendorClass {
 	return getMLModelAssetModelStructureVendorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetModelStructureVendorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetModelStructureVendorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelAssetModelStructureVendorClass) Alloc() MLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelStructureVendor](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelAssetModelStructureVendor._modelStructureWithCompletionHandler]
@@ -55,6 +65,8 @@ type MLModelAssetModelStructureVendor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetModelStructureVendorFromID constructs a [MLModelAssetModelStructureVendor] from an objc.ID.
 func MLModelAssetModelStructureVendorFromID(id objc.ID) MLModelAssetModelStructureVendor {
 	return MLModelAssetModelStructureVendor{objectivec.Object{ID: id}}
@@ -63,6 +75,8 @@ func MLModelAssetModelStructureVendorFromID(id objc.ID) MLModelAssetModelStructu
 // Ensure MLModelAssetModelStructureVendor implements IMLModelAssetModelStructureVendor.
 var _ IMLModelAssetModelStructureVendor = MLModelAssetModelStructureVendor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelAssetModelStructureVendor] class.
 //
 // # Methods
@@ -79,25 +93,31 @@ type IMLModelAssetModelStructureVendor interface {
 	// Topic: Methods
 
 	_modelStructureWithCompletionHandler(handler ErrorHandler)
-	ModelStructure() IMLModelStructure
-	SetModelStructure(value IMLModelStructure)
+	ModelStructure() publicapi.IMLModelStructure
+	SetModelStructure(value publicapi.IMLModelStructure)
 	ModelStructureWithCompletionHandler(handler ErrorHandler)
 	ResourceFactory() IMLModelAssetResourceFactory
 	InitWithResourceFactory(factory objectivec.IObject) MLModelAssetModelStructureVendor
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelAssetModelStructureVendor) Init() MLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelStructureVendor](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelAssetModelStructureVendor) Autorelease() MLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelStructureVendor](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelAssetModelStructureVendor creates a new MLModelAssetModelStructureVendor instance.
 func NewMLModelAssetModelStructureVendor() MLModelAssetModelStructureVendor {
 	class := getMLModelAssetModelStructureVendorClass()
@@ -105,6 +125,7 @@ func NewMLModelAssetModelStructureVendor() MLModelAssetModelStructureVendor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetModelStructureVendorWithResourceFactory(factory objectivec.IObject) MLModelAssetModelStructureVendor {
 	instance := getMLModelAssetModelStructureVendorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:"), factory)
@@ -112,25 +133,36 @@ func NewMLModelAssetModelStructureVendorWithResourceFactory(factory objectivec.I
 }
 
 func (m MLModelAssetModelStructureVendor) _modelStructureWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_modelStructureWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelStructureVendor) ModelStructureWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelStructureVendor) InitWithResourceFactory(factory objectivec.IObject) MLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelStructureVendor](m.ID, objc.Sel("initWithResourceFactory:"), factory)
 	return rv
 }
 
-func (m MLModelAssetModelStructureVendor) ModelStructure() IMLModelStructure {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelStructureVendor) ModelStructure() publicapi.IMLModelStructure {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelStructure"))
-	return MLModelStructureFromID(objc.ID(rv))
+	return publicapi.MLModelStructureFromID(objc.ID(rv))
 }
-func (m MLModelAssetModelStructureVendor) SetModelStructure(value IMLModelStructure) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelStructureVendor) SetModelStructure(value publicapi.IMLModelStructure) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelStructure:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelStructureVendor) ResourceFactory() IMLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resourceFactory"))
 	return MLModelAssetResourceFactoryFromID(objc.ID(rv))
@@ -151,6 +183,8 @@ func (m MLModelAssetModelStructureVendor) _modelStructure(ctx context.Context) e
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelStructureSync is a synchronous wrapper around [MLModelAssetModelStructureVendor.ModelStructureWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetModelStructureVendor) ModelStructureSync(ctx context.Context) error {

@@ -1,16 +1,29 @@
+//go:build darwin
+
 package usbpassthrough
 
 import (
 	"context"
 	"fmt"
+	"strings"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	pvz "github.com/tmc/apple/private/virtualization"
+	vz "github.com/tmc/apple/virtualization"
 	"github.com/tmc/apple/x/vzkit"
 )
+
+// DeviceInfo describes a live USB device attached to a virtual machine controller.
+type DeviceInfo struct {
+	Kind        string
+	Description string
+	UUID        string
+	Path        string
+	ReadOnly    bool
+}
 
 // HostDevice wraps a live host USB passthrough device.
 type HostDevice struct {
@@ -112,25 +125,32 @@ func NewUSBPassthroughConfigurationFromDevice(device objectivec.IObject) (pvz.VZ
 }
 
 // NewControllerConfiguration creates an XHCI controller configuration.
-func NewControllerConfiguration() pvz.VZXHCIControllerConfiguration {
-	return pvz.NewVZXHCIControllerConfiguration()
+func NewControllerConfiguration() vz.VZXHCIControllerConfiguration {
+	return vz.NewVZXHCIControllerConfiguration()
 }
 
 // NewController creates a live XHCI controller for a VM.
-func NewController(config pvz.VZXHCIControllerConfiguration, vm objectivec.IObject, index uint64, devices objectivec.IObject) (Controller, error) {
+func NewController(config vz.VZXHCIControllerConfiguration, vm objectivec.IObject, index uint64, devices objectivec.IObject) (Controller, error) {
 	if config.ID == 0 {
 		return Controller{}, fmt.Errorf("controller configuration is nil")
 	}
-	raw := config.MakeUSBControllerForVirtualMachineUsbControllerIndexUsbDevices(vm, index, devices)
+	usb := pvz.VZUSBControllerConfiguration{VZUSBControllerConfiguration: config.VZUSBControllerConfiguration}
+	raw := usb.MakeUSBControllerForVirtualMachineUsbControllerIndexUsbDevices(vm, index, devices)
 	if raw == nil || raw.GetID() == 0 {
 		return Controller{}, fmt.Errorf("create xhci controller")
 	}
-	return Controller{raw: pvz.VZXHCIControllerFromID(raw.GetID())}, nil
+	return Controller{raw: vz.VZXHCIControllerFromID(raw.GetID())}, nil
 }
 
 // Raw returns the underlying controller.
 func (c Controller) Raw() pvz.VZXHCIController {
 	return c.raw
+}
+
+// usb widens the controller to the USB controller companion that carries
+// the passthrough SPI.
+func (c Controller) usb() pvz.VZUSBController {
+	return pvz.VZUSBController{VZUSBController: c.raw.VZUSBController}
 }
 
 // Capture asks the controller to capture host passthrough devices.
@@ -147,7 +167,8 @@ func (c Controller) Capture(ctx context.Context) error {
 		done <- foundation.NSErrorFrom(errID)
 	})
 	defer block.Release()
-	if err := c.raw.CapturePassthroughDevicesWithCompletionHandler(unsafe.Pointer(block)); err != nil {
+	blockPtr := *(*unsafe.Pointer)(unsafe.Pointer(&block))
+	if err := c.usb().CapturePassthroughDevicesWithCompletionHandler(blockPtr); err != nil {
 		return err
 	}
 	select {
@@ -166,7 +187,7 @@ func (c Controller) Release() {
 	if c.raw.ID == 0 {
 		return
 	}
-	c.raw.ReleasePassthroughDevices()
+	c.usb().ReleasePassthroughDevices()
 }
 
 // Attach attaches a device to the controller.
@@ -178,7 +199,7 @@ func (c Controller) Attach(ctx context.Context, device objectivec.IObject) error
 		return fmt.Errorf("device is nil")
 	}
 	done := make(chan error, 1)
-	c.raw.AttachDeviceCompletionHandler(device, func(err error) {
+	c.raw.AttachDeviceCompletionHandler(vz.VZUSBDeviceObjectFromID(device.GetID()), func(err error) {
 		done <- err
 	})
 	select {
@@ -201,7 +222,7 @@ func (c Controller) Detach(ctx context.Context, device objectivec.IObject) error
 		return fmt.Errorf("device is nil")
 	}
 	done := make(chan error, 1)
-	c.raw.DetachDeviceCompletionHandler(device, func(err error) {
+	c.raw.DetachDeviceCompletionHandler(vz.VZUSBDeviceObjectFromID(device.GetID()), func(err error) {
 		done <- err
 	})
 	select {
@@ -213,4 +234,130 @@ func (c Controller) Detach(ctx context.Context, device objectivec.IObject) error
 	case <-ctx.Done():
 		return ctx.Err()
 	}
+}
+
+// MakeUSBMassStorageDevice creates a live USB mass-storage device for machine
+// from a public VZUSBMassStorageDeviceConfiguration.
+func MakeUSBMassStorageDevice(cfg vz.VZUSBMassStorageDeviceConfiguration, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if cfg.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("usb mass storage configuration is nil")
+	}
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	pcfg := pvz.VZUSBMassStorageDeviceConfiguration{
+		VZUSBMassStorageDeviceConfiguration: cfg,
+	}
+	dev := pcfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb mass storage device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MakeHostPassthroughDeviceFromLocationID creates a live host USB passthrough
+// device for machine from an IOKit USB location ID.
+func MakeHostPassthroughDeviceFromLocationID(locationID uint32, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	cfg, err := NewHostPassthroughConfigurationFromLocationID(locationID)
+	if err != nil {
+		return vz.VZUSBDeviceObject{}, err
+	}
+	cfg.Retain()
+	dev := cfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb passthrough device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MakeHostPassthroughDeviceFromService creates a live host USB passthrough
+// device for machine from an IOKit service ID.
+func MakeHostPassthroughDeviceFromService(service uint32, machine vz.VZVirtualMachine) (vz.VZUSBDeviceObject, error) {
+	if machine.ID == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("virtual machine is nil")
+	}
+	cfg, err := NewHostPassthroughConfigurationFromService(service)
+	if err != nil {
+		return vz.VZUSBDeviceObject{}, err
+	}
+	cfg.Retain()
+	dev := cfg.MakeUSBDeviceWithVirtualMachine(machine)
+	if dev == nil || dev.GetID() == 0 {
+		return vz.VZUSBDeviceObject{}, fmt.Errorf("create usb passthrough device")
+	}
+	return vz.VZUSBDeviceObjectFromID(dev.GetID()), nil
+}
+
+// MassStorageDetails inspects a live USB mass-storage device and returns its
+// backing disk-image path and read-only flag when backed by a disk image.
+func MassStorageDetails(device objectivec.IObject) (path string, readOnly bool, ok bool) {
+	if device == nil || device.GetID() == 0 {
+		return "", false, false
+	}
+	switch objcClassName(device) {
+	case "VZUSBMassStorageDevice", "_VZUSBMassStorageDevice":
+	default:
+		return "", false, false
+	}
+	dev := pvz.VZUSBMassStorageDevice{
+		VZUSBMassStorageDevice: vz.VZUSBMassStorageDeviceFromID(device.GetID()),
+	}
+	conf := dev.Configuration()
+	if conf == nil || conf.GetID() == 0 {
+		return "", false, false
+	}
+	cfg := vz.VZStorageDeviceConfigurationFromID(conf.GetID())
+	attachment := cfg.Attachment()
+	if attachment == nil || attachment.GetID() == 0 {
+		return "", false, false
+	}
+	switch objcClassName(attachment) {
+	case "VZDiskImageStorageDeviceAttachment", "_VZDiskImageStorageDeviceAttachment":
+	default:
+		return "", false, false
+	}
+	disk := vz.VZDiskImageStorageDeviceAttachmentFromID(attachment.GetID())
+	if url := disk.URL(); url.GetID() != 0 {
+		path = url.Path()
+	}
+	return path, disk.IsReadOnly(), true
+}
+
+// InspectDevice returns runtime metadata describing a live USB device.
+func InspectDevice(device objectivec.IObject) DeviceInfo {
+	if device == nil || device.GetID() == 0 {
+		return DeviceInfo{}
+	}
+	info := DeviceInfo{
+		Kind:        objcClassName(device),
+		Description: objectivec.ObjectFromID(device.GetID()).Description(),
+	}
+	if objc.RespondsToSelector(device.GetID(), objc.Sel("uuid")) {
+		if uuid := vz.VZUSBDeviceObjectFromID(device.GetID()).Uuid(); uuid.GetID() != 0 {
+			info.UUID = uuid.UUIDString()
+		}
+	}
+	if path, readOnly, ok := MassStorageDetails(device); ok {
+		info.Path = path
+		info.ReadOnly = readOnly
+	}
+	return info
+}
+
+func objcClassName(obj objectivec.IObject) string {
+	if obj == nil || obj.GetID() == 0 {
+		return ""
+	}
+	classID := objc.Send[objc.ID](obj.GetID(), objc.Sel("class"))
+	if classID == 0 {
+		return ""
+	}
+	nameID := objc.Send[objc.ID](classID, objc.Sel("className"))
+	if nameID == 0 {
+		return ""
+	}
+	return strings.TrimSpace(foundation.NSStringFromID(nameID).String())
 }

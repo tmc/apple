@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package ocr provides text recognition using Apple's Vision framework.
 //
 // It wraps VNRecognizeTextRequest to detect text in images and return

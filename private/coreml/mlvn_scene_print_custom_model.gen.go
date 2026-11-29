@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -24,26 +25,35 @@ func getMLVNScenePrintCustomModelClass() MLVNScenePrintCustomModelClass {
 	return _MLVNScenePrintCustomModelClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLVNScenePrintCustomModelClass returns the class object for _MLVNScenePrintCustomModel.
 func GetMLVNScenePrintCustomModelClass() MLVNScenePrintCustomModelClass {
 	return getMLVNScenePrintCustomModelClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLVNScenePrintCustomModelClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLVNScenePrintCustomModelClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLVNScenePrintCustomModelClass) Alloc() MLVNScenePrintCustomModel {
 	rv := objc.SendIfResponds[MLVNScenePrintCustomModel](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLVNScenePrintCustomModel.Configuration]
@@ -56,6 +66,8 @@ type MLVNScenePrintCustomModel struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLVNScenePrintCustomModelFromID constructs a [MLVNScenePrintCustomModel] from an objc.ID.
 func MLVNScenePrintCustomModelFromID(id objc.ID) MLVNScenePrintCustomModel {
 	return MLVNScenePrintCustomModel{objectivec.Object{ID: id}}
@@ -64,6 +76,8 @@ func MLVNScenePrintCustomModelFromID(id objc.ID) MLVNScenePrintCustomModel {
 // Ensure MLVNScenePrintCustomModel implements IMLVNScenePrintCustomModel.
 var _ IMLVNScenePrintCustomModel = MLVNScenePrintCustomModel{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLVNScenePrintCustomModel] class.
 //
 // # Methods
@@ -79,26 +93,32 @@ type IMLVNScenePrintCustomModel interface {
 
 	// Topic: Methods
 
-	Configuration() IMLModelConfiguration
+	Configuration() publicapi.IMLModelConfiguration
 	FeatureValueFromScenePrintElementSize(print_ objectivec.IObject, size uint64) objectivec.IObject
-	ModelDescription() IMLModelDescription
+	ModelDescription() publicapi.IMLModelDescription
 	PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 	ScenePrintRequestRevision() uint64
 	InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLVNScenePrintCustomModel, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLVNScenePrintCustomModel) Init() MLVNScenePrintCustomModel {
 	rv := objc.SendIfResponds[MLVNScenePrintCustomModel](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLVNScenePrintCustomModel) Autorelease() MLVNScenePrintCustomModel {
 	rv := objc.SendIfResponds[MLVNScenePrintCustomModel](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLVNScenePrintCustomModel creates a new MLVNScenePrintCustomModel instance.
 func NewMLVNScenePrintCustomModel() MLVNScenePrintCustomModel {
 	class := getMLVNScenePrintCustomModelClass()
@@ -106,6 +126,7 @@ func NewMLVNScenePrintCustomModel() MLVNScenePrintCustomModel {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLVNScenePrintCustomModelWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLVNScenePrintCustomModel, error) {
 	var errorPtr objc.ID
 	instance := getMLVNScenePrintCustomModelClass().Alloc()
@@ -120,10 +141,13 @@ func NewMLVNScenePrintCustomModelWithModelDescriptionParameterDictionaryError(de
 	return MLVNScenePrintCustomModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNScenePrintCustomModel) FeatureValueFromScenePrintElementSize(print_ objectivec.IObject, size uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featureValueFromScenePrint:elementSize:"), print_, size)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNScenePrintCustomModel) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -134,6 +158,8 @@ func (m MLVNScenePrintCustomModel) PredictionFromFeaturesOptionsError(features o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNScenePrintCustomModel) InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLVNScenePrintCustomModel, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
@@ -145,14 +171,19 @@ func (m MLVNScenePrintCustomModel) InitWithModelDescriptionParameterDictionaryEr
 
 }
 
-func (m MLVNScenePrintCustomModel) Configuration() IMLModelConfiguration {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLVNScenePrintCustomModel) Configuration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("configuration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
-func (m MLVNScenePrintCustomModel) ModelDescription() IMLModelDescription {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLVNScenePrintCustomModel) ModelDescription() publicapi.IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))
-	return MLModelDescriptionFromID(objc.ID(rv))
+	return publicapi.MLModelDescriptionFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNScenePrintCustomModel) ScenePrintRequestRevision() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("scenePrintRequestRevision"))
 	return rv

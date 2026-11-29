@@ -75,7 +75,6 @@ func (nc NSSortDescriptorClass) Alloc() NSSortDescriptor {
 //   - [NSSortDescriptor.Ascending]: A Boolean value that indicates whether the receiver specifies sorting in ascending order.
 //   - [NSSortDescriptor.Key]: The key that specifies the property to compare during sorting.
 //   - [NSSortDescriptor.Selector]: The selector for comparing objects.
-//   - [NSSortDescriptor.Comparator]: The comparator for the sort descriptor.
 //
 // # Using Sort Descriptors
 //
@@ -115,7 +114,6 @@ func NSSortDescriptorFromID(id objc.ID) NSSortDescriptor {
 //   - [INSSortDescriptor.Ascending]: A Boolean value that indicates whether the receiver specifies sorting in ascending order.
 //   - [INSSortDescriptor.Key]: The key that specifies the property to compare during sorting.
 //   - [INSSortDescriptor.Selector]: The selector for comparing objects.
-//   - [INSSortDescriptor.Comparator]: The comparator for the sort descriptor.
 //
 // # Using Sort Descriptors
 //
@@ -146,8 +144,6 @@ type INSSortDescriptor interface {
 	Key() string
 	// The selector for comparing objects.
 	Selector() objc.SEL
-	// The comparator for the sort descriptor.
-	Comparator() NSComparisonResultIObjectHandler
 
 	// Topic: Using Sort Descriptors
 
@@ -258,7 +254,8 @@ func NewSortDescriptorWithKeyAscending(key string, ascending bool) NSSortDescrip
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
 func NewNSSortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
-	_block2, _ := NewNSComparisonResultIObjectBlock(cmptr)
+	_block2, _cleanup2 := NewNSComparisonResultIObjectBlock(cmptr)
+	defer _cleanup2()
 	instance := getNSSortDescriptorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKey:ascending:comparator:"), objc.String(key), ascending, _block2)
 	return NSSortDescriptorFromID(rv)
@@ -383,7 +380,8 @@ func (s NSSortDescriptor) InitWithKeyAscendingSelector(key string, ascending boo
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
 func (s NSSortDescriptor) InitWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
-	_block2, _ := NewNSComparisonResultIObjectBlock(cmptr)
+	_block2, _cleanup2 := NewNSComparisonResultIObjectBlock(cmptr)
+	defer _cleanup2()
 	rv := objc.Send[NSSortDescriptor](s.ID, objc.Sel("initWithKey:ascending:comparator:"), objc.String(key), ascending, _block2)
 	return rv
 }
@@ -497,7 +495,8 @@ func (_NSSortDescriptorClass NSSortDescriptorClass) SortDescriptorWithKeyAscendi
 //
 // [Key-Value Coding Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/index.html#//apple_ref/doc/uid/10000107i
 func (_NSSortDescriptorClass NSSortDescriptorClass) SortDescriptorWithKeyAscendingComparator(key string, ascending bool, cmptr NSComparisonResultIObjectHandler) NSSortDescriptor {
-	_block2, _ := NewNSComparisonResultIObjectBlock(cmptr)
+	_block2, _cleanup2 := NewNSComparisonResultIObjectBlock(cmptr)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](objc.ID(_NSSortDescriptorClass.class), objc.Sel("sortDescriptorWithKey:ascending:comparator:"), objc.String(key), ascending, _block2)
 	return NSSortDescriptorFromID(rv)
 }
@@ -560,20 +559,6 @@ func (s NSSortDescriptor) Key() string {
 func (s NSSortDescriptor) Selector() objc.SEL {
 	rv := objc.Send[objc.SEL](s.ID, objc.Sel("selector"))
 	return rv
-}
-
-// The comparator for the sort descriptor.
-//
-// # Discussion
-//
-// Call this property only for sort descriptors initialized with
-// [NSSortDescriptor.InitWithKeyAscendingComparator].
-//
-// See: https://developer.apple.com/documentation/Foundation/NSSortDescriptor/comparator
-func (s NSSortDescriptor) Comparator() NSComparisonResultIObjectHandler {
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("comparator"))
-	_ = rv
-	return nil
 }
 
 // Returns a sort descriptor that reverses the sort order.

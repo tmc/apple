@@ -22,30 +22,40 @@ func getCoreMLIOSurfaceAllocatorClass() CoreMLIOSurfaceAllocatorClass {
 	return _CoreMLIOSurfaceAllocatorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLIOSurfaceAllocatorClass returns the class object for CoreML.IOSurfaceAllocator.
 func GetCoreMLIOSurfaceAllocatorClass() CoreMLIOSurfaceAllocatorClass {
 	return getCoreMLIOSurfaceAllocatorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLIOSurfaceAllocatorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLIOSurfaceAllocatorClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLIOSurfaceAllocatorClass) Alloc() CoreMLIOSurfaceAllocator {
 	rv := objc.SendIfResponds[CoreMLIOSurfaceAllocator](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLIOSurfaceAllocator struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLIOSurfaceAllocatorFromID constructs a [CoreMLIOSurfaceAllocator] from an objc.ID.
 func CoreMLIOSurfaceAllocatorFromID(id objc.ID) CoreMLIOSurfaceAllocator {
 	return CoreMLIOSurfaceAllocator{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func CoreMLIOSurfaceAllocatorFromID(id objc.ID) CoreMLIOSurfaceAllocator {
 // Ensure CoreMLIOSurfaceAllocator implements ICoreMLIOSurfaceAllocator.
 var _ ICoreMLIOSurfaceAllocator = CoreMLIOSurfaceAllocator{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLIOSurfaceAllocator] class.
 type ICoreMLIOSurfaceAllocator interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLIOSurfaceAllocator) Autorelease() CoreMLIOSurfaceAllocator {
 	rv := objc.SendIfResponds[CoreMLIOSurfaceAllocator](c.ID, objc.Sel("autorelease"))

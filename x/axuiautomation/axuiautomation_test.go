@@ -1,3 +1,5 @@
+//go:build darwin
+
 package axuiautomation_test
 
 import (
@@ -438,35 +440,6 @@ func BenchmarkElement_Role(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		_ = root.Role()
-	}
-}
-
-// Example tests
-func ExampleNewApplication() {
-	app, err := axuiautomation.NewApplication("com.apple.finder")
-	if err != nil {
-		return
-	}
-	defer app.Close()
-
-	// Get the first window
-	window := app.Windows().First()
-	if window != nil {
-		_ = window.Title()
-	}
-}
-
-func ExampleElementQuery() {
-	app, err := axuiautomation.NewApplication("com.apple.finder")
-	if err != nil {
-		return
-	}
-	defer app.Close()
-
-	// Find all buttons with "OK" in the title
-	buttons := app.Buttons().ByTitleContains("OK").AllElements()
-	for _, btn := range buttons {
-		_ = btn.Title()
 	}
 }
 

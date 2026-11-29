@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -24,26 +25,35 @@ func getMLCategoricalMappingClass() MLCategoricalMappingClass {
 	return _MLCategoricalMappingClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLCategoricalMappingClass returns the class object for MLCategoricalMapping.
 func GetMLCategoricalMappingClass() MLCategoricalMappingClass {
 	return getMLCategoricalMappingClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLCategoricalMappingClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLCategoricalMappingClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLCategoricalMappingClass) Alloc() MLCategoricalMapping {
 	rv := objc.SendIfResponds[MLCategoricalMapping](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLCategoricalMapping.MapFeatureError]
@@ -54,6 +64,8 @@ type MLCategoricalMapping struct {
 	MLModelEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCategoricalMappingFromID constructs a [MLCategoricalMapping] from an objc.ID.
 func MLCategoricalMappingFromID(id objc.ID) MLCategoricalMapping {
 	return MLCategoricalMapping{MLModelEngine: MLModelEngineFromID(id)}
@@ -62,6 +74,8 @@ func MLCategoricalMappingFromID(id objc.ID) MLCategoricalMapping {
 // Ensure MLCategoricalMapping implements IMLCategoricalMapping.
 var _ IMLCategoricalMapping = MLCategoricalMapping{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLCategoricalMapping] class.
 //
 // # Methods
@@ -77,22 +91,28 @@ type IMLCategoricalMapping interface {
 
 	MapFeatureError(feature objectivec.IObject) (objectivec.IObject, error)
 	Mapping() foundation.INSDictionary
-	ValueOnUnknown() IMLFeatureValue
+	ValueOnUnknown() publicapi.IMLFeatureValue
 	InitWithMappingValueOnUnknownDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(mapping objectivec.IObject, unknown objectivec.IObject, name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLCategoricalMapping
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLCategoricalMapping) Init() MLCategoricalMapping {
 	rv := objc.SendIfResponds[MLCategoricalMapping](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLCategoricalMapping) Autorelease() MLCategoricalMapping {
 	rv := objc.SendIfResponds[MLCategoricalMapping](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLCategoricalMapping creates a new MLCategoricalMapping instance.
 func NewMLCategoricalMapping() MLCategoricalMapping {
 	class := getMLCategoricalMappingClass()
@@ -100,24 +120,28 @@ func NewMLCategoricalMapping() MLCategoricalMapping {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLCategoricalMappingWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLCategoricalMapping {
 	instance := getMLCategoricalMappingClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLCategoricalMappingFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLCategoricalMappingWithMappingValueOnUnknownDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(mapping objectivec.IObject, unknown objectivec.IObject, name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLCategoricalMapping {
 	instance := getMLCategoricalMappingClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMapping:valueOnUnknown:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), mapping, unknown, name, description, description2, names, names2, configuration)
 	return MLCategoricalMappingFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLCategoricalMappingWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLCategoricalMapping {
 	instance := getMLCategoricalMappingClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLCategoricalMappingFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCategoricalMapping) MapFeatureError(feature objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mapFeature:error:"), feature, unsafe.Pointer(&errorPtr))
@@ -128,11 +152,14 @@ func (m MLCategoricalMapping) MapFeatureError(feature objectivec.IObject) (objec
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCategoricalMapping) InitWithMappingValueOnUnknownDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(mapping objectivec.IObject, unknown objectivec.IObject, name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLCategoricalMapping {
 	rv := objc.SendIfResponds[MLCategoricalMapping](m.ID, objc.Sel("initWithMapping:valueOnUnknown:dataTransformerName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), mapping, unknown, name, description, description2, names, names2, configuration)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCategoricalMappingClass MLCategoricalMappingClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCategoricalMappingClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -144,11 +171,14 @@ func (_MLCategoricalMappingClass MLCategoricalMappingClass) LoadModelFromSpecifi
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCategoricalMapping) Mapping() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mapping"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (m MLCategoricalMapping) ValueOnUnknown() IMLFeatureValue {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLCategoricalMapping) ValueOnUnknown() publicapi.IMLFeatureValue {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("valueOnUnknown"))
-	return MLFeatureValueFromID(objc.ID(rv))
+	return publicapi.MLFeatureValueFromID(objc.ID(rv))
 }

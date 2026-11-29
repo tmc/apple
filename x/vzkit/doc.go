@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package vzkit provides shared infrastructure for building macOS and Linux
 // virtual machines using Apple's Virtualization framework via purego.
 //

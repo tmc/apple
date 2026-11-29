@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"sync"
 	"time"
 
 	"github.com/tmc/apple/foundation"
@@ -101,7 +102,10 @@ func (m *Model) EvalBidirectional(waitPort uint32, waitValue uint64, signalPort 
 	return m.EvalBidirectionalEvents(wait, waitValue, signal, signalValue, cfg)
 }
 
-const eventTypeSignal = int64(5)
+const (
+	eventTypeSignal                     = int64(5)
+	defaultSharedEventCompletionTimeout = 5 * time.Second
+)
 
 // EvalWithSignal evaluates the kernel and signals the given shared event.
 func (m *Model) EvalWithSignal(signal *SharedEvent, signalValue uint64, cfg SharedEventEvalOptions) error {
@@ -209,6 +213,16 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 		return &ANEError{Op: "eval", Err: fmt.Errorf("request validation failed")}
 	}
 
+	// On macOS 26.6.2 (25G83), _ANEProgramForEvaluation invokes the request's
+	// completionHandler block unconditionally when _ANESharedEvents is attached;
+	// omitting it dereferences a NULL block pointer (EXC_BAD_ACCESS at 0x10).
+	var doneOnce sync.Once
+	doneCh := make(chan bool, 1)
+	cbBinding := req.SetCompletionHandlerRetained(func(ok bool) {
+		doneOnce.Do(func() { doneCh <- ok })
+	})
+	defer cbBinding.Release()
+
 	unmap, err := m.mapRequestWithFallback(req)
 	if err != nil {
 		return wrapErr("map", err)
@@ -216,7 +230,19 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	defer unmap()
 
 	preferDirect := os.Getenv("ANE_SHARED_USE_DIRECT") != ""
-	return wrapErr("eval", m.evaluateRequestWithOptions(req, opts, preferDirect))
+	if err := m.evaluateRequestWithOptions(req, opts, preferDirect); err != nil {
+		return wrapErr("eval", err)
+	}
+
+	select {
+	case cbOK := <-doneCh:
+		if !cbOK {
+			return &ANEError{Op: "eval", Err: fmt.Errorf("shared-event completion handler reported failure")}
+		}
+	case <-time.After(defaultSharedEventCompletionTimeout):
+		return &ANEError{Op: "eval", Err: fmt.Errorf("timed out waiting for shared-event completion handler")}
+	}
+	return nil
 }
 
 // TimeWait blocks until the event reaches the given value or timeout expires,

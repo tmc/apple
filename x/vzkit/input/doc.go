@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package input provides CGEvent-based keyboard and mouse input helpers.
 //
 // It wraps CoreGraphics CGEvent functions via purego (cgo-free) for creating

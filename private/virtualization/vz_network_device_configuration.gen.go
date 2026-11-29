@@ -3,129 +3,49 @@
 package virtualization
 
 import (
-	"sync"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZNetworkDeviceConfiguration] class.
-var (
-	_VZNetworkDeviceConfigurationClass     VZNetworkDeviceConfigurationClass
-	_VZNetworkDeviceConfigurationClassOnce sync.Once
-)
-
-func getVZNetworkDeviceConfigurationClass() VZNetworkDeviceConfigurationClass {
-	_VZNetworkDeviceConfigurationClassOnce.Do(func() {
-		_VZNetworkDeviceConfigurationClass = VZNetworkDeviceConfigurationClass{class: objc.GetClass("VZNetworkDeviceConfiguration")}
-	})
-	return _VZNetworkDeviceConfigurationClass
-}
-
-// GetVZNetworkDeviceConfigurationClass returns the class object for VZNetworkDeviceConfiguration.
-func GetVZNetworkDeviceConfigurationClass() VZNetworkDeviceConfigurationClass {
-	return getVZNetworkDeviceConfigurationClass()
-}
-
-type VZNetworkDeviceConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZNetworkDeviceConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZNetworkDeviceConfigurationClass) Alloc() VZNetworkDeviceConfiguration {
-	rv := objc.SendIfResponds[VZNetworkDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZNetworkDeviceConfiguration extends [publicapi.VZNetworkDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZNetworkDeviceConfiguration{VZNetworkDeviceConfiguration: x}
+//
 // # Methods
 //
 //   - [VZNetworkDeviceConfiguration._init]
 //   - [VZNetworkDeviceConfiguration.MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex]
-//   - [VZNetworkDeviceConfiguration.DebugDescription]
-//   - [VZNetworkDeviceConfiguration.Description]
 //   - [VZNetworkDeviceConfiguration.Hash]
 //   - [VZNetworkDeviceConfiguration.Superclass]
 type VZNetworkDeviceConfiguration struct {
-	objectivec.Object
+	publicapi.VZNetworkDeviceConfiguration
 }
 
-// VZNetworkDeviceConfigurationFromID constructs a [VZNetworkDeviceConfiguration] from an objc.ID.
-func VZNetworkDeviceConfigurationFromID(id objc.ID) VZNetworkDeviceConfiguration {
-	return VZNetworkDeviceConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZNetworkDeviceConfiguration implements IVZNetworkDeviceConfiguration.
-var _ IVZNetworkDeviceConfiguration = VZNetworkDeviceConfiguration{}
-
-// An interface definition for the [VZNetworkDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZNetworkDeviceConfiguration._init]
-//   - [IVZNetworkDeviceConfiguration.MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex]
-//   - [IVZNetworkDeviceConfiguration.DebugDescription]
-//   - [IVZNetworkDeviceConfiguration.Description]
-//   - [IVZNetworkDeviceConfiguration.Hash]
-//   - [IVZNetworkDeviceConfiguration.Superclass]
-type IVZNetworkDeviceConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZNetworkDeviceConfiguration) Init() VZNetworkDeviceConfiguration {
-	rv := objc.SendIfResponds[VZNetworkDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZNetworkDeviceConfiguration) Autorelease() VZNetworkDeviceConfiguration {
-	rv := objc.SendIfResponds[VZNetworkDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZNetworkDeviceConfiguration creates a new VZNetworkDeviceConfiguration instance.
-func NewVZNetworkDeviceConfiguration() VZNetworkDeviceConfiguration {
-	class := getVZNetworkDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZNetworkDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZNetworkDeviceConfiguration = VZNetworkDeviceConfiguration{}
 
 func (v VZNetworkDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZNetworkDeviceConfiguration) MakeNetworkDeviceForVirtualMachineNetworkDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeNetworkDeviceForVirtualMachine:networkDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZNetworkDeviceConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZNetworkDeviceConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZNetworkDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZNetworkDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

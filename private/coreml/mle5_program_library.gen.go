@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLE5ProgramLibraryClass() MLE5ProgramLibraryClass {
 	return _MLE5ProgramLibraryClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5ProgramLibraryClass returns the class object for MLE5ProgramLibrary.
 func GetMLE5ProgramLibraryClass() MLE5ProgramLibraryClass {
 	return getMLE5ProgramLibraryClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5ProgramLibraryClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5ProgramLibraryClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5ProgramLibraryClass) Alloc() MLE5ProgramLibrary {
 	rv := objc.SendIfResponds[MLE5ProgramLibrary](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5ProgramLibrary._allocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError]
@@ -66,6 +76,8 @@ type MLE5ProgramLibrary struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5ProgramLibraryFromID constructs a [MLE5ProgramLibrary] from an objc.ID.
 func MLE5ProgramLibraryFromID(id objc.ID) MLE5ProgramLibrary {
 	return MLE5ProgramLibrary{objectivec.Object{ID: id}}
@@ -74,6 +86,8 @@ func MLE5ProgramLibraryFromID(id objc.ID) MLE5ProgramLibrary {
 // Ensure MLE5ProgramLibrary implements IMLE5ProgramLibrary.
 var _ IMLE5ProgramLibrary = MLE5ProgramLibrary{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5ProgramLibrary] class.
 //
 // # Methods
@@ -105,7 +119,7 @@ type IMLE5ProgramLibrary interface {
 	FunctionNames() foundation.INSArray
 	Impl() unsafe.Pointer
 	LazyInitQueue() objectivec.Object
-	ModelConfiguration() IMLModelConfiguration
+	ModelConfiguration() publicapi.IMLModelConfiguration
 	ModelDisplayName() string
 	NewStateForFunctionNamedStateNamesClientBuffersError(named objectivec.IObject, names objectivec.IObject, buffers objectivec.IObject) (objectivec.IObject, error)
 	PrepareAndReturnError() (bool, error)
@@ -115,18 +129,24 @@ type IMLE5ProgramLibrary interface {
 	InitWithImplContainerConfiguration(impl objectivec.IObject, container objectivec.IObject, configuration objectivec.IObject) MLE5ProgramLibrary
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5ProgramLibrary) Init() MLE5ProgramLibrary {
 	rv := objc.SendIfResponds[MLE5ProgramLibrary](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5ProgramLibrary) Autorelease() MLE5ProgramLibrary {
 	rv := objc.SendIfResponds[MLE5ProgramLibrary](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5ProgramLibrary creates a new MLE5ProgramLibrary instance.
 func NewMLE5ProgramLibrary() MLE5ProgramLibrary {
 	class := getMLE5ProgramLibraryClass()
@@ -134,6 +154,7 @@ func NewMLE5ProgramLibrary() MLE5ProgramLibrary {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5ProgramLibraryWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLE5ProgramLibrary, error) {
 	var errorPtr objc.ID
 	instance := getMLE5ProgramLibraryClass().Alloc()
@@ -148,6 +169,7 @@ func NewMLE5ProgramLibraryWithContainerConfigurationError(container objectivec.I
 	return MLE5ProgramLibraryFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5ProgramLibraryWithImplContainerConfiguration(impl objectivec.IObject, container objectivec.IObject, configuration objectivec.IObject) MLE5ProgramLibrary {
 	instance := getMLE5ProgramLibraryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:container:configuration:"), impl, container, configuration)
@@ -165,6 +187,8 @@ func (m MLE5ProgramLibrary) _allocateStateBufferForFeatureNamedEntryFunctionName
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AllocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError is an exported wrapper for the private method _allocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError.
 func (m MLE5ProgramLibrary) AllocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError(named objectivec.IObject, name objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_allocateStateBufferForFeatureNamed:entryFunctionName:programFunctionNames:error:")) {
@@ -174,6 +198,8 @@ func (m MLE5ProgramLibrary) AllocateStateBufferForFeatureNamedEntryFunctionNameP
 	return m._allocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError(named, name, names)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAllocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError reports whether the receiver responds to the private selector _allocateStateBufferForFeatureNamed:entryFunctionName:programFunctionNames:error:.
 func (m MLE5ProgramLibrary) CanAllocateStateBufferForFeatureNamedEntryFunctionNameProgramFunctionNamesError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_allocateStateBufferForFeatureNamed:entryFunctionName:programFunctionNames:error:"))
@@ -189,6 +215,8 @@ func (m MLE5ProgramLibrary) _programLibraryHandleWithForceRespecializationError(
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ProgramLibraryHandleWithForceRespecializationError is an exported wrapper for the private method _programLibraryHandleWithForceRespecializationError.
 func (m MLE5ProgramLibrary) ProgramLibraryHandleWithForceRespecializationError(respecialization bool) (E5rtProgramLibraryRef, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_programLibraryHandleWithForceRespecialization:error:")) {
@@ -198,10 +226,14 @@ func (m MLE5ProgramLibrary) ProgramLibraryHandleWithForceRespecializationError(r
 	return m._programLibraryHandleWithForceRespecializationError(respecialization)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanProgramLibraryHandleWithForceRespecializationError reports whether the receiver responds to the private selector _programLibraryHandleWithForceRespecialization:error:.
 func (m MLE5ProgramLibrary) CanProgramLibraryHandleWithForceRespecializationError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_programLibraryHandleWithForceRespecialization:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) CreateOperationForFunctionNameForceRespecializationHasRangeShapeInputsError(name objectivec.IObject, respecialization bool, inputs bool) (E5rtExecutionStreamOperationRef, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createOperationForFunctionName:forceRespecialization:hasRangeShapeInputs:error:"), name, respecialization, inputs, unsafe.Pointer(&errorPtr))
@@ -212,6 +244,8 @@ func (m MLE5ProgramLibrary) CreateOperationForFunctionNameForceRespecializationH
 	return E5rtExecutionStreamOperationRef(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) NewStateForFunctionNamedStateNamesClientBuffersError(named objectivec.IObject, names objectivec.IObject, buffers objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newStateForFunctionNamed:stateNames:clientBuffers:error:"), named, names, buffers, unsafe.Pointer(&errorPtr))
@@ -222,6 +256,8 @@ func (m MLE5ProgramLibrary) NewStateForFunctionNamedStateNamesClientBuffersError
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) PrepareAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("prepareAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -235,6 +271,8 @@ func (m MLE5ProgramLibrary) PrepareAndReturnError() (bool, error) {
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) SegmentationAnalyticsAndReturnError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("segmentationAnalyticsAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -245,6 +283,8 @@ func (m MLE5ProgramLibrary) SegmentationAnalyticsAndReturnError() (objectivec.IO
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) InitWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLE5ProgramLibrary, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
@@ -255,35 +295,50 @@ func (m MLE5ProgramLibrary) InitWithContainerConfigurationError(container object
 	return MLE5ProgramLibraryFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) InitWithImplContainerConfiguration(impl objectivec.IObject, container objectivec.IObject, configuration objectivec.IObject) MLE5ProgramLibrary {
 	rv := objc.SendIfResponds[MLE5ProgramLibrary](m.ID, objc.Sel("initWithImpl:container:configuration:"), impl, container, configuration)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) Container() IMLProgramE5Container {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("container"))
 	return MLProgramE5ContainerFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) FunctionNames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionNames"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) Impl() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("impl"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) LazyInitQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("lazyInitQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (m MLE5ProgramLibrary) ModelConfiguration() IMLModelConfiguration {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5ProgramLibrary) ModelConfiguration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelConfiguration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) ModelDisplayName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDisplayName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibrary) SerializedMILText() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serializedMILText"))
 	return foundation.NSStringFromID(rv).String()

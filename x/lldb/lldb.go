@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"unsafe"
@@ -200,21 +201,34 @@ func register(fptr any, h uintptr, name string) (err error) {
 }
 
 // frameworkPath returns the path to the LLDB.framework mach-o binary.
+//
+// When Xcode is installed alongside the Command Line Tools, Xcode's
+// SharedFrameworks/LLDB.framework is preferred over the Command Line Tools
+// copy because CLT's debugserver can stall or time out on newer macOS releases.
 func frameworkPath() (string, error) {
-	var candidates []string
+	var candidates, cltCandidates []string
 	if out, err := exec.Command("lldb", "-P").Output(); err == nil {
 		p := strings.TrimSpace(string(out))
 		if i := strings.Index(p, "LLDB.framework"); i >= 0 {
 			base := p[:i+len("LLDB.framework")]
-			candidates = append(candidates,
+			paths := []string{
 				filepath.Join(base, "Versions/A/LLDB"),
-				filepath.Join(base, "LLDB"))
+				filepath.Join(base, "LLDB"),
+			}
+			if strings.HasPrefix(base, "/Library/Developer/CommandLineTools/") {
+				cltCandidates = append(cltCandidates, paths...)
+			} else {
+				candidates = append(candidates, paths...)
+			}
 		}
 	}
 	candidates = append(candidates,
-		"/Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework/Versions/A/LLDB",
 		"/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/LLDB",
 		"/Applications/Xcode-beta.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/LLDB",
+	)
+	candidates = append(candidates, cltCandidates...)
+	candidates = append(candidates,
+		"/Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework/Versions/A/LLDB",
 	)
 	for _, c := range candidates {
 		if fileExists(c) {
@@ -354,7 +368,13 @@ func (t Target) LaunchSimple(argv, envp []string, cwd string) Process {
 	if cwd != "" {
 		cwdp = cstr(cwd)
 	}
-	return Process{c: own(fnLaunch(t.c.ptr(), cstrv(argv), cstrv(envp), cwdp), fnProcessDtor)}
+	argvp := cstrv(argv)
+	envpp := cstrv(envp)
+	p := fnLaunch(t.c.ptr(), argvp, envpp, cwdp)
+	runtime.KeepAlive(argvp)
+	runtime.KeepAlive(envpp)
+	runtime.KeepAlive(cwdp)
+	return Process{c: own(p, fnProcessDtor)}
 }
 
 // Triple returns the target architecture triple.

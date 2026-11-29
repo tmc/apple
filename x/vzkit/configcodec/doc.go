@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package configcodec provides virtual machine configuration encoding helpers.
 //
 // It is intended to wrap the private configuration encoder, decoder, start

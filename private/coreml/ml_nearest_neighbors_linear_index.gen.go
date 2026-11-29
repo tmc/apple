@@ -25,26 +25,35 @@ func getMLNearestNeighborsLinearIndexClass() MLNearestNeighborsLinearIndexClass 
 	return _MLNearestNeighborsLinearIndexClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNearestNeighborsLinearIndexClass returns the class object for MLNearestNeighborsLinearIndex.
 func GetMLNearestNeighborsLinearIndexClass() MLNearestNeighborsLinearIndexClass {
 	return getMLNearestNeighborsLinearIndexClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNearestNeighborsLinearIndexClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNearestNeighborsLinearIndexClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNearestNeighborsLinearIndexClass) Alloc() MLNearestNeighborsLinearIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsLinearIndex](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNearestNeighborsLinearIndex.DataPointCount]
@@ -59,6 +68,8 @@ type MLNearestNeighborsLinearIndex struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNearestNeighborsLinearIndexFromID constructs a [MLNearestNeighborsLinearIndex] from an objc.ID.
 func MLNearestNeighborsLinearIndexFromID(id objc.ID) MLNearestNeighborsLinearIndex {
 	return MLNearestNeighborsLinearIndex{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func MLNearestNeighborsLinearIndexFromID(id objc.ID) MLNearestNeighborsLinearInd
 // Ensure MLNearestNeighborsLinearIndex implements IMLNearestNeighborsLinearIndex.
 var _ IMLNearestNeighborsLinearIndex = MLNearestNeighborsLinearIndex{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNearestNeighborsLinearIndex] class.
 //
 // # Methods
@@ -94,18 +107,24 @@ type IMLNearestNeighborsLinearIndex interface {
 	InitWithCoder(coder foundation.INSCoder) MLNearestNeighborsLinearIndex
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNearestNeighborsLinearIndex) Init() MLNearestNeighborsLinearIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsLinearIndex](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNearestNeighborsLinearIndex) Autorelease() MLNearestNeighborsLinearIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsLinearIndex](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNearestNeighborsLinearIndex creates a new MLNearestNeighborsLinearIndex instance.
 func NewMLNearestNeighborsLinearIndex() MLNearestNeighborsLinearIndex {
 	class := getMLNearestNeighborsLinearIndexClass()
@@ -113,19 +132,25 @@ func NewMLNearestNeighborsLinearIndex() MLNearestNeighborsLinearIndex {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNearestNeighborsLinearIndexWithCoder(coder objectivec.IObject) MLNearestNeighborsLinearIndex {
 	instance := getMLNearestNeighborsLinearIndexClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNearestNeighborsLinearIndexFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) DataPointCount() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("dataPointCount"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) UpdateWithDataError(data unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("updateWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -139,27 +164,37 @@ func (m MLNearestNeighborsLinearIndex) UpdateWithDataError(data unsafe.Pointer) 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) InitWithCoder(coder foundation.INSCoder) MLNearestNeighborsLinearIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsLinearIndex](m.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNearestNeighborsLinearIndexClass MLNearestNeighborsLinearIndexClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLNearestNeighborsLinearIndexClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) NumDataPoints() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numDataPoints"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) SetNumDataPoints(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumDataPoints:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) NumDimensions() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numDimensions"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsLinearIndex) SetNumDimensions(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumDimensions:"), value)
 }

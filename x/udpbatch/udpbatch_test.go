@@ -1,11 +1,33 @@
+//go:build darwin
+
 package udpbatch
 
 import (
 	"fmt"
 	"net"
+	"sync"
 	"syscall"
 	"testing"
 )
+
+func TestAvailableSelfTestErrorConcurrent(t *testing.T) {
+	var wg sync.WaitGroup
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			avail := Available()
+			err := SelfTestError()
+			if avail && err != nil {
+				t.Errorf("Available() = true, but SelfTestError() = %v", err)
+			}
+			if !avail && err == nil {
+				t.Errorf("Available() = false, but SelfTestError() = nil")
+			}
+		}()
+	}
+	wg.Wait()
+}
 
 func TestAvailable(t *testing.T) {
 	if !Available() {

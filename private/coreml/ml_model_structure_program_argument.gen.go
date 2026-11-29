@@ -3,113 +3,39 @@
 package coreml
 
 import (
-	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLModelStructureProgramArgument] class.
-var (
-	_MLModelStructureProgramArgumentClass     MLModelStructureProgramArgumentClass
-	_MLModelStructureProgramArgumentClassOnce sync.Once
-)
-
-func getMLModelStructureProgramArgumentClass() MLModelStructureProgramArgumentClass {
-	_MLModelStructureProgramArgumentClassOnce.Do(func() {
-		_MLModelStructureProgramArgumentClass = MLModelStructureProgramArgumentClass{class: objc.GetClass("MLModelStructureProgramArgument")}
-	})
-	return _MLModelStructureProgramArgumentClass
-}
-
-// GetMLModelStructureProgramArgumentClass returns the class object for MLModelStructureProgramArgument.
-func GetMLModelStructureProgramArgumentClass() MLModelStructureProgramArgumentClass {
-	return getMLModelStructureProgramArgumentClass()
-}
-
-type MLModelStructureProgramArgumentClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLModelStructureProgramArgumentClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLModelStructureProgramArgumentClass) Alloc() MLModelStructureProgramArgument {
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLModelStructureProgramArgument extends [publicapi.MLModelStructureProgramArgument] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLModelStructureProgramArgument{MLModelStructureProgramArgument: x}
+//
 // # Methods
 //
 //   - [MLModelStructureProgramArgument.InitWithBindings]
 //   - [MLModelStructureProgramArgument.InitWithMILArguments]
 type MLModelStructureProgramArgument struct {
-	objectivec.Object
+	publicapi.MLModelStructureProgramArgument
 }
 
-// MLModelStructureProgramArgumentFromID constructs a [MLModelStructureProgramArgument] from an objc.ID.
-func MLModelStructureProgramArgumentFromID(id objc.ID) MLModelStructureProgramArgument {
-	return MLModelStructureProgramArgument{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLModelStructureProgramArgument = MLModelStructureProgramArgument{}
 
-// Ensure MLModelStructureProgramArgument implements IMLModelStructureProgramArgument.
-var _ IMLModelStructureProgramArgument = MLModelStructureProgramArgument{}
-
-// An interface definition for the [MLModelStructureProgramArgument] class.
-//
-// # Methods
-//
-//   - [IMLModelStructureProgramArgument.InitWithBindings]
-//   - [IMLModelStructureProgramArgument.InitWithMILArguments]
-type IMLModelStructureProgramArgument interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithBindings(bindings objectivec.IObject) MLModelStructureProgramArgument
-	InitWithMILArguments(mILArguments unsafe.Pointer) MLModelStructureProgramArgument
-}
-
-// Init initializes the instance.
-func (m MLModelStructureProgramArgument) Init() MLModelStructureProgramArgument {
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](m.ID, objc.Sel("init"))
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelStructureProgramArgument) InitWithBindings(bindings objectivec.IObject) publicapi.MLModelStructureProgramArgument {
+	rv := objc.SendIfResponds[publicapi.MLModelStructureProgramArgument](m.ID, objc.Sel("initWithBindings:"), bindings)
 	return rv
 }
 
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLModelStructureProgramArgument) Autorelease() MLModelStructureProgramArgument {
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLModelStructureProgramArgument creates a new MLModelStructureProgramArgument instance.
-func NewMLModelStructureProgramArgument() MLModelStructureProgramArgument {
-	class := getMLModelStructureProgramArgumentClass()
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLModelStructureProgramArgumentWithBindings(bindings objectivec.IObject) MLModelStructureProgramArgument {
-	instance := getMLModelStructureProgramArgumentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBindings:"), bindings)
-	return MLModelStructureProgramArgumentFromID(rv)
-}
-
-func NewMLModelStructureProgramArgumentWithMILArguments(mILArguments unsafe.Pointer) MLModelStructureProgramArgument {
-	instance := getMLModelStructureProgramArgumentClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMILArguments:"), mILArguments)
-	return MLModelStructureProgramArgumentFromID(rv)
-}
-
-func (m MLModelStructureProgramArgument) InitWithBindings(bindings objectivec.IObject) MLModelStructureProgramArgument {
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](m.ID, objc.Sel("initWithBindings:"), bindings)
-	return rv
-}
-func (m MLModelStructureProgramArgument) InitWithMILArguments(mILArguments unsafe.Pointer) MLModelStructureProgramArgument {
-	rv := objc.SendIfResponds[MLModelStructureProgramArgument](m.ID, objc.Sel("initWithMILArguments:"), mILArguments)
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelStructureProgramArgument) InitWithMILArguments(mILArguments unsafe.Pointer) publicapi.MLModelStructureProgramArgument {
+	rv := objc.SendIfResponds[publicapi.MLModelStructureProgramArgument](m.ID, objc.Sel("initWithMILArguments:"), mILArguments)
 	return rv
 }

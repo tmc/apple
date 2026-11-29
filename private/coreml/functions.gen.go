@@ -14,6 +14,7 @@ type unavailableSymbolError struct {
 	cause      error
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (e *unavailableSymbolError) Error() string {
 	if e == nil {
 		return ""
@@ -24,6 +25,7 @@ func (e *unavailableSymbolError) Error() string {
 	return fmt.Sprintf("CoreML: symbol %s unavailable on this system", e.symbol)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (e *unavailableSymbolError) Unwrap() error {
 	if e == nil {
 		return nil
@@ -76,6 +78,8 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SymbolAddress returns the address of name in CoreML, whether or not
 // this package generated a binding for it.
 //
@@ -98,6 +102,8 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // BindFunc binds the CoreML symbol name into fptr, which must be a
 // pointer to a func variable.
 //

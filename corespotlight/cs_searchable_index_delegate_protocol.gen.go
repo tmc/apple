@@ -141,12 +141,6 @@ func (o CSSearchableIndexDelegateObject) SearchableItemsForIdentifiersSearchable
 	objc.Send[struct{}](o.ID, objc.Sel("searchableItemsForIdentifiers:searchableItemsHandler:"), identifiers, _block1)
 }
 
-// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:protectionClass:searchableItemsHandler:)
-func (o CSSearchableIndexDelegateObject) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) {
-	_block2, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
-	objc.Send[struct{}](o.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
-}
-
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/data(for:itemIdentifier:typeIdentifier:)
 func (o CSSearchableIndexDelegateObject) DataForSearchableIndexItemIdentifierTypeIdentifierError(searchableIndex ICSSearchableIndex, itemIdentifier string, typeIdentifier string) (foundation.NSData, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("dataForSearchableIndex:itemIdentifier:typeIdentifier:error:"), searchableIndex, objc.String(itemIdentifier), objc.String(typeIdentifier))

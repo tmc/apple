@@ -1,7 +1,9 @@
 package jaccl
 
 import (
+	"bytes"
 	"encoding/binary"
+	"fmt"
 	"math"
 	"testing"
 )
@@ -211,6 +213,7 @@ func TestReduceFloat16NaNUsesJACCLCanonicalPayload(t *testing.T) {
 		{"positive then negative nan", 0x7e00, 0xfe00, 0x7e00},
 		{"negative then positive nan", 0xfe00, 0x7e00, 0xfe00},
 		{"signaling nan quieted", 0x7d00, 0x3c00, 0x7f00},
+		{"signaling right wins", 0x7e00, 0x7d00, 0x7f00},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -348,4 +351,420 @@ func complex64BitBytes(realBits, imagBits uint32) []byte {
 	binary.LittleEndian.PutUint32(data, realBits)
 	binary.LittleEndian.PutUint32(data[4:], imagBits)
 	return data
+}
+
+func TestReduceNEONMatchesScalar(t *testing.T) {
+	t.Run("uint8", func(t *testing.T) {
+		const n = 4099
+		a, b := make([]byte, n), make([]byte, n)
+		state := uint32(1)
+		for i := range n {
+			state = state*1664525 + 1013904223
+			a[i] = byte(state >> 24)
+			state = state*1664525 + 1013904223
+			b[i] = byte(state >> 24)
+		}
+		verifyReduceOpParity(t, UInt8, Sum, a, b, reduceUint8SumScalar)
+		verifyReduceOpParity(t, Int8, Sum, a, b, reduceUint8SumScalar)
+		verifyFuseOpParity(t, a, b, fuseUint8Sum, fuseUint8SumScalar)
+	})
+
+	t.Run("float16_edges", func(t *testing.T) {
+		edges := []uint16{
+			0x0000, 0x8000, 0x0001, 0x03ff, 0x0400, 0x3555,
+			0x3c00, 0x3c01, 0xbc00, 0x7bff, 0xfbff, 0x7c00,
+			0xfc00, 0x7d00, 0x7d01, 0x7e00, 0x7e01, 0xfe00, 0xfe01,
+		}
+		var aWords, bWords []uint16
+		for _, av := range edges {
+			for _, bv := range edges {
+				aWords = append(aWords, av)
+				bWords = append(bWords, bv)
+			}
+		}
+		// Add an extra element so the length is not a multiple of 16.
+		aWords = append(aWords, 0x3c01)
+		bWords = append(bWords, 0x3555)
+		a, b := uint16Bytes(aWords...), uint16Bytes(bWords...)
+		verifyReduceOpParity(t, Float16, Sum, a, b, reduceFloat16SumScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Sum, fuseFloat16SumScalar)
+		verifyReduceOpParity(t, Float16, Max, a, b, reduceFloat16MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Max, fuseFloat16MaxScalar)
+		verifyReduceOpParity(t, Float16, Min, a, b, reduceFloat16MinScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Min, fuseFloat16MinScalar)
+	})
+
+	t.Run("float16_random", func(t *testing.T) {
+		const n = 4099
+		a, b := make([]byte, 2*n), make([]byte, 2*n)
+		state := uint32(3)
+		next := func() uint16 {
+			state = state*1664525 + 1013904223
+			return uint16(state >> 16)
+		}
+		for i := range n {
+			binary.LittleEndian.PutUint16(a[2*i:], next())
+			binary.LittleEndian.PutUint16(b[2*i:], next())
+		}
+		verifyReduceOpParity(t, Float16, Sum, a, b, reduceFloat16SumScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Sum, fuseFloat16SumScalar)
+		verifyReduceOpParity(t, Float16, Max, a, b, reduceFloat16MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Max, fuseFloat16MaxScalar)
+		verifyReduceOpParity(t, Float16, Min, a, b, reduceFloat16MinScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat16Min, fuseFloat16MinScalar)
+	})
+
+	t.Run("bfloat16_edges", func(t *testing.T) {
+		edges := []uint16{
+			0x0000, 0x8000, 0x0001, 0x007f, 0x0080, 0x3b80,
+			0x3f80, 0x3f81, 0x4000, 0x7f7f, 0x7f80, 0xff80,
+			0x7f81, 0x7f82, 0x7fc0, 0x7fc1, 0xffc0, 0xffc1,
+		}
+		var aWords, bWords []uint16
+		for _, av := range edges {
+			for _, bv := range edges {
+				aWords = append(aWords, av)
+				bWords = append(bWords, bv)
+			}
+		}
+		// Add an extra element so the length is not a multiple of 8.
+		aWords = append(aWords, 0x3f81)
+		bWords = append(bWords, 0x3b80)
+		a, b := uint16Bytes(aWords...), uint16Bytes(bWords...)
+		verifyReduceOpParity(t, BFloat16, Sum, a, b, reduceBFloat16SumScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Sum, fuseBFloat16SumScalar)
+		verifyReduceOpParity(t, BFloat16, Max, a, b, reduceBFloat16MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Max, fuseBFloat16MaxScalar)
+		verifyReduceOpParity(t, BFloat16, Min, a, b, reduceBFloat16MinScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Min, fuseBFloat16MinScalar)
+	})
+
+	t.Run("bfloat16_random", func(t *testing.T) {
+		const n = 4099
+		a, b := make([]byte, 2*n), make([]byte, 2*n)
+		state := uint32(1)
+		next := func() uint16 {
+			state = state*1664525 + 1013904223
+			return uint16(state >> 16)
+		}
+		for i := range n {
+			binary.LittleEndian.PutUint16(a[2*i:], next())
+			binary.LittleEndian.PutUint16(b[2*i:], next())
+		}
+		verifyReduceOpParity(t, BFloat16, Sum, a, b, reduceBFloat16SumScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Sum, fuseBFloat16SumScalar)
+		verifyReduceOpParity(t, BFloat16, Max, a, b, reduceBFloat16MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Max, fuseBFloat16MaxScalar)
+		verifyReduceOpParity(t, BFloat16, Min, a, b, reduceBFloat16MinScalar)
+		verifyFuseOpParity(t, a, b, fuseBFloat16Min, fuseBFloat16MinScalar)
+	})
+
+	t.Run("float32_edges", func(t *testing.T) {
+		edges := []uint32{
+			0x00000000, 0x80000000, 0x00000001, 0x007fffff,
+			0x00800000, 0x3f800000, 0xbf800000, 0x7f7fffff,
+			0x7f800000, 0xff800000, 0x7f800001, 0x7f800002,
+			0x7fc00000, 0x7fc00001, 0xffc00000, 0xffc00001,
+		}
+		var aWords, bWords []uint32
+		for _, av := range edges {
+			for _, bv := range edges {
+				aWords = append(aWords, av)
+				bWords = append(bWords, bv)
+			}
+		}
+		// Add an extra element so the length is not a multiple of 8.
+		aWords = append(aWords, 0x3f800000)
+		bWords = append(bWords, 0xbf800000)
+		a, b := uint32Bytes(aWords...), uint32Bytes(bWords...)
+		verifyReduceOpParity(t, Float32, Sum, a, b, reduceFloat32SumScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Sum, fuseFloat32SumScalar)
+		verifyReduceOpParity(t, Float32, Max, a, b, reduceFloat32MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Max, fuseFloat32MaxScalar)
+		verifyReduceOpParity(t, Float32, Min, a, b, reduceFloat32MinScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Min, fuseFloat32MinScalar)
+	})
+
+	t.Run("float32_random_and_complex64", func(t *testing.T) {
+		const n = 4098 // even count for complex64, non-multiple of 8 for float32
+		a, b := make([]byte, 4*n), make([]byte, 4*n)
+		state := uint32(7)
+		next := func() uint32 {
+			state = state*1664525 + 1013904223
+			return state
+		}
+		for i := range n {
+			binary.LittleEndian.PutUint32(a[4*i:], next())
+			binary.LittleEndian.PutUint32(b[4*i:], next())
+		}
+		verifyReduceOpParity(t, Float32, Sum, a, b, reduceFloat32SumScalar)
+		verifyReduceOpParity(t, Complex64, Sum, a, b, reduceFloat32SumScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Sum, fuseFloat32SumScalar)
+		verifyReduceOpParity(t, Float32, Max, a, b, reduceFloat32MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Max, fuseFloat32MaxScalar)
+		verifyReduceOpParity(t, Float32, Min, a, b, reduceFloat32MinScalar)
+		verifyFuseOpParity(t, a, b, fuseFloat32Min, fuseFloat32MinScalar)
+	})
+
+	t.Run("int32_uint32", func(t *testing.T) {
+		edges := []uint32{
+			0, 1, 2, 0x7ffffffe, 0x7fffffff, 0x80000000, 0x80000001, 0xfffffffe, 0xffffffff,
+		}
+		var aWords, bWords []uint32
+		for _, av := range edges {
+			for _, bv := range edges {
+				aWords = append(aWords, av)
+				bWords = append(bWords, bv)
+			}
+		}
+		state := uint32(11)
+		for range 1000 {
+			state = state*1664525 + 1013904223
+			aWords = append(aWords, state)
+			state = state*1664525 + 1013904223
+			bWords = append(bWords, state)
+		}
+		a, b := uint32Bytes(aWords...), uint32Bytes(bWords...)
+		verifyReduceOpParity(t, Int32, Sum, a, b, reduceUint32SumScalar)
+		verifyReduceOpParity(t, UInt32, Sum, a, b, reduceUint32SumScalar)
+		verifyFuseOpParity(t, a, b, fuseUint32Sum, fuseUint32SumScalar)
+		verifyReduceOpParity(t, Int32, Max, a, b, reduceInt32MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseInt32Max, fuseInt32MaxScalar)
+		verifyReduceOpParity(t, Int32, Min, a, b, reduceInt32MinScalar)
+		verifyFuseOpParity(t, a, b, fuseInt32Min, fuseInt32MinScalar)
+		verifyReduceOpParity(t, UInt32, Max, a, b, reduceUint32MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseUint32Max, fuseUint32MaxScalar)
+		verifyReduceOpParity(t, UInt32, Min, a, b, reduceUint32MinScalar)
+		verifyFuseOpParity(t, a, b, fuseUint32Min, fuseUint32MinScalar)
+	})
+
+	t.Run("int64_uint64", func(t *testing.T) {
+		edges := []uint64{
+			0, 1, 2,
+			0x7ffffffffffffffe, 0x7fffffffffffffff,
+			0x8000000000000000, 0x8000000000000001,
+			0xfffffffffffffffe, 0xffffffffffffffff,
+		}
+		var aWords, bWords []uint64
+		for _, av := range edges {
+			for _, bv := range edges {
+				aWords = append(aWords, av)
+				bWords = append(bWords, bv)
+			}
+		}
+		state := uint64(13)
+		for range 515 {
+			state = state*6364136223846793005 + 1442695040888963407
+			aWords = append(aWords, state)
+			state = state*6364136223846793005 + 1442695040888963407
+			bWords = append(bWords, state)
+		}
+		a, b := uint64Bytes(aWords...), uint64Bytes(bWords...)
+		verifyReduceOpParity(t, Int64, Sum, a, b, reduceUint64SumScalar)
+		verifyReduceOpParity(t, UInt64, Sum, a, b, reduceUint64SumScalar)
+		verifyFuseOpParity(t, a, b, fuseUint64Sum, fuseUint64SumScalar)
+		verifyReduceOpParity(t, Int64, Max, a, b, reduceInt64MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseInt64Max, fuseInt64MaxScalar)
+		verifyReduceOpParity(t, Int64, Min, a, b, reduceInt64MinScalar)
+		verifyFuseOpParity(t, a, b, fuseInt64Min, fuseInt64MinScalar)
+		verifyReduceOpParity(t, UInt64, Max, a, b, reduceUint64MaxScalar)
+		verifyFuseOpParity(t, a, b, fuseUint64Max, fuseUint64MaxScalar)
+		verifyReduceOpParity(t, UInt64, Min, a, b, reduceUint64MinScalar)
+		verifyFuseOpParity(t, a, b, fuseUint64Min, fuseUint64MinScalar)
+	})
+}
+
+func verifyReduceOpParity(t *testing.T, dtype DType, op ReduceOp, a, b []byte, scalar func(dst, src []byte)) {
+	t.Helper()
+	want := append([]byte(nil), a...)
+	scalar(want, b)
+
+	// Aligned in-place reduce.
+	got := append([]byte(nil), a...)
+	if err := reduce(got, b, dtype, op); err != nil {
+		t.Fatalf("reduce(%v, %v): %v", dtype, op, err)
+	}
+	if !bytes.Equal(got, want) {
+		t.Fatalf("reduce(%v, %v) mismatch vs scalar", dtype, op)
+	}
+
+	// Unaligned (+1 byte offset) in-place reduce.
+	uDstBuf := make([]byte, len(a)+1)
+	uSrcBuf := make([]byte, len(b)+1)
+	copy(uDstBuf[1:], a)
+	copy(uSrcBuf[1:], b)
+	if err := reduce(uDstBuf[1:], uSrcBuf[1:], dtype, op); err != nil {
+		t.Fatalf("unaligned reduce(%v, %v): %v", dtype, op, err)
+	}
+	if !bytes.Equal(uDstBuf[1:], want) {
+		t.Fatalf("unaligned reduce(%v, %v) mismatch vs scalar", dtype, op)
+	}
+
+	// Rank-major 2-rank (fused path) and 3-rank (fused + in-place).
+	gathered2 := make([]byte, 2*len(a))
+	copy(gathered2[:len(a)], a)
+	copy(gathered2[len(a):], b)
+	rm2 := make([]byte, len(a))
+	if err := reduceRankMajor(rm2, gathered2, 2, len(a), dtype, op); err != nil {
+		t.Fatalf("reduceRankMajor 2-rank(%v, %v): %v", dtype, op, err)
+	}
+	if !bytes.Equal(rm2, want) {
+		t.Fatalf("reduceRankMajor 2-rank(%v, %v) mismatch vs scalar", dtype, op)
+	}
+
+	want3 := append([]byte(nil), want...)
+	scalar(want3, a)
+	gathered3 := make([]byte, 3*len(a))
+	copy(gathered3[:len(a)], a)
+	copy(gathered3[len(a):2*len(a)], b)
+	copy(gathered3[2*len(a):], a)
+	rm3 := make([]byte, len(a))
+	if err := reduceRankMajor(rm3, gathered3, 3, len(a), dtype, op); err != nil {
+		t.Fatalf("reduceRankMajor 3-rank(%v, %v): %v", dtype, op, err)
+	}
+	if !bytes.Equal(rm3, want3) {
+		t.Fatalf("reduceRankMajor 3-rank(%v, %v) mismatch vs scalar", dtype, op)
+	}
+}
+
+func verifyFuseOpParity(t *testing.T, a, b []byte, fused, scalar func(dst, a, b []byte)) {
+	t.Helper()
+	want := make([]byte, len(a))
+	scalar(want, a, b)
+
+	// Disjoint dst.
+	got := make([]byte, len(a))
+	fused(got, a, b)
+	if !bytes.Equal(got, want) {
+		t.Fatalf("fused disjoint mismatch vs scalar")
+	}
+
+	// dst aliases a.
+	aliasA := append([]byte(nil), a...)
+	fused(aliasA, aliasA, b)
+	if !bytes.Equal(aliasA, want) {
+		t.Fatalf("fused dst==a mismatch vs scalar")
+	}
+
+	// dst aliases b.
+	aliasB := append([]byte(nil), b...)
+	fused(aliasB, a, aliasB)
+	if !bytes.Equal(aliasB, want) {
+		t.Fatalf("fused dst==b mismatch vs scalar")
+	}
+}
+
+func BenchmarkReduce(b *testing.B) {
+	sizes := []struct {
+		name  string
+		bytes int
+	}{
+		{"64KiB", 64 << 10},
+		{"1MiB", 1 << 20},
+		{"4MiB", 4 << 20},
+	}
+	initF32 := func(dst, src []byte) {
+		for i := 0; i < len(src); i += 4 {
+			binary.LittleEndian.PutUint32(dst[i:], math.Float32bits(1.25))
+			binary.LittleEndian.PutUint32(src[i:], math.Float32bits(0.5))
+		}
+	}
+	initF16 := func(dst, src []byte) {
+		for i := 0; i < len(src); i += 2 {
+			binary.LittleEndian.PutUint16(dst[i:], 0x3c00)
+			binary.LittleEndian.PutUint16(src[i:], 0x3800)
+		}
+	}
+	initBF16 := func(dst, src []byte) {
+		for i := 0; i < len(src); i += 2 {
+			binary.LittleEndian.PutUint16(dst[i:], 0x3f80)
+			binary.LittleEndian.PutUint16(src[i:], 0x3f00)
+		}
+	}
+	initI32 := func(dst, src []byte) {
+		for i := 0; i < len(src); i += 4 {
+			binary.LittleEndian.PutUint32(dst[i:], uint32(i))
+			binary.LittleEndian.PutUint32(src[i:], uint32(i^0x55555555))
+		}
+	}
+	initI64 := func(dst, src []byte) {
+		for i := 0; i < len(src); i += 8 {
+			binary.LittleEndian.PutUint64(dst[i:], uint64(i))
+			binary.LittleEndian.PutUint64(src[i:], uint64(i^0x5555555555555555))
+		}
+	}
+	cases := []struct {
+		name   string
+		dtype  DType
+		op     ReduceOp
+		scalar func(dst, src []byte)
+		init   func(dst, src []byte)
+	}{
+		{"Float16Sum", Float16, Sum, reduceFloat16SumScalar, initF16},
+		{"Float16Max", Float16, Max, reduceFloat16MaxScalar, initF16},
+		{"BFloat16Sum", BFloat16, Sum, reduceBFloat16SumScalar, initBF16},
+		{"BFloat16Max", BFloat16, Max, reduceBFloat16MaxScalar, initBF16},
+		{"Float32Sum", Float32, Sum, reduceFloat32SumScalar, initF32},
+		{"Float32Max", Float32, Max, reduceFloat32MaxScalar, initF32},
+		{"Int32Sum", Int32, Sum, reduceUint32SumScalar, initI32},
+		{"Int32Max", Int32, Max, reduceInt32MaxScalar, initI32},
+		{"UInt32Min", UInt32, Min, reduceUint32MinScalar, initI32},
+		{"Int64Sum", Int64, Sum, reduceUint64SumScalar, initI64},
+		{"Int64Max", Int64, Max, reduceInt64MaxScalar, initI64},
+		{"UInt64Min", UInt64, Min, reduceUint64MinScalar, initI64},
+		{
+			name:   "UInt8Sum",
+			dtype:  UInt8,
+			op:     Sum,
+			scalar: reduceUint8SumScalar,
+			init: func(dst, src []byte) {
+				for i := range src {
+					dst[i] = byte(i)
+					src[i] = byte(i + 1)
+				}
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		for _, sz := range sizes {
+			b.Run(fmt.Sprintf("%s/%s/NEON", tc.name, sz.name), func(b *testing.B) {
+				dst := make([]byte, sz.bytes)
+				src := make([]byte, sz.bytes)
+				tc.init(dst, src)
+				b.SetBytes(int64(sz.bytes))
+				b.ReportAllocs()
+				b.ResetTimer()
+				for range b.N {
+					if err := reduce(dst, src, tc.dtype, tc.op); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+			b.Run(fmt.Sprintf("%s/%s/Scalar", tc.name, sz.name), func(b *testing.B) {
+				dst := make([]byte, sz.bytes)
+				src := make([]byte, sz.bytes)
+				tc.init(dst, src)
+				b.SetBytes(int64(sz.bytes))
+				b.ReportAllocs()
+				b.ResetTimer()
+				for range b.N {
+					tc.scalar(dst, src)
+				}
+			})
+			b.Run(fmt.Sprintf("%s/%s/RankMajor2", tc.name, sz.name), func(b *testing.B) {
+				dst := make([]byte, sz.bytes)
+				gathered := make([]byte, 2*sz.bytes)
+				tc.init(gathered[:sz.bytes], gathered[sz.bytes:])
+				b.SetBytes(int64(sz.bytes))
+				b.ReportAllocs()
+				b.ResetTimer()
+				for range b.N {
+					if err := reduceRankMajor(dst, gathered, 2, sz.bytes, tc.dtype, tc.op); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+		}
+	}
 }

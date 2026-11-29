@@ -5,7 +5,7 @@ package coreml
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -23,99 +23,56 @@ func getMLCPUComputeDeviceClass() MLCPUComputeDeviceClass {
 	return _MLCPUComputeDeviceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLCPUComputeDeviceClass returns the class object for MLCPUComputeDevice.
 func GetMLCPUComputeDeviceClass() MLCPUComputeDeviceClass {
 	return getMLCPUComputeDeviceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLCPUComputeDeviceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLCPUComputeDeviceClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLCPUComputeDeviceClass) Alloc() MLCPUComputeDevice {
-	rv := objc.SendIfResponds[MLCPUComputeDevice](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLCPUComputeDevice extends [publicapi.MLCPUComputeDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLCPUComputeDevice{MLCPUComputeDevice: x}
+//
 // # Methods
 //
-//   - [MLCPUComputeDevice.DebugDescription]
-//   - [MLCPUComputeDevice.Description]
 //   - [MLCPUComputeDevice.Hash]
 //   - [MLCPUComputeDevice.Superclass]
 type MLCPUComputeDevice struct {
-	objectivec.Object
+	publicapi.MLCPUComputeDevice
 }
 
-// MLCPUComputeDeviceFromID constructs a [MLCPUComputeDevice] from an objc.ID.
-func MLCPUComputeDeviceFromID(id objc.ID) MLCPUComputeDevice {
-	return MLCPUComputeDevice{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLCPUComputeDevice = MLCPUComputeDevice{}
 
-// Ensure MLCPUComputeDevice implements IMLCPUComputeDevice.
-var _ IMLCPUComputeDevice = MLCPUComputeDevice{}
-
-// An interface definition for the [MLCPUComputeDevice] class.
-//
-// # Methods
-//
-//   - [IMLCPUComputeDevice.DebugDescription]
-//   - [IMLCPUComputeDevice.Description]
-//   - [IMLCPUComputeDevice.Hash]
-//   - [IMLCPUComputeDevice.Superclass]
-type IMLCPUComputeDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (m MLCPUComputeDevice) Init() MLCPUComputeDevice {
-	rv := objc.SendIfResponds[MLCPUComputeDevice](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLCPUComputeDevice) Autorelease() MLCPUComputeDevice {
-	rv := objc.SendIfResponds[MLCPUComputeDevice](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLCPUComputeDevice creates a new MLCPUComputeDevice instance.
-func NewMLCPUComputeDevice() MLCPUComputeDevice {
-	class := getMLCPUComputeDeviceClass()
-	rv := objc.SendIfResponds[MLCPUComputeDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCPUComputeDeviceClass MLCPUComputeDeviceClass) PhysicalDevice() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCPUComputeDeviceClass.class), objc.Sel("physicalDevice"))
 	return objectivec.Object{ID: rv}
 }
 
-func (m MLCPUComputeDevice) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (m MLCPUComputeDevice) Description() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCPUComputeDevice) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCPUComputeDevice) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

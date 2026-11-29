@@ -8,7 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
-	_ "github.com/ebitengine/purego"
+	"github.com/ebitengine/purego"
 )
 
 const (
@@ -265,49 +265,35 @@ func rdmaContextOp(context RDMAContext, off uintptr) uintptr {
 
 var ibvFuncMu sync.Mutex
 
-// The datapath verbs reach the provider through rdmaCall3 rather than a purego
-// closure. Registering a closure per function pointer costs an allocation on
-// every call in the hottest path in the package, which is what
-// TestDatapathWrappersCall3Allocs guards against.
+// The datapath verbs reach the provider through purego.SyscallN rather than a
+// registered closure. Registering a closure per function pointer costs an
+// allocation on every call in the hottest path in the package, which is what
+// TestDatapathWrappersCall3Allocs guards against. Passing a caller-owned 3-word
+// argument buffer avoids heap-allocating the variadic slice passed to
+// purego.SyscallN and avoids sync.Pool P-migration allocations.
 //
-// rdmaCall3Args mirrors purego's syscallArgs. The purego trampoline reads it by
-// offset, so TestRDMACall3ABI guards its layout.
-type rdmaCall3Args struct {
-	fn, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15                uintptr
-	a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32 uintptr
-	f1, f2, f3, f4, f5, f6, f7, f8                                                      uintptr
-	arm64R8                                                                             uintptr
-}
-
-var rdmaCall3ArgsPool = sync.Pool{New: func() any { return new(rdmaCall3Args) }}
-
-//go:linkname rdmaRuntimeCgocall runtime.cgocall
-func rdmaRuntimeCgocall(fn uintptr, arg unsafe.Pointer) int32
-
-//go:linkname rdmaSyscallXABI0 github.com/ebitengine/purego.syscallXABI0
-var rdmaSyscallXABI0 uintptr
-
-func init() {
-	if rdmaSyscallXABI0 == 0 {
-		panic("rdma: purego syscall trampoline is unavailable")
-	}
+// rdmaCall3Buf invokes an RDMA context operation with its three machine-word
+// arguments using the caller-provided scratch buffer.
+//
+//go:uintptrescapes
+func rdmaCall3Buf(buf *[3]uintptr, fn, a1, a2, a3 uintptr) uintptr {
+	buf[0], buf[1], buf[2] = a1, a2, a3
+	r1, _, _ := purego.SyscallN(fn, buf[:]...)
+	return r1
 }
 
 // rdmaCall3 invokes an RDMA context operation with its three machine-word arguments.
 //
 //go:uintptrescapes
 func rdmaCall3(fn, a1, a2, a3 uintptr) uintptr {
-	s := rdmaCall3ArgsPool.Get().(*rdmaCall3Args)
-	*s = rdmaCall3Args{fn: fn, a1: a1, a2: a2, a3: a3, f1: a1, f2: a2, f3: a3}
-	rdmaRuntimeCgocall(rdmaSyscallXABI0, unsafe.Pointer(s))
-	r1 := s.a1
-	rdmaCall3ArgsPool.Put(s)
+	r1, _, _ := purego.SyscallN(fn, a1, a2, a3)
 	return r1
 }
 
 type IbvCQPoller struct {
 	cq    RDMACQ
 	fnPtr uintptr
+	args  *[3]uintptr
 }
 
 func NewIbvCQPoller(cq RDMACQ) (IbvCQPoller, error) {
@@ -315,7 +301,7 @@ func NewIbvCQPoller(cq RDMACQ) (IbvCQPoller, error) {
 	if fnPtr == 0 {
 		return IbvCQPoller{}, fmt.Errorf("rdma: ibv_poll_cq unavailable")
 	}
-	return IbvCQPoller{cq: cq, fnPtr: fnPtr}, nil
+	return IbvCQPoller{cq: cq, fnPtr: fnPtr, args: new([3]uintptr)}, nil
 }
 
 // Poll polls the completion queue. It reports -1 without calling the provider
@@ -329,15 +315,22 @@ func (p IbvCQPoller) Poll(numEntries int, wc *IbvWC) int {
 	if p.fnPtr == 0 || p.cq == 0 || wc == nil {
 		return -1
 	}
-	r1 := rdmaCall3(p.fnPtr, uintptr(p.cq), uintptr(numEntries), uintptr(unsafe.Pointer(wc)))
+	var r1 uintptr
+	if p.args != nil {
+		r1 = rdmaCall3Buf(p.args, p.fnPtr, uintptr(p.cq), uintptr(numEntries), uintptr(unsafe.Pointer(wc)))
+	} else {
+		r1 = rdmaCall3(p.fnPtr, uintptr(p.cq), uintptr(numEntries), uintptr(unsafe.Pointer(wc)))
+	}
 	runtime.KeepAlive(wc)
 	return int(r1)
 }
 
 type IbvQPPoster struct {
-	qp      RDMAQP
-	sendPtr uintptr
-	recvPtr uintptr
+	qp       RDMAQP
+	sendPtr  uintptr
+	recvPtr  uintptr
+	sendArgs *[3]uintptr
+	recvArgs *[3]uintptr
 }
 
 func NewIbvQPPoster(qp RDMAQP) (IbvQPPoster, error) {
@@ -350,10 +343,13 @@ func NewIbvQPPoster(qp RDMAQP) (IbvQPPoster, error) {
 	if recvPtr == 0 {
 		return IbvQPPoster{}, fmt.Errorf("rdma: ibv_post_recv unavailable")
 	}
+	var scratch [2][3]uintptr
 	return IbvQPPoster{
-		qp:      qp,
-		sendPtr: sendPtr,
-		recvPtr: recvPtr,
+		qp:       qp,
+		sendPtr:  sendPtr,
+		recvPtr:  recvPtr,
+		sendArgs: &scratch[0],
+		recvArgs: &scratch[1],
 	}, nil
 }
 
@@ -369,7 +365,12 @@ func (p IbvQPPoster) PostSend(wr *IbvSendWR, badWR **IbvSendWR) int {
 	if p.sendPtr == 0 || p.qp == 0 || wr == nil || badWR == nil {
 		return -1
 	}
-	r1 := rdmaCall3(p.sendPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	var r1 uintptr
+	if p.sendArgs != nil {
+		r1 = rdmaCall3Buf(p.sendArgs, p.sendPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	} else {
+		r1 = rdmaCall3(p.sendPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	}
 	runtime.KeepAlive(wr)
 	runtime.KeepAlive(badWR)
 	return int(r1)
@@ -382,7 +383,12 @@ func (p IbvQPPoster) PostRecv(wr *IbvRecvWR, badWR **IbvRecvWR) int {
 	if p.recvPtr == 0 || p.qp == 0 || wr == nil || badWR == nil {
 		return -1
 	}
-	r1 := rdmaCall3(p.recvPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	var r1 uintptr
+	if p.recvArgs != nil {
+		r1 = rdmaCall3Buf(p.recvArgs, p.recvPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	} else {
+		r1 = rdmaCall3(p.recvPtr, uintptr(p.qp), uintptr(unsafe.Pointer(wr)), uintptr(unsafe.Pointer(badWR)))
+	}
 	runtime.KeepAlive(wr)
 	runtime.KeepAlive(badWR)
 	return int(r1)

@@ -8,6 +8,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLWritable protocol.
 type MLWritable interface {
 	objectivec.IObject
@@ -16,15 +18,20 @@ type MLWritable interface {
 	WriteToURLError(url foundation.NSURL) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLWritableObject wraps an existing Objective-C object that conforms to the MLWritable protocol.
 type MLWritableObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLWritableObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLWritableObjectFromID constructs a [MLWritableObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLWritableObjectFromID(id objc.ID) MLWritableObject {
@@ -33,6 +40,7 @@ func MLWritableObjectFromID(id objc.ID) MLWritableObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLWritableObject) WriteToURLError(url foundation.NSURL) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("writeToURL:error:"), url)
 	if err != nil {

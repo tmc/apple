@@ -60,11 +60,7 @@
 //
 // # Errors
 //
-//   - [Error Code Constants]: Constants for Video Toolbox operation error codes.
-//
-// # Variables
-//
-//   - [KVTCompressionPropertyKey_ConstantQualityFactor]//
+//   - [Error Code Constants]: Constants for Video Toolbox operation error codes.//
 //
 // # Key Types
 //

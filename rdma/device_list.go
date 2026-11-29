@@ -83,11 +83,14 @@ func rdmaDeviceListEntries(list RDMADeviceList, n int32) ([]RDMADevice, error) {
 	// rather than treated as the end, so a genuinely longer list cannot be
 	// silently truncated.
 	const maxDeviceListScan = 1024
-	ptrs := (*[maxDeviceListScan]RDMADevice)(unsafe.Pointer(list))
-	for i, dev := range ptrs {
+	elemSize := unsafe.Sizeof(RDMADevice(0))
+	var out []RDMADevice
+	for i := 0; i < maxDeviceListScan; i++ {
+		dev := *(*RDMADevice)(unsafe.Pointer(uintptr(list) + uintptr(i)*elemSize))
 		if dev == 0 {
-			return ptrs[:i:i], nil
+			return out, nil
 		}
+		out = append(out, dev)
 	}
 	return nil, fmt.Errorf("rdma: ibv_get_device_list returned unterminated device list")
 }

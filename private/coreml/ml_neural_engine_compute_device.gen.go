@@ -5,7 +5,7 @@ package coreml
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -23,113 +23,63 @@ func getMLNeuralEngineComputeDeviceClass() MLNeuralEngineComputeDeviceClass {
 	return _MLNeuralEngineComputeDeviceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralEngineComputeDeviceClass returns the class object for MLNeuralEngineComputeDevice.
 func GetMLNeuralEngineComputeDeviceClass() MLNeuralEngineComputeDeviceClass {
 	return getMLNeuralEngineComputeDeviceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralEngineComputeDeviceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralEngineComputeDeviceClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLNeuralEngineComputeDeviceClass) Alloc() MLNeuralEngineComputeDevice {
-	rv := objc.SendIfResponds[MLNeuralEngineComputeDevice](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLNeuralEngineComputeDevice extends [publicapi.MLNeuralEngineComputeDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLNeuralEngineComputeDevice{MLNeuralEngineComputeDevice: x}
+//
 // # Methods
 //
 //   - [MLNeuralEngineComputeDevice.InitWithTotalCoreCount]
-//   - [MLNeuralEngineComputeDevice.DebugDescription]
-//   - [MLNeuralEngineComputeDevice.Description]
 //   - [MLNeuralEngineComputeDevice.Hash]
 //   - [MLNeuralEngineComputeDevice.Superclass]
 type MLNeuralEngineComputeDevice struct {
-	objectivec.Object
+	publicapi.MLNeuralEngineComputeDevice
 }
 
-// MLNeuralEngineComputeDeviceFromID constructs a [MLNeuralEngineComputeDevice] from an objc.ID.
-func MLNeuralEngineComputeDeviceFromID(id objc.ID) MLNeuralEngineComputeDevice {
-	return MLNeuralEngineComputeDevice{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLNeuralEngineComputeDevice = MLNeuralEngineComputeDevice{}
 
-// Ensure MLNeuralEngineComputeDevice implements IMLNeuralEngineComputeDevice.
-var _ IMLNeuralEngineComputeDevice = MLNeuralEngineComputeDevice{}
-
-// An interface definition for the [MLNeuralEngineComputeDevice] class.
-//
-// # Methods
-//
-//   - [IMLNeuralEngineComputeDevice.InitWithTotalCoreCount]
-//   - [IMLNeuralEngineComputeDevice.DebugDescription]
-//   - [IMLNeuralEngineComputeDevice.Description]
-//   - [IMLNeuralEngineComputeDevice.Hash]
-//   - [IMLNeuralEngineComputeDevice.Superclass]
-type IMLNeuralEngineComputeDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithTotalCoreCount(count int64) MLNeuralEngineComputeDevice
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (m MLNeuralEngineComputeDevice) Init() MLNeuralEngineComputeDevice {
-	rv := objc.SendIfResponds[MLNeuralEngineComputeDevice](m.ID, objc.Sel("init"))
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLNeuralEngineComputeDevice) InitWithTotalCoreCount(count int64) publicapi.MLNeuralEngineComputeDevice {
+	rv := objc.SendIfResponds[publicapi.MLNeuralEngineComputeDevice](m.ID, objc.Sel("initWithTotalCoreCount:"), count)
 	return rv
 }
 
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLNeuralEngineComputeDevice) Autorelease() MLNeuralEngineComputeDevice {
-	rv := objc.SendIfResponds[MLNeuralEngineComputeDevice](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLNeuralEngineComputeDevice creates a new MLNeuralEngineComputeDevice instance.
-func NewMLNeuralEngineComputeDevice() MLNeuralEngineComputeDevice {
-	class := getMLNeuralEngineComputeDeviceClass()
-	rv := objc.SendIfResponds[MLNeuralEngineComputeDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLNeuralEngineComputeDeviceWithTotalCoreCount(count int64) MLNeuralEngineComputeDevice {
-	instance := getMLNeuralEngineComputeDeviceClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTotalCoreCount:"), count)
-	return MLNeuralEngineComputeDeviceFromID(rv)
-}
-
-func (m MLNeuralEngineComputeDevice) InitWithTotalCoreCount(count int64) MLNeuralEngineComputeDevice {
-	rv := objc.SendIfResponds[MLNeuralEngineComputeDevice](m.ID, objc.Sel("initWithTotalCoreCount:"), count)
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralEngineComputeDeviceClass MLNeuralEngineComputeDeviceClass) PhysicalDevice() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralEngineComputeDeviceClass.class), objc.Sel("physicalDevice"))
 	return objectivec.Object{ID: rv}
 }
 
-func (m MLNeuralEngineComputeDevice) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (m MLNeuralEngineComputeDevice) Description() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralEngineComputeDevice) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralEngineComputeDevice) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

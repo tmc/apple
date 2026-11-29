@@ -24,26 +24,35 @@ func getMLGLMRegressionClass() MLGLMRegressionClass {
 	return _MLGLMRegressionClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLGLMRegressionClass returns the class object for MLGLMRegression.
 func GetMLGLMRegressionClass() MLGLMRegressionClass {
 	return getMLGLMRegressionClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLGLMRegressionClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLGLMRegressionClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLGLMRegressionClass) Alloc() MLGLMRegression {
 	rv := objc.SendIfResponds[MLGLMRegression](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLGLMRegression.RegressOptionsError]
@@ -57,6 +66,8 @@ type MLGLMRegression struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLGLMRegressionFromID constructs a [MLGLMRegression] from an objc.ID.
 func MLGLMRegressionFromID(id objc.ID) MLGLMRegression {
 	return MLGLMRegression{objectivec.Object{ID: id}}
@@ -66,6 +77,8 @@ func MLGLMRegressionFromID(id objc.ID) MLGLMRegression {
 // unavailable, but IMLGLMRegression embeds IMLRegressor, which that fallback
 // cannot satisfy; skip compile-time assertion.
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLGLMRegression] class.
 //
 // # Methods
@@ -91,18 +104,24 @@ type IMLGLMRegression interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLGLMRegression) Init() MLGLMRegression {
 	rv := objc.SendIfResponds[MLGLMRegression](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLGLMRegression) Autorelease() MLGLMRegression {
 	rv := objc.SendIfResponds[MLGLMRegression](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLGLMRegression creates a new MLGLMRegression instance.
 func NewMLGLMRegression() MLGLMRegression {
 	class := getMLGLMRegressionClass()
@@ -110,6 +129,7 @@ func NewMLGLMRegression() MLGLMRegression {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLGLMRegressionWithLRSpecConfigurationError(lRSpec unsafe.Pointer, configuration objectivec.IObject) (MLGLMRegression, error) {
 	var errorPtr objc.ID
 	instance := getMLGLMRegressionClass().Alloc()
@@ -124,6 +144,7 @@ func NewMLGLMRegressionWithLRSpecConfigurationError(lRSpec unsafe.Pointer, confi
 	return MLGLMRegressionFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLGLMRegressionWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLGLMRegression, error) {
 	var errorPtr objc.ID
 	instance := getMLGLMRegressionClass().Alloc()
@@ -138,6 +159,7 @@ func NewMLGLMRegressionWithSpecificationConfigurationError(specification unsafe.
 	return MLGLMRegressionFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
@@ -148,6 +170,8 @@ func (m MLGLMRegression) RegressOptionsError(regress objectivec.IObject, options
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) InitWithLRSpecConfigurationError(lRSpec unsafe.Pointer, configuration objectivec.IObject) (MLGLMRegression, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithLRSpec:configuration:error:"), lRSpec, configuration, unsafe.Pointer(&errorPtr))
@@ -158,6 +182,8 @@ func (m MLGLMRegression) InitWithLRSpecConfigurationError(lRSpec unsafe.Pointer,
 	return MLGLMRegressionFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) InitWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLGLMRegression, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -169,6 +195,7 @@ func (m MLGLMRegression) InitWithSpecificationConfigurationError(specification u
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLGLMRegressionClass MLGLMRegressionClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLGLMRegressionClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -180,18 +207,25 @@ func (_MLGLMRegressionClass MLGLMRegressionClass) LoadModelFromSpecificationConf
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMRegression) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

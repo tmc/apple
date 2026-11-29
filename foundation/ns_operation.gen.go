@@ -329,8 +329,7 @@ func (oc OperationClass) Alloc() Operation {
 //
 //   - [Operation.Start]: Begins the execution of the operation.
 //   - [Operation.Main]: Performs the receiver’s non-concurrent task.
-//   - [Operation.CompletionBlock]: The block to execute after the operation’s main task is completed.
-//   - [Operation.SetCompletionBlock]
+//   - [Operation.SetCompletionBlock]: The block to execute after the operation’s main task is completed.
 //
 // # Canceling Operations
 //
@@ -396,8 +395,7 @@ func NSOperationFromID(id objc.ID) Operation { return OperationFromID(id) }
 //
 //   - [IOperation.Start]: Begins the execution of the operation.
 //   - [IOperation.Main]: Performs the receiver’s non-concurrent task.
-//   - [IOperation.CompletionBlock]: The block to execute after the operation’s main task is completed.
-//   - [IOperation.SetCompletionBlock]
+//   - [IOperation.SetCompletionBlock]: The block to execute after the operation’s main task is completed.
 //
 // # Canceling Operations
 //
@@ -444,7 +442,6 @@ type IOperation interface {
 	// Performs the receiver’s non-concurrent task.
 	Main()
 	// The block to execute after the operation’s main task is completed.
-	CompletionBlock() VoidHandler
 	SetCompletionBlock(value VoidHandler)
 
 	// Topic: Canceling Operations
@@ -703,11 +700,6 @@ func (o Operation) WaitUntilFinished() {
 // after the completion block begins executing.
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/completionBlock
-func (o Operation) CompletionBlock() VoidHandler {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("completionBlock"))
-	_ = rv
-	return nil
-}
 func (o Operation) SetCompletionBlock(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()

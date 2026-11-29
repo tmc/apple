@@ -22,98 +22,62 @@ func getMLParameterKeyClass() MLParameterKeyClass {
 	return _MLParameterKeyClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLParameterKeyClass returns the class object for MLParameterKey.
 func GetMLParameterKeyClass() MLParameterKeyClass {
 	return getMLParameterKeyClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLParameterKeyClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLParameterKeyClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLParameterKeyClass) Alloc() MLParameterKey {
-	rv := objc.SendIfResponds[MLParameterKey](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
-type MLParameterKey struct {
-	MLKey
-}
-
-// MLParameterKeyFromID constructs a [MLParameterKey] from an objc.ID.
-func MLParameterKeyFromID(id objc.ID) MLParameterKey {
-	return MLParameterKey{MLKey: MLKeyFromID(id)}
-}
-
-// Ensure MLParameterKey implements IMLParameterKey.
-var _ IMLParameterKey = MLParameterKey{}
-
-// An interface definition for the [MLParameterKey] class.
-type IMLParameterKey interface {
-	IMLKey
-}
-
-// Init initializes the instance.
-func (m MLParameterKey) Init() MLParameterKey {
-	rv := objc.SendIfResponds[MLParameterKey](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLParameterKey) Autorelease() MLParameterKey {
-	rv := objc.SendIfResponds[MLParameterKey](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLParameterKey creates a new MLParameterKey instance.
-func NewMLParameterKey() MLParameterKey {
-	class := getMLParameterKeyClass()
-	rv := objc.SendIfResponds[MLParameterKey](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLParameterKeyWithKeyName(name objectivec.IObject) MLParameterKey {
-	instance := getMLParameterKeyClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKeyName:"), name)
-	return MLParameterKeyFromID(rv)
-}
-
-func NewMLParameterKeyWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLParameterKey {
-	instance := getMLParameterKeyClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKeyName:scope:"), name, scope)
-	return MLParameterKeyFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) MaxDepth() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("maxDepth"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) MinChildWeight() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("minChildWeight"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) NumClasses() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("numClasses"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) NumTrees() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("numTrees"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) Objective() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("objective"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) PrecisionRecallCurves() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("precisionRecallCurves"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterKeyClass MLParameterKeyClass) UpdateType() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterKeyClass.class), objc.Sel("updateType"))
 	return objectivec.Object{ID: rv}

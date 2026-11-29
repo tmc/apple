@@ -21,60 +21,23 @@ func getVZVirtioGraphicsDeviceConfigurationClass() VZVirtioGraphicsDeviceConfigu
 	return _VZVirtioGraphicsDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZVirtioGraphicsDeviceConfigurationClass returns the class object for VZVirtioGraphicsDeviceConfiguration.
 func GetVZVirtioGraphicsDeviceConfigurationClass() VZVirtioGraphicsDeviceConfigurationClass {
 	return getVZVirtioGraphicsDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZVirtioGraphicsDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZVirtioGraphicsDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZVirtioGraphicsDeviceConfigurationClass) Alloc() VZVirtioGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZVirtioGraphicsDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
-type VZVirtioGraphicsDeviceConfiguration struct {
-	VZGraphicsDeviceConfiguration
-}
-
-// VZVirtioGraphicsDeviceConfigurationFromID constructs a [VZVirtioGraphicsDeviceConfiguration] from an objc.ID.
-func VZVirtioGraphicsDeviceConfigurationFromID(id objc.ID) VZVirtioGraphicsDeviceConfiguration {
-	return VZVirtioGraphicsDeviceConfiguration{VZGraphicsDeviceConfiguration: VZGraphicsDeviceConfigurationFromID(id)}
-}
-
-// Ensure VZVirtioGraphicsDeviceConfiguration implements IVZVirtioGraphicsDeviceConfiguration.
-var _ IVZVirtioGraphicsDeviceConfiguration = VZVirtioGraphicsDeviceConfiguration{}
-
-// An interface definition for the [VZVirtioGraphicsDeviceConfiguration] class.
-type IVZVirtioGraphicsDeviceConfiguration interface {
-	IVZGraphicsDeviceConfiguration
-}
-
-// Init initializes the instance.
-func (v VZVirtioGraphicsDeviceConfiguration) Init() VZVirtioGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZVirtioGraphicsDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZVirtioGraphicsDeviceConfiguration) Autorelease() VZVirtioGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZVirtioGraphicsDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZVirtioGraphicsDeviceConfiguration creates a new VZVirtioGraphicsDeviceConfiguration instance.
-func NewVZVirtioGraphicsDeviceConfiguration() VZVirtioGraphicsDeviceConfiguration {
-	class := getVZVirtioGraphicsDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZVirtioGraphicsDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
 }
 
 func (_VZVirtioGraphicsDeviceConfigurationClass VZVirtioGraphicsDeviceConfigurationClass) _maximumAllowedDisplayCount() uint64 {
@@ -82,6 +45,8 @@ func (_VZVirtioGraphicsDeviceConfigurationClass VZVirtioGraphicsDeviceConfigurat
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MaximumAllowedDisplayCount is an exported wrapper for the private method _maximumAllowedDisplayCount.
 func (_VZVirtioGraphicsDeviceConfigurationClass VZVirtioGraphicsDeviceConfigurationClass) MaximumAllowedDisplayCount() (uint64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZVirtioGraphicsDeviceConfigurationClass.class), objc.Sel("_maximumAllowedDisplayCount")) {
@@ -91,6 +56,8 @@ func (_VZVirtioGraphicsDeviceConfigurationClass VZVirtioGraphicsDeviceConfigurat
 	return _VZVirtioGraphicsDeviceConfigurationClass._maximumAllowedDisplayCount(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMaximumAllowedDisplayCount reports whether the receiver responds to the private selector _maximumAllowedDisplayCount.
 func (_VZVirtioGraphicsDeviceConfigurationClass VZVirtioGraphicsDeviceConfigurationClass) CanMaximumAllowedDisplayCount() bool {
 	return objc.RespondsToSelector(objc.ID(_VZVirtioGraphicsDeviceConfigurationClass.class), objc.Sel("_maximumAllowedDisplayCount"))

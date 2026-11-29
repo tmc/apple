@@ -23,26 +23,35 @@ func getMLKNearestNeighborsClassifierParametersClass() MLKNearestNeighborsClassi
 	return _MLKNearestNeighborsClassifierParametersClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLKNearestNeighborsClassifierParametersClass returns the class object for MLKNearestNeighborsClassifierParameters.
 func GetMLKNearestNeighborsClassifierParametersClass() MLKNearestNeighborsClassifierParametersClass {
 	return getMLKNearestNeighborsClassifierParametersClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLKNearestNeighborsClassifierParametersClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLKNearestNeighborsClassifierParametersClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLKNearestNeighborsClassifierParametersClass) Alloc() MLKNearestNeighborsClassifierParameters {
 	rv := objc.SendIfResponds[MLKNearestNeighborsClassifierParameters](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLKNearestNeighborsClassifierParameters.DefaultLabel]
@@ -63,6 +72,8 @@ type MLKNearestNeighborsClassifierParameters struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLKNearestNeighborsClassifierParametersFromID constructs a [MLKNearestNeighborsClassifierParameters] from an objc.ID.
 func MLKNearestNeighborsClassifierParametersFromID(id objc.ID) MLKNearestNeighborsClassifierParameters {
 	return MLKNearestNeighborsClassifierParameters{objectivec.Object{ID: id}}
@@ -71,6 +82,8 @@ func MLKNearestNeighborsClassifierParametersFromID(id objc.ID) MLKNearestNeighbo
 // Ensure MLKNearestNeighborsClassifierParameters implements IMLKNearestNeighborsClassifierParameters.
 var _ IMLKNearestNeighborsClassifierParameters = MLKNearestNeighborsClassifierParameters{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLKNearestNeighborsClassifierParameters] class.
 //
 // # Methods
@@ -110,18 +123,24 @@ type IMLKNearestNeighborsClassifierParameters interface {
 	SetWeightingScheme(value int64)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLKNearestNeighborsClassifierParameters) Init() MLKNearestNeighborsClassifierParameters {
 	rv := objc.SendIfResponds[MLKNearestNeighborsClassifierParameters](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLKNearestNeighborsClassifierParameters) Autorelease() MLKNearestNeighborsClassifierParameters {
 	rv := objc.SendIfResponds[MLKNearestNeighborsClassifierParameters](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLKNearestNeighborsClassifierParameters creates a new MLKNearestNeighborsClassifierParameters instance.
 func NewMLKNearestNeighborsClassifierParameters() MLKNearestNeighborsClassifierParameters {
 	class := getMLKNearestNeighborsClassifierParametersClass()
@@ -129,52 +148,79 @@ func NewMLKNearestNeighborsClassifierParameters() MLKNearestNeighborsClassifierP
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) DefaultLabel() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("defaultLabel"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetDefaultLabel(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setDefaultLabel:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) IndexType() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("indexType"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetIndexType(value int64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIndexType:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) LeafSize() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("leafSize"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetLeafSize(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLeafSize:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) NearestDistancesFeatureName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("nearestDistancesFeatureName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetNearestDistancesFeatureName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNearestDistancesFeatureName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) NearestLabelsFeatureName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("nearestLabelsFeatureName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetNearestLabelsFeatureName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNearestLabelsFeatureName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) NumberOfDimensions() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numberOfDimensions"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetNumberOfDimensions(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumberOfDimensions:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) WeightingScheme() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("weightingScheme"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKNearestNeighborsClassifierParameters) SetWeightingScheme(value int64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setWeightingScheme:"), value)
 }

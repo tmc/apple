@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package spice provides SPICE agent integration helpers.
 //
 // It is intended to grow the current clipboard-focused support into a broader

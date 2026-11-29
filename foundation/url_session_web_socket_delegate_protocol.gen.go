@@ -157,7 +157,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionDidFinishEventsForBackgro
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionDelegate/urlSession(_:didReceive:completionHandler:)
 func (o NSURLSessionWebSocketDelegateObject) URLSessionDidReceiveChallengeCompletionHandler(session INSURLSession, challenge INSURLAuthenticationChallenge, completionHandler NSURLSessionAuthChallengeDispositionURLCredentialHandler) {
-	_block2, _ := NewNSURLSessionAuthChallengeDispositionURLCredentialBlock(completionHandler)
+	_block2, _cleanup2 := NewNSURLSessionAuthChallengeDispositionURLCredentialBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:didReceiveChallenge:completionHandler:"), session, challenge, _block2)
 }
 
@@ -204,7 +205,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskDidCompleteWithError(
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTaskDelegate/urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)
 func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskWillPerformHTTPRedirectionNewRequestCompletionHandler(session INSURLSession, task INSURLSessionTask, response INSHTTPURLResponse, request INSURLRequest, completionHandler URLRequestHandler) {
-	_block4, _ := NewURLRequestBlock(completionHandler)
+	_block4, _cleanup4 := NewURLRequestBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:task:willPerformHTTPRedirection:newRequest:completionHandler:"), session, task, response, request, _block4)
 }
 
@@ -269,7 +271,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskDidSendBodyDataTotalB
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTaskDelegate/urlSession(_:task:needNewBodyStream:)
 func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskNeedNewBodyStream(session INSURLSession, task INSURLSessionTask, completionHandler InputStreamHandler) {
-	_block2, _ := NewInputStreamBlock(completionHandler)
+	_block2, _cleanup2 := NewInputStreamBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:task:needNewBodyStream:"), session, task, _block2)
 }
 
@@ -321,7 +324,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskNeedNewBodyStream(ses
 // [NSURLAuthenticationMethodNegotiate]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodNegotiate
 // [NSURLAuthenticationMethodServerTrust]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodServerTrust
 func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskDidReceiveChallengeCompletionHandler(session INSURLSession, task INSURLSessionTask, challenge INSURLAuthenticationChallenge, completionHandler NSURLSessionAuthChallengeDispositionURLCredentialHandler) {
-	_block3, _ := NewNSURLSessionAuthChallengeDispositionURLCredentialBlock(completionHandler)
+	_block3, _cleanup3 := NewNSURLSessionAuthChallengeDispositionURLCredentialBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:task:didReceiveChallenge:completionHandler:"), session, task, challenge, _block3)
 }
 
@@ -353,7 +357,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskDidReceiveChallengeCo
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTaskDelegate/urlSession(_:task:willBeginDelayedRequest:completionHandler:)
 func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskWillBeginDelayedRequestCompletionHandler(session INSURLSession, task INSURLSessionTask, request INSURLRequest, completionHandler NSURLSessionDelayedRequestDispositionURLRequestHandler) {
-	_block3, _ := NewNSURLSessionDelayedRequestDispositionURLRequestBlock(completionHandler)
+	_block3, _cleanup3 := NewNSURLSessionDelayedRequestDispositionURLRequestBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:task:willBeginDelayedRequest:completionHandler:"), session, task, request, _block3)
 }
 
@@ -421,7 +426,8 @@ func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskDidReceiveInformation
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTaskDelegate/urlSession(_:task:needNewBodyStreamFrom:completionHandler:)
 func (o NSURLSessionWebSocketDelegateObject) URLSessionTaskNeedNewBodyStreamFromOffsetCompletionHandler(session INSURLSession, task INSURLSessionTask, offset int64, completionHandler InputStreamHandler) {
-	_block3, _ := NewInputStreamBlock(completionHandler)
+	_block3, _cleanup3 := NewInputStreamBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("URLSession:task:needNewBodyStreamFromOffset:completionHandler:"), session, task, offset, _block3)
 }
 

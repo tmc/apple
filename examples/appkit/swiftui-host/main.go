@@ -1,9 +1,13 @@
+//go:build darwin
+
 // Command swiftui-host loads a Swift package that defines SwiftUI content and
 // hosts it inside an AppKit window.
 package main
 
 import (
+	"flag"
 	"log"
+	"os"
 	"path/filepath"
 	"runtime"
 
@@ -14,13 +18,16 @@ import (
 )
 
 var (
-	window appkit.NSWindow
-	host   *swiftui.HostedViewController
+	uiDirFlag = flag.String("ui-dir", "", "path to the SwiftUI package directory (optional when built with -tags swiftui_embed)")
+	window    appkit.NSWindow
+	host      *swiftui.HostedViewController
 )
 
 func init() { runtime.LockOSThread() }
 
 func main() {
+	flag.Parse()
+
 	app := appkit.GetNSApplicationClass().SharedApplication()
 	app.SetActivationPolicy(appkit.NSApplicationActivationPolicyRegular)
 
@@ -57,11 +64,17 @@ func buildWindow(app appkit.NSApplication) {
 	window.SetMinSize(corefoundation.CGSize{Width: 560, Height: 320})
 	window.Center()
 
+	embedded := embeddedExampleAppUI()
+	uiDir := resolveUIDir(*uiDirFlag, len(embedded) > 0)
+	if uiDir == "" && len(embedded) == 0 {
+		log.Fatal("swiftui-host: UI package directory not found; pass -ui-dir, run from the repo/example directory, or build with `go generate && go install -tags swiftui_embed`")
+	}
+
 	bridge, err := swiftui.Open(swiftui.Config{
-		Dir:             uiPackageDir(),
+		Dir:             uiDir,
 		Product:         "ExampleAppUI",
 		FactoryClass:    "ExampleAppUIBridge",
-		EmbeddedLibrary: embeddedExampleAppUI(),
+		EmbeddedLibrary: embedded,
 	})
 	if err != nil {
 		log.Fatalf("open swift package: %v", err)
@@ -76,10 +89,34 @@ func buildWindow(app appkit.NSApplication) {
 	app.Activate()
 }
 
-func uiPackageDir() string {
-	_, file, _, ok := runtime.Caller(0)
-	if !ok {
-		log.Fatal("resolve example directory")
+func resolveUIDir(flagDir string, hasEmbedded bool) string {
+	if flagDir != "" {
+		return flagDir
 	}
-	return filepath.Join(filepath.Dir(file), "ui")
+	if hasEmbedded {
+		return ""
+	}
+	candidates := []string{
+		"ui",
+		filepath.Join("examples", "appkit", "swiftui-host", "ui"),
+	}
+	if exe, err := os.Executable(); err == nil {
+		candidates = append(candidates, filepath.Join(filepath.Dir(exe), "ui"))
+	}
+	for _, dir := range candidates {
+		if hasSwiftPackage(dir) {
+			return dir
+		}
+	}
+	return ""
+}
+
+func hasSwiftPackage(dir string) bool {
+	if _, err := os.Stat(filepath.Join(dir, "Package.swift")); err == nil {
+		return true
+	}
+	if _, err := os.Stat(filepath.Join(dir, "libExampleAppUI.dylib")); err == nil {
+		return true
+	}
+	return false
 }

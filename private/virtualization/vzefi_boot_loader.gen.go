@@ -3,102 +3,40 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZEFIBootLoader] class.
-var (
-	_VZEFIBootLoaderClass     VZEFIBootLoaderClass
-	_VZEFIBootLoaderClassOnce sync.Once
-)
-
-func getVZEFIBootLoaderClass() VZEFIBootLoaderClass {
-	_VZEFIBootLoaderClassOnce.Do(func() {
-		_VZEFIBootLoaderClass = VZEFIBootLoaderClass{class: objc.GetClass("VZEFIBootLoader")}
-	})
-	return _VZEFIBootLoaderClass
-}
-
-// GetVZEFIBootLoaderClass returns the class object for VZEFIBootLoader.
-func GetVZEFIBootLoaderClass() VZEFIBootLoaderClass {
-	return getVZEFIBootLoaderClass()
-}
-
-type VZEFIBootLoaderClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZEFIBootLoaderClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZEFIBootLoaderClass) Alloc() VZEFIBootLoader {
-	rv := objc.SendIfResponds[VZEFIBootLoader](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZEFIBootLoader extends [publicapi.VZEFIBootLoader] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZEFIBootLoader{VZEFIBootLoader: x}
+//
 // # Methods
 //
-//   - [VZEFIBootLoader._ROMImageURL]
-//   - [VZEFIBootLoader.Set_ROMImageURL]
 //   - [VZEFIBootLoader._setROMImageURL]
+//   - [VZEFIBootLoader.SetROMImageURL]
+//   - [VZEFIBootLoader.CanSetROMImageURL]
+//   - [VZEFIBootLoader._ROMImageURL]
+//   - [VZEFIBootLoader.CanROMImageURL]
+//   - [VZEFIBootLoader.ROMImageURL]
+//   - [VZEFIBootLoader.Set_ROMImageURL]
 type VZEFIBootLoader struct {
-	VZBootLoader
+	publicapi.VZEFIBootLoader
 }
 
-// VZEFIBootLoaderFromID constructs a [VZEFIBootLoader] from an objc.ID.
-func VZEFIBootLoaderFromID(id objc.ID) VZEFIBootLoader {
-	return VZEFIBootLoader{VZBootLoader: VZBootLoaderFromID(id)}
-}
-
-// Ensure VZEFIBootLoader implements IVZEFIBootLoader.
-var _ IVZEFIBootLoader = VZEFIBootLoader{}
-
-// An interface definition for the [VZEFIBootLoader] class.
-//
-// # Methods
-//
-//   - [IVZEFIBootLoader._ROMImageURL]
-//   - [IVZEFIBootLoader.Set_ROMImageURL]
-//   - [IVZEFIBootLoader._setROMImageURL]
-type IVZEFIBootLoader interface {
-	IVZBootLoader
-
-	// Topic: Methods
-
-	_ROMImageURL() foundation.NSURL
-	Set_ROMImageURL(value foundation.NSURL)
-	_setROMImageURL(url foundation.NSURL)
-}
-
-// Init initializes the instance.
-func (v VZEFIBootLoader) Init() VZEFIBootLoader {
-	rv := objc.SendIfResponds[VZEFIBootLoader](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZEFIBootLoader) Autorelease() VZEFIBootLoader {
-	rv := objc.SendIfResponds[VZEFIBootLoader](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZEFIBootLoader creates a new VZEFIBootLoader instance.
-func NewVZEFIBootLoader() VZEFIBootLoader {
-	class := getVZEFIBootLoaderClass()
-	rv := objc.SendIfResponds[VZEFIBootLoader](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZEFIBootLoader = VZEFIBootLoader{}
 
 func (v VZEFIBootLoader) _setROMImageURL(url foundation.NSURL) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMImageURL:"), url)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetROMImageURL is an exported wrapper for the private method _setROMImageURL.
 func (v VZEFIBootLoader) SetROMImageURL(url foundation.NSURL) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setROMImageURL:")) {
@@ -109,6 +47,8 @@ func (v VZEFIBootLoader) SetROMImageURL(url foundation.NSURL) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetROMImageURL reports whether the receiver responds to the private selector _setROMImageURL:.
 func (v VZEFIBootLoader) CanSetROMImageURL() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setROMImageURL:"))
@@ -119,11 +59,15 @@ func (v VZEFIBootLoader) _ROMImageURL() foundation.NSURL {
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanROMImageURL reports whether the receiver responds to the private selector _ROMImageURL.
 func (v VZEFIBootLoader) CanROMImageURL() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_ROMImageURL"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ROMImageURL is an exported wrapper for the private property _ROMImageURL.
 func (v VZEFIBootLoader) ROMImageURL() (foundation.NSURL, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_ROMImageURL")) {
@@ -131,6 +75,8 @@ func (v VZEFIBootLoader) ROMImageURL() (foundation.NSURL, error) {
 	}
 	return v._ROMImageURL(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZEFIBootLoader) Set_ROMImageURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMImageURL:"), value)
 }

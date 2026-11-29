@@ -53,7 +53,6 @@ price of shedding, same as a KV cache repopulating.
   144) were verified against `<mach/task_info.h>` with a C probe;
   `kernel.Task_vm_info_data_t` is opaque storage, so the field is read
   by offset.
-- The real integration this example stands in for: an LLM server (e.g.
-  mlx-go-lm's lmserve) dropping speculative/prefix caches on WARN and
-  KV beyond active sequences on CRITICAL. See
-  `design/mlx-demo-ideas.md` §1.
+- The real integration this example stands in for: an inference server
+  dropping speculative/prefix caches on WARN and KV beyond active
+  sequences on CRITICAL.

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,118 +26,88 @@ func getMLStateClass() MLStateClass {
 	return _MLStateClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLStateClass returns the class object for MLState.
 func GetMLStateClass() MLStateClass {
 	return getMLStateClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLStateClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLStateClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLStateClass) Alloc() MLState {
-	rv := objc.SendIfResponds[MLState](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLState extends [publicapi.MLState] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLState{MLState: x}
+//
 // # Methods
 //
-//   - [MLState.Backings]
-//   - [MLState.FeatureProviderRepresentation]
 //   - [MLState.GetMultiArrayWithHandler]
 //   - [MLState.InternalGetMultiArrayWithHandler]
 //   - [MLState.InitWithBackings]
+//   - [MLState.Backings]
+//   - [MLState.FeatureProviderRepresentation]
+//   - [MLState.GetMultiArrayWithHandlerSync]
+//   - [MLState.InternalGetMultiArrayWithHandlerSync]
 type MLState struct {
-	objectivec.Object
+	publicapi.MLState
 }
 
-// MLStateFromID constructs a [MLState] from an objc.ID.
-func MLStateFromID(id objc.ID) MLState {
-	return MLState{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLState = MLState{}
 
-// Ensure MLState implements IMLState.
-var _ IMLState = MLState{}
-
-// An interface definition for the [MLState] class.
-//
-// # Methods
-//
-//   - [IMLState.Backings]
-//   - [IMLState.FeatureProviderRepresentation]
-//   - [IMLState.GetMultiArrayWithHandler]
-//   - [IMLState.InternalGetMultiArrayWithHandler]
-//   - [IMLState.InitWithBackings]
-type IMLState interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	Backings() foundation.INSDictionary
-	FeatureProviderRepresentation() unsafe.Pointer
-	GetMultiArrayWithHandler(handler VoidHandler)
-	InternalGetMultiArrayWithHandler(handler VoidHandler)
-	InitWithBackings(backings objectivec.IObject) MLState
-}
-
-// Init initializes the instance.
-func (m MLState) Init() MLState {
-	rv := objc.SendIfResponds[MLState](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLState) Autorelease() MLState {
-	rv := objc.SendIfResponds[MLState](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLState creates a new MLState instance.
-func NewMLState() MLState {
-	class := getMLStateClass()
-	rv := objc.SendIfResponds[MLState](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLStateWithBackings(backings objectivec.IObject) MLState {
-	instance := getMLStateClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackings:"), backings)
-	return MLStateFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLState) GetMultiArrayWithHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("getMultiArrayWithHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLState) InternalGetMultiArrayWithHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("internalGetMultiArrayWithHandler:"), _block0)
 }
-func (m MLState) InitWithBackings(backings objectivec.IObject) MLState {
-	rv := objc.SendIfResponds[MLState](m.ID, objc.Sel("initWithBackings:"), backings)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLState) InitWithBackings(backings objectivec.IObject) publicapi.MLState {
+	rv := objc.SendIfResponds[publicapi.MLState](m.ID, objc.Sel("initWithBackings:"), backings)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLStateClass MLStateClass) EmptyState() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLStateClass.class), objc.Sel("emptyState"))
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLState) Backings() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("backings"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLState) FeatureProviderRepresentation() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("featureProviderRepresentation"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMultiArrayWithHandlerSync is a synchronous wrapper around [MLState.GetMultiArrayWithHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLState) GetMultiArrayWithHandlerSync(ctx context.Context) error {
@@ -152,6 +123,8 @@ func (m MLState) GetMultiArrayWithHandlerSync(ctx context.Context) error {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InternalGetMultiArrayWithHandlerSync is a synchronous wrapper around [MLState.InternalGetMultiArrayWithHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLState) InternalGetMultiArrayWithHandlerSync(ctx context.Context) error {

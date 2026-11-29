@@ -12,9 +12,10 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/tmc/apple/virtualization"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	privatevirtualization "github.com/tmc/apple/private/virtualization"
 )
 
 var (
@@ -297,7 +298,7 @@ func TestVirtualMachineSelectorContracts(t *testing.T) {
 		t.Skip("arm64-specific selector probe")
 	}
 
-	_ = privatevirtualization.GetVZVirtualMachineClass()
+	_ = virtualization.GetVZVirtualMachineClass()
 	cls := objc.GetClass("VZVirtualMachine")
 	if cls == 0 {
 		t.Skip("VZVirtualMachine class unavailable")

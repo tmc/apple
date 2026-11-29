@@ -23,26 +23,35 @@ func getNNLayerInfoClass() NNLayerInfoClass {
 	return _NNLayerInfoClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetNNLayerInfoClass returns the class object for _NNLayerInfo.
 func GetNNLayerInfoClass() NNLayerInfoClass {
 	return getNNLayerInfoClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type NNLayerInfoClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (nc NNLayerInfoClass) Class() objc.Class {
 	return nc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (nc NNLayerInfoClass) Alloc() NNLayerInfo {
 	rv := objc.SendIfResponds[NNLayerInfo](objc.ID(nc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [NNLayerInfo.Bidirectional]
@@ -53,6 +62,8 @@ type NNLayerInfo struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NNLayerInfoFromID constructs a [NNLayerInfo] from an objc.ID.
 func NNLayerInfoFromID(id objc.ID) NNLayerInfo {
 	return NNLayerInfo{objectivec.Object{ID: id}}
@@ -61,6 +72,8 @@ func NNLayerInfoFromID(id objc.ID) NNLayerInfo {
 // Ensure NNLayerInfo implements INNLayerInfo.
 var _ INNLayerInfo = NNLayerInfo{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [NNLayerInfo] class.
 //
 // # Methods
@@ -80,18 +93,24 @@ type INNLayerInfo interface {
 	InitWithTypeConcatenatedInputNamesBidirectional(type_ objectivec.IObject, names objectivec.IObject, bidirectional bool) NNLayerInfo
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (n NNLayerInfo) Init() NNLayerInfo {
 	rv := objc.SendIfResponds[NNLayerInfo](n.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (n NNLayerInfo) Autorelease() NNLayerInfo {
 	rv := objc.SendIfResponds[NNLayerInfo](n.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewNNLayerInfo creates a new NNLayerInfo instance.
 func NewNNLayerInfo() NNLayerInfo {
 	class := getNNLayerInfoClass()
@@ -99,25 +118,32 @@ func NewNNLayerInfo() NNLayerInfo {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewNNLayerInfoWithTypeConcatenatedInputNamesBidirectional(type_ objectivec.IObject, names objectivec.IObject, bidirectional bool) NNLayerInfo {
 	instance := getNNLayerInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:concatenatedInputNames:bidirectional:"), type_, names, bidirectional)
 	return NNLayerInfoFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NNLayerInfo) InitWithTypeConcatenatedInputNamesBidirectional(type_ objectivec.IObject, names objectivec.IObject, bidirectional bool) NNLayerInfo {
 	rv := objc.SendIfResponds[NNLayerInfo](n.ID, objc.Sel("initWithType:concatenatedInputNames:bidirectional:"), type_, names, bidirectional)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NNLayerInfo) Bidirectional() bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("bidirectional"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NNLayerInfo) ConcatenatedInputNames() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("concatenatedInputNames"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NNLayerInfo) Type() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("type"))
 	return foundation.NSStringFromID(rv).String()

@@ -3,115 +3,40 @@
 package virtualization
 
 import (
-	"sync"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZPointingDeviceConfiguration] class.
-var (
-	_VZPointingDeviceConfigurationClass     VZPointingDeviceConfigurationClass
-	_VZPointingDeviceConfigurationClassOnce sync.Once
-)
-
-func getVZPointingDeviceConfigurationClass() VZPointingDeviceConfigurationClass {
-	_VZPointingDeviceConfigurationClassOnce.Do(func() {
-		_VZPointingDeviceConfigurationClass = VZPointingDeviceConfigurationClass{class: objc.GetClass("VZPointingDeviceConfiguration")}
-	})
-	return _VZPointingDeviceConfigurationClass
-}
-
-// GetVZPointingDeviceConfigurationClass returns the class object for VZPointingDeviceConfiguration.
-func GetVZPointingDeviceConfigurationClass() VZPointingDeviceConfigurationClass {
-	return getVZPointingDeviceConfigurationClass()
-}
-
-type VZPointingDeviceConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZPointingDeviceConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZPointingDeviceConfigurationClass) Alloc() VZPointingDeviceConfiguration {
-	rv := objc.SendIfResponds[VZPointingDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZPointingDeviceConfiguration extends [publicapi.VZPointingDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZPointingDeviceConfiguration{VZPointingDeviceConfiguration: x}
+//
 // # Methods
 //
 //   - [VZPointingDeviceConfiguration._init]
-//   - [VZPointingDeviceConfiguration._pointingDevice]
 //   - [VZPointingDeviceConfiguration.MakePointingDeviceForVirtualMachinePointingDeviceIndex]
-//   - [VZPointingDeviceConfiguration.DebugDescription]
-//   - [VZPointingDeviceConfiguration.Description]
+//   - [VZPointingDeviceConfiguration._pointingDevice]
+//   - [VZPointingDeviceConfiguration.CanPointingDevice]
+//   - [VZPointingDeviceConfiguration.PointingDevice]
 //   - [VZPointingDeviceConfiguration.Hash]
 //   - [VZPointingDeviceConfiguration.Superclass]
 type VZPointingDeviceConfiguration struct {
-	objectivec.Object
+	publicapi.VZPointingDeviceConfiguration
 }
 
-// VZPointingDeviceConfigurationFromID constructs a [VZPointingDeviceConfiguration] from an objc.ID.
-func VZPointingDeviceConfigurationFromID(id objc.ID) VZPointingDeviceConfiguration {
-	return VZPointingDeviceConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZPointingDeviceConfiguration implements IVZPointingDeviceConfiguration.
-var _ IVZPointingDeviceConfiguration = VZPointingDeviceConfiguration{}
-
-// An interface definition for the [VZPointingDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZPointingDeviceConfiguration._init]
-//   - [IVZPointingDeviceConfiguration._pointingDevice]
-//   - [IVZPointingDeviceConfiguration.MakePointingDeviceForVirtualMachinePointingDeviceIndex]
-//   - [IVZPointingDeviceConfiguration.DebugDescription]
-//   - [IVZPointingDeviceConfiguration.Description]
-//   - [IVZPointingDeviceConfiguration.Hash]
-//   - [IVZPointingDeviceConfiguration.Superclass]
-type IVZPointingDeviceConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	_pointingDevice() int32
-	MakePointingDeviceForVirtualMachinePointingDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZPointingDeviceConfiguration) Init() VZPointingDeviceConfiguration {
-	rv := objc.SendIfResponds[VZPointingDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZPointingDeviceConfiguration) Autorelease() VZPointingDeviceConfiguration {
-	rv := objc.SendIfResponds[VZPointingDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZPointingDeviceConfiguration creates a new VZPointingDeviceConfiguration instance.
-func NewVZPointingDeviceConfiguration() VZPointingDeviceConfiguration {
-	class := getVZPointingDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZPointingDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZPointingDeviceConfiguration = VZPointingDeviceConfiguration{}
 
 func (v VZPointingDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZPointingDeviceConfiguration) MakePointingDeviceForVirtualMachinePointingDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makePointingDeviceForVirtualMachine:pointingDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
@@ -122,11 +47,15 @@ func (v VZPointingDeviceConfiguration) _pointingDevice() int32 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPointingDevice reports whether the receiver responds to the private selector _pointingDevice.
 func (v VZPointingDeviceConfiguration) CanPointingDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_pointingDevice"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PointingDevice is an exported wrapper for the private property _pointingDevice.
 func (v VZPointingDeviceConfiguration) PointingDevice() (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_pointingDevice")) {
@@ -134,18 +63,14 @@ func (v VZPointingDeviceConfiguration) PointingDevice() (int32, error) {
 	}
 	return v._pointingDevice(), nil
 }
-func (v VZPointingDeviceConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZPointingDeviceConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZPointingDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZPointingDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

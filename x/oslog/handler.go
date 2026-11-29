@@ -119,6 +119,9 @@ func (h *Handler) clone() *Handler {
 
 func writeAttr(b *strings.Builder, groups []string, a slog.Attr) {
 	a.Value = a.Value.Resolve()
+	if a.Equal(slog.Attr{}) {
+		return
+	}
 	if a.Value.Kind() == slog.KindGroup {
 		g := a.Value.Group()
 		if len(g) == 0 {

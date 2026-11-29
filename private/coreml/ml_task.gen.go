@@ -3,152 +3,60 @@
 package coreml
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLTask] class.
-var (
-	_MLTaskClass     MLTaskClass
-	_MLTaskClassOnce sync.Once
-)
-
-func getMLTaskClass() MLTaskClass {
-	_MLTaskClassOnce.Do(func() {
-		_MLTaskClass = MLTaskClass{class: objc.GetClass("MLTask")}
-	})
-	return _MLTaskClass
-}
-
-// GetMLTaskClass returns the class object for MLTask.
-func GetMLTaskClass() MLTaskClass {
-	return getMLTaskClass()
-}
-
-type MLTaskClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLTaskClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLTaskClass) Alloc() MLTask {
-	rv := objc.SendIfResponds[MLTask](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLTask extends [publicapi.MLTask] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLTask{MLTask: x}
+//
 // # Methods
 //
 //   - [MLTask._canCancel]
+//   - [MLTask.CanCancel]
+//   - [MLTask.CanCanCancel]
 //   - [MLTask._canComplete]
+//   - [MLTask.CanComplete]
+//   - [MLTask.CanCanComplete]
 //   - [MLTask._canFail]
+//   - [MLTask.CanFail]
+//   - [MLTask.CanCanFail]
 //   - [MLTask._canResume]
+//   - [MLTask.CanResume]
+//   - [MLTask.CanCanResume]
 //   - [MLTask._canSuspend]
+//   - [MLTask.CanSuspend]
+//   - [MLTask.CanCanSuspend]
 //   - [MLTask._resumeWithTaskContext]
 //   - [MLTask.CompleteWithTaskContext]
 //   - [MLTask.FailWithErrorTaskContext]
 //   - [MLTask.ResumeWithTaskContext]
 //   - [MLTask.SuspendWithTaskContext]
-//   - [MLTask.SyncQueue]
 //   - [MLTask.TaskStatesToString]
 //   - [MLTask.InitWithState]
-//   - [MLTask.Error]
 //   - [MLTask.SetError]
-//   - [MLTask.State]
 //   - [MLTask.SetState]
+//   - [MLTask.SyncQueue]
 type MLTask struct {
-	objectivec.Object
+	publicapi.MLTask
 }
 
-// MLTaskFromID constructs a [MLTask] from an objc.ID.
-func MLTaskFromID(id objc.ID) MLTask {
-	return MLTask{objectivec.Object{ID: id}}
-}
-
-// Ensure MLTask implements IMLTask.
-var _ IMLTask = MLTask{}
-
-// An interface definition for the [MLTask] class.
-//
-// # Methods
-//
-//   - [IMLTask._canCancel]
-//   - [IMLTask._canComplete]
-//   - [IMLTask._canFail]
-//   - [IMLTask._canResume]
-//   - [IMLTask._canSuspend]
-//   - [IMLTask._resumeWithTaskContext]
-//   - [IMLTask.CompleteWithTaskContext]
-//   - [IMLTask.FailWithErrorTaskContext]
-//   - [IMLTask.ResumeWithTaskContext]
-//   - [IMLTask.SuspendWithTaskContext]
-//   - [IMLTask.SyncQueue]
-//   - [IMLTask.TaskStatesToString]
-//   - [IMLTask.InitWithState]
-//   - [IMLTask.Error]
-//   - [IMLTask.SetError]
-//   - [IMLTask.State]
-//   - [IMLTask.SetState]
-type IMLTask interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_canCancel() bool
-	_canComplete() bool
-	_canFail() bool
-	_canResume() bool
-	_canSuspend() bool
-	_resumeWithTaskContext(context objectivec.IObject)
-	CompleteWithTaskContext(context objectivec.IObject)
-	FailWithErrorTaskContext(error_ objectivec.IObject, context objectivec.IObject)
-	ResumeWithTaskContext(context objectivec.IObject)
-	SuspendWithTaskContext(context objectivec.IObject)
-	SyncQueue() objectivec.Object
-	TaskStatesToString(string_ int64) objectivec.IObject
-	InitWithState(state int64) MLTask
-	Error() foundation.NSError
-	SetError(value foundation.NSError)
-	State() int64
-	SetState(value int64)
-}
-
-// Init initializes the instance.
-func (m MLTask) Init() MLTask {
-	rv := objc.SendIfResponds[MLTask](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLTask) Autorelease() MLTask {
-	rv := objc.SendIfResponds[MLTask](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLTask creates a new MLTask instance.
-func NewMLTask() MLTask {
-	class := getMLTaskClass()
-	rv := objc.SendIfResponds[MLTask](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLTaskWithState(state int64) MLTask {
-	instance := getMLTaskClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithState:"), state)
-	return MLTaskFromID(rv)
-}
+var _ publicapi.IMLTask = MLTask{}
 
 func (m MLTask) _canCancel() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_canCancel"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCancel is an exported wrapper for the private method _canCancel.
 func (m MLTask) CanCancel() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_canCancel")) {
@@ -158,6 +66,8 @@ func (m MLTask) CanCancel() (bool, error) {
 	return m._canCancel(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanCancel reports whether the receiver responds to the private selector _canCancel.
 func (m MLTask) CanCanCancel() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canCancel"))
@@ -167,6 +77,8 @@ func (m MLTask) _canComplete() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanComplete is an exported wrapper for the private method _canComplete.
 func (m MLTask) CanComplete() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_canComplete")) {
@@ -176,6 +88,8 @@ func (m MLTask) CanComplete() (bool, error) {
 	return m._canComplete(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanComplete reports whether the receiver responds to the private selector _canComplete.
 func (m MLTask) CanCanComplete() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canComplete"))
@@ -185,6 +99,8 @@ func (m MLTask) _canFail() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFail is an exported wrapper for the private method _canFail.
 func (m MLTask) CanFail() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_canFail")) {
@@ -194,6 +110,8 @@ func (m MLTask) CanFail() (bool, error) {
 	return m._canFail(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanFail reports whether the receiver responds to the private selector _canFail.
 func (m MLTask) CanCanFail() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canFail"))
@@ -203,6 +121,8 @@ func (m MLTask) _canResume() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanResume is an exported wrapper for the private method _canResume.
 func (m MLTask) CanResume() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_canResume")) {
@@ -212,6 +132,8 @@ func (m MLTask) CanResume() (bool, error) {
 	return m._canResume(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanResume reports whether the receiver responds to the private selector _canResume.
 func (m MLTask) CanCanResume() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canResume"))
@@ -221,6 +143,8 @@ func (m MLTask) _canSuspend() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSuspend is an exported wrapper for the private method _canSuspend.
 func (m MLTask) CanSuspend() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_canSuspend")) {
@@ -230,6 +154,8 @@ func (m MLTask) CanSuspend() (bool, error) {
 	return m._canSuspend(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanSuspend reports whether the receiver responds to the private selector _canSuspend.
 func (m MLTask) CanCanSuspend() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canSuspend"))
@@ -237,41 +163,50 @@ func (m MLTask) CanCanSuspend() bool {
 func (m MLTask) _resumeWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_resumeWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) CompleteWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("completeWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) FailWithErrorTaskContext(error_ objectivec.IObject, context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("failWithError:taskContext:"), error_, context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) ResumeWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) SuspendWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("suspendWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) TaskStatesToString(string_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("taskStatesToString:"), string_)
 	return objectivec.Object{ID: rv}
 }
-func (m MLTask) InitWithState(state int64) MLTask {
-	rv := objc.SendIfResponds[MLTask](m.ID, objc.Sel("initWithState:"), state)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLTask) InitWithState(state int64) publicapi.MLTask {
+	rv := objc.SendIfResponds[publicapi.MLTask](m.ID, objc.Sel("initWithState:"), state)
 	return rv
 }
 
-func (m MLTask) Error() foundation.NSError {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("error"))
-	return foundation.NSErrorFromID(objc.ID(rv))
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) SetError(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setError:"), value)
 }
-func (m MLTask) State() int64 {
-	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("state"))
-	return rv
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) SetState(value int64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setState:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTask) SyncQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("syncQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))

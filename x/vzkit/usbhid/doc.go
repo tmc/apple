@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package usbhid provides safe HID input event helpers for
 // Apple Virtualization framework virtual machines.
 //

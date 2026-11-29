@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package clipboard configures host-guest clipboard sharing via SPICE agent.
 //
 // It creates a VZVirtioConsoleDeviceConfiguration with a SPICE agent port

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package network provides network configuration helpers for Apple
 // Virtualization virtual machines.
 //

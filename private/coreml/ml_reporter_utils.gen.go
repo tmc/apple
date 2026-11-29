@@ -25,30 +25,40 @@ func getMLReporterUtilsClass() MLReporterUtilsClass {
 	return _MLReporterUtilsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLReporterUtilsClass returns the class object for MLReporterUtils.
 func GetMLReporterUtilsClass() MLReporterUtilsClass {
 	return getMLReporterUtilsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLReporterUtilsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLReporterUtilsClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLReporterUtilsClass) Alloc() MLReporterUtils {
 	rv := objc.SendIfResponds[MLReporterUtils](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLReporterUtils struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLReporterUtilsFromID constructs a [MLReporterUtils] from an objc.ID.
 func MLReporterUtilsFromID(id objc.ID) MLReporterUtils {
 	return MLReporterUtils{objectivec.Object{ID: id}}
@@ -57,23 +67,31 @@ func MLReporterUtilsFromID(id objc.ID) MLReporterUtils {
 // Ensure MLReporterUtils implements IMLReporterUtils.
 var _ IMLReporterUtils = MLReporterUtils{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLReporterUtils] class.
 type IMLReporterUtils interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLReporterUtils) Init() MLReporterUtils {
 	rv := objc.SendIfResponds[MLReporterUtils](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLReporterUtils) Autorelease() MLReporterUtils {
 	rv := objc.SendIfResponds[MLReporterUtils](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLReporterUtils creates a new MLReporterUtils instance.
 func NewMLReporterUtils() MLReporterUtils {
 	class := getMLReporterUtilsClass()
@@ -81,6 +99,7 @@ func NewMLReporterUtils() MLReporterUtils {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLReporterUtilsClass MLReporterUtilsClass) ArchiveModelDetailsWithNameToArchiveError(details unsafe.Pointer, name unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLReporterUtilsClass.class), objc.Sel("archiveModelDetails:withName:toArchive:error:"), details, name, archive, unsafe.Pointer(&errorPtr))
@@ -94,6 +113,8 @@ func (_MLReporterUtilsClass MLReporterUtilsClass) ArchiveModelDetailsWithNameToA
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLReporterUtilsClass MLReporterUtilsClass) HashFileAtError(at objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLReporterUtilsClass.class), objc.Sel("hashFileAt:error:"), at, unsafe.Pointer(&errorPtr))

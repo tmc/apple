@@ -3,109 +3,46 @@
 package virtualization
 
 import (
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZUSBController] class.
-var (
-	_VZUSBControllerClass     VZUSBControllerClass
-	_VZUSBControllerClassOnce sync.Once
-)
-
-func getVZUSBControllerClass() VZUSBControllerClass {
-	_VZUSBControllerClassOnce.Do(func() {
-		_VZUSBControllerClass = VZUSBControllerClass{class: objc.GetClass("VZUSBController")}
-	})
-	return _VZUSBControllerClass
-}
-
-// GetVZUSBControllerClass returns the class object for VZUSBController.
-func GetVZUSBControllerClass() VZUSBControllerClass {
-	return getVZUSBControllerClass()
-}
-
-type VZUSBControllerClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZUSBControllerClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZUSBControllerClass) Alloc() VZUSBController {
-	rv := objc.SendIfResponds[VZUSBController](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZUSBController extends [publicapi.VZUSBController] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZUSBController{VZUSBController: x}
+//
 // # Methods
 //
 //   - [VZUSBController._capturePassthroughDevicesWithCompletionHandler]
+//   - [VZUSBController.CapturePassthroughDevicesWithCompletionHandler]
+//   - [VZUSBController.CanCapturePassthroughDevicesWithCompletionHandler]
 //   - [VZUSBController._initWithVirtualMachineUsbControllerIndexUsbDevices]
+//   - [VZUSBController.InitWithVirtualMachineUsbControllerIndexUsbDevices]
+//   - [VZUSBController.CanInitWithVirtualMachineUsbControllerIndexUsbDevices]
 //   - [VZUSBController._releasePassthroughDevices]
+//   - [VZUSBController.ReleasePassthroughDevices]
+//   - [VZUSBController.CanReleasePassthroughDevices]
 //   - [VZUSBController.Delegate]
 //   - [VZUSBController.SetDelegate]
 type VZUSBController struct {
-	objectivec.Object
+	publicapi.VZUSBController
 }
 
-// VZUSBControllerFromID constructs a [VZUSBController] from an objc.ID.
-func VZUSBControllerFromID(id objc.ID) VZUSBController {
-	return VZUSBController{objectivec.Object{ID: id}}
-}
-
-// Ensure VZUSBController implements IVZUSBController.
-var _ IVZUSBController = VZUSBController{}
-
-// An interface definition for the [VZUSBController] class.
-//
-// # Methods
-//
-//   - [IVZUSBController._capturePassthroughDevicesWithCompletionHandler]
-//   - [IVZUSBController._initWithVirtualMachineUsbControllerIndexUsbDevices]
-//   - [IVZUSBController._releasePassthroughDevices]
-//   - [IVZUSBController.Delegate]
-//   - [IVZUSBController.SetDelegate]
-type IVZUSBController interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_capturePassthroughDevicesWithCompletionHandler(handler unsafe.Pointer)
-	_initWithVirtualMachineUsbControllerIndexUsbDevices(machine objectivec.IObject, index uint64, devices objectivec.IObject) objectivec.IObject
-	_releasePassthroughDevices()
-	Delegate() unsafe.Pointer
-	SetDelegate(value unsafe.Pointer)
-}
-
-// Init initializes the instance.
-func (v VZUSBController) Init() VZUSBController {
-	rv := objc.SendIfResponds[VZUSBController](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZUSBController) Autorelease() VZUSBController {
-	rv := objc.SendIfResponds[VZUSBController](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZUSBController creates a new VZUSBController instance.
-func NewVZUSBController() VZUSBController {
-	class := getVZUSBControllerClass()
-	rv := objc.SendIfResponds[VZUSBController](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZUSBController = VZUSBController{}
 
 func (v VZUSBController) _capturePassthroughDevicesWithCompletionHandler(handler unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_capturePassthroughDevicesWithCompletionHandler:"), handler)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CapturePassthroughDevicesWithCompletionHandler is an exported wrapper for the private method _capturePassthroughDevicesWithCompletionHandler.
 func (v VZUSBController) CapturePassthroughDevicesWithCompletionHandler(handler unsafe.Pointer) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_capturePassthroughDevicesWithCompletionHandler:")) {
@@ -116,6 +53,8 @@ func (v VZUSBController) CapturePassthroughDevicesWithCompletionHandler(handler 
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCapturePassthroughDevicesWithCompletionHandler reports whether the receiver responds to the private selector _capturePassthroughDevicesWithCompletionHandler:.
 func (v VZUSBController) CanCapturePassthroughDevicesWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_capturePassthroughDevicesWithCompletionHandler:"))
@@ -125,6 +64,8 @@ func (v VZUSBController) _initWithVirtualMachineUsbControllerIndexUsbDevices(mac
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineUsbControllerIndexUsbDevices is an exported wrapper for the private method _initWithVirtualMachineUsbControllerIndexUsbDevices.
 func (v VZUSBController) InitWithVirtualMachineUsbControllerIndexUsbDevices(machine objectivec.IObject, index uint64, devices objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:usbControllerIndex:usbDevices:")) {
@@ -134,6 +75,8 @@ func (v VZUSBController) InitWithVirtualMachineUsbControllerIndexUsbDevices(mach
 	return v._initWithVirtualMachineUsbControllerIndexUsbDevices(machine, index, devices), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineUsbControllerIndexUsbDevices reports whether the receiver responds to the private selector _initWithVirtualMachine:usbControllerIndex:usbDevices:.
 func (v VZUSBController) CanInitWithVirtualMachineUsbControllerIndexUsbDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:usbControllerIndex:usbDevices:"))
@@ -142,6 +85,8 @@ func (v VZUSBController) _releasePassthroughDevices() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_releasePassthroughDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ReleasePassthroughDevices is an exported wrapper for the private method _releasePassthroughDevices.
 func (v VZUSBController) ReleasePassthroughDevices() error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_releasePassthroughDevices")) {
@@ -152,15 +97,20 @@ func (v VZUSBController) ReleasePassthroughDevices() error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanReleasePassthroughDevices reports whether the receiver responds to the private selector _releasePassthroughDevices.
 func (v VZUSBController) CanReleasePassthroughDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_releasePassthroughDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZUSBController) Delegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("delegate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZUSBController) SetDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDelegate:"), value)
 }

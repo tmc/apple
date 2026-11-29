@@ -1,3 +1,5 @@
+//go:build darwin
+
 package vzkit
 
 import vmruntime "github.com/tmc/apple/x/vzkit/vm"

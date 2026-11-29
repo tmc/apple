@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight_test
 
 import (
@@ -16,7 +18,7 @@ func newMouseEvent(t *testing.T, typ coregraphics.CGEventType) coregraphics.CGEv
 	if ev == 0 {
 		t.Skip("could not create CGEvent (no window server session?)")
 	}
-	t.Cleanup(func() { corefoundation.CFRelease(corefoundation.CFTypeRef(ev)) })
+	t.Cleanup(func() { corefoundation.CFRelease(cfRefTest(uintptr(ev))) })
 	return ev
 }
 

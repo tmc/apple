@@ -7,7 +7,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unsafe"
 
 	"github.com/ebitengine/purego"
 
@@ -30,10 +29,21 @@ var (
 	iorChannelName         func(ch cf.CFDictionaryRef) cf.CFStringRef
 	iorChannelUnitLabel    func(ch cf.CFDictionaryRef) cf.CFStringRef
 	iorSimpleIntegerValue  func(ch cf.CFDictionaryRef, err uintptr) int64
+
+	cfReleaseFn      func(ref uintptr)
+	cfDictGetValueFn func(dict, key uintptr) uintptr
 )
 
 func iorInit() error {
 	iorOnce.Do(func() {
+		cfLib, err := purego.Dlopen("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation", purego.RTLD_LAZY|purego.RTLD_GLOBAL)
+		if err != nil {
+			iorErr = fmt.Errorf("load CoreFoundation: %w", err)
+			return
+		}
+		purego.RegisterLibFunc(&cfReleaseFn, cfLib, "CFRelease")
+		purego.RegisterLibFunc(&cfDictGetValueFn, cfLib, "CFDictionaryGetValue")
+
 		lib, err := purego.Dlopen("/usr/lib/libIOReport.dylib", purego.RTLD_NOW|purego.RTLD_GLOBAL)
 		if err != nil {
 			iorErr = fmt.Errorf("load libIOReport: %w", err)
@@ -73,9 +83,14 @@ type iorMeter struct {
 	quit chan struct{}
 	done chan struct{}
 
-	mu      sync.Mutex
-	energy  Power // joules
-	samples int
+	stopOnce   sync.Once
+	stopReport *Report
+	stopErr    error
+
+	mu           sync.Mutex
+	energy       Power // joules
+	samples      int
+	seenChannels int
 }
 
 func startIOReport(interval time.Duration) (*iorMeter, error) {
@@ -83,18 +98,22 @@ func startIOReport(interval time.Duration) (*iorMeter, error) {
 		return nil, err
 	}
 	group := cfstr("Energy Model")
-	defer cf.CFRelease(cf.CFTypeRef(group))
+	defer cfRelease(uintptr(group))
 	channels := iorCopyChannelsInGroup(group, 0, 0, 0, 0)
 	if channels == 0 {
 		return nil, fmt.Errorf("no Energy Model channels (not Apple silicon?)")
 	}
+	defer cfRelease(uintptr(channels))
 	var subbed cf.CFMutableDictionaryRef
 	sub := iorCreateSubscription(0, channels, &subbed, 0, 0)
 	if sub == 0 {
+		cfRelease(uintptr(subbed))
 		return nil, fmt.Errorf("IOReport subscription failed")
 	}
 	first := iorCreateSamples(sub, subbed, 0)
 	if first == 0 {
+		cfRelease(uintptr(subbed))
+		cfRelease(sub)
 		return nil, fmt.Errorf("IOReport initial sample failed")
 	}
 	m := &iorMeter{
@@ -137,8 +156,8 @@ func (m *iorMeter) sample() {
 	}
 	defer release(delta)
 	key := cfstr("IOReportChannels")
-	defer cf.CFRelease(cf.CFTypeRef(key))
-	arr := cf.CFArrayRef(uintptr(cf.CFDictionaryGetValue(cf.CFDictionaryRef(delta), unsafe.Pointer(uintptr(key)))))
+	defer cfRelease(uintptr(key))
+	arr := cf.CFArrayRef(cfDictGetValueFn(uintptr(delta), uintptr(key)))
 	if arr == 0 {
 		return
 	}
@@ -160,6 +179,7 @@ func (m *iorMeter) sample() {
 		if !ok {
 			continue
 		}
+		m.seenChannels++
 		*field += j
 		m.energy.Combined += j
 	}
@@ -167,29 +187,37 @@ func (m *iorMeter) sample() {
 }
 
 func (m *iorMeter) stop() (*Report, error) {
-	close(m.quit)
-	<-m.done
-	m.sample() // final partial window
-	m.mu.Lock()
-	defer m.mu.Unlock()
-	release(m.prev)
-	r := &Report{
-		Duration: time.Since(m.start),
-		Samples:  m.samples,
-		Energy:   m.energy,
-	}
-	if sec := r.Duration.Seconds(); sec > 0 {
-		r.Average = Power{
-			CPU:      r.Energy.CPU / sec,
-			GPU:      r.Energy.GPU / sec,
-			ANE:      r.Energy.ANE / sec,
-			Combined: r.Energy.Combined / sec,
+	m.stopOnce.Do(func() {
+		close(m.quit)
+		<-m.done
+		m.sample() // final partial window
+		m.mu.Lock()
+		defer m.mu.Unlock()
+		release(m.prev)
+		m.prev = 0
+		cfRelease(uintptr(m.subbed))
+		m.subbed = 0
+		cfRelease(m.sub)
+		m.sub = 0
+		r := &Report{
+			Duration: time.Since(m.start),
+			Samples:  m.samples,
+			Energy:   m.energy,
 		}
-	}
-	if r.Samples == 0 || r.Energy.Combined == 0 {
-		return r, fmt.Errorf("powersample: IOReport returned no energy over %v — channel names changed on this macOS version?", r.Duration)
-	}
-	return r, nil
+		if sec := r.Duration.Seconds(); sec > 0 {
+			r.Average = Power{
+				CPU:      r.Energy.CPU / sec,
+				GPU:      r.Energy.GPU / sec,
+				ANE:      r.Energy.ANE / sec,
+				Combined: r.Energy.Combined / sec,
+			}
+		}
+		m.stopReport = r
+		if r.Samples == 0 || m.seenChannels == 0 {
+			m.stopErr = fmt.Errorf("powersample: IOReport returned no energy channels over %v — channel names changed on this macOS version?", r.Duration)
+		}
+	})
+	return m.stopReport, m.stopErr
 }
 
 // toJoules converts a counter value with an IOReport unit label to joules.
@@ -223,8 +251,12 @@ func gostr(s cf.CFStringRef) string {
 	return string(buf)
 }
 
-func release(d cf.CFDictionaryRef) {
-	if d != 0 {
-		cf.CFRelease(cf.CFTypeRef(d))
+func cfRelease(ref uintptr) {
+	if ref != 0 && cfReleaseFn != nil {
+		cfReleaseFn(ref)
 	}
+}
+
+func release(d cf.CFDictionaryRef) {
+	cfRelease(uintptr(d))
 }

@@ -423,11 +423,6 @@ type MTLDevice interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeSharedTexture(handle:)
 	NewSharedTextureWithHandle(sharedHandle IMTLSharedTextureHandle) MTLTexture
 
-	// Creates a tensor with the specified descriptor and per-plane buffer backing storage.
-	//
-	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTensor(descriptor:attachments:)
-	NewTensorWithDescriptorAttachmentsError(descriptor IMTLTensorDescriptor, attachments IMTLTensorBufferAttachments) (MTLTensor, error)
-
 	// Creates a new texture instance.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTexture(descriptor:)
@@ -2434,33 +2429,6 @@ func (o MTLDeviceObject) NewSharedTextureWithDescriptor(descriptor IMTLTextureDe
 func (o MTLDeviceObject) NewSharedTextureWithHandle(sharedHandle IMTLSharedTextureHandle) MTLTexture {
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("newSharedTextureWithHandle:"), sharedHandle)
 	return MTLTextureObjectFromID(rv)
-}
-
-// Creates a tensor with the specified descriptor and per-plane buffer backing
-// storage.
-//
-// descriptor: The tensor descriptor configuring the data plane and auxiliary planes.
-//
-// attachments: The per-plane buffer backing storage. Must not be `nil`.
-//
-// # Return Value
-//
-// A tensor, or `nil` if validation fails.
-//
-// # Discussion
-//
-// This method validates the constraints documented on [MTLTensorDescriptor]
-// and [MTLTensorBufferAttachments], and additionally requires that every
-// plane configured in `descriptor` (data plane and all auxiliary planes) has
-// a corresponding entry in `attachments`.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLDevice/makeTensor(descriptor:attachments:)
-func (o MTLDeviceObject) NewTensorWithDescriptorAttachmentsError(descriptor IMTLTensorDescriptor, attachments IMTLTensorBufferAttachments) (MTLTensor, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTensorWithDescriptor:attachments:error:"), descriptor, attachments)
-	if err != nil {
-		return nil, err
-	}
-	return MTLTensorObjectFromID(rv), nil
 }
 
 // Creates a new texture instance.

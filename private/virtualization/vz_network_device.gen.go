@@ -3,102 +3,43 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZNetworkDevice] class.
-var (
-	_VZNetworkDeviceClass     VZNetworkDeviceClass
-	_VZNetworkDeviceClassOnce sync.Once
-)
-
-func getVZNetworkDeviceClass() VZNetworkDeviceClass {
-	_VZNetworkDeviceClassOnce.Do(func() {
-		_VZNetworkDeviceClass = VZNetworkDeviceClass{class: objc.GetClass("VZNetworkDevice")}
-	})
-	return _VZNetworkDeviceClass
-}
-
-// GetVZNetworkDeviceClass returns the class object for VZNetworkDevice.
-func GetVZNetworkDeviceClass() VZNetworkDeviceClass {
-	return getVZNetworkDeviceClass()
-}
-
-type VZNetworkDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZNetworkDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZNetworkDeviceClass) Alloc() VZNetworkDevice {
-	rv := objc.SendIfResponds[VZNetworkDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZNetworkDevice extends [publicapi.VZNetworkDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZNetworkDevice{VZNetworkDevice: x}
+//
 // # Methods
 //
 //   - [VZNetworkDevice._type]
+//   - [VZNetworkDevice.CanType]
+//   - [VZNetworkDevice.Type]
 type VZNetworkDevice struct {
-	objectivec.Object
+	publicapi.VZNetworkDevice
 }
 
-// VZNetworkDeviceFromID constructs a [VZNetworkDevice] from an objc.ID.
-func VZNetworkDeviceFromID(id objc.ID) VZNetworkDevice {
-	return VZNetworkDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZNetworkDevice implements IVZNetworkDevice.
-var _ IVZNetworkDevice = VZNetworkDevice{}
-
-// An interface definition for the [VZNetworkDevice] class.
-//
-// # Methods
-//
-//   - [IVZNetworkDevice._type]
-type IVZNetworkDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_type() int64
-}
-
-// Init initializes the instance.
-func (v VZNetworkDevice) Init() VZNetworkDevice {
-	rv := objc.SendIfResponds[VZNetworkDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZNetworkDevice) Autorelease() VZNetworkDevice {
-	rv := objc.SendIfResponds[VZNetworkDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZNetworkDevice creates a new VZNetworkDevice instance.
-func NewVZNetworkDevice() VZNetworkDevice {
-	class := getVZNetworkDeviceClass()
-	rv := objc.SendIfResponds[VZNetworkDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZNetworkDevice = VZNetworkDevice{}
 
 func (v VZNetworkDevice) _type() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("_type"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanType reports whether the receiver responds to the private selector _type.
 func (v VZNetworkDevice) CanType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_type"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Type is an exported wrapper for the private property _type.
 func (v VZNetworkDevice) Type() (int64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_type")) {

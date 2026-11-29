@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"sync"
 	"syscall"
 	"time"
 )
@@ -45,8 +46,11 @@ func Start(interval time.Duration) (*Meter, error) {
 }
 
 // Stop ends the measurement and integrates the samples. The Meter
-// cannot be reused.
+// cannot be reused; subsequent calls to Stop return the same result.
 func (m *Meter) Stop() (*Report, error) {
+	if m == nil || (m.ior == nil && m.pm == nil) {
+		return nil, fmt.Errorf("powersample: meter is not started")
+	}
 	if m.ior != nil {
 		return m.ior.stop()
 	}
@@ -55,10 +59,13 @@ func (m *Meter) Stop() (*Report, error) {
 
 // pmMeter is a running powermetrics process accumulating samples.
 type pmMeter struct {
-	cmd     *exec.Cmd
-	stderr  *bytes.Buffer
-	done    chan struct{}
-	samples []Sample
+	cmd        *exec.Cmd
+	stderr     *bytes.Buffer
+	done       chan struct{}
+	samples    []Sample
+	stopOnce   sync.Once
+	stopReport *Report
+	stopErr    error
 }
 
 func startPowermetrics(interval time.Duration) (*pmMeter, error) {
@@ -106,30 +113,34 @@ func startPowermetrics(interval time.Duration) (*pmMeter, error) {
 // stop terminates powermetrics, waits for its output to drain, and
 // integrates the samples.
 func (m *pmMeter) stop() (*Report, error) {
-	// powermetrics exits cleanly on SIGINT; sudo relays the signal.
-	m.cmd.Process.Signal(syscall.SIGINT)
-	err := m.cmd.Wait()
-	<-m.done
-	if err != nil && len(m.samples) == 0 {
-		return nil, fmt.Errorf("powersample: powermetrics: %w: %s", err, bytes.TrimSpace(m.stderr.Bytes()))
-	}
-	var r Report
-	for _, s := range m.samples {
-		sec := s.Elapsed.Seconds()
-		r.Duration += s.Elapsed
-		r.Energy.CPU += s.Power.CPU * sec
-		r.Energy.GPU += s.Power.GPU * sec
-		r.Energy.ANE += s.Power.ANE * sec
-		r.Energy.Combined += s.Power.Combined * sec
-	}
-	r.Samples = len(m.samples)
-	if sec := r.Duration.Seconds(); sec > 0 {
-		r.Average = Power{
-			CPU:      r.Energy.CPU / sec,
-			GPU:      r.Energy.GPU / sec,
-			ANE:      r.Energy.ANE / sec,
-			Combined: r.Energy.Combined / sec,
+	m.stopOnce.Do(func() {
+		// powermetrics exits cleanly on SIGINT; sudo relays the signal.
+		m.cmd.Process.Signal(syscall.SIGINT)
+		err := m.cmd.Wait()
+		<-m.done
+		if err != nil && len(m.samples) == 0 {
+			m.stopErr = fmt.Errorf("powersample: powermetrics: %w: %s", err, bytes.TrimSpace(m.stderr.Bytes()))
+			return
 		}
-	}
-	return &r, nil
+		var r Report
+		for _, s := range m.samples {
+			sec := s.Elapsed.Seconds()
+			r.Duration += s.Elapsed
+			r.Energy.CPU += s.Power.CPU * sec
+			r.Energy.GPU += s.Power.GPU * sec
+			r.Energy.ANE += s.Power.ANE * sec
+			r.Energy.Combined += s.Power.Combined * sec
+		}
+		r.Samples = len(m.samples)
+		if sec := r.Duration.Seconds(); sec > 0 {
+			r.Average = Power{
+				CPU:      r.Energy.CPU / sec,
+				GPU:      r.Energy.GPU / sec,
+				ANE:      r.Energy.ANE / sec,
+				Combined: r.Energy.Combined / sec,
+			}
+		}
+		m.stopReport = &r
+	})
+	return m.stopReport, m.stopErr
 }

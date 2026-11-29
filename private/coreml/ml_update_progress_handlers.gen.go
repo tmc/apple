@@ -4,123 +4,48 @@ package coreml
 
 import (
 	"context"
-	"sync"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLUpdateProgressHandlers] class.
-var (
-	_MLUpdateProgressHandlersClass     MLUpdateProgressHandlersClass
-	_MLUpdateProgressHandlersClassOnce sync.Once
-)
-
-func getMLUpdateProgressHandlersClass() MLUpdateProgressHandlersClass {
-	_MLUpdateProgressHandlersClassOnce.Do(func() {
-		_MLUpdateProgressHandlersClass = MLUpdateProgressHandlersClass{class: objc.GetClass("MLUpdateProgressHandlers")}
-	})
-	return _MLUpdateProgressHandlersClass
-}
-
-// GetMLUpdateProgressHandlersClass returns the class object for MLUpdateProgressHandlers.
-func GetMLUpdateProgressHandlersClass() MLUpdateProgressHandlersClass {
-	return getMLUpdateProgressHandlersClass()
-}
-
-type MLUpdateProgressHandlersClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLUpdateProgressHandlersClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLUpdateProgressHandlersClass) Alloc() MLUpdateProgressHandlers {
-	rv := objc.SendIfResponds[MLUpdateProgressHandlers](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLUpdateProgressHandlers extends [publicapi.MLUpdateProgressHandlers] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLUpdateProgressHandlers{MLUpdateProgressHandlers: x}
+//
 // # Methods
 //
 //   - [MLUpdateProgressHandlers._dispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue]
+//   - [MLUpdateProgressHandlers.DispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue]
+//   - [MLUpdateProgressHandlers.CanDispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue]
 //   - [MLUpdateProgressHandlers.DispatchEpochEndProgressHandlerWithMetricsParametersOnQueue]
 //   - [MLUpdateProgressHandlers.DispatchMiniBatchEndProgressHandlerWithMetricsParametersOnQueue]
 //   - [MLUpdateProgressHandlers.DispatchTrainingBeginProgressHandlerWithMetricsParametersOnQueue]
 //   - [MLUpdateProgressHandlers.DispatchTrainingCompletionHandlerWithErrorOnQueue]
 //   - [MLUpdateProgressHandlers.DispatchTrainingCompletionHandlerWithMetricsParametersOnQueue]
-//   - [MLUpdateProgressHandlers.InterestedEvents]
-//   - [MLUpdateProgressHandlers.SetInterestedEvents]
 //   - [MLUpdateProgressHandlers.SetCompletionHandler]
 //   - [MLUpdateProgressHandlers.SetProgressHandler]
+//   - [MLUpdateProgressHandlers.InterestedEvents]
+//   - [MLUpdateProgressHandlers.SetInterestedEvents]
+//   - [MLUpdateProgressHandlers.Set]
+//   - [MLUpdateProgressHandlers.SetProgressHandlerSync]
 type MLUpdateProgressHandlers struct {
-	objectivec.Object
+	publicapi.MLUpdateProgressHandlers
 }
 
-// MLUpdateProgressHandlersFromID constructs a [MLUpdateProgressHandlers] from an objc.ID.
-func MLUpdateProgressHandlersFromID(id objc.ID) MLUpdateProgressHandlers {
-	return MLUpdateProgressHandlers{objectivec.Object{ID: id}}
-}
-
-// Ensure MLUpdateProgressHandlers implements IMLUpdateProgressHandlers.
-var _ IMLUpdateProgressHandlers = MLUpdateProgressHandlers{}
-
-// An interface definition for the [MLUpdateProgressHandlers] class.
-//
-// # Methods
-//
-//   - [IMLUpdateProgressHandlers._dispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue]
-//   - [IMLUpdateProgressHandlers.DispatchEpochEndProgressHandlerWithMetricsParametersOnQueue]
-//   - [IMLUpdateProgressHandlers.DispatchMiniBatchEndProgressHandlerWithMetricsParametersOnQueue]
-//   - [IMLUpdateProgressHandlers.DispatchTrainingBeginProgressHandlerWithMetricsParametersOnQueue]
-//   - [IMLUpdateProgressHandlers.DispatchTrainingCompletionHandlerWithErrorOnQueue]
-//   - [IMLUpdateProgressHandlers.DispatchTrainingCompletionHandlerWithMetricsParametersOnQueue]
-//   - [IMLUpdateProgressHandlers.InterestedEvents]
-//   - [IMLUpdateProgressHandlers.SetInterestedEvents]
-//   - [IMLUpdateProgressHandlers.SetCompletionHandler]
-//   - [IMLUpdateProgressHandlers.SetProgressHandler]
-type IMLUpdateProgressHandlers interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_dispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue(event int64, metrics objectivec.IObject, parameters objectivec.IObject, error_ objectivec.IObject, queue objectivec.IObject)
-	DispatchEpochEndProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject)
-	DispatchMiniBatchEndProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject)
-	DispatchTrainingBeginProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject)
-	DispatchTrainingCompletionHandlerWithErrorOnQueue(error_ objectivec.IObject, queue objectivec.IObject)
-	DispatchTrainingCompletionHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject)
-	InterestedEvents() int64
-	SetInterestedEvents(value int64)
-	SetCompletionHandler(handler ErrorHandler)
-	SetProgressHandler(handler VoidHandler)
-}
-
-// Init initializes the instance.
-func (m MLUpdateProgressHandlers) Init() MLUpdateProgressHandlers {
-	rv := objc.SendIfResponds[MLUpdateProgressHandlers](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLUpdateProgressHandlers) Autorelease() MLUpdateProgressHandlers {
-	rv := objc.SendIfResponds[MLUpdateProgressHandlers](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLUpdateProgressHandlers creates a new MLUpdateProgressHandlers instance.
-func NewMLUpdateProgressHandlers() MLUpdateProgressHandlers {
-	class := getMLUpdateProgressHandlersClass()
-	rv := objc.SendIfResponds[MLUpdateProgressHandlers](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IMLUpdateProgressHandlers = MLUpdateProgressHandlers{}
 
 func (m MLUpdateProgressHandlers) _dispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue(event int64, metrics objectivec.IObject, parameters objectivec.IObject, error_ objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_dispatchUpdateProgressHandlerForEvent:metrics:parameters:error:onQueue:"), event, metrics, parameters, error_, queue)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue is an exported wrapper for the private method _dispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue.
 func (m MLUpdateProgressHandlers) DispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue(event int64, metrics objectivec.IObject, parameters objectivec.IObject, error_ objectivec.IObject, queue objectivec.IObject) error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_dispatchUpdateProgressHandlerForEvent:metrics:parameters:error:onQueue:")) {
@@ -131,42 +56,65 @@ func (m MLUpdateProgressHandlers) DispatchUpdateProgressHandlerForEventMetricsPa
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue reports whether the receiver responds to the private selector _dispatchUpdateProgressHandlerForEvent:metrics:parameters:error:onQueue:.
 func (m MLUpdateProgressHandlers) CanDispatchUpdateProgressHandlerForEventMetricsParametersErrorOnQueue() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_dispatchUpdateProgressHandlerForEvent:metrics:parameters:error:onQueue:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) DispatchEpochEndProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dispatchEpochEndProgressHandlerWithMetrics:parameters:onQueue:"), metrics, parameters, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) DispatchMiniBatchEndProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dispatchMiniBatchEndProgressHandlerWithMetrics:parameters:onQueue:"), metrics, parameters, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) DispatchTrainingBeginProgressHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dispatchTrainingBeginProgressHandlerWithMetrics:parameters:onQueue:"), metrics, parameters, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) DispatchTrainingCompletionHandlerWithErrorOnQueue(error_ objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dispatchTrainingCompletionHandlerWithError:onQueue:"), error_, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) DispatchTrainingCompletionHandlerWithMetricsParametersOnQueue(metrics objectivec.IObject, parameters objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dispatchTrainingCompletionHandlerWithMetrics:parameters:onQueue:"), metrics, parameters, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) SetCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) SetProgressHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setProgressHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) InterestedEvents() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("interestedEvents"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLUpdateProgressHandlers) SetInterestedEvents(value int64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInterestedEvents:"), value)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Set is a synchronous wrapper around [MLUpdateProgressHandlers.SetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLUpdateProgressHandlers) Set(ctx context.Context) error {
@@ -182,6 +130,8 @@ func (m MLUpdateProgressHandlers) Set(ctx context.Context) error {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetProgressHandlerSync is a synchronous wrapper around [MLUpdateProgressHandlers.SetProgressHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLUpdateProgressHandlers) SetProgressHandlerSync(ctx context.Context) error {

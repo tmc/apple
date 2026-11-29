@@ -22,26 +22,35 @@ func getVZMagnifyEventClass() VZMagnifyEventClass {
 	return _VZMagnifyEventClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMagnifyEventClass returns the class object for _VZMagnifyEvent.
 func GetVZMagnifyEventClass() VZMagnifyEventClass {
 	return getVZMagnifyEventClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMagnifyEventClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMagnifyEventClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMagnifyEventClass) Alloc() VZMagnifyEvent {
 	rv := objc.SendIfResponds[VZMagnifyEvent](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMagnifyEvent.Magnification]
@@ -52,6 +61,8 @@ type VZMagnifyEvent struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMagnifyEventFromID constructs a [VZMagnifyEvent] from an objc.ID.
 func VZMagnifyEventFromID(id objc.ID) VZMagnifyEvent {
 	return VZMagnifyEvent{objectivec.Object{ID: id}}
@@ -60,6 +71,8 @@ func VZMagnifyEventFromID(id objc.ID) VZMagnifyEvent {
 // Ensure VZMagnifyEvent implements IVZMagnifyEvent.
 var _ IVZMagnifyEvent = VZMagnifyEvent{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMagnifyEvent] class.
 //
 // # Methods
@@ -79,18 +92,24 @@ type IVZMagnifyEvent interface {
 	InitWithMagnificationPhase(magnification float64, phase uint64) VZMagnifyEvent
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMagnifyEvent) Init() VZMagnifyEvent {
 	rv := objc.SendIfResponds[VZMagnifyEvent](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMagnifyEvent) Autorelease() VZMagnifyEvent {
 	rv := objc.SendIfResponds[VZMagnifyEvent](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMagnifyEvent creates a new VZMagnifyEvent instance.
 func NewVZMagnifyEvent() VZMagnifyEvent {
 	class := getVZMagnifyEventClass()
@@ -98,31 +117,39 @@ func NewVZMagnifyEvent() VZMagnifyEvent {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZMagnifyEventWithEvent(event objectivec.IObject) VZMagnifyEvent {
 	instance := getVZMagnifyEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZMagnifyEventFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZMagnifyEventWithMagnificationPhase(magnification float64, phase uint64) VZMagnifyEvent {
 	instance := getVZMagnifyEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMagnification:phase:"), magnification, phase)
 	return VZMagnifyEventFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMagnifyEvent) InitWithEvent(event objectivec.IObject) VZMagnifyEvent {
 	rv := objc.SendIfResponds[VZMagnifyEvent](v.ID, objc.Sel("initWithEvent:"), event)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMagnifyEvent) InitWithMagnificationPhase(magnification float64, phase uint64) VZMagnifyEvent {
 	rv := objc.SendIfResponds[VZMagnifyEvent](v.ID, objc.Sel("initWithMagnification:phase:"), magnification, phase)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMagnifyEvent) Magnification() float64 {
 	rv := objc.SendIfResponds[float64](v.ID, objc.Sel("magnification"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMagnifyEvent) Phase() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("phase"))
 	return rv

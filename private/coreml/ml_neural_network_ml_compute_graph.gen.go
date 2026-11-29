@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLNeuralNetworkMLComputeGraphClass() MLNeuralNetworkMLComputeGraphClass 
 	return _MLNeuralNetworkMLComputeGraphClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkMLComputeGraphClass returns the class object for MLNeuralNetworkMLComputeGraph.
 func GetMLNeuralNetworkMLComputeGraphClass() MLNeuralNetworkMLComputeGraphClass {
 	return getMLNeuralNetworkMLComputeGraphClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkMLComputeGraphClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkMLComputeGraphClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkMLComputeGraphClass) Alloc() MLNeuralNetworkMLComputeGraph {
 	rv := objc.SendIfResponds[MLNeuralNetworkMLComputeGraph](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNeuralNetworkMLComputeGraph.BuildGraphsForBatchSizeNumberOfClassesError]
@@ -90,6 +100,8 @@ type MLNeuralNetworkMLComputeGraph struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkMLComputeGraphFromID constructs a [MLNeuralNetworkMLComputeGraph] from an objc.ID.
 func MLNeuralNetworkMLComputeGraphFromID(id objc.ID) MLNeuralNetworkMLComputeGraph {
 	return MLNeuralNetworkMLComputeGraph{objectivec.Object{ID: id}}
@@ -98,6 +110,8 @@ func MLNeuralNetworkMLComputeGraphFromID(id objc.ID) MLNeuralNetworkMLComputeGra
 // Ensure MLNeuralNetworkMLComputeGraph implements IMLNeuralNetworkMLComputeGraph.
 var _ IMLNeuralNetworkMLComputeGraph = MLNeuralNetworkMLComputeGraph{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkMLComputeGraph] class.
 //
 // # Methods
@@ -178,8 +192,8 @@ type IMLNeuralNetworkMLComputeGraph interface {
 	SetMlcInputs(value foundation.INSDictionary)
 	MlcLabels() foundation.INSDictionary
 	SetMlcLabels(value foundation.INSDictionary)
-	ModelDescription() IMLModelDescription
-	SetModelDescription(value IMLModelDescription)
+	ModelDescription() publicapi.IMLModelDescription
+	SetModelDescription(value publicapi.IMLModelDescription)
 	OutputNameToLayerMap() foundation.INSDictionary
 	SaveUpdatedWeightsToError(to unsafe.Pointer) (bool, error)
 	TrainingGraph() unsafe.Pointer
@@ -187,18 +201,24 @@ type IMLNeuralNetworkMLComputeGraph interface {
 	InitWithCompiledArchiveModelDescriptionBatchSizeNumberOfClassesComputeUnitsError(archive unsafe.Pointer, description objectivec.IObject, size uint64, classes uint64, units int64) (MLNeuralNetworkMLComputeGraph, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkMLComputeGraph) Init() MLNeuralNetworkMLComputeGraph {
 	rv := objc.SendIfResponds[MLNeuralNetworkMLComputeGraph](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkMLComputeGraph) Autorelease() MLNeuralNetworkMLComputeGraph {
 	rv := objc.SendIfResponds[MLNeuralNetworkMLComputeGraph](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkMLComputeGraph creates a new MLNeuralNetworkMLComputeGraph instance.
 func NewMLNeuralNetworkMLComputeGraph() MLNeuralNetworkMLComputeGraph {
 	class := getMLNeuralNetworkMLComputeGraphClass()
@@ -206,6 +226,7 @@ func NewMLNeuralNetworkMLComputeGraph() MLNeuralNetworkMLComputeGraph {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkMLComputeGraphWithCompiledArchiveModelDescriptionBatchSizeNumberOfClassesComputeUnitsError(archive unsafe.Pointer, description objectivec.IObject, size uint64, classes uint64, units int64) (MLNeuralNetworkMLComputeGraph, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkMLComputeGraphClass().Alloc()
@@ -220,6 +241,7 @@ func NewMLNeuralNetworkMLComputeGraphWithCompiledArchiveModelDescriptionBatchSiz
 	return MLNeuralNetworkMLComputeGraphFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) BuildGraphsForBatchSizeNumberOfClassesError(for_ unsafe.Pointer, size uint64, classes uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("buildGraphsFor:batchSize:numberOfClasses:error:"), for_, size, classes, unsafe.Pointer(&errorPtr))
@@ -233,6 +255,8 @@ func (m MLNeuralNetworkMLComputeGraph) BuildGraphsForBatchSizeNumberOfClassesErr
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) BuildInferenceGraphUpdateParamsLayersMlcTensorByNameOutputNameToLayerMapError(graph objectivec.IObject, params unsafe.Pointer, layers unsafe.Pointer, name objectivec.IObject, map_ objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildInferenceGraph:updateParams:layers:mlcTensorByName:outputNameToLayerMap:error:"), graph, params, layers, name, map_, unsafe.Pointer(&errorPtr))
@@ -243,6 +267,8 @@ func (m MLNeuralNetworkMLComputeGraph) BuildInferenceGraphUpdateParamsLayersMlcT
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) BuildMLComputeTensorDescriptorWithFeatureNameBatchSizeNumberOfClassesError(with objectivec.IObject, name objectivec.IObject, size uint64, classes uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildMLComputeTensorDescriptorWith:featureName:batchSize:numberOfClasses:error:"), with, name, size, classes, unsafe.Pointer(&errorPtr))
@@ -253,6 +279,8 @@ func (m MLNeuralNetworkMLComputeGraph) BuildMLComputeTensorDescriptorWithFeature
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) BuildTrainingGraphFromUpdateParamsNumberOfClassesMlcTensorByNameError(from objectivec.IObject, params unsafe.Pointer, classes uint64, name objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("buildTrainingGraphFrom:updateParams:numberOfClasses:mlcTensorByName:error:"), from, params, classes, name, unsafe.Pointer(&errorPtr))
@@ -263,6 +291,8 @@ func (m MLNeuralNetworkMLComputeGraph) BuildTrainingGraphFromUpdateParamsNumberO
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) CopyWeightsFromToError(from objectivec.IObject, to unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyWeightsFrom:to:error:"), from, to, unsafe.Pointer(&errorPtr))
@@ -276,6 +306,8 @@ func (m MLNeuralNetworkMLComputeGraph) CopyWeightsFromToError(from objectivec.IO
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) CreateMultiArrayFromTensorError(tensor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createMultiArrayFromTensor:error:"), tensor, unsafe.Pointer(&errorPtr))
@@ -286,6 +318,8 @@ func (m MLNeuralNetworkMLComputeGraph) CreateMultiArrayFromTensorError(tensor ob
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) GetBiasesForLayerNamedError(named objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBiasesForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
@@ -296,6 +330,8 @@ func (m MLNeuralNetworkMLComputeGraph) GetBiasesForLayerNamedError(named objecti
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) GetWeightsForLayerNamedError(named objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getWeightsForLayerNamed:error:"), named, unsafe.Pointer(&errorPtr))
@@ -306,6 +342,8 @@ func (m MLNeuralNetworkMLComputeGraph) GetWeightsForLayerNamedError(named object
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) InputTensorMapWithBatchSizeNumberOfClassesError(size uint64, classes uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputTensorMapWithBatchSize:numberOfClasses:error:"), size, classes, unsafe.Pointer(&errorPtr))
@@ -316,6 +354,8 @@ func (m MLNeuralNetworkMLComputeGraph) InputTensorMapWithBatchSizeNumberOfClasse
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) LabelTensorMapWithBatchSizeNumberOfClassesError(size uint64, classes uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("labelTensorMapWithBatchSize:numberOfClasses:error:"), size, classes, unsafe.Pointer(&errorPtr))
@@ -326,14 +366,20 @@ func (m MLNeuralNetworkMLComputeGraph) LabelTensorMapWithBatchSizeNumberOfClasse
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) LossInputsFromUpdateParams(params unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("lossInputsFromUpdateParams:"), params)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) MlcDeviceTypeForComputeUnit(unit int64) int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("mlcDeviceTypeForComputeUnit:"), unit)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SaveUpdatedWeightsToError(to unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("saveUpdatedWeightsTo:error:"), to, unsafe.Pointer(&errorPtr))
@@ -347,6 +393,8 @@ func (m MLNeuralNetworkMLComputeGraph) SaveUpdatedWeightsToError(to unsafe.Point
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) InitWithCompiledArchiveModelDescriptionBatchSizeNumberOfClassesComputeUnitsError(archive unsafe.Pointer, description objectivec.IObject, size uint64, classes uint64, units int64) (MLNeuralNetworkMLComputeGraph, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:modelDescription:batchSize:numberOfClasses:computeUnits:error:"), archive, description, size, classes, units, unsafe.Pointer(&errorPtr))
@@ -358,6 +406,7 @@ func (m MLNeuralNetworkMLComputeGraph) InitWithCompiledArchiveModelDescriptionBa
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkMLComputeGraphClass MLNeuralNetworkMLComputeGraphClass) GraphFromCompiledArchiveModelDescriptionBatchSizeNumberOfClassesComputeUnitsError(archive unsafe.Pointer, description objectivec.IObject, size uint64, classes uint64, units int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkMLComputeGraphClass.class), objc.Sel("graphFromCompiledArchive:modelDescription:batchSize:numberOfClasses:computeUnits:error:"), archive, description, size, classes, units, unsafe.Pointer(&errorPtr))
@@ -369,91 +418,140 @@ func (_MLNeuralNetworkMLComputeGraphClass MLNeuralNetworkMLComputeGraphClass) Gr
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) ClassifierOutputIsSigmoidOutput() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("classifierOutputIsSigmoidOutput"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetClassifierOutputIsSigmoidOutput(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassifierOutputIsSigmoidOutput:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) Device() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("device"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetDevice(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setDevice:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) ExecutionOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("executionOptions"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetExecutionOptions(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setExecutionOptions:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) FusedLayerInputName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fusedLayerInputName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetFusedLayerInputName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setFusedLayerInputName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) Graph() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("graph"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetGraph(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setGraph:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) InferenceGraph() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("inferenceGraph"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetInferenceGraph(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInferenceGraph:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) LayerFusedToLoss() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("layerFusedToLoss"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetLayerFusedToLoss(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLayerFusedToLoss:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) LayersMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("layersMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetLayersMap(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLayersMap:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) MlcInputs() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mlcInputs"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetMlcInputs(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMlcInputs:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) MlcLabels() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mlcLabels"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetMlcLabels(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMlcLabels:"), value)
 }
-func (m MLNeuralNetworkMLComputeGraph) ModelDescription() IMLModelDescription {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLNeuralNetworkMLComputeGraph) ModelDescription() publicapi.IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))
-	return MLModelDescriptionFromID(objc.ID(rv))
+	return publicapi.MLModelDescriptionFromID(objc.ID(rv))
 }
-func (m MLNeuralNetworkMLComputeGraph) SetModelDescription(value IMLModelDescription) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLNeuralNetworkMLComputeGraph) SetModelDescription(value publicapi.IMLModelDescription) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelDescription:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) OutputNameToLayerMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputNameToLayerMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) TrainingGraph() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("trainingGraph"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkMLComputeGraph) SetTrainingGraph(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTrainingGraph:"), value)
 }

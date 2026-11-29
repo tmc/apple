@@ -1,3 +1,5 @@
+//go:build darwin
+
 package axuiautomation
 
 import (
@@ -6,8 +8,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	"github.com/tmc/apple/corefoundation"
 )
 
 // Application represents a running macOS application for accessibility
@@ -321,7 +321,7 @@ func CheckAccessibilityAccess(pid int32) (int, string) {
 	if ref == 0 {
 		return -1, "failed to create AXUIElement"
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(ref))
+	defer cfRelease(ref)
 
 	// Try to get the AXChildren attribute - this will fail if we don't have permission
 	var value uintptr
@@ -329,7 +329,7 @@ func CheckAccessibilityAccess(pid int32) (int, string) {
 	// Convert to signed int32 to get proper error codes
 	code := int(int32(err))
 	if code == 0 && value != 0 {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+		cfRelease(value)
 		return 0, "OK"
 	}
 

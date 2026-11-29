@@ -25,26 +25,35 @@ func getInternalCustomGatherTreeClass() InternalCustomGatherTreeClass {
 	return _InternalCustomGatherTreeClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetInternalCustomGatherTreeClass returns the class object for InternalCustomGatherTree.
 func GetInternalCustomGatherTreeClass() InternalCustomGatherTreeClass {
 	return getInternalCustomGatherTreeClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type InternalCustomGatherTreeClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ic InternalCustomGatherTreeClass) Class() objc.Class {
 	return ic.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ic InternalCustomGatherTreeClass) Alloc() InternalCustomGatherTree {
 	rv := objc.SendIfResponds[InternalCustomGatherTree](objc.ID(ic.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [InternalCustomGatherTree.EvaluateOnCPUWithInputsOutputsError]
@@ -55,6 +64,8 @@ type InternalCustomGatherTree struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InternalCustomGatherTreeFromID constructs a [InternalCustomGatherTree] from an objc.ID.
 func InternalCustomGatherTreeFromID(id objc.ID) InternalCustomGatherTree {
 	return InternalCustomGatherTree{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func InternalCustomGatherTreeFromID(id objc.ID) InternalCustomGatherTree {
 // Ensure InternalCustomGatherTree implements IInternalCustomGatherTree.
 var _ IInternalCustomGatherTree = InternalCustomGatherTree{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [InternalCustomGatherTree] class.
 //
 // # Methods
@@ -82,18 +95,24 @@ type IInternalCustomGatherTree interface {
 	InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomGatherTree, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (i InternalCustomGatherTree) Init() InternalCustomGatherTree {
 	rv := objc.SendIfResponds[InternalCustomGatherTree](i.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (i InternalCustomGatherTree) Autorelease() InternalCustomGatherTree {
 	rv := objc.SendIfResponds[InternalCustomGatherTree](i.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewInternalCustomGatherTree creates a new InternalCustomGatherTree instance.
 func NewInternalCustomGatherTree() InternalCustomGatherTree {
 	class := getInternalCustomGatherTreeClass()
@@ -101,6 +120,7 @@ func NewInternalCustomGatherTree() InternalCustomGatherTree {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewInternalCustomGatherTreeWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomGatherTree, error) {
 	var errorPtr objc.ID
 	instance := getInternalCustomGatherTreeClass().Alloc()
@@ -115,6 +135,7 @@ func NewInternalCustomGatherTreeWithParameterDictionaryError(dictionary objectiv
 	return InternalCustomGatherTreeFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomGatherTree) EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
@@ -128,6 +149,8 @@ func (i InternalCustomGatherTree) EvaluateOnCPUWithInputsOutputsError(inputs obj
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomGatherTree) OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("outputShapesForInputShapes:error:"), shapes, unsafe.Pointer(&errorPtr))
@@ -138,6 +161,8 @@ func (i InternalCustomGatherTree) OutputShapesForInputShapesError(shapes objecti
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomGatherTree) SetWeightDataError(data objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("setWeightData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -151,6 +176,8 @@ func (i InternalCustomGatherTree) SetWeightDataError(data objectivec.IObject) (b
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomGatherTree) InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomGatherTree, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("initWithParameterDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))

@@ -5,6 +5,7 @@ package coreml
 import (
 	"sync"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -23,26 +24,35 @@ func getMLMultiArrayAsNSArrayWrapperClass() MLMultiArrayAsNSArrayWrapperClass {
 	return _MLMultiArrayAsNSArrayWrapperClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLMultiArrayAsNSArrayWrapperClass returns the class object for MLMultiArrayAsNSArrayWrapper.
 func GetMLMultiArrayAsNSArrayWrapperClass() MLMultiArrayAsNSArrayWrapperClass {
 	return getMLMultiArrayAsNSArrayWrapperClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLMultiArrayAsNSArrayWrapperClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLMultiArrayAsNSArrayWrapperClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLMultiArrayAsNSArrayWrapperClass) Alloc() MLMultiArrayAsNSArrayWrapper {
 	rv := objc.SendIfResponds[MLMultiArrayAsNSArrayWrapper](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLMultiArrayAsNSArrayWrapper.MultiArray]
@@ -52,6 +62,8 @@ type MLMultiArrayAsNSArrayWrapper struct {
 	foundation.NSArray
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLMultiArrayAsNSArrayWrapperFromID constructs a [MLMultiArrayAsNSArrayWrapper] from an objc.ID.
 func MLMultiArrayAsNSArrayWrapperFromID(id objc.ID) MLMultiArrayAsNSArrayWrapper {
 	return MLMultiArrayAsNSArrayWrapper{NSArray: foundation.NSArrayFromID(id)}
@@ -60,6 +72,8 @@ func MLMultiArrayAsNSArrayWrapperFromID(id objc.ID) MLMultiArrayAsNSArrayWrapper
 // Ensure MLMultiArrayAsNSArrayWrapper implements IMLMultiArrayAsNSArrayWrapper.
 var _ IMLMultiArrayAsNSArrayWrapper = MLMultiArrayAsNSArrayWrapper{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLMultiArrayAsNSArrayWrapper] class.
 //
 // # Methods
@@ -72,23 +86,29 @@ type IMLMultiArrayAsNSArrayWrapper interface {
 
 	// Topic: Methods
 
-	MultiArray() IMLMultiArray
-	SetMultiArray(value IMLMultiArray)
+	MultiArray() publicapi.IMLMultiArray
+	SetMultiArray(value publicapi.IMLMultiArray)
 	InitWrappingMultiArray(array objectivec.IObject) MLMultiArrayAsNSArrayWrapper
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLMultiArrayAsNSArrayWrapper) Init() MLMultiArrayAsNSArrayWrapper {
 	rv := objc.SendIfResponds[MLMultiArrayAsNSArrayWrapper](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLMultiArrayAsNSArrayWrapper) Autorelease() MLMultiArrayAsNSArrayWrapper {
 	rv := objc.SendIfResponds[MLMultiArrayAsNSArrayWrapper](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLMultiArrayAsNSArrayWrapper creates a new MLMultiArrayAsNSArrayWrapper instance.
 func NewMLMultiArrayAsNSArrayWrapper() MLMultiArrayAsNSArrayWrapper {
 	class := getMLMultiArrayAsNSArrayWrapperClass()
@@ -96,21 +116,26 @@ func NewMLMultiArrayAsNSArrayWrapper() MLMultiArrayAsNSArrayWrapper {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayAsNSArrayWrapperWrappingMultiArray(array objectivec.IObject) MLMultiArrayAsNSArrayWrapper {
 	instance := getMLMultiArrayAsNSArrayWrapperClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWrappingMultiArray:"), array)
 	return MLMultiArrayAsNSArrayWrapperFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayAsNSArrayWrapper) InitWrappingMultiArray(array objectivec.IObject) MLMultiArrayAsNSArrayWrapper {
 	rv := objc.SendIfResponds[MLMultiArrayAsNSArrayWrapper](m.ID, objc.Sel("initWrappingMultiArray:"), array)
 	return rv
 }
 
-func (m MLMultiArrayAsNSArrayWrapper) MultiArray() IMLMultiArray {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArrayAsNSArrayWrapper) MultiArray() publicapi.IMLMultiArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("multiArray"))
-	return MLMultiArrayFromID(objc.ID(rv))
+	return publicapi.MLMultiArrayFromID(objc.ID(rv))
 }
-func (m MLMultiArrayAsNSArrayWrapper) SetMultiArray(value IMLMultiArray) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArrayAsNSArrayWrapper) SetMultiArray(value publicapi.IMLMultiArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMultiArray:"), value)
 }

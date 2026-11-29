@@ -3,103 +3,41 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZVirtualMachineStartOptions] class.
-var (
-	_VZVirtualMachineStartOptionsClass     VZVirtualMachineStartOptionsClass
-	_VZVirtualMachineStartOptionsClassOnce sync.Once
-)
-
-func getVZVirtualMachineStartOptionsClass() VZVirtualMachineStartOptionsClass {
-	_VZVirtualMachineStartOptionsClassOnce.Do(func() {
-		_VZVirtualMachineStartOptionsClass = VZVirtualMachineStartOptionsClass{class: objc.GetClass("VZVirtualMachineStartOptions")}
-	})
-	return _VZVirtualMachineStartOptionsClass
-}
-
-// GetVZVirtualMachineStartOptionsClass returns the class object for VZVirtualMachineStartOptions.
-func GetVZVirtualMachineStartOptionsClass() VZVirtualMachineStartOptionsClass {
-	return getVZVirtualMachineStartOptionsClass()
-}
-
-type VZVirtualMachineStartOptionsClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZVirtualMachineStartOptionsClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZVirtualMachineStartOptionsClass) Alloc() VZVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZVirtualMachineStartOptions](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZVirtualMachineStartOptions extends [publicapi.VZVirtualMachineStartOptions] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZVirtualMachineStartOptions{VZVirtualMachineStartOptions: x}
+//
 // # Methods
 //
-//   - [VZVirtualMachineStartOptions._delegatedExceptionClasses]
-//   - [VZVirtualMachineStartOptions.Set_delegatedExceptionClasses]
 //   - [VZVirtualMachineStartOptions._setDelegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions.SetDelegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions.CanSetDelegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions._delegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions.CanDelegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions.DelegatedExceptionClasses]
+//   - [VZVirtualMachineStartOptions.Set_delegatedExceptionClasses]
 type VZVirtualMachineStartOptions struct {
-	objectivec.Object
+	publicapi.VZVirtualMachineStartOptions
 }
 
-// VZVirtualMachineStartOptionsFromID constructs a [VZVirtualMachineStartOptions] from an objc.ID.
-func VZVirtualMachineStartOptionsFromID(id objc.ID) VZVirtualMachineStartOptions {
-	return VZVirtualMachineStartOptions{objectivec.Object{ID: id}}
-}
-
-// Ensure VZVirtualMachineStartOptions implements IVZVirtualMachineStartOptions.
-var _ IVZVirtualMachineStartOptions = VZVirtualMachineStartOptions{}
-
-// An interface definition for the [VZVirtualMachineStartOptions] class.
-//
-// # Methods
-//
-//   - [IVZVirtualMachineStartOptions._delegatedExceptionClasses]
-//   - [IVZVirtualMachineStartOptions.Set_delegatedExceptionClasses]
-//   - [IVZVirtualMachineStartOptions._setDelegatedExceptionClasses]
-type IVZVirtualMachineStartOptions interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_delegatedExceptionClasses() foundation.INSArray
-	Set_delegatedExceptionClasses(value foundation.INSArray)
-	_setDelegatedExceptionClasses(classes objectivec.IObject)
-}
-
-// Init initializes the instance.
-func (v VZVirtualMachineStartOptions) Init() VZVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZVirtualMachineStartOptions](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZVirtualMachineStartOptions) Autorelease() VZVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZVirtualMachineStartOptions](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZVirtualMachineStartOptions creates a new VZVirtualMachineStartOptions instance.
-func NewVZVirtualMachineStartOptions() VZVirtualMachineStartOptions {
-	class := getVZVirtualMachineStartOptionsClass()
-	rv := objc.SendIfResponds[VZVirtualMachineStartOptions](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZVirtualMachineStartOptions = VZVirtualMachineStartOptions{}
 
 func (v VZVirtualMachineStartOptions) _setDelegatedExceptionClasses(classes objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegatedExceptionClasses:"), classes)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDelegatedExceptionClasses is an exported wrapper for the private method _setDelegatedExceptionClasses.
 func (v VZVirtualMachineStartOptions) SetDelegatedExceptionClasses(classes objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDelegatedExceptionClasses:")) {
@@ -110,6 +48,8 @@ func (v VZVirtualMachineStartOptions) SetDelegatedExceptionClasses(classes objec
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDelegatedExceptionClasses reports whether the receiver responds to the private selector _setDelegatedExceptionClasses:.
 func (v VZVirtualMachineStartOptions) CanSetDelegatedExceptionClasses() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDelegatedExceptionClasses:"))
@@ -120,11 +60,15 @@ func (v VZVirtualMachineStartOptions) _delegatedExceptionClasses() foundation.IN
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDelegatedExceptionClasses reports whether the receiver responds to the private selector _delegatedExceptionClasses.
 func (v VZVirtualMachineStartOptions) CanDelegatedExceptionClasses() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_delegatedExceptionClasses"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DelegatedExceptionClasses is an exported wrapper for the private property _delegatedExceptionClasses.
 func (v VZVirtualMachineStartOptions) DelegatedExceptionClasses() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_delegatedExceptionClasses")) {
@@ -132,6 +76,8 @@ func (v VZVirtualMachineStartOptions) DelegatedExceptionClasses() (foundation.IN
 	}
 	return v._delegatedExceptionClasses(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachineStartOptions) Set_delegatedExceptionClasses(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegatedExceptionClasses:"), value)
 }

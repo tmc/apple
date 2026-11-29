@@ -24,30 +24,40 @@ func getMLNeuralNetworkV1EngineClass() MLNeuralNetworkV1EngineClass {
 	return _MLNeuralNetworkV1EngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkV1EngineClass returns the class object for MLNeuralNetworkV1Engine.
 func GetMLNeuralNetworkV1EngineClass() MLNeuralNetworkV1EngineClass {
 	return getMLNeuralNetworkV1EngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkV1EngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkV1EngineClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkV1EngineClass) Alloc() MLNeuralNetworkV1Engine {
 	rv := objc.SendIfResponds[MLNeuralNetworkV1Engine](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkV1Engine struct {
 	MLNeuralNetworkEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkV1EngineFromID constructs a [MLNeuralNetworkV1Engine] from an objc.ID.
 func MLNeuralNetworkV1EngineFromID(id objc.ID) MLNeuralNetworkV1Engine {
 	return MLNeuralNetworkV1Engine{MLNeuralNetworkEngine: MLNeuralNetworkEngineFromID(id)}
@@ -56,23 +66,31 @@ func MLNeuralNetworkV1EngineFromID(id objc.ID) MLNeuralNetworkV1Engine {
 // Ensure MLNeuralNetworkV1Engine implements IMLNeuralNetworkV1Engine.
 var _ IMLNeuralNetworkV1Engine = MLNeuralNetworkV1Engine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkV1Engine] class.
 type IMLNeuralNetworkV1Engine interface {
 	IMLNeuralNetworkEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkV1Engine) Init() MLNeuralNetworkV1Engine {
 	rv := objc.SendIfResponds[MLNeuralNetworkV1Engine](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkV1Engine) Autorelease() MLNeuralNetworkV1Engine {
 	rv := objc.SendIfResponds[MLNeuralNetworkV1Engine](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkV1Engine creates a new MLNeuralNetworkV1Engine instance.
 func NewMLNeuralNetworkV1Engine() MLNeuralNetworkV1Engine {
 	class := getMLNeuralNetworkV1EngineClass()
@@ -80,6 +98,7 @@ func NewMLNeuralNetworkV1Engine() MLNeuralNetworkV1Engine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkV1EngineWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLNeuralNetworkV1Engine, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkV1EngineClass().Alloc()
@@ -94,6 +113,7 @@ func NewMLNeuralNetworkV1EngineWithContainerConfigurationError(container objecti
 	return MLNeuralNetworkV1EngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkV1EngineWithContainerError(container objectivec.IObject) (MLNeuralNetworkV1Engine, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkV1EngineClass().Alloc()
@@ -108,12 +128,14 @@ func NewMLNeuralNetworkV1EngineWithContainerError(container objectivec.IObject) 
 	return MLNeuralNetworkV1EngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkV1EngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkV1Engine {
 	instance := getMLNeuralNetworkV1EngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLNeuralNetworkV1EngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkV1EngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkV1Engine {
 	instance := getMLNeuralNetworkV1EngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)

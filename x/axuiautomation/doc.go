@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package axuiautomation provides XCUIAutomation-style interfaces for macOS
 // accessibility automation.
 //

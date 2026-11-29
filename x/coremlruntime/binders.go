@@ -253,6 +253,11 @@ func (v OutputBackingsVerifier) VerifyPixelBufferOutputBacking(backing corevideo
 func OutputBackingsDictionary(backings map[string]objectivec.IObject) (foundation.NSDictionary, error) {
 	keys := make([]objectivec.IObject, 0, len(backings))
 	values := make([]objectivec.IObject, 0, len(backings))
+	defer func() {
+		for _, k := range keys {
+			objectivec.ObjectFromID(k.GetID()).Release()
+		}
+	}()
 	for name, backing := range backings {
 		if backing == nil || backing.GetID() == 0 {
 			return foundation.NSDictionary{}, fmt.Errorf("coremlruntime: nil output backing for %q", name)

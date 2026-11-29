@@ -79,6 +79,108 @@ The degradation gate (`internal/signaturegate`) compares 5,813 files against
 accepted `uintptr` fn-ptr and `*objc.ID` out-parameter ABI improvements minus
 29 superseded/repaired entries).
 
+## v0.6.20
+
+### New packages and examples
+
+- **App Store Connect REST client:** Added top-level `appstoreconnectapi`
+  generated bindings and the `examples/appstoreconnect` CLI.
+- **27 new `x/*` packages:** `x/apfs`, `x/audiocodec`, `x/bnnsgraph`,
+  `x/compression`, `x/daemon`, `x/diskimages`, `x/duplexaudio`, `x/enclave`,
+  `x/fswatch`, `x/libproc`, `x/mempressure`, `x/meshdisc`, `x/metal4`,
+  `x/metalcache`, `x/metalcounters`, `x/metalheap`, `x/metalicb`, `x/metalio`,
+  `x/nwquic`, `x/ondeviceasr`, `x/ossync`, `x/purgeable`, `x/screentensor`,
+  `x/thermal`, `x/unifiedtrace`, `x/workgroup`, and `x/xpctensor`.
+- **Expanded `x/*` packages:** Extended `x/codesign`, `x/vzkit`, `x/guest`
+  (`vsock`, `ext4`, `initramfs`, `portfwd`, `tarfs`), `x/jaccl`, `x/ane`,
+  `x/coremlconfig`, `x/coremlruntime`, `x/machdebug`, `x/oslog`, `x/sockbuf`,
+  `x/udpbatch`, `x/zerocopy`, and `x/swiftui`.
+- **59 new examples:** Includes `examples/appstoreconnect`,
+  `examples/kernel/git-cow` (APFS extent-sharing Git helper), APFS clone and
+  checkpoint benchmarks (`examples/kernel/apfs-*`), Metal 4 / ICB / heap /
+  flight-trace examples (`examples/metal/*`),
+  `examples/rdma/metal-rdma-allreduce`, `examples/virtualization/agent-microvm`,
+  and new examples across `accelerate`, `appkit`, `audiotoolbox`, `compute`,
+  `coreimage`, `coremidi`, `coreml`, `coreservices`, `corespotlight`, `gpu`,
+  `iosurface`, `media`, `metalperformanceshadersgraph`, `network`, `os`,
+  `security`, `speech`, `spritekit`, `ui`, `vision`, `webkit`, and `xpc`.
+
+### RDMA and JACCL
+
+- **`rdma` / `purego v0.11.3`:** Upgraded to stock
+  `github.com/ebitengine/purego v0.11.3` with zero `replace` directives and zero
+  `syscallXABI0` linkname hacks. `rdmaCall3` invokes datapath verbs via
+  `purego.SyscallN` (`0 allocs/op`) with per-wrapper scratch buffers and
+  hardened error/errno handling.
+- **`x/jaccl` ARM64 NEON / `FEAT_BF16` reductions:** Pure arm64 assembly
+  (`CGO_ENABLED=0`) accelerates `Float32`, `Float16`, `Complex64`, `BFloat16`
+  (using `BFCVTN`/`BFCVTN2` when `hw.optional.arm.FEAT_BF16 == 1`), `UInt8`, and
+  `Int8` sums with portable `_default.go` fallbacks (`0 allocs/op`). `BFloat16`
+  sum preserves ARM64 IEEE-754 NaN payload propagation on Apple M2+
+  (`FEAT_BF16`), whereas the pre-M2 portable fallback canonicalizes NaN to
+  `0x7fc0`.
+- **`x/jaccl` strict UC pipeline, MR cache, and wire bench:** Adds a
+  credit-ACKed UC pipeline, `Group.RegisterBuffer` with a lookup-only hot-path
+  MR cache (`0 allocs/op`), inline `QOS_CLASS_USER_INTERACTIVE` pinning, and
+  `TestWireBench`. Dynamic post-RTS direct MRs are gated on
+  `kern.osrelease >= 27` (macOS 27.2+), keeping macOS 26 on staging slots to
+  avoid the macOS 26 `IOUserRDMA` post-RTS `ibv_post_send` stall.
+- **`examples/rdma`:** Pipelines UC exchange in `metal-rdma-allreduce` with
+  `-unified-trace` Perfetto JSON export and hardens `rdmaperf` with dial retry,
+  signed errno handling, and a 1 MiB WR cap.
+
+### Runtime and binding updates
+
+- **`objc` `SetBlockSignature` copy-on-mutate fix:** Interns immutable copied
+  block descriptors instead of mutating shared descriptor memory in place,
+  eliminating concurrent write races (`go test -race ./objc/...`).
+- **`objc/objcinspect`:** Adds runtime class checks and expanded conformance
+  tests.
+- **`objectivec`, `foundation`, and `private/*` companions:** Regenerated
+  `objc`, `objectivec`, `foundation`, `private/virtualization`,
+  `private/coreml`, `private/avfaudio`, `private/network`, and
+  `private/diskimages2` under `generation/macos26-arm64.json`:
+  - `private/virtualization`, `private/coreml`, `private/avfaudio`, and
+    `private/network` embed their public companion types with `SPI:` doc
+    prefixes, `public_interop_aliases.gen.go`, and `spi_skipped.txt` reports
+    (removed companion wrappers pruned from `compat_deprecated.go`).
+  - Unified Objective-C `Protocol *` pointer representation
+    (`*objectivec.Protocol`) and `NSXPCConnection` / companion sync wrappers
+    that preserve non-void returns alongside errors.
+  - Typed `private/diskimages2` `DIAttachedDeviceInfo` `BSDName` (`string`) and
+    device arrays (`[]DIAttachedDeviceInfo`).
+
+### Deferred to v0.7.0
+
+- Swift framework bindings (`work/reconciled`) are held for `v0.7.0`.
+- The two breaking struct/enum-width fixes (`security.CE_GeneralName` and
+  `kernel.Ifnet_interface_advisory_header`) remain held for `v0.7.0` so
+  `v0.6.20` stays semver-compatible on exported public enum types.
+
+### Notes for maintainers
+
+The 8 updated packages (`objc`, `objectivec`, `foundation`,
+`private/virtualization`, `private/coreml`, `private/avfaudio`,
+`private/network`, `private/diskimages2`) were regenerated with a pinned
+`applegen` binary built from `appledocs` `aef5d398be5` (on `appledocs-private`
+branch `release/macos26-27-gen`, binary SHA256
+`2f90558ac9a519ff52411350cd902b2824be72a420bfc00ccfba26cda343e5c2`) using
+`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`,
+`DYLD_FALLBACK_FRAMEWORK_PATH` pointing at Xcode's
+`GPUDebugger.ideplugin/Contents/Frameworks`, `SharedFrameworks`, and
+`Frameworks`, and `--generation-profile generation/macos26-arm64.json` (with
+`appstoreconnectapi` excluded from `--sibling-root` so its OpenAPI schema types
+do not shadow framework struct names).
+
+`applegen verify` checks 487,922 cross-package references over 254 packages
+with 0 undeclared symbols. `go build ./...` is clean (including `examples/...`)
+and `GOOS=linux GOARCH=arm64 go build` passes for `x/ane/...`, `x/espresso`,
+`x/coremlcompiler`, `x/coremlconfig`, and `x/coremlruntime`.
+`go test -count=1 ./internal/signaturegate` passes all gates against baseline
+`7b66b9767d` (`v0.6.17`) comparing 5,748 files with 359 entries in
+`knownFindings` (0 new, 0 stale, 0 uncommitted) and 0 SDK enum width
+mismatches.
+
 ## v0.6.19
 
 ### New packages

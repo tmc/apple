@@ -1,8 +1,5 @@
-// Command call3smoke is a fixture for TestRDMACall3ProductionLink. It exists
-// only to be built into a binary whose symbol table can then be inspected:
-// linking rdma into a main package is the only way to observe that purego's
-// syscallXABI0 trampoline lands in initialized read-only data, which a library
-// test cannot establish about itself.
+// Command call3smoke is a fixture for TestRDMACall3ProductionLink. It verifies
+// that linking rdma into a main package builds and initializes cleanly.
 //
 // It lives under testdata so it is not part of ./... and ships no command.
 package main

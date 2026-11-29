@@ -1,3 +1,5 @@
+//go:build darwin
+
 package framebuffer
 
 import (
@@ -23,7 +25,7 @@ func FromGraphicsDisplay(display pvz.VZGraphicsDisplay) Display {
 
 // FromGraphicsDisplayID wraps a private graphics display from an objc.ID.
 func FromGraphicsDisplayID(id objectivec.IObject) Display {
-	return Display{raw: pvz.VZGraphicsDisplayFromID(id.GetID())}
+	return Display{raw: pvz.VZGraphicsDisplay{VZGraphicsDisplay: vz.VZGraphicsDisplayFromID(id.GetID())}}
 }
 
 // Raw returns the underlying display.
@@ -157,6 +159,14 @@ func (v View) SetSuppressFrameUpdates(suppress bool) {
 	v.raw.SetSuppressFrameUpdates(suppress)
 }
 
+// DisplayProtectionOptions returns the current display protection options.
+func (v View) DisplayProtectionOptions() objectivec.IObject {
+	raw := v.raw.DisplayProtectionOptions()
+	if raw.GetID() == 0 {
+		return nil
+	}
+	return raw
+}
 // AttachFramebuffer allocates a framebuffer and attaches it to the view.
 func (v View) AttachFramebuffer(framebuffer *pvz.VZFramebuffer) error {
 	if framebuffer == nil || framebuffer.ID == 0 {

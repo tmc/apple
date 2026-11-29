@@ -24,26 +24,35 @@ func getMLProgramEvaluatorClass() MLProgramEvaluatorClass {
 	return _MLProgramEvaluatorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProgramEvaluatorClass returns the class object for MLProgramEvaluator.
 func GetMLProgramEvaluatorClass() MLProgramEvaluatorClass {
 	return getMLProgramEvaluatorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramEvaluatorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProgramEvaluatorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProgramEvaluatorClass) Alloc() MLProgramEvaluator {
 	rv := objc.SendIfResponds[MLProgramEvaluator](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLProgramEvaluator.EvaluateFunctionArgumentsContextError]
@@ -59,6 +68,8 @@ type MLProgramEvaluator struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramEvaluatorFromID constructs a [MLProgramEvaluator] from an objc.ID.
 func MLProgramEvaluatorFromID(id objc.ID) MLProgramEvaluator {
 	return MLProgramEvaluator{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func MLProgramEvaluatorFromID(id objc.ID) MLProgramEvaluator {
 // Ensure MLProgramEvaluator implements IMLProgramEvaluator.
 var _ IMLProgramEvaluator = MLProgramEvaluator{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProgramEvaluator] class.
 //
 // # Methods
@@ -96,18 +109,24 @@ type IMLProgramEvaluator interface {
 	InitWithProgramError(program objectivec.IObject) (MLProgramEvaluator, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProgramEvaluator) Init() MLProgramEvaluator {
 	rv := objc.SendIfResponds[MLProgramEvaluator](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProgramEvaluator) Autorelease() MLProgramEvaluator {
 	rv := objc.SendIfResponds[MLProgramEvaluator](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProgramEvaluator creates a new MLProgramEvaluator instance.
 func NewMLProgramEvaluator() MLProgramEvaluator {
 	class := getMLProgramEvaluatorClass()
@@ -115,6 +134,7 @@ func NewMLProgramEvaluator() MLProgramEvaluator {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramEvaluatorWithProgramError(program objectivec.IObject) (MLProgramEvaluator, error) {
 	var errorPtr objc.ID
 	instance := getMLProgramEvaluatorClass().Alloc()
@@ -129,6 +149,7 @@ func NewMLProgramEvaluatorWithProgramError(program objectivec.IObject) (MLProgra
 	return MLProgramEvaluatorFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextError(function objectivec.IObject, arguments objectivec.IObject, context objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateFunction:arguments:context:error:"), function, arguments, context, unsafe.Pointer(&errorPtr))
@@ -139,6 +160,8 @@ func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextError(function objec
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextUpdateContextError(function objectivec.IObject, arguments objectivec.IObject, context objectivec.IObject, context2 bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateFunction:arguments:context:updateContext:error:"), function, arguments, context, context2, unsafe.Pointer(&errorPtr))
@@ -149,6 +172,8 @@ func (m MLProgramEvaluator) EvaluateFunctionArgumentsContextUpdateContextError(f
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) NewContextAndReturnError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newContextAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -159,13 +184,19 @@ func (m MLProgramEvaluator) NewContextAndReturnError() (objectivec.IObject, erro
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) PrepareArgumentsFromFeaturesContextForFunctionName(features objectivec.IObject, context objectivec.IObject, name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("prepareArgumentsFromFeatures:context:forFunctionName:"), features, context, name)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) UpdateContextFunctionNameResult(context objectivec.IObject, name objectivec.IObject, result objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateContext:functionName:result:"), context, name, result)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) InitWithProgramError(program objectivec.IObject) (MLProgramEvaluator, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithProgram:error:"), program, unsafe.Pointer(&errorPtr))
@@ -177,14 +208,19 @@ func (m MLProgramEvaluator) InitWithProgramError(program objectivec.IObject) (ML
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) Model() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("model"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) Program() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("program"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramEvaluator) SetProgram(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setProgram:"), value)
 }

@@ -3,116 +3,43 @@
 package virtualization
 
 import (
-	"sync"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZStorageDeviceConfiguration] class.
-var (
-	_VZStorageDeviceConfigurationClass     VZStorageDeviceConfigurationClass
-	_VZStorageDeviceConfigurationClassOnce sync.Once
-)
-
-func getVZStorageDeviceConfigurationClass() VZStorageDeviceConfigurationClass {
-	_VZStorageDeviceConfigurationClassOnce.Do(func() {
-		_VZStorageDeviceConfigurationClass = VZStorageDeviceConfigurationClass{class: objc.GetClass("VZStorageDeviceConfiguration")}
-	})
-	return _VZStorageDeviceConfigurationClass
-}
-
-// GetVZStorageDeviceConfigurationClass returns the class object for VZStorageDeviceConfiguration.
-func GetVZStorageDeviceConfigurationClass() VZStorageDeviceConfigurationClass {
-	return getVZStorageDeviceConfigurationClass()
-}
-
-type VZStorageDeviceConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZStorageDeviceConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZStorageDeviceConfigurationClass) Alloc() VZStorageDeviceConfiguration {
-	rv := objc.SendIfResponds[VZStorageDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZStorageDeviceConfiguration extends [publicapi.VZStorageDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZStorageDeviceConfiguration{VZStorageDeviceConfiguration: x}
+//
 // # Methods
 //
 //   - [VZStorageDeviceConfiguration._initWithAttachment]
+//   - [VZStorageDeviceConfiguration.InitWithAttachment]
+//   - [VZStorageDeviceConfiguration.CanInitWithAttachment]
 //   - [VZStorageDeviceConfiguration._setAttachment]
+//   - [VZStorageDeviceConfiguration.SetAttachment]
+//   - [VZStorageDeviceConfiguration.CanSetAttachment]
 //   - [VZStorageDeviceConfiguration.MakeStorageDeviceForVirtualMachineStorageDeviceIndex]
-//   - [VZStorageDeviceConfiguration.DebugDescription]
-//   - [VZStorageDeviceConfiguration.Description]
 //   - [VZStorageDeviceConfiguration.Hash]
 //   - [VZStorageDeviceConfiguration.Superclass]
 type VZStorageDeviceConfiguration struct {
-	objectivec.Object
+	publicapi.VZStorageDeviceConfiguration
 }
 
-// VZStorageDeviceConfigurationFromID constructs a [VZStorageDeviceConfiguration] from an objc.ID.
-func VZStorageDeviceConfigurationFromID(id objc.ID) VZStorageDeviceConfiguration {
-	return VZStorageDeviceConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZStorageDeviceConfiguration implements IVZStorageDeviceConfiguration.
-var _ IVZStorageDeviceConfiguration = VZStorageDeviceConfiguration{}
-
-// An interface definition for the [VZStorageDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZStorageDeviceConfiguration._initWithAttachment]
-//   - [IVZStorageDeviceConfiguration._setAttachment]
-//   - [IVZStorageDeviceConfiguration.MakeStorageDeviceForVirtualMachineStorageDeviceIndex]
-//   - [IVZStorageDeviceConfiguration.DebugDescription]
-//   - [IVZStorageDeviceConfiguration.Description]
-//   - [IVZStorageDeviceConfiguration.Hash]
-//   - [IVZStorageDeviceConfiguration.Superclass]
-type IVZStorageDeviceConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_initWithAttachment(attachment objectivec.IObject) objectivec.IObject
-	_setAttachment(attachment objectivec.IObject)
-	MakeStorageDeviceForVirtualMachineStorageDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZStorageDeviceConfiguration) Init() VZStorageDeviceConfiguration {
-	rv := objc.SendIfResponds[VZStorageDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZStorageDeviceConfiguration) Autorelease() VZStorageDeviceConfiguration {
-	rv := objc.SendIfResponds[VZStorageDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZStorageDeviceConfiguration creates a new VZStorageDeviceConfiguration instance.
-func NewVZStorageDeviceConfiguration() VZStorageDeviceConfiguration {
-	class := getVZStorageDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZStorageDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZStorageDeviceConfiguration = VZStorageDeviceConfiguration{}
 
 func (v VZStorageDeviceConfiguration) _initWithAttachment(attachment objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_initWithAttachment:"), attachment)
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithAttachment is an exported wrapper for the private method _initWithAttachment.
 func (v VZStorageDeviceConfiguration) InitWithAttachment(attachment objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithAttachment:")) {
@@ -122,6 +49,8 @@ func (v VZStorageDeviceConfiguration) InitWithAttachment(attachment objectivec.I
 	return v._initWithAttachment(attachment), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithAttachment reports whether the receiver responds to the private selector _initWithAttachment:.
 func (v VZStorageDeviceConfiguration) CanInitWithAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithAttachment:"))
@@ -130,6 +59,8 @@ func (v VZStorageDeviceConfiguration) _setAttachment(attachment objectivec.IObje
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAttachment:"), attachment)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAttachment is an exported wrapper for the private method _setAttachment.
 func (v VZStorageDeviceConfiguration) SetAttachment(attachment objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setAttachment:")) {
@@ -140,27 +71,26 @@ func (v VZStorageDeviceConfiguration) SetAttachment(attachment objectivec.IObjec
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetAttachment reports whether the receiver responds to the private selector _setAttachment:.
 func (v VZStorageDeviceConfiguration) CanSetAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setAttachment:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZStorageDeviceConfiguration) MakeStorageDeviceForVirtualMachineStorageDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeStorageDeviceForVirtualMachine:storageDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZStorageDeviceConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZStorageDeviceConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZStorageDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZStorageDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

@@ -3,6 +3,8 @@
 package objectivec
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 )
 
@@ -288,7 +290,7 @@ func (o NSObjectObject) RespondsToSelector(aSelector SEL) bool {
 // [NSObject]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class
 // [conforms(to:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/conforms(to:)
 func (o NSObjectObject) ConformsToProtocol(aProtocol *Protocol) bool {
-	rv := objc.Send[bool](o.ID, objc.Sel("conformsToProtocol:"), aProtocol.ID)
+	rv := objc.Send[bool](o.ID, objc.Sel("conformsToProtocol:"), unsafe.Pointer(aProtocol))
 	return rv
 }
 

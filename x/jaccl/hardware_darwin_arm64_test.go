@@ -26,8 +26,7 @@ import (
 // It reports UNMEASURED when that fabric setup is not explicitly requested.
 func TestHardwareEvidence(t *testing.T) {
 	if os.Getenv("JACCL_HARDWARE") != "1" {
-		t.Log("UNMEASURED: set JACCL_HARDWARE=1 for an externally coordinated fabric run")
-		return
+		t.Skip("UNMEASURED: set JACCL_HARDWARE=1 for an externally coordinated fabric run")
 	}
 	rank, err := hardwareEnvInt("JACCL_HARDWARE_RANK")
 	if err != nil {
@@ -167,8 +166,7 @@ func TestHardwareEvidence(t *testing.T) {
 // route remains UNMEASURED instead of a collective pass or failure.
 func TestHardwareRouteProbe(t *testing.T) {
 	if os.Getenv("JACCL_HARDWARE_PROBE") != "1" {
-		t.Log("UNMEASURED: set JACCL_HARDWARE_PROBE=1 to inspect local route candidates")
-		return
+		t.Skip("UNMEASURED: set JACCL_HARDWARE_PROBE=1 to inspect local route candidates")
 	}
 	port, err := hardwareEnvIntDefault("JACCL_HARDWARE_PORT", 1)
 	if err != nil || port <= 0 || port > 255 {
@@ -219,7 +217,7 @@ func TestHardwareRouteProbe(t *testing.T) {
 		}
 	}
 	if candidates == 0 {
-		t.Log("UNMEASURED: no safe active local RDMA route")
+		t.Skip("UNMEASURED: no safe active local RDMA route")
 	}
 }
 
@@ -228,8 +226,7 @@ func TestHardwareRouteProbe(t *testing.T) {
 // topology, retaining both receipts for byte-level comparison.
 func TestUpstreamHardwareEvidence(t *testing.T) {
 	if os.Getenv("JACCL_UPSTREAM_HARDWARE") != "1" {
-		t.Log("UNMEASURED: set JACCL_UPSTREAM_HARDWARE=1 for the standalone JACCL fabric arm")
-		return
+		t.Skip("UNMEASURED: set JACCL_UPSTREAM_HARDWARE=1 for the standalone JACCL fabric arm")
 	}
 	binaryPath := os.Getenv("JACCL_UPSTREAM_HARDWARE_BINARY")
 	if binaryPath == "" {

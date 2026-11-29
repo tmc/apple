@@ -23,26 +23,35 @@ func getMLProbabilityDictionarySharedKeySetClass() MLProbabilityDictionaryShared
 	return _MLProbabilityDictionarySharedKeySetClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProbabilityDictionarySharedKeySetClass returns the class object for MLProbabilityDictionarySharedKeySet.
 func GetMLProbabilityDictionarySharedKeySetClass() MLProbabilityDictionarySharedKeySetClass {
 	return getMLProbabilityDictionarySharedKeySetClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProbabilityDictionarySharedKeySetClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProbabilityDictionarySharedKeySetClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProbabilityDictionarySharedKeySetClass) Alloc() MLProbabilityDictionarySharedKeySet {
 	rv := objc.SendIfResponds[MLProbabilityDictionarySharedKeySet](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLProbabilityDictionarySharedKeySet.Count]
@@ -55,6 +64,8 @@ type MLProbabilityDictionarySharedKeySet struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProbabilityDictionarySharedKeySetFromID constructs a [MLProbabilityDictionarySharedKeySet] from an objc.ID.
 func MLProbabilityDictionarySharedKeySetFromID(id objc.ID) MLProbabilityDictionarySharedKeySet {
 	return MLProbabilityDictionarySharedKeySet{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func MLProbabilityDictionarySharedKeySetFromID(id objc.ID) MLProbabilityDictiona
 // Ensure MLProbabilityDictionarySharedKeySet implements IMLProbabilityDictionarySharedKeySet.
 var _ IMLProbabilityDictionarySharedKeySet = MLProbabilityDictionarySharedKeySet{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProbabilityDictionarySharedKeySet] class.
 //
 // # Methods
@@ -86,18 +99,24 @@ type IMLProbabilityDictionarySharedKeySet interface {
 	InitWithLabels(labels objectivec.IObject) MLProbabilityDictionarySharedKeySet
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProbabilityDictionarySharedKeySet) Init() MLProbabilityDictionarySharedKeySet {
 	rv := objc.SendIfResponds[MLProbabilityDictionarySharedKeySet](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProbabilityDictionarySharedKeySet) Autorelease() MLProbabilityDictionarySharedKeySet {
 	rv := objc.SendIfResponds[MLProbabilityDictionarySharedKeySet](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProbabilityDictionarySharedKeySet creates a new MLProbabilityDictionarySharedKeySet instance.
 func NewMLProbabilityDictionarySharedKeySet() MLProbabilityDictionarySharedKeySet {
 	class := getMLProbabilityDictionarySharedKeySetClass()
@@ -105,33 +124,44 @@ func NewMLProbabilityDictionarySharedKeySet() MLProbabilityDictionarySharedKeySe
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionarySharedKeySetWithLabels(labels objectivec.IObject) MLProbabilityDictionarySharedKeySet {
 	instance := getMLProbabilityDictionarySharedKeySetClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLabels:"), labels)
 	return MLProbabilityDictionarySharedKeySetFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) IndexOfLabel(label objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("indexOfLabel:"), label)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) LabelAtIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("labelAtIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) InitWithLabels(labels objectivec.IObject) MLProbabilityDictionarySharedKeySet {
 	rv := objc.SendIfResponds[MLProbabilityDictionarySharedKeySet](m.ID, objc.Sel("initWithLabels:"), labels)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) Count() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("count"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) LabelEnumerator() foundation.NSEnumerator {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("labelEnumerator"))
 	return foundation.NSEnumeratorFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProbabilityDictionarySharedKeySet) UniqueLabelCount() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("uniqueLabelCount"))
 	return rv

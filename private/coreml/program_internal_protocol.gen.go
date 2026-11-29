@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramInternal protocol.
 type MLProgramInternal interface {
 	objectivec.IObject
@@ -18,15 +20,20 @@ type MLProgramInternal interface {
 	NewContextAndReturnError() (objectivec.IObject, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramInternalObject wraps an existing Objective-C object that conforms to the MLProgramInternal protocol.
 type MLProgramInternalObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLProgramInternalObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramInternalObjectFromID constructs a [MLProgramInternalObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLProgramInternalObjectFromID(id objc.ID) MLProgramInternalObject {
@@ -35,6 +42,7 @@ func MLProgramInternalObjectFromID(id objc.ID) MLProgramInternalObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLProgramInternalObject) EvaluateFunctionArgumentsError(function objectivec.IObject, arguments objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("evaluateFunction:arguments:error:"), function, arguments)
 	if err != nil {
@@ -42,6 +50,8 @@ func (o MLProgramInternalObject) EvaluateFunctionArgumentsError(function objecti
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLProgramInternalObject) NewContextAndReturnError() (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newContextAndReturnError:"))
 	if err != nil {

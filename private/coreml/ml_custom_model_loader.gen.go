@@ -24,26 +24,35 @@ func getMLCustomModelLoaderClass() MLCustomModelLoaderClass {
 	return _MLCustomModelLoaderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLCustomModelLoaderClass returns the class object for MLCustomModelLoader.
 func GetMLCustomModelLoaderClass() MLCustomModelLoaderClass {
 	return getMLCustomModelLoaderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLCustomModelLoaderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLCustomModelLoaderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLCustomModelLoaderClass) Alloc() MLCustomModelLoader {
 	rv := objc.SendIfResponds[MLCustomModelLoader](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLCustomModelLoader.DebugDescription]
@@ -54,6 +63,8 @@ type MLCustomModelLoader struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCustomModelLoaderFromID constructs a [MLCustomModelLoader] from an objc.ID.
 func MLCustomModelLoaderFromID(id objc.ID) MLCustomModelLoader {
 	return MLCustomModelLoader{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func MLCustomModelLoaderFromID(id objc.ID) MLCustomModelLoader {
 // Ensure MLCustomModelLoader implements IMLCustomModelLoader.
 var _ IMLCustomModelLoader = MLCustomModelLoader{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLCustomModelLoader] class.
 //
 // # Methods
@@ -81,18 +94,24 @@ type IMLCustomModelLoader interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLCustomModelLoader) Init() MLCustomModelLoader {
 	rv := objc.SendIfResponds[MLCustomModelLoader](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLCustomModelLoader) Autorelease() MLCustomModelLoader {
 	rv := objc.SendIfResponds[MLCustomModelLoader](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLCustomModelLoader creates a new MLCustomModelLoader instance.
 func NewMLCustomModelLoader() MLCustomModelLoader {
 	class := getMLCustomModelLoaderClass()
@@ -100,6 +119,7 @@ func NewMLCustomModelLoader() MLCustomModelLoader {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) CustomModelWithNameModelDescriptionModelConfigurationParameterDictionaryError(name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, dictionary objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("customModelWithName:modelDescription:modelConfiguration:parameterDictionary:error:"), name, description, configuration, dictionary, unsafe.Pointer(&errorPtr))
@@ -110,6 +130,8 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) CustomModelWithNameMod
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -120,6 +142,8 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) LoadModelFromSpecifica
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) ParametersFromCustomModelSpecError(spec unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCustomModelLoaderClass.class), objc.Sel("parametersFromCustomModelSpec:error:"), spec, unsafe.Pointer(&errorPtr))
@@ -131,18 +155,25 @@ func (_MLCustomModelLoaderClass MLCustomModelLoaderClass) ParametersFromCustomMo
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCustomModelLoader) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCustomModelLoader) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCustomModelLoader) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCustomModelLoader) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

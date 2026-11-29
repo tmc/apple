@@ -235,3 +235,64 @@ func TestWarmupNotRecorded(t *testing.T) {
 		t.Fatalf("recorded %d samples, want %d", got, want)
 	}
 }
+
+func TestFatalRefusalSkipsWarmup(t *testing.T) {
+	calls := 0
+	fn := func(context.Context) (Result, error) {
+		calls++
+		return Result{Elapsed: time.Microsecond}, nil
+	}
+	x := Experiment{
+		Warmup:   5,
+		Rounds:   3,
+		Qualify:  func(context.Context) error { return errors.New("thermal") },
+		Workload: experiment.Workload{ID: "test/skip-warmup", WorkUnits: 10},
+		Arms: []Arm{
+			{Name: "baseline", Kind: experiment.ArmBaseline, WorkUnits: 10, Fn: fn},
+			{Name: "candidate", Kind: experiment.ArmCandidate, WorkUnits: 10, Fn: fn},
+			{Name: "dup", Kind: experiment.ArmDuplicate, WorkUnits: 10, Fn: fn},
+		},
+	}
+	rcpt, err := Run(context.Background(), x)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !rcpt.HasRefusal(experiment.RefusalContaminatedHost) {
+		t.Fatalf("expected RefusalContaminatedHost, got %+v", rcpt.Refusals)
+	}
+	if calls != 0 {
+		t.Fatalf("arm Fn called %d times during warmup despite fatal refusal, want 0", calls)
+	}
+}
+
+func TestCandidateDispersionIncludedInNoise(t *testing.T) {
+	// Baseline and duplicate are steady at 10ms (0 dispersion, 0 control gap).
+	// Candidate alternates wildly (5ms, 9ms, 13ms -> median 9ms, MAD 4ms).
+	// Delta is 1ms, which is inside candidate's 4ms dispersion, so no winner may be declared.
+	candTimes := []time.Duration{5 * time.Millisecond, 9 * time.Millisecond, 13 * time.Millisecond}
+	ci := 0
+	x := Experiment{
+		Rounds:   9,
+		Workload: experiment.Workload{ID: "test/cand-disp", WorkUnits: 10},
+		Arms: []Arm{
+			{Name: "baseline", Kind: experiment.ArmBaseline, WorkUnits: 10, Fn: func(context.Context) (Result, error) {
+				return Result{Elapsed: 10 * time.Millisecond}, nil
+			}},
+			{Name: "candidate", Kind: experiment.ArmCandidate, WorkUnits: 10, Fn: func(context.Context) (Result, error) {
+				d := candTimes[ci%len(candTimes)]
+				ci++
+				return Result{Elapsed: d}, nil
+			}},
+			{Name: "dup", Kind: experiment.ArmDuplicate, WorkUnits: 10, Fn: func(context.Context) (Result, error) {
+				return Result{Elapsed: 10 * time.Millisecond}, nil
+			}},
+		},
+	}
+	rcpt, err := Run(context.Background(), x)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rcpt.Verdict != experiment.VerdictNoWinner {
+		t.Fatalf("verdict = %q (winner=%q), want no-winner due to candidate dispersion", rcpt.Verdict, rcpt.Winner)
+	}
+}

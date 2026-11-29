@@ -69,16 +69,6 @@ type MPSDimensionSlice struct {
 	Length uint
 }
 
-// MPSFunctions_AABB
-//
-// [Full Topic]
-// [Full Topic]: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunctions_AABB
-type MPSFunctions_AABB struct {
-	Max float32
-	Min float32 // maximum representable per channel values
-
-}
-
 // MPSImageCoordinate
 //
 // [Full Topic]

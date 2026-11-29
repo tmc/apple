@@ -23,26 +23,35 @@ func getMLRangeBrickClass() MLRangeBrickClass {
 	return _MLRangeBrickClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLRangeBrickClass returns the class object for MLRangeBrick.
 func GetMLRangeBrickClass() MLRangeBrickClass {
 	return getMLRangeBrickClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLRangeBrickClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLRangeBrickClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLRangeBrickClass) Alloc() MLRangeBrick {
 	rv := objc.SendIfResponds[MLRangeBrick](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLRangeBrick.ComputeDynamicOutputShape]
@@ -65,6 +74,8 @@ type MLRangeBrick struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLRangeBrickFromID constructs a [MLRangeBrick] from an objc.ID.
 func MLRangeBrickFromID(id objc.ID) MLRangeBrick {
 	return MLRangeBrick{objectivec.Object{ID: id}}
@@ -73,6 +84,8 @@ func MLRangeBrickFromID(id objc.ID) MLRangeBrick {
 // Ensure MLRangeBrick implements IMLRangeBrick.
 var _ IMLRangeBrick = MLRangeBrick{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLRangeBrick] class.
 //
 // # Methods
@@ -116,18 +129,24 @@ type IMLRangeBrick interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLRangeBrick) Init() MLRangeBrick {
 	rv := objc.SendIfResponds[MLRangeBrick](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLRangeBrick) Autorelease() MLRangeBrick {
 	rv := objc.SendIfResponds[MLRangeBrick](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLRangeBrick creates a new MLRangeBrick instance.
 func NewMLRangeBrick() MLRangeBrick {
 	class := getMLRangeBrickClass()
@@ -135,72 +154,103 @@ func NewMLRangeBrick() MLRangeBrick {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLRangeBrickWithParameters(parameters objectivec.IObject) MLRangeBrick {
 	instance := getMLRangeBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLRangeBrickFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) ComputeDynamicOutputShape(shape objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeDynamicOutputShape:"), shape)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) HasDynamicOutputShape(shape uint64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasDynamicOutputShape:"), shape)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) SetupForInputShapesWithParameters(shapes objectivec.IObject, parameters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setupForInputShapes:withParameters:"), shapes, parameters)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) InitWithParameters(parameters objectivec.IObject) MLRangeBrick {
 	rv := objc.SendIfResponds[MLRangeBrick](m.ID, objc.Sel("initWithParameters:"), parameters)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) EndValueParameter() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("endValueParameter"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) Size() int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("size"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) Start() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("start"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) StartValueParameter() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("startValueParameter"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) StepSize() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("stepSize"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) StepSizeValueParameter() float32 {
 	rv := objc.SendIfResponds[float32](m.ID, objc.Sel("stepSizeValueParameter"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLRangeBrick) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

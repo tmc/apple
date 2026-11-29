@@ -5,6 +5,7 @@ package coreml
 import (
 	"sync"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -23,26 +24,35 @@ func getMLBackgroundPredictionTaskClass() MLBackgroundPredictionTaskClass {
 	return _MLBackgroundPredictionTaskClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLBackgroundPredictionTaskClass returns the class object for MLBackgroundPredictionTask.
 func GetMLBackgroundPredictionTaskClass() MLBackgroundPredictionTaskClass {
 	return getMLBackgroundPredictionTaskClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLBackgroundPredictionTaskClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLBackgroundPredictionTaskClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLBackgroundPredictionTaskClass) Alloc() MLBackgroundPredictionTask {
 	rv := objc.SendIfResponds[MLBackgroundPredictionTask](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLBackgroundPredictionTask.ModelConfiguration]
@@ -55,6 +65,8 @@ type MLBackgroundPredictionTask struct {
 	MLBackgroundTask
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLBackgroundPredictionTaskFromID constructs a [MLBackgroundPredictionTask] from an objc.ID.
 func MLBackgroundPredictionTaskFromID(id objc.ID) MLBackgroundPredictionTask {
 	return MLBackgroundPredictionTask{MLBackgroundTask: MLBackgroundTaskFromID(id)}
@@ -63,6 +75,8 @@ func MLBackgroundPredictionTaskFromID(id objc.ID) MLBackgroundPredictionTask {
 // Ensure MLBackgroundPredictionTask implements IMLBackgroundPredictionTask.
 var _ IMLBackgroundPredictionTask = MLBackgroundPredictionTask{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLBackgroundPredictionTask] class.
 //
 // # Methods
@@ -78,26 +92,32 @@ type IMLBackgroundPredictionTask interface {
 
 	// Topic: Methods
 
-	ModelConfiguration() IMLModelConfiguration
-	SetModelConfiguration(value IMLModelConfiguration)
+	ModelConfiguration() publicapi.IMLModelConfiguration
+	SetModelConfiguration(value publicapi.IMLModelConfiguration)
 	ModelURL() foundation.NSURL
 	SetModelURL(value foundation.NSURL)
-	PredictionOptions() IMLPredictionOptions
-	SetPredictionOptions(value IMLPredictionOptions)
+	PredictionOptions() publicapi.IMLPredictionOptions
+	SetPredictionOptions(value publicapi.IMLPredictionOptions)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLBackgroundPredictionTask) Init() MLBackgroundPredictionTask {
 	rv := objc.SendIfResponds[MLBackgroundPredictionTask](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLBackgroundPredictionTask) Autorelease() MLBackgroundPredictionTask {
 	rv := objc.SendIfResponds[MLBackgroundPredictionTask](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLBackgroundPredictionTask creates a new MLBackgroundPredictionTask instance.
 func NewMLBackgroundPredictionTask() MLBackgroundPredictionTask {
 	class := getMLBackgroundPredictionTaskClass()
@@ -105,35 +125,48 @@ func NewMLBackgroundPredictionTask() MLBackgroundPredictionTask {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLBackgroundPredictionTaskWithCoder(coder objectivec.IObject) MLBackgroundPredictionTask {
 	instance := getMLBackgroundPredictionTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLBackgroundPredictionTaskFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLBackgroundPredictionTaskClass MLBackgroundPredictionTaskClass) TaskRunnerClass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLBackgroundPredictionTaskClass.class), objc.Sel("taskRunnerClass"))
 	return rv
 }
 
-func (m MLBackgroundPredictionTask) ModelConfiguration() IMLModelConfiguration {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLBackgroundPredictionTask) ModelConfiguration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelConfiguration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
-func (m MLBackgroundPredictionTask) SetModelConfiguration(value IMLModelConfiguration) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLBackgroundPredictionTask) SetModelConfiguration(value publicapi.IMLModelConfiguration) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelConfiguration:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLBackgroundPredictionTask) ModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLBackgroundPredictionTask) SetModelURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelURL:"), value)
 }
-func (m MLBackgroundPredictionTask) PredictionOptions() IMLPredictionOptions {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLBackgroundPredictionTask) PredictionOptions() publicapi.IMLPredictionOptions {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionOptions"))
-	return MLPredictionOptionsFromID(objc.ID(rv))
+	return publicapi.MLPredictionOptionsFromID(objc.ID(rv))
 }
-func (m MLBackgroundPredictionTask) SetPredictionOptions(value IMLPredictionOptions) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLBackgroundPredictionTask) SetPredictionOptions(value publicapi.IMLPredictionOptions) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictionOptions:"), value)
 }

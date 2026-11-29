@@ -1,3 +1,5 @@
+//go:build darwin
+
 package udpbatch
 
 import (
@@ -46,6 +48,7 @@ func TestSendmsgXWithMsgName(t *testing.T) {
 		Iov:     &iov,
 		Iovlen:  1,
 	}}
+	pin.Pin(&hdrs[0])
 	n, errno := call(sendmsgX, uintptr(send), hdrs)
 	if errno != 0 {
 		t.Logf("PROBE ANSWER: kernel REJECTS msg_name on sendmsg_x: %v (header prohibition is enforced)", errno)

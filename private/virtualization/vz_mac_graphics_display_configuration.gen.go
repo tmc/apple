@@ -3,121 +3,55 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacGraphicsDisplayConfiguration] class.
-var (
-	_VZMacGraphicsDisplayConfigurationClass     VZMacGraphicsDisplayConfigurationClass
-	_VZMacGraphicsDisplayConfigurationClassOnce sync.Once
-)
-
-func getVZMacGraphicsDisplayConfigurationClass() VZMacGraphicsDisplayConfigurationClass {
-	_VZMacGraphicsDisplayConfigurationClassOnce.Do(func() {
-		_VZMacGraphicsDisplayConfigurationClass = VZMacGraphicsDisplayConfigurationClass{class: objc.GetClass("VZMacGraphicsDisplayConfiguration")}
-	})
-	return _VZMacGraphicsDisplayConfigurationClass
-}
-
-// GetVZMacGraphicsDisplayConfigurationClass returns the class object for VZMacGraphicsDisplayConfiguration.
-func GetVZMacGraphicsDisplayConfigurationClass() VZMacGraphicsDisplayConfigurationClass {
-	return getVZMacGraphicsDisplayConfigurationClass()
-}
-
-type VZMacGraphicsDisplayConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacGraphicsDisplayConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacGraphicsDisplayConfigurationClass) Alloc() VZMacGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDisplayConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacGraphicsDisplayConfiguration extends [publicapi.VZMacGraphicsDisplayConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacGraphicsDisplayConfiguration{VZMacGraphicsDisplayConfiguration: x}
+//
 // # Methods
 //
+//   - [VZMacGraphicsDisplayConfiguration._setConnectionType]
+//   - [VZMacGraphicsDisplayConfiguration.SetConnectionType]
+//   - [VZMacGraphicsDisplayConfiguration.CanSetConnectionType]
+//   - [VZMacGraphicsDisplayConfiguration._setDisplayIdentifier]
+//   - [VZMacGraphicsDisplayConfiguration.SetDisplayIdentifier]
+//   - [VZMacGraphicsDisplayConfiguration.CanSetDisplayIdentifier]
+//   - [VZMacGraphicsDisplayConfiguration._setDisplayMode]
+//   - [VZMacGraphicsDisplayConfiguration.SetDisplayMode]
+//   - [VZMacGraphicsDisplayConfiguration.CanSetDisplayMode]
 //   - [VZMacGraphicsDisplayConfiguration._connectionType]
+//   - [VZMacGraphicsDisplayConfiguration.CanConnectionType]
+//   - [VZMacGraphicsDisplayConfiguration.ConnectionType]
 //   - [VZMacGraphicsDisplayConfiguration.Set_connectionType]
 //   - [VZMacGraphicsDisplayConfiguration._displayIdentifier]
+//   - [VZMacGraphicsDisplayConfiguration.CanDisplayIdentifier]
+//   - [VZMacGraphicsDisplayConfiguration.DisplayIdentifier]
 //   - [VZMacGraphicsDisplayConfiguration.Set_displayIdentifier]
 //   - [VZMacGraphicsDisplayConfiguration._displayMode]
+//   - [VZMacGraphicsDisplayConfiguration.CanDisplayMode]
+//   - [VZMacGraphicsDisplayConfiguration.DisplayMode]
 //   - [VZMacGraphicsDisplayConfiguration.Set_displayMode]
-//   - [VZMacGraphicsDisplayConfiguration._setConnectionType]
-//   - [VZMacGraphicsDisplayConfiguration._setDisplayIdentifier]
-//   - [VZMacGraphicsDisplayConfiguration._setDisplayMode]
 type VZMacGraphicsDisplayConfiguration struct {
-	VZGraphicsDisplayConfiguration
+	publicapi.VZMacGraphicsDisplayConfiguration
 }
 
-// VZMacGraphicsDisplayConfigurationFromID constructs a [VZMacGraphicsDisplayConfiguration] from an objc.ID.
-func VZMacGraphicsDisplayConfigurationFromID(id objc.ID) VZMacGraphicsDisplayConfiguration {
-	return VZMacGraphicsDisplayConfiguration{VZGraphicsDisplayConfiguration: VZGraphicsDisplayConfigurationFromID(id)}
-}
-
-// Ensure VZMacGraphicsDisplayConfiguration implements IVZMacGraphicsDisplayConfiguration.
-var _ IVZMacGraphicsDisplayConfiguration = VZMacGraphicsDisplayConfiguration{}
-
-// An interface definition for the [VZMacGraphicsDisplayConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZMacGraphicsDisplayConfiguration._connectionType]
-//   - [IVZMacGraphicsDisplayConfiguration.Set_connectionType]
-//   - [IVZMacGraphicsDisplayConfiguration._displayIdentifier]
-//   - [IVZMacGraphicsDisplayConfiguration.Set_displayIdentifier]
-//   - [IVZMacGraphicsDisplayConfiguration._displayMode]
-//   - [IVZMacGraphicsDisplayConfiguration.Set_displayMode]
-//   - [IVZMacGraphicsDisplayConfiguration._setConnectionType]
-//   - [IVZMacGraphicsDisplayConfiguration._setDisplayIdentifier]
-//   - [IVZMacGraphicsDisplayConfiguration._setDisplayMode]
-type IVZMacGraphicsDisplayConfiguration interface {
-	IVZGraphicsDisplayConfiguration
-
-	// Topic: Methods
-
-	_connectionType() int64
-	Set_connectionType(value int64)
-	_displayIdentifier() string
-	Set_displayIdentifier(value string)
-	_displayMode() int64
-	Set_displayMode(value int64)
-	_setConnectionType(type_ int64)
-	_setDisplayIdentifier(identifier objectivec.IObject)
-	_setDisplayMode(mode int64)
-}
-
-// Init initializes the instance.
-func (v VZMacGraphicsDisplayConfiguration) Init() VZMacGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDisplayConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacGraphicsDisplayConfiguration) Autorelease() VZMacGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDisplayConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacGraphicsDisplayConfiguration creates a new VZMacGraphicsDisplayConfiguration instance.
-func NewVZMacGraphicsDisplayConfiguration() VZMacGraphicsDisplayConfiguration {
-	class := getVZMacGraphicsDisplayConfigurationClass()
-	rv := objc.SendIfResponds[VZMacGraphicsDisplayConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacGraphicsDisplayConfiguration = VZMacGraphicsDisplayConfiguration{}
 
 func (v VZMacGraphicsDisplayConfiguration) _setConnectionType(type_ int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setConnectionType:"), type_)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetConnectionType is an exported wrapper for the private method _setConnectionType.
 func (v VZMacGraphicsDisplayConfiguration) SetConnectionType(type_ int64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setConnectionType:")) {
@@ -128,6 +62,8 @@ func (v VZMacGraphicsDisplayConfiguration) SetConnectionType(type_ int64) error 
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetConnectionType reports whether the receiver responds to the private selector _setConnectionType:.
 func (v VZMacGraphicsDisplayConfiguration) CanSetConnectionType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setConnectionType:"))
@@ -136,6 +72,8 @@ func (v VZMacGraphicsDisplayConfiguration) _setDisplayIdentifier(identifier obje
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayIdentifier:"), identifier)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDisplayIdentifier is an exported wrapper for the private method _setDisplayIdentifier.
 func (v VZMacGraphicsDisplayConfiguration) SetDisplayIdentifier(identifier objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayIdentifier:")) {
@@ -146,6 +84,8 @@ func (v VZMacGraphicsDisplayConfiguration) SetDisplayIdentifier(identifier objec
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDisplayIdentifier reports whether the receiver responds to the private selector _setDisplayIdentifier:.
 func (v VZMacGraphicsDisplayConfiguration) CanSetDisplayIdentifier() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayIdentifier:"))
@@ -154,6 +94,8 @@ func (v VZMacGraphicsDisplayConfiguration) _setDisplayMode(mode int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayMode:"), mode)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDisplayMode is an exported wrapper for the private method _setDisplayMode.
 func (v VZMacGraphicsDisplayConfiguration) SetDisplayMode(mode int64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayMode:")) {
@@ -164,6 +106,8 @@ func (v VZMacGraphicsDisplayConfiguration) SetDisplayMode(mode int64) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDisplayMode reports whether the receiver responds to the private selector _setDisplayMode:.
 func (v VZMacGraphicsDisplayConfiguration) CanSetDisplayMode() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayMode:"))
@@ -174,11 +118,15 @@ func (v VZMacGraphicsDisplayConfiguration) _connectionType() int64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConnectionType reports whether the receiver responds to the private selector _connectionType.
 func (v VZMacGraphicsDisplayConfiguration) CanConnectionType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_connectionType"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ConnectionType is an exported wrapper for the private property _connectionType.
 func (v VZMacGraphicsDisplayConfiguration) ConnectionType() (int64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_connectionType")) {
@@ -186,6 +134,8 @@ func (v VZMacGraphicsDisplayConfiguration) ConnectionType() (int64, error) {
 	}
 	return v._connectionType(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDisplayConfiguration) Set_connectionType(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setConnectionType:"), value)
 }
@@ -194,11 +144,15 @@ func (v VZMacGraphicsDisplayConfiguration) _displayIdentifier() string {
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDisplayIdentifier reports whether the receiver responds to the private selector _displayIdentifier.
 func (v VZMacGraphicsDisplayConfiguration) CanDisplayIdentifier() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_displayIdentifier"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DisplayIdentifier is an exported wrapper for the private property _displayIdentifier.
 func (v VZMacGraphicsDisplayConfiguration) DisplayIdentifier() (string, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_displayIdentifier")) {
@@ -206,6 +160,8 @@ func (v VZMacGraphicsDisplayConfiguration) DisplayIdentifier() (string, error) {
 	}
 	return v._displayIdentifier(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDisplayConfiguration) Set_displayIdentifier(value string) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayIdentifier:"), objc.String(value))
 }
@@ -214,11 +170,15 @@ func (v VZMacGraphicsDisplayConfiguration) _displayMode() int64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDisplayMode reports whether the receiver responds to the private selector _displayMode.
 func (v VZMacGraphicsDisplayConfiguration) CanDisplayMode() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_displayMode"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DisplayMode is an exported wrapper for the private property _displayMode.
 func (v VZMacGraphicsDisplayConfiguration) DisplayMode() (int64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_displayMode")) {
@@ -226,6 +186,8 @@ func (v VZMacGraphicsDisplayConfiguration) DisplayMode() (int64, error) {
 	}
 	return v._displayMode(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDisplayConfiguration) Set_displayMode(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayMode:"), value)
 }

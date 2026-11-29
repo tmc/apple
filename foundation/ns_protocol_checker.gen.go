@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -164,7 +165,7 @@ func NewProtocolChecker() NSProtocolChecker {
 // See: https://developer.apple.com/documentation/Foundation/NSProtocolChecker/init(target:protocol:)
 func NewNSProtocolCheckerWithTargetProtocol(anObject objectivec.NSObject, aProtocol *objectivec.Protocol) NSProtocolChecker {
 	instance := getNSProtocolCheckerClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:protocol:"), anObject, aProtocol.ID)
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:protocol:"), anObject, unsafe.Pointer(aProtocol))
 	return NSProtocolCheckerFromID(rv)
 }
 
@@ -188,7 +189,7 @@ func NewProtocolCheckerWithTargetProtocol(anObject objectivec.NSObject, aProtoco
 //
 // See: https://developer.apple.com/documentation/Foundation/NSProtocolChecker/init(target:protocol:)
 func (p NSProtocolChecker) InitWithTargetProtocol(anObject objectivec.NSObject, aProtocol *objectivec.Protocol) NSProtocolChecker {
-	rv := objc.Send[NSProtocolChecker](p.ID, objc.Sel("initWithTarget:protocol:"), anObject, aProtocol.ID)
+	rv := objc.Send[NSProtocolChecker](p.ID, objc.Sel("initWithTarget:protocol:"), anObject, unsafe.Pointer(aProtocol))
 	return rv
 }
 
@@ -202,7 +203,7 @@ func (p NSProtocolChecker) InitWithTargetProtocol(anObject objectivec.NSObject, 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSProtocolChecker/protocolCheckerWithTarget:protocol:
 func (_NSProtocolCheckerClass NSProtocolCheckerClass) ProtocolCheckerWithTargetProtocol(anObject objectivec.NSObject, aProtocol *objectivec.Protocol) NSProtocolChecker {
-	rv := objc.Send[objc.ID](objc.ID(_NSProtocolCheckerClass.class), objc.Sel("protocolCheckerWithTarget:protocol:"), anObject, aProtocol.ID)
+	rv := objc.Send[objc.ID](objc.ID(_NSProtocolCheckerClass.class), objc.Sel("protocolCheckerWithTarget:protocol:"), anObject, unsafe.Pointer(aProtocol))
 	return NSProtocolCheckerFromID(rv)
 }
 
@@ -211,11 +212,7 @@ func (_NSProtocolCheckerClass NSProtocolCheckerClass) ProtocolCheckerWithTargetP
 // See: https://developer.apple.com/documentation/Foundation/NSProtocolChecker/protocol
 func (p NSProtocolChecker) Protocol() *objectivec.Protocol {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("protocol"))
-	if rv == 0 {
-		return nil
-	}
-	val := objectivec.ProtocolFromID(objc.ID(rv))
-	return &val
+	return objectivec.ProtocolFromID(objc.ID(rv))
 }
 
 // Returns the target of the receiver.

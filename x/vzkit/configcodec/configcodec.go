@@ -1,8 +1,12 @@
+//go:build darwin
+
 package configcodec
 
 import (
 	"fmt"
 	"unsafe"
+
+	"github.com/tmc/apple/virtualization"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -141,7 +145,7 @@ func (d Decoder) Decode(data []byte, format Format) (pvz.VZVirtualMachineConfigu
 	if decoded == nil || decoded.GetID() == 0 {
 		return pvz.VZVirtualMachineConfiguration{}, fmt.Errorf("decode configuration: empty result")
 	}
-	return pvz.VZVirtualMachineConfigurationFromID(decoded.GetID()), nil
+	return pvz.VZVirtualMachineConfiguration{VZVirtualMachineConfiguration: virtualization.VZVirtualMachineConfigurationFromID(decoded.GetID())}, nil
 }
 
 // Decode decodes bytes into a VM configuration using the default decoder.
@@ -207,7 +211,7 @@ type StartOptions struct {
 
 // NewStartOptions creates default start options.
 func NewStartOptions() StartOptions {
-	return StartOptions{raw: pvz.NewVZVirtualMachineStartOptions()}
+	return StartOptions{raw: pvz.VZVirtualMachineStartOptions{VZVirtualMachineStartOptions: virtualization.NewVZVirtualMachineStartOptions()}}
 }
 
 // NewStartOptionsFrom creates start options and applies the requested classes.
@@ -250,7 +254,7 @@ type MacStartOptions struct {
 
 // NewMacStartOptions creates macOS start options.
 func NewMacStartOptions() MacStartOptions {
-	return MacStartOptions{raw: pvz.NewVZMacOSVirtualMachineStartOptions()}
+	return MacStartOptions{raw: pvz.VZMacOSVirtualMachineStartOptions{VZMacOSVirtualMachineStartOptions: virtualization.NewVZMacOSVirtualMachineStartOptions()}}
 }
 
 // NewMacStartOptionsFrom creates macOS start options and applies the requested flags.

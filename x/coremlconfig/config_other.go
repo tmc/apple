@@ -14,6 +14,9 @@ type Config struct{}
 // NewConfig creates a default model configuration targeting all compute units.
 func NewConfig() *Config { return &Config{} }
 
+// Close releases the underlying MLModelConfiguration.
+func (c *Config) Close() error { return nil }
+
 // SetComputeUnits sets which processing units the model may use.
 func (c *Config) SetComputeUnits(_ int) {}
 

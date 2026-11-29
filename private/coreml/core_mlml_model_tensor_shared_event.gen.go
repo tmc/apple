@@ -22,30 +22,40 @@ func getCoreMLMLModelTensorSharedEventClass() CoreMLMLModelTensorSharedEventClas
 	return _CoreMLMLModelTensorSharedEventClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLMLModelTensorSharedEventClass returns the class object for CoreML.MLModelTensorSharedEvent.
 func GetCoreMLMLModelTensorSharedEventClass() CoreMLMLModelTensorSharedEventClass {
 	return getCoreMLMLModelTensorSharedEventClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLModelTensorSharedEventClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLMLModelTensorSharedEventClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLMLModelTensorSharedEventClass) Alloc() CoreMLMLModelTensorSharedEvent {
 	rv := objc.SendIfResponds[CoreMLMLModelTensorSharedEvent](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLModelTensorSharedEvent struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLMLModelTensorSharedEventFromID constructs a [CoreMLMLModelTensorSharedEvent] from an objc.ID.
 func CoreMLMLModelTensorSharedEventFromID(id objc.ID) CoreMLMLModelTensorSharedEvent {
 	return CoreMLMLModelTensorSharedEvent{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func CoreMLMLModelTensorSharedEventFromID(id objc.ID) CoreMLMLModelTensorSharedE
 // Ensure CoreMLMLModelTensorSharedEvent implements ICoreMLMLModelTensorSharedEvent.
 var _ ICoreMLMLModelTensorSharedEvent = CoreMLMLModelTensorSharedEvent{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLMLModelTensorSharedEvent] class.
 type ICoreMLMLModelTensorSharedEvent interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLModelTensorSharedEvent) Autorelease() CoreMLMLModelTensorSharedEvent {
 	rv := objc.SendIfResponds[CoreMLMLModelTensorSharedEvent](c.ID, objc.Sel("autorelease"))

@@ -3,139 +3,53 @@
 package avfaudio
 
 import (
-	"sync"
-	"unsafe"
-
-	"github.com/tmc/apple/foundation"
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 )
 
-// The class instance for the [AVAudioMixerNode] class.
-var (
-	_AVAudioMixerNodeClass     AVAudioMixerNodeClass
-	_AVAudioMixerNodeClassOnce sync.Once
-)
-
-func getAVAudioMixerNodeClass() AVAudioMixerNodeClass {
-	_AVAudioMixerNodeClassOnce.Do(func() {
-		_AVAudioMixerNodeClass = AVAudioMixerNodeClass{class: objc.GetClass("AVAudioMixerNode")}
-	})
-	return _AVAudioMixerNodeClass
-}
-
-// GetAVAudioMixerNodeClass returns the class object for AVAudioMixerNode.
-func GetAVAudioMixerNodeClass() AVAudioMixerNodeClass {
-	return getAVAudioMixerNodeClass()
-}
-
-type AVAudioMixerNodeClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVAudioMixerNodeClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioMixerNodeClass) Alloc() AVAudioMixerNode {
-	rv := objc.SendIfResponds[AVAudioMixerNode](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioMixerNode extends [publicapi.AVAudioMixerNode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioMixerNode{AVAudioMixerNode: x}
+//
 // # Methods
 //
 //   - [AVAudioMixerNode.InputConnected]
 //   - [AVAudioMixerNode.SetInputPanBus]
 //   - [AVAudioMixerNode.SetInputVolumeBus]
-//   - [AVAudioMixerNode.DebugDescription]
-//   - [AVAudioMixerNode.Description]
 //   - [AVAudioMixerNode.Hash]
 //   - [AVAudioMixerNode.Superclass]
 type AVAudioMixerNode struct {
-	AVAudioNode
+	publicapi.AVAudioMixerNode
 }
 
-// AVAudioMixerNodeFromID constructs a [AVAudioMixerNode] from an objc.ID.
-func AVAudioMixerNodeFromID(id objc.ID) AVAudioMixerNode {
-	return AVAudioMixerNode{AVAudioNode: AVAudioNodeFromID(id)}
-}
+var _ publicapi.IAVAudioMixerNode = AVAudioMixerNode{}
 
-// Ensure AVAudioMixerNode implements IAVAudioMixerNode.
-var _ IAVAudioMixerNode = AVAudioMixerNode{}
-
-// An interface definition for the [AVAudioMixerNode] class.
-//
-// # Methods
-//
-//   - [IAVAudioMixerNode.InputConnected]
-//   - [IAVAudioMixerNode.SetInputPanBus]
-//   - [IAVAudioMixerNode.SetInputVolumeBus]
-//   - [IAVAudioMixerNode.DebugDescription]
-//   - [IAVAudioMixerNode.Description]
-//   - [IAVAudioMixerNode.Hash]
-//   - [IAVAudioMixerNode.Superclass]
-type IAVAudioMixerNode interface {
-	IAVAudioNode
-
-	// Topic: Methods
-
-	InputConnected(connected uint64)
-	SetInputPanBus(pan float32, bus uint64)
-	SetInputVolumeBus(volume float32, bus uint64)
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (a AVAudioMixerNode) Init() AVAudioMixerNode {
-	rv := objc.SendIfResponds[AVAudioMixerNode](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioMixerNode) Autorelease() AVAudioMixerNode {
-	rv := objc.SendIfResponds[AVAudioMixerNode](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioMixerNode creates a new AVAudioMixerNode instance.
-func NewAVAudioMixerNode() AVAudioMixerNode {
-	class := getAVAudioMixerNodeClass()
-	rv := objc.SendIfResponds[AVAudioMixerNode](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioMixerNodeWithImpl(impl unsafe.Pointer) AVAudioMixerNode {
-	instance := getAVAudioMixerNodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
-	return AVAudioMixerNodeFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioMixerNode) InputConnected(connected uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("inputConnected:"), connected)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioMixerNode) SetInputPanBus(pan float32, bus uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setInputPan:bus:"), pan, bus)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioMixerNode) SetInputVolumeBus(volume float32, bus uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setInputVolume:bus:"), volume, bus)
 }
 
-func (a AVAudioMixerNode) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (a AVAudioMixerNode) Description() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioMixerNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioMixerNode) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
 	return rv

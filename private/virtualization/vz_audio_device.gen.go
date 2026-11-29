@@ -22,26 +22,35 @@ func getVZAudioDeviceClass() VZAudioDeviceClass {
 	return _VZAudioDeviceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZAudioDeviceClass returns the class object for _VZAudioDevice.
 func GetVZAudioDeviceClass() VZAudioDeviceClass {
 	return getVZAudioDeviceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZAudioDeviceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZAudioDeviceClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZAudioDeviceClass) Alloc() VZAudioDevice {
 	rv := objc.SendIfResponds[VZAudioDevice](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZAudioDevice._initWithVirtualMachineAudioDeviceIndex]
@@ -49,6 +58,8 @@ type VZAudioDevice struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZAudioDeviceFromID constructs a [VZAudioDevice] from an objc.ID.
 func VZAudioDeviceFromID(id objc.ID) VZAudioDevice {
 	return VZAudioDevice{objectivec.Object{ID: id}}
@@ -57,6 +68,8 @@ func VZAudioDeviceFromID(id objc.ID) VZAudioDevice {
 // Ensure VZAudioDevice implements IVZAudioDevice.
 var _ IVZAudioDevice = VZAudioDevice{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZAudioDevice] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZAudioDevice interface {
 	_initWithVirtualMachineAudioDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZAudioDevice) Init() VZAudioDevice {
 	rv := objc.SendIfResponds[VZAudioDevice](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZAudioDevice) Autorelease() VZAudioDevice {
 	rv := objc.SendIfResponds[VZAudioDevice](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZAudioDevice creates a new VZAudioDevice instance.
 func NewVZAudioDevice() VZAudioDevice {
 	class := getVZAudioDeviceClass()
@@ -94,6 +113,8 @@ func (v VZAudioDevice) _initWithVirtualMachineAudioDeviceIndex(machine objective
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineAudioDeviceIndex is an exported wrapper for the private method _initWithVirtualMachineAudioDeviceIndex.
 func (v VZAudioDevice) InitWithVirtualMachineAudioDeviceIndex(machine objectivec.IObject, index uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:audioDeviceIndex:")) {
@@ -103,6 +124,8 @@ func (v VZAudioDevice) InitWithVirtualMachineAudioDeviceIndex(machine objectivec
 	return v._initWithVirtualMachineAudioDeviceIndex(machine, index), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineAudioDeviceIndex reports whether the receiver responds to the private selector _initWithVirtualMachine:audioDeviceIndex:.
 func (v VZAudioDevice) CanInitWithVirtualMachineAudioDeviceIndex() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:audioDeviceIndex:"))

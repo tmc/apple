@@ -1,3 +1,5 @@
+//go:build darwin
+
 package vm
 
 import (
@@ -41,7 +43,7 @@ func doInitRunLoop() error {
 	if err != nil {
 		return fmt.Errorf("vzkit/vm: resolve kCFRunLoopDefaultMode: %w", err)
 	}
-	kCFRunLoopDefaultMode = *(*uintptr)(unsafe.Pointer(sym))
+	kCFRunLoopDefaultMode = **(**uintptr)(unsafe.Pointer(&sym))
 	return nil
 }
 

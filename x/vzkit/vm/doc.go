@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package vm provides the core runtime helpers for Apple Virtualization VMs.
 //
 // It is the smallest useful set of abstractions for working with a running VM:

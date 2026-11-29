@@ -15,12 +15,169 @@ func reduce(dst, src []byte, dtype DType, op ReduceOp) error {
 	if !op.valid() || len(dst) != len(src) || len(src)%width != 0 {
 		return fmt.Errorf("reduce shape: %w", ErrProtocol)
 	}
+	switch op {
+	case Sum:
+		switch dtype {
+		case Int8, UInt8:
+			reduceUint8Sum(dst, src)
+			return nil
+		case Float16:
+			reduceFloat16Sum(dst, src)
+			return nil
+		case BFloat16:
+			reduceBFloat16Sum(dst, src)
+			return nil
+		case Float32, Complex64:
+			reduceFloat32Sum(dst, src)
+			return nil
+		case Int32, UInt32:
+			reduceUint32Sum(dst, src)
+			return nil
+		case Int64, UInt64:
+			reduceUint64Sum(dst, src)
+			return nil
+		}
+	case Max:
+		switch dtype {
+		case Float16:
+			reduceFloat16Max(dst, src)
+			return nil
+		case BFloat16:
+			reduceBFloat16Max(dst, src)
+			return nil
+		case Float32:
+			reduceFloat32Max(dst, src)
+			return nil
+		case Int32:
+			reduceInt32Max(dst, src)
+			return nil
+		case UInt32:
+			reduceUint32Max(dst, src)
+			return nil
+		case Int64:
+			reduceInt64Max(dst, src)
+			return nil
+		case UInt64:
+			reduceUint64Max(dst, src)
+			return nil
+		}
+	case Min:
+		switch dtype {
+		case Float16:
+			reduceFloat16Min(dst, src)
+			return nil
+		case BFloat16:
+			reduceBFloat16Min(dst, src)
+			return nil
+		case Float32:
+			reduceFloat32Min(dst, src)
+			return nil
+		case Int32:
+			reduceInt32Min(dst, src)
+			return nil
+		case UInt32:
+			reduceUint32Min(dst, src)
+			return nil
+		case Int64:
+			reduceInt64Min(dst, src)
+			return nil
+		case UInt64:
+			reduceUint64Min(dst, src)
+			return nil
+		}
+	}
 	for i := 0; i < len(dst); i += width {
 		if err := reduceValue(dst[i:i+width], src[i:i+width], dtype, op); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// fuseReduce computes dst[i] = op(a[i], b[i]) in a single pass for all
+// vectorized (dtype, op) pairs. dst may be disjoint from a and b, or share
+// the exact same starting address as a or b. It returns handled=false for
+// dtypes/ops without a dedicated 3-operand kernel.
+func fuseReduce(dst, a, b []byte, dtype DType, op ReduceOp) (bool, error) {
+	width, err := dtype.Size()
+	if err != nil {
+		return false, err
+	}
+	if !op.valid() || len(dst) != len(a) || len(dst) != len(b) || len(a)%width != 0 {
+		return false, fmt.Errorf("fuse reduce shape: %w", ErrProtocol)
+	}
+	switch op {
+	case Sum:
+		switch dtype {
+		case Int8, UInt8:
+			fuseUint8Sum(dst, a, b)
+			return true, nil
+		case Float16:
+			fuseFloat16Sum(dst, a, b)
+			return true, nil
+		case BFloat16:
+			fuseBFloat16Sum(dst, a, b)
+			return true, nil
+		case Float32, Complex64:
+			fuseFloat32Sum(dst, a, b)
+			return true, nil
+		case Int32, UInt32:
+			fuseUint32Sum(dst, a, b)
+			return true, nil
+		case Int64, UInt64:
+			fuseUint64Sum(dst, a, b)
+			return true, nil
+		}
+	case Max:
+		switch dtype {
+		case Float16:
+			fuseFloat16Max(dst, a, b)
+			return true, nil
+		case BFloat16:
+			fuseBFloat16Max(dst, a, b)
+			return true, nil
+		case Float32:
+			fuseFloat32Max(dst, a, b)
+			return true, nil
+		case Int32:
+			fuseInt32Max(dst, a, b)
+			return true, nil
+		case UInt32:
+			fuseUint32Max(dst, a, b)
+			return true, nil
+		case Int64:
+			fuseInt64Max(dst, a, b)
+			return true, nil
+		case UInt64:
+			fuseUint64Max(dst, a, b)
+			return true, nil
+		}
+	case Min:
+		switch dtype {
+		case Float16:
+			fuseFloat16Min(dst, a, b)
+			return true, nil
+		case BFloat16:
+			fuseBFloat16Min(dst, a, b)
+			return true, nil
+		case Float32:
+			fuseFloat32Min(dst, a, b)
+			return true, nil
+		case Int32:
+			fuseInt32Min(dst, a, b)
+			return true, nil
+		case UInt32:
+			fuseUint32Min(dst, a, b)
+			return true, nil
+		case Int64:
+			fuseInt64Min(dst, a, b)
+			return true, nil
+		case UInt64:
+			fuseUint64Min(dst, a, b)
+			return true, nil
+		}
+	}
+	return false, nil
 }
 
 // reduceRankMajor reduces equally sized rank-major blocks in ascending rank
@@ -30,13 +187,333 @@ func reduceRankMajor(dst, gathered []byte, size, blockSize int, dtype DType, op 
 	if size < 2 || blockSize < 0 || len(dst) != blockSize || len(gathered) != size*blockSize {
 		return fmt.Errorf("rank-major reduce shape: %w", ErrProtocol)
 	}
-	copy(dst, gathered[:blockSize])
-	for rank := 1; rank < size; rank++ {
+	a := gathered[:blockSize]
+	b := gathered[blockSize : 2*blockSize]
+	handled, err := fuseReduce(dst, a, b, dtype, op)
+	if err != nil {
+		return err
+	}
+	startRank := 2
+	if !handled {
+		copy(dst, a)
+		startRank = 1
+	}
+	for rank := startRank; rank < size; rank++ {
 		if err := reduce(dst, gathered[rank*blockSize:(rank+1)*blockSize], dtype, op); err != nil {
 			return fmt.Errorf("reduce rank %d: %w", rank, err)
 		}
 	}
 	return nil
+}
+
+func reduceUint8SumScalar(dst, src []byte) {
+	fuseUint8SumScalar(dst, dst, src)
+}
+
+func fuseUint8SumScalar(dst, a, b []byte) {
+	const highBits = uint64(0x8080808080808080)
+	const lowBits = uint64(0x7f7f7f7f7f7f7f7f)
+	i := 0
+	for ; i+8 <= len(a); i += 8 {
+		x := binary.LittleEndian.Uint64(a[i:])
+		y := binary.LittleEndian.Uint64(b[i:])
+		binary.LittleEndian.PutUint64(dst[i:], ((x&lowBits)+(y&lowBits))^((x^y)&highBits))
+	}
+	for ; i < len(a); i++ {
+		dst[i] = a[i] + b[i]
+	}
+}
+
+func reduceFloat16SumScalar(dst, src []byte) {
+	fuseFloat16SumScalar(dst, dst, src)
+}
+
+func fuseFloat16SumScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if result, ok := halfSumNaN(av, bv); ok {
+			binary.LittleEndian.PutUint16(dst[i:], result)
+			continue
+		}
+		binary.LittleEndian.PutUint16(dst[i:], float32ToHalf(halfToFloat32(av)+halfToFloat32(bv)))
+	}
+}
+
+func reduceFloat16MaxScalar(dst, src []byte) {
+	fuseFloat16MaxScalar(dst, dst, src)
+}
+
+func fuseFloat16MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if halfToFloat32(av) > halfToFloat32(bv) {
+			binary.LittleEndian.PutUint16(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint16(dst[i:], bv)
+		}
+	}
+}
+
+func reduceFloat16MinScalar(dst, src []byte) {
+	fuseFloat16MinScalar(dst, dst, src)
+}
+
+func fuseFloat16MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if halfToFloat32(av) < halfToFloat32(bv) {
+			binary.LittleEndian.PutUint16(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint16(dst[i:], bv)
+		}
+	}
+}
+
+func reduceBFloat16SumScalar(dst, src []byte) {
+	fuseBFloat16SumScalar(dst, dst, src)
+}
+
+func fuseBFloat16SumScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if result, ok := bfloat16SumNaN(av, bv); ok {
+			binary.LittleEndian.PutUint16(dst[i:], result)
+			continue
+		}
+		binary.LittleEndian.PutUint16(dst[i:], float32ToBFloat16(bfloat16ToFloat32(av)+bfloat16ToFloat32(bv)))
+	}
+}
+
+func reduceBFloat16MaxScalar(dst, src []byte) {
+	fuseBFloat16MaxScalar(dst, dst, src)
+}
+
+func fuseBFloat16MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if bfloat16ToFloat32(av) > bfloat16ToFloat32(bv) {
+			binary.LittleEndian.PutUint16(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint16(dst[i:], bv)
+		}
+	}
+}
+
+func reduceBFloat16MinScalar(dst, src []byte) {
+	fuseBFloat16MinScalar(dst, dst, src)
+}
+
+func fuseBFloat16MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 2 {
+		av := binary.LittleEndian.Uint16(a[i:])
+		bv := binary.LittleEndian.Uint16(b[i:])
+		if bfloat16ToFloat32(av) < bfloat16ToFloat32(bv) {
+			binary.LittleEndian.PutUint16(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint16(dst[i:], bv)
+		}
+	}
+}
+
+func reduceFloat32SumScalar(dst, src []byte) {
+	fuseFloat32SumScalar(dst, dst, src)
+}
+
+func fuseFloat32SumScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := binary.LittleEndian.Uint32(a[i:])
+		bv := binary.LittleEndian.Uint32(b[i:])
+		if result, ok := float32SumNaN(av, bv); ok {
+			binary.LittleEndian.PutUint32(dst[i:], result)
+			continue
+		}
+		binary.LittleEndian.PutUint32(dst[i:], math.Float32bits(math.Float32frombits(av)+math.Float32frombits(bv)))
+	}
+}
+
+func reduceFloat32MaxScalar(dst, src []byte) {
+	fuseFloat32MaxScalar(dst, dst, src)
+}
+
+func fuseFloat32MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := binary.LittleEndian.Uint32(a[i:])
+		bv := binary.LittleEndian.Uint32(b[i:])
+		if math.Float32frombits(av) > math.Float32frombits(bv) {
+			binary.LittleEndian.PutUint32(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], bv)
+		}
+	}
+}
+
+func reduceFloat32MinScalar(dst, src []byte) {
+	fuseFloat32MinScalar(dst, dst, src)
+}
+
+func fuseFloat32MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := binary.LittleEndian.Uint32(a[i:])
+		bv := binary.LittleEndian.Uint32(b[i:])
+		if math.Float32frombits(av) < math.Float32frombits(bv) {
+			binary.LittleEndian.PutUint32(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], bv)
+		}
+	}
+}
+
+func reduceUint32SumScalar(dst, src []byte) {
+	fuseUint32SumScalar(dst, dst, src)
+}
+
+func fuseUint32SumScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		binary.LittleEndian.PutUint32(dst[i:], binary.LittleEndian.Uint32(a[i:])+binary.LittleEndian.Uint32(b[i:]))
+	}
+}
+
+func reduceInt32MaxScalar(dst, src []byte) {
+	fuseInt32MaxScalar(dst, dst, src)
+}
+
+func fuseInt32MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := int32(binary.LittleEndian.Uint32(a[i:]))
+		bv := int32(binary.LittleEndian.Uint32(b[i:]))
+		if av > bv {
+			binary.LittleEndian.PutUint32(dst[i:], uint32(av))
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], uint32(bv))
+		}
+	}
+}
+
+func reduceInt32MinScalar(dst, src []byte) {
+	fuseInt32MinScalar(dst, dst, src)
+}
+
+func fuseInt32MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := int32(binary.LittleEndian.Uint32(a[i:]))
+		bv := int32(binary.LittleEndian.Uint32(b[i:]))
+		if av < bv {
+			binary.LittleEndian.PutUint32(dst[i:], uint32(av))
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], uint32(bv))
+		}
+	}
+}
+
+func reduceUint32MaxScalar(dst, src []byte) {
+	fuseUint32MaxScalar(dst, dst, src)
+}
+
+func fuseUint32MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := binary.LittleEndian.Uint32(a[i:])
+		bv := binary.LittleEndian.Uint32(b[i:])
+		if av > bv {
+			binary.LittleEndian.PutUint32(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], bv)
+		}
+	}
+}
+
+func reduceUint32MinScalar(dst, src []byte) {
+	fuseUint32MinScalar(dst, dst, src)
+}
+
+func fuseUint32MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 4 {
+		av := binary.LittleEndian.Uint32(a[i:])
+		bv := binary.LittleEndian.Uint32(b[i:])
+		if av < bv {
+			binary.LittleEndian.PutUint32(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint32(dst[i:], bv)
+		}
+	}
+}
+
+func reduceUint64SumScalar(dst, src []byte) {
+	fuseUint64SumScalar(dst, dst, src)
+}
+
+func fuseUint64SumScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 8 {
+		binary.LittleEndian.PutUint64(dst[i:], binary.LittleEndian.Uint64(a[i:])+binary.LittleEndian.Uint64(b[i:]))
+	}
+}
+
+func reduceInt64MaxScalar(dst, src []byte) {
+	fuseInt64MaxScalar(dst, dst, src)
+}
+
+func fuseInt64MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 8 {
+		av := int64(binary.LittleEndian.Uint64(a[i:]))
+		bv := int64(binary.LittleEndian.Uint64(b[i:]))
+		if av > bv {
+			binary.LittleEndian.PutUint64(dst[i:], uint64(av))
+		} else {
+			binary.LittleEndian.PutUint64(dst[i:], uint64(bv))
+		}
+	}
+}
+
+func reduceInt64MinScalar(dst, src []byte) {
+	fuseInt64MinScalar(dst, dst, src)
+}
+
+func fuseInt64MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 8 {
+		av := int64(binary.LittleEndian.Uint64(a[i:]))
+		bv := int64(binary.LittleEndian.Uint64(b[i:]))
+		if av < bv {
+			binary.LittleEndian.PutUint64(dst[i:], uint64(av))
+		} else {
+			binary.LittleEndian.PutUint64(dst[i:], uint64(bv))
+		}
+	}
+}
+
+func reduceUint64MaxScalar(dst, src []byte) {
+	fuseUint64MaxScalar(dst, dst, src)
+}
+
+func fuseUint64MaxScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 8 {
+		av := binary.LittleEndian.Uint64(a[i:])
+		bv := binary.LittleEndian.Uint64(b[i:])
+		if av > bv {
+			binary.LittleEndian.PutUint64(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint64(dst[i:], bv)
+		}
+	}
+}
+
+func reduceUint64MinScalar(dst, src []byte) {
+	fuseUint64MinScalar(dst, dst, src)
+}
+
+func fuseUint64MinScalar(dst, a, b []byte) {
+	for i := 0; i < len(a); i += 8 {
+		av := binary.LittleEndian.Uint64(a[i:])
+		bv := binary.LittleEndian.Uint64(b[i:])
+		if av < bv {
+			binary.LittleEndian.PutUint64(dst[i:], av)
+		} else {
+			binary.LittleEndian.PutUint64(dst[i:], bv)
+		}
+	}
 }
 
 func reduceValue(dst, src []byte, dtype DType, op ReduceOp) error {
@@ -152,6 +629,11 @@ func reduceValue(dst, src []byte, dtype DType, op ReduceOp) error {
 
 func halfSumNaN(a, b uint16) (uint16, bool) {
 	for _, value := range [2]uint16{a, b} {
+		if value&0x7e00 == 0x7c00 && value&0x01ff != 0 {
+			return value | 0x0200, true
+		}
+	}
+	for _, value := range [2]uint16{a, b} {
 		if value&0x7c00 == 0x7c00 && value&0x03ff != 0 {
 			return value | 0x0200, true
 		}
@@ -161,7 +643,7 @@ func halfSumNaN(a, b uint16) (uint16, bool) {
 
 func bfloat16SumNaN(a, b uint16) (uint16, bool) {
 	for _, value := range [2]uint16{a, b} {
-		if value&0x7f80 == 0x7f80 && value&0x003f != 0 {
+		if value&0x7fc0 == 0x7f80 && value&0x003f != 0 {
 			return value | 0x0040, true
 		}
 	}
@@ -175,7 +657,7 @@ func bfloat16SumNaN(a, b uint16) (uint16, bool) {
 
 func float32SumNaN(a, b uint32) (uint32, bool) {
 	for _, value := range [2]uint32{a, b} {
-		if value&0x7f800000 == 0x7f800000 && value&0x003fffff != 0 {
+		if value&0x7fc00000 == 0x7f800000 && value&0x003fffff != 0 {
 			return value | 0x00400000, true
 		}
 	}

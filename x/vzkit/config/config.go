@@ -1,3 +1,5 @@
+//go:build darwin
+
 package config
 
 import vz "github.com/tmc/apple/virtualization"

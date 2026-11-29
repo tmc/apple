@@ -3,99 +3,29 @@
 package coreml
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLComputePlanCost] class.
-var (
-	_MLComputePlanCostClass     MLComputePlanCostClass
-	_MLComputePlanCostClassOnce sync.Once
-)
-
-func getMLComputePlanCostClass() MLComputePlanCostClass {
-	_MLComputePlanCostClassOnce.Do(func() {
-		_MLComputePlanCostClass = MLComputePlanCostClass{class: objc.GetClass("MLComputePlanCost")}
-	})
-	return _MLComputePlanCostClass
-}
-
-// GetMLComputePlanCostClass returns the class object for MLComputePlanCost.
-func GetMLComputePlanCostClass() MLComputePlanCostClass {
-	return getMLComputePlanCostClass()
-}
-
-type MLComputePlanCostClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLComputePlanCostClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLComputePlanCostClass) Alloc() MLComputePlanCost {
-	rv := objc.SendIfResponds[MLComputePlanCost](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLComputePlanCost extends [publicapi.MLComputePlanCost] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLComputePlanCost{MLComputePlanCost: x}
+//
 // # Methods
 //
 //   - [MLComputePlanCost.InitWithWeight]
 type MLComputePlanCost struct {
-	objectivec.Object
+	publicapi.MLComputePlanCost
 }
 
-// MLComputePlanCostFromID constructs a [MLComputePlanCost] from an objc.ID.
-func MLComputePlanCostFromID(id objc.ID) MLComputePlanCost {
-	return MLComputePlanCost{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLComputePlanCost = MLComputePlanCost{}
 
-// Ensure MLComputePlanCost implements IMLComputePlanCost.
-var _ IMLComputePlanCost = MLComputePlanCost{}
-
-// An interface definition for the [MLComputePlanCost] class.
-//
-// # Methods
-//
-//   - [IMLComputePlanCost.InitWithWeight]
-type IMLComputePlanCost interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithWeight(weight float64) MLComputePlanCost
-}
-
-// Init initializes the instance.
-func (m MLComputePlanCost) Init() MLComputePlanCost {
-	rv := objc.SendIfResponds[MLComputePlanCost](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLComputePlanCost) Autorelease() MLComputePlanCost {
-	rv := objc.SendIfResponds[MLComputePlanCost](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLComputePlanCost creates a new MLComputePlanCost instance.
-func NewMLComputePlanCost() MLComputePlanCost {
-	class := getMLComputePlanCostClass()
-	rv := objc.SendIfResponds[MLComputePlanCost](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLComputePlanCostWithWeight(weight float64) MLComputePlanCost {
-	instance := getMLComputePlanCostClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWeight:"), weight)
-	return MLComputePlanCostFromID(rv)
-}
-
-func (m MLComputePlanCost) InitWithWeight(weight float64) MLComputePlanCost {
-	rv := objc.SendIfResponds[MLComputePlanCost](m.ID, objc.Sel("initWithWeight:"), weight)
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLComputePlanCost) InitWithWeight(weight float64) publicapi.MLComputePlanCost {
+	rv := objc.SendIfResponds[publicapi.MLComputePlanCost](m.ID, objc.Sel("initWithWeight:"), weight)
 	return rv
 }

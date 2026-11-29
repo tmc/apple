@@ -68,9 +68,9 @@
 //   - [CSSearchableIndex] - An on-device index for your app’s searchable content.
 //   - [CSUserQuery] - A type you use to initiate searches from your interface and offer suggested text completions.
 //   - [CSSearchQuery] - A type you use to programmatically search the indexed app content.
-//   - [CSIndexExtensionRequestHandler] - An interface that implements an index-maintenance app extension.
 //   - [CSSearchableItem] - The details of your app-specific content that someone might search for on their devices.
 //   - [CSCustomAttributeKey] - A key associated with a custom attribute for a searchable item.
+//   - [CSIndexExtensionRequestHandler] - An interface that implements an index-maintenance app extension.
 //   - [CSUserQueryContext] - The configuration details to apply to a user query.
 //   - [CSPerson] - An object that represents a person in the context of search results.
 //   - [CSSearchQueryContext] - The behavior configuration to use for a search query.

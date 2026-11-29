@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZMacGraphicsDeviceConfiguration] class.
@@ -21,119 +22,82 @@ func getVZMacGraphicsDeviceConfigurationClass() VZMacGraphicsDeviceConfiguration
 	return _VZMacGraphicsDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMacGraphicsDeviceConfigurationClass returns the class object for VZMacGraphicsDeviceConfiguration.
 func GetVZMacGraphicsDeviceConfigurationClass() VZMacGraphicsDeviceConfigurationClass {
 	return getVZMacGraphicsDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMacGraphicsDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMacGraphicsDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacGraphicsDeviceConfigurationClass) Alloc() VZMacGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacGraphicsDeviceConfiguration extends [publicapi.VZMacGraphicsDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacGraphicsDeviceConfiguration{VZMacGraphicsDeviceConfiguration: x}
+//
 // # Methods
 //
+//   - [VZMacGraphicsDeviceConfiguration._setDeviceFeatureLevel]
+//   - [VZMacGraphicsDeviceConfiguration.SetDeviceFeatureLevel]
+//   - [VZMacGraphicsDeviceConfiguration.CanSetDeviceFeatureLevel]
+//   - [VZMacGraphicsDeviceConfiguration._setDisplayPortCount]
+//   - [VZMacGraphicsDeviceConfiguration.SetDisplayPortCount]
+//   - [VZMacGraphicsDeviceConfiguration.CanSetDisplayPortCount]
+//   - [VZMacGraphicsDeviceConfiguration._setEnableProcessIsolation]
+//   - [VZMacGraphicsDeviceConfiguration.SetEnableProcessIsolation]
+//   - [VZMacGraphicsDeviceConfiguration.CanSetEnableProcessIsolation]
+//   - [VZMacGraphicsDeviceConfiguration._setImplicitlyAddsVideoToolboxDevice]
+//   - [VZMacGraphicsDeviceConfiguration.SetImplicitlyAddsVideoToolboxDevice]
+//   - [VZMacGraphicsDeviceConfiguration.CanSetImplicitlyAddsVideoToolboxDevice]
+//   - [VZMacGraphicsDeviceConfiguration._setPrefersLowPower]
+//   - [VZMacGraphicsDeviceConfiguration.SetPrefersLowPower]
+//   - [VZMacGraphicsDeviceConfiguration.CanSetPrefersLowPower]
 //   - [VZMacGraphicsDeviceConfiguration._deviceFeatureLevel]
+//   - [VZMacGraphicsDeviceConfiguration.CanDeviceFeatureLevel]
+//   - [VZMacGraphicsDeviceConfiguration.DeviceFeatureLevel]
 //   - [VZMacGraphicsDeviceConfiguration.Set_deviceFeatureLevel]
 //   - [VZMacGraphicsDeviceConfiguration._displayPortCount]
+//   - [VZMacGraphicsDeviceConfiguration.CanDisplayPortCount]
+//   - [VZMacGraphicsDeviceConfiguration.DisplayPortCount]
 //   - [VZMacGraphicsDeviceConfiguration.Set_displayPortCount]
 //   - [VZMacGraphicsDeviceConfiguration._enableProcessIsolation]
+//   - [VZMacGraphicsDeviceConfiguration.CanEnableProcessIsolation]
+//   - [VZMacGraphicsDeviceConfiguration.EnableProcessIsolation]
 //   - [VZMacGraphicsDeviceConfiguration.Set_enableProcessIsolation]
 //   - [VZMacGraphicsDeviceConfiguration._implicitlyAddsVideoToolboxDevice]
+//   - [VZMacGraphicsDeviceConfiguration.CanImplicitlyAddsVideoToolboxDevice]
+//   - [VZMacGraphicsDeviceConfiguration.ImplicitlyAddsVideoToolboxDevice]
 //   - [VZMacGraphicsDeviceConfiguration.Set_implicitlyAddsVideoToolboxDevice]
 //   - [VZMacGraphicsDeviceConfiguration._prefersLowPower]
+//   - [VZMacGraphicsDeviceConfiguration.CanPrefersLowPower]
+//   - [VZMacGraphicsDeviceConfiguration.PrefersLowPower]
 //   - [VZMacGraphicsDeviceConfiguration.Set_prefersLowPower]
-//   - [VZMacGraphicsDeviceConfiguration._setDeviceFeatureLevel]
-//   - [VZMacGraphicsDeviceConfiguration._setDisplayPortCount]
-//   - [VZMacGraphicsDeviceConfiguration._setEnableProcessIsolation]
-//   - [VZMacGraphicsDeviceConfiguration._setImplicitlyAddsVideoToolboxDevice]
-//   - [VZMacGraphicsDeviceConfiguration._setPrefersLowPower]
 type VZMacGraphicsDeviceConfiguration struct {
-	VZGraphicsDeviceConfiguration
+	publicapi.VZMacGraphicsDeviceConfiguration
 }
 
-// VZMacGraphicsDeviceConfigurationFromID constructs a [VZMacGraphicsDeviceConfiguration] from an objc.ID.
-func VZMacGraphicsDeviceConfigurationFromID(id objc.ID) VZMacGraphicsDeviceConfiguration {
-	return VZMacGraphicsDeviceConfiguration{VZGraphicsDeviceConfiguration: VZGraphicsDeviceConfigurationFromID(id)}
-}
-
-// Ensure VZMacGraphicsDeviceConfiguration implements IVZMacGraphicsDeviceConfiguration.
-var _ IVZMacGraphicsDeviceConfiguration = VZMacGraphicsDeviceConfiguration{}
-
-// An interface definition for the [VZMacGraphicsDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZMacGraphicsDeviceConfiguration._deviceFeatureLevel]
-//   - [IVZMacGraphicsDeviceConfiguration.Set_deviceFeatureLevel]
-//   - [IVZMacGraphicsDeviceConfiguration._displayPortCount]
-//   - [IVZMacGraphicsDeviceConfiguration.Set_displayPortCount]
-//   - [IVZMacGraphicsDeviceConfiguration._enableProcessIsolation]
-//   - [IVZMacGraphicsDeviceConfiguration.Set_enableProcessIsolation]
-//   - [IVZMacGraphicsDeviceConfiguration._implicitlyAddsVideoToolboxDevice]
-//   - [IVZMacGraphicsDeviceConfiguration.Set_implicitlyAddsVideoToolboxDevice]
-//   - [IVZMacGraphicsDeviceConfiguration._prefersLowPower]
-//   - [IVZMacGraphicsDeviceConfiguration.Set_prefersLowPower]
-//   - [IVZMacGraphicsDeviceConfiguration._setDeviceFeatureLevel]
-//   - [IVZMacGraphicsDeviceConfiguration._setDisplayPortCount]
-//   - [IVZMacGraphicsDeviceConfiguration._setEnableProcessIsolation]
-//   - [IVZMacGraphicsDeviceConfiguration._setImplicitlyAddsVideoToolboxDevice]
-//   - [IVZMacGraphicsDeviceConfiguration._setPrefersLowPower]
-type IVZMacGraphicsDeviceConfiguration interface {
-	IVZGraphicsDeviceConfiguration
-
-	// Topic: Methods
-
-	_deviceFeatureLevel() int64
-	Set_deviceFeatureLevel(value int64)
-	_displayPortCount() uint64
-	Set_displayPortCount(value uint64)
-	_enableProcessIsolation() bool
-	Set_enableProcessIsolation(value bool)
-	_implicitlyAddsVideoToolboxDevice() bool
-	Set_implicitlyAddsVideoToolboxDevice(value bool)
-	_prefersLowPower() bool
-	Set_prefersLowPower(value bool)
-	_setDeviceFeatureLevel(level int64)
-	_setDisplayPortCount(count uint64)
-	_setEnableProcessIsolation(isolation bool)
-	_setImplicitlyAddsVideoToolboxDevice(device bool)
-	_setPrefersLowPower(power bool)
-}
-
-// Init initializes the instance.
-func (v VZMacGraphicsDeviceConfiguration) Init() VZMacGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacGraphicsDeviceConfiguration) Autorelease() VZMacGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZMacGraphicsDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacGraphicsDeviceConfiguration creates a new VZMacGraphicsDeviceConfiguration instance.
-func NewVZMacGraphicsDeviceConfiguration() VZMacGraphicsDeviceConfiguration {
-	class := getVZMacGraphicsDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZMacGraphicsDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacGraphicsDeviceConfiguration = VZMacGraphicsDeviceConfiguration{}
 
 func (v VZMacGraphicsDeviceConfiguration) _setDeviceFeatureLevel(level int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDeviceFeatureLevel:"), level)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDeviceFeatureLevel is an exported wrapper for the private method _setDeviceFeatureLevel.
 func (v VZMacGraphicsDeviceConfiguration) SetDeviceFeatureLevel(level int64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDeviceFeatureLevel:")) {
@@ -144,6 +108,8 @@ func (v VZMacGraphicsDeviceConfiguration) SetDeviceFeatureLevel(level int64) err
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDeviceFeatureLevel reports whether the receiver responds to the private selector _setDeviceFeatureLevel:.
 func (v VZMacGraphicsDeviceConfiguration) CanSetDeviceFeatureLevel() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDeviceFeatureLevel:"))
@@ -152,6 +118,8 @@ func (v VZMacGraphicsDeviceConfiguration) _setDisplayPortCount(count uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayPortCount:"), count)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDisplayPortCount is an exported wrapper for the private method _setDisplayPortCount.
 func (v VZMacGraphicsDeviceConfiguration) SetDisplayPortCount(count uint64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayPortCount:")) {
@@ -162,6 +130,8 @@ func (v VZMacGraphicsDeviceConfiguration) SetDisplayPortCount(count uint64) erro
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDisplayPortCount reports whether the receiver responds to the private selector _setDisplayPortCount:.
 func (v VZMacGraphicsDeviceConfiguration) CanSetDisplayPortCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayPortCount:"))
@@ -170,6 +140,8 @@ func (v VZMacGraphicsDeviceConfiguration) _setEnableProcessIsolation(isolation b
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setEnableProcessIsolation:"), isolation)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetEnableProcessIsolation is an exported wrapper for the private method _setEnableProcessIsolation.
 func (v VZMacGraphicsDeviceConfiguration) SetEnableProcessIsolation(isolation bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setEnableProcessIsolation:")) {
@@ -180,6 +152,8 @@ func (v VZMacGraphicsDeviceConfiguration) SetEnableProcessIsolation(isolation bo
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetEnableProcessIsolation reports whether the receiver responds to the private selector _setEnableProcessIsolation:.
 func (v VZMacGraphicsDeviceConfiguration) CanSetEnableProcessIsolation() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setEnableProcessIsolation:"))
@@ -188,6 +162,8 @@ func (v VZMacGraphicsDeviceConfiguration) _setImplicitlyAddsVideoToolboxDevice(d
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"), device)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetImplicitlyAddsVideoToolboxDevice is an exported wrapper for the private method _setImplicitlyAddsVideoToolboxDevice.
 func (v VZMacGraphicsDeviceConfiguration) SetImplicitlyAddsVideoToolboxDevice(device bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:")) {
@@ -198,6 +174,8 @@ func (v VZMacGraphicsDeviceConfiguration) SetImplicitlyAddsVideoToolboxDevice(de
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetImplicitlyAddsVideoToolboxDevice reports whether the receiver responds to the private selector _setImplicitlyAddsVideoToolboxDevice:.
 func (v VZMacGraphicsDeviceConfiguration) CanSetImplicitlyAddsVideoToolboxDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"))
@@ -206,6 +184,8 @@ func (v VZMacGraphicsDeviceConfiguration) _setPrefersLowPower(power bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPrefersLowPower:"), power)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetPrefersLowPower is an exported wrapper for the private method _setPrefersLowPower.
 func (v VZMacGraphicsDeviceConfiguration) SetPrefersLowPower(power bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setPrefersLowPower:")) {
@@ -216,6 +196,8 @@ func (v VZMacGraphicsDeviceConfiguration) SetPrefersLowPower(power bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetPrefersLowPower reports whether the receiver responds to the private selector _setPrefersLowPower:.
 func (v VZMacGraphicsDeviceConfiguration) CanSetPrefersLowPower() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPrefersLowPower:"))
@@ -226,6 +208,8 @@ func (_VZMacGraphicsDeviceConfigurationClass VZMacGraphicsDeviceConfigurationCla
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MaximumAllowedDisplayCount is an exported wrapper for the private method _maximumAllowedDisplayCount.
 func (_VZMacGraphicsDeviceConfigurationClass VZMacGraphicsDeviceConfigurationClass) MaximumAllowedDisplayCount() (uint64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZMacGraphicsDeviceConfigurationClass.class), objc.Sel("_maximumAllowedDisplayCount")) {
@@ -235,6 +219,8 @@ func (_VZMacGraphicsDeviceConfigurationClass VZMacGraphicsDeviceConfigurationCla
 	return _VZMacGraphicsDeviceConfigurationClass._maximumAllowedDisplayCount(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMaximumAllowedDisplayCount reports whether the receiver responds to the private selector _maximumAllowedDisplayCount.
 func (_VZMacGraphicsDeviceConfigurationClass VZMacGraphicsDeviceConfigurationClass) CanMaximumAllowedDisplayCount() bool {
 	return objc.RespondsToSelector(objc.ID(_VZMacGraphicsDeviceConfigurationClass.class), objc.Sel("_maximumAllowedDisplayCount"))
@@ -245,11 +231,15 @@ func (v VZMacGraphicsDeviceConfiguration) _deviceFeatureLevel() int64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDeviceFeatureLevel reports whether the receiver responds to the private selector _deviceFeatureLevel.
 func (v VZMacGraphicsDeviceConfiguration) CanDeviceFeatureLevel() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_deviceFeatureLevel"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DeviceFeatureLevel is an exported wrapper for the private property _deviceFeatureLevel.
 func (v VZMacGraphicsDeviceConfiguration) DeviceFeatureLevel() (int64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_deviceFeatureLevel")) {
@@ -257,6 +247,8 @@ func (v VZMacGraphicsDeviceConfiguration) DeviceFeatureLevel() (int64, error) {
 	}
 	return v._deviceFeatureLevel(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDeviceConfiguration) Set_deviceFeatureLevel(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDeviceFeatureLevel:"), value)
 }
@@ -265,11 +257,15 @@ func (v VZMacGraphicsDeviceConfiguration) _displayPortCount() uint64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDisplayPortCount reports whether the receiver responds to the private selector _displayPortCount.
 func (v VZMacGraphicsDeviceConfiguration) CanDisplayPortCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_displayPortCount"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DisplayPortCount is an exported wrapper for the private property _displayPortCount.
 func (v VZMacGraphicsDeviceConfiguration) DisplayPortCount() (uint64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_displayPortCount")) {
@@ -277,6 +273,8 @@ func (v VZMacGraphicsDeviceConfiguration) DisplayPortCount() (uint64, error) {
 	}
 	return v._displayPortCount(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDeviceConfiguration) Set_displayPortCount(value uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayPortCount:"), value)
 }
@@ -285,11 +283,15 @@ func (v VZMacGraphicsDeviceConfiguration) _enableProcessIsolation() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanEnableProcessIsolation reports whether the receiver responds to the private selector _enableProcessIsolation.
 func (v VZMacGraphicsDeviceConfiguration) CanEnableProcessIsolation() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_enableProcessIsolation"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableProcessIsolation is an exported wrapper for the private property _enableProcessIsolation.
 func (v VZMacGraphicsDeviceConfiguration) EnableProcessIsolation() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_enableProcessIsolation")) {
@@ -297,6 +299,8 @@ func (v VZMacGraphicsDeviceConfiguration) EnableProcessIsolation() (bool, error)
 	}
 	return v._enableProcessIsolation(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDeviceConfiguration) Set_enableProcessIsolation(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setEnableProcessIsolation:"), value)
 }
@@ -305,11 +309,15 @@ func (v VZMacGraphicsDeviceConfiguration) _implicitlyAddsVideoToolboxDevice() bo
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanImplicitlyAddsVideoToolboxDevice reports whether the receiver responds to the private selector _implicitlyAddsVideoToolboxDevice.
 func (v VZMacGraphicsDeviceConfiguration) CanImplicitlyAddsVideoToolboxDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_implicitlyAddsVideoToolboxDevice"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ImplicitlyAddsVideoToolboxDevice is an exported wrapper for the private property _implicitlyAddsVideoToolboxDevice.
 func (v VZMacGraphicsDeviceConfiguration) ImplicitlyAddsVideoToolboxDevice() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_implicitlyAddsVideoToolboxDevice")) {
@@ -317,6 +325,8 @@ func (v VZMacGraphicsDeviceConfiguration) ImplicitlyAddsVideoToolboxDevice() (bo
 	}
 	return v._implicitlyAddsVideoToolboxDevice(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDeviceConfiguration) Set_implicitlyAddsVideoToolboxDevice(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"), value)
 }
@@ -325,11 +335,15 @@ func (v VZMacGraphicsDeviceConfiguration) _prefersLowPower() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPrefersLowPower reports whether the receiver responds to the private selector _prefersLowPower.
 func (v VZMacGraphicsDeviceConfiguration) CanPrefersLowPower() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_prefersLowPower"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PrefersLowPower is an exported wrapper for the private property _prefersLowPower.
 func (v VZMacGraphicsDeviceConfiguration) PrefersLowPower() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_prefersLowPower")) {
@@ -337,6 +351,8 @@ func (v VZMacGraphicsDeviceConfiguration) PrefersLowPower() (bool, error) {
 	}
 	return v._prefersLowPower(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacGraphicsDeviceConfiguration) Set_prefersLowPower(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPrefersLowPower:"), value)
 }

@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPreparable protocol.
 type MLPreparable interface {
 	objectivec.IObject
@@ -15,15 +17,20 @@ type MLPreparable interface {
 	PrepareWithConcurrencyHintError(hint int64) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPreparableObject wraps an existing Objective-C object that conforms to the MLPreparable protocol.
 type MLPreparableObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLPreparableObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPreparableObjectFromID constructs a [MLPreparableObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLPreparableObjectFromID(id objc.ID) MLPreparableObject {
@@ -32,6 +39,7 @@ func MLPreparableObjectFromID(id objc.ID) MLPreparableObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLPreparableObject) PrepareWithConcurrencyHintError(hint int64) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("prepareWithConcurrencyHint:error:"), hint)
 	if err != nil {

@@ -24,26 +24,35 @@ func getMLSVRLoaderClass() MLSVRLoaderClass {
 	return _MLSVRLoaderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSVRLoaderClass returns the class object for MLSVRLoader.
 func GetMLSVRLoaderClass() MLSVRLoaderClass {
 	return getMLSVRLoaderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSVRLoaderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSVRLoaderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSVRLoaderClass) Alloc() MLSVRLoader {
 	rv := objc.SendIfResponds[MLSVRLoader](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSVRLoader.DebugDescription]
@@ -54,6 +63,8 @@ type MLSVRLoader struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSVRLoaderFromID constructs a [MLSVRLoader] from an objc.ID.
 func MLSVRLoaderFromID(id objc.ID) MLSVRLoader {
 	return MLSVRLoader{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func MLSVRLoaderFromID(id objc.ID) MLSVRLoader {
 // Ensure MLSVRLoader implements IMLSVRLoader.
 var _ IMLSVRLoader = MLSVRLoader{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSVRLoader] class.
 //
 // # Methods
@@ -81,18 +94,24 @@ type IMLSVRLoader interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSVRLoader) Init() MLSVRLoader {
 	rv := objc.SendIfResponds[MLSVRLoader](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSVRLoader) Autorelease() MLSVRLoader {
 	rv := objc.SendIfResponds[MLSVRLoader](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSVRLoader creates a new MLSVRLoader instance.
 func NewMLSVRLoader() MLSVRLoader {
 	class := getMLSVRLoaderClass()
@@ -100,6 +119,7 @@ func NewMLSVRLoader() MLSVRLoader {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLSVRLoaderClass MLSVRLoaderClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLSVRLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -111,18 +131,25 @@ func (_MLSVRLoaderClass MLSVRLoaderClass) LoadModelFromSpecificationConfiguratio
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVRLoader) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVRLoader) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVRLoader) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVRLoader) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

@@ -1133,28 +1133,6 @@ func NewFloat64Block(handler Float64Handler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// IntErrorHandler handles The completion handler is called on an arbitrary dispatch queue when the replenish operation finishes.
-// The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
-//
-// Used by:
-//   - [AVProVideoStorage.ReplenishCapacityWithCompletionHandler]
-type IntErrorHandler = func(int, error)
-
-// NewIntErrorBlock wraps a Go [IntErrorHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [AVProVideoStorage.ReplenishCapacityWithCompletionHandler]
-func NewIntErrorBlock(handler IntErrorHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal int, errID objc.ID) {
-		handler(primitiveVal, foundation.SafeErrorFrom(errID))
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // IntHandler handles The action to perform in response to changes to the control’s value.
 //
 // Used by:

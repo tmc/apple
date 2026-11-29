@@ -23,26 +23,35 @@ func getMLBatchedTensorsHolderClass() MLBatchedTensorsHolderClass {
 	return _MLBatchedTensorsHolderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLBatchedTensorsHolderClass returns the class object for MLBatchedTensorsHolder.
 func GetMLBatchedTensorsHolderClass() MLBatchedTensorsHolderClass {
 	return getMLBatchedTensorsHolderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLBatchedTensorsHolderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLBatchedTensorsHolderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLBatchedTensorsHolderClass) Alloc() MLBatchedTensorsHolder {
 	rv := objc.SendIfResponds[MLBatchedTensorsHolder](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLBatchedTensorsHolder.BatchedTensors]
@@ -52,6 +61,8 @@ type MLBatchedTensorsHolder struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLBatchedTensorsHolderFromID constructs a [MLBatchedTensorsHolder] from an objc.ID.
 func MLBatchedTensorsHolderFromID(id objc.ID) MLBatchedTensorsHolder {
 	return MLBatchedTensorsHolder{objectivec.Object{ID: id}}
@@ -60,6 +71,8 @@ func MLBatchedTensorsHolderFromID(id objc.ID) MLBatchedTensorsHolder {
 // Ensure MLBatchedTensorsHolder implements IMLBatchedTensorsHolder.
 var _ IMLBatchedTensorsHolder = MLBatchedTensorsHolder{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLBatchedTensorsHolder] class.
 //
 // # Methods
@@ -77,18 +90,24 @@ type IMLBatchedTensorsHolder interface {
 	InitWithBatchedTensorsNumberOfTensors(tensors objectivec.IObject, tensors2 uint64) MLBatchedTensorsHolder
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLBatchedTensorsHolder) Init() MLBatchedTensorsHolder {
 	rv := objc.SendIfResponds[MLBatchedTensorsHolder](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLBatchedTensorsHolder) Autorelease() MLBatchedTensorsHolder {
 	rv := objc.SendIfResponds[MLBatchedTensorsHolder](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLBatchedTensorsHolder creates a new MLBatchedTensorsHolder instance.
 func NewMLBatchedTensorsHolder() MLBatchedTensorsHolder {
 	class := getMLBatchedTensorsHolderClass()
@@ -96,21 +115,26 @@ func NewMLBatchedTensorsHolder() MLBatchedTensorsHolder {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLBatchedTensorsHolderWithBatchedTensorsNumberOfTensors(tensors objectivec.IObject, tensors2 uint64) MLBatchedTensorsHolder {
 	instance := getMLBatchedTensorsHolderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatchedTensors:numberOfTensors:"), tensors, tensors2)
 	return MLBatchedTensorsHolderFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLBatchedTensorsHolder) InitWithBatchedTensorsNumberOfTensors(tensors objectivec.IObject, tensors2 uint64) MLBatchedTensorsHolder {
 	rv := objc.SendIfResponds[MLBatchedTensorsHolder](m.ID, objc.Sel("initWithBatchedTensors:numberOfTensors:"), tensors, tensors2)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLBatchedTensorsHolder) BatchedTensors() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("batchedTensors"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLBatchedTensorsHolder) NumberOfTensors() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numberOfTensors"))
 	return rv

@@ -10,14 +10,14 @@ import (
 	xrdma "github.com/tmc/apple/x/rdma"
 )
 
-// nativeDevice owns the portion of the verbs chain shared by every peer QP on
-// one local device. The device list stays open until the context closes because
-// its handles are provider-owned pointers.
+// nativeDevice owns the single ibv_context per physical RDMA device.
+// Protection domains are allocated 1:1 per nativeLink so sibling ring QPs
+// isolate their MRs without opening two ibv_contexts on the same rdma_enX
+// (which wedges IOUserRDMA on macOS 26.6.2).
 type nativeDevice struct {
 	list    *rdma.DeviceList
 	name    string
 	context rdma.RDMAContext
-	pd      rdma.RDMAPD
 	portNum uint8
 	port    rdma.IbvPortAttr
 	route   xrdma.RouteGID
@@ -33,12 +33,27 @@ func openNativeDevice(cfg Config) (*nativeDevice, error) {
 	if err != nil {
 		return nil, fmt.Errorf("list RDMA devices: %w", err)
 	}
+	device, err := openNativeDeviceFromList(list, cfg)
+	if err != nil {
+		_ = list.Close()
+		return nil, err
+	}
+	device.list = list
+	return device, nil
+}
+
+// openNativeDeviceFromList opens a dedicated ibv_context and ibv_pd using an
+// already-open rdma.DeviceList owned by the caller. The caller must close the
+// device list only after every nativeDevice opened from it has closed.
+func openNativeDeviceFromList(list *rdma.DeviceList, cfg Config) (*nativeDevice, error) {
+	if list == nil {
+		return nil, fmt.Errorf("RDMA device list is nil: %w", ErrUnsupported)
+	}
 	devices := list.Devices()
 	if cfg.Device != "" {
 		devices = namedDevice(devices, cfg.Device)
 	}
 	if len(devices) == 0 {
-		_ = list.Close()
 		return nil, fmt.Errorf("RDMA device %q: %w", cfg.Device, ErrUnsupported)
 	}
 
@@ -56,13 +71,11 @@ func openNativeDevice(cfg Config) (*nativeDevice, error) {
 		for _, candidate := range candidates {
 			_ = candidate.Close()
 		}
-		_ = list.Close()
 		if len(candidates) == 0 {
 			return nil, fmt.Errorf("no safe RDMA device: %w", errors.Join(append(candidateErrs, ErrUnsupported)...))
 		}
 		return nil, fmt.Errorf("%d safe RDMA devices; set Config.Device: %w", len(candidates), ErrInvalidConfig)
 	}
-	candidates[0].list = list
 	return candidates[0], nil
 }
 
@@ -103,20 +116,7 @@ func openNativeDeviceCandidate(device rdma.Device, portNumber uint8) (*nativeDev
 		_ = stack.close()
 		return nil, err
 	}
-	pd, err := rdma.IbvAllocPd(context)
-	if err != nil {
-		_ = stack.close()
-		return nil, fmt.Errorf("allocate protection domain: %w", err)
-	}
-	if pd == 0 {
-		_ = stack.close()
-		return nil, fmt.Errorf("allocate protection domain: %w", ErrUnsupported)
-	}
-	stack.add(func() error {
-		rc, err := rdma.IbvDeallocPd(pd)
-		return nativeProviderRC("ibv_dealloc_pd", int(rc), err)
-	})
-	return &nativeDevice{name: device.Name, context: context, pd: pd, portNum: portNumber, port: port, route: route, cleanup: stack}, nil
+	return &nativeDevice{name: device.Name, context: context, portNum: portNumber, port: port, route: route, cleanup: stack}, nil
 }
 
 func queryRouteGID(context rdma.RDMAContext, portNumber uint8, port rdma.IbvPortAttr) (xrdma.RouteGID, error) {
@@ -148,7 +148,6 @@ func (d *nativeDevice) Close() error {
 		d.list = nil
 	}
 	d.context = 0
-	d.pd = 0
 	d.portNum = 0
 	d.port = rdma.IbvPortAttr{}
 	d.route = xrdma.RouteGID{}

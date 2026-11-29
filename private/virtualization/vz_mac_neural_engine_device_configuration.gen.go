@@ -21,26 +21,35 @@ func getVZMacNeuralEngineDeviceConfigurationClass() VZMacNeuralEngineDeviceConfi
 	return _VZMacNeuralEngineDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMacNeuralEngineDeviceConfigurationClass returns the class object for _VZMacNeuralEngineDeviceConfiguration.
 func GetVZMacNeuralEngineDeviceConfigurationClass() VZMacNeuralEngineDeviceConfigurationClass {
 	return getVZMacNeuralEngineDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMacNeuralEngineDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMacNeuralEngineDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMacNeuralEngineDeviceConfigurationClass) Alloc() VZMacNeuralEngineDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMacNeuralEngineDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMacNeuralEngineDeviceConfiguration._setSignatureMismatchAllowed]
@@ -50,6 +59,8 @@ type VZMacNeuralEngineDeviceConfiguration struct {
 	VZAcceleratorDeviceConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMacNeuralEngineDeviceConfigurationFromID constructs a [VZMacNeuralEngineDeviceConfiguration] from an objc.ID.
 func VZMacNeuralEngineDeviceConfigurationFromID(id objc.ID) VZMacNeuralEngineDeviceConfiguration {
 	return VZMacNeuralEngineDeviceConfiguration{VZAcceleratorDeviceConfiguration: VZAcceleratorDeviceConfigurationFromID(id)}
@@ -58,6 +69,8 @@ func VZMacNeuralEngineDeviceConfigurationFromID(id objc.ID) VZMacNeuralEngineDev
 // Ensure VZMacNeuralEngineDeviceConfiguration implements IVZMacNeuralEngineDeviceConfiguration.
 var _ IVZMacNeuralEngineDeviceConfiguration = VZMacNeuralEngineDeviceConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMacNeuralEngineDeviceConfiguration] class.
 //
 // # Methods
@@ -75,18 +88,24 @@ type IVZMacNeuralEngineDeviceConfiguration interface {
 	Set_signatureMismatchAllowed(value bool)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMacNeuralEngineDeviceConfiguration) Init() VZMacNeuralEngineDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMacNeuralEngineDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMacNeuralEngineDeviceConfiguration) Autorelease() VZMacNeuralEngineDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMacNeuralEngineDeviceConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMacNeuralEngineDeviceConfiguration creates a new VZMacNeuralEngineDeviceConfiguration instance.
 func NewVZMacNeuralEngineDeviceConfiguration() VZMacNeuralEngineDeviceConfiguration {
 	class := getVZMacNeuralEngineDeviceConfigurationClass()
@@ -98,6 +117,8 @@ func (v VZMacNeuralEngineDeviceConfiguration) _setSignatureMismatchAllowed(allow
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), allowed)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSignatureMismatchAllowed is an exported wrapper for the private method _setSignatureMismatchAllowed.
 func (v VZMacNeuralEngineDeviceConfiguration) SetSignatureMismatchAllowed(allowed bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSignatureMismatchAllowed:")) {
@@ -108,6 +129,8 @@ func (v VZMacNeuralEngineDeviceConfiguration) SetSignatureMismatchAllowed(allowe
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetSignatureMismatchAllowed reports whether the receiver responds to the private selector _setSignatureMismatchAllowed:.
 func (v VZMacNeuralEngineDeviceConfiguration) CanSetSignatureMismatchAllowed() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSignatureMismatchAllowed:"))
@@ -118,11 +141,15 @@ func (v VZMacNeuralEngineDeviceConfiguration) _signatureMismatchAllowed() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSignatureMismatchAllowed reports whether the receiver responds to the private selector _isSignatureMismatchAllowed.
 func (v VZMacNeuralEngineDeviceConfiguration) CanSignatureMismatchAllowed() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SignatureMismatchAllowed is an exported wrapper for the private property _signatureMismatchAllowed.
 func (v VZMacNeuralEngineDeviceConfiguration) SignatureMismatchAllowed() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSignatureMismatchAllowed")) {
@@ -130,6 +157,8 @@ func (v VZMacNeuralEngineDeviceConfiguration) SignatureMismatchAllowed() (bool, 
 	}
 	return v._signatureMismatchAllowed(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacNeuralEngineDeviceConfiguration) Set_signatureMismatchAllowed(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), value)
 }

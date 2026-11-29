@@ -22,30 +22,40 @@ func getMPSGraphOperationClass() MPSGraphOperationClass {
 	return _MPSGraphOperationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMPSGraphOperationClass returns the class object for _TtCC6CoreML18MetalComputeStream17MPSGraphOperation.
 func GetMPSGraphOperationClass() MPSGraphOperationClass {
 	return getMPSGraphOperationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MPSGraphOperationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MPSGraphOperationClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MPSGraphOperationClass) Alloc() MPSGraphOperation {
 	rv := objc.SendIfResponds[MPSGraphOperation](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MPSGraphOperation struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MPSGraphOperationFromID constructs a [MPSGraphOperation] from an objc.ID.
 func MPSGraphOperationFromID(id objc.ID) MPSGraphOperation {
 	return MPSGraphOperation{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func MPSGraphOperationFromID(id objc.ID) MPSGraphOperation {
 // Ensure MPSGraphOperation implements IMPSGraphOperation.
 var _ IMPSGraphOperation = MPSGraphOperation{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MPSGraphOperation] class.
 type IMPSGraphOperation interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MPSGraphOperation) Autorelease() MPSGraphOperation {
 	rv := objc.SendIfResponds[MPSGraphOperation](m.ID, objc.Sel("autorelease"))

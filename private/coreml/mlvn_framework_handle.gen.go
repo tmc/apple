@@ -27,26 +27,35 @@ func getMLVNFrameworkHandleClass() MLVNFrameworkHandleClass {
 	return _MLVNFrameworkHandleClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLVNFrameworkHandleClass returns the class object for _MLVNFrameworkHandle.
 func GetMLVNFrameworkHandleClass() MLVNFrameworkHandleClass {
 	return getMLVNFrameworkHandleClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLVNFrameworkHandleClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLVNFrameworkHandleClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLVNFrameworkHandleClass) Alloc() MLVNFrameworkHandle {
 	rv := objc.SendIfResponds[MLVNFrameworkHandle](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLVNFrameworkHandle.VNImageBufferClass]
@@ -54,24 +63,18 @@ func (mc MLVNFrameworkHandleClass) Alloc() MLVNFrameworkHandle {
 //   - [MLVNFrameworkHandle.CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError]
 //   - [MLVNFrameworkHandle.CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError]
 //   - [MLVNFrameworkHandle.DetectionPrintShapes]
-//   - [MLVNFrameworkHandle.DetectionPrintShapesImpl]
 //   - [MLVNFrameworkHandle.DetectionPrintSupportedRevisions]
-//   - [MLVNFrameworkHandle.DetectionPrintSupportedRevisionsImpl]
 //   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
-//   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
-//   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [MLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
 //   - [MLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
-//   - [MLVNFrameworkHandle.ScenePrintElementCountImpl]
-//   - [MLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
-//   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
-//   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [MLVNFrameworkHandle.IsValid]
 type MLVNFrameworkHandle struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLVNFrameworkHandleFromID constructs a [MLVNFrameworkHandle] from an objc.ID.
 func MLVNFrameworkHandleFromID(id objc.ID) MLVNFrameworkHandle {
 	return MLVNFrameworkHandle{objectivec.Object{ID: id}}
@@ -80,6 +83,8 @@ func MLVNFrameworkHandleFromID(id objc.ID) MLVNFrameworkHandle {
 // Ensure MLVNFrameworkHandle implements IMLVNFrameworkHandle.
 var _ IMLVNFrameworkHandle = MLVNFrameworkHandle{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLVNFrameworkHandle] class.
 //
 // # Methods
@@ -89,19 +94,11 @@ var _ IMLVNFrameworkHandle = MLVNFrameworkHandle{}
 //   - [IMLVNFrameworkHandle.CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError]
 //   - [IMLVNFrameworkHandle.CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError]
 //   - [IMLVNFrameworkHandle.DetectionPrintShapes]
-//   - [IMLVNFrameworkHandle.DetectionPrintShapesImpl]
 //   - [IMLVNFrameworkHandle.DetectionPrintSupportedRevisions]
-//   - [IMLVNFrameworkHandle.DetectionPrintSupportedRevisionsImpl]
 //   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
-//   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
-//   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [IMLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
 //   - [IMLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
-//   - [IMLVNFrameworkHandle.ScenePrintElementCountImpl]
-//   - [IMLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
-//   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
-//   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [IMLVNFrameworkHandle.IsValid]
 type IMLVNFrameworkHandle interface {
 	objectivec.IObject
@@ -113,34 +110,32 @@ type IMLVNFrameworkHandle interface {
 	CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError(url foundation.NSURL, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error)
 	CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError(buffer objectivec.IObject, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error)
 	DetectionPrintShapes(shapes uint64) objectivec.IObject
-	DetectionPrintShapesImpl() VoidHandler
 	DetectionPrintSupportedRevisions() objectivec.IObject
-	DetectionPrintSupportedRevisionsImpl() VoidHandler
 	DetectionPrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error)
-	DetectionPrintsFromPixelBuffersImpl() VoidHandler
-	DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
 	ElementCountForScenePrintRequestRevision(revision uint64) uint64
 	LengthInBytesForScenePrintRequestRevision(revision uint64) uint64
-	ScenePrintElementCountImpl() VoidHandler
-	ScenePrintLengthImpl() VoidHandler
 	ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error)
-	ScenePrintsFromPixelBuffersImpl() VoidHandler
-	ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
 	IsValid() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLVNFrameworkHandle) Init() MLVNFrameworkHandle {
 	rv := objc.SendIfResponds[MLVNFrameworkHandle](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLVNFrameworkHandle) Autorelease() MLVNFrameworkHandle {
 	rv := objc.SendIfResponds[MLVNFrameworkHandle](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLVNFrameworkHandle creates a new MLVNFrameworkHandle instance.
 func NewMLVNFrameworkHandle() MLVNFrameworkHandle {
 	class := getMLVNFrameworkHandleClass()
@@ -148,6 +143,7 @@ func NewMLVNFrameworkHandle() MLVNFrameworkHandle {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) CreatePixelBufferFromCGImageConstraintCropRectCropAndScaleOptionOptionsError(cGImage coregraphics.CGImageRef, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromCGImage:constraint:cropRect:cropAndScaleOption:options:error:"), cGImage, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
@@ -158,6 +154,8 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromCGImageConstraintCropRectCropA
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) CreatePixelBufferFromImageAtURLConstraintCropRectCropAndScaleOptionOptionsError(url foundation.NSURL, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromImageAtURL:constraint:cropRect:cropAndScaleOption:options:error:"), url, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
@@ -168,6 +166,8 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromImageAtURLConstraintCropRectCr
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) CreatePixelBufferFromVNImageBufferConstraintCropRectCropAndScaleOptionOptionsError(buffer objectivec.IObject, constraint objectivec.IObject, rect corefoundation.CGRect, option uint64, options objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferFromVNImageBuffer:constraint:cropRect:cropAndScaleOption:options:error:"), buffer, constraint, rect, option, options, unsafe.Pointer(&errorPtr))
@@ -178,14 +178,20 @@ func (m MLVNFrameworkHandle) CreatePixelBufferFromVNImageBufferConstraintCropRec
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) DetectionPrintShapes(shapes uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintShapes:"), shapes)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) DetectionPrintSupportedRevisions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintSupportedRevisions"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
@@ -196,14 +202,20 @@ func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersVersionAugmentationO
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) ElementCountForScenePrintRequestRevision(revision uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("elementCountForScenePrintRequestRevision:"), revision)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) LengthInBytesForScenePrintRequestRevision(revision uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("lengthInBytesForScenePrintRequestRevision:"), revision)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffers:version:augmentationOptions:useCPUOnly:error:"), buffers, version, options, cPUOnly, unsafe.Pointer(&errorPtr))
@@ -215,59 +227,25 @@ func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersVersionAugmentationOptio
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLVNFrameworkHandleClass MLVNFrameworkHandleClass) AddOrientationToOptions(orientation uint32, options objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLVNFrameworkHandleClass.class), objc.Sel("addOrientation:toOptions:"), orientation, options)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLVNFrameworkHandleClass MLVNFrameworkHandleClass) SharedHandle() MLVNFrameworkHandle {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLVNFrameworkHandleClass.class), objc.Sel("sharedHandle"))
 	return MLVNFrameworkHandleFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) VNImageBufferClass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("VNImageBufferClass"))
 	return rv
 }
-func (m MLVNFrameworkHandle) DetectionPrintShapesImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintShapesImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) DetectionPrintSupportedRevisionsImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintSupportedRevisionsImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffersImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("detectionPrintsFromPixelBuffersUsesCPUOnlyImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) ScenePrintElementCountImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintElementCountImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) ScenePrintLengthImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintLengthImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffersImpl"))
-	_ = rv
-	return nil
-}
-func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scenePrintsFromPixelBuffersUsesCPUOnlyImpl"))
-	_ = rv
-	return nil
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLVNFrameworkHandle) IsValid() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
 	return rv

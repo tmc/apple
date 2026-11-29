@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ETDataProvider protocol.
 type ETDataProvider interface {
 	objectivec.IObject
@@ -21,15 +23,20 @@ type ETDataProvider interface {
 	PrepareForEpoch()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ETDataProviderObject wraps an existing Objective-C object that conforms to the ETDataProvider protocol.
 type ETDataProviderObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o ETDataProviderObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ETDataProviderObjectFromID constructs a [ETDataProviderObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func ETDataProviderObjectFromID(id objc.ID) ETDataProviderObject {
@@ -38,6 +45,7 @@ func ETDataProviderObjectFromID(id objc.ID) ETDataProviderObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o ETDataProviderObject) DataPointAtIndexError(index uint64) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("dataPointAtIndex:error:"), index)
 	if err != nil {
@@ -45,10 +53,14 @@ func (o ETDataProviderObject) DataPointAtIndexError(index uint64) (objectivec.IO
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o ETDataProviderObject) NumberOfDataPoints() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("numberOfDataPoints"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o ETDataProviderObject) PrepareForEpoch() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("prepareForEpoch"))
 }

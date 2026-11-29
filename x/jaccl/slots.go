@@ -2,12 +2,24 @@ package jaccl
 
 import "fmt"
 
-// nativeSlotDepth is deliberately one in the first native transport. A
-// one-slot ring makes each advertised UC credit identify the only outstanding
-// receive, so the provider's receive-queue order cannot make a credit alias a
-// different buffer. Increasing it is a later throughput change that requires
-// an explicit receive-order proof.
-const nativeSlotDepth = 1
+// nativeSlotDepth is the per-link UC pipeline depth. Four slots with a
+// send credit of two holds the causal per-slot invariant (depth >= 2*credit):
+// before the peer can target slot c%depth again, this rank has consumed chunk
+// c-depth and re-armed that slot.
+const (
+	nativeSlotDepth  = 4
+	nativeSlotBytes  = 512 << 10
+	nativeSendCredit = 2
+	creditAckBytes   = 1
+)
+
+// Compile-time guards for the causal pipeline and work-ID slot encoding:
+//   - nativeSlotDepth >= 2*nativeSendCredit (I6 causal re-arm bound)
+//   - workIDSlotMax+1 >= nativeSlotDepth (slot fits in workID)
+var (
+	_ [nativeSlotDepth - 2*nativeSendCredit]struct{}
+	_ [workIDSlotMax + 1 - nativeSlotDepth]struct{}
+)
 
 type receiveSlotState uint8
 

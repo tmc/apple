@@ -769,7 +769,8 @@ var _nsdata_initwithbytesnocopy_length_deallocator_p2_key byte
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:deallocator:)
 func (d NSData) InitWithBytesNoCopyLengthDeallocator(bytes unsafe.Pointer, length uint, deallocator UnsafePointerUintHandler) NSData {
-	_block2, _ := NewUnsafePointerUintBlock(deallocator)
+	_block2, _cleanup2 := NewUnsafePointerUintBlock(deallocator)
+	defer _cleanup2()
 	rv := objc.Send[NSData](d.ID, objc.Sel("initWithBytesNoCopy:length:deallocator:"), bytes, length, _block2)
 	return rv
 }

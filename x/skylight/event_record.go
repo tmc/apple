@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight
 
 import (
@@ -114,8 +116,9 @@ func EventRecordFromCGEvent(event coregraphics.CGEvent) (*EventRecord, error) {
 		return nil, fmt.Errorf("skylight: CGEvent is nil")
 	}
 	base := uintptr(event)
+	basePtr := cfPtr(base)
 	for _, off := range eventRecordOffsets {
-		ptr := *(*unsafe.Pointer)(unsafe.Pointer(base + off))
+		ptr := *(*unsafe.Pointer)(unsafe.Add(basePtr, off))
 		// Reject null and the unmapped first page before dereferencing.
 		if ptr == nil || uintptr(ptr) < 0x10000 {
 			continue

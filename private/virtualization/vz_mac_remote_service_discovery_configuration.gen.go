@@ -23,26 +23,35 @@ func getVZMacRemoteServiceDiscoveryConfigurationClass() VZMacRemoteServiceDiscov
 	return _VZMacRemoteServiceDiscoveryConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMacRemoteServiceDiscoveryConfigurationClass returns the class object for _VZMacRemoteServiceDiscoveryConfiguration.
 func GetVZMacRemoteServiceDiscoveryConfigurationClass() VZMacRemoteServiceDiscoveryConfigurationClass {
 	return getVZMacRemoteServiceDiscoveryConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMacRemoteServiceDiscoveryConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMacRemoteServiceDiscoveryConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMacRemoteServiceDiscoveryConfigurationClass) Alloc() VZMacRemoteServiceDiscoveryConfiguration {
 	rv := objc.SendIfResponds[VZMacRemoteServiceDiscoveryConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMacRemoteServiceDiscoveryConfiguration.GuestServiceAllowList]
@@ -53,6 +62,8 @@ type VZMacRemoteServiceDiscoveryConfiguration struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMacRemoteServiceDiscoveryConfigurationFromID constructs a [VZMacRemoteServiceDiscoveryConfiguration] from an objc.ID.
 func VZMacRemoteServiceDiscoveryConfigurationFromID(id objc.ID) VZMacRemoteServiceDiscoveryConfiguration {
 	return VZMacRemoteServiceDiscoveryConfiguration{objectivec.Object{ID: id}}
@@ -61,6 +72,8 @@ func VZMacRemoteServiceDiscoveryConfigurationFromID(id objc.ID) VZMacRemoteServi
 // Ensure VZMacRemoteServiceDiscoveryConfiguration implements IVZMacRemoteServiceDiscoveryConfiguration.
 var _ IVZMacRemoteServiceDiscoveryConfiguration = VZMacRemoteServiceDiscoveryConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMacRemoteServiceDiscoveryConfiguration] class.
 //
 // # Methods
@@ -80,18 +93,24 @@ type IVZMacRemoteServiceDiscoveryConfiguration interface {
 	SetHostServiceAllowList(value foundation.INSArray)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMacRemoteServiceDiscoveryConfiguration) Init() VZMacRemoteServiceDiscoveryConfiguration {
 	rv := objc.SendIfResponds[VZMacRemoteServiceDiscoveryConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMacRemoteServiceDiscoveryConfiguration) Autorelease() VZMacRemoteServiceDiscoveryConfiguration {
 	rv := objc.SendIfResponds[VZMacRemoteServiceDiscoveryConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMacRemoteServiceDiscoveryConfiguration creates a new VZMacRemoteServiceDiscoveryConfiguration instance.
 func NewVZMacRemoteServiceDiscoveryConfiguration() VZMacRemoteServiceDiscoveryConfiguration {
 	class := getVZMacRemoteServiceDiscoveryConfigurationClass()
@@ -99,17 +118,24 @@ func NewVZMacRemoteServiceDiscoveryConfiguration() VZMacRemoteServiceDiscoveryCo
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacRemoteServiceDiscoveryConfiguration) GuestServiceAllowList() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("guestServiceAllowList"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacRemoteServiceDiscoveryConfiguration) SetGuestServiceAllowList(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGuestServiceAllowList:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacRemoteServiceDiscoveryConfiguration) HostServiceAllowList() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("hostServiceAllowList"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacRemoteServiceDiscoveryConfiguration) SetHostServiceAllowList(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setHostServiceAllowList:"), value)
 }

@@ -3,110 +3,46 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacKeyboardConfiguration] class.
-var (
-	_VZMacKeyboardConfigurationClass     VZMacKeyboardConfigurationClass
-	_VZMacKeyboardConfigurationClassOnce sync.Once
-)
-
-func getVZMacKeyboardConfigurationClass() VZMacKeyboardConfigurationClass {
-	_VZMacKeyboardConfigurationClassOnce.Do(func() {
-		_VZMacKeyboardConfigurationClass = VZMacKeyboardConfigurationClass{class: objc.GetClass("VZMacKeyboardConfiguration")}
-	})
-	return _VZMacKeyboardConfigurationClass
-}
-
-// GetVZMacKeyboardConfigurationClass returns the class object for VZMacKeyboardConfiguration.
-func GetVZMacKeyboardConfigurationClass() VZMacKeyboardConfigurationClass {
-	return getVZMacKeyboardConfigurationClass()
-}
-
-type VZMacKeyboardConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacKeyboardConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacKeyboardConfigurationClass) Alloc() VZMacKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZMacKeyboardConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacKeyboardConfiguration extends [publicapi.VZMacKeyboardConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacKeyboardConfiguration{VZMacKeyboardConfiguration: x}
+//
 // # Methods
 //
 //   - [VZMacKeyboardConfiguration._setSoftwareKeyboard]
+//   - [VZMacKeyboardConfiguration.SetSoftwareKeyboard]
+//   - [VZMacKeyboardConfiguration.CanSetSoftwareKeyboard]
 //   - [VZMacKeyboardConfiguration._setSupportsGlobeKey]
+//   - [VZMacKeyboardConfiguration.SetSupportsGlobeKey]
+//   - [VZMacKeyboardConfiguration.CanSetSupportsGlobeKey]
 //   - [VZMacKeyboardConfiguration._softwareKeyboard]
+//   - [VZMacKeyboardConfiguration.CanSoftwareKeyboard]
+//   - [VZMacKeyboardConfiguration.SoftwareKeyboard]
 //   - [VZMacKeyboardConfiguration.Set_softwareKeyboard]
 //   - [VZMacKeyboardConfiguration._supportsGlobeKey]
+//   - [VZMacKeyboardConfiguration.CanSupportsGlobeKey]
+//   - [VZMacKeyboardConfiguration.SupportsGlobeKey]
 //   - [VZMacKeyboardConfiguration.Set_supportsGlobeKey]
 type VZMacKeyboardConfiguration struct {
-	VZKeyboardConfiguration
+	publicapi.VZMacKeyboardConfiguration
 }
 
-// VZMacKeyboardConfigurationFromID constructs a [VZMacKeyboardConfiguration] from an objc.ID.
-func VZMacKeyboardConfigurationFromID(id objc.ID) VZMacKeyboardConfiguration {
-	return VZMacKeyboardConfiguration{VZKeyboardConfiguration: VZKeyboardConfigurationFromID(id)}
-}
-
-// Ensure VZMacKeyboardConfiguration implements IVZMacKeyboardConfiguration.
-var _ IVZMacKeyboardConfiguration = VZMacKeyboardConfiguration{}
-
-// An interface definition for the [VZMacKeyboardConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZMacKeyboardConfiguration._setSoftwareKeyboard]
-//   - [IVZMacKeyboardConfiguration._setSupportsGlobeKey]
-//   - [IVZMacKeyboardConfiguration._softwareKeyboard]
-//   - [IVZMacKeyboardConfiguration.Set_softwareKeyboard]
-//   - [IVZMacKeyboardConfiguration._supportsGlobeKey]
-//   - [IVZMacKeyboardConfiguration.Set_supportsGlobeKey]
-type IVZMacKeyboardConfiguration interface {
-	IVZKeyboardConfiguration
-
-	// Topic: Methods
-
-	_setSoftwareKeyboard(keyboard bool)
-	_setSupportsGlobeKey(key bool)
-	_softwareKeyboard() bool
-	Set_softwareKeyboard(value bool)
-	_supportsGlobeKey() bool
-	Set_supportsGlobeKey(value bool)
-}
-
-// Init initializes the instance.
-func (v VZMacKeyboardConfiguration) Init() VZMacKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZMacKeyboardConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacKeyboardConfiguration) Autorelease() VZMacKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZMacKeyboardConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacKeyboardConfiguration creates a new VZMacKeyboardConfiguration instance.
-func NewVZMacKeyboardConfiguration() VZMacKeyboardConfiguration {
-	class := getVZMacKeyboardConfigurationClass()
-	rv := objc.SendIfResponds[VZMacKeyboardConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacKeyboardConfiguration = VZMacKeyboardConfiguration{}
 
 func (v VZMacKeyboardConfiguration) _setSoftwareKeyboard(keyboard bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSoftwareKeyboard:"), keyboard)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSoftwareKeyboard is an exported wrapper for the private method _setSoftwareKeyboard.
 func (v VZMacKeyboardConfiguration) SetSoftwareKeyboard(keyboard bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSoftwareKeyboard:")) {
@@ -117,6 +53,8 @@ func (v VZMacKeyboardConfiguration) SetSoftwareKeyboard(keyboard bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetSoftwareKeyboard reports whether the receiver responds to the private selector _setSoftwareKeyboard:.
 func (v VZMacKeyboardConfiguration) CanSetSoftwareKeyboard() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSoftwareKeyboard:"))
@@ -125,6 +63,8 @@ func (v VZMacKeyboardConfiguration) _setSupportsGlobeKey(key bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSupportsGlobeKey:"), key)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSupportsGlobeKey is an exported wrapper for the private method _setSupportsGlobeKey.
 func (v VZMacKeyboardConfiguration) SetSupportsGlobeKey(key bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSupportsGlobeKey:")) {
@@ -135,6 +75,8 @@ func (v VZMacKeyboardConfiguration) SetSupportsGlobeKey(key bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetSupportsGlobeKey reports whether the receiver responds to the private selector _setSupportsGlobeKey:.
 func (v VZMacKeyboardConfiguration) CanSetSupportsGlobeKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSupportsGlobeKey:"))
@@ -145,11 +87,15 @@ func (v VZMacKeyboardConfiguration) _softwareKeyboard() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSoftwareKeyboard reports whether the receiver responds to the private selector _softwareKeyboard.
 func (v VZMacKeyboardConfiguration) CanSoftwareKeyboard() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_softwareKeyboard"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SoftwareKeyboard is an exported wrapper for the private property _softwareKeyboard.
 func (v VZMacKeyboardConfiguration) SoftwareKeyboard() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_softwareKeyboard")) {
@@ -157,6 +103,8 @@ func (v VZMacKeyboardConfiguration) SoftwareKeyboard() (bool, error) {
 	}
 	return v._softwareKeyboard(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacKeyboardConfiguration) Set_softwareKeyboard(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSoftwareKeyboard:"), value)
 }
@@ -165,11 +113,15 @@ func (v VZMacKeyboardConfiguration) _supportsGlobeKey() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSupportsGlobeKey reports whether the receiver responds to the private selector _supportsGlobeKey.
 func (v VZMacKeyboardConfiguration) CanSupportsGlobeKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_supportsGlobeKey"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SupportsGlobeKey is an exported wrapper for the private property _supportsGlobeKey.
 func (v VZMacKeyboardConfiguration) SupportsGlobeKey() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_supportsGlobeKey")) {
@@ -177,6 +129,8 @@ func (v VZMacKeyboardConfiguration) SupportsGlobeKey() (bool, error) {
 	}
 	return v._supportsGlobeKey(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacKeyboardConfiguration) Set_supportsGlobeKey(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSupportsGlobeKey:"), value)
 }

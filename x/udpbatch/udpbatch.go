@@ -1,81 +1,5 @@
-// Package udpbatch sends and receives multiple UDP datagrams per system call
-// on Darwin, using the kernel's sendmsg_x and recvmsg_x entry points.
-//
-// Linux programs batch UDP with sendmmsg and recvmmsg. Darwin has the same
-// capability but exposes it only through undocumented symbols declared in
-// xnu's bsd/sys/socket_private.h, so Go UDP stacks on macOS issue one system
-// call per datagram. This package binds those symbols.
-//
-// The symbols are private. [Available] reports whether they resolved and
-// passed a self-test on this system, and every call returns [ErrUnavailable]
-// if they did not. Callers must keep their per-datagram path and fall back to
-// it; this package is an optimization, never a requirement.
-//
-// # Connections, not descriptors
-//
-// Every entry point takes a [syscall.RawConn] rather than a file descriptor,
-// and performs its work inside the conn's Read or Write method. A bare int fd
-// races Go's network poller and invites use-after-close: the descriptor may
-// be closed and reused by an unrelated goroutine between the caller obtaining
-// it and the kernel acting on it.
-//
-// Going through [syscall.RawConn] also fixes blocking. A *net.UDPConn's
-// descriptor is always non-blocking, so a loop that called recvmsg_x on the
-// raw fd would busy-spin on EAGAIN rather than sleep. RawConn.Read parks the
-// goroutine on the poller and retries when the socket is readable.
-//
-// # Sending is restricted to connected sockets
-//
-// socket_private.h states that msg_name, msg_namelen, msg_control and
-// msg_controllen must be zero on input to sendmsg_x. [Send] therefore takes
-// payloads with no destinations and no control messages, and is usable only
-// on a connected socket.
-//
-// This restriction is deliberately stricter than what some implementations do
-// in practice. Whether the kernel honors the documented prohibition has not
-// been established empirically, and the fast paths that ignore it are not
-// known to run in production anywhere. Until that is measured, this package
-// promises only what the header promises: if per-datagram addressing proves
-// to work, an addressed variant can be added compatibly, whereas withdrawing
-// one could not.
-//
-// Receiving carries no such restriction. recvmsg_x does not forbid msg_name
-// on output, so [Recv] reports each datagram's source and suits an
-// unconnected socket serving many peers.
-//
-// # Partial transfers are normal
-//
-// Like sendmmsg, the kernel may accept fewer datagrams than were offered.
-// [Send] reports how many it took; the caller retries the remainder. A short
-// count is ordinary operation, not an error.
-//
-// # Version behavior
-//
-// Known quirks by release, from implementations that shipped this surface
-// and from this package's own tests:
-//
-//   - macOS 10.15: recvmsg_x does not write back msg_controllen (reported by
-//     noq's implementation). This package does not expose control messages,
-//     so that quirk is absorbed here.
-//   - macOS 26.x (measured by this package's tests): truncation is silent.
-//     The header promises MSG_TRUNC in msg_flags when a datagram exceeds the
-//     buffer; the kernel instead clamps msg_datalen to the buffer size and
-//     sets no flag. A Message whose N equals len(Payload) may have been
-//     truncated — size Payload above the largest expected datagram, because
-//     nothing distinguishes an exact fit from a loss.
-//
-// These are recorded because they demonstrate the class: private syscalls
-// change behavior between releases without notice. The [Available] self-test
-// exchanges real datagrams with the running kernel precisely because a
-// layout check against a pinned header cannot detect that the header and the
-// kernel disagree.
-//
-// # Distribution
-//
-// Resolving private symbols with dlsym is exactly what Mac App Store static
-// analysis flags. Do not link this package into an App Store build. Like the
-// repository's private/ bindings, this surface is unstable, may change or
-// disappear between OS releases, and carries no compatibility guarantees.
+//go:build darwin
+
 package udpbatch
 
 import (
@@ -104,8 +28,11 @@ const BatchSize = 32
 // A Message is one received datagram.
 //
 // Payload is supplied by the caller and is filled by [Recv]; N reports how
-// many bytes were written into it. A datagram larger than the payload is
-// truncated, and Flags reports the truncation via syscall.MSG_TRUNC.
+// many bytes were written into it. A datagram larger than Payload is
+// truncated. Although xnu's header documents syscall.MSG_TRUNC in Flags,
+// measured macOS 26.x kernels clamp N to len(Payload) without setting
+// MSG_TRUNC; size Payload strictly larger than the largest expected datagram
+// if truncation must be detected.
 type Message struct {
 	// Payload is the caller-provided buffer to receive into.
 	Payload []byte
@@ -116,7 +43,9 @@ type Message struct {
 	// Addr is the datagram's source address.
 	Addr netip.AddrPort
 
-	// Flags holds the kernel's per-message flags, including truncation.
+	// Flags holds the kernel's per-message flags as returned in msg_flags.
+	// Do not rely on syscall.MSG_TRUNC alone to detect truncation; see
+	// the package documentation.
 	Flags int
 }
 
@@ -141,11 +70,26 @@ type msghdrX struct {
 var (
 	loadOnce  sync.Once
 	available bool
+	initErr   error
 
 	recvmsgX func(s int32, msgp *msghdrX, cnt uint32, flags int32) int64
 	sendmsgX func(s int32, msgp *msghdrX, cnt uint32, flags int32) int64
 	errnoLoc func() *int32
 )
+
+func initDatapath() {
+	loadOnce.Do(func() {
+		if !load() {
+			initErr = fmt.Errorf("%w: symbols did not resolve", ErrUnavailable)
+			return
+		}
+		if err := selfTest(); err != nil {
+			initErr = fmt.Errorf("%w: self-test: %v", ErrUnavailable, err)
+			return
+		}
+		available = true
+	})
+}
 
 // Available reports whether the batched datapath is usable on this system.
 //
@@ -161,20 +105,15 @@ var (
 // A false result is permanent for the life of the process and means every
 // call in this package returns [ErrUnavailable].
 func Available() bool {
-	loadOnce.Do(func() { available = load() && selfTest() == nil })
+	initDatapath()
 	return available
 }
 
 // SelfTestError runs the availability check and, if it failed, reports why.
 // It exists for diagnostics; callers should gate on [Available].
 func SelfTestError() error {
-	if Available() {
-		return nil
-	}
-	if !load() {
-		return fmt.Errorf("%w: symbols did not resolve", ErrUnavailable)
-	}
-	return fmt.Errorf("%w: self-test: %v", ErrUnavailable, selfTest())
+	initDatapath()
+	return initErr
 }
 
 func load() bool {
@@ -235,6 +174,7 @@ func Recv(conn syscall.RawConn, msgs []Message) (n int, err error) {
 
 	var pin runtime.Pinner
 	defer pin.Unpin()
+	pin.Pin(&hdrs[0])
 	pin.Pin(&iovs[0])
 	pin.Pin(&names[0])
 	for i := range msgs {
@@ -292,6 +232,7 @@ func Send(conn syscall.RawConn, payloads [][]byte) (n int, err error) {
 
 	var pin runtime.Pinner
 	defer pin.Unpin()
+	pin.Pin(&hdrs[0])
 	pin.Pin(&iovs[0])
 	for i, p := range payloads {
 		if len(p) == 0 {

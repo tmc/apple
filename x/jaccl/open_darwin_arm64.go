@@ -6,6 +6,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
+	"github.com/tmc/apple/rdma"
 )
 
 // open returns only after every peer link has passed destination exchange, QP
@@ -23,6 +25,7 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 	if err != nil {
 		return nil, err
 	}
+	var deviceList *rdma.DeviceList
 	devices := make(map[string]*nativeDevice)
 	allLinks := make(map[linkKey]*nativeLink)
 	fail := func(err error) (*Group, error) {
@@ -32,11 +35,13 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 		} else if peer != nil {
 			errs = append(errs, peer.close())
 		}
-		for _, key := range sortedLinkKeys(allLinks) {
-			errs = append(errs, allLinks[key].Close())
-		}
+		errs = append(errs, closeNativeLinks(allLinks))
+		errs = append(errs, deallocNativeLinkPDs(allLinks))
 		for _, name := range sortedDeviceNames(devices) {
 			errs = append(errs, devices[name].Close())
+		}
+		if deviceList != nil {
+			errs = append(errs, deviceList.Close())
 		}
 		return nil, errors.Join(append([]error{err}, errs...)...)
 	}
@@ -44,12 +49,25 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 	if err != nil {
 		return fail(err)
 	}
+	if len(plans) > 0 {
+		if !rdma.Available() {
+			return fail(fmt.Errorf("Apple RDMA provider: %w", ErrUnsupported))
+		}
+		deviceList, err = rdma.OpenDeviceList()
+		if err != nil {
+			return fail(fmt.Errorf("list RDMA devices: %w", err))
+		}
+	}
 	local := make([]destinationRecord, 0, len(plans))
 	localDestinations := make(map[linkKey]nativeDestination, len(plans))
 	for _, plan := range plans {
+		key := linkKey{Peer: plan.Peer, Direction: plan.Direction, Wire: plan.Wire}
+		// Keep a single ibv_context per physical device name (two contexts on
+		// one rdma_enX deadlock IOUserRDMA on macOS 26.6.2); newNativeLink
+		// allocates a dedicated ibv_pd per link for teardown isolation.
 		device := devices[plan.Device]
 		if device == nil {
-			device, err = openNativeDevice(Config{Device: plan.Device, Port: cfg.Port})
+			device, err = openNativeDeviceFromList(deviceList, Config{Device: plan.Device, Port: cfg.Port})
 			if err != nil {
 				return fail(fmt.Errorf("open native device %q: %w", plan.Device, err))
 			}
@@ -59,7 +77,6 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 		if err != nil {
 			return fail(fmt.Errorf("create link to rank %d wire %d: %w", plan.Peer, plan.Wire, err))
 		}
-		key := linkKey{Peer: plan.Peer, Direction: plan.Direction, Wire: plan.Wire}
 		allLinks[key] = link
 		destination, err := link.localDestination()
 		if err != nil {
@@ -96,8 +113,13 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 	if err != nil {
 		return fail(err)
 	}
+	mrCache, err := newNativeMRCache(defaultMRCacheCap)
+	if err != nil {
+		return fail(fmt.Errorf("create MR cache: %w", err))
+	}
 	backend := &nativeBackend{
 		cfg:          cfg,
+		deviceList:   deviceList,
 		devices:      devices,
 		links:        links,
 		allLinks:     allLinks,
@@ -107,9 +129,11 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 		ringRight:    ringRight,
 		coordinator:  coordinator,
 		peer:         peer,
+		mrCache:      mrCache,
 		closed:       make(chan struct{}),
 		p2pEpoch:     make(map[int]uint32),
 	}
+	backend.bindLinks()
 	if coordinator != nil {
 		backend.p2p = newP2PBroker(cfg, coordinator, backend.closed)
 	}
@@ -149,7 +173,14 @@ func primaryLinks(cfg Config, all map[linkKey]*nativeLink) (map[int]*nativeLink,
 	links := make(map[int]*nativeLink)
 	if !cfg.usesRing() {
 		for key, link := range all {
-			if key.Direction != 0 || key.Wire != 0 || links[key.Peer] != nil {
+			if key.Direction != 0 || key.Wire < 0 || key.Wire >= jacclMeshMaxWires {
+				return nil, nil, nil, fmt.Errorf("mesh link peer=%d direction=%d wire=%d: %w", key.Peer, key.Direction, key.Wire, ErrProtocol)
+			}
+			if key.Wire != 0 {
+				// Extra wires are used only for striping; see bindLinks.
+				continue
+			}
+			if links[key.Peer] != nil {
 				return nil, nil, nil, fmt.Errorf("mesh link peer=%d direction=%d wire=%d: %w", key.Peer, key.Direction, key.Wire, ErrProtocol)
 			}
 			links[key.Peer] = link

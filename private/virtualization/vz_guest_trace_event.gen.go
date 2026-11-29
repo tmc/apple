@@ -22,26 +22,35 @@ func getVZGuestTraceEventClass() VZGuestTraceEventClass {
 	return _VZGuestTraceEventClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZGuestTraceEventClass returns the class object for _VZGuestTraceEvent.
 func GetVZGuestTraceEventClass() VZGuestTraceEventClass {
 	return getVZGuestTraceEventClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZGuestTraceEventClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZGuestTraceEventClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZGuestTraceEventClass) Alloc() VZGuestTraceEvent {
 	rv := objc.SendIfResponds[VZGuestTraceEvent](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZGuestTraceEvent._init]
@@ -49,6 +58,8 @@ type VZGuestTraceEvent struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZGuestTraceEventFromID constructs a [VZGuestTraceEvent] from an objc.ID.
 func VZGuestTraceEventFromID(id objc.ID) VZGuestTraceEvent {
 	return VZGuestTraceEvent{objectivec.Object{ID: id}}
@@ -57,6 +68,8 @@ func VZGuestTraceEventFromID(id objc.ID) VZGuestTraceEvent {
 // Ensure VZGuestTraceEvent implements IVZGuestTraceEvent.
 var _ IVZGuestTraceEvent = VZGuestTraceEvent{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZGuestTraceEvent] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZGuestTraceEvent interface {
 	_init() objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZGuestTraceEvent) Init() VZGuestTraceEvent {
 	rv := objc.SendIfResponds[VZGuestTraceEvent](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZGuestTraceEvent) Autorelease() VZGuestTraceEvent {
 	rv := objc.SendIfResponds[VZGuestTraceEvent](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZGuestTraceEvent creates a new VZGuestTraceEvent instance.
 func NewVZGuestTraceEvent() VZGuestTraceEvent {
 	class := getVZGuestTraceEventClass()

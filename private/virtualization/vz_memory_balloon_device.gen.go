@@ -3,91 +3,27 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMemoryBalloonDevice] class.
-var (
-	_VZMemoryBalloonDeviceClass     VZMemoryBalloonDeviceClass
-	_VZMemoryBalloonDeviceClassOnce sync.Once
-)
-
-func getVZMemoryBalloonDeviceClass() VZMemoryBalloonDeviceClass {
-	_VZMemoryBalloonDeviceClassOnce.Do(func() {
-		_VZMemoryBalloonDeviceClass = VZMemoryBalloonDeviceClass{class: objc.GetClass("VZMemoryBalloonDevice")}
-	})
-	return _VZMemoryBalloonDeviceClass
-}
-
-// GetVZMemoryBalloonDeviceClass returns the class object for VZMemoryBalloonDevice.
-func GetVZMemoryBalloonDeviceClass() VZMemoryBalloonDeviceClass {
-	return getVZMemoryBalloonDeviceClass()
-}
-
-type VZMemoryBalloonDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMemoryBalloonDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMemoryBalloonDeviceClass) Alloc() VZMemoryBalloonDevice {
-	rv := objc.SendIfResponds[VZMemoryBalloonDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMemoryBalloonDevice extends [publicapi.VZMemoryBalloonDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMemoryBalloonDevice{VZMemoryBalloonDevice: x}
+//
 // # Methods
 //
 //   - [VZMemoryBalloonDevice._init]
 type VZMemoryBalloonDevice struct {
-	objectivec.Object
+	publicapi.VZMemoryBalloonDevice
 }
 
-// VZMemoryBalloonDeviceFromID constructs a [VZMemoryBalloonDevice] from an objc.ID.
-func VZMemoryBalloonDeviceFromID(id objc.ID) VZMemoryBalloonDevice {
-	return VZMemoryBalloonDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZMemoryBalloonDevice implements IVZMemoryBalloonDevice.
-var _ IVZMemoryBalloonDevice = VZMemoryBalloonDevice{}
-
-// An interface definition for the [VZMemoryBalloonDevice] class.
-//
-// # Methods
-//
-//   - [IVZMemoryBalloonDevice._init]
-type IVZMemoryBalloonDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-}
-
-// Init initializes the instance.
-func (v VZMemoryBalloonDevice) Init() VZMemoryBalloonDevice {
-	rv := objc.SendIfResponds[VZMemoryBalloonDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMemoryBalloonDevice) Autorelease() VZMemoryBalloonDevice {
-	rv := objc.SendIfResponds[VZMemoryBalloonDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMemoryBalloonDevice creates a new VZMemoryBalloonDevice instance.
-func NewVZMemoryBalloonDevice() VZMemoryBalloonDevice {
-	class := getVZMemoryBalloonDeviceClass()
-	rv := objc.SendIfResponds[VZMemoryBalloonDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMemoryBalloonDevice = VZMemoryBalloonDevice{}
 
 func (v VZMemoryBalloonDevice) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))

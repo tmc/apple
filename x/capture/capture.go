@@ -1,3 +1,5 @@
+//go:build darwin
+
 package capture
 
 import (
@@ -35,7 +37,8 @@ func GoImageFromCGImage(cgImage coregraphics.CGImageRef, cropTopPx int) (image.I
 	if cfData == 0 {
 		return nil, fmt.Errorf("copy data from provider")
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfData))
+	cfTypeRef := *(*corefoundation.CFTypeRef)(unsafe.Pointer(&cfData))
+	defer corefoundation.CFRelease(cfTypeRef)
 
 	dataLength := corefoundation.CFDataGetLength(cfData)
 	dataPtr := corefoundation.CFDataGetBytePtr(cfData)
@@ -44,13 +47,28 @@ func GoImageFromCGImage(cgImage coregraphics.CGImageRef, cropTopPx int) (image.I
 	}
 
 	bytesPerRow := int(coregraphics.CGImageGetBytesPerRow(cgImage))
-	contentHeight := height - cropTopPx
-	if contentHeight <= 0 {
-		return nil, fmt.Errorf("invalid cropped height: %d", contentHeight)
+	srcData := unsafe.Slice((*byte)(dataPtr), dataLength)
+	return bgraToRGBA(srcData, width, height, bytesPerRow, cropTopPx)
+}
+
+func bgraToRGBA(srcData []byte, width, height, bytesPerRow, cropTopPx int) (*image.RGBA, error) {
+	if width <= 0 || height <= 0 {
+		return nil, fmt.Errorf("invalid image dimensions: %dx%d", width, height)
+	}
+	if cropTopPx < 0 || cropTopPx >= height {
+		return nil, fmt.Errorf("invalid cropTopPx %d for height %d", cropTopPx, height)
+	}
+	minRowBytes := width * 4
+	if bytesPerRow < minRowBytes {
+		return nil, fmt.Errorf("invalid bytesPerRow %d for width %d (need >= %d)", bytesPerRow, width, minRowBytes)
+	}
+	requiredBytes := int64(height-1)*int64(bytesPerRow) + int64(minRowBytes)
+	if int64(len(srcData)) < requiredBytes {
+		return nil, fmt.Errorf("short BGRA buffer: got %d bytes, need >= %d", len(srcData), requiredBytes)
 	}
 
+	contentHeight := height - cropTopPx
 	rgba := image.NewRGBA(image.Rect(0, 0, width, contentHeight))
-	srcData := unsafe.Slice((*byte)(dataPtr), dataLength)
 	dstData := rgba.Pix
 
 	for y := 0; y < contentHeight; y++ {
@@ -58,13 +76,11 @@ func GoImageFromCGImage(cgImage coregraphics.CGImageRef, cropTopPx int) (image.I
 		dstRowStart := y * rgba.Stride
 		for x := 0; x < width; x++ {
 			srcPixel := srcRowStart + x*4
-			if srcPixel+3 < int(dataLength) {
-				dstPixel := dstRowStart + x*4
-				dstData[dstPixel] = srcData[srcPixel+2]
-				dstData[dstPixel+1] = srcData[srcPixel+1]
-				dstData[dstPixel+2] = srcData[srcPixel]
-				dstData[dstPixel+3] = srcData[srcPixel+3]
-			}
+			dstPixel := dstRowStart + x*4
+			dstData[dstPixel] = srcData[srcPixel+2]
+			dstData[dstPixel+1] = srcData[srcPixel+1]
+			dstData[dstPixel+2] = srcData[srcPixel]
+			dstData[dstPixel+3] = srcData[srcPixel+3]
 		}
 	}
 

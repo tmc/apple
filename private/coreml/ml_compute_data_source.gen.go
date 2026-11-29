@@ -25,26 +25,35 @@ func getMLComputeDataSourceClass() MLComputeDataSourceClass {
 	return _MLComputeDataSourceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLComputeDataSourceClass returns the class object for MLComputeDataSource.
 func GetMLComputeDataSourceClass() MLComputeDataSourceClass {
 	return getMLComputeDataSourceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLComputeDataSourceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLComputeDataSourceClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLComputeDataSourceClass) Alloc() MLComputeDataSource {
 	rv := objc.SendIfResponds[MLComputeDataSource](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLComputeDataSource.DataCHWFromChanneledPixelTypeChannelOrderIsBGRError]
@@ -57,6 +66,8 @@ type MLComputeDataSource struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLComputeDataSourceFromID constructs a [MLComputeDataSource] from an objc.ID.
 func MLComputeDataSourceFromID(id objc.ID) MLComputeDataSource {
 	return MLComputeDataSource{objectivec.Object{ID: id}}
@@ -65,6 +76,8 @@ func MLComputeDataSourceFromID(id objc.ID) MLComputeDataSource {
 // Ensure MLComputeDataSource implements IMLComputeDataSource.
 var _ IMLComputeDataSource = MLComputeDataSource{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLComputeDataSource] class.
 //
 // # Methods
@@ -88,18 +101,24 @@ type IMLComputeDataSource interface {
 	InitWithFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLComputeDataSource, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLComputeDataSource) Init() MLComputeDataSource {
 	rv := objc.SendIfResponds[MLComputeDataSource](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLComputeDataSource) Autorelease() MLComputeDataSource {
 	rv := objc.SendIfResponds[MLComputeDataSource](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLComputeDataSource creates a new MLComputeDataSource instance.
 func NewMLComputeDataSource() MLComputeDataSource {
 	class := getMLComputeDataSourceClass()
@@ -107,6 +126,7 @@ func NewMLComputeDataSource() MLComputeDataSource {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLComputeDataSourceWithFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLComputeDataSource, error) {
 	var errorPtr objc.ID
 	instance := getMLComputeDataSourceClass().Alloc()
@@ -121,6 +141,7 @@ func NewMLComputeDataSourceWithFeatureProviderForPredictionNeuralNetworkEngineEr
 	return MLComputeDataSourceFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) DataCHWFromChanneledPixelTypeChannelOrderIsBGRError(type_ corevideo.CVImageBufferRef, bgr bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataCHWFromChanneledPixelType:channelOrderIsBGR:error:"), type_, bgr, unsafe.Pointer(&errorPtr))
@@ -131,6 +152,8 @@ func (m MLComputeDataSource) DataCHWFromChanneledPixelTypeChannelOrderIsBGRError
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) DataCHWFromPixelBufferChannelOrderIsBGRError(buffer corevideo.CVImageBufferRef, bgr bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataCHWFromPixelBuffer:channelOrderIsBGR:error:"), buffer, bgr, unsafe.Pointer(&errorPtr))
@@ -141,6 +164,8 @@ func (m MLComputeDataSource) DataCHWFromPixelBufferChannelOrderIsBGRError(buffer
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) DataCHWFromPixelTypeGray8Error(gray8 corevideo.CVImageBufferRef) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataCHWFromPixelTypeGray8:error:"), gray8, unsafe.Pointer(&errorPtr))
@@ -151,6 +176,8 @@ func (m MLComputeDataSource) DataCHWFromPixelTypeGray8Error(gray8 corevideo.CVIm
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) OneHotEncodedDataFromFeatureValueWithNNEngineError(value objectivec.IObject, nNEngine objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("oneHotEncodedDataFromFeatureValue:withNNEngine:error:"), value, nNEngine, unsafe.Pointer(&errorPtr))
@@ -161,6 +188,8 @@ func (m MLComputeDataSource) OneHotEncodedDataFromFeatureValueWithNNEngineError(
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) InitWithFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLComputeDataSource, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
@@ -172,6 +201,7 @@ func (m MLComputeDataSource) InitWithFeatureProviderForPredictionNeuralNetworkEn
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputeDataSource) DataDictionary() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataDictionary"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))

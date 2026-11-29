@@ -354,3 +354,154 @@ func TestLiveCorpusSweep(t *testing.T) {
 		t.Fatalf("Live sweep failed: methodFail=%d ivarFail=%d quotedMismatch=%d roundTripFail=%d", methodFail, ivarFail, structQuotedMismatch, roundTripFail)
 	}
 }
+
+func TestMatchTypeStrict_WidthExact(t *testing.T) {
+	type wordWrapper struct{ id uintptr }
+	type pairStruct struct{ a, b float64 }
+
+	idPtrType := reflect.TypeFor[*purego.ID]()
+	idType := reflect.TypeFor[purego.ID]()
+	voidStruct := reflect.TypeFor[struct{}]()
+	doubleField := Type{Kind: KindDouble, Encoding: "d"}
+	pointType := Type{
+		Kind:     KindStruct,
+		Encoding: "{CGPoint=dd}",
+		Fields:   []Type{doubleField, doubleField},
+	}
+
+	tests := []struct {
+		name string
+		enc  Type
+		got  reflect.Type
+		want bool
+	}{
+		{"void/nil", Type{Kind: KindVoid, Encoding: "v"}, nil, true},
+		{"void/struct{}", Type{Kind: KindVoid, Encoding: "v"}, voidStruct, true},
+		{"void/id", Type{Kind: KindVoid, Encoding: "v"}, idType, false},
+		{"id/nil", Type{Kind: KindId, Encoding: "@"}, nil, false},
+		{"id/struct{}", Type{Kind: KindId, Encoding: "@"}, voidStruct, false},
+		{"id/id", Type{Kind: KindId, Encoding: "@"}, idType, true},
+		{"id/wrapper", Type{Kind: KindId, Encoding: "@"}, reflect.TypeFor[wordWrapper](), true},
+		{"id/ptr-to-id", Type{Kind: KindId, Encoding: "@"}, idPtrType, false},
+		{"ptr-to-id/ptr-to-id", Type{Kind: KindPointer, Encoding: "^@", Elem: &Type{Kind: KindId, Encoding: "@"}}, idPtrType, true},
+		{"ptr-to-id/unsafe", Type{Kind: KindPointer, Encoding: "^@", Elem: &Type{Kind: KindId, Encoding: "@"}}, reflect.TypeFor[unsafe.Pointer](), true},
+		{"ptr-to-id/bare-id", Type{Kind: KindPointer, Encoding: "^@", Elem: &Type{Kind: KindId, Encoding: "@"}}, idType, false},
+		{"int/int32", Type{Kind: KindInt, Encoding: "i"}, reflect.TypeFor[int32](), true},
+		{"int/int64", Type{Kind: KindInt, Encoding: "i"}, reflect.TypeFor[int64](), false},
+		{"int/int", Type{Kind: KindInt, Encoding: "i"}, reflect.TypeFor[int](), false},
+		{"longlong/int64", Type{Kind: KindLongLong, Encoding: "q"}, reflect.TypeFor[int64](), true},
+		{"longlong/int32", Type{Kind: KindLongLong, Encoding: "q"}, reflect.TypeFor[int32](), false},
+		{"float/float32", Type{Kind: KindFloat, Encoding: "f"}, reflect.TypeFor[float32](), true},
+		{"float/float64", Type{Kind: KindFloat, Encoding: "f"}, reflect.TypeFor[float64](), false},
+		{"double/float64", Type{Kind: KindDouble, Encoding: "d"}, reflect.TypeFor[float64](), true},
+		{"double/float32", Type{Kind: KindDouble, Encoding: "d"}, reflect.TypeFor[float32](), false},
+		{"bool/bool", Type{Kind: KindBool, Encoding: "B"}, reflect.TypeFor[bool](), true},
+		{"char/bool", Type{Kind: KindChar, Encoding: "c"}, reflect.TypeFor[bool](), true},
+		{"bool/int32", Type{Kind: KindBool, Encoding: "B"}, reflect.TypeFor[int32](), false},
+		{"struct/matching-size", pointType, reflect.TypeFor[pairStruct](), true},
+		{"struct/wrong-size", pointType, reflect.TypeFor[wordWrapper](), false},
+		{"struct/uintptr", pointType, reflect.TypeFor[uintptr](), false},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := matchTypeStrict(tc.enc, tc.got); got != tc.want {
+				t.Errorf("matchTypeStrict(%s, %v) = %v, want %v", tc.enc.Encoding, tc.got, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestCheckClass_UnverifiedOnMissingClassOrSelector(t *testing.T) {
+	ensureLibObjC()
+
+	v, err := CheckClass(0, purego.RegisterName("length"), reflect.TypeFor[uint64]())
+	if v != VerdictUnverified || err != nil {
+		t.Fatalf("CheckClass(0, ...) = (%v, %v), want (unverified, nil)", v, err)
+	}
+
+	nsobject := purego.GetClass("NSObject")
+	if nsobject == 0 {
+		t.Fatal("NSObject class unavailable")
+	}
+	v, err = CheckClass(nsobject, purego.RegisterName("nonExistentSelectorXYZ123:"), nil, reflect.TypeFor[purego.ID]())
+	if v != VerdictUnverified || err != nil {
+		t.Fatalf("CheckClass(NSObject, missing) = (%v, %v), want (unverified, nil)", v, err)
+	}
+}
+
+func TestCheckClass_LiveFoundation(t *testing.T) {
+	ensureLibObjC()
+	if _, err := basepurego.Dlopen("/System/Library/Frameworks/Foundation.framework/Foundation", basepurego.RTLD_LAZY|basepurego.RTLD_GLOBAL); err != nil {
+		t.Fatalf("dlopen Foundation: %v", err)
+	}
+
+	nsstring := purego.GetClass("NSString")
+	if nsstring == 0 {
+		t.Fatal("NSString class unavailable")
+	}
+
+	// -length returns NSUInteger (64-bit unsigned on darwin/arm64 & amd64).
+	if v, err := CheckClass(nsstring, purego.RegisterName("length"), reflect.TypeFor[uint64]()); v != VerdictMatch || err != nil {
+		t.Fatalf("CheckClass(NSString, length, uint64) = (%v, %v), want (match, nil)", v, err)
+	}
+	if v, err := CheckClass(nsstring, purego.RegisterName("length"), reflect.TypeFor[uint32]()); v != VerdictMismatch || err == nil {
+		t.Fatalf("CheckClass(NSString, length, uint32) = (%v, %v), want (mismatch, non-nil)", v, err)
+	}
+	if v, err := CheckClass(nsstring, purego.RegisterName("length"), reflect.TypeFor[float64]()); v != VerdictMismatch || err == nil {
+		t.Fatalf("CheckClass(NSString, length, float64) = (%v, %v), want (mismatch, non-nil)", v, err)
+	}
+	if v, err := CheckClass(nsstring, purego.RegisterName("length"), nil); v != VerdictMismatch || err == nil {
+		t.Fatalf("CheckClass(NSString, length, void) = (%v, %v), want (mismatch, non-nil)", v, err)
+	}
+
+	// -isEqualToString: takes NSString* (@) and returns BOOL.
+	if v, err := CheckClass(nsstring, purego.RegisterName("isEqualToString:"), reflect.TypeFor[bool](), reflect.TypeFor[purego.ID]()); v != VerdictMatch || err != nil {
+		t.Fatalf("CheckClass(NSString, isEqualToString:, bool, ID) = (%v, %v), want (match, nil)", v, err)
+	}
+	if v, err := CheckClass(nsstring, purego.RegisterName("isEqualToString:"), reflect.TypeFor[bool](), reflect.TypeFor[*purego.ID]()); v != VerdictMismatch || err == nil {
+		t.Fatalf("CheckClass(NSString, isEqualToString:, bool, *ID) = (%v, %v), want (mismatch, non-nil)", v, err)
+	}
+
+	// +string returns instancetype (@).
+	if v, err := CheckClassMethod(nsstring, purego.RegisterName("string"), reflect.TypeFor[purego.ID]()); v != VerdictMatch || err != nil {
+		t.Fatalf("CheckClassMethod(NSString, string, ID) = (%v, %v), want (match, nil)", v, err)
+	}
+	if v, err := CheckClassMethod(nsstring, purego.RegisterName("string"), nil); v != VerdictMismatch || err == nil {
+		t.Fatalf("CheckClassMethod(NSString, string, void) = (%v, %v), want (mismatch, non-nil)", v, err)
+	}
+}
+
+func TestCheckAllClasses_CountsAndErrors(t *testing.T) {
+	ensureLibObjC()
+	if _, err := basepurego.Dlopen("/System/Library/Frameworks/Foundation.framework/Foundation", basepurego.RTLD_LAZY|basepurego.RTLD_GLOBAL); err != nil {
+		t.Fatalf("dlopen Foundation: %v", err)
+	}
+	nsstring := purego.GetClass("NSString")
+	if nsstring == 0 {
+		t.Fatal("NSString class unavailable")
+	}
+
+	report, err := CheckAllClasses(
+		ClassCall{Class: nsstring, ClassName: "NSString", Sel: purego.RegisterName("length"), SelName: "length", Return: reflect.TypeFor[uint64]()},
+		ClassCall{Class: nsstring, ClassName: "NSString", Sel: purego.RegisterName("string"), SelName: "string", ClassMethod: true, Return: reflect.TypeFor[purego.ID]()},
+		ClassCall{Class: 0, ClassName: "MissingClass", Sel: purego.RegisterName("foo"), SelName: "foo"},
+		ClassCall{Class: nsstring, ClassName: "NSString", Sel: purego.RegisterName("noSuchMethodXYZ"), SelName: "noSuchMethodXYZ"},
+	)
+	if err != nil {
+		t.Fatalf("CheckAllClasses unexpected error: %v", err)
+	}
+	if report.Matched != 2 || report.Unverified != 2 || report.Mismatched != 0 {
+		t.Fatalf("report = %+v, want {Matched:2 Mismatched:0 Unverified:2}", report)
+	}
+
+	badReport, badErr := CheckAllClasses(
+		ClassCall{Class: nsstring, ClassName: "NSString", Sel: purego.RegisterName("length"), SelName: "length", Return: reflect.TypeFor[int32]()},
+	)
+	if badErr == nil {
+		t.Fatal("CheckAllClasses expected error for width mismatch, got nil")
+	}
+	if badReport.Mismatched != 1 || badReport.Matched != 0 || badReport.Unverified != 0 {
+		t.Fatalf("badReport = %+v, want {Matched:0 Mismatched:1 Unverified:0}", badReport)
+	}
+}

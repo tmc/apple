@@ -21,7 +21,7 @@ func (c *Config) priv() privatecoreml.MLModelConfiguration {
 	if c == nil {
 		return privatecoreml.MLModelConfiguration{}
 	}
-	return privatecoreml.MLModelConfigurationFromID(c.raw.ID)
+	return privatecoreml.MLModelConfiguration{MLModelConfiguration: c.raw}
 }
 
 // NewConfig creates a default model configuration targeting all compute units.
@@ -29,6 +29,17 @@ func NewConfig() *Config {
 	cfg := coreml.NewMLModelConfiguration()
 	cfg.SetComputeUnits(coreml.MLComputeUnitsAll)
 	return &Config{raw: cfg}
+}
+
+// Close releases the underlying MLModelConfiguration.
+// Calling Close multiple times is safe.
+func (c *Config) Close() error {
+	if c == nil || c.raw.ID == 0 {
+		return nil
+	}
+	c.raw.Release()
+	c.raw = coreml.MLModelConfiguration{}
+	return nil
 }
 
 // SetComputeUnits sets which processing units the model may use.

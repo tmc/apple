@@ -26,26 +26,35 @@ func getMLPixelBufferPoolClass() MLPixelBufferPoolClass {
 	return _MLPixelBufferPoolClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLPixelBufferPoolClass returns the class object for MLPixelBufferPool.
 func GetMLPixelBufferPoolClass() MLPixelBufferPoolClass {
 	return getMLPixelBufferPoolClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLPixelBufferPoolClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLPixelBufferPoolClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLPixelBufferPoolClass) Alloc() MLPixelBufferPool {
 	rv := objc.SendIfResponds[MLPixelBufferPool](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLPixelBufferPool._pixelBufferPoolWithSizePixelFormatTypeError]
@@ -55,6 +64,8 @@ type MLPixelBufferPool struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPixelBufferPoolFromID constructs a [MLPixelBufferPool] from an objc.ID.
 func MLPixelBufferPoolFromID(id objc.ID) MLPixelBufferPool {
 	return MLPixelBufferPool{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func MLPixelBufferPoolFromID(id objc.ID) MLPixelBufferPool {
 // Ensure MLPixelBufferPool implements IMLPixelBufferPool.
 var _ IMLPixelBufferPool = MLPixelBufferPool{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLPixelBufferPool] class.
 //
 // # Methods
@@ -80,18 +93,24 @@ type IMLPixelBufferPool interface {
 	PixelBufferPoolCache() foundation.INSDictionary
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLPixelBufferPool) Init() MLPixelBufferPool {
 	rv := objc.SendIfResponds[MLPixelBufferPool](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLPixelBufferPool) Autorelease() MLPixelBufferPool {
 	rv := objc.SendIfResponds[MLPixelBufferPool](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLPixelBufferPool creates a new MLPixelBufferPool instance.
 func NewMLPixelBufferPool() MLPixelBufferPool {
 	class := getMLPixelBufferPoolClass()
@@ -110,6 +129,8 @@ func (m MLPixelBufferPool) _pixelBufferPoolWithSizePixelFormatTypeError(size cor
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PixelBufferPoolWithSizePixelFormatTypeError is an exported wrapper for the private method _pixelBufferPoolWithSizePixelFormatTypeError.
 func (m MLPixelBufferPool) PixelBufferPoolWithSizePixelFormatTypeError(size corefoundation.CGSize, type_ uint32) (corevideo.CVImageBufferRef, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_pixelBufferPoolWithSize:pixelFormatType:error:")) {
@@ -119,10 +140,14 @@ func (m MLPixelBufferPool) PixelBufferPoolWithSizePixelFormatTypeError(size core
 	return m._pixelBufferPoolWithSizePixelFormatTypeError(size, type_)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPixelBufferPoolWithSizePixelFormatTypeError reports whether the receiver responds to the private selector _pixelBufferPoolWithSize:pixelFormatType:error:.
 func (m MLPixelBufferPool) CanPixelBufferPoolWithSizePixelFormatTypeError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_pixelBufferPoolWithSize:pixelFormatType:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPixelBufferPool) CreatePixelBufferWithSizePixelFormatTypeError(size corefoundation.CGSize, type_ uint32) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferWithSize:pixelFormatType:error:"), size, type_, unsafe.Pointer(&errorPtr))
@@ -134,6 +159,7 @@ func (m MLPixelBufferPool) CreatePixelBufferWithSizePixelFormatTypeError(size co
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPixelBufferPool) PixelBufferPoolCache() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("pixelBufferPoolCache"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))

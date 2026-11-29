@@ -22,26 +22,35 @@ func getVZCoprocessorClass() VZCoprocessorClass {
 	return _VZCoprocessorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZCoprocessorClass returns the class object for _VZCoprocessor.
 func GetVZCoprocessorClass() VZCoprocessorClass {
 	return getVZCoprocessorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZCoprocessorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZCoprocessorClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZCoprocessorClass) Alloc() VZCoprocessor {
 	rv := objc.SendIfResponds[VZCoprocessor](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZCoprocessor._init]
@@ -49,6 +58,8 @@ type VZCoprocessor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZCoprocessorFromID constructs a [VZCoprocessor] from an objc.ID.
 func VZCoprocessorFromID(id objc.ID) VZCoprocessor {
 	return VZCoprocessor{objectivec.Object{ID: id}}
@@ -57,6 +68,8 @@ func VZCoprocessorFromID(id objc.ID) VZCoprocessor {
 // Ensure VZCoprocessor implements IVZCoprocessor.
 var _ IVZCoprocessor = VZCoprocessor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZCoprocessor] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZCoprocessor interface {
 	_init() objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZCoprocessor) Init() VZCoprocessor {
 	rv := objc.SendIfResponds[VZCoprocessor](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZCoprocessor) Autorelease() VZCoprocessor {
 	rv := objc.SendIfResponds[VZCoprocessor](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZCoprocessor creates a new VZCoprocessor instance.
 func NewVZCoprocessor() VZCoprocessor {
 	class := getVZCoprocessorClass()

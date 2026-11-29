@@ -4,6 +4,7 @@ package jaccl
 
 import (
 	"context"
+	"errors"
 	"net"
 	"testing"
 	"time"
@@ -62,6 +63,67 @@ func TestCollectiveWaitsForPeerCompletion(t *testing.T) {
 			}
 		case <-time.After(time.Second):
 			t.Fatal("collective did not complete")
+		}
+	}
+}
+
+func TestNativeBackendPreWireContextCancelDoesNotPoison(t *testing.T) {
+	// H3 on nativeBackend: holding operationMu while op 2's ctx expires returns
+	// context.DeadlineExceeded without poisoning Group or closing b.closed.
+	b := &nativeBackend{
+		cfg:    Config{Rank: 0, Size: 1},
+		closed: make(chan struct{}),
+	}
+	b.bindLinks()
+	g := &Group{rank: 0, size: 1, backend: b}
+
+	b.operationMu.Lock()
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Millisecond)
+	defer cancel()
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- g.AllGather(ctx, make([]byte, 4), make([]byte, 4))
+	}()
+	<-ctx.Done()
+	b.operationMu.Unlock()
+
+	if err := <-errCh; !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("op2 error = %v, want context.DeadlineExceeded", err)
+	}
+	select {
+	case <-b.closed:
+		t.Fatal("pre-wire context expiry closed nativeBackend")
+	default:
+	}
+	if err := g.AllGather(context.Background(), make([]byte, 4), make([]byte, 4)); err != nil {
+		t.Fatalf("op3 after pre-wire expiry error = %v, want nil", err)
+	}
+}
+
+func TestNativeBackendConcurrentCloseFirstOp(t *testing.T) {
+	// H4: With link.closed and meshPeers eagerly bound, concurrent Close()
+	// racing against the first op must be race-free under -race.
+	for range 50 {
+		closed := make(chan struct{})
+		link := &nativeLink{peer: 1, closed: closed}
+		b := &nativeBackend{
+			cfg:      Config{Rank: 0, Size: 2},
+			links:    map[int]*nativeLink{1: link},
+			allLinks: map[linkKey]*nativeLink{{Peer: 1}: link},
+			closed:   closed,
+		}
+		b.bindLinks()
+		g := &Group{rank: 0, size: 2, backend: b}
+
+		done := make(chan error, 1)
+		go func() {
+			done <- g.AllGather(context.Background(), make([]byte, 0), make([]byte, 0))
+		}()
+		if err := g.Close(); err != nil {
+			t.Fatalf("Close: %v", err)
+		}
+		if err := <-done; err != nil && !errors.Is(err, ErrClosed) {
+			t.Fatalf("concurrent op error = %v, want nil or ErrClosed", err)
 		}
 	}
 }
