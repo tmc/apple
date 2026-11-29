@@ -21,6 +21,30 @@ change, not a tree-wide naming convention.
 The package also gains two declarations, `BindFunc` and `SymbolAddress`. Those
 are additive.
 
+### RDMA and JACCL
+
+- **`rdma` / `purego v0.11.3`:** Uses stock `github.com/ebitengine/purego v0.11.3`
+  with zero `replace` directives and zero `syscallXABI0` linkname hacks.
+  `rdmaCall3` invokes datapath verbs via `purego.SyscallN` (`0 allocs/op`).
+- **`x/jaccl` ARM64 NEON / `FEAT_BF16` reductions:** Pure arm64 assembly
+  (`CGO_ENABLED=0`) accelerates `Float32`, `Float16`, `Complex64`, `BFloat16`
+  (using `BFCVTN`/`BFCVTN2` when `hw.optional.arm.FEAT_BF16 == 1`), `UInt8`, and
+  `Int8` sums with portable `_default.go` fallbacks (`0 allocs/op`). `BFloat16`
+  sum preserves ARM64 IEEE-754 NaN payload propagation matching upstream JACCL's
+  native `__bf16` path on Apple M2+ (`FEAT_BF16`), whereas pre-M2 portable
+  fallback canonicalizes NaN to `0x7fc0`.
+- **`x/jaccl` strict UC pipeline, MR cache, and Darwin 27 gate:** Adds a
+  credit-ACKed UC pipeline, `Group.RegisterBuffer` with a lookup-only hot-path
+  MR cache (`0 allocs/op`), and inline `QOS_CLASS_USER_INTERACTIVE` pinning
+  (plus optional `workgroup.RunPinned` for callers wanting once-per-thread QoS).
+  Dynamic post-RTS direct MRs are gated on `kern.osrelease >= 27` (macOS 27.2+),
+  keeping macOS 26 on staging slots to avoid the macOS 26 `IOUserRDMA` post-RTS
+  `ibv_post_send` stall. Hardware qualification covers 2-Mac single-cable Mesh
+  (with 3+ rank and multi-cable striping covered by offline `-race` tests).
+- **`examples/rdma`:** Pipelines UC exchange in `metal-rdma-allreduce` with
+  `-unified-trace` Perfetto JSON export and hardens `rdmaperf` with dial retry,
+  signed errno handling, and a 1 MiB WR cap.
+
 ### Known issues
 
 `internal/signaturegate` passes on this release. The degradation gate compares
