@@ -20,9 +20,18 @@ import (
 )
 
 const (
-	defaultRDMAFrameBytes = 4096
+	defaultRDMAFrameBytes = 512 << 10 // 512 KiB Apple TB RDMA sweet spot
+	maxRDMAFrameBytes     = 1 << 20   // 1 MiB Apple TB RDMA single-WR ceiling
+	rdmaPipelineDepth     = 4
+	rdmaSendCredit        = rdmaPipelineDepth / 2 // 2
 	maxPSN                = 1<<24 - 1
+
+	wrKindSend = 1
+	wrKindRecv = 2
 )
+
+// Compile-time causal credit invariant: 2*sendCredit <= pipelineDepth.
+const _ = uint(rdmaPipelineDepth - 2*rdmaSendCredit)
 
 // DeviceProbe summarizes one RDMA device discovered via librdma.
 type DeviceProbe struct {
@@ -349,17 +358,17 @@ type TwoNodeConfig struct {
 
 // TwoNodeResult captures metrics from a two-node Metal-RDMA allreduce run.
 type TwoNodeResult struct {
-	Rank          uint32
-	DeviceName    string
-	LocalQPN      uint32
-	RemoteQPN     uint32
-	SendLKey      uint32
-	RecvLKey      uint32
-	PayloadBytes  int
-	ExchangeTime  time.Duration
-	ReduceTime    time.Duration
-	TensorSum     float64
-	HardwareRDMA  bool
+	Rank         uint32
+	DeviceName   string
+	LocalQPN     uint32
+	RemoteQPN    uint32
+	SendLKey     uint32
+	RecvLKey     uint32
+	PayloadBytes int
+	ExchangeTime time.Duration
+	ReduceTime   time.Duration
+	TensorSum    float64
+	HardwareRDMA bool
 }
 
 // RunTwoNodeRDMAAllReduce runs a real 2-node zero-copy Metal-buffer RDMA
@@ -373,6 +382,9 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	}
 	if cfg.FrameSize <= 0 {
 		cfg.FrameSize = defaultRDMAFrameBytes
+	}
+	if cfg.FrameSize > maxRDMAFrameBytes {
+		return nil, fmt.Errorf("frame size %d exceeds Apple RDMA single-WR limit %d (1 MiB)", cfg.FrameSize, maxRDMAFrameBytes)
 	}
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = 30 * time.Second
@@ -459,30 +471,21 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	defer func() { _, _ = rdma.IbvDestroyCq(cq) }()
 
 	// Register the exact MTLBuffer backing slabs as RDMA MRs (zero copy).
-	var mrSpan *unifiedtrace.SignpostSpan
-	if cfg.Recorder != nil {
-		mrSpan = cfg.Recorder.BeginSignpost("rdma.mr_register", map[string]any{"bytes": sendSlab.AlignedBytes()})
-	}
+	mrSpan := beginSpan(cfg.Recorder, "rdma.mr_register", map[string]any{"bytes": sendSlab.AlignedBytes()})
 	sendMR, err := rdma.IbvRegMr(pd, sendSlab.Addr(), uintptr(sendSlab.AlignedBytes()), rdma.IBV_ACCESS_LOCAL_WRITE)
 	if err != nil {
-		if mrSpan != nil {
-			mrSpan.End()
-		}
+		mrSpan.end()
 		return nil, fmt.Errorf("ibv_reg_mr(send MetalSlab): %w", err)
 	}
 	defer func() { _, _ = rdma.IbvDeregMr(sendMR) }()
 
 	recvMR, err := rdma.IbvRegMr(pd, recvSlab.Addr(), uintptr(recvSlab.AlignedBytes()), rdma.IBV_ACCESS_LOCAL_WRITE)
 	if err != nil {
-		if mrSpan != nil {
-			mrSpan.End()
-		}
+		mrSpan.end()
 		return nil, fmt.Errorf("ibv_reg_mr(recv MetalSlab): %w", err)
 	}
 	defer func() { _, _ = rdma.IbvDeregMr(recvMR) }()
-	if mrSpan != nil {
-		mrSpan.End()
-	}
+	mrSpan.end()
 
 	qpInit := rdma.IbvQPInitAttr{
 		SendCQ: cq,
@@ -501,7 +504,6 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 		return nil, fmt.Errorf("ibv_create_qp: %w", err)
 	}
 	defer func() {
-		_ = rdma.IbvModifyQpToErr(qp)
 		_, _ = rdma.IbvDestroyQp(qp)
 	}()
 
@@ -581,12 +583,7 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 		return nil, fmt.Errorf("modify QP to RTS: rc=%d err=%w", rc, err)
 	}
 
-	// Barrier over TCP so both QPs are in RTS before posting sends.
-	if err := oobBarrier(conn); err != nil {
-		return nil, fmt.Errorf("OOB pre-transfer barrier: %w", err)
-	}
-
-	// 6. Zero-copy chunked RDMA SEND/RECV directly from sendSlab MR into recvSlab MR.
+	// 6. Zero-copy pipelined RDMA SEND/RECV directly from sendSlab MR into recvSlab MR.
 	poster, err := rdma.NewIbvQPPoster(qp)
 	if err != nil {
 		return nil, err
@@ -600,103 +597,52 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	recvLKey := rdma.Ibv_mr_lkey(recvMR)
 	payloadLen := len(sendSlab.PayloadBytes())
 
-	var sendSGE, recvSGE rdma.IbvSGE
-	var sendWR rdma.IbvSendWR
-	var recvWR rdma.IbvRecvWR
-	var badSend *rdma.IbvSendWR
-	var badRecv *rdma.IbvRecvWR
-	var wcs [8]rdma.IbvWC
+	dp := liveRDMADatapath{poster: poster, poller: poller}
+	pipe := newRDMAPipeline(dp, uint64(sendSlab.Addr()), sendLKey, uint64(recvSlab.Addr()), recvLKey, payloadLen, frameSize)
 
-	var exchangeSpan *unifiedtrace.SignpostSpan
-	if cfg.Recorder != nil {
-		exchangeSpan = cfg.Recorder.BeginSignpost("rdma.exchange", map[string]any{
-			"payload_bytes": payloadLen,
-			"frame_size":    frameSize,
-			"rank":          rank,
-		})
+	// Pre-arm initial receives before the pre-transfer barrier so both peers
+	// have depth receives posted in hardware before either posts a UC send.
+	if err := pipe.armReceives(); err != nil {
+		return nil, err
 	}
+
+	// Barrier over TCP so both QPs are in RTS with initial receives armed.
+	if err := oobBarrier(conn); err != nil {
+		return nil, fmt.Errorf("OOB pre-transfer barrier: %w", err)
+	}
+
+	exchangeSpan := beginSpan(cfg.Recorder, "rdma.exchange", map[string]any{
+		"payload_bytes":  payloadLen,
+		"frame_size":     frameSize,
+		"pipeline_depth": rdmaPipelineDepth,
+		"send_credit":    rdmaSendCredit,
+		"rank":           rank,
+	})
 	exchangeStart := time.Now()
-	var wrSeq uint64 = 1
-	for off := 0; off < payloadLen; off += frameSize {
-		chunk := min(frameSize, payloadLen-off)
-
-		recvID := wrSeq
-		wrSeq++
-		sendID := wrSeq
-		wrSeq++
-
-		recvSGE = rdma.IbvSGE{
-			Addr:   uint64(recvSlab.Addr()) + uint64(off),
-			Length: uint32(chunk),
-			LKey:   recvLKey,
-		}
-		recvWR = rdma.IbvRecvWR{WRID: recvID, SGList: &recvSGE, NumSGE: 1}
-		badRecv = nil
-		if rc := poster.PostRecv(&recvWR, &badRecv); rc != 0 {
-			if exchangeSpan != nil {
-				exchangeSpan.End()
-			}
-			return nil, fmt.Errorf("ibv_post_recv(off=%d): rc=%d", off, rc)
-		}
-
-		// Sync with peer so its recv WR is posted before UC send fires.
-		if err := oobBarrier(conn); err != nil {
-			if exchangeSpan != nil {
-				exchangeSpan.End()
-			}
-			return nil, fmt.Errorf("OOB chunk barrier at off=%d: %w", off, err)
-		}
-
-		sendSGE = rdma.IbvSGE{
-			Addr:   uint64(sendSlab.Addr()) + uint64(off),
-			Length: uint32(chunk),
-			LKey:   sendLKey,
-		}
-		sendWR = rdma.IbvSendWR{
-			WRID:      sendID,
-			SGList:    &sendSGE,
-			NumSGE:    1,
-			Opcode:    rdma.IBV_WR_SEND,
-			SendFlags: rdma.IBV_SEND_SIGNALED,
-		}
-		badSend = nil
-		if rc := poster.PostSend(&sendWR, &badSend); rc != 0 {
-			if exchangeSpan != nil {
-				exchangeSpan.End()
-			}
-			return nil, fmt.Errorf("ibv_post_send(off=%d): rc=%d", off, rc)
-		}
-
-		if err := pollSendRecvPair(ctx, poller, wcs[:], sendID, recvID, chunk); err != nil {
-			if exchangeSpan != nil {
-				exchangeSpan.End()
-			}
-			return nil, fmt.Errorf("poll CQ at off=%d: %w", off, err)
-		}
+	if err := pipe.run(ctx); err != nil {
+		exchangeSpan.end()
+		return nil, err
 	}
 	exchangeDur := time.Since(exchangeStart)
-	if exchangeSpan != nil {
-		exchangeSpan.End()
-	}
+	exchangeSpan.end()
 	runtime.KeepAlive(sendSlab)
 	runtime.KeepAlive(recvSlab)
 
-	// 7. Reduce in-place on GPU: sendSlab[i] += recvSlab[i].
-	var reduceSpan *unifiedtrace.SignpostSpan
-	if cfg.Recorder != nil {
-		reduceSpan = cfg.Recorder.BeginSignpost("gpu.reduce_add", map[string]any{"elems": cfg.Elems})
+	// Final barrier outside the hot chunk loop so neither rank tears down its
+	// QP while the peer is still draining its last completion.
+	if err := oobBarrier(conn); err != nil {
+		return nil, fmt.Errorf("OOB post-transfer barrier: %w", err)
 	}
+
+	// 7. Reduce in-place on GPU: sendSlab[i] += recvSlab[i].
+	reduceSpan := beginSpan(cfg.Recorder, "gpu.reduce_add", map[string]any{"elems": cfg.Elems})
 	reduceStart := time.Now()
 	if err := gpu.ReduceAdd(sendSlab, recvSlab); err != nil {
-		if reduceSpan != nil {
-			reduceSpan.End()
-		}
+		reduceSpan.end()
 		return nil, fmt.Errorf("GPU reduce_add: %w", err)
 	}
 	reduceDur := time.Since(reduceStart)
-	if reduceSpan != nil {
-		reduceSpan.End()
-	}
+	reduceSpan.end()
 
 	// 8. Verify numerical correctness of the 2-rank sum.
 	sum, err := VerifyTensor(sendSlab.Float32s(), func(i int) float32 {
@@ -721,36 +667,181 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	}, nil
 }
 
-func pollSendRecvPair(ctx context.Context, poller rdma.IbvCQPoller, wcs []rdma.IbvWC, sendID, recvID uint64, wantRecvLen int) error {
-	var gotSend, gotRecv bool
-	for !gotSend || !gotRecv {
-		n := poller.Poll(len(wcs), &wcs[0])
-		if n < 0 {
-			return fmt.Errorf("ibv_poll_cq: rc=%d", n)
+type rdmaDatapath interface {
+	PostRecv(wr *rdma.IbvRecvWR, bad **rdma.IbvRecvWR) int
+	PostSend(wr *rdma.IbvSendWR, bad **rdma.IbvSendWR) int
+	Poll(numEntries int, wc *rdma.IbvWC) int
+}
+
+type liveRDMADatapath struct {
+	poster rdma.IbvQPPoster
+	poller rdma.IbvCQPoller
+}
+
+func (d liveRDMADatapath) PostRecv(wr *rdma.IbvRecvWR, bad **rdma.IbvRecvWR) int {
+	return d.poster.PostRecv(wr, bad)
+}
+
+func (d liveRDMADatapath) PostSend(wr *rdma.IbvSendWR, bad **rdma.IbvSendWR) int {
+	return d.poster.PostSend(wr, bad)
+}
+
+func (d liveRDMADatapath) Poll(numEntries int, wc *rdma.IbvWC) int {
+	return d.poller.Poll(numEntries, wc)
+}
+
+// rdmaPipeline drives a causal depth=4, sendCredit=2 UC SEND/RECV exchange
+// directly over the registered send and receive MetalSlab MRs with zero
+// per-chunk TCP barriers.
+type rdmaPipeline struct {
+	dp         rdmaDatapath
+	sendAddr   uint64
+	sendLKey   uint32
+	recvAddr   uint64
+	recvLKey   uint32
+	payloadLen int
+	frameSize  int
+	numChunks  int
+
+	recvArmed  int
+	recvDone   int
+	sendPosted int
+	sendDone   int
+
+	recvSGEs [rdmaPipelineDepth]rdma.IbvSGE
+	recvWRs  [rdmaPipelineDepth]rdma.IbvRecvWR
+	sendSGEs [rdmaPipelineDepth]rdma.IbvSGE
+	sendWRs  [rdmaPipelineDepth]rdma.IbvSendWR
+	wcs      [2 * rdmaPipelineDepth]rdma.IbvWC
+}
+
+func newRDMAPipeline(dp rdmaDatapath, sendAddr uint64, sendLKey uint32, recvAddr uint64, recvLKey uint32, payloadLen, frameSize int) *rdmaPipeline {
+	numChunks := 0
+	if payloadLen > 0 {
+		numChunks = (payloadLen + frameSize - 1) / frameSize
+	}
+	return &rdmaPipeline{
+		dp:         dp,
+		sendAddr:   sendAddr,
+		sendLKey:   sendLKey,
+		recvAddr:   recvAddr,
+		recvLKey:   recvLKey,
+		payloadLen: payloadLen,
+		frameSize:  frameSize,
+		numChunks:  numChunks,
+	}
+}
+
+func encodeWRID(kind uint64, chunk int) uint64 {
+	return (kind << 56) | uint64(chunk)
+}
+
+func (p *rdmaPipeline) chunkOffsetAndLen(chunk int) (int, int) {
+	off := chunk * p.frameSize
+	return off, min(p.frameSize, p.payloadLen-off)
+}
+
+func (p *rdmaPipeline) armReceives() error {
+	for p.recvArmed < p.numChunks && p.recvArmed < p.recvDone+rdmaPipelineDepth {
+		c := p.recvArmed
+		slot := c % rdmaPipelineDepth
+		off, n := p.chunkOffsetAndLen(c)
+		p.recvSGEs[slot] = rdma.IbvSGE{
+			Addr:   p.recvAddr + uint64(off),
+			Length: uint32(n),
+			LKey:   p.recvLKey,
 		}
-		for _, wc := range wcs[:n] {
+		p.recvWRs[slot] = rdma.IbvRecvWR{
+			WRID:   encodeWRID(wrKindRecv, c),
+			SGList: &p.recvSGEs[slot],
+			NumSGE: 1,
+		}
+		var bad *rdma.IbvRecvWR
+		if rc := p.dp.PostRecv(&p.recvWRs[slot], &bad); rc != 0 {
+			return fmt.Errorf("ibv_post_recv(chunk=%d off=%d len=%d): %s", c, off, n, rdma.ErrnoText(int(int32(rc))))
+		}
+		p.recvArmed++
+	}
+	return nil
+}
+
+func (p *rdmaPipeline) postSends() error {
+	for p.sendPosted < p.numChunks &&
+		p.sendPosted < p.sendDone+rdmaPipelineDepth &&
+		p.sendPosted < p.recvDone+rdmaSendCredit {
+		c := p.sendPosted
+		slot := c % rdmaPipelineDepth
+		off, n := p.chunkOffsetAndLen(c)
+		p.sendSGEs[slot] = rdma.IbvSGE{
+			Addr:   p.sendAddr + uint64(off),
+			Length: uint32(n),
+			LKey:   p.sendLKey,
+		}
+		p.sendWRs[slot] = rdma.IbvSendWR{
+			WRID:      encodeWRID(wrKindSend, c),
+			SGList:    &p.sendSGEs[slot],
+			NumSGE:    1,
+			Opcode:    rdma.IBV_WR_SEND,
+			SendFlags: rdma.IBV_SEND_SIGNALED,
+		}
+		var bad *rdma.IbvSendWR
+		if rc := p.dp.PostSend(&p.sendWRs[slot], &bad); rc != 0 {
+			return fmt.Errorf("ibv_post_send(chunk=%d off=%d len=%d): %s", c, off, n, rdma.ErrnoText(int(int32(rc))))
+		}
+		p.sendPosted++
+	}
+	return nil
+}
+
+func (p *rdmaPipeline) run(ctx context.Context) error {
+	for p.recvDone < p.numChunks || p.sendDone < p.numChunks {
+		// Always arm receives before posting sends so the causal credit chain
+		// guarantees a slot is re-armed before the peer can target it again.
+		if err := p.armReceives(); err != nil {
+			return err
+		}
+		if err := p.postSends(); err != nil {
+			return err
+		}
+		n := p.dp.Poll(len(p.wcs), &p.wcs[0])
+		if n < 0 {
+			return fmt.Errorf("ibv_poll_cq: %s", rdma.ErrnoText(int(int32(n))))
+		}
+		if n == 0 {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			default:
+				runtime.Gosched()
+			}
+			continue
+		}
+		for _, wc := range p.wcs[:n] {
 			if wc.Status != rdma.IBV_WC_SUCCESS {
-				return fmt.Errorf("completion error: wr_id=%d status=%d (%s) vendor_err=%#x",
+				return fmt.Errorf("completion error: wr_id=%#x status=%d (%s) vendor_err=%#x",
 					wc.WRID, wc.Status, rdma.ClassifyCompletionStatus(wc.Status), wc.VendorErr)
 			}
-			switch wc.WRID {
-			case sendID:
-				gotSend = true
-			case recvID:
-				if int(wc.ByteLen) != wantRecvLen {
-					return fmt.Errorf("recv length mismatch: got %d, want %d", wc.ByteLen, wantRecvLen)
+			kind := wc.WRID >> 56
+			switch kind {
+			case wrKindSend:
+				wantID := encodeWRID(wrKindSend, p.sendDone)
+				if wc.WRID != wantID {
+					return fmt.Errorf("out-of-order send completion: got wr_id=%#x, want %#x", wc.WRID, wantID)
 				}
-				gotRecv = true
+				p.sendDone++
+			case wrKindRecv:
+				wantID := encodeWRID(wrKindRecv, p.recvDone)
+				if wc.WRID != wantID {
+					return fmt.Errorf("out-of-order recv completion: got wr_id=%#x, want %#x", wc.WRID, wantID)
+				}
+				_, wantLen := p.chunkOffsetAndLen(p.recvDone)
+				if int(wc.ByteLen) != wantLen {
+					return fmt.Errorf("recv length mismatch on chunk %d: got %d, want %d", p.recvDone, wc.ByteLen, wantLen)
+				}
+				p.recvDone++
+			default:
+				return fmt.Errorf("unexpected completion wr_id=%#x", wc.WRID)
 			}
-		}
-		if gotSend && gotRecv {
-			return nil
-		}
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		default:
-			runtime.Gosched()
 		}
 	}
 	return nil

@@ -4,11 +4,17 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
+	"io"
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
+	"sync"
 	"testing"
+	"time"
+	"unsafe"
 
 	"github.com/tmc/apple/rdma"
 	xrdma "github.com/tmc/apple/x/rdma"
@@ -277,4 +283,247 @@ func TestUnifiedTraceOutput(t *testing.T) {
 	}
 	t.Logf("unified trace verified: path=%s events=%d gpu=%d signposts=%d stw=%d",
 		tracePath, len(ct.TraceEvents), sum.GPUEventCount, sum.SignpostCount, sum.STWCount)
+}
+
+func TestUnifiedTraceNoSignpostWarning(t *testing.T) {
+	gpu, err := NewGPUContext()
+	if err != nil {
+		t.Fatalf("NewGPUContext: %v", err)
+	}
+	rec, err := unifiedtrace.NewRecorder(gpu.Device, nil)
+	if err != nil {
+		t.Fatalf("NewRecorder: %v", err)
+	}
+
+	origStderr := os.Stderr
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("os.Pipe: %v", err)
+	}
+	os.Stderr = w
+	defer func() { os.Stderr = origStderr }()
+
+	if err := rec.Start(); err != nil {
+		_ = w.Close()
+		t.Fatalf("Recorder.Start: %v", err)
+	}
+	gpu.Recorder = rec
+	runErr := runLoopback(gpu, 4096, "")
+	tl, stopErr := rec.Stop()
+	_ = w.Close()
+	os.Stderr = origStderr
+
+	stderrBytes, _ := io.ReadAll(r)
+	_ = r.Close()
+
+	if runErr != nil {
+		t.Fatalf("runLoopback: %v", runErr)
+	}
+	if stopErr != nil {
+		t.Fatalf("Recorder.Stop: %v", stopErr)
+	}
+	if strings.Contains(string(stderrBytes), "__oslogstring") {
+		t.Fatalf("unexpected __oslogstring signpost warning on stderr: %s", string(stderrBytes))
+	}
+	if sum := tl.Summarize(); sum.SignpostCount < 3 {
+		t.Fatalf("SignpostCount = %d, want >= 3", sum.SignpostCount)
+	}
+}
+
+// strictUCMockPeer models one end of a 2-rank Unreliable Connection QP.
+// PostSend immediately copies bytes into the peer's oldest armed PostRecv; if
+// the peer has no receive armed, the packet is silently dropped (matching real
+// UC hardware), which causes the receiver to stall and fail on timeout.
+type strictUCMockPeer struct {
+	mu       sync.Mutex
+	peer     *strictUCMockPeer
+	sendBase uint64
+	sendBuf  []byte
+	recvBase uint64
+	recvBuf  []byte
+	recvs    []mockRecvEntry
+	cqe      []rdma.IbvWC
+	dropped  int
+}
+
+type mockRecvEntry struct {
+	wrID uint64
+	addr uint64
+	len  uint32
+}
+
+func newStrictUCMockPair(send0, recv0, send1, recv1 *MetalSlab) (*strictUCMockPeer, *strictUCMockPeer) {
+	a := &strictUCMockPeer{
+		sendBase: uint64(send0.Addr()),
+		sendBuf:  send0.PayloadBytes(),
+		recvBase: uint64(recv0.Addr()),
+		recvBuf:  recv0.PayloadBytes(),
+	}
+	b := &strictUCMockPeer{
+		sendBase: uint64(send1.Addr()),
+		sendBuf:  send1.PayloadBytes(),
+		recvBase: uint64(recv1.Addr()),
+		recvBuf:  recv1.PayloadBytes(),
+	}
+	a.peer = b
+	b.peer = a
+	return a, b
+}
+
+func (m *strictUCMockPeer) PostRecv(wr *rdma.IbvRecvWR, bad **rdma.IbvRecvWR) int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.recvs = append(m.recvs, mockRecvEntry{
+		wrID: wr.WRID,
+		addr: wr.SGList.Addr,
+		len:  wr.SGList.Length,
+	})
+	return 0
+}
+
+func (m *strictUCMockPeer) PostSend(wr *rdma.IbvSendWR, bad **rdma.IbvSendWR) int {
+	sendOff := wr.SGList.Addr - m.sendBase
+	payload := append([]byte(nil), m.sendBuf[sendOff:sendOff+uint64(wr.SGList.Length)]...)
+
+	m.peer.mu.Lock()
+	if len(m.peer.recvs) == 0 {
+		m.peer.dropped++
+		m.peer.mu.Unlock()
+	} else {
+		rx := m.peer.recvs[0]
+		m.peer.recvs = m.peer.recvs[1:]
+		recvOff := rx.addr - m.peer.recvBase
+		dst := m.peer.recvBuf[recvOff : recvOff+uint64(rx.len)]
+		n := copy(dst, payload)
+		m.peer.cqe = append(m.peer.cqe, rdma.IbvWC{
+			WRID:    rx.wrID,
+			Status:  rdma.IBV_WC_SUCCESS,
+			ByteLen: uint32(n),
+		})
+		m.peer.mu.Unlock()
+	}
+
+	m.mu.Lock()
+	m.cqe = append(m.cqe, rdma.IbvWC{
+		WRID:    wr.WRID,
+		Status:  rdma.IBV_WC_SUCCESS,
+		ByteLen: wr.SGList.Length,
+	})
+	m.mu.Unlock()
+	return 0
+}
+
+func (m *strictUCMockPeer) Poll(numEntries int, wc *rdma.IbvWC) int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if len(m.cqe) == 0 || numEntries <= 0 {
+		return 0
+	}
+	n := min(numEntries, len(m.cqe))
+	out := unsafe.Slice(wc, n)
+	copy(out, m.cqe[:n])
+	m.cqe = m.cqe[n:]
+	return n
+}
+
+func TestRDMAPipelineStrictUC(t *testing.T) {
+	gpu, err := NewGPUContext()
+	if err != nil {
+		t.Fatalf("NewGPUContext: %v", err)
+	}
+
+	cases := []struct {
+		name      string
+		elems     int
+		frameSize int
+	}{
+		{"single_chunk_4KiB", 1024, defaultRDMAFrameBytes},
+		{"multi_chunk_exact_2MiB", 524288, defaultRDMAFrameBytes}, // 4 chunks of 512 KiB
+		{"multi_chunk_odd_tail", 350000, 65536},                   // 22 chunks with partial tail
+		{"multi_chunk_16MiB", 4194304, defaultRDMAFrameBytes},     // 32 chunks of 512 KiB
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			send0, err := NewMetalSlab(gpu.Device, tc.elems)
+			if err != nil {
+				t.Fatalf("NewMetalSlab(send0): %v", err)
+			}
+			defer func() { _ = send0.Close() }()
+			recv0, err := NewMetalSlab(gpu.Device, tc.elems)
+			if err != nil {
+				t.Fatalf("NewMetalSlab(recv0): %v", err)
+			}
+			defer func() { _ = recv0.Close() }()
+			send1, err := NewMetalSlab(gpu.Device, tc.elems)
+			if err != nil {
+				t.Fatalf("NewMetalSlab(send1): %v", err)
+			}
+			defer func() { _ = send1.Close() }()
+			recv1, err := NewMetalSlab(gpu.Device, tc.elems)
+			if err != nil {
+				t.Fatalf("NewMetalSlab(recv1): %v", err)
+			}
+			defer func() { _ = recv1.Close() }()
+
+			if err := gpu.FillTensor(send0, 0); err != nil {
+				t.Fatalf("FillTensor(0): %v", err)
+			}
+			if err := gpu.FillTensor(send1, 1); err != nil {
+				t.Fatalf("FillTensor(1): %v", err)
+			}
+
+			peer0, peer1 := newStrictUCMockPair(send0, recv0, send1, recv1)
+			payloadLen := len(send0.PayloadBytes())
+			pipe0 := newRDMAPipeline(peer0, uint64(send0.Addr()), 1, uint64(recv0.Addr()), 2, payloadLen, tc.frameSize)
+			pipe1 := newRDMAPipeline(peer1, uint64(send1.Addr()), 3, uint64(recv1.Addr()), 4, payloadLen, tc.frameSize)
+
+			// Pre-arm initial receives before barrier, matching RunTwoNodeRDMAAllReduce.
+			if err := pipe0.armReceives(); err != nil {
+				t.Fatalf("pipe0.armReceives: %v", err)
+			}
+			if err := pipe1.armReceives(); err != nil {
+				t.Fatalf("pipe1.armReceives: %v", err)
+			}
+
+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+
+			errCh := make(chan error, 2)
+			go func() { errCh <- pipe0.run(ctx) }()
+			go func() {
+				// Deliberately skew peer1 scheduling to exercise causal credit bounds.
+				time.Sleep(time.Millisecond)
+				errCh <- pipe1.run(ctx)
+			}()
+			for range 2 {
+				if err := <-errCh; err != nil {
+					t.Fatalf("pipeline run failed: %v", err)
+				}
+			}
+			if peer0.dropped != 0 || peer1.dropped != 0 {
+				t.Fatalf("strict UC drops detected: peer0=%d peer1=%d", peer0.dropped, peer1.dropped)
+			}
+
+			if err := gpu.ReduceAdd(send0, recv0); err != nil {
+				t.Fatalf("ReduceAdd(0): %v", err)
+			}
+			if err := gpu.ReduceAdd(send1, recv1); err != nil {
+				t.Fatalf("ReduceAdd(1): %v", err)
+			}
+
+			wantFn := func(i int) float32 { return ExpectedRankValue(0, i) + ExpectedRankValue(1, i) }
+			sum0, err := VerifyTensor(send0.Float32s(), wantFn)
+			if err != nil {
+				t.Fatalf("rank 0 verify: %v", err)
+			}
+			sum1, err := VerifyTensor(send1.Float32s(), wantFn)
+			if err != nil {
+				t.Fatalf("rank 1 verify: %v", err)
+			}
+			if sum0 != sum1 {
+				t.Fatalf("rank checksums diverged: rank0=%.2f rank1=%.2f", sum0, sum1)
+			}
+		})
+	}
 }

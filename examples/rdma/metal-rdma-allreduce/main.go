@@ -15,9 +15,12 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"maps"
 	"os"
+	"sync/atomic"
 	"time"
 
+	"github.com/tmc/apple/x/signpost"
 	"github.com/tmc/apple/x/unifiedtrace"
 )
 
@@ -153,27 +156,18 @@ func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
 	fmt.Printf("zero_copy_va: rank0_send=%#x (MTLBuffer.Contents == mmap base, page-aligned)\n", send0.Addr())
 
 	// 2. Dispatch Metal compute kernels to populate both ranks' tensors in place.
-	var fillSpan *unifiedtrace.SignpostSpan
-	if gpu.Recorder != nil {
-		fillSpan = gpu.Recorder.BeginSignpost("gpu.fill", map[string]any{"elems": elems})
-	}
+	fillSpan := beginSpan(gpu.Recorder, "gpu.fill", map[string]any{"elems": elems})
 	fillStart := time.Now()
 	if err := gpu.FillTensor(send0, 0); err != nil {
-		if fillSpan != nil {
-			fillSpan.End()
-		}
+		fillSpan.end()
 		return err
 	}
 	if err := gpu.FillTensor(send1, 1); err != nil {
-		if fillSpan != nil {
-			fillSpan.End()
-		}
+		fillSpan.end()
 		return err
 	}
 	fillDur := time.Since(fillStart)
-	if fillSpan != nil {
-		fillSpan.End()
-	}
+	fillSpan.end()
 
 	sum0, err := VerifyTensor(send0.Float32s(), func(i int) float32 { return ExpectedRankValue(0, i) })
 	if err != nil {
@@ -206,39 +200,25 @@ func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
 
 	// 4. Execute the 2-rank exchange over local TCP loopback (honest single-host fallback)
 	// directly reading/writing the page-aligned MTLBuffer slabs, then reduce on GPU.
-	var exchangeSpan *unifiedtrace.SignpostSpan
-	if gpu.Recorder != nil {
-		exchangeSpan = gpu.Recorder.BeginSignpost("loopback.exchange", map[string]any{"bytes": len(send0.PayloadBytes())})
-	}
+	exchangeSpan := beginSpan(gpu.Recorder, "loopback.exchange", map[string]any{"bytes": len(send0.PayloadBytes())})
 	exchangeDur, err := LoopbackTCPExchange(send0, recv0, send1, recv1)
-	if exchangeSpan != nil {
-		exchangeSpan.End()
-	}
+	exchangeSpan.end()
 	if err != nil {
 		return fmt.Errorf("loopback exchange: %w", err)
 	}
 
-	var reduceSpan *unifiedtrace.SignpostSpan
-	if gpu.Recorder != nil {
-		reduceSpan = gpu.Recorder.BeginSignpost("gpu.reduce_add", map[string]any{"elems": elems})
-	}
+	reduceSpan := beginSpan(gpu.Recorder, "gpu.reduce_add", map[string]any{"elems": elems})
 	reduceStart := time.Now()
 	if err := gpu.ReduceAdd(send0, recv0); err != nil {
-		if reduceSpan != nil {
-			reduceSpan.End()
-		}
+		reduceSpan.end()
 		return err
 	}
 	if err := gpu.ReduceAdd(send1, recv1); err != nil {
-		if reduceSpan != nil {
-			reduceSpan.End()
-		}
+		reduceSpan.end()
 		return err
 	}
 	reduceDur := time.Since(reduceStart)
-	if reduceSpan != nil {
-		reduceSpan.End()
-	}
+	reduceSpan.end()
 
 	wantFn := func(i int) float32 { return ExpectedRankValue(0, i) + ExpectedRankValue(1, i) }
 	gotSum0, err := VerifyTensor(send0.Float32s(), wantFn)
@@ -256,4 +236,50 @@ func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
 	fmt.Printf("allreduce: verified=true exchange=%v (%.1f MiB/s bidir) gpu_reduce=%v rank0_sum=%.2f rank1_sum=%.2f\n",
 		exchangeDur.Round(time.Microsecond), bwMiB, reduceDur.Round(time.Microsecond), gotSum0, gotSum1)
 	return nil
+}
+
+var traceSpanSeq atomic.Uint64
+
+// span records a monotonic interval directly on unifiedtrace.Recorder without
+// emitting os_signpost calls, avoiding __oslogstring pool warnings under
+// CGO_ENABLED=0 when only JSON -unified-trace output is requested.
+type span struct {
+	rec     *unifiedtrace.Recorder
+	name    string
+	id      signpost.ID
+	startNS uint64
+	args    map[string]any
+	ended   bool
+}
+
+func beginSpan(rec *unifiedtrace.Recorder, name string, args map[string]any) *span {
+	if rec == nil {
+		return nil
+	}
+	var cloned map[string]any
+	if len(args) > 0 {
+		cloned = make(map[string]any, len(args))
+		maps.Copy(cloned, args)
+	}
+	return &span{
+		rec:     rec,
+		name:    name,
+		id:      signpost.ID(traceSpanSeq.Add(1)),
+		startNS: rec.Clock().AbsoluteNowNS(),
+		args:    cloned,
+	}
+}
+
+func (s *span) end() {
+	if s == nil || s.ended {
+		return
+	}
+	s.ended = true
+	s.rec.RecordSignpost(unifiedtrace.SignpostEvent{
+		Name:    s.name,
+		ID:      s.id,
+		StartNS: s.startNS,
+		EndNS:   s.rec.Clock().AbsoluteNowNS(),
+		Args:    s.args,
+	})
 }

@@ -627,8 +627,52 @@ func listenTCP(addr string) (net.Listener, error) {
 	return net.Listen(tcpNetwork(addr), addr)
 }
 
+const (
+	defaultDialRetryMaxWait = 10 * time.Second
+	dialRetryInitialBackoff = 25 * time.Millisecond
+	dialRetryMaxBackoff     = 500 * time.Millisecond
+)
+
 func dialTCP(addr string) (net.Conn, error) {
-	return net.Dial(tcpNetwork(addr), addr)
+	return dialTCPWithRetry(addr, defaultDialRetryMaxWait)
+}
+
+func dialTCPWithRetry(addr string, maxWait time.Duration) (net.Conn, error) {
+	network := tcpNetwork(addr)
+	return dialWithRetry(maxWait, func(timeout time.Duration) (net.Conn, error) {
+		if timeout > 2*time.Second {
+			timeout = 2 * time.Second
+		}
+		return net.DialTimeout(network, addr, timeout)
+	})
+}
+
+func dialWithRetry(maxWait time.Duration, dialFn func(timeout time.Duration) (net.Conn, error)) (net.Conn, error) {
+	if maxWait <= 0 {
+		return dialFn(2 * time.Second)
+	}
+	deadline := time.Now().Add(maxWait)
+	backoff := dialRetryInitialBackoff
+	for {
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
+			remaining = time.Millisecond
+		}
+		conn, err := dialFn(remaining)
+		if err == nil {
+			return conn, nil
+		}
+		if !errors.Is(err, syscall.ECONNREFUSED) {
+			return nil, err
+		}
+		remaining = time.Until(deadline)
+		if remaining <= 0 {
+			return nil, err
+		}
+		sleep := min(backoff, remaining)
+		time.Sleep(sleep)
+		backoff = min(backoff*2, dialRetryMaxBackoff)
+	}
 }
 
 func tcpNetwork(addr string) string {
@@ -900,6 +944,9 @@ func rdmaPingpong(args []string) {
 		fatalf("%v", err)
 	}
 	size := parseSize(*sizeText)
+	if err := validateRDMAPingpongSize(size); err != nil {
+		fatalf("%v", err)
+	}
 	var res rdmaBenchResult
 	if *listenAddr != "" {
 		res = runRDMAPingpongServer(*listenAddr, *deviceName, *deviceIndex, *gidIndex, policy, size, *iters, *setupTimeout)
@@ -1445,6 +1492,18 @@ func rdmaRTRPolicyFromFlags(zeroDLIDWhenGlobal bool, hopLimit, trafficClass int,
 
 func checkRDMAPingpongOptIn(allowRTR bool) error {
 	return xrdma.RequireRTRAttemptAllowed(allowRTR)
+}
+
+const maxRDMASingleWRBytes = 1 << 20 // 1 MiB Apple TB RDMA single-WR ceiling
+
+func validateRDMAPingpongSize(size int) error {
+	if size <= 0 {
+		return fmt.Errorf("-size must be positive (got %d)", size)
+	}
+	if size > maxRDMASingleWRBytes {
+		return fmt.Errorf("-size %d exceeds Apple RDMA single-WR limit %d (1 MiB); use <= 1M", size, maxRDMASingleWRBytes)
+	}
+	return nil
 }
 
 func validateGIDIndexFlag(index int) error {
@@ -3605,7 +3664,7 @@ func errOrCode[T ~int | ~int32](err error, rc T) string {
 		return err.Error()
 	}
 	if rc != 0 {
-		return rdma.ErrnoText(int(rc))
+		return rdma.ErrnoText(int(int32(rc)))
 	}
 	return ""
 }
