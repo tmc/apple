@@ -114,7 +114,7 @@ var targets = []target{{
 		}
 		proto := objectivec.ProtocolFromID(objc.ID(uintptr(unsafe.Pointer(raw))))
 		// Passes *objectivec.Protocol, a cross-framework object parameter.
-		iface := foundation.NewXPCInterfaceWithProtocol(&proto)
+		iface := foundation.NewXPCInterfaceWithProtocol(proto)
 		_ = iface
 		return nil
 	},
@@ -133,7 +133,7 @@ var targets = []target{{
 		// conformsToProtocol: takes a single Protocol*, so passing the address
 		// of the Go wrapper is the defect and not an out-parameter. Runtime
 		// conformance checks go through here, so this one is load-bearing.
-		_ = obj.ConformsToProtocol(&proto)
+		_ = obj.ConformsToProtocol(proto)
 		return nil
 	},
 }, {
