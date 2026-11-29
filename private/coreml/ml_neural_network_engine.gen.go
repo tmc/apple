@@ -27,26 +27,35 @@ func getMLNeuralNetworkEngineClass() MLNeuralNetworkEngineClass {
 	return _MLNeuralNetworkEngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkEngineClass returns the class object for MLNeuralNetworkEngine.
 func GetMLNeuralNetworkEngineClass() MLNeuralNetworkEngineClass {
 	return getMLNeuralNetworkEngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkEngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkEngineClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkEngineClass) Alloc() MLNeuralNetworkEngine {
 	rv := objc.SendIfResponds[MLNeuralNetworkEngine](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNeuralNetworkEngine._addCompiledNetworkOrProgramToPlanError]
@@ -197,6 +206,8 @@ type MLNeuralNetworkEngine struct {
 	MLModelEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkEngineFromID constructs a [MLNeuralNetworkEngine] from an objc.ID.
 func MLNeuralNetworkEngineFromID(id objc.ID) MLNeuralNetworkEngine {
 	return MLNeuralNetworkEngine{MLModelEngine: MLModelEngineFromID(id)}
@@ -205,6 +216,8 @@ func MLNeuralNetworkEngineFromID(id objc.ID) MLNeuralNetworkEngine {
 // Ensure MLNeuralNetworkEngine implements IMLNeuralNetworkEngine.
 var _ IMLNeuralNetworkEngine = MLNeuralNetworkEngine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkEngine] class.
 //
 // # Methods
@@ -504,18 +517,24 @@ type IMLNeuralNetworkEngine interface {
 	InitWithContainerError(container objectivec.IObject) (MLNeuralNetworkEngine, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkEngine) Init() MLNeuralNetworkEngine {
 	rv := objc.SendIfResponds[MLNeuralNetworkEngine](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkEngine) Autorelease() MLNeuralNetworkEngine {
 	rv := objc.SendIfResponds[MLNeuralNetworkEngine](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkEngine creates a new MLNeuralNetworkEngine instance.
 func NewMLNeuralNetworkEngine() MLNeuralNetworkEngine {
 	class := getMLNeuralNetworkEngineClass()
@@ -523,6 +542,7 @@ func NewMLNeuralNetworkEngine() MLNeuralNetworkEngine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkEngineWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLNeuralNetworkEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkEngineClass().Alloc()
@@ -537,6 +557,7 @@ func NewMLNeuralNetworkEngineWithContainerConfigurationError(container objective
 	return MLNeuralNetworkEngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkEngineWithContainerError(container objectivec.IObject) (MLNeuralNetworkEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkEngineClass().Alloc()
@@ -551,12 +572,14 @@ func NewMLNeuralNetworkEngineWithContainerError(container objectivec.IObject) (M
 	return MLNeuralNetworkEngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkEngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkEngine {
 	instance := getMLNeuralNetworkEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLNeuralNetworkEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkEngine {
 	instance := getMLNeuralNetworkEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
@@ -577,6 +600,8 @@ func (m MLNeuralNetworkEngine) _addCompiledNetworkOrProgramToPlanError(plan unsa
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AddCompiledNetworkOrProgramToPlanError is an exported wrapper for the private method _addCompiledNetworkOrProgramToPlanError.
 func (m MLNeuralNetworkEngine) AddCompiledNetworkOrProgramToPlanError(plan unsafe.Pointer) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_addCompiledNetworkOrProgramToPlan:error:")) {
@@ -586,6 +611,8 @@ func (m MLNeuralNetworkEngine) AddCompiledNetworkOrProgramToPlanError(plan unsaf
 	return m._addCompiledNetworkOrProgramToPlanError(plan)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAddCompiledNetworkOrProgramToPlanError reports whether the receiver responds to the private selector _addCompiledNetworkOrProgramToPlan:error:.
 func (m MLNeuralNetworkEngine) CanAddCompiledNetworkOrProgramToPlanError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_addCompiledNetworkOrProgramToPlan:error:"))
@@ -604,6 +631,8 @@ func (m MLNeuralNetworkEngine) _addNetworkToPlanError(plan unsafe.Pointer) (bool
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AddNetworkToPlanError is an exported wrapper for the private method _addNetworkToPlanError.
 func (m MLNeuralNetworkEngine) AddNetworkToPlanError(plan unsafe.Pointer) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_addNetworkToPlan:error:")) {
@@ -613,6 +642,8 @@ func (m MLNeuralNetworkEngine) AddNetworkToPlanError(plan unsafe.Pointer) (bool,
 	return m._addNetworkToPlanError(plan)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAddNetworkToPlanError reports whether the receiver responds to the private selector _addNetworkToPlan:error:.
 func (m MLNeuralNetworkEngine) CanAddNetworkToPlanError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_addNetworkToPlan:error:"))
@@ -621,6 +652,8 @@ func (m MLNeuralNetworkEngine) _deallocContextAndPlan() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_deallocContextAndPlan"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DeallocContextAndPlan is an exported wrapper for the private method _deallocContextAndPlan.
 func (m MLNeuralNetworkEngine) DeallocContextAndPlan() error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_deallocContextAndPlan")) {
@@ -631,6 +664,8 @@ func (m MLNeuralNetworkEngine) DeallocContextAndPlan() error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDeallocContextAndPlan reports whether the receiver responds to the private selector _deallocContextAndPlan.
 func (m MLNeuralNetworkEngine) CanDeallocContextAndPlan() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_deallocContextAndPlan"))
@@ -646,6 +681,8 @@ func (m MLNeuralNetworkEngine) _espressoDeviceForConfigurationError(configuratio
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EspressoDeviceForConfigurationError is an exported wrapper for the private method _espressoDeviceForConfigurationError.
 func (m MLNeuralNetworkEngine) EspressoDeviceForConfigurationError(configuration objectivec.IObject) (int32, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_espressoDeviceForConfiguration:error:")) {
@@ -655,6 +692,8 @@ func (m MLNeuralNetworkEngine) EspressoDeviceForConfigurationError(configuration
 	return m._espressoDeviceForConfigurationError(configuration)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanEspressoDeviceForConfigurationError reports whether the receiver responds to the private selector _espressoDeviceForConfiguration:error:.
 func (m MLNeuralNetworkEngine) CanEspressoDeviceForConfigurationError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_espressoDeviceForConfiguration:error:"))
@@ -664,6 +703,8 @@ func (m MLNeuralNetworkEngine) _espressoOutputShapeForFeatureNameMatchesShapeOfM
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EspressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray is an exported wrapper for the private method _espressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray.
 func (m MLNeuralNetworkEngine) EspressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray(name objectivec.IObject, array objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_espressoOutputShapeForFeatureName:matchesShapeOfMLMultiArray:")) {
@@ -673,6 +714,8 @@ func (m MLNeuralNetworkEngine) EspressoOutputShapeForFeatureNameMatchesShapeOfML
 	return m._espressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray(name, array), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanEspressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray reports whether the receiver responds to the private selector _espressoOutputShapeForFeatureName:matchesShapeOfMLMultiArray:.
 func (m MLNeuralNetworkEngine) CanEspressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_espressoOutputShapeForFeatureName:matchesShapeOfMLMultiArray:"))
@@ -691,6 +734,8 @@ func (m MLNeuralNetworkEngine) _handleAddNetworkToPlanStatusError(status int32) 
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // HandleAddNetworkToPlanStatusError is an exported wrapper for the private method _handleAddNetworkToPlanStatusError.
 func (m MLNeuralNetworkEngine) HandleAddNetworkToPlanStatusError(status int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_handleAddNetworkToPlanStatus:error:")) {
@@ -700,6 +745,8 @@ func (m MLNeuralNetworkEngine) HandleAddNetworkToPlanStatusError(status int32) (
 	return m._handleAddNetworkToPlanStatusError(status)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanHandleAddNetworkToPlanStatusError reports whether the receiver responds to the private selector _handleAddNetworkToPlanStatus:error:.
 func (m MLNeuralNetworkEngine) CanHandleAddNetworkToPlanStatusError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_handleAddNetworkToPlanStatus:error:"))
@@ -718,6 +765,8 @@ func (m MLNeuralNetworkEngine) _matchEngineToOptionsError(options objectivec.IOb
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MatchEngineToOptionsError is an exported wrapper for the private method _matchEngineToOptionsError.
 func (m MLNeuralNetworkEngine) MatchEngineToOptionsError(options objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_matchEngineToOptions:error:")) {
@@ -727,6 +776,8 @@ func (m MLNeuralNetworkEngine) MatchEngineToOptionsError(options objectivec.IObj
 	return m._matchEngineToOptionsError(options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMatchEngineToOptionsError reports whether the receiver responds to the private selector _matchEngineToOptions:error:.
 func (m MLNeuralNetworkEngine) CanMatchEngineToOptionsError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_matchEngineToOptions:error:"))
@@ -742,6 +793,8 @@ func (m MLNeuralNetworkEngine) _pixelBufferFromEbufDescriptionError(ebuf unsafe.
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PixelBufferFromEbufDescriptionError is an exported wrapper for the private method _pixelBufferFromEbufDescriptionError.
 func (m MLNeuralNetworkEngine) PixelBufferFromEbufDescriptionError(ebuf unsafe.Pointer, description objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_pixelBufferFromEbuf:description:error:")) {
@@ -751,6 +804,8 @@ func (m MLNeuralNetworkEngine) PixelBufferFromEbufDescriptionError(ebuf unsafe.P
 	return m._pixelBufferFromEbufDescriptionError(ebuf, description)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPixelBufferFromEbufDescriptionError reports whether the receiver responds to the private selector _pixelBufferFromEbuf:description:error:.
 func (m MLNeuralNetworkEngine) CanPixelBufferFromEbufDescriptionError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_pixelBufferFromEbuf:description:error:"))
@@ -769,6 +824,8 @@ func (m MLNeuralNetworkEngine) _setMultiArrayOutputBackingForOutputFeatureNameTo
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetMultiArrayOutputBackingForOutputFeatureNameToEbufError is an exported wrapper for the private method _setMultiArrayOutputBackingForOutputFeatureNameToEbufError.
 func (m MLNeuralNetworkEngine) SetMultiArrayOutputBackingForOutputFeatureNameToEbufError(backing objectivec.IObject, name objectivec.IObject, ebuf unsafe.Pointer) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setMultiArrayOutputBacking:forOutputFeatureName:toEbuf:error:")) {
@@ -778,6 +835,8 @@ func (m MLNeuralNetworkEngine) SetMultiArrayOutputBackingForOutputFeatureNameToE
 	return m._setMultiArrayOutputBackingForOutputFeatureNameToEbufError(backing, name, ebuf)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetMultiArrayOutputBackingForOutputFeatureNameToEbufError reports whether the receiver responds to the private selector _setMultiArrayOutputBacking:forOutputFeatureName:toEbuf:error:.
 func (m MLNeuralNetworkEngine) CanSetMultiArrayOutputBackingForOutputFeatureNameToEbufError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setMultiArrayOutputBacking:forOutputFeatureName:toEbuf:error:"))
@@ -796,6 +855,8 @@ func (m MLNeuralNetworkEngine) _setMultipleBuffersOnPlanError(plan unsafe.Pointe
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetMultipleBuffersOnPlanError is an exported wrapper for the private method _setMultipleBuffersOnPlanError.
 func (m MLNeuralNetworkEngine) SetMultipleBuffersOnPlanError(plan unsafe.Pointer) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setMultipleBuffersOnPlan:error:")) {
@@ -805,6 +866,8 @@ func (m MLNeuralNetworkEngine) SetMultipleBuffersOnPlanError(plan unsafe.Pointer
 	return m._setMultipleBuffersOnPlanError(plan)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetMultipleBuffersOnPlanError reports whether the receiver responds to the private selector _setMultipleBuffersOnPlan:error:.
 func (m MLNeuralNetworkEngine) CanSetMultipleBuffersOnPlanError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setMultipleBuffersOnPlan:error:"))
@@ -823,6 +886,8 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationPriorityErro
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetupContextAndPlanWithConfigurationPriorityError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationPriorityError.
 func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:priority:error:")) {
@@ -832,6 +897,8 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationPriorityError
 	return m._setupContextAndPlanWithConfigurationPriorityError(configuration, priority)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetupContextAndPlanWithConfigurationPriorityError reports whether the receiver responds to the private selector _setupContextAndPlanWithConfiguration:priority:error:.
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationPriorityError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:priority:error:"))
@@ -850,6 +917,8 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPrio
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetupContextAndPlanWithConfigurationUsingCPUPriorityError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationUsingCPUPriorityError.
 func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:error:")) {
@@ -859,6 +928,8 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPrior
 	return m._setupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration, cpu, priority)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetupContextAndPlanWithConfigurationUsingCPUPriorityError reports whether the receiver responds to the private selector _setupContextAndPlanWithConfiguration:usingCPU:priority:error:.
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationUsingCPUPriorityError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:error:"))
@@ -877,6 +948,8 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPrio
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError.
 func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int32, container bool) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:")) {
@@ -886,6 +959,8 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPrior
 	return m._setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration, cpu, priority, container)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError reports whether the receiver responds to the private selector _setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:.
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:"))
@@ -904,6 +979,8 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithForceCPUPriorityError(cpu
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetupContextAndPlanWithForceCPUPriorityError is an exported wrapper for the private method _setupContextAndPlanWithForceCPUPriorityError.
 func (m MLNeuralNetworkEngine) SetupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithForceCPU:priority:error:")) {
@@ -913,10 +990,14 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithForceCPUPriorityError(cpu 
 	return m._setupContextAndPlanWithForceCPUPriorityError(cpu, priority)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetupContextAndPlanWithForceCPUPriorityError reports whether the receiver responds to the private selector _setupContextAndPlanWithForceCPU:priority:error:.
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithForceCPUPriorityError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithForceCPU:priority:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) AddClassifierInformationToOutputOptionsError(output objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("addClassifierInformationToOutput:options:error:"), output, options, unsafe.Pointer(&errorPtr))
@@ -927,10 +1008,14 @@ func (m MLNeuralNetworkEngine) AddClassifierInformationToOutputOptionsError(outp
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) AvailableOutputBlobList() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("availableOutputBlobList"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindDirectlyInputFeatureNamedPixelBufferCleanUpBlocksBoundDirectlyError(named objectivec.IObject, buffer corevideo.CVImageBufferRef, blocks objectivec.IObject) (bool, error) {
 	var directly bool
 	var errorPtr objc.ID
@@ -944,6 +1029,8 @@ func (m MLNeuralNetworkEngine) BindDirectlyInputFeatureNamedPixelBufferCleanUpBl
 	}
 	return directly, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindDynamicOutputBuffersError(buffers unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindDynamicOutputBuffers:error:"), buffers, unsafe.Pointer(&errorPtr))
@@ -957,6 +1044,8 @@ func (m MLNeuralNetworkEngine) BindDynamicOutputBuffersError(buffers unsafe.Poin
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindInputFeatureNamedConvertingMultiArrayBufferIndexError(named objectivec.IObject, array objectivec.IObject, index uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindInputFeatureNamed:convertingMultiArray:bufferIndex:error:"), named, array, index, unsafe.Pointer(&errorPtr))
@@ -970,6 +1059,8 @@ func (m MLNeuralNetworkEngine) BindInputFeatureNamedConvertingMultiArrayBufferIn
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindInputFeatureNamedFeatureValueBufferIndexCleanUpBlocksBoundDirectlyError(named objectivec.IObject, value objectivec.IObject, index uint64, blocks objectivec.IObject) (bool, error) {
 	var directly bool
 	var errorPtr objc.ID
@@ -983,6 +1074,8 @@ func (m MLNeuralNetworkEngine) BindInputFeatureNamedFeatureValueBufferIndexClean
 	}
 	return directly, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindInputFeatureNamedPixelBufferCleanUpBlocksError(named objectivec.IObject, buffer corevideo.CVImageBufferRef, blocks objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindInputFeatureNamed:pixelBuffer:cleanUpBlocks:error:"), named, buffer, blocks, unsafe.Pointer(&errorPtr))
@@ -996,6 +1089,8 @@ func (m MLNeuralNetworkEngine) BindInputFeatureNamedPixelBufferCleanUpBlocksErro
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindInputFeaturesBufferIndexCleanUpBlocksDirectlyBoundFeatureNamesError(features objectivec.IObject, index uint64, blocks objectivec.IObject, names *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindInputFeatures:bufferIndex:cleanUpBlocks:directlyBoundFeatureNames:error:"), features, index, blocks, unsafe.Pointer(names), unsafe.Pointer(&errorPtr))
@@ -1009,6 +1104,8 @@ func (m MLNeuralNetworkEngine) BindInputFeaturesBufferIndexCleanUpBlocksDirectly
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindInputsAndOutputsCleanUpBlocksBufferIndexOptionsError(outputs objectivec.IObject, blocks objectivec.IObject, index uint64, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindInputsAndOutputs:cleanUpBlocks:bufferIndex:options:error:"), outputs, blocks, index, options, unsafe.Pointer(&errorPtr))
@@ -1022,6 +1119,8 @@ func (m MLNeuralNetworkEngine) BindInputsAndOutputsCleanUpBlocksBufferIndexOptio
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BindOutputBuffersOutputBackingsAutomaticOutputBackingModeDirectlyBoundOutputFeatureNamesError(buffers unsafe.Pointer, backings objectivec.IObject, mode objectivec.IObject, names *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindOutputBuffers:outputBackings:automaticOutputBackingMode:directlyBoundOutputFeatureNames:error:"), buffers, backings, mode, unsafe.Pointer(names), unsafe.Pointer(&errorPtr))
@@ -1035,6 +1134,8 @@ func (m MLNeuralNetworkEngine) BindOutputBuffersOutputBackingsAutomaticOutputBac
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
@@ -1045,6 +1146,8 @@ func (m MLNeuralNetworkEngine) ClassifyOptionsError(classify objectivec.IObject,
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CollectParametersFromContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("collectParametersFromContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
@@ -1058,6 +1161,8 @@ func (m MLNeuralNetworkEngine) CollectParametersFromContainerConfigurationError(
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CompleteOutputBackingsAutomaticOutputBackingModeError(backings objectivec.IObject, mode objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("completeOutputBackings:automaticOutputBackingMode:error:"), backings, mode, unsafe.Pointer(&errorPtr))
@@ -1068,6 +1173,8 @@ func (m MLNeuralNetworkEngine) CompleteOutputBackingsAutomaticOutputBackingModeE
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ConvertPredictionToClassifierResultWithOptionsError(result objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("convertPredictionToClassifierResult:withOptions:error:"), result, options, unsafe.Pointer(&errorPtr))
@@ -1078,6 +1185,8 @@ func (m MLNeuralNetworkEngine) ConvertPredictionToClassifierResultWithOptionsErr
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CopyEbufOfPixelTypeToPixelBufferError(ebuf unsafe.Pointer, type_ uint64, buffer corevideo.CVImageBufferRef) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyEbuf:ofPixelType:toPixelBuffer:error:"), ebuf, type_, buffer, unsafe.Pointer(&errorPtr))
@@ -1091,6 +1200,8 @@ func (m MLNeuralNetworkEngine) CopyEbufOfPixelTypeToPixelBufferError(ebuf unsafe
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CopyImagePreprocessingParametersToError(to unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("copyImagePreprocessingParametersTo:error:"), to, unsafe.Pointer(&errorPtr))
@@ -1104,21 +1215,31 @@ func (m MLNeuralNetworkEngine) CopyImagePreprocessingParametersToError(to unsafe
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CopyPixelBufferByApplyingImagePreprocessingToPixelBuffer(preprocessing *Vimage2espressoParam, buffer corevideo.CVImageBufferRef) corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("copyPixelBufferByApplyingImagePreprocessing:toPixelBuffer:"), unsafe.Pointer(preprocessing), buffer)
 	return corevideo.CVImageBufferRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CopyPixelBufferByApplyingImagePreprocessingForFeatureNamedToPixelBuffer(named objectivec.IObject, buffer corevideo.CVImageBufferRef) corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("copyPixelBufferByApplyingImagePreprocessingForFeatureNamed:toPixelBuffer:"), named, buffer)
 	return corevideo.CVImageBufferRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CopyPixelBufferFromPixelBufferUsingPixelFormat(buffer corevideo.CVImageBufferRef, format uint32) corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("copyPixelBufferFromPixelBuffer:usingPixelFormat:"), buffer, format)
 	return corevideo.CVImageBufferRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) DumpTestVectorsToPath(path objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dumpTestVectorsToPath:"), path)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EvaluateError(evaluate objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluate:error:"), evaluate, unsafe.Pointer(&errorPtr))
@@ -1129,6 +1250,8 @@ func (m MLNeuralNetworkEngine) EvaluateError(evaluate objectivec.IObject) (objec
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EvaluateBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateBatch:options:error:"), batch, options, unsafe.Pointer(&errorPtr))
@@ -1139,6 +1262,8 @@ func (m MLNeuralNetworkEngine) EvaluateBatchOptionsError(batch objectivec.IObjec
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EvaluateInputsBufferIndexOptionsError(inputs objectivec.IObject, index uint64, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateInputs:bufferIndex:options:error:"), inputs, index, options, unsafe.Pointer(&errorPtr))
@@ -1149,6 +1274,8 @@ func (m MLNeuralNetworkEngine) EvaluateInputsBufferIndexOptionsError(inputs obje
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EvaluateInputsOptionsError(inputs objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateInputs:options:error:"), inputs, options, unsafe.Pointer(&errorPtr))
@@ -1159,6 +1286,8 @@ func (m MLNeuralNetworkEngine) EvaluateInputsOptionsError(inputs objectivec.IObj
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EvaluateInputsOptionsVerifyInputsError(inputs objectivec.IObject, options objectivec.IObject, inputs2 bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluateInputs:options:verifyInputs:error:"), inputs, options, inputs2, unsafe.Pointer(&errorPtr))
@@ -1169,6 +1298,8 @@ func (m MLNeuralNetworkEngine) EvaluateInputsOptionsVerifyInputsError(inputs obj
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ExecutePlanError(plan unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("executePlan:error:"), plan, unsafe.Pointer(&errorPtr))
@@ -1182,6 +1313,8 @@ func (m MLNeuralNetworkEngine) ExecutePlanError(plan unsafe.Pointer) (bool, erro
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ImageFeatureValueFromEbufBackingCVPixelBufferDescriptionError(ebuf unsafe.Pointer, buffer corevideo.CVImageBufferRef, description objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("imageFeatureValueFromEbuf:backingCVPixelBuffer:description:error:"), ebuf, buffer, description, unsafe.Pointer(&errorPtr))
@@ -1192,10 +1325,14 @@ func (m MLNeuralNetworkEngine) ImageFeatureValueFromEbufBackingCVPixelBufferDesc
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ImageFeatureValueFromPixelBufferUsingPixelFormat(buffer corevideo.CVImageBufferRef, format uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("imageFeatureValueFromPixelBuffer:usingPixelFormat:"), buffer, format)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InputBindStateForFeatureValueError(value objectivec.IObject) (int64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("inputBindStateForFeatureValue:error:"), value, unsafe.Pointer(&errorPtr))
@@ -1206,6 +1343,8 @@ func (m MLNeuralNetworkEngine) InputBindStateForFeatureValueError(value objectiv
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) LockPixelBufferCleanUpBlocksError(buffer corevideo.CVImageBufferRef, blocks objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("lockPixelBuffer:cleanUpBlocks:error:"), buffer, blocks, unsafe.Pointer(&errorPtr))
@@ -1219,6 +1358,8 @@ func (m MLNeuralNetworkEngine) LockPixelBufferCleanUpBlocksError(buffer corevide
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) MultiArrayFeatureValueFromEbufBackingMultiArrayDescriptionOutputNameError(ebuf unsafe.Pointer, array objectivec.IObject, description objectivec.IObject, name objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("multiArrayFeatureValueFromEbuf:backingMultiArray:description:outputName:error:"), ebuf, array, description, name, unsafe.Pointer(&errorPtr))
@@ -1229,10 +1370,14 @@ func (m MLNeuralNetworkEngine) MultiArrayFeatureValueFromEbufBackingMultiArrayDe
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ObtainBuffer() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("obtainBuffer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) OpacifyAndPermutePixelBufferBufferContainsBGRAError(buffer corevideo.CVImageBufferRef, bgra bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("opacifyAndPermutePixelBuffer:bufferContainsBGRA:error:"), buffer, bgra, unsafe.Pointer(&errorPtr))
@@ -1246,21 +1391,31 @@ func (m MLNeuralNetworkEngine) OpacifyAndPermutePixelBufferBufferContainsBGRAErr
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) OutputBackingMultiArrayForFeatureName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputBackingMultiArrayForFeatureName:"), name)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PixelBufferBackedMultiArrayWithShape(shape objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("pixelBufferBackedMultiArrayWithShape:"), shape)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PixelBufferFromOutputBackingForFeature(backing objectivec.IObject, feature objectivec.IObject) corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("pixelBufferFromOutputBacking:forFeature:"), backing, feature)
 	return corevideo.CVImageBufferRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PopulateMultiArrayShapeStridesForEbufFeatureDescriptionNdArrayInterpretation(shape *objc.ID, strides *objc.ID, ebuf unsafe.Pointer, description objectivec.IObject, interpretation bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("populateMultiArrayShape:strides:forEbuf:featureDescription:ndArrayInterpretation:"), unsafe.Pointer(shape), unsafe.Pointer(strides), ebuf, description, interpretation)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PopulateOutputsOutputBackingsDirectlyBoundOutputFeatureNamesError(outputs uint64, backings objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("populateOutputs:outputBackings:directlyBoundOutputFeatureNames:error:"), outputs, backings, names, unsafe.Pointer(&errorPtr))
@@ -1271,13 +1426,19 @@ func (m MLNeuralNetworkEngine) PopulateOutputsOutputBackingsDirectlyBoundOutputF
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PrepareBlobNamedForNewBlobBackingModeBindMode(named objectivec.IObject, mode int64, mode2 int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("prepareBlobNamed:forNewBlobBackingMode:bindMode:"), named, mode, mode2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) RebuildPlan(plan *objc.ID) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("rebuildPlan:"), unsafe.Pointer(plan))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) RebuildPlanError(plan bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("rebuildPlan:error:"), plan, unsafe.Pointer(&errorPtr))
@@ -1291,6 +1452,8 @@ func (m MLNeuralNetworkEngine) RebuildPlanError(plan bool) (bool, error) {
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
@@ -1301,9 +1464,13 @@ func (m MLNeuralNetworkEngine) RegressOptionsError(regress objectivec.IObject, o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ReleaseBuffer(buffer uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("releaseBuffer:"), buffer)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ResetSizesError(sizes objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("resetSizes:error:"), sizes, unsafe.Pointer(&errorPtr))
@@ -1317,6 +1484,8 @@ func (m MLNeuralNetworkEngine) ResetSizesError(sizes objectivec.IObject) (bool, 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ResetSizesNoAutoReleaseError(release objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("resetSizesNoAutoRelease:error:"), release, unsafe.Pointer(&errorPtr))
@@ -1330,6 +1499,8 @@ func (m MLNeuralNetworkEngine) ResetSizesNoAutoReleaseError(release objectivec.I
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ResetSizesWithEspressoConfigurationsError(configurations objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("resetSizesWithEspressoConfigurations:error:"), configurations, unsafe.Pointer(&errorPtr))
@@ -1343,14 +1514,20 @@ func (m MLNeuralNetworkEngine) ResetSizesWithEspressoConfigurationsError(configu
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SequenceConcatConsumesOptionalInputNamed(named objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("sequenceConcatConsumesOptionalInputNamed:"), named)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SequenceNamed(named objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("sequenceNamed:"), named)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEspressoBlobShapesWidthsHeightsKsBatchesSequencesRanksError(shapes unsafe.Pointer, widths unsafe.Pointer, heights unsafe.Pointer, ks unsafe.Pointer, batches unsafe.Pointer, sequences unsafe.Pointer, ranks unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setEspressoBlobShapes:widths:heights:ks:batches:sequences:ranks:error:"), shapes, widths, heights, ks, batches, sequences, ranks, unsafe.Pointer(&errorPtr))
@@ -1364,6 +1541,8 @@ func (m MLNeuralNetworkEngine) SetEspressoBlobShapesWidthsHeightsKsBatchesSequen
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SortBatchByShapeWithMapError(shape objectivec.IObject, map_ *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sortBatchByShape:withMap:error:"), shape, unsafe.Pointer(map_), unsafe.Pointer(&errorPtr))
@@ -1374,22 +1553,32 @@ func (m MLNeuralNetworkEngine) SortBatchByShapeWithMapError(shape objectivec.IOb
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SupportFromEspressoLayerInfo(info objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("supportFromEspressoLayerInfo:"), info)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SupportFromEspressoPlatform(platform int32) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("supportFromEspressoPlatform:"), platform)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) TransferOneComponent16HalfPixelBufferToPixelBufferWithScaleBias(buffer corevideo.CVImageBufferRef, buffer2 corevideo.CVImageBufferRef, scale float32, bias float32) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("transferOneComponent16HalfPixelBuffer:toPixelBuffer:withScale:bias:"), buffer, buffer2, scale, bias)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) TransferPixelBufferToPixelBuffer(buffer corevideo.CVImageBufferRef, buffer2 corevideo.CVImageBufferRef) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("transferPixelBuffer:toPixelBuffer:"), buffer, buffer2)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) TryToSetOutputBackingForFeatureNameToEbufReportPointerFlagsError(backing objectivec.IObject, name objectivec.IObject, ebuf unsafe.Pointer) (int, error) {
 	var flags int
 	var errorPtr objc.ID
@@ -1403,6 +1592,8 @@ func (m MLNeuralNetworkEngine) TryToSetOutputBackingForFeatureNameToEbufReportPo
 	}
 	return flags, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) UpdateDynamicOutputBlobIndicatorCacheAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("updateDynamicOutputBlobIndicatorCacheAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -1416,10 +1607,14 @@ func (m MLNeuralNetworkEngine) UpdateDynamicOutputBlobIndicatorCacheAndReturnErr
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) UsingEspressoConfigurations() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("usingEspressoConfigurations"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) VerifyInputsError(inputs objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("verifyInputs:error:"), inputs, unsafe.Pointer(&errorPtr))
@@ -1430,6 +1625,8 @@ func (m MLNeuralNetworkEngine) VerifyInputsError(inputs objectivec.IObject) (obj
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InitWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLNeuralNetworkEngine, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
@@ -1440,6 +1637,8 @@ func (m MLNeuralNetworkEngine) InitWithContainerConfigurationError(container obj
 	return MLNeuralNetworkEngineFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InitWithContainerError(container objectivec.IObject) (MLNeuralNetworkEngine, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:error:"), container, unsafe.Pointer(&errorPtr))
@@ -1451,18 +1650,25 @@ func (m MLNeuralNetworkEngine) InitWithContainerError(container objectivec.IObje
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) ContainerClass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("containerClass"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) GpuEngine() int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("gpuEngine"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) GpuPrecision() int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("gpuPrecision"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) LoadModelAssetDescriptionFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("loadModelAssetDescriptionFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -1473,6 +1679,8 @@ func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) LoadModelAssetDesc
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -1483,6 +1691,8 @@ func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) LoadModelFromCompi
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) NeuralNetworkFromContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("neuralNetworkFromContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
@@ -1493,6 +1703,8 @@ func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) NeuralNetworkFromC
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) NeuralNetworkFromContainerError(container objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkEngineClass.class), objc.Sel("neuralNetworkFromContainer:error:"), container, unsafe.Pointer(&errorPtr))
@@ -1504,254 +1716,393 @@ func (_MLNeuralNetworkEngineClass MLNeuralNetworkEngineClass) NeuralNetworkFromC
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ActiveFunction() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("activeFunction"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetActiveFunction(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setActiveFunction:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) BufferSemaphore() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bufferSemaphore"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetBufferSemaphore(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBufferSemaphore:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ClassLabels() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classLabels"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetClassLabels(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassLabels:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ClassScoreVectorName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classScoreVectorName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetClassScoreVectorName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassScoreVectorName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) CompilerVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compilerVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Context() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("context"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetContext(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setContext:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) DefaultOptionalValues() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("defaultOptionalValues"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetDefaultOptionalValues(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setDefaultOptionalValues:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Engine() int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("engine"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEngine(value int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEngine:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EspressoInputShapes() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("espressoInputShapes"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEspressoInputShapes(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEspressoInputShapes:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EspressoInputStrides() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("espressoInputStrides"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEspressoInputStrides(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEspressoInputStrides:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EspressoProfileInfo() espresso.EspressoProfilingNetworkInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("espressoProfileInfo"))
 	return espresso.EspressoProfilingNetworkInfoFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEspressoProfileInfo(value espresso.EspressoProfilingNetworkInfo) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEspressoProfileInfo:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) EspressoQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("espressoQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetEspressoQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEspressoQueue:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) HardwareFallbackDetected() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hardwareFallbackDetected"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetHardwareFallbackDetected(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setHardwareFallbackDetected:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) HasBidirectionalLayer() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasBidirectionalLayer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetHasBidirectionalLayer(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setHasBidirectionalLayer:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) HasOptionalInputSequenceConcat() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasOptionalInputSequenceConcat"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetHasOptionalInputSequenceConcat(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setHasOptionalInputSequenceConcat:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ImagePreprocessingParameters() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("imagePreprocessingParameters"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetImagePreprocessingParameters(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setImagePreprocessingParameters:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InputBlobNameToLastBackingMode() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputBlobNameToLastBackingMode"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InputFeatureConformer() IMLFeatureProviderConformer {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputFeatureConformer"))
 	return MLFeatureProviderConformerFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) InputLayers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputLayers"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) IsANEPathForbidden() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isANEPathForbidden"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetIsANEPathForbidden(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIsANEPathForbidden:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) IsEspressoBiasPreprocessingShared() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isEspressoBiasPreprocessingShared"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetIsEspressoBiasPreprocessingShared(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIsEspressoBiasPreprocessingShared:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) IsGPUPathForbidden() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isGPUPathForbidden"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetIsGPUPathForbidden(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIsGPUPathForbidden:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ModelFilePath() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelFilePath"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetModelFilePath(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelFilePath:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ModelIsEncrypted() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("modelIsEncrypted"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ModelIsMIL() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("modelIsMIL"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetModelIsMIL(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelIsMIL:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ModelVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) NdArrayInterpretation() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("ndArrayInterpretation"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetNdArrayInterpretation(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNdArrayInterpretation:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) NumInputs() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numInputs"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) NumOutputs() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numOutputs"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) OptionalInputTypes() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optionalInputTypes"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) OutputBlobNameToLastBackingMode() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputBlobNameToLastBackingMode"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) OutputLayers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputLayers"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PixelBufferPool() IMLPixelBufferPool {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("pixelBufferPool"))
 	return MLPixelBufferPoolFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Plan() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("plan"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetPlan(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPlan:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Precision() int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("precision"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetPrecision(value int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPrecision:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) PredictionsQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionsQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetPredictionsQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictionsQueue:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Priority() int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("priority"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetPriority(value int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPriority:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) ProbabilityDictionarySharedKeySet() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("probabilityDictionarySharedKeySet"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetProbabilityDictionarySharedKeySet(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setProbabilityDictionarySharedKeySet:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) Qos() int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("qos"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetQos(value int32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setQos:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SubmitSemaphore() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitSemaphore"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetSubmitSemaphore(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSubmitSemaphore:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) UsingCPU() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("usingCPU"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkEngine) SetUsingCPU(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUsingCPU:"), value)
 }

@@ -1,28 +1,9 @@
-// Package sockbuf reports and sets socket buffer sizes on Darwin, making the
-// kernel's silent clamping visible to the caller.
-//
-// macOS clamps SO_SNDBUF and SO_RCVBUF requests to the kern.ipc.maxsockbuf
-// sysctl ceiling without returning an error: a request for 8 MiB may install
-// 2 MiB and report success. Code that sizes buffers with setsockopt alone
-// cannot tell that it was truncated.
-//
-// The functions here read the value back after setting it and return what the
-// kernel actually installed. A returned size smaller than the requested size
-// is not an error; it is the kernel's answer, and comparing the two is the
-// only reliable way to detect the clamp.
-//
-//	actual, err := sockbuf.SetRecvBuffer(fd, 8<<20)
-//	if err != nil {
-//		return err
-//	}
-//	if actual < 8<<20 {
-//		log.Printf("kernel clamped receive buffer to %d bytes", actual)
-//	}
-//
-// This package uses only public APIs and works on any Darwin version.
+//go:build darwin
+
 package sockbuf
 
 import (
+	"errors"
 	"fmt"
 	"syscall"
 )
@@ -51,6 +32,60 @@ func SetRecvBuffer(fd, bytes int) (actual int, err error) {
 // size the kernel installed, which may be smaller than requested.
 func SetSendBuffer(fd, bytes int) (actual int, err error) {
 	return setAndReport(fd, syscall.SO_SNDBUF, bytes)
+}
+
+// SetRecvBufferRawConn requests bytes for raw's receive buffer inside
+// raw.Control and reports the size the kernel installed.
+func SetRecvBufferRawConn(raw syscall.RawConn, bytes int) (actual int, err error) {
+	return setRawConn(raw, syscall.SO_RCVBUF, bytes)
+}
+
+// SetSendBufferRawConn requests bytes for raw's send buffer inside
+// raw.Control and reports the size the kernel installed.
+func SetSendBufferRawConn(raw syscall.RawConn, bytes int) (actual int, err error) {
+	return setRawConn(raw, syscall.SO_SNDBUF, bytes)
+}
+
+// SetRecvBufferConn requests bytes for conn's receive buffer (such as a
+// *net.UDPConn or *net.TCPConn) and reports the size the kernel installed.
+func SetRecvBufferConn(conn syscall.Conn, bytes int) (actual int, err error) {
+	return setConn(conn, syscall.SO_RCVBUF, bytes)
+}
+
+// SetSendBufferConn requests bytes for conn's send buffer (such as a
+// *net.UDPConn or *net.TCPConn) and reports the size the kernel installed.
+func SetSendBufferConn(conn syscall.Conn, bytes int) (actual int, err error) {
+	return setConn(conn, syscall.SO_SNDBUF, bytes)
+}
+
+func setConn(conn syscall.Conn, opt, bytes int) (int, error) {
+	if conn == nil {
+		return 0, errors.New("sockbuf: nil conn")
+	}
+	raw, err := conn.SyscallConn()
+	if err != nil {
+		return 0, fmt.Errorf("sockbuf: syscall conn: %w", err)
+	}
+	return setRawConn(raw, opt, bytes)
+}
+
+func setRawConn(raw syscall.RawConn, opt, bytes int) (int, error) {
+	if raw == nil {
+		return 0, errors.New("sockbuf: nil raw conn")
+	}
+	var (
+		actual  int
+		sockErr error
+	)
+	if err := raw.Control(func(fd uintptr) {
+		actual, sockErr = setAndReport(int(fd), opt, bytes)
+	}); err != nil {
+		return 0, fmt.Errorf("sockbuf: raw conn control: %w", err)
+	}
+	if sockErr != nil {
+		return 0, sockErr
+	}
+	return actual, nil
 }
 
 func setAndReport(fd, opt, bytes int) (int, error) {

@@ -23,26 +23,35 @@ func getVZCustomMMIODeviceProviderClass() VZCustomMMIODeviceProviderClass {
 	return _VZCustomMMIODeviceProviderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZCustomMMIODeviceProviderClass returns the class object for _VZCustomMMIODeviceProvider.
 func GetVZCustomMMIODeviceProviderClass() VZCustomMMIODeviceProviderClass {
 	return getVZCustomMMIODeviceProviderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZCustomMMIODeviceProviderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZCustomMMIODeviceProviderClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZCustomMMIODeviceProviderClass) Alloc() VZCustomMMIODeviceProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODeviceProvider](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZCustomMMIODeviceProvider._init]
@@ -54,6 +63,8 @@ type VZCustomMMIODeviceProvider struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZCustomMMIODeviceProviderFromID constructs a [VZCustomMMIODeviceProvider] from an objc.ID.
 func VZCustomMMIODeviceProviderFromID(id objc.ID) VZCustomMMIODeviceProvider {
 	return VZCustomMMIODeviceProvider{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func VZCustomMMIODeviceProviderFromID(id objc.ID) VZCustomMMIODeviceProvider {
 // Ensure VZCustomMMIODeviceProvider implements IVZCustomMMIODeviceProvider.
 var _ IVZCustomMMIODeviceProvider = VZCustomMMIODeviceProvider{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZCustomMMIODeviceProvider] class.
 //
 // # Methods
@@ -83,18 +96,24 @@ type IVZCustomMMIODeviceProvider interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZCustomMMIODeviceProvider) Init() VZCustomMMIODeviceProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODeviceProvider](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZCustomMMIODeviceProvider) Autorelease() VZCustomMMIODeviceProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODeviceProvider](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZCustomMMIODeviceProvider creates a new VZCustomMMIODeviceProvider instance.
 func NewVZCustomMMIODeviceProvider() VZCustomMMIODeviceProvider {
 	class := getVZCustomMMIODeviceProviderClass()
@@ -107,18 +126,25 @@ func (v VZCustomMMIODeviceProvider) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODeviceProvider) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODeviceProvider) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODeviceProvider) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODeviceProvider) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

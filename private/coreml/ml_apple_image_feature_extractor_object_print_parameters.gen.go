@@ -24,26 +24,35 @@ func getMLAppleImageFeatureExtractorObjectPrintParametersClass() MLAppleImageFea
 	return _MLAppleImageFeatureExtractorObjectPrintParametersClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLAppleImageFeatureExtractorObjectPrintParametersClass returns the class object for MLAppleImageFeatureExtractorObjectPrintParameters.
 func GetMLAppleImageFeatureExtractorObjectPrintParametersClass() MLAppleImageFeatureExtractorObjectPrintParametersClass {
 	return getMLAppleImageFeatureExtractorObjectPrintParametersClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLAppleImageFeatureExtractorObjectPrintParametersClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLAppleImageFeatureExtractorObjectPrintParametersClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLAppleImageFeatureExtractorObjectPrintParametersClass) Alloc() MLAppleImageFeatureExtractorObjectPrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorObjectPrintParameters](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLAppleImageFeatureExtractorObjectPrintParameters.ExpectedKeys]
@@ -54,6 +63,8 @@ type MLAppleImageFeatureExtractorObjectPrintParameters struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLAppleImageFeatureExtractorObjectPrintParametersFromID constructs a [MLAppleImageFeatureExtractorObjectPrintParameters] from an objc.ID.
 func MLAppleImageFeatureExtractorObjectPrintParametersFromID(id objc.ID) MLAppleImageFeatureExtractorObjectPrintParameters {
 	return MLAppleImageFeatureExtractorObjectPrintParameters{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func MLAppleImageFeatureExtractorObjectPrintParametersFromID(id objc.ID) MLApple
 // Ensure MLAppleImageFeatureExtractorObjectPrintParameters implements IMLAppleImageFeatureExtractorObjectPrintParameters.
 var _ IMLAppleImageFeatureExtractorObjectPrintParameters = MLAppleImageFeatureExtractorObjectPrintParameters{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLAppleImageFeatureExtractorObjectPrintParameters] class.
 //
 // # Methods
@@ -81,18 +94,24 @@ type IMLAppleImageFeatureExtractorObjectPrintParameters interface {
 	InitObjectPrintParametersExpectedShapesExpectedKeysError(parameters uint64, shapes objectivec.IObject, keys objectivec.IObject) (MLAppleImageFeatureExtractorObjectPrintParameters, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) Init() MLAppleImageFeatureExtractorObjectPrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorObjectPrintParameters](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) Autorelease() MLAppleImageFeatureExtractorObjectPrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorObjectPrintParameters](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLAppleImageFeatureExtractorObjectPrintParameters creates a new MLAppleImageFeatureExtractorObjectPrintParameters instance.
 func NewMLAppleImageFeatureExtractorObjectPrintParameters() MLAppleImageFeatureExtractorObjectPrintParameters {
 	class := getMLAppleImageFeatureExtractorObjectPrintParametersClass()
@@ -100,6 +119,7 @@ func NewMLAppleImageFeatureExtractorObjectPrintParameters() MLAppleImageFeatureE
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorObjectPrintParametersObjectPrintParametersExpectedShapesExpectedKeysError(parameters uint64, shapes objectivec.IObject, keys objectivec.IObject) (MLAppleImageFeatureExtractorObjectPrintParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorObjectPrintParametersClass().Alloc()
@@ -114,6 +134,7 @@ func NewMLAppleImageFeatureExtractorObjectPrintParametersObjectPrintParametersEx
 	return MLAppleImageFeatureExtractorObjectPrintParametersFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) InitObjectPrintParametersExpectedShapesExpectedKeysError(parameters uint64, shapes objectivec.IObject, keys objectivec.IObject) (MLAppleImageFeatureExtractorObjectPrintParameters, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initObjectPrintParameters:expectedShapes:expectedKeys:error:"), parameters, shapes, keys, unsafe.Pointer(&errorPtr))
@@ -125,14 +146,19 @@ func (m MLAppleImageFeatureExtractorObjectPrintParameters) InitObjectPrintParame
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) ExpectedKeys() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("expectedKeys"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) ExpectedShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("expectedShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorObjectPrintParameters) ObjectPrintVersion() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("objectPrintVersion"))
 	return rv

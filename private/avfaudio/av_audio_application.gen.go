@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -26,29 +27,35 @@ func getAVAudioApplicationClass() AVAudioApplicationClass {
 	return _AVAudioApplicationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioApplicationClass returns the class object for AVAudioApplication.
 func GetAVAudioApplicationClass() AVAudioApplicationClass {
 	return getAVAudioApplicationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioApplicationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioApplicationClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioApplicationClass) Alloc() AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioApplication extends [publicapi.AVAudioApplication] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioApplication{AVAudioApplication: x}
+//
 // # Methods
 //
-//   - [AVAudioApplication.ClientID]
 //   - [AVAudioApplication.PostNotificationNameUserInfo]
 //   - [AVAudioApplication.PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext]
 //   - [AVAudioApplication.PrivateCreateAudioApplicationInServer]
@@ -70,142 +77,70 @@ func (ac AVAudioApplicationClass) Alloc() AVAudioApplication {
 //   - [AVAudioApplication.StemClickMutingEnabled]
 //   - [AVAudioApplication.InitPrivate]
 //   - [AVAudioApplication.InitWithSpecification]
-//   - [AVAudioApplication.IsInputMuted]
+//   - [AVAudioApplication.ClientID]
+//   - [AVAudioApplication.RequestRecordPermission]
 type AVAudioApplication struct {
-	objectivec.Object
+	publicapi.AVAudioApplication
 }
 
-// AVAudioApplicationFromID constructs a [AVAudioApplication] from an objc.ID.
-func AVAudioApplicationFromID(id objc.ID) AVAudioApplication {
-	return AVAudioApplication{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVAudioApplication = AVAudioApplication{}
 
-// Ensure AVAudioApplication implements IAVAudioApplication.
-var _ IAVAudioApplication = AVAudioApplication{}
-
-// An interface definition for the [AVAudioApplication] class.
-//
-// # Methods
-//
-//   - [IAVAudioApplication.ClientID]
-//   - [IAVAudioApplication.PostNotificationNameUserInfo]
-//   - [IAVAudioApplication.PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext]
-//   - [IAVAudioApplication.PrivateCreateAudioApplicationInServer]
-//   - [IAVAudioApplication.PrivateEnableSystemMute]
-//   - [IAVAudioApplication.PrivateHandlePing]
-//   - [IAVAudioApplication.PrivateOptInToStemClickMuting]
-//   - [IAVAudioApplication.PrivateRecreateAudioApplicationInServer]
-//   - [IAVAudioApplication.PrivateSetAppPropertyValue]
-//   - [IAVAudioApplication.PrivateSetAppPropertyValueGuard]
-//   - [IAVAudioApplication.PrivateSetInputMuteStateChangeHandlerError]
-//   - [IAVAudioApplication.PrivateSetInputMutedContextError]
-//   - [IAVAudioApplication.PrivateSetInputMutedPrimaryOrDelegateContextError]
-//   - [IAVAudioApplication.PrivateSetInputMutedProxyError]
-//   - [IAVAudioApplication.PrivateSetMXPropertyOnAllSessionsValue]
-//   - [IAVAudioApplication.PrivateUpdateAppPropertyValueContext]
-//   - [IAVAudioApplication.RequestRecordPermissionWithCompletionHandler]
-//   - [IAVAudioApplication.SessionIDs]
-//   - [IAVAudioApplication.SetInputMutedContextError]
-//   - [IAVAudioApplication.StemClickMutingEnabled]
-//   - [IAVAudioApplication.InitPrivate]
-//   - [IAVAudioApplication.InitWithSpecification]
-//   - [IAVAudioApplication.IsInputMuted]
-type IAVAudioApplication interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	ClientID() uint32
-	PostNotificationNameUserInfo(name objectivec.IObject, info objectivec.IObject)
-	PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext(block VoidHandler, muted bool, mute bool, context objectivec.IObject) objectivec.IObject
-	PrivateCreateAudioApplicationInServer(server objectivec.IObject) bool
-	PrivateEnableSystemMute(mute bool)
-	PrivateHandlePing()
-	PrivateOptInToStemClickMuting()
-	PrivateRecreateAudioApplicationInServer() bool
-	PrivateSetAppPropertyValue(property objectivec.IObject, value objectivec.IObject) int32
-	PrivateSetAppPropertyValueGuard(property objectivec.IObject, value objectivec.IObject, guard unsafe.Pointer) int32
-	PrivateSetInputMuteStateChangeHandlerError(handler func()) (bool, error)
-	PrivateSetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error)
-	PrivateSetInputMutedPrimaryOrDelegateContextError(delegate bool, context objectivec.IObject) (bool, error)
-	PrivateSetInputMutedProxyError(proxy bool) (bool, error)
-	PrivateSetMXPropertyOnAllSessionsValue(sessions objectivec.IObject, value objectivec.IObject) int32
-	PrivateUpdateAppPropertyValueContext(property objectivec.IObject, value objectivec.IObject, context objectivec.IObject) int32
-	RequestRecordPermissionWithCompletionHandler(handler ErrorHandler)
-	SessionIDs() objectivec.IObject
-	SetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error)
-	StemClickMutingEnabled() bool
-	InitPrivate(private objectivec.IObject) AVAudioApplication
-	InitWithSpecification(specification objectivec.IObject) AVAudioApplication
-	IsInputMuted() bool
-}
-
-// Init initializes the instance.
-func (a AVAudioApplication) Init() AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioApplication) Autorelease() AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioApplication creates a new AVAudioApplication instance.
-func NewAVAudioApplication() AVAudioApplication {
-	class := getAVAudioApplicationClass()
-	rv := objc.SendIfResponds[AVAudioApplication](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioApplicationPrivate(private objectivec.IObject) AVAudioApplication {
-	instance := getAVAudioApplicationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initPrivate:"), private)
-	return AVAudioApplicationFromID(rv)
-}
-
-func NewAVAudioApplicationWithSpecification(specification objectivec.IObject) AVAudioApplication {
-	instance := getAVAudioApplicationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecification:"), specification)
-	return AVAudioApplicationFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PostNotificationNameUserInfo(name objectivec.IObject, info objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("postNotificationName:userInfo:"), name, info)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext(block VoidHandler, muted bool, mute bool, context objectivec.IObject) objectivec.IObject {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateCallInputMuteHandlerBlock:inputMuted:isTopDownMute:context:"), _block0, muted, mute, context)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateCreateAudioApplicationInServer(server objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateCreateAudioApplicationInServer:"), server)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateEnableSystemMute(mute bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateEnableSystemMute:"), mute)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateHandlePing() {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateHandlePing"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateOptInToStemClickMuting() {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateOptInToStemClickMuting"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateRecreateAudioApplicationInServer() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateRecreateAudioApplicationInServer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetAppPropertyValue(property objectivec.IObject, value objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("privateSetAppProperty:value:"), property, value)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetAppPropertyValueGuard(property objectivec.IObject, value objectivec.IObject, guard unsafe.Pointer) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("privateSetAppProperty:value:guard:"), property, value, guard)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetInputMuteStateChangeHandlerError(handler func()) (bool, error) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -218,6 +153,8 @@ func (a AVAudioApplication) PrivateSetInputMuteStateChangeHandlerError(handler f
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
@@ -231,6 +168,8 @@ func (a AVAudioApplication) PrivateSetInputMutedContextError(muted bool, context
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetInputMutedPrimaryOrDelegateContextError(delegate bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedPrimaryOrDelegate:context:error:"), delegate, context, unsafe.Pointer(&errorPtr))
@@ -244,6 +183,8 @@ func (a AVAudioApplication) PrivateSetInputMutedPrimaryOrDelegateContextError(de
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetInputMutedProxyError(proxy bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedProxy:error:"), proxy, unsafe.Pointer(&errorPtr))
@@ -257,22 +198,33 @@ func (a AVAudioApplication) PrivateSetInputMutedProxyError(proxy bool) (bool, er
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateSetMXPropertyOnAllSessionsValue(sessions objectivec.IObject, value objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("privateSetMXPropertyOnAllSessions:value:"), sessions, value)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) PrivateUpdateAppPropertyValueContext(property objectivec.IObject, value objectivec.IObject, context objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("privateUpdateAppProperty:value:context:"), property, value, context)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) RequestRecordPermissionWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) SessionIDs() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionIDs"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) SetInputMutedContextError(muted bool, context objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
@@ -286,19 +238,26 @@ func (a AVAudioApplication) SetInputMutedContextError(muted bool, context object
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) StemClickMutingEnabled() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("stemClickMutingEnabled"))
 	return rv
 }
-func (a AVAudioApplication) InitPrivate(private objectivec.IObject) AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("initPrivate:"), private)
-	return rv
-}
-func (a AVAudioApplication) InitWithSpecification(specification objectivec.IObject) AVAudioApplication {
-	rv := objc.SendIfResponds[AVAudioApplication](a.ID, objc.Sel("initWithSpecification:"), specification)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioApplication) InitPrivate(private objectivec.IObject) publicapi.AVAudioApplication {
+	rv := objc.SendIfResponds[publicapi.AVAudioApplication](a.ID, objc.Sel("initPrivate:"), private)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioApplication) InitWithSpecification(specification objectivec.IObject) publicapi.AVAudioApplication {
+	rv := objc.SendIfResponds[publicapi.AVAudioApplication](a.ID, objc.Sel("initWithSpecification:"), specification)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) AllowAppToInitiatePlaybackTemporarilyError(temporarily objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("allowAppToInitiatePlaybackTemporarily:error:"), temporarily, unsafe.Pointer(&errorPtr))
@@ -312,14 +271,20 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) AllowAppToInitiatePlayba
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) AppleTVSupportsEnhanceDialogue() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("appleTVSupportsEnhanceDialogue"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) CurrentRouteSupportsEnhanceDialogue(dialogue *objc.ID) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("currentRouteSupportsEnhanceDialogue:"), unsafe.Pointer(dialogue))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) GetEnhanceDialogueLevelError() (int64, error) {
 	var level int64
 	var errorPtr objc.ID
@@ -333,14 +298,20 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) GetEnhanceDialogueLevelE
 	}
 	return level, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) IosDeviceSupportsEnhanceDialogue() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("iosDeviceSupportsEnhanceDialogue"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) MuteRunningInputs(inputs *objc.ID) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVAudioApplicationClass.class), objc.Sel("muteRunningInputs:"), unsafe.Pointer(inputs))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelError(level int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialogueLevel:error:"), level, unsafe.Pointer(&errorPtr))
@@ -354,6 +325,8 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelE
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialoguePreferenceError(preference int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialoguePreference:error:"), preference, unsafe.Pointer(&errorPtr))
@@ -367,24 +340,27 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialoguePrefer
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) ToggleInputMute(mute *objc.ID) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("toggleInputMute:"), unsafe.Pointer(mute))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioApplicationClass AVAudioApplicationClass) VisionosDeviceSupportsEnhanceDialogue() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("visionosDeviceSupportsEnhanceDialogue"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioApplication) ClientID() uint32 {
 	rv := objc.SendIfResponds[uint32](a.ID, objc.Sel("clientID"))
 	return rv
 }
-func (a AVAudioApplication) IsInputMuted() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isInputMuted"))
-	return rv
-}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RequestRecordPermission is a synchronous wrapper around [AVAudioApplication.RequestRecordPermissionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioApplication) RequestRecordPermission(ctx context.Context) error {

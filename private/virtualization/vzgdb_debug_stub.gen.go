@@ -22,26 +22,35 @@ func getVZGDBDebugStubClass() VZGDBDebugStubClass {
 	return _VZGDBDebugStubClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZGDBDebugStubClass returns the class object for _VZGDBDebugStub.
 func GetVZGDBDebugStubClass() VZGDBDebugStubClass {
 	return getVZGDBDebugStubClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZGDBDebugStubClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZGDBDebugStubClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZGDBDebugStubClass) Alloc() VZGDBDebugStub {
 	rv := objc.SendIfResponds[VZGDBDebugStub](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZGDBDebugStub.Delegate]
@@ -51,6 +60,8 @@ type VZGDBDebugStub struct {
 	VZDebugStub
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZGDBDebugStubFromID constructs a [VZGDBDebugStub] from an objc.ID.
 func VZGDBDebugStubFromID(id objc.ID) VZGDBDebugStub {
 	return VZGDBDebugStub{VZDebugStub: VZDebugStubFromID(id)}
@@ -59,6 +70,8 @@ func VZGDBDebugStubFromID(id objc.ID) VZGDBDebugStub {
 // Ensure VZGDBDebugStub implements IVZGDBDebugStub.
 var _ IVZGDBDebugStub = VZGDBDebugStub{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZGDBDebugStub] class.
 //
 // # Methods
@@ -76,18 +89,24 @@ type IVZGDBDebugStub interface {
 	Port() uint16
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZGDBDebugStub) Init() VZGDBDebugStub {
 	rv := objc.SendIfResponds[VZGDBDebugStub](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZGDBDebugStub) Autorelease() VZGDBDebugStub {
 	rv := objc.SendIfResponds[VZGDBDebugStub](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZGDBDebugStub creates a new VZGDBDebugStub instance.
 func NewVZGDBDebugStub() VZGDBDebugStub {
 	class := getVZGDBDebugStubClass()
@@ -95,13 +114,18 @@ func NewVZGDBDebugStub() VZGDBDebugStub {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGDBDebugStub) Delegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("delegate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGDBDebugStub) SetDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDelegate:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGDBDebugStub) Port() uint16 {
 	rv := objc.SendIfResponds[uint16](v.ID, objc.Sel("port"))
 	return rv

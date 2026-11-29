@@ -110,10 +110,8 @@ func (fc FileHandleClass) Alloc() FileHandle {
 //
 // # Monitoring for Readability and Writability
 //
-//   - [FileHandle.ReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
-//   - [FileHandle.SetReadabilityHandler]
-//   - [FileHandle.WriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
-//   - [FileHandle.SetWriteabilityHandler]
+//   - [FileHandle.SetReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
+//   - [FileHandle.SetWriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
 //
 // # Deprecated
 //
@@ -176,10 +174,8 @@ func NSFileHandleFromID(id objc.ID) FileHandle { return FileHandleFromID(id) }
 //
 // # Monitoring for Readability and Writability
 //
-//   - [IFileHandle.ReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
-//   - [IFileHandle.SetReadabilityHandler]
-//   - [IFileHandle.WriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
-//   - [IFileHandle.SetWriteabilityHandler]
+//   - [IFileHandle.SetReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
+//   - [IFileHandle.SetWriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
 //
 // # Deprecated
 //
@@ -244,10 +240,8 @@ type IFileHandle interface {
 	// Topic: Monitoring for Readability and Writability
 
 	// The block to use for reading the contents of the file handle asynchronously.
-	ReadabilityHandler() FileHandleHandler
 	SetReadabilityHandler(value FileHandleHandler)
 	// The block to use for writing the contents of the file handle asynchronously.
-	WriteabilityHandler() FileHandleHandler
 	SetWriteabilityHandler(value FileHandleHandler)
 
 	// Topic: Deprecated
@@ -1205,11 +1199,6 @@ func (f FileHandle) AvailableData() INSData {
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/readabilityHandler
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f FileHandle) ReadabilityHandler() FileHandleHandler {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("readabilityHandler"))
-	_ = rv
-	return nil
-}
 func (f FileHandle) SetReadabilityHandler(value FileHandleHandler) {
 	block, cleanup := NewFileHandleBlock(value)
 	defer cleanup()
@@ -1240,11 +1229,6 @@ func (f FileHandle) SetReadabilityHandler(value FileHandleHandler) {
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/writeabilityHandler
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f FileHandle) WriteabilityHandler() FileHandleHandler {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("writeabilityHandler"))
-	_ = rv
-	return nil
-}
 func (f FileHandle) SetWriteabilityHandler(value FileHandleHandler) {
 	block, cleanup := NewFileHandleBlock(value)
 	defer cleanup()

@@ -144,3 +144,30 @@ func TestGPUWorkOutsideRegionFails(t *testing.T) {
 		t.Errorf("outside-region work counted: got %v, want ErrDidNotRun", err)
 	}
 }
+
+func TestQueueVendedClearedOutsideGPU(t *testing.T) {
+	r := newGPURig(t)
+	// Outside GPU(), vended buffers must not be retained.
+	for range 5 {
+		if err := r.dispatch(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r.queue.mu.Lock()
+	nOutside := len(r.queue.vended)
+	r.queue.mu.Unlock()
+	if nOutside != 0 {
+		t.Fatalf("len(vended) outside GPU() = %d, want 0", nOutside)
+	}
+
+	// After GPU() completes, vended slice must be drained.
+	if err := r.queue.GPU(r.dispatch); err != nil {
+		t.Fatalf("GPU(dispatch): %v", err)
+	}
+	r.queue.mu.Lock()
+	nAfter := len(r.queue.vended)
+	r.queue.mu.Unlock()
+	if nAfter != 0 {
+		t.Fatalf("len(vended) after GPU() = %d, want 0", nAfter)
+	}
+}

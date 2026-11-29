@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,101 +26,53 @@ func getMLImageSizeConstraintClass() MLImageSizeConstraintClass {
 	return _MLImageSizeConstraintClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLImageSizeConstraintClass returns the class object for MLImageSizeConstraint.
 func GetMLImageSizeConstraintClass() MLImageSizeConstraintClass {
 	return getMLImageSizeConstraintClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLImageSizeConstraintClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLImageSizeConstraintClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLImageSizeConstraintClass) Alloc() MLImageSizeConstraint {
-	rv := objc.SendIfResponds[MLImageSizeConstraint](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLImageSizeConstraint extends [publicapi.MLImageSizeConstraint] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLImageSizeConstraint{MLImageSizeConstraint: x}
+//
 // # Methods
 //
 //   - [MLImageSizeConstraint.AllowedImageSizeClosestToPixelsWidePixelsHighPreferDownScalingPreferInputAspectRatio]
-//   - [MLImageSizeConstraint.ImageSizeSet]
 //   - [MLImageSizeConstraint.IsAllowedImageSizeError]
 //   - [MLImageSizeConstraint.InitUnspecified]
 //   - [MLImageSizeConstraint.InitWithEnumeratedImageSizes]
+//   - [MLImageSizeConstraint.ImageSizeSet]
 type MLImageSizeConstraint struct {
-	objectivec.Object
+	publicapi.MLImageSizeConstraint
 }
 
-// MLImageSizeConstraintFromID constructs a [MLImageSizeConstraint] from an objc.ID.
-func MLImageSizeConstraintFromID(id objc.ID) MLImageSizeConstraint {
-	return MLImageSizeConstraint{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLImageSizeConstraint = MLImageSizeConstraint{}
 
-// Ensure MLImageSizeConstraint implements IMLImageSizeConstraint.
-var _ IMLImageSizeConstraint = MLImageSizeConstraint{}
-
-// An interface definition for the [MLImageSizeConstraint] class.
-//
-// # Methods
-//
-//   - [IMLImageSizeConstraint.AllowedImageSizeClosestToPixelsWidePixelsHighPreferDownScalingPreferInputAspectRatio]
-//   - [IMLImageSizeConstraint.ImageSizeSet]
-//   - [IMLImageSizeConstraint.IsAllowedImageSizeError]
-//   - [IMLImageSizeConstraint.InitUnspecified]
-//   - [IMLImageSizeConstraint.InitWithEnumeratedImageSizes]
-type IMLImageSizeConstraint interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	AllowedImageSizeClosestToPixelsWidePixelsHighPreferDownScalingPreferInputAspectRatio(wide int64, high int64, scaling bool, ratio bool) objectivec.IObject
-	ImageSizeSet() foundation.INSOrderedSet
-	IsAllowedImageSizeError(size objectivec.IObject) (bool, error)
-	InitUnspecified() MLImageSizeConstraint
-	InitWithEnumeratedImageSizes(sizes objectivec.IObject) MLImageSizeConstraint
-}
-
-// Init initializes the instance.
-func (m MLImageSizeConstraint) Init() MLImageSizeConstraint {
-	rv := objc.SendIfResponds[MLImageSizeConstraint](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLImageSizeConstraint) Autorelease() MLImageSizeConstraint {
-	rv := objc.SendIfResponds[MLImageSizeConstraint](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLImageSizeConstraint creates a new MLImageSizeConstraint instance.
-func NewMLImageSizeConstraint() MLImageSizeConstraint {
-	class := getMLImageSizeConstraintClass()
-	rv := objc.SendIfResponds[MLImageSizeConstraint](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLImageSizeConstraintUnspecified() MLImageSizeConstraint {
-	instance := getMLImageSizeConstraintClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initUnspecified"))
-	return MLImageSizeConstraintFromID(rv)
-}
-
-func NewMLImageSizeConstraintWithEnumeratedImageSizes(sizes objectivec.IObject) MLImageSizeConstraint {
-	instance := getMLImageSizeConstraintClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEnumeratedImageSizes:"), sizes)
-	return MLImageSizeConstraintFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLImageSizeConstraint) AllowedImageSizeClosestToPixelsWidePixelsHighPreferDownScalingPreferInputAspectRatio(wide int64, high int64, scaling bool, ratio bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("allowedImageSizeClosestToPixelsWide:pixelsHigh:preferDownScaling:preferInputAspectRatio:"), wide, high, scaling, ratio)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLImageSizeConstraint) IsAllowedImageSizeError(size objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedImageSize:error:"), size, unsafe.Pointer(&errorPtr))
@@ -133,24 +86,32 @@ func (m MLImageSizeConstraint) IsAllowedImageSizeError(size objectivec.IObject) 
 	return rv, nil
 
 }
-func (m MLImageSizeConstraint) InitUnspecified() MLImageSizeConstraint {
-	rv := objc.SendIfResponds[MLImageSizeConstraint](m.ID, objc.Sel("initUnspecified"))
-	return rv
-}
-func (m MLImageSizeConstraint) InitWithEnumeratedImageSizes(sizes objectivec.IObject) MLImageSizeConstraint {
-	rv := objc.SendIfResponds[MLImageSizeConstraint](m.ID, objc.Sel("initWithEnumeratedImageSizes:"), sizes)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLImageSizeConstraint) InitUnspecified() publicapi.MLImageSizeConstraint {
+	rv := objc.SendIfResponds[publicapi.MLImageSizeConstraint](m.ID, objc.Sel("initUnspecified"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLImageSizeConstraint) InitWithEnumeratedImageSizes(sizes objectivec.IObject) publicapi.MLImageSizeConstraint {
+	rv := objc.SendIfResponds[publicapi.MLImageSizeConstraint](m.ID, objc.Sel("initWithEnumeratedImageSizes:"), sizes)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLImageSizeConstraintClass MLImageSizeConstraintClass) ClosestImageSizeInArrayToImageSizePreferDownScaling(array objectivec.IObject, size objectivec.IObject, scaling bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLImageSizeConstraintClass.class), objc.Sel("closestImageSizeInArray:toImageSize:preferDownScaling:"), array, size, scaling)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLImageSizeConstraintClass MLImageSizeConstraintClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLImageSizeConstraintClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLImageSizeConstraint) ImageSizeSet() foundation.INSOrderedSet {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("imageSizeSet"))
 	return foundation.NSOrderedSetFromID(objc.ID(rv))

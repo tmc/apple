@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,33 @@ func getMLStateConstraintClass() MLStateConstraintClass {
 	return _MLStateConstraintClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLStateConstraintClass returns the class object for MLStateConstraint.
 func GetMLStateConstraintClass() MLStateConstraintClass {
 	return getMLStateConstraintClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLStateConstraintClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLStateConstraintClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLStateConstraintClass) Alloc() MLStateConstraint {
-	rv := objc.SendIfResponds[MLStateConstraint](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLStateConstraint extends [publicapi.MLStateConstraint] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLStateConstraint{MLStateConstraint: x}
+//
 // # Methods
 //
 //   - [MLStateConstraint.IsAllowedDataTypeError]
@@ -53,63 +61,12 @@ func (mc MLStateConstraintClass) Alloc() MLStateConstraint {
 //   - [MLStateConstraint.Shape]
 //   - [MLStateConstraint.InitWithShapeDataTypeShapeConstraintDefaultOptionalValue]
 type MLStateConstraint struct {
-	objectivec.Object
+	publicapi.MLStateConstraint
 }
 
-// MLStateConstraintFromID constructs a [MLStateConstraint] from an objc.ID.
-func MLStateConstraintFromID(id objc.ID) MLStateConstraint {
-	return MLStateConstraint{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLStateConstraint = MLStateConstraint{}
 
-// Ensure MLStateConstraint implements IMLStateConstraint.
-var _ IMLStateConstraint = MLStateConstraint{}
-
-// An interface definition for the [MLStateConstraint] class.
-//
-// # Methods
-//
-//   - [IMLStateConstraint.IsAllowedDataTypeError]
-//   - [IMLStateConstraint.IsAllowedShapeError]
-//   - [IMLStateConstraint.IsAllowedValueError]
-//   - [IMLStateConstraint.Shape]
-//   - [IMLStateConstraint.InitWithShapeDataTypeShapeConstraintDefaultOptionalValue]
-type IMLStateConstraint interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	IsAllowedDataTypeError(type_ int64) (bool, error)
-	IsAllowedShapeError(shape objectivec.IObject) (bool, error)
-	IsAllowedValueError(value objectivec.IObject) (bool, error)
-	Shape() objectivec.IObject
-	InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLStateConstraint
-}
-
-// Init initializes the instance.
-func (m MLStateConstraint) Init() MLStateConstraint {
-	rv := objc.SendIfResponds[MLStateConstraint](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLStateConstraint) Autorelease() MLStateConstraint {
-	rv := objc.SendIfResponds[MLStateConstraint](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLStateConstraint creates a new MLStateConstraint instance.
-func NewMLStateConstraint() MLStateConstraint {
-	class := getMLStateConstraintClass()
-	rv := objc.SendIfResponds[MLStateConstraint](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLStateConstraint {
-	instance := getMLStateConstraintClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
-	return MLStateConstraintFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLStateConstraint) IsAllowedDataTypeError(type_ int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedDataType:error:"), type_, unsafe.Pointer(&errorPtr))
@@ -123,6 +80,8 @@ func (m MLStateConstraint) IsAllowedDataTypeError(type_ int64) (bool, error) {
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLStateConstraint) IsAllowedShapeError(shape objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedShape:error:"), shape, unsafe.Pointer(&errorPtr))
@@ -136,6 +95,8 @@ func (m MLStateConstraint) IsAllowedShapeError(shape objectivec.IObject) (bool, 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLStateConstraint) IsAllowedValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
@@ -149,19 +110,26 @@ func (m MLStateConstraint) IsAllowedValueError(value objectivec.IObject) (bool, 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLStateConstraint) Shape() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("shape"))
 	return objectivec.Object{ID: rv}
 }
-func (m MLStateConstraint) InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLStateConstraint {
-	rv := objc.SendIfResponds[MLStateConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLStateConstraint) InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) publicapi.MLStateConstraint {
+	rv := objc.SendIfResponds[publicapi.MLStateConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLStateConstraintClass MLStateConstraintClass) ConstraintWithBufferShapeDataType(shape objectivec.IObject, type_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLStateConstraintClass.class), objc.Sel("constraintWithBufferShape:dataType:"), shape, type_)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLStateConstraintClass MLStateConstraintClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLStateConstraintClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package framebuffer provides direct framebuffer access and capture helpers.
 //
 // It is intended to wrap private framebuffer, framebuffer view, and graphics

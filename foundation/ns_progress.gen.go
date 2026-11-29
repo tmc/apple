@@ -187,13 +187,11 @@ func (pc ProgressClass) Alloc() Progress {
 //   - [Progress.IsCancellable]: A Boolean value that indicates whether the receiver is tracking work that you can cancel.
 //   - [Progress.SetCancellable]
 //   - [Progress.IsCancelled]: A Boolean value that Indicates whether the receiver is tracking canceled work.
-//   - [Progress.CancellationHandler]: The block to invoke when canceling progress.
-//   - [Progress.SetCancellationHandler]
+//   - [Progress.SetCancellationHandler]: The block to invoke when canceling progress.
 //   - [Progress.IsPausable]: A Boolean value that indicates whether the receiver is tracking work that you can pause.
 //   - [Progress.SetPausable]
 //   - [Progress.IsPaused]: A Boolean value that indicates whether the receiver is tracking paused work.
-//   - [Progress.PausingHandler]: The block to invoke when pausing progress.
-//   - [Progress.SetPausingHandler]
+//   - [Progress.SetPausingHandler]: The block to invoke when pausing progress.
 //
 // # Observing Progress
 //
@@ -206,8 +204,7 @@ func (pc ProgressClass) Alloc() Progress {
 //   - [Progress.Cancel]: Cancels progress tracking.
 //   - [Progress.Pause]: Pauses progress tracking.
 //   - [Progress.Resume]: Resumes progress tracking.
-//   - [Progress.ResumingHandler]: The block to invoke when progress resumes.
-//   - [Progress.SetResumingHandler]
+//   - [Progress.SetResumingHandler]: The block to invoke when progress resumes.
 //
 // # Inspecting Progress Information
 //
@@ -275,13 +272,11 @@ func NSProgressFromID(id objc.ID) Progress { return ProgressFromID(id) }
 //   - [IProgress.IsCancellable]: A Boolean value that indicates whether the receiver is tracking work that you can cancel.
 //   - [IProgress.SetCancellable]
 //   - [IProgress.IsCancelled]: A Boolean value that Indicates whether the receiver is tracking canceled work.
-//   - [IProgress.CancellationHandler]: The block to invoke when canceling progress.
-//   - [IProgress.SetCancellationHandler]
+//   - [IProgress.SetCancellationHandler]: The block to invoke when canceling progress.
 //   - [IProgress.IsPausable]: A Boolean value that indicates whether the receiver is tracking work that you can pause.
 //   - [IProgress.SetPausable]
 //   - [IProgress.IsPaused]: A Boolean value that indicates whether the receiver is tracking paused work.
-//   - [IProgress.PausingHandler]: The block to invoke when pausing progress.
-//   - [IProgress.SetPausingHandler]
+//   - [IProgress.SetPausingHandler]: The block to invoke when pausing progress.
 //
 // # Observing Progress
 //
@@ -294,8 +289,7 @@ func NSProgressFromID(id objc.ID) Progress { return ProgressFromID(id) }
 //   - [IProgress.Cancel]: Cancels progress tracking.
 //   - [IProgress.Pause]: Pauses progress tracking.
 //   - [IProgress.Resume]: Resumes progress tracking.
-//   - [IProgress.ResumingHandler]: The block to invoke when progress resumes.
-//   - [IProgress.SetResumingHandler]
+//   - [IProgress.SetResumingHandler]: The block to invoke when progress resumes.
 //
 // # Inspecting Progress Information
 //
@@ -358,7 +352,6 @@ type IProgress interface {
 	// A Boolean value that Indicates whether the receiver is tracking canceled work.
 	IsCancelled() bool
 	// The block to invoke when canceling progress.
-	CancellationHandler() VoidHandler
 	SetCancellationHandler(value VoidHandler)
 	// A Boolean value that indicates whether the receiver is tracking work that you can pause.
 	IsPausable() bool
@@ -366,7 +359,6 @@ type IProgress interface {
 	// A Boolean value that indicates whether the receiver is tracking paused work.
 	IsPaused() bool
 	// The block to invoke when pausing progress.
-	PausingHandler() VoidHandler
 	SetPausingHandler(value VoidHandler)
 
 	// Topic: Observing Progress
@@ -387,7 +379,6 @@ type IProgress interface {
 	// Resumes progress tracking.
 	Resume()
 	// The block to invoke when progress resumes.
-	ResumingHandler() VoidHandler
 	SetResumingHandler(value VoidHandler)
 
 	// Topic: Inspecting Progress Information
@@ -859,7 +850,8 @@ func (_ProgressClass ProgressClass) CurrentProgress() NSProgress {
 //
 // [fileURLKey]: https://developer.apple.com/documentation/Foundation/ProgressUserInfoKey/fileURLKey
 func (_ProgressClass ProgressClass) AddSubscriberForFileURLWithPublishingHandler(url INSURL, publishingHandler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(publishingHandler)
+	_block1, _cleanup1 := NewErrorBlock(publishingHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_ProgressClass.class), objc.Sel("addSubscriberForFileURL:withPublishingHandler:"), url, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -1060,11 +1052,6 @@ func (p Progress) IsCancelled() bool {
 // handler block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/cancellationHandler
-func (p Progress) CancellationHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("cancellationHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetCancellationHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -1136,11 +1123,6 @@ func (p Progress) IsPaused() bool {
 // block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/pausingHandler
-func (p Progress) PausingHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("pausingHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetPausingHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -1229,11 +1211,6 @@ func (p Progress) IsFinished() bool {
 // block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resumingHandler
-func (p Progress) ResumingHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("resumingHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetResumingHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()

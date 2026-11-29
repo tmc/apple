@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLE5OutputPortBinderClass() MLE5OutputPortBinderClass {
 	return _MLE5OutputPortBinderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5OutputPortBinderClass returns the class object for MLE5OutputPortBinder.
 func GetMLE5OutputPortBinderClass() MLE5OutputPortBinderClass {
 	return getMLE5OutputPortBinderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5OutputPortBinderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5OutputPortBinderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5OutputPortBinderClass) Alloc() MLE5OutputPortBinder {
 	rv := objc.SendIfResponds[MLE5OutputPortBinder](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5OutputPortBinder._copyOutputFromPortToOutputBackingFeatureDescriptionError]
@@ -80,6 +90,8 @@ type MLE5OutputPortBinder struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5OutputPortBinderFromID constructs a [MLE5OutputPortBinder] from an objc.ID.
 func MLE5OutputPortBinderFromID(id objc.ID) MLE5OutputPortBinder {
 	return MLE5OutputPortBinder{objectivec.Object{ID: id}}
@@ -88,6 +100,8 @@ func MLE5OutputPortBinderFromID(id objc.ID) MLE5OutputPortBinder {
 // Ensure MLE5OutputPortBinder implements IMLE5OutputPortBinder.
 var _ IMLE5OutputPortBinder = MLE5OutputPortBinder{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5OutputPortBinder] class.
 //
 // # Methods
@@ -138,8 +152,8 @@ type IMLE5OutputPortBinder interface {
 	BindAndReturnError() (bool, error)
 	BoundFeatureDirectly() bool
 	SetBoundFeatureDirectly(value bool)
-	FeatureDescription() IMLFeatureDescription
-	FeatureValue() IMLFeatureValue
+	FeatureDescription() publicapi.IMLFeatureDescription
+	FeatureValue() publicapi.IMLFeatureValue
 	OutputBacking() objectivec.IObject
 	SetOutputBacking(value objectivec.IObject)
 	OutputBackingWasDirectlyBound() bool
@@ -157,18 +171,24 @@ type IMLE5OutputPortBinder interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5OutputPortBinder) Init() MLE5OutputPortBinder {
 	rv := objc.SendIfResponds[MLE5OutputPortBinder](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5OutputPortBinder) Autorelease() MLE5OutputPortBinder {
 	rv := objc.SendIfResponds[MLE5OutputPortBinder](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5OutputPortBinder creates a new MLE5OutputPortBinder instance.
 func NewMLE5OutputPortBinder() MLE5OutputPortBinder {
 	class := getMLE5OutputPortBinderClass()
@@ -176,6 +196,7 @@ func NewMLE5OutputPortBinder() MLE5OutputPortBinder {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5OutputPortBinderWithPortFeatureDescription(port E5rtIOPortRef, description objectivec.IObject) MLE5OutputPortBinder {
 	instance := getMLE5OutputPortBinderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPort:featureDescription:"), port, description)
@@ -196,6 +217,8 @@ func (m MLE5OutputPortBinder) _copyOutputFromPortToOutputBackingFeatureDescripti
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CopyOutputFromPortToOutputBackingFeatureDescriptionError is an exported wrapper for the private method _copyOutputFromPortToOutputBackingFeatureDescriptionError.
 func (m MLE5OutputPortBinder) CopyOutputFromPortToOutputBackingFeatureDescriptionError(port E5rtIOPortRef, backing objectivec.IObject, description objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_copyOutputFromPort:toOutputBacking:featureDescription:error:")) {
@@ -205,6 +228,8 @@ func (m MLE5OutputPortBinder) CopyOutputFromPortToOutputBackingFeatureDescriptio
 	return m._copyOutputFromPortToOutputBackingFeatureDescriptionError(port, backing, description)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCopyOutputFromPortToOutputBackingFeatureDescriptionError reports whether the receiver responds to the private selector _copyOutputFromPort:toOutputBacking:featureDescription:error:.
 func (m MLE5OutputPortBinder) CanCopyOutputFromPortToOutputBackingFeatureDescriptionError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_copyOutputFromPort:toOutputBacking:featureDescription:error:"))
@@ -220,6 +245,8 @@ func (m MLE5OutputPortBinder) _directModeForOutputBackingError(backing objective
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DirectModeForOutputBackingError is an exported wrapper for the private method _directModeForOutputBackingError.
 func (m MLE5OutputPortBinder) DirectModeForOutputBackingError(backing objectivec.IObject) (byte, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_directModeForOutputBacking:error:")) {
@@ -229,6 +256,8 @@ func (m MLE5OutputPortBinder) DirectModeForOutputBackingError(backing objectivec
 	return m._directModeForOutputBackingError(backing)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDirectModeForOutputBackingError reports whether the receiver responds to the private selector _directModeForOutputBacking:error:.
 func (m MLE5OutputPortBinder) CanDirectModeForOutputBackingError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_directModeForOutputBacking:error:"))
@@ -247,6 +276,8 @@ func (m MLE5OutputPortBinder) _directlyBindOutputBackingError(backing objectivec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DirectlyBindOutputBackingError is an exported wrapper for the private method _directlyBindOutputBackingError.
 func (m MLE5OutputPortBinder) DirectlyBindOutputBackingError(backing objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_directlyBindOutputBacking:error:")) {
@@ -256,6 +287,8 @@ func (m MLE5OutputPortBinder) DirectlyBindOutputBackingError(backing objectivec.
 	return m._directlyBindOutputBackingError(backing)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDirectlyBindOutputBackingError reports whether the receiver responds to the private selector _directlyBindOutputBacking:error:.
 func (m MLE5OutputPortBinder) CanDirectlyBindOutputBackingError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_directlyBindOutputBacking:error:"))
@@ -271,6 +304,8 @@ func (m MLE5OutputPortBinder) _makeFeatureValueAndReturnError() (objectivec.IObj
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MakeFeatureValueAndReturnError is an exported wrapper for the private method _makeFeatureValueAndReturnError.
 func (m MLE5OutputPortBinder) MakeFeatureValueAndReturnError() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueAndReturnError:")) {
@@ -280,6 +315,8 @@ func (m MLE5OutputPortBinder) MakeFeatureValueAndReturnError() (objectivec.IObje
 	return m._makeFeatureValueAndReturnError()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMakeFeatureValueAndReturnError reports whether the receiver responds to the private selector _makeFeatureValueAndReturnError:.
 func (m MLE5OutputPortBinder) CanMakeFeatureValueAndReturnError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueAndReturnError:"))
@@ -295,6 +332,8 @@ func (m MLE5OutputPortBinder) _makeFeatureValueFromOutputBackingError(backing ob
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MakeFeatureValueFromOutputBackingError is an exported wrapper for the private method _makeFeatureValueFromOutputBackingError.
 func (m MLE5OutputPortBinder) MakeFeatureValueFromOutputBackingError(backing objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueFromOutputBacking:error:")) {
@@ -304,6 +343,8 @@ func (m MLE5OutputPortBinder) MakeFeatureValueFromOutputBackingError(backing obj
 	return m._makeFeatureValueFromOutputBackingError(backing)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMakeFeatureValueFromOutputBackingError reports whether the receiver responds to the private selector _makeFeatureValueFromOutputBacking:error:.
 func (m MLE5OutputPortBinder) CanMakeFeatureValueFromOutputBackingError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueFromOutputBacking:error:"))
@@ -319,6 +360,8 @@ func (m MLE5OutputPortBinder) _makeFeatureValueFromPortFeatureDescriptionError(p
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MakeFeatureValueFromPortFeatureDescriptionError is an exported wrapper for the private method _makeFeatureValueFromPortFeatureDescriptionError.
 func (m MLE5OutputPortBinder) MakeFeatureValueFromPortFeatureDescriptionError(port E5rtIOPortRef, description objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueFromPort:featureDescription:error:")) {
@@ -328,6 +371,8 @@ func (m MLE5OutputPortBinder) MakeFeatureValueFromPortFeatureDescriptionError(po
 	return m._makeFeatureValueFromPortFeatureDescriptionError(port, description)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMakeFeatureValueFromPortFeatureDescriptionError reports whether the receiver responds to the private selector _makeFeatureValueFromPort:featureDescription:error:.
 func (m MLE5OutputPortBinder) CanMakeFeatureValueFromPortFeatureDescriptionError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_makeFeatureValueFromPort:featureDescription:error:"))
@@ -343,6 +388,8 @@ func (m MLE5OutputPortBinder) _outputModeForOutputBackingError(backing objective
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // OutputModeForOutputBackingError is an exported wrapper for the private method _outputModeForOutputBackingError.
 func (m MLE5OutputPortBinder) OutputModeForOutputBackingError(backing objectivec.IObject) (int64, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_outputModeForOutputBacking:error:")) {
@@ -352,6 +399,8 @@ func (m MLE5OutputPortBinder) OutputModeForOutputBackingError(backing objectivec
 	return m._outputModeForOutputBackingError(backing)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanOutputModeForOutputBackingError reports whether the receiver responds to the private selector _outputModeForOutputBacking:error:.
 func (m MLE5OutputPortBinder) CanOutputModeForOutputBackingError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_outputModeForOutputBacking:error:"))
@@ -361,6 +410,8 @@ func (m MLE5OutputPortBinder) _reusableForCopyBoundOutputBacking() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ReusableForCopyBoundOutputBacking is an exported wrapper for the private method _reusableForCopyBoundOutputBacking.
 func (m MLE5OutputPortBinder) ReusableForCopyBoundOutputBacking() (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_reusableForCopyBoundOutputBacking")) {
@@ -370,6 +421,8 @@ func (m MLE5OutputPortBinder) ReusableForCopyBoundOutputBacking() (bool, error) 
 	return m._reusableForCopyBoundOutputBacking(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanReusableForCopyBoundOutputBacking reports whether the receiver responds to the private selector _reusableForCopyBoundOutputBacking.
 func (m MLE5OutputPortBinder) CanReusableForCopyBoundOutputBacking() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reusableForCopyBoundOutputBacking"))
@@ -379,6 +432,8 @@ func (m MLE5OutputPortBinder) _reusableForDirectlyBoundOutputBacking(backing obj
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ReusableForDirectlyBoundOutputBacking is an exported wrapper for the private method _reusableForDirectlyBoundOutputBacking.
 func (m MLE5OutputPortBinder) ReusableForDirectlyBoundOutputBacking(backing objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_reusableForDirectlyBoundOutputBacking:")) {
@@ -388,10 +443,14 @@ func (m MLE5OutputPortBinder) ReusableForDirectlyBoundOutputBacking(backing obje
 	return m._reusableForDirectlyBoundOutputBacking(backing), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanReusableForDirectlyBoundOutputBacking reports whether the receiver responds to the private selector _reusableForDirectlyBoundOutputBacking:.
 func (m MLE5OutputPortBinder) CanReusableForDirectlyBoundOutputBacking() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reusableForDirectlyBoundOutputBacking:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) BindAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("bindAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -405,75 +464,112 @@ func (m MLE5OutputPortBinder) BindAndReturnError() (bool, error) {
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) Reset() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) ReusableForOutputBackingWillBindDirectly(backing objectivec.IObject) (bool, bool) {
 	var directly bool
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForOutputBacking:willBindDirectly:"), backing, unsafe.Pointer(&directly))
 	return directly, rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) InitWithPortFeatureDescription(port E5rtIOPortRef, description objectivec.IObject) MLE5OutputPortBinder {
 	rv := objc.SendIfResponds[MLE5OutputPortBinder](m.ID, objc.Sel("initWithPort:featureDescription:"), port, description)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) BoundFeatureDirectly() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("boundFeatureDirectly"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) SetBoundFeatureDirectly(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBoundFeatureDirectly:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MLE5OutputPortBinder) FeatureDescription() IMLFeatureDescription {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5OutputPortBinder) FeatureDescription() publicapi.IMLFeatureDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featureDescription"))
-	return MLFeatureDescriptionFromID(objc.ID(rv))
+	return publicapi.MLFeatureDescriptionFromID(objc.ID(rv))
 }
-func (m MLE5OutputPortBinder) FeatureValue() IMLFeatureValue {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5OutputPortBinder) FeatureValue() publicapi.IMLFeatureValue {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featureValue"))
-	return MLFeatureValueFromID(objc.ID(rv))
+	return publicapi.MLFeatureValueFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) OutputBacking() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputBacking"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) SetOutputBacking(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOutputBacking:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) OutputBackingWasDirectlyBound() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("outputBackingWasDirectlyBound"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) SetOutputBackingWasDirectlyBound(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOutputBackingWasDirectlyBound:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) PixelBufferPool() IMLPixelBufferPool {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("pixelBufferPool"))
 	return MLPixelBufferPoolFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) SetPixelBufferPool(value IMLPixelBufferPool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPixelBufferPool:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) PortHandle() E5rtIOPortRef {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("portHandle"))
 	return E5rtIOPortRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) SerialQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serialQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPortBinder) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

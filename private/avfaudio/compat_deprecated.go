@@ -13,33 +13,6 @@ import (
 	"unsafe"
 )
 
-// NewAudioApplicationPrivate is the pre-v0.6.19 name of NewAVAudioApplicationPrivate.
-//
-// Deprecated: use NewAVAudioApplicationPrivate.
-//
-//go:fix inline
-func NewAudioApplicationPrivate(private objectivec.IObject) AVAudioApplication {
-	return NewAVAudioApplicationPrivate(private)
-}
-
-// NewAudioApplicationWithSpecification is the pre-v0.6.19 name of NewAVAudioApplicationWithSpecification.
-//
-// Deprecated: use NewAVAudioApplicationWithSpecification.
-//
-//go:fix inline
-func NewAudioApplicationWithSpecification(specification objectivec.IObject) AVAudioApplication {
-	return NewAVAudioApplicationWithSpecification(specification)
-}
-
-// NewAudioBufferWithFormatByteCapacity is the pre-v0.6.19 name of NewAVAudioBufferWithFormatByteCapacity.
-//
-// Deprecated: use NewAVAudioBufferWithFormatByteCapacity.
-//
-//go:fix inline
-func NewAudioBufferWithFormatByteCapacity(format objectivec.IObject, capacity uint32) AVAudioBuffer {
-	return NewAVAudioBufferWithFormatByteCapacity(format, capacity)
-}
-
 // NewAudioClockWithNode is the pre-v0.6.19 name of NewAVAudioClockWithNode.
 //
 // Deprecated: use NewAVAudioClockWithNode.
@@ -47,177 +20,6 @@ func NewAudioBufferWithFormatByteCapacity(format objectivec.IObject, capacity ui
 //go:fix inline
 func NewAudioClockWithNode(node unsafe.Pointer) AVAudioClock {
 	return NewAVAudioClockWithNode(node)
-}
-
-// NewAudioEnvironmentDistanceAttenuationParametersWithEnvironment is the pre-v0.6.19 name of NewAVAudioEnvironmentDistanceAttenuationParametersWithEnvironment.
-//
-// Deprecated: use NewAVAudioEnvironmentDistanceAttenuationParametersWithEnvironment.
-//
-//go:fix inline
-func NewAudioEnvironmentDistanceAttenuationParametersWithEnvironment(environment unsafe.Pointer) AVAudioEnvironmentDistanceAttenuationParameters {
-	return NewAVAudioEnvironmentDistanceAttenuationParametersWithEnvironment(environment)
-}
-
-// NewAudioEnvironmentNodeWithImpl is the pre-v0.6.19 name of NewAVAudioEnvironmentNodeWithImpl.
-//
-// Deprecated: use NewAVAudioEnvironmentNodeWithImpl.
-//
-//go:fix inline
-func NewAudioEnvironmentNodeWithImpl(impl unsafe.Pointer) AVAudioEnvironmentNode {
-	return NewAVAudioEnvironmentNodeWithImpl(impl)
-}
-
-// NewAudioEnvironmentReverbParametersWithEnvironment is the pre-v0.6.19 name of NewAVAudioEnvironmentReverbParametersWithEnvironment.
-//
-// Deprecated: use NewAVAudioEnvironmentReverbParametersWithEnvironment.
-//
-//go:fix inline
-func NewAudioEnvironmentReverbParametersWithEnvironment(environment unsafe.Pointer) AVAudioEnvironmentReverbParameters {
-	return NewAVAudioEnvironmentReverbParametersWithEnvironment(environment)
-}
-
-// NewAudioFileForReadingFromExtAudioFileCommonFormatInterleavedError is the pre-v0.6.19 name of NewAVAudioFileForReadingFromExtAudioFileCommonFormatInterleavedError.
-//
-// Deprecated: use NewAVAudioFileForReadingFromExtAudioFileCommonFormatInterleavedError.
-//
-//go:fix inline
-func NewAudioFileForReadingFromExtAudioFileCommonFormatInterleavedError(file OpaqueExtAudioFileRef, format uint64, interleaved bool) (AVAudioFile, error) {
-	return NewAVAudioFileForReadingFromExtAudioFileCommonFormatInterleavedError(file, format, interleaved)
-}
-
-// NewAudioFileForReadingFromExtAudioFileError is the pre-v0.6.19 name of NewAVAudioFileForReadingFromExtAudioFileError.
-//
-// Deprecated: use NewAVAudioFileForReadingFromExtAudioFileError.
-//
-//go:fix inline
-func NewAudioFileForReadingFromExtAudioFileError(file OpaqueExtAudioFileRef) (AVAudioFile, error) {
-	return NewAVAudioFileForReadingFromExtAudioFileError(file)
-}
-
-// NewAudioFileSecondaryReaderFormatError is the pre-v0.6.19 name of NewAVAudioFileSecondaryReaderFormatError.
-//
-// Deprecated: use NewAVAudioFileSecondaryReaderFormatError.
-//
-//go:fix inline
-func NewAudioFileSecondaryReaderFormatError(reader objectivec.IObject, format objectivec.IObject) (AVAudioFile, error) {
-	return NewAVAudioFileSecondaryReaderFormatError(reader, format)
-}
-
-// NewAudioIONodeWithIOUnitIsInput is the pre-v0.6.19 name of NewAVAudioIONodeWithIOUnitIsInput.
-//
-// Deprecated: use NewAVAudioIONodeWithIOUnitIsInput.
-//
-//go:fix inline
-func NewAudioIONodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioIONode {
-	return NewAVAudioIONodeWithIOUnitIsInput(iOUnit, input)
-}
-
-// NewAudioIONodeWithImpl is the pre-v0.6.19 name of NewAVAudioIONodeWithImpl.
-//
-// Deprecated: use NewAVAudioIONodeWithImpl.
-//
-//go:fix inline
-func NewAudioIONodeWithImpl(impl unsafe.Pointer) AVAudioIONode {
-	return NewAVAudioIONodeWithImpl(impl)
-}
-
-// NewAudioInputNodeWithIOUnitIsInput is the pre-v0.6.19 name of NewAVAudioInputNodeWithIOUnitIsInput.
-//
-// Deprecated: use NewAVAudioInputNodeWithIOUnitIsInput.
-//
-//go:fix inline
-func NewAudioInputNodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioInputNode {
-	return NewAVAudioInputNodeWithIOUnitIsInput(iOUnit, input)
-}
-
-// NewAudioInputNodeWithImpl is the pre-v0.6.19 name of NewAVAudioInputNodeWithImpl.
-//
-// Deprecated: use NewAVAudioInputNodeWithImpl.
-//
-//go:fix inline
-func NewAudioInputNodeWithImpl(impl unsafe.Pointer) AVAudioInputNode {
-	return NewAVAudioInputNodeWithImpl(impl)
-}
-
-// NewAudioMixerNodeWithImpl is the pre-v0.6.19 name of NewAVAudioMixerNodeWithImpl.
-//
-// Deprecated: use NewAVAudioMixerNodeWithImpl.
-//
-//go:fix inline
-func NewAudioMixerNodeWithImpl(impl unsafe.Pointer) AVAudioMixerNode {
-	return NewAVAudioMixerNodeWithImpl(impl)
-}
-
-// NewAudioNodeWithImpl is the pre-v0.6.19 name of NewAVAudioNodeWithImpl.
-//
-// Deprecated: use NewAVAudioNodeWithImpl.
-//
-//go:fix inline
-func NewAudioNodeWithImpl(impl unsafe.Pointer) AVAudioNode {
-	return NewAVAudioNodeWithImpl(impl)
-}
-
-// NewAudioOutputNodeWithIOUnitIsInput is the pre-v0.6.19 name of NewAVAudioOutputNodeWithIOUnitIsInput.
-//
-// Deprecated: use NewAVAudioOutputNodeWithIOUnitIsInput.
-//
-//go:fix inline
-func NewAudioOutputNodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioOutputNode {
-	return NewAVAudioOutputNodeWithIOUnitIsInput(iOUnit, input)
-}
-
-// NewAudioOutputNodeWithImpl is the pre-v0.6.19 name of NewAVAudioOutputNodeWithImpl.
-//
-// Deprecated: use NewAVAudioOutputNodeWithImpl.
-//
-//go:fix inline
-func NewAudioOutputNodeWithImpl(impl unsafe.Pointer) AVAudioOutputNode {
-	return NewAVAudioOutputNodeWithImpl(impl)
-}
-
-// NewAudioPCMBufferWithFormatByteCapacity is the pre-v0.6.19 name of NewAVAudioPCMBufferWithFormatByteCapacity.
-//
-// Deprecated: use NewAVAudioPCMBufferWithFormatByteCapacity.
-//
-//go:fix inline
-func NewAudioPCMBufferWithFormatByteCapacity(format objectivec.IObject, capacity uint32) AVAudioPCMBuffer {
-	return NewAVAudioPCMBufferWithFormatByteCapacity(format, capacity)
-}
-
-// NewAudioPlayerBase is the pre-v0.6.19 name of NewAVAudioPlayerBase.
-//
-// Deprecated: use NewAVAudioPlayerBase.
-//
-//go:fix inline
-func NewAudioPlayerBase() AVAudioPlayer {
-	return NewAVAudioPlayerBase()
-}
-
-// NewAudioPlayerNodeWithImpl is the pre-v0.6.19 name of NewAVAudioPlayerNodeWithImpl.
-//
-// Deprecated: use NewAVAudioPlayerNodeWithImpl.
-//
-//go:fix inline
-func NewAudioPlayerNodeWithImpl(impl unsafe.Pointer) AVAudioPlayerNode {
-	return NewAVAudioPlayerNodeWithImpl(impl)
-}
-
-// NewAudioSequencerWithImpl is the pre-v0.6.19 name of NewAVAudioSequencerWithImpl.
-//
-// Deprecated: use NewAVAudioSequencerWithImpl.
-//
-//go:fix inline
-func NewAudioSequencerWithImpl(impl unsafe.Pointer) AVAudioSequencer {
-	return NewAVAudioSequencerWithImpl(impl)
-}
-
-// NewAudioSessionCapabilityWithIsSupportedIsEnabled is the pre-v0.6.19 name of NewAVAudioSessionCapabilityWithIsSupportedIsEnabled.
-//
-// Deprecated: use NewAVAudioSessionCapabilityWithIsSupportedIsEnabled.
-//
-//go:fix inline
-func NewAudioSessionCapabilityWithIsSupportedIsEnabled(supported bool, enabled bool) AVAudioSessionCapability {
-	return NewAVAudioSessionCapabilityWithIsSupportedIsEnabled(supported, enabled)
 }
 
 // NewAudioSharedBufferTokenWithCoder is the pre-v0.6.19 name of NewAVAudioSharedBufferTokenWithCoder.
@@ -265,24 +67,6 @@ func NewAudioSharedPCMBufferWithPCMFormatSharedBufferToken(pCMFormat objectivec.
 	return NewAVAudioSharedPCMBufferWithPCMFormatSharedBufferToken(pCMFormat, token)
 }
 
-// NewAudioSinkNodeWithImpl is the pre-v0.6.19 name of NewAVAudioSinkNodeWithImpl.
-//
-// Deprecated: use NewAVAudioSinkNodeWithImpl.
-//
-//go:fix inline
-func NewAudioSinkNodeWithImpl(impl unsafe.Pointer) AVAudioSinkNode {
-	return NewAVAudioSinkNodeWithImpl(impl)
-}
-
-// NewAudioSourceNodeWithImpl is the pre-v0.6.19 name of NewAVAudioSourceNodeWithImpl.
-//
-// Deprecated: use NewAVAudioSourceNodeWithImpl.
-//
-//go:fix inline
-func NewAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
-	return NewAVAudioSourceNodeWithImpl(impl)
-}
-
 // NewAudioUnitDSPGraphWithImpl is the pre-v0.6.19 name of NewAVAudioUnitDSPGraphWithImpl.
 //
 // Deprecated: use NewAVAudioUnitDSPGraphWithImpl.
@@ -290,24 +74,6 @@ func NewAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
 //go:fix inline
 func NewAudioUnitDSPGraphWithImpl(impl unsafe.Pointer) AVAudioUnitDSPGraph {
 	return NewAVAudioUnitDSPGraphWithImpl(impl)
-}
-
-// NewAudioUnitGeneratorWithImpl is the pre-v0.6.19 name of NewAVAudioUnitGeneratorWithImpl.
-//
-// Deprecated: use NewAVAudioUnitGeneratorWithImpl.
-//
-//go:fix inline
-func NewAudioUnitGeneratorWithImpl(impl unsafe.Pointer) AVAudioUnitGenerator {
-	return NewAVAudioUnitGeneratorWithImpl(impl)
-}
-
-// NewAudioUnitMIDIInstrumentWithImpl is the pre-v0.6.19 name of NewAVAudioUnitMIDIInstrumentWithImpl.
-//
-// Deprecated: use NewAVAudioUnitMIDIInstrumentWithImpl.
-//
-//go:fix inline
-func NewAudioUnitMIDIInstrumentWithImpl(impl unsafe.Pointer) AVAudioUnitMIDIInstrument {
-	return NewAVAudioUnitMIDIInstrumentWithImpl(impl)
 }
 
 // NewAudioUnitSplitterWithAudioComponentDescription is the pre-v0.6.19 name of NewAVAudioUnitSplitterWithAudioComponentDescription.
@@ -328,33 +94,6 @@ func NewAudioUnitSplitterWithImpl(impl unsafe.Pointer) AVAudioUnitSplitter {
 	return NewAVAudioUnitSplitterWithImpl(impl)
 }
 
-// NewAudioUnitWithImpl is the pre-v0.6.19 name of NewAVAudioUnitWithImpl.
-//
-// Deprecated: use NewAVAudioUnitWithImpl.
-//
-//go:fix inline
-func NewAudioUnitWithImpl(impl unsafe.Pointer) AVAudioUnit {
-	return NewAVAudioUnitWithImpl(impl)
-}
-
-// NewMIDIChannelEventWithChannelStatusData1Data2 is the pre-v0.6.19 name of NewAVMIDIChannelEventWithChannelStatusData1Data2.
-//
-// Deprecated: use NewAVMIDIChannelEventWithChannelStatusData1Data2.
-//
-//go:fix inline
-func NewMIDIChannelEventWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) AVMIDIChannelEvent {
-	return NewAVMIDIChannelEventWithChannelStatusData1Data2(channel, status, data1, data2)
-}
-
-// NewMIDIPlayerBase is the pre-v0.6.19 name of NewAVMIDIPlayerBase.
-//
-// Deprecated: use NewAVMIDIPlayerBase.
-//
-//go:fix inline
-func NewMIDIPlayerBase() AVMIDIPlayer {
-	return NewAVMIDIPlayerBase()
-}
-
 // NewMusicTrackEventIteratorWithImpl is the pre-v0.6.19 name of NewAVMusicTrackEventIteratorWithImpl.
 //
 // Deprecated: use NewAVMusicTrackEventIteratorWithImpl.
@@ -362,33 +101,6 @@ func NewMIDIPlayerBase() AVMIDIPlayer {
 //go:fix inline
 func NewMusicTrackEventIteratorWithImpl(impl *MusicTrackEventIteratorImpl) AVMusicTrackEventIterator {
 	return NewAVMusicTrackEventIteratorWithImpl(impl)
-}
-
-// NewSpeechSynthesisVoiceWithLanguage is the pre-v0.6.19 name of NewAVSpeechSynthesisVoiceWithLanguage.
-//
-// Deprecated: use NewAVSpeechSynthesisVoiceWithLanguage.
-//
-//go:fix inline
-func NewSpeechSynthesisVoiceWithLanguage(language objectivec.IObject) AVSpeechSynthesisVoice {
-	return NewAVSpeechSynthesisVoiceWithLanguage(language)
-}
-
-// NewVCAlertInformationWithAlertTypeModeEndTime is the pre-v0.6.19 name of NewAVVCAlertInformationWithAlertTypeModeEndTime.
-//
-// Deprecated: use NewAVVCAlertInformationWithAlertTypeModeEndTime.
-//
-//go:fix inline
-func NewVCAlertInformationWithAlertTypeModeEndTime(type_ int, mode int64, time uint64) AVVCAlertInformation {
-	return NewAVVCAlertInformationWithAlertTypeModeEndTime(int32(type_), mode, time)
-}
-
-// NewVCAudioBufferWithAudioQueueBufferChannelsTimeStamp is the pre-v0.6.19 name of NewAVVCAudioBufferWithAudioQueueBufferChannelsTimeStamp.
-//
-// Deprecated: use NewAVVCAudioBufferWithAudioQueueBufferChannelsTimeStamp.
-//
-//go:fix inline
-func NewVCAudioBufferWithAudioQueueBufferChannelsTimeStamp(buffer *MyAudioQueueBuffer, channels int, stamp uint64) AVVCAudioBuffer {
-	return NewAVVCAudioBufferWithAudioQueueBufferChannelsTimeStamp(buffer, int32(channels), stamp)
 }
 
 // NewVCAudioDeviceManagerWithActivationContextWithError is the pre-v0.6.19 name of NewAVVCAudioDeviceManagerWithActivationContextWithError.

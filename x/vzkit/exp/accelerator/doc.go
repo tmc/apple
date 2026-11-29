@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package accelerator provides experimental accelerator device helpers.
 //
 // It is intended to gather private accelerator-style device configurations such

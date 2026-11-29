@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZHostOnlyNetworkDeviceAttachment] class.
@@ -21,55 +22,73 @@ func getVZHostOnlyNetworkDeviceAttachmentClass() VZHostOnlyNetworkDeviceAttachme
 	return _VZHostOnlyNetworkDeviceAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZHostOnlyNetworkDeviceAttachmentClass returns the class object for _VZHostOnlyNetworkDeviceAttachment.
 func GetVZHostOnlyNetworkDeviceAttachmentClass() VZHostOnlyNetworkDeviceAttachmentClass {
 	return getVZHostOnlyNetworkDeviceAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZHostOnlyNetworkDeviceAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZHostOnlyNetworkDeviceAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZHostOnlyNetworkDeviceAttachmentClass) Alloc() VZHostOnlyNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZHostOnlyNetworkDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZHostOnlyNetworkDeviceAttachment struct {
-	VZNetworkDeviceAttachment
+	publicapi.VZNetworkDeviceAttachment
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZHostOnlyNetworkDeviceAttachmentFromID constructs a [VZHostOnlyNetworkDeviceAttachment] from an objc.ID.
 func VZHostOnlyNetworkDeviceAttachmentFromID(id objc.ID) VZHostOnlyNetworkDeviceAttachment {
-	return VZHostOnlyNetworkDeviceAttachment{VZNetworkDeviceAttachment: VZNetworkDeviceAttachmentFromID(id)}
+	return VZHostOnlyNetworkDeviceAttachment{VZNetworkDeviceAttachment: publicapi.VZNetworkDeviceAttachmentFromID(id)}
 }
 
 // Ensure VZHostOnlyNetworkDeviceAttachment implements IVZHostOnlyNetworkDeviceAttachment.
 var _ IVZHostOnlyNetworkDeviceAttachment = VZHostOnlyNetworkDeviceAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZHostOnlyNetworkDeviceAttachment] class.
 type IVZHostOnlyNetworkDeviceAttachment interface {
-	IVZNetworkDeviceAttachment
+	publicapi.IVZNetworkDeviceAttachment
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZHostOnlyNetworkDeviceAttachment) Init() VZHostOnlyNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZHostOnlyNetworkDeviceAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZHostOnlyNetworkDeviceAttachment) Autorelease() VZHostOnlyNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZHostOnlyNetworkDeviceAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZHostOnlyNetworkDeviceAttachment creates a new VZHostOnlyNetworkDeviceAttachment instance.
 func NewVZHostOnlyNetworkDeviceAttachment() VZHostOnlyNetworkDeviceAttachment {
 	class := getVZHostOnlyNetworkDeviceAttachmentClass()

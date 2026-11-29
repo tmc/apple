@@ -23,26 +23,35 @@ func getVZVirtioInputDeviceSpecificConfigurationClass() VZVirtioInputDeviceSpeci
 	return _VZVirtioInputDeviceSpecificConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZVirtioInputDeviceSpecificConfigurationClass returns the class object for _VZVirtioInputDeviceSpecificConfiguration.
 func GetVZVirtioInputDeviceSpecificConfigurationClass() VZVirtioInputDeviceSpecificConfigurationClass {
 	return getVZVirtioInputDeviceSpecificConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZVirtioInputDeviceSpecificConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZVirtioInputDeviceSpecificConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZVirtioInputDeviceSpecificConfigurationClass) Alloc() VZVirtioInputDeviceSpecificConfiguration {
 	rv := objc.SendIfResponds[VZVirtioInputDeviceSpecificConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZVirtioInputDeviceSpecificConfiguration.Configurations]
@@ -51,6 +60,8 @@ type VZVirtioInputDeviceSpecificConfiguration struct {
 	VZVirtioDeviceSpecificConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZVirtioInputDeviceSpecificConfigurationFromID constructs a [VZVirtioInputDeviceSpecificConfiguration] from an objc.ID.
 func VZVirtioInputDeviceSpecificConfigurationFromID(id objc.ID) VZVirtioInputDeviceSpecificConfiguration {
 	return VZVirtioInputDeviceSpecificConfiguration{VZVirtioDeviceSpecificConfiguration: VZVirtioDeviceSpecificConfigurationFromID(id)}
@@ -59,6 +70,8 @@ func VZVirtioInputDeviceSpecificConfigurationFromID(id objc.ID) VZVirtioInputDev
 // Ensure VZVirtioInputDeviceSpecificConfiguration implements IVZVirtioInputDeviceSpecificConfiguration.
 var _ IVZVirtioInputDeviceSpecificConfiguration = VZVirtioInputDeviceSpecificConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZVirtioInputDeviceSpecificConfiguration] class.
 //
 // # Methods
@@ -74,18 +87,24 @@ type IVZVirtioInputDeviceSpecificConfiguration interface {
 	InitWithConfigurations(configurations objectivec.IObject) VZVirtioInputDeviceSpecificConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZVirtioInputDeviceSpecificConfiguration) Init() VZVirtioInputDeviceSpecificConfiguration {
 	rv := objc.SendIfResponds[VZVirtioInputDeviceSpecificConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZVirtioInputDeviceSpecificConfiguration) Autorelease() VZVirtioInputDeviceSpecificConfiguration {
 	rv := objc.SendIfResponds[VZVirtioInputDeviceSpecificConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZVirtioInputDeviceSpecificConfiguration creates a new VZVirtioInputDeviceSpecificConfiguration instance.
 func NewVZVirtioInputDeviceSpecificConfiguration() VZVirtioInputDeviceSpecificConfiguration {
 	class := getVZVirtioInputDeviceSpecificConfigurationClass()
@@ -93,17 +112,20 @@ func NewVZVirtioInputDeviceSpecificConfiguration() VZVirtioInputDeviceSpecificCo
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZVirtioInputDeviceSpecificConfigurationWithConfigurations(configurations objectivec.IObject) VZVirtioInputDeviceSpecificConfiguration {
 	instance := getVZVirtioInputDeviceSpecificConfigurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfigurations:"), configurations)
 	return VZVirtioInputDeviceSpecificConfigurationFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtioInputDeviceSpecificConfiguration) InitWithConfigurations(configurations objectivec.IObject) VZVirtioInputDeviceSpecificConfiguration {
 	rv := objc.SendIfResponds[VZVirtioInputDeviceSpecificConfiguration](v.ID, objc.Sel("initWithConfigurations:"), configurations)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtioInputDeviceSpecificConfiguration) Configurations() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("configurations"))
 	return foundation.NSArrayFromID(objc.ID(rv))

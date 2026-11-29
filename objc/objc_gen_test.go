@@ -84,3 +84,126 @@ func TestObjCError(t *testing.T) {
 		}
 	})
 }
+
+func TestSetBlockSignatureCopyOnMutate(t *testing.T) {
+	if SetBlockSignature(0, nsErrorBlockSignature) {
+		t.Fatal("SetBlockSignature(0, ...) = true, want false")
+	}
+
+	b1 := NewBlock(func(Block, ID) {})
+	defer b1.Release()
+	b2 := NewBlock(func(Block, ID) {})
+	defer b2.Release()
+	b3 := NewBlock(func(Block, ID) {})
+	defer b3.Release()
+
+	if SetBlockSignature(b1, nil) {
+		t.Fatal("SetBlockSignature(b1, nil) = true, want false")
+	}
+
+	origDesc := blockLayout(b1).descriptor
+	if origDesc == nil {
+		t.Fatal("b1 descriptor is nil")
+	}
+	if blockLayout(b2).descriptor != origDesc || blockLayout(b3).descriptor != origDesc {
+		t.Fatal("blocks of the same Go function type did not start with a shared descriptor")
+	}
+	origSig := GoString(origDesc.signature)
+
+	if !SetNSErrorBlockSignature(b1) {
+		t.Fatal("SetNSErrorBlockSignature(b1) = false, want true")
+	}
+	desc1 := blockLayout(b1).descriptor
+	if desc1 == origDesc {
+		t.Fatal("SetBlockSignature mutated shared descriptor in place")
+	}
+	if got, want := GoString(desc1.signature), `v@?@"NSError"`; got != want {
+		t.Fatalf("b1 signature = %q, want %q", got, want)
+	}
+	if desc1.size != origDesc.size || desc1.dispose != origDesc.dispose || desc1.copy != origDesc.copy || desc1.reserved != origDesc.reserved {
+		t.Fatalf("b1 descriptor metadata changed: got %+v, orig %+v", *desc1, *origDesc)
+	}
+	if got := GoString(origDesc.signature); got != origSig {
+		t.Fatalf("shared descriptor signature mutated to %q, want %q", got, origSig)
+	}
+	if blockLayout(b2).descriptor != origDesc || GoString(blockLayout(b2).descriptor.signature) != origSig {
+		t.Fatalf("sibling block b2 signature = %q, want %q", GoString(blockLayout(b2).descriptor.signature), origSig)
+	}
+
+	// Mutating the caller's slice after SetBlockSignature must not corrupt the descriptor,
+	// and a signature without a trailing NUL byte is safely NUL-terminated.
+	callerSig := []byte(`v@?@"NSString"`)
+	if !SetBlockSignature(b2, callerSig) {
+		t.Fatal("SetBlockSignature(b2, ...) = false, want true")
+	}
+	callerSig[0] = 'X'
+
+	desc2 := blockLayout(b2).descriptor
+	if desc2 == origDesc || desc2 == desc1 {
+		t.Fatal("b2 did not receive a distinct copied descriptor")
+	}
+	if got, want := GoString(desc2.signature), `v@?@"NSString"`; got != want {
+		t.Fatalf("b2 signature = %q, want %q", got, want)
+	}
+	if got, want := GoString(blockLayout(b1).descriptor.signature), `v@?@"NSError"`; got != want {
+		t.Fatalf("b1 signature changed to %q, want %q", got, want)
+	}
+	if got := GoString(blockLayout(b3).descriptor.signature); got != origSig {
+		t.Fatalf("untouched block b3 signature changed to %q, want %q", got, origSig)
+	}
+}
+
+func TestSetBlockSignatureConcurrent(t *testing.T) {
+	base := NewBlock(func(Block, ID) {})
+	defer base.Release()
+	origDesc := blockLayout(base).descriptor
+	origSig := GoString(origDesc.signature)
+
+	sigData := []byte(`v@?@"NSData"` + "\x00")
+	sigStr := []byte(`v@?@"NSString"` + "\x00")
+
+	var wg sync.WaitGroup
+	for range 16 {
+		wg.Go(func() {
+			for range 64 {
+				bDefault := NewBlock(func(Block, ID) {})
+				bErr := NewBlock(func(Block, ID) {})
+				bData := NewBlock(func(Block, ID) {})
+				bStr := NewBlock(func(Block, ID) {})
+
+				if !SetNSErrorBlockSignature(bErr) {
+					t.Errorf("SetNSErrorBlockSignature failed")
+				}
+				if !SetBlockSignature(bData, sigData) {
+					t.Errorf("SetBlockSignature(NSData) failed")
+				}
+				if !SetBlockSignature(bStr, sigStr) {
+					t.Errorf("SetBlockSignature(NSString) failed")
+				}
+
+				if blockLayout(bDefault).descriptor != origDesc || GoString(blockLayout(bDefault).descriptor.signature) != origSig {
+					t.Errorf("default block signature = %q, want %q", GoString(blockLayout(bDefault).descriptor.signature), origSig)
+				}
+				if got, want := GoString(blockLayout(bErr).descriptor.signature), `v@?@"NSError"`; got != want {
+					t.Errorf("error block signature = %q, want %q", got, want)
+				}
+				if got, want := GoString(blockLayout(bData).descriptor.signature), `v@?@"NSData"`; got != want {
+					t.Errorf("data block signature = %q, want %q", got, want)
+				}
+				if got, want := GoString(blockLayout(bStr).descriptor.signature), `v@?@"NSString"`; got != want {
+					t.Errorf("string block signature = %q, want %q", got, want)
+				}
+
+				bDefault.Release()
+				bErr.Release()
+				bData.Release()
+				bStr.Release()
+			}
+		})
+	}
+	wg.Wait()
+
+	if got := GoString(origDesc.signature); got != origSig {
+		t.Fatalf("shared descriptor signature mutated under concurrency to %q, want %q", got, origSig)
+	}
+}

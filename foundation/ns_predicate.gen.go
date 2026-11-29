@@ -463,7 +463,8 @@ func (p NSPredicate) InitWithCoder(coder INSCoder) NSPredicate {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(block:)
 func (_NSPredicateClass NSPredicateClass) PredicateWithBlock(block BoolIObjectHandler) NSPredicate {
-	_block0, _ := NewBoolIObjectBlock(block)
+	_block0, _cleanup0 := NewBoolIObjectBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_NSPredicateClass.class), objc.Sel("predicateWithBlock:"), _block0)
 	return NSPredicateFromID(rv)
 }

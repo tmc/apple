@@ -10,3 +10,6 @@ add_subdirectory("${JACCL_SOURCE}" jaccl)
 
 add_executable(upstream_hardware_oracle upstream_hardware_oracle.cpp)
 target_link_libraries(upstream_hardware_oracle PRIVATE jaccl)
+
+add_executable(upstream_wire_bench upstream_wire_bench.cpp)
+target_link_libraries(upstream_wire_bench PRIVATE jaccl)

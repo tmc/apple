@@ -65,12 +65,11 @@ Client death is handled where it surfaces: the dead client's reply port
 becomes a dead name, `mach_msg` returns `MACH_SEND_INVALID_DEST`
 (0x10000003), and the service drops that stream and continues.
 
-## What mlx-go-lm would keep
+## Serving integration notes
 
 The protocol shape (bootstrap rendezvous, reply-port streaming, surface
-handoff for large tensors) is exactly what an lmserve daemon needs for
-"N CLI tools, one resident model": swap the synthetic weights for MLX
+handoff for large tensors) fits an inference daemon serving
+"N CLI tools, one resident model": swap the synthetic weights for GPU
 buffers and the stand-in decode for real generation. Pairs with
 `examples/dispatch/memorysqueeze` (the service is the natural place for
-the pressure hook) and row 12 of design/mlx-demo-ideas.md (a service
-that forks sessions).
+the pressure hook).

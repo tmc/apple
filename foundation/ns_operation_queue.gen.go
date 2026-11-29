@@ -324,7 +324,8 @@ func (o OperationQueue) AddOperationsWaitUntilFinished(ops []NSOperation, wait b
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/addOperation(_:)-5s294
 func (o OperationQueue) AddOperationWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("addOperationWithBlock:"), _block0)
 }
 
@@ -343,7 +344,8 @@ func (o OperationQueue) AddOperationWithBlock(block VoidHandler) {
 //
 // [dispatch_barrier_async]: https://developer.apple.com/documentation/Dispatch/dispatch_barrier_async
 func (o OperationQueue) AddBarrierBlock(barrier VoidHandler) {
-	_block0, _ := NewVoidBlock(barrier)
+	_block0, _cleanup0 := NewVoidBlock(barrier)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("addBarrierBlock:"), _block0)
 }
 

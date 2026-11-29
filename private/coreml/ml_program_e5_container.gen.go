@@ -25,26 +25,35 @@ func getMLProgramE5ContainerClass() MLProgramE5ContainerClass {
 	return _MLProgramE5ContainerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProgramE5ContainerClass returns the class object for MLProgramE5Container.
 func GetMLProgramE5ContainerClass() MLProgramE5ContainerClass {
 	return getMLProgramE5ContainerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramE5ContainerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProgramE5ContainerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProgramE5ContainerClass) Alloc() MLProgramE5Container {
 	rv := objc.SendIfResponds[MLProgramE5Container](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLProgramE5Container.URLOfMILText]
@@ -61,6 +70,8 @@ type MLProgramE5Container struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramE5ContainerFromID constructs a [MLProgramE5Container] from an objc.ID.
 func MLProgramE5ContainerFromID(id objc.ID) MLProgramE5Container {
 	return MLProgramE5Container{objectivec.Object{ID: id}}
@@ -69,6 +80,8 @@ func MLProgramE5ContainerFromID(id objc.ID) MLProgramE5Container {
 // Ensure MLProgramE5Container implements IMLProgramE5Container.
 var _ IMLProgramE5Container = MLProgramE5Container{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProgramE5Container] class.
 //
 // # Methods
@@ -100,18 +113,24 @@ type IMLProgramE5Container interface {
 	InitWithCompiledArchiveModelVersionInfoCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject) (MLProgramE5Container, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProgramE5Container) Init() MLProgramE5Container {
 	rv := objc.SendIfResponds[MLProgramE5Container](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProgramE5Container) Autorelease() MLProgramE5Container {
 	rv := objc.SendIfResponds[MLProgramE5Container](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProgramE5Container creates a new MLProgramE5Container instance.
 func NewMLProgramE5Container() MLProgramE5Container {
 	class := getMLProgramE5ContainerClass()
@@ -119,6 +138,7 @@ func NewMLProgramE5Container() MLProgramE5Container {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramE5ContainerWithCompiledArchiveModelVersionInfoCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject) (MLProgramE5Container, error) {
 	var errorPtr objc.ID
 	instance := getMLProgramE5ContainerClass().Alloc()
@@ -133,10 +153,13 @@ func NewMLProgramE5ContainerWithCompiledArchiveModelVersionInfoCompilerVersionIn
 	return MLProgramE5ContainerFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) ClassScoreVectorNameOfFunctionNamed(named objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classScoreVectorNameOfFunctionNamed:"), named)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) FindPrecompiledE5BundleAndReturnError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("findPrecompiledE5BundleAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -147,10 +170,14 @@ func (m MLProgramE5Container) FindPrecompiledE5BundleAndReturnError() (objective
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) OptionalInputDefaultValuesForFunctionNamed(named objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optionalInputDefaultValuesForFunctionNamed:"), named)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) InitWithCompiledArchiveModelVersionInfoCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject) (MLProgramE5Container, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithCompiledArchive:modelVersionInfo:compilerVersionInfo:error:"), archive, info, info2, unsafe.Pointer(&errorPtr))
@@ -166,6 +193,8 @@ func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) _getDefaultFunctionN
 	objc.SendIfResponds[struct{}](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"), unsafe.Pointer(name), unsafe.Pointer(description), description2)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetDefaultFunctionNameModelDescriptionFromModelAssetDescription is an exported wrapper for the private method _getDefaultFunctionNameModelDescriptionFromModelAssetDescription.
 func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) GetDefaultFunctionNameModelDescriptionFromModelAssetDescription(name *objc.ID, description *objc.ID, description2 objectivec.IObject) error {
 	if !objc.RespondsToSelector(objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:")) {
@@ -176,10 +205,14 @@ func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) GetDefaultFunctionNa
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGetDefaultFunctionNameModelDescriptionFromModelAssetDescription reports whether the receiver responds to the private selector _getDefaultFunctionName:modelDescription:fromModelAssetDescription:.
 func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) CanGetDefaultFunctionNameModelDescriptionFromModelAssetDescription() bool {
 	return objc.RespondsToSelector(objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) DeduceFunctionNameToComputeModelDescriptionFromConfigurationModelAssetDescriptionError(compute *objc.ID, description *objc.ID, configuration objectivec.IObject, description2 objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("deduceFunctionNameToCompute:modelDescription:fromConfiguration:modelAssetDescription:error:"), unsafe.Pointer(compute), unsafe.Pointer(description), configuration, description2, unsafe.Pointer(&errorPtr))
@@ -194,26 +227,37 @@ func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) DeduceFunctionNameTo
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) URLOfMILText() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("URLOfMILText"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) CompilerOutput() IMLCompilerNeuralNetworkOutput {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compilerOutput"))
 	return MLCompilerNeuralNetworkOutputFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) CompilerVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compilerVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) FunctionInfoArray() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionInfoArray"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) ModelAssetDescription() IMLModelAssetDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelAssetDescription"))
 	return MLModelAssetDescriptionFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramE5Container) ModelVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))

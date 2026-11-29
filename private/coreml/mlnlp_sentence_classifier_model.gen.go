@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -24,26 +25,35 @@ func getMLNLPSentenceClassifierModelClass() MLNLPSentenceClassifierModelClass {
 	return _MLNLPSentenceClassifierModelClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNLPSentenceClassifierModelClass returns the class object for _MLNLPSentenceClassifierModel.
 func GetMLNLPSentenceClassifierModelClass() MLNLPSentenceClassifierModelClass {
 	return getMLNLPSentenceClassifierModelClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNLPSentenceClassifierModelClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNLPSentenceClassifierModelClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNLPSentenceClassifierModelClass) Alloc() MLNLPSentenceClassifierModel {
 	rv := objc.SendIfResponds[MLNLPSentenceClassifierModel](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNLPSentenceClassifierModel.ModelDescription]
@@ -54,6 +64,8 @@ type MLNLPSentenceClassifierModel struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNLPSentenceClassifierModelFromID constructs a [MLNLPSentenceClassifierModel] from an objc.ID.
 func MLNLPSentenceClassifierModelFromID(id objc.ID) MLNLPSentenceClassifierModel {
 	return MLNLPSentenceClassifierModel{objectivec.Object{ID: id}}
@@ -62,6 +74,8 @@ func MLNLPSentenceClassifierModelFromID(id objc.ID) MLNLPSentenceClassifierModel
 // Ensure MLNLPSentenceClassifierModel implements IMLNLPSentenceClassifierModel.
 var _ IMLNLPSentenceClassifierModel = MLNLPSentenceClassifierModel{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNLPSentenceClassifierModel] class.
 //
 // # Methods
@@ -75,24 +89,30 @@ type IMLNLPSentenceClassifierModel interface {
 
 	// Topic: Methods
 
-	ModelDescription() IMLModelDescription
-	SetModelDescription(value IMLModelDescription)
+	ModelDescription() publicapi.IMLModelDescription
+	SetModelDescription(value publicapi.IMLModelDescription)
 	PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 	InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLNLPSentenceClassifierModel, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNLPSentenceClassifierModel) Init() MLNLPSentenceClassifierModel {
 	rv := objc.SendIfResponds[MLNLPSentenceClassifierModel](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNLPSentenceClassifierModel) Autorelease() MLNLPSentenceClassifierModel {
 	rv := objc.SendIfResponds[MLNLPSentenceClassifierModel](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNLPSentenceClassifierModel creates a new MLNLPSentenceClassifierModel instance.
 func NewMLNLPSentenceClassifierModel() MLNLPSentenceClassifierModel {
 	class := getMLNLPSentenceClassifierModelClass()
@@ -100,6 +120,7 @@ func NewMLNLPSentenceClassifierModel() MLNLPSentenceClassifierModel {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNLPSentenceClassifierModelWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLNLPSentenceClassifierModel, error) {
 	var errorPtr objc.ID
 	instance := getMLNLPSentenceClassifierModelClass().Alloc()
@@ -114,6 +135,7 @@ func NewMLNLPSentenceClassifierModelWithModelDescriptionParameterDictionaryError
 	return MLNLPSentenceClassifierModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPSentenceClassifierModel) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -124,6 +146,8 @@ func (m MLNLPSentenceClassifierModel) PredictionFromFeaturesOptionsError(feature
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPSentenceClassifierModel) InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLNLPSentenceClassifierModel, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
@@ -135,10 +159,13 @@ func (m MLNLPSentenceClassifierModel) InitWithModelDescriptionParameterDictionar
 
 }
 
-func (m MLNLPSentenceClassifierModel) ModelDescription() IMLModelDescription {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLNLPSentenceClassifierModel) ModelDescription() publicapi.IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))
-	return MLModelDescriptionFromID(objc.ID(rv))
+	return publicapi.MLModelDescriptionFromID(objc.ID(rv))
 }
-func (m MLNLPSentenceClassifierModel) SetModelDescription(value IMLModelDescription) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLNLPSentenceClassifierModel) SetModelDescription(value publicapi.IMLModelDescription) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelDescription:"), value)
 }

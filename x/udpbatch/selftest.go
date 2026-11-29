@@ -1,3 +1,5 @@
+//go:build darwin
+
 package udpbatch
 
 import (
@@ -52,6 +54,7 @@ func selfTest() error {
 		iovs[i] = syscall.Iovec{Base: &p[0], Len: uint64(len(p))}
 		hdrs[i] = msghdrX{Iov: &iovs[i], Iovlen: 1}
 	}
+	pin.Pin(&hdrs[0])
 	pin.Pin(&iovs[0])
 	n, errno := call(sendmsgX, uintptr(send), hdrs)
 	if errno != 0 {
@@ -78,6 +81,7 @@ func selfTest() error {
 			Iovlen:  1,
 		}
 	}
+	pin.Pin(&rhdrs[0])
 	pin.Pin(&riovs[0])
 	pin.Pin(&names[0])
 	got, errno := call(recvmsgX, uintptr(recv), rhdrs)

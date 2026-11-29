@@ -24,26 +24,35 @@ func getAVAudioSharedBufferTokenClass() AVAudioSharedBufferTokenClass {
 	return _AVAudioSharedBufferTokenClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioSharedBufferTokenClass returns the class object for AVAudioSharedBufferToken.
 func GetAVAudioSharedBufferTokenClass() AVAudioSharedBufferTokenClass {
 	return getAVAudioSharedBufferTokenClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioSharedBufferTokenClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioSharedBufferTokenClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVAudioSharedBufferTokenClass) Alloc() AVAudioSharedBufferToken {
 	rv := objc.SendIfResponds[AVAudioSharedBufferToken](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVAudioSharedBufferToken.EncodeWithCoder]
@@ -56,6 +65,8 @@ type AVAudioSharedBufferToken struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVAudioSharedBufferTokenFromID constructs a [AVAudioSharedBufferToken] from an objc.ID.
 func AVAudioSharedBufferTokenFromID(id objc.ID) AVAudioSharedBufferToken {
 	return AVAudioSharedBufferToken{objectivec.Object{ID: id}}
@@ -64,6 +75,8 @@ func AVAudioSharedBufferTokenFromID(id objc.ID) AVAudioSharedBufferToken {
 // Ensure AVAudioSharedBufferToken implements IAVAudioSharedBufferToken.
 var _ IAVAudioSharedBufferToken = AVAudioSharedBufferToken{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVAudioSharedBufferToken] class.
 //
 // # Methods
@@ -87,18 +100,24 @@ type IAVAudioSharedBufferToken interface {
 	InitWithSurfaceTaskToken(surface iosurface.IOSurfaceRef, token uint32) AVAudioSharedBufferToken
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVAudioSharedBufferToken) Init() AVAudioSharedBufferToken {
 	rv := objc.SendIfResponds[AVAudioSharedBufferToken](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVAudioSharedBufferToken) Autorelease() AVAudioSharedBufferToken {
 	rv := objc.SendIfResponds[AVAudioSharedBufferToken](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVAudioSharedBufferToken creates a new AVAudioSharedBufferToken instance.
 func NewAVAudioSharedBufferToken() AVAudioSharedBufferToken {
 	class := getAVAudioSharedBufferTokenClass()
@@ -106,42 +125,56 @@ func NewAVAudioSharedBufferToken() AVAudioSharedBufferToken {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioSharedBufferTokenWithCoder(coder objectivec.IObject) AVAudioSharedBufferToken {
 	instance := getAVAudioSharedBufferTokenClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AVAudioSharedBufferTokenFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioSharedBufferTokenWithSurfaceTaskToken(surface iosurface.IOSurfaceRef, token uint32) AVAudioSharedBufferToken {
 	instance := getAVAudioSharedBufferTokenClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSurface:taskToken:"), surface, token)
 	return AVAudioSharedBufferTokenFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) SurfaceXPCType() XPCTypeSRef {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("surfaceXPCType"))
 	return XPCTypeSRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) TaskToken() uint32 {
 	rv := objc.SendIfResponds[uint32](a.ID, objc.Sel("taskToken"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) TaskTokenXPCType() XPCTypeSRef {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("taskTokenXPCType"))
 	return XPCTypeSRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) InitWithCoder(coder foundation.INSCoder) AVAudioSharedBufferToken {
 	rv := objc.SendIfResponds[AVAudioSharedBufferToken](a.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) InitWithSurfaceTaskToken(surface iosurface.IOSurfaceRef, token uint32) AVAudioSharedBufferToken {
 	rv := objc.SendIfResponds[AVAudioSharedBufferToken](a.ID, objc.Sel("initWithSurface:taskToken:"), surface, token)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioSharedBufferTokenClass AVAudioSharedBufferTokenClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioSharedBufferTokenClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

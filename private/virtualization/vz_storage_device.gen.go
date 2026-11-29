@@ -4,112 +4,54 @@ package virtualization
 
 import (
 	"context"
-	"sync"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZStorageDevice] class.
-var (
-	_VZStorageDeviceClass     VZStorageDeviceClass
-	_VZStorageDeviceClassOnce sync.Once
-)
-
-func getVZStorageDeviceClass() VZStorageDeviceClass {
-	_VZStorageDeviceClassOnce.Do(func() {
-		_VZStorageDeviceClass = VZStorageDeviceClass{class: objc.GetClass("VZStorageDevice")}
-	})
-	return _VZStorageDeviceClass
-}
-
-// GetVZStorageDeviceClass returns the class object for VZStorageDevice.
-func GetVZStorageDeviceClass() VZStorageDeviceClass {
-	return getVZStorageDeviceClass()
-}
-
-type VZStorageDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZStorageDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZStorageDeviceClass) Alloc() VZStorageDevice {
-	rv := objc.SendIfResponds[VZStorageDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZStorageDevice extends [publicapi.VZStorageDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZStorageDevice{VZStorageDevice: x}
+//
 // # Methods
 //
 //   - [VZStorageDevice._attachment]
+//   - [VZStorageDevice.Attachment]
+//   - [VZStorageDevice.CanAttachment]
 //   - [VZStorageDevice._initWithAttachment]
+//   - [VZStorageDevice.InitWithAttachment]
+//   - [VZStorageDevice.CanInitWithAttachment]
 //   - [VZStorageDevice._initWithVirtualMachineAttachment]
+//   - [VZStorageDevice.InitWithVirtualMachineAttachment]
+//   - [VZStorageDevice.CanInitWithVirtualMachineAttachment]
 //   - [VZStorageDevice._initWithVirtualMachineStorageDeviceIndexAttachment]
+//   - [VZStorageDevice.InitWithVirtualMachineStorageDeviceIndexAttachment]
+//   - [VZStorageDevice.CanInitWithVirtualMachineStorageDeviceIndexAttachment]
 //   - [VZStorageDevice._setAttachmentCompletionHandler]
+//   - [VZStorageDevice.SetAttachmentCompletionHandler]
+//   - [VZStorageDevice.CanSetAttachmentCompletionHandler]
 //   - [VZStorageDevice._setVirtualMachine]
+//   - [VZStorageDevice.SetVirtualMachine]
+//   - [VZStorageDevice.CanSetVirtualMachine]
+//   - [VZStorageDevice._setAttachment]
 type VZStorageDevice struct {
-	objectivec.Object
+	publicapi.VZStorageDevice
 }
 
-// VZStorageDeviceFromID constructs a [VZStorageDevice] from an objc.ID.
-func VZStorageDeviceFromID(id objc.ID) VZStorageDevice {
-	return VZStorageDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZStorageDevice implements IVZStorageDevice.
-var _ IVZStorageDevice = VZStorageDevice{}
-
-// An interface definition for the [VZStorageDevice] class.
-//
-// # Methods
-//
-//   - [IVZStorageDevice._attachment]
-//   - [IVZStorageDevice._initWithAttachment]
-//   - [IVZStorageDevice._initWithVirtualMachineAttachment]
-//   - [IVZStorageDevice._initWithVirtualMachineStorageDeviceIndexAttachment]
-//   - [IVZStorageDevice._setAttachmentCompletionHandler]
-//   - [IVZStorageDevice._setVirtualMachine]
-type IVZStorageDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_attachment() objectivec.IObject
-	_initWithAttachment(attachment objectivec.IObject) objectivec.IObject
-	_initWithVirtualMachineAttachment(machine objectivec.IObject, attachment objectivec.IObject) objectivec.IObject
-	_initWithVirtualMachineStorageDeviceIndexAttachment(machine objectivec.IObject, index uint64, attachment objectivec.IObject) objectivec.IObject
-	_setAttachmentCompletionHandler(attachment objectivec.IObject, handler ErrorHandler)
-	_setVirtualMachine(machine objectivec.IObject)
-}
-
-// Init initializes the instance.
-func (v VZStorageDevice) Init() VZStorageDevice {
-	rv := objc.SendIfResponds[VZStorageDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZStorageDevice) Autorelease() VZStorageDevice {
-	rv := objc.SendIfResponds[VZStorageDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZStorageDevice creates a new VZStorageDevice instance.
-func NewVZStorageDevice() VZStorageDevice {
-	class := getVZStorageDeviceClass()
-	rv := objc.SendIfResponds[VZStorageDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZStorageDevice = VZStorageDevice{}
 
 func (v VZStorageDevice) _attachment() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_attachment"))
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Attachment is an exported wrapper for the private method _attachment.
 func (v VZStorageDevice) Attachment() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachment")) {
@@ -119,6 +61,8 @@ func (v VZStorageDevice) Attachment() (objectivec.IObject, error) {
 	return v._attachment(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAttachment reports whether the receiver responds to the private selector _attachment.
 func (v VZStorageDevice) CanAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_attachment"))
@@ -128,6 +72,8 @@ func (v VZStorageDevice) _initWithAttachment(attachment objectivec.IObject) obje
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithAttachment is an exported wrapper for the private method _initWithAttachment.
 func (v VZStorageDevice) InitWithAttachment(attachment objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithAttachment:")) {
@@ -137,6 +83,8 @@ func (v VZStorageDevice) InitWithAttachment(attachment objectivec.IObject) (obje
 	return v._initWithAttachment(attachment), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithAttachment reports whether the receiver responds to the private selector _initWithAttachment:.
 func (v VZStorageDevice) CanInitWithAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithAttachment:"))
@@ -146,6 +94,8 @@ func (v VZStorageDevice) _initWithVirtualMachineAttachment(machine objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineAttachment is an exported wrapper for the private method _initWithVirtualMachineAttachment.
 func (v VZStorageDevice) InitWithVirtualMachineAttachment(machine objectivec.IObject, attachment objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:attachment:")) {
@@ -155,6 +105,8 @@ func (v VZStorageDevice) InitWithVirtualMachineAttachment(machine objectivec.IOb
 	return v._initWithVirtualMachineAttachment(machine, attachment), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineAttachment reports whether the receiver responds to the private selector _initWithVirtualMachine:attachment:.
 func (v VZStorageDevice) CanInitWithVirtualMachineAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:attachment:"))
@@ -164,6 +116,8 @@ func (v VZStorageDevice) _initWithVirtualMachineStorageDeviceIndexAttachment(mac
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineStorageDeviceIndexAttachment is an exported wrapper for the private method _initWithVirtualMachineStorageDeviceIndexAttachment.
 func (v VZStorageDevice) InitWithVirtualMachineStorageDeviceIndexAttachment(machine objectivec.IObject, index uint64, attachment objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:storageDeviceIndex:attachment:")) {
@@ -173,15 +127,20 @@ func (v VZStorageDevice) InitWithVirtualMachineStorageDeviceIndexAttachment(mach
 	return v._initWithVirtualMachineStorageDeviceIndexAttachment(machine, index, attachment), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineStorageDeviceIndexAttachment reports whether the receiver responds to the private selector _initWithVirtualMachine:storageDeviceIndex:attachment:.
 func (v VZStorageDevice) CanInitWithVirtualMachineStorageDeviceIndexAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:storageDeviceIndex:attachment:"))
 }
 func (v VZStorageDevice) _setAttachmentCompletionHandler(attachment objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAttachment:completionHandler:"), attachment, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAttachmentCompletionHandler is an exported wrapper for the private method _setAttachmentCompletionHandler.
 func (v VZStorageDevice) SetAttachmentCompletionHandler(attachment objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setAttachment:completionHandler:")) {
@@ -192,6 +151,8 @@ func (v VZStorageDevice) SetAttachmentCompletionHandler(attachment objectivec.IO
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetAttachmentCompletionHandler reports whether the receiver responds to the private selector _setAttachment:completionHandler:.
 func (v VZStorageDevice) CanSetAttachmentCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setAttachment:completionHandler:"))
@@ -200,6 +161,8 @@ func (v VZStorageDevice) _setVirtualMachine(machine objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setVirtualMachine:"), machine)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetVirtualMachine is an exported wrapper for the private method _setVirtualMachine.
 func (v VZStorageDevice) SetVirtualMachine(machine objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setVirtualMachine:")) {
@@ -210,6 +173,8 @@ func (v VZStorageDevice) SetVirtualMachine(machine objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetVirtualMachine reports whether the receiver responds to the private selector _setVirtualMachine:.
 func (v VZStorageDevice) CanSetVirtualMachine() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setVirtualMachine:"))

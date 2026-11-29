@@ -23,26 +23,35 @@ func getVZCustomMMIODevicePluginProviderClass() VZCustomMMIODevicePluginProvider
 	return _VZCustomMMIODevicePluginProviderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZCustomMMIODevicePluginProviderClass returns the class object for _VZCustomMMIODevicePluginProvider.
 func GetVZCustomMMIODevicePluginProviderClass() VZCustomMMIODevicePluginProviderClass {
 	return getVZCustomMMIODevicePluginProviderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZCustomMMIODevicePluginProviderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZCustomMMIODevicePluginProviderClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZCustomMMIODevicePluginProviderClass) Alloc() VZCustomMMIODevicePluginProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginProvider](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZCustomMMIODevicePluginProvider.PluginName]
@@ -52,6 +61,8 @@ type VZCustomMMIODevicePluginProvider struct {
 	VZCustomMMIODeviceProvider
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZCustomMMIODevicePluginProviderFromID constructs a [VZCustomMMIODevicePluginProvider] from an objc.ID.
 func VZCustomMMIODevicePluginProviderFromID(id objc.ID) VZCustomMMIODevicePluginProvider {
 	return VZCustomMMIODevicePluginProvider{VZCustomMMIODeviceProvider: VZCustomMMIODeviceProviderFromID(id)}
@@ -60,6 +71,8 @@ func VZCustomMMIODevicePluginProviderFromID(id objc.ID) VZCustomMMIODevicePlugin
 // Ensure VZCustomMMIODevicePluginProvider implements IVZCustomMMIODevicePluginProvider.
 var _ IVZCustomMMIODevicePluginProvider = VZCustomMMIODevicePluginProvider{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZCustomMMIODevicePluginProvider] class.
 //
 // # Methods
@@ -77,18 +90,24 @@ type IVZCustomMMIODevicePluginProvider interface {
 	InitWithPluginNamePluginPersonality(name objectivec.IObject, personality objectivec.IObject) VZCustomMMIODevicePluginProvider
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZCustomMMIODevicePluginProvider) Init() VZCustomMMIODevicePluginProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginProvider](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZCustomMMIODevicePluginProvider) Autorelease() VZCustomMMIODevicePluginProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginProvider](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZCustomMMIODevicePluginProvider creates a new VZCustomMMIODevicePluginProvider instance.
 func NewVZCustomMMIODevicePluginProvider() VZCustomMMIODevicePluginProvider {
 	class := getVZCustomMMIODevicePluginProviderClass()
@@ -96,21 +115,26 @@ func NewVZCustomMMIODevicePluginProvider() VZCustomMMIODevicePluginProvider {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZCustomMMIODevicePluginProviderWithPluginNamePluginPersonality(name objectivec.IObject, personality objectivec.IObject) VZCustomMMIODevicePluginProvider {
 	instance := getVZCustomMMIODevicePluginProviderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginPersonality:"), name, personality)
 	return VZCustomMMIODevicePluginProviderFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevicePluginProvider) InitWithPluginNamePluginPersonality(name objectivec.IObject, personality objectivec.IObject) VZCustomMMIODevicePluginProvider {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginProvider](v.ID, objc.Sel("initWithPluginName:pluginPersonality:"), name, personality)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevicePluginProvider) PluginName() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pluginName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevicePluginProvider) PluginPersonality() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pluginPersonality"))
 	return foundation.NSStringFromID(rv).String()

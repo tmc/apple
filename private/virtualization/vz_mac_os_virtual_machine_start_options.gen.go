@@ -3,119 +3,53 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacOSVirtualMachineStartOptions] class.
-var (
-	_VZMacOSVirtualMachineStartOptionsClass     VZMacOSVirtualMachineStartOptionsClass
-	_VZMacOSVirtualMachineStartOptionsClassOnce sync.Once
-)
-
-func getVZMacOSVirtualMachineStartOptionsClass() VZMacOSVirtualMachineStartOptionsClass {
-	_VZMacOSVirtualMachineStartOptionsClassOnce.Do(func() {
-		_VZMacOSVirtualMachineStartOptionsClass = VZMacOSVirtualMachineStartOptionsClass{class: objc.GetClass("VZMacOSVirtualMachineStartOptions")}
-	})
-	return _VZMacOSVirtualMachineStartOptionsClass
-}
-
-// GetVZMacOSVirtualMachineStartOptionsClass returns the class object for VZMacOSVirtualMachineStartOptions.
-func GetVZMacOSVirtualMachineStartOptionsClass() VZMacOSVirtualMachineStartOptionsClass {
-	return getVZMacOSVirtualMachineStartOptionsClass()
-}
-
-type VZMacOSVirtualMachineStartOptionsClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacOSVirtualMachineStartOptionsClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacOSVirtualMachineStartOptionsClass) Alloc() VZMacOSVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZMacOSVirtualMachineStartOptions](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacOSVirtualMachineStartOptions extends [publicapi.VZMacOSVirtualMachineStartOptions] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacOSVirtualMachineStartOptions{VZMacOSVirtualMachineStartOptions: x}
+//
 // # Methods
 //
-//   - [VZMacOSVirtualMachineStartOptions._forceDFU]
-//   - [VZMacOSVirtualMachineStartOptions.Set_forceDFU]
 //   - [VZMacOSVirtualMachineStartOptions._setForceDFU]
+//   - [VZMacOSVirtualMachineStartOptions.SetForceDFU]
+//   - [VZMacOSVirtualMachineStartOptions.CanSetForceDFU]
 //   - [VZMacOSVirtualMachineStartOptions._setStopInIBootStage1]
+//   - [VZMacOSVirtualMachineStartOptions.SetStopInIBootStage1]
+//   - [VZMacOSVirtualMachineStartOptions.CanSetStopInIBootStage1]
 //   - [VZMacOSVirtualMachineStartOptions._setStopInIBootStage2]
+//   - [VZMacOSVirtualMachineStartOptions.SetStopInIBootStage2]
+//   - [VZMacOSVirtualMachineStartOptions.CanSetStopInIBootStage2]
+//   - [VZMacOSVirtualMachineStartOptions._forceDFU]
+//   - [VZMacOSVirtualMachineStartOptions.CanForceDFU]
+//   - [VZMacOSVirtualMachineStartOptions.ForceDFU]
+//   - [VZMacOSVirtualMachineStartOptions.Set_forceDFU]
 //   - [VZMacOSVirtualMachineStartOptions._stopInIBootStage1]
+//   - [VZMacOSVirtualMachineStartOptions.CanStopInIBootStage1]
+//   - [VZMacOSVirtualMachineStartOptions.StopInIBootStage1]
 //   - [VZMacOSVirtualMachineStartOptions.Set_stopInIBootStage1]
 //   - [VZMacOSVirtualMachineStartOptions._stopInIBootStage2]
+//   - [VZMacOSVirtualMachineStartOptions.CanStopInIBootStage2]
+//   - [VZMacOSVirtualMachineStartOptions.StopInIBootStage2]
 //   - [VZMacOSVirtualMachineStartOptions.Set_stopInIBootStage2]
 type VZMacOSVirtualMachineStartOptions struct {
-	VZVirtualMachineStartOptions
+	publicapi.VZMacOSVirtualMachineStartOptions
 }
 
-// VZMacOSVirtualMachineStartOptionsFromID constructs a [VZMacOSVirtualMachineStartOptions] from an objc.ID.
-func VZMacOSVirtualMachineStartOptionsFromID(id objc.ID) VZMacOSVirtualMachineStartOptions {
-	return VZMacOSVirtualMachineStartOptions{VZVirtualMachineStartOptions: VZVirtualMachineStartOptionsFromID(id)}
-}
-
-// Ensure VZMacOSVirtualMachineStartOptions implements IVZMacOSVirtualMachineStartOptions.
-var _ IVZMacOSVirtualMachineStartOptions = VZMacOSVirtualMachineStartOptions{}
-
-// An interface definition for the [VZMacOSVirtualMachineStartOptions] class.
-//
-// # Methods
-//
-//   - [IVZMacOSVirtualMachineStartOptions._forceDFU]
-//   - [IVZMacOSVirtualMachineStartOptions.Set_forceDFU]
-//   - [IVZMacOSVirtualMachineStartOptions._setForceDFU]
-//   - [IVZMacOSVirtualMachineStartOptions._setStopInIBootStage1]
-//   - [IVZMacOSVirtualMachineStartOptions._setStopInIBootStage2]
-//   - [IVZMacOSVirtualMachineStartOptions._stopInIBootStage1]
-//   - [IVZMacOSVirtualMachineStartOptions.Set_stopInIBootStage1]
-//   - [IVZMacOSVirtualMachineStartOptions._stopInIBootStage2]
-//   - [IVZMacOSVirtualMachineStartOptions.Set_stopInIBootStage2]
-type IVZMacOSVirtualMachineStartOptions interface {
-	IVZVirtualMachineStartOptions
-
-	// Topic: Methods
-
-	_forceDFU() bool
-	Set_forceDFU(value bool)
-	_setForceDFU(dfu bool)
-	_setStopInIBootStage1(stage1 bool)
-	_setStopInIBootStage2(stage2 bool)
-	_stopInIBootStage1() bool
-	Set_stopInIBootStage1(value bool)
-	_stopInIBootStage2() bool
-	Set_stopInIBootStage2(value bool)
-}
-
-// Init initializes the instance.
-func (v VZMacOSVirtualMachineStartOptions) Init() VZMacOSVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZMacOSVirtualMachineStartOptions](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacOSVirtualMachineStartOptions) Autorelease() VZMacOSVirtualMachineStartOptions {
-	rv := objc.SendIfResponds[VZMacOSVirtualMachineStartOptions](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacOSVirtualMachineStartOptions creates a new VZMacOSVirtualMachineStartOptions instance.
-func NewVZMacOSVirtualMachineStartOptions() VZMacOSVirtualMachineStartOptions {
-	class := getVZMacOSVirtualMachineStartOptionsClass()
-	rv := objc.SendIfResponds[VZMacOSVirtualMachineStartOptions](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacOSVirtualMachineStartOptions = VZMacOSVirtualMachineStartOptions{}
 
 func (v VZMacOSVirtualMachineStartOptions) _setForceDFU(dfu bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setForceDFU:"), dfu)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetForceDFU is an exported wrapper for the private method _setForceDFU.
 func (v VZMacOSVirtualMachineStartOptions) SetForceDFU(dfu bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setForceDFU:")) {
@@ -126,6 +60,8 @@ func (v VZMacOSVirtualMachineStartOptions) SetForceDFU(dfu bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetForceDFU reports whether the receiver responds to the private selector _setForceDFU:.
 func (v VZMacOSVirtualMachineStartOptions) CanSetForceDFU() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setForceDFU:"))
@@ -134,6 +70,8 @@ func (v VZMacOSVirtualMachineStartOptions) _setStopInIBootStage1(stage1 bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage1:"), stage1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetStopInIBootStage1 is an exported wrapper for the private method _setStopInIBootStage1.
 func (v VZMacOSVirtualMachineStartOptions) SetStopInIBootStage1(stage1 bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setStopInIBootStage1:")) {
@@ -144,6 +82,8 @@ func (v VZMacOSVirtualMachineStartOptions) SetStopInIBootStage1(stage1 bool) err
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetStopInIBootStage1 reports whether the receiver responds to the private selector _setStopInIBootStage1:.
 func (v VZMacOSVirtualMachineStartOptions) CanSetStopInIBootStage1() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setStopInIBootStage1:"))
@@ -152,6 +92,8 @@ func (v VZMacOSVirtualMachineStartOptions) _setStopInIBootStage2(stage2 bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage2:"), stage2)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetStopInIBootStage2 is an exported wrapper for the private method _setStopInIBootStage2.
 func (v VZMacOSVirtualMachineStartOptions) SetStopInIBootStage2(stage2 bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setStopInIBootStage2:")) {
@@ -162,6 +104,8 @@ func (v VZMacOSVirtualMachineStartOptions) SetStopInIBootStage2(stage2 bool) err
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetStopInIBootStage2 reports whether the receiver responds to the private selector _setStopInIBootStage2:.
 func (v VZMacOSVirtualMachineStartOptions) CanSetStopInIBootStage2() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setStopInIBootStage2:"))
@@ -172,11 +116,15 @@ func (v VZMacOSVirtualMachineStartOptions) _forceDFU() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanForceDFU reports whether the receiver responds to the private selector _forceDFU.
 func (v VZMacOSVirtualMachineStartOptions) CanForceDFU() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_forceDFU"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ForceDFU is an exported wrapper for the private property _forceDFU.
 func (v VZMacOSVirtualMachineStartOptions) ForceDFU() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_forceDFU")) {
@@ -184,6 +132,8 @@ func (v VZMacOSVirtualMachineStartOptions) ForceDFU() (bool, error) {
 	}
 	return v._forceDFU(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacOSVirtualMachineStartOptions) Set_forceDFU(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setForceDFU:"), value)
 }
@@ -192,11 +142,15 @@ func (v VZMacOSVirtualMachineStartOptions) _stopInIBootStage1() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanStopInIBootStage1 reports whether the receiver responds to the private selector _stopInIBootStage1.
 func (v VZMacOSVirtualMachineStartOptions) CanStopInIBootStage1() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_stopInIBootStage1"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StopInIBootStage1 is an exported wrapper for the private property _stopInIBootStage1.
 func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage1() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_stopInIBootStage1")) {
@@ -204,6 +158,8 @@ func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage1() (bool, error) {
 	}
 	return v._stopInIBootStage1(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacOSVirtualMachineStartOptions) Set_stopInIBootStage1(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage1:"), value)
 }
@@ -212,11 +168,15 @@ func (v VZMacOSVirtualMachineStartOptions) _stopInIBootStage2() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanStopInIBootStage2 reports whether the receiver responds to the private selector _stopInIBootStage2.
 func (v VZMacOSVirtualMachineStartOptions) CanStopInIBootStage2() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_stopInIBootStage2"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StopInIBootStage2 is an exported wrapper for the private property _stopInIBootStage2.
 func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage2() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_stopInIBootStage2")) {
@@ -224,6 +184,8 @@ func (v VZMacOSVirtualMachineStartOptions) StopInIBootStage2() (bool, error) {
 	}
 	return v._stopInIBootStage2(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacOSVirtualMachineStartOptions) Set_stopInIBootStage2(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage2:"), value)
 }

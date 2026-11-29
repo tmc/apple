@@ -23,26 +23,35 @@ func getMLLayerPathClass() MLLayerPathClass {
 	return _MLLayerPathClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLLayerPathClass returns the class object for MLLayerPath.
 func GetMLLayerPathClass() MLLayerPathClass {
 	return getMLLayerPathClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLLayerPathClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLLayerPathClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLLayerPathClass) Alloc() MLLayerPath {
 	rv := objc.SendIfResponds[MLLayerPath](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLLayerPath.AppendPathComponent]
@@ -56,6 +65,8 @@ type MLLayerPath struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLLayerPathFromID constructs a [MLLayerPath] from an objc.ID.
 func MLLayerPathFromID(id objc.ID) MLLayerPath {
 	return MLLayerPath{objectivec.Object{ID: id}}
@@ -64,6 +75,8 @@ func MLLayerPathFromID(id objc.ID) MLLayerPath {
 // Ensure MLLayerPath implements IMLLayerPath.
 var _ IMLLayerPath = MLLayerPath{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLLayerPath] class.
 //
 // # Methods
@@ -89,18 +102,24 @@ type IMLLayerPath interface {
 	InitWithScopedModelAndLayerNameLayerName(name objectivec.IObject, name2 objectivec.IObject) MLLayerPath
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLLayerPath) Init() MLLayerPath {
 	rv := objc.SendIfResponds[MLLayerPath](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLLayerPath) Autorelease() MLLayerPath {
 	rv := objc.SendIfResponds[MLLayerPath](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLLayerPath creates a new MLLayerPath instance.
 func NewMLLayerPath() MLLayerPath {
 	class := getMLLayerPathClass()
@@ -108,35 +127,48 @@ func NewMLLayerPath() MLLayerPath {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLLayerPathWithScopedModelAndLayerNameLayerName(name objectivec.IObject, name2 objectivec.IObject) MLLayerPath {
 	instance := getMLLayerPathClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScopedModelAndLayerName:layerName:"), name, name2)
 	return MLLayerPathFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) AppendPathComponent(component objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("appendPathComponent:"), component)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) IsEqualToMLLayerPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isEqualToMLLayerPath:"), path)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) InitWithScopedModelAndLayerNameLayerName(name objectivec.IObject, name2 objectivec.IObject) MLLayerPath {
 	rv := objc.SendIfResponds[MLLayerPath](m.ID, objc.Sel("initWithScopedModelAndLayerName:layerName:"), name, name2)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) LayerName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("layerName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) SetLayerName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLayerName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) ScopedModelNames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scopedModelNames"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLLayerPath) SetScopedModelNames(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setScopedModelNames:"), value)
 }

@@ -83,7 +83,8 @@ func NSFilePresenterObjectFromID(id objc.ID) NSFilePresenterObject {
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (o NSFilePresenterObject) RelinquishPresentedItemToReader(reader ErrorHandler) {
-	_block0, _ := NewErrorBlock(reader)
+	_block0, _cleanup0 := NewErrorBlock(reader)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("relinquishPresentedItemToReader:"), _block0)
 }
 
@@ -124,7 +125,8 @@ func (o NSFilePresenterObject) RelinquishPresentedItemToReader(reader ErrorHandl
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (o NSFilePresenterObject) RelinquishPresentedItemToWriter(writer ErrorHandler) {
-	_block0, _ := NewErrorBlock(writer)
+	_block0, _cleanup0 := NewErrorBlock(writer)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("relinquishPresentedItemToWriter:"), _block0)
 }
 
@@ -147,7 +149,8 @@ func (o NSFilePresenterObject) RelinquishPresentedItemToWriter(writer ErrorHandl
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (o NSFilePresenterObject) SavePresentedItemChangesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("savePresentedItemChangesWithCompletionHandler:"), _block0)
 }
 
@@ -169,7 +172,8 @@ func (o NSFilePresenterObject) SavePresentedItemChangesWithCompletionHandler(com
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (o NSFilePresenterObject) AccommodatePresentedItemDeletionWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("accommodatePresentedItemDeletionWithCompletionHandler:"), _block0)
 }
 
@@ -354,7 +358,8 @@ func (o NSFilePresenterObject) PresentedSubitemAtURLDidResolveConflictVersion(ur
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (o NSFilePresenterObject) AccommodatePresentedSubitemDeletionAtURLCompletionHandler(url INSURL, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("accommodatePresentedSubitemDeletionAtURL:completionHandler:"), url, _block1)
 }
 
@@ -457,7 +462,8 @@ func (o NSFilePresenterObject) PresentedItemDidChangeUbiquityAttributes(attribut
 
 // See: https://developer.apple.com/documentation/Foundation/NSFilePresenter/accommodatePresentedItemEviction(completionHandler:)
 func (o NSFilePresenterObject) AccommodatePresentedItemEvictionWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("accommodatePresentedItemEvictionWithCompletionHandler:"), _block0)
 }
 

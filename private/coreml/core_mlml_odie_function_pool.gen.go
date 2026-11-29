@@ -22,30 +22,40 @@ func getCoreMLMLOdieFunctionPoolClass() CoreMLMLOdieFunctionPoolClass {
 	return _CoreMLMLOdieFunctionPoolClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLMLOdieFunctionPoolClass returns the class object for CoreML.MLOdieFunctionPool.
 func GetCoreMLMLOdieFunctionPoolClass() CoreMLMLOdieFunctionPoolClass {
 	return getCoreMLMLOdieFunctionPoolClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLOdieFunctionPoolClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLMLOdieFunctionPoolClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLMLOdieFunctionPoolClass) Alloc() CoreMLMLOdieFunctionPool {
 	rv := objc.SendIfResponds[CoreMLMLOdieFunctionPool](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLOdieFunctionPool struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLMLOdieFunctionPoolFromID constructs a [CoreMLMLOdieFunctionPool] from an objc.ID.
 func CoreMLMLOdieFunctionPoolFromID(id objc.ID) CoreMLMLOdieFunctionPool {
 	return CoreMLMLOdieFunctionPool{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func CoreMLMLOdieFunctionPoolFromID(id objc.ID) CoreMLMLOdieFunctionPool {
 // Ensure CoreMLMLOdieFunctionPool implements ICoreMLMLOdieFunctionPool.
 var _ ICoreMLMLOdieFunctionPool = CoreMLMLOdieFunctionPool{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLMLOdieFunctionPool] class.
 type ICoreMLMLOdieFunctionPool interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLOdieFunctionPool) Autorelease() CoreMLMLOdieFunctionPool {
 	rv := objc.SendIfResponds[CoreMLMLOdieFunctionPool](c.ID, objc.Sel("autorelease"))

@@ -24,26 +24,35 @@ func getVZDRMLayerClass() VZDRMLayerClass {
 	return _VZDRMLayerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZDRMLayerClass returns the class object for _VZDRMLayer.
 func GetVZDRMLayerClass() VZDRMLayerClass {
 	return getVZDRMLayerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZDRMLayerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZDRMLayerClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZDRMLayerClass) Alloc() VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZDRMLayer.LayerDidResize]
@@ -53,6 +62,8 @@ type VZDRMLayer struct {
 	quartzcore.CALayer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZDRMLayerFromID constructs a [VZDRMLayer] from an objc.ID.
 func VZDRMLayerFromID(id objc.ID) VZDRMLayer {
 	return VZDRMLayer{CALayer: quartzcore.CALayerFromID(id)}
@@ -61,6 +72,8 @@ func VZDRMLayerFromID(id objc.ID) VZDRMLayer {
 // Ensure VZDRMLayer implements IVZDRMLayer.
 var _ IVZDRMLayer = VZDRMLayer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZDRMLayer] class.
 //
 // # Methods
@@ -78,18 +91,24 @@ type IVZDRMLayer interface {
 	InitWithParentLayer(layer objectivec.IObject) VZDRMLayer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZDRMLayer) Init() VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZDRMLayer) Autorelease() VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZDRMLayer creates a new VZDRMLayer instance.
 func NewVZDRMLayer() VZDRMLayer {
 	class := getVZDRMLayerClass()
@@ -97,30 +116,38 @@ func NewVZDRMLayer() VZDRMLayer {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZDRMLayerForTestingContent(testing objectivec.IObject, content objectivec.IObject) VZDRMLayer {
 	instance := getVZDRMLayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTesting:content:"), testing, content)
 	return VZDRMLayerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZDRMLayerWithParentLayer(layer objectivec.IObject) VZDRMLayer {
 	instance := getVZDRMLayerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParentLayer:"), layer)
 	return VZDRMLayerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDRMLayer) LayerDidResize(resize corefoundation.CGSize) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("layerDidResize:"), resize)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDRMLayer) InitForTestingContent(testing objectivec.IObject, content objectivec.IObject) VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](v.ID, objc.Sel("initForTesting:content:"), testing, content)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDRMLayer) InitWithParentLayer(layer objectivec.IObject) VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](v.ID, objc.Sel("initWithParentLayer:"), layer)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_VZDRMLayerClass VZDRMLayerClass) IsSupported() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_VZDRMLayerClass.class), objc.Sel("isSupported"))
 	return rv

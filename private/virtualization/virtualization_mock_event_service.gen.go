@@ -22,30 +22,40 @@ func getVirtualizationMockEventServiceClass() VirtualizationMockEventServiceClas
 	return _VirtualizationMockEventServiceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVirtualizationMockEventServiceClass returns the class object for Virtualization.MockEventService.
 func GetVirtualizationMockEventServiceClass() VirtualizationMockEventServiceClass {
 	return getVirtualizationMockEventServiceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VirtualizationMockEventServiceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VirtualizationMockEventServiceClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VirtualizationMockEventServiceClass) Alloc() VirtualizationMockEventService {
 	rv := objc.SendIfResponds[VirtualizationMockEventService](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VirtualizationMockEventService struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VirtualizationMockEventServiceFromID constructs a [VirtualizationMockEventService] from an objc.ID.
 func VirtualizationMockEventServiceFromID(id objc.ID) VirtualizationMockEventService {
 	return VirtualizationMockEventService{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func VirtualizationMockEventServiceFromID(id objc.ID) VirtualizationMockEventSer
 // Ensure VirtualizationMockEventService implements IVirtualizationMockEventService.
 var _ IVirtualizationMockEventService = VirtualizationMockEventService{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VirtualizationMockEventService] class.
 type IVirtualizationMockEventService interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VirtualizationMockEventService) Autorelease() VirtualizationMockEventService {
 	rv := objc.SendIfResponds[VirtualizationMockEventService](v.ID, objc.Sel("autorelease"))

@@ -159,7 +159,7 @@ func (r *Recorder) Start() error {
 		if inInputData == 0 {
 			return 0
 		}
-		bufList := (*coreaudiotypes.AudioBufferList)(unsafe.Pointer(inInputData))
+		bufList := (*coreaudiotypes.AudioBufferList)(*(*unsafe.Pointer)(unsafe.Pointer(&inInputData)))
 		for i := uint32(0); i < bufList.MNumberBuffers; i++ {
 			buf := (*coreaudiotypes.AudioBuffer)(unsafe.Pointer(uintptr(unsafe.Pointer(&bufList.MBuffers[0])) + uintptr(i)*unsafe.Sizeof(coreaudiotypes.AudioBuffer{})))
 			if buf.MDataByteSize == 0 || buf.MData == nil {

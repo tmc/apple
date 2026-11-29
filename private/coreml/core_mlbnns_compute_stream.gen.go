@@ -22,30 +22,40 @@ func getCoreMLBNNSComputeStreamClass() CoreMLBNNSComputeStreamClass {
 	return _CoreMLBNNSComputeStreamClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLBNNSComputeStreamClass returns the class object for CoreML.BNNSComputeStream.
 func GetCoreMLBNNSComputeStreamClass() CoreMLBNNSComputeStreamClass {
 	return getCoreMLBNNSComputeStreamClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLBNNSComputeStreamClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLBNNSComputeStreamClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLBNNSComputeStreamClass) Alloc() CoreMLBNNSComputeStream {
 	rv := objc.SendIfResponds[CoreMLBNNSComputeStream](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLBNNSComputeStream struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLBNNSComputeStreamFromID constructs a [CoreMLBNNSComputeStream] from an objc.ID.
 func CoreMLBNNSComputeStreamFromID(id objc.ID) CoreMLBNNSComputeStream {
 	return CoreMLBNNSComputeStream{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func CoreMLBNNSComputeStreamFromID(id objc.ID) CoreMLBNNSComputeStream {
 // Ensure CoreMLBNNSComputeStream implements ICoreMLBNNSComputeStream.
 var _ ICoreMLBNNSComputeStream = CoreMLBNNSComputeStream{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLBNNSComputeStream] class.
 type ICoreMLBNNSComputeStream interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLBNNSComputeStream) Autorelease() CoreMLBNNSComputeStream {
 	rv := objc.SendIfResponds[CoreMLBNNSComputeStream](c.ID, objc.Sel("autorelease"))

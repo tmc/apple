@@ -25,30 +25,40 @@ func getMLFeatureProviderUtilsClass() MLFeatureProviderUtilsClass {
 	return _MLFeatureProviderUtilsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLFeatureProviderUtilsClass returns the class object for MLFeatureProviderUtils.
 func GetMLFeatureProviderUtilsClass() MLFeatureProviderUtilsClass {
 	return getMLFeatureProviderUtilsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLFeatureProviderUtilsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLFeatureProviderUtilsClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLFeatureProviderUtilsClass) Alloc() MLFeatureProviderUtils {
 	rv := objc.SendIfResponds[MLFeatureProviderUtils](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLFeatureProviderUtils struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLFeatureProviderUtilsFromID constructs a [MLFeatureProviderUtils] from an objc.ID.
 func MLFeatureProviderUtilsFromID(id objc.ID) MLFeatureProviderUtils {
 	return MLFeatureProviderUtils{objectivec.Object{ID: id}}
@@ -57,23 +67,31 @@ func MLFeatureProviderUtilsFromID(id objc.ID) MLFeatureProviderUtils {
 // Ensure MLFeatureProviderUtils implements IMLFeatureProviderUtils.
 var _ IMLFeatureProviderUtils = MLFeatureProviderUtils{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLFeatureProviderUtils] class.
 type IMLFeatureProviderUtils interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLFeatureProviderUtils) Init() MLFeatureProviderUtils {
 	rv := objc.SendIfResponds[MLFeatureProviderUtils](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLFeatureProviderUtils) Autorelease() MLFeatureProviderUtils {
 	rv := objc.SendIfResponds[MLFeatureProviderUtils](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLFeatureProviderUtils creates a new MLFeatureProviderUtils instance.
 func NewMLFeatureProviderUtils() MLFeatureProviderUtils {
 	class := getMLFeatureProviderUtilsClass()
@@ -92,6 +110,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _featureValuesFo
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FeatureValuesForNamesProvidedByError is an exported wrapper for the private method _featureValuesForNamesProvidedByError.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) FeatureValuesForNamesProvidedByError(names objectivec.IObject, by objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_featureValuesForNames:providedBy:error:")) {
@@ -101,6 +121,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) FeatureValuesFor
 	return _MLFeatureProviderUtilsClass._featureValuesForNamesProvidedByError(names, by)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFeatureValuesForNamesProvidedByError reports whether the receiver responds to the private selector _featureValuesForNames:providedBy:error:.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) CanFeatureValuesForNamesProvidedByError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_featureValuesForNames:providedBy:error:"))
@@ -119,6 +141,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _vectorizeWithou
 	return vector, nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError is an exported wrapper for the private method _vectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError(values objectivec.IObject, stride uint64) (float64, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizeWithoutSizeCheckFeatureValues:intoDoubleVector:stride:error:")) {
@@ -128,6 +152,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeWithout
 	return _MLFeatureProviderUtilsClass._vectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError(values, stride)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanVectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError reports whether the receiver responds to the private selector _vectorizeWithoutSizeCheckFeatureValues:intoDoubleVector:stride:error:.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) CanVectorizeWithoutSizeCheckFeatureValuesIntoDoubleVectorStrideError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizeWithoutSizeCheckFeatureValues:intoDoubleVector:stride:error:"))
@@ -143,6 +169,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) _vectorizedSizeO
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VectorizedSizeOfFeatureValuesError is an exported wrapper for the private method _vectorizedSizeOfFeatureValuesError.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizedSizeOfFeatureValuesError(values objectivec.IObject) (int64, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizedSizeOfFeatureValues:error:")) {
@@ -152,26 +180,38 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizedSizeOf
 	return _MLFeatureProviderUtilsClass._vectorizedSizeOfFeatureValuesError(values)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanVectorizedSizeOfFeatureValuesError reports whether the receiver responds to the private selector _vectorizedSizeOfFeatureValues:error:.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) CanVectorizedSizeOfFeatureValuesError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("_vectorizedSizeOfFeatureValues:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) CanVectorizeAllFeaturesWithDescriptions(descriptions objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("canVectorizeAllFeaturesWithDescriptions:"), descriptions)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) CanVectorizeFeatureWithDescription(description objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("canVectorizeFeatureWithDescription:"), description)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) LazyProviderWithFeaturesProvidedByAddedToFeaturesProvidedBy(by objectivec.IObject, by2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("lazyProviderWithFeaturesProvidedBy:addedToFeaturesProvidedBy:"), by, by2)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) ProviderWithSubsetOfFeaturesNamedProvidedBy(named objectivec.IObject, by objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("providerWithSubsetOfFeaturesNamed:providedBy:"), named, by)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeFeaturesProvidedByFeatureNamesError(by objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLFeatureProviderUtilsClass.class), objc.Sel("vectorizeFeaturesProvidedBy:featureNames:error:"), by, names, unsafe.Pointer(&errorPtr))
@@ -182,6 +222,8 @@ func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeFeature
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLFeatureProviderUtilsClass MLFeatureProviderUtilsClass) VectorizeFeaturesProvidedByFeatureNamesIntoDoubleVectorLengthStrideError(by objectivec.IObject, names objectivec.IObject, length uint64, stride uint64) (float64, error) {
 	var vector float64
 	var errorPtr objc.ID

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package mach provides a small, hand-written discipline layer over the raw
 // Mach bindings in the kernel package: thread ports and real-time thread
 // promotion.

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package power provides experimental power source device helpers.
 //
 // It is intended to wrap private power source and battery device configuration

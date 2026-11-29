@@ -3299,7 +3299,8 @@ func (s NSString) LocalizedStandardRangeOfString(str string) NSRange {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/enumerateLines(_:)
 func (s NSString) EnumerateLinesUsingBlock(block StringBoolHandler) {
-	_block0, _ := NewStringBoolBlock(block)
+	_block0, _cleanup0 := NewStringBoolBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("enumerateLinesUsingBlock:"), _block0)
 }
 
@@ -3346,7 +3347,8 @@ func (s NSString) EnumerateLinesUsingBlock(block StringBoolHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/enumerateSubstrings(in:options:using:)
 func (s NSString) EnumerateSubstringsInRangeOptionsUsingBlock(range_ NSRange, opts NSStringEnumerationOptions, block StringNSRangeNSRangeBoolHandler) {
-	_block2, _ := NewStringNSRangeNSRangeBoolBlock(block)
+	_block2, _cleanup2 := NewStringNSRangeNSRangeBoolBlock(block)
+	defer _cleanup2()
 	objc.Send[struct{}](s.ID, objc.Sel("enumerateSubstringsInRange:options:usingBlock:"), range_, opts, _block2)
 }
 
@@ -4370,7 +4372,8 @@ var _nsstring_initwithbytesnocopy_length_encoding_deallocator_p3_key byte
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(bytesNoCopy:length:encoding:deallocator:)
 func (s NSString) InitWithBytesNoCopyLengthEncodingDeallocator(bytes unsafe.Pointer, len_ uint, encoding NSStringEncoding, deallocator UnsafePointerUintHandler) NSString {
-	_block3, _ := NewUnsafePointerUintBlock(deallocator)
+	_block3, _cleanup3 := NewUnsafePointerUintBlock(deallocator)
+	defer _cleanup3()
 	rv := objc.Send[NSString](s.ID, objc.Sel("initWithBytesNoCopy:length:encoding:deallocator:"), bytes, len_, encoding, _block3)
 	return rv
 }
@@ -4385,7 +4388,8 @@ var _nsstring_initwithcharactersnocopy_length_deallocator_p2_key byte
 
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(charactersNoCopy:length:deallocator:)
 func (s NSString) InitWithCharactersNoCopyLengthDeallocator(chars Unichar, len_ uint, deallocator UnicharUintHandler) NSString {
-	_block2, _ := NewUnicharUintBlock(deallocator)
+	_block2, _cleanup2 := NewUnicharUintBlock(deallocator)
+	defer _cleanup2()
 	rv := objc.Send[NSString](s.ID, objc.Sel("initWithCharactersNoCopy:length:deallocator:"), chars, len_, _block2)
 	return rv
 }
@@ -4591,7 +4595,8 @@ func (s NSString) ItemProviderVisibilityForRepresentationWithTypeIdentifier(type
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProviderWriting/loadData(withTypeIdentifier:forItemProviderCompletionHandler:)
 func (s NSString) LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier string, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }

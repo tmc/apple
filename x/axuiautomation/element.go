@@ -1,3 +1,5 @@
+//go:build darwin
+
 package axuiautomation
 
 import (
@@ -37,7 +39,7 @@ func newElementRetained(ref AXUIElementRef, app *Application) *Element {
 	if ref == 0 {
 		return nil
 	}
-	corefoundation.CFRetain(corefoundation.CFTypeRef(ref))
+	cfRetain(ref)
 	return &Element{ref: ref, app: app}
 }
 
@@ -57,7 +59,7 @@ func (e *Element) Ref() AXUIElementRef {
 // Element must not be used.
 func (e *Element) Release() {
 	if e != nil && e.ref != 0 {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(e.ref))
+		cfRelease(e.ref)
 		e.ref = 0
 	}
 }
@@ -295,7 +297,7 @@ func (e *Element) SetValue(value string) error {
 	if cfValue == 0 {
 		return &Error{Message: "failed to create CFString"}
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfValue))
+	defer cfRelease(uintptr(cfValue))
 
 	err := AXUIElementSetAttributeValue(e.ref, axAttr("AXValue"), uintptr(cfValue))
 	return axErrorToGo(err)
@@ -325,7 +327,7 @@ func (e *Element) SetPosition(x, y float64) error {
 	if axValue == 0 {
 		return &Error{Message: "failed to create AXValue for position"}
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(axValue))
+	defer cfRelease(axValue)
 
 	err := AXUIElementSetAttributeValue(e.ref, axAttr("AXPosition"), axValue)
 	return axErrorToGo(err)
@@ -342,10 +344,10 @@ func getCFBooleanTrue() uintptr {
 			return
 		}
 		if sym, err := purego.Dlsym(libCF, "kCFBooleanTrue"); err == nil {
-			cfBooleanTrue = *(*uintptr)(unsafe.Pointer(sym))
+			cfBooleanTrue = *(*uintptr)(cfPtr(sym))
 		}
 		if sym, err := purego.Dlsym(libCF, "kCFBooleanFalse"); err == nil {
-			cfBooleanFalse = *(*uintptr)(unsafe.Pointer(sym))
+			cfBooleanFalse = *(*uintptr)(cfPtr(sym))
 		}
 	})
 	return cfBooleanTrue
@@ -689,7 +691,7 @@ func (e *Element) Attributes(names ...string) map[string]string {
 	if cfArray == 0 {
 		return nil
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfArray))
+	defer cfRelease(uintptr(cfArray))
 
 	var values uintptr
 	err := AXUIElementCopyMultipleAttributeValues(e.ref, uintptr(cfArray), 0, &values)
@@ -703,7 +705,7 @@ func (e *Element) Attributes(names ...string) map[string]string {
 		}
 		return result
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(values))
+	defer cfRelease(values)
 
 	vals := cfArrayToSlice(values)
 	result := make(map[string]string, len(names))
@@ -756,7 +758,7 @@ func (e *Element) Actions() []string {
 	if int(err) != axErrorSuccess || cfArray == 0 {
 		return nil
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfArray))
+	defer cfRelease(cfArray)
 
 	refs := cfArrayToSlice(cfArray)
 	result := make([]string, 0, len(refs))

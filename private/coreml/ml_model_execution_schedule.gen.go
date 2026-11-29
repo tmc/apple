@@ -23,26 +23,35 @@ func getMLModelExecutionScheduleClass() MLModelExecutionScheduleClass {
 	return _MLModelExecutionScheduleClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelExecutionScheduleClass returns the class object for MLModelExecutionSchedule.
 func GetMLModelExecutionScheduleClass() MLModelExecutionScheduleClass {
 	return getMLModelExecutionScheduleClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelExecutionScheduleClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelExecutionScheduleClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelExecutionScheduleClass) Alloc() MLModelExecutionSchedule {
 	rv := objc.SendIfResponds[MLModelExecutionSchedule](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelExecutionSchedule.ModelExecutionSchedule]
@@ -53,6 +62,8 @@ type MLModelExecutionSchedule struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelExecutionScheduleFromID constructs a [MLModelExecutionSchedule] from an objc.ID.
 func MLModelExecutionScheduleFromID(id objc.ID) MLModelExecutionSchedule {
 	return MLModelExecutionSchedule{objectivec.Object{ID: id}}
@@ -61,6 +72,8 @@ func MLModelExecutionScheduleFromID(id objc.ID) MLModelExecutionSchedule {
 // Ensure MLModelExecutionSchedule implements IMLModelExecutionSchedule.
 var _ IMLModelExecutionSchedule = MLModelExecutionSchedule{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelExecutionSchedule] class.
 //
 // # Methods
@@ -80,18 +93,24 @@ type IMLModelExecutionSchedule interface {
 	SetModelExecutionScheduleByModelStructurePath(value foundation.INSDictionary)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelExecutionSchedule) Init() MLModelExecutionSchedule {
 	rv := objc.SendIfResponds[MLModelExecutionSchedule](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelExecutionSchedule) Autorelease() MLModelExecutionSchedule {
 	rv := objc.SendIfResponds[MLModelExecutionSchedule](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelExecutionSchedule creates a new MLModelExecutionSchedule instance.
 func NewMLModelExecutionSchedule() MLModelExecutionSchedule {
 	class := getMLModelExecutionScheduleClass()
@@ -99,17 +118,24 @@ func NewMLModelExecutionSchedule() MLModelExecutionSchedule {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelExecutionSchedule) ModelExecutionSchedule() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelExecutionSchedule"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelExecutionSchedule) SetModelExecutionSchedule(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelExecutionSchedule:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelExecutionSchedule) ModelExecutionScheduleByModelStructurePath() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelExecutionScheduleByModelStructurePath"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelExecutionSchedule) SetModelExecutionScheduleByModelStructurePath(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelExecutionScheduleByModelStructurePath:"), value)
 }

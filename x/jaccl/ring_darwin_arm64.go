@@ -4,61 +4,43 @@ package jaccl
 
 import (
 	"context"
+	"errors"
 	"fmt"
 )
 
-// ringGather circulates one rank-sized block per step. It deliberately uses
-// one UC transfer per direction and stage: parity first, then pipelining.
-func (b *nativeBackend) ringGather(ctx context.Context, epoch uint32, dst, src []byte) error {
+// ringGather circulates one rank-sized block per step over persistent ring UC
+// links using the in-band causal pipeline (no per-step TCP dials or credit
+// handshakes).
+func (b *nativeBackend) ringGather(ctx context.Context, dst, src []byte) error {
 	if err := b.requireRing(); err != nil {
 		return err
 	}
-	left := (b.cfg.Rank + b.cfg.Size - 1) % b.cfg.Size
-	right := (b.cfg.Rank + 1) % b.cfg.Size
 	return ringGatherBlocks(b.cfg.Rank, b.cfg.Size, dst, src, len(b.ringLeft), func(step, wire int, forward, received []byte) error {
-		if epoch > ^uint32(0)>>8 || step > 255 {
-			return fmt.Errorf("ring stage epoch %d step %d: %w", epoch, step, ErrProtocol)
-		}
-		return b.ringStage(ctx, epoch<<8|uint32(step), right, left, b.ringRight[wire], b.ringLeft[wire], forward, received)
+		return b.ringStage(ctx, b.ringRight[wire], b.ringLeft[wire], forward, received)
 	})
 }
 
-func (b *nativeBackend) ringStage(ctx context.Context, epoch uint32, sendPeer, recvPeer int, sendLink, recvLink *nativeLink, src, dst []byte) error {
-	type sessionResult struct {
-		session *p2pSession
-		err     error
-	}
-	sent := make(chan sessionResult, 1)
-	received := make(chan sessionResult, 1)
+func (b *nativeBackend) ringStage(ctx context.Context, sendLink, recvLink *nativeLink, src, dst []byte) error {
+	return driveRingStage(ctx, sendLink, recvLink, src, dst)
+}
+
+func driveRingStage[T wireTransport](ctx context.Context, sendLink, recvLink T, src, dst []byte) error {
+	stageCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	sendErr := make(chan error, 1)
 	go func() {
-		s, err := b.openP2P(ctx, operation{Name: "transfer", Length: len(src), Source: b.cfg.Rank, Destination: sendPeer}, epoch)
-		sent <- sessionResult{session: s, err: err}
-	}()
-	go func() {
-		s, err := b.openP2P(ctx, operation{Name: "transfer", Length: len(dst), Source: recvPeer, Destination: b.cfg.Rank}, epoch)
-		received <- sessionResult{session: s, err: err}
-	}()
-	sendSession := <-sent
-	recvSession := <-received
-	if sendSession.err != nil || recvSession.err != nil {
-		if sendSession.session != nil {
-			_ = sendSession.session.close()
+		err := wireSend(stageCtx, sendLink, src)
+		if err != nil {
+			cancel()
 		}
-		if recvSession.session != nil {
-			_ = recvSession.session.close()
-		}
-		return fmt.Errorf("open ring sessions: %w", joinRingErrors(sendSession.err, recvSession.err))
+		sendErr <- err
+	}()
+	recvErr := wireRecv(stageCtx, recvLink, dst)
+	if recvErr != nil {
+		cancel()
 	}
-	defer sendSession.session.close()
-	defer recvSession.session.close()
-	errs := make(chan error, 2)
-	go func() {
-		errs <- b.transferLink(ctx, epoch, sendPeer, sendLink, src, nil, true, sendSession.session.exchangeCredits)
-	}()
-	go func() {
-		errs <- b.transferLink(ctx, epoch, recvPeer, recvLink, nil, dst, false, recvSession.session.exchangeCredits)
-	}()
-	return joinRingErrors(<-errs, <-errs)
+	return joinRingErrors(recvErr, <-sendErr)
 }
 
 func (b *nativeBackend) requireRing() error {
@@ -77,10 +59,5 @@ func (b *nativeBackend) requireRing() error {
 }
 
 func joinRingErrors(errs ...error) error {
-	for _, err := range errs {
-		if err != nil {
-			return err
-		}
-	}
-	return nil
+	return errors.Join(errs...)
 }

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"testing"
 	"time"
 	"unsafe"
@@ -153,7 +154,19 @@ func TestDeviceListCloseIdempotent(t *testing.T) {
 }
 
 func TestDeviceListEntriesScansZeroCountList(t *testing.T) {
-	raw := [...]RDMADevice{11, 22, 33, 0}
+	// Allocate backing memory outside the Go heap via mmap, matching the C
+	// memory returned by ibv_get_device_list, so -race checkptr validates
+	// pointer arithmetic against non-Go memory.
+	mem, err := syscall.Mmap(-1, 0, syscall.Getpagesize(), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_ANON|syscall.MAP_PRIVATE)
+	if err != nil {
+		t.Fatalf("mmap: %v", err)
+	}
+	t.Cleanup(func() { _ = syscall.Munmap(mem) })
+
+	want := [...]RDMADevice{11, 22, 33, 0}
+	raw := unsafe.Slice((*RDMADevice)(unsafe.Pointer(&mem[0])), len(want))
+	copy(raw, want[:])
+
 	got, err := rdmaDeviceListEntries(RDMADeviceList(uintptr(unsafe.Pointer(&raw[0]))), 0)
 	if err != nil {
 		t.Fatalf("rdmaDeviceListEntries: %v", err)
@@ -161,9 +174,9 @@ func TestDeviceListEntriesScansZeroCountList(t *testing.T) {
 	if len(got) != 3 {
 		t.Fatalf("len = %d, want 3", len(got))
 	}
-	for i, want := range raw[:3] {
-		if got[i] != want {
-			t.Fatalf("got[%d] = %d, want %d", i, got[i], want)
+	for i, w := range want[:3] {
+		if got[i] != w {
+			t.Fatalf("got[%d] = %d, want %d", i, got[i], w)
 		}
 	}
 }

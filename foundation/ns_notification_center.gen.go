@@ -239,7 +239,8 @@ func NewNotificationCenter() NotificationCenter {
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/addObserver(forName:object:queue:using:)
 func (n NotificationCenter) AddObserverForNameObjectQueueUsingBlock(name NSNotificationName, obj objectivec.IObject, queue INSOperationQueue, block NotificationHandler) objectivec.Object {
-	_block3, _ := NewNotificationBlock(block)
+	_block3, _cleanup3 := NewNotificationBlock(block)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](n.ID, objc.Sel("addObserverForName:object:queue:usingBlock:"), objc.String(string(name)), obj, queue, _block3)
 	return objectivec.ObjectFromID(rv)
 }

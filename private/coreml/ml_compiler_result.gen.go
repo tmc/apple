@@ -24,26 +24,35 @@ func getMLCompilerResultClass() MLCompilerResultClass {
 	return _MLCompilerResultClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLCompilerResultClass returns the class object for MLCompilerResult.
 func GetMLCompilerResultClass() MLCompilerResultClass {
 	return getMLCompilerResultClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLCompilerResultClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLCompilerResultClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLCompilerResultClass) Alloc() MLCompilerResult {
 	rv := objc.SendIfResponds[MLCompilerResult](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLCompilerResult.OutputFiles]
@@ -52,6 +61,8 @@ type MLCompilerResult struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCompilerResultFromID constructs a [MLCompilerResult] from an objc.ID.
 func MLCompilerResultFromID(id objc.ID) MLCompilerResult {
 	return MLCompilerResult{objectivec.Object{ID: id}}
@@ -60,6 +71,8 @@ func MLCompilerResultFromID(id objc.ID) MLCompilerResult {
 // Ensure MLCompilerResult implements IMLCompilerResult.
 var _ IMLCompilerResult = MLCompilerResult{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLCompilerResult] class.
 //
 // # Methods
@@ -75,18 +88,24 @@ type IMLCompilerResult interface {
 	SetOutputFiles(value foundation.INSArray)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLCompilerResult) Init() MLCompilerResult {
 	rv := objc.SendIfResponds[MLCompilerResult](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLCompilerResult) Autorelease() MLCompilerResult {
 	rv := objc.SendIfResponds[MLCompilerResult](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLCompilerResult creates a new MLCompilerResult instance.
 func NewMLCompilerResult() MLCompilerResult {
 	class := getMLCompilerResultClass()
@@ -94,19 +113,25 @@ func NewMLCompilerResult() MLCompilerResult {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCompilerResultClass MLCompilerResultClass) ResultWithArchive(archive unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerResultClass.class), objc.Sel("resultWithArchive:"), archive)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLCompilerResultClass MLCompilerResultClass) ResultWithOutputFiles(files objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerResultClass.class), objc.Sel("resultWithOutputFiles:"), files)
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCompilerResult) OutputFiles() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputFiles"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLCompilerResult) SetOutputFiles(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOutputFiles:"), value)
 }

@@ -23,26 +23,35 @@ func getVZHIDDeviceConfigurationClass() VZHIDDeviceConfigurationClass {
 	return _VZHIDDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZHIDDeviceConfigurationClass returns the class object for _VZHIDDeviceConfiguration.
 func GetVZHIDDeviceConfigurationClass() VZHIDDeviceConfigurationClass {
 	return getVZHIDDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZHIDDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZHIDDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZHIDDeviceConfigurationClass) Alloc() VZHIDDeviceConfiguration {
 	rv := objc.SendIfResponds[VZHIDDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZHIDDeviceConfiguration._init]
@@ -55,6 +64,8 @@ type VZHIDDeviceConfiguration struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZHIDDeviceConfigurationFromID constructs a [VZHIDDeviceConfiguration] from an objc.ID.
 func VZHIDDeviceConfigurationFromID(id objc.ID) VZHIDDeviceConfiguration {
 	return VZHIDDeviceConfiguration{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func VZHIDDeviceConfigurationFromID(id objc.ID) VZHIDDeviceConfiguration {
 // Ensure VZHIDDeviceConfiguration implements IVZHIDDeviceConfiguration.
 var _ IVZHIDDeviceConfiguration = VZHIDDeviceConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZHIDDeviceConfiguration] class.
 //
 // # Methods
@@ -86,18 +99,24 @@ type IVZHIDDeviceConfiguration interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZHIDDeviceConfiguration) Init() VZHIDDeviceConfiguration {
 	rv := objc.SendIfResponds[VZHIDDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZHIDDeviceConfiguration) Autorelease() VZHIDDeviceConfiguration {
 	rv := objc.SendIfResponds[VZHIDDeviceConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZHIDDeviceConfiguration creates a new VZHIDDeviceConfiguration instance.
 func NewVZHIDDeviceConfiguration() VZHIDDeviceConfiguration {
 	class := getVZHIDDeviceConfigurationClass()
@@ -109,23 +128,32 @@ func (v VZHIDDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZHIDDeviceConfiguration) MakeHIDDeviceForVirtualMachineHidDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeHIDDeviceForVirtualMachine:hidDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZHIDDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZHIDDeviceConfiguration) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZHIDDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZHIDDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

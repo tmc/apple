@@ -100,9 +100,9 @@ func NewBlock(fn any) Block {
 var nsErrorBlockSignature = []byte(`v@?@"NSError"` + "\x00")
 
 type blockDescriptorWithSignature struct {
-	_         uintptr
+	reserved  uintptr
 	size      uintptr
-	_         uintptr
+	copy      uintptr
 	dispose   uintptr
 	signature *byte
 }
@@ -115,8 +115,30 @@ type blockLayoutWithSignature struct {
 	descriptor *blockDescriptorWithSignature
 }
 
-// SetBlockSignature sets the Objective-C runtime signature for block.
-// The signature storage must outlive block.
+type blockDescriptorKey struct {
+	reserved  uintptr
+	size      uintptr
+	copy      uintptr
+	dispose   uintptr
+	signature string
+}
+
+type blockDescriptorEntry struct {
+	desc blockDescriptorWithSignature
+	sig  []byte
+}
+
+var (
+	blockDescriptorsMu sync.Mutex
+	blockDescriptors   = make(map[blockDescriptorKey]*blockDescriptorEntry)
+)
+
+func blockLayout(block Block) *blockLayoutWithSignature {
+	return (*blockLayoutWithSignature)(unsafe.Pointer(uintptr(block)))
+}
+
+// SetBlockSignature sets the Objective-C runtime signature for block without
+// mutating the descriptor shared by other blocks of the same Go function type.
 //
 // See NewBlock for details on standard ("@?") vs extended ("@?<...>")
 // block type encodings.
@@ -124,11 +146,42 @@ func SetBlockSignature(block Block, signature []byte) bool {
 	if block == 0 || len(signature) == 0 {
 		return false
 	}
-	layout := (*blockLayoutWithSignature)(unsafe.Pointer(uintptr(block)))
-	if layout.descriptor == nil {
+	layout := blockLayout(block)
+	orig := layout.descriptor
+	if orig == nil {
 		return false
 	}
-	layout.descriptor.signature = &signature[0]
+	sigKey := string(signature)
+	if signature[len(signature)-1] != 0 {
+		sigKey += "\x00"
+	}
+	key := blockDescriptorKey{
+		reserved:  orig.reserved,
+		size:      orig.size,
+		copy:      orig.copy,
+		dispose:   orig.dispose,
+		signature: sigKey,
+	}
+
+	blockDescriptorsMu.Lock()
+	entry := blockDescriptors[key]
+	if entry == nil {
+		sigBuf := []byte(sigKey)
+		entry = &blockDescriptorEntry{
+			desc: blockDescriptorWithSignature{
+				reserved:  orig.reserved,
+				size:      orig.size,
+				copy:      orig.copy,
+				dispose:   orig.dispose,
+				signature: &sigBuf[0],
+			},
+			sig: sigBuf,
+		}
+		blockDescriptors[key] = entry
+	}
+	blockDescriptorsMu.Unlock()
+
+	layout.descriptor = &entry.desc
 	return true
 }
 

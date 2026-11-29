@@ -1,11 +1,23 @@
+//go:build darwin
+
 package skylight_test
 
 import (
 	"os"
 	"testing"
+	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/x/skylight"
 )
+
+func cfPtrTest(u uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&u))
+}
+
+func cfRefTest(u uintptr) corefoundation.CFTypeRef {
+	return corefoundation.CFTypeRef(cfPtrTest(u))
+}
 
 func TestSpaceQueries(t *testing.T) {
 	activeSpace, err := skylight.ActiveSpace()

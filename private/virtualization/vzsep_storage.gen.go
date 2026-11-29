@@ -24,26 +24,35 @@ func getVZSEPStorageClass() VZSEPStorageClass {
 	return _VZSEPStorageClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZSEPStorageClass returns the class object for _VZSEPStorage.
 func GetVZSEPStorageClass() VZSEPStorageClass {
 	return getVZSEPStorageClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZSEPStorageClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZSEPStorageClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZSEPStorageClass) Alloc() VZSEPStorage {
 	rv := objc.SendIfResponds[VZSEPStorage](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZSEPStorage.URL]
@@ -53,6 +62,8 @@ type VZSEPStorage struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZSEPStorageFromID constructs a [VZSEPStorage] from an objc.ID.
 func VZSEPStorageFromID(id objc.ID) VZSEPStorage {
 	return VZSEPStorage{objectivec.Object{ID: id}}
@@ -61,6 +72,8 @@ func VZSEPStorageFromID(id objc.ID) VZSEPStorage {
 // Ensure VZSEPStorage implements IVZSEPStorage.
 var _ IVZSEPStorage = VZSEPStorage{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZSEPStorage] class.
 //
 // # Methods
@@ -78,18 +91,24 @@ type IVZSEPStorage interface {
 	InitWithURL(url foundation.NSURL) VZSEPStorage
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZSEPStorage) Init() VZSEPStorage {
 	rv := objc.SendIfResponds[VZSEPStorage](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZSEPStorage) Autorelease() VZSEPStorage {
 	rv := objc.SendIfResponds[VZSEPStorage](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZSEPStorage creates a new VZSEPStorage instance.
 func NewVZSEPStorage() VZSEPStorage {
 	class := getVZSEPStorageClass()
@@ -97,6 +116,7 @@ func NewVZSEPStorage() VZSEPStorage {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZSEPStorageCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorage, error) {
 	var errorPtr objc.ID
 	instance := getVZSEPStorageClass().Alloc()
@@ -111,12 +131,14 @@ func NewVZSEPStorageCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorag
 	return VZSEPStorageFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZSEPStorageWithURL(url foundation.NSURL) VZSEPStorage {
 	instance := getVZSEPStorageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return VZSEPStorageFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSEPStorage) InitCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorage, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initCreatingStorageAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -127,11 +149,14 @@ func (v VZSEPStorage) InitCreatingStorageAtURLError(url foundation.NSURL) (VZSEP
 	return VZSEPStorageFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSEPStorage) InitWithURL(url foundation.NSURL) VZSEPStorage {
 	rv := objc.SendIfResponds[VZSEPStorage](v.ID, objc.Sel("initWithURL:"), url)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSEPStorage) URL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("URL"))
 	return foundation.NSURLFromID(objc.ID(rv))

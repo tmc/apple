@@ -20,6 +20,8 @@ import (
 //   - [AVSpeechSynthesisVoice._speechVoicesIncludingSiriWithCompletionHandler]
 type ErrorHandler = func(error)
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewErrorBlock wraps a Go [ErrorHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
@@ -106,6 +108,8 @@ func NewErrorBlock(handler ErrorHandler) (objc.ID, func()) {
 //   - [AVVoiceTriggerClientPortManager.SetRunningStateChangeNotificationBlock]
 type VoidHandler = func()
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVoidBlock wraps a Go [VoidHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //

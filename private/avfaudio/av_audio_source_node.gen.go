@@ -5,9 +5,8 @@ package avfaudio
 import (
 	"context"
 	"sync"
-	"unsafe"
 
-	"github.com/tmc/apple/foundation"
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 )
 
@@ -24,110 +23,64 @@ func getAVAudioSourceNodeClass() AVAudioSourceNodeClass {
 	return _AVAudioSourceNodeClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioSourceNodeClass returns the class object for AVAudioSourceNode.
 func GetAVAudioSourceNodeClass() AVAudioSourceNodeClass {
 	return getAVAudioSourceNodeClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioSourceNodeClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioSourceNodeClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioSourceNodeClass) Alloc() AVAudioSourceNode {
-	rv := objc.SendIfResponds[AVAudioSourceNode](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioSourceNode extends [publicapi.AVAudioSourceNode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioSourceNode{AVAudioSourceNode: x}
+//
 // # Methods
 //
-//   - [AVAudioSourceNode.DebugDescription]
-//   - [AVAudioSourceNode.Description]
 //   - [AVAudioSourceNode.Hash]
 //   - [AVAudioSourceNode.Superclass]
 type AVAudioSourceNode struct {
-	AVAudioNode
+	publicapi.AVAudioSourceNode
 }
 
-// AVAudioSourceNodeFromID constructs a [AVAudioSourceNode] from an objc.ID.
-func AVAudioSourceNodeFromID(id objc.ID) AVAudioSourceNode {
-	return AVAudioSourceNode{AVAudioNode: AVAudioNodeFromID(id)}
-}
+var _ publicapi.IAVAudioSourceNode = AVAudioSourceNode{}
 
-// Ensure AVAudioSourceNode implements IAVAudioSourceNode.
-var _ IAVAudioSourceNode = AVAudioSourceNode{}
-
-// An interface definition for the [AVAudioSourceNode] class.
-//
-// # Methods
-//
-//   - [IAVAudioSourceNode.DebugDescription]
-//   - [IAVAudioSourceNode.Description]
-//   - [IAVAudioSourceNode.Hash]
-//   - [IAVAudioSourceNode.Superclass]
-type IAVAudioSourceNode interface {
-	IAVAudioNode
-
-	// Topic: Methods
-
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (a AVAudioSourceNode) Init() AVAudioSourceNode {
-	rv := objc.SendIfResponds[AVAudioSourceNode](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioSourceNode) Autorelease() AVAudioSourceNode {
-	rv := objc.SendIfResponds[AVAudioSourceNode](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioSourceNode creates a new AVAudioSourceNode instance.
-func NewAVAudioSourceNode() AVAudioSourceNode {
-	class := getAVAudioSourceNodeClass()
-	rv := objc.SendIfResponds[AVAudioSourceNode](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
-	instance := getAVAudioSourceNodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
-	return AVAudioSourceNodeFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioSourceNodeClass AVAudioSourceNodeClass) PullInputBlockFromRenderBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](objc.ID(_AVAudioSourceNodeClass.class), objc.Sel("pullInputBlockFromRenderBlock:"), _block0)
 }
 
-func (a AVAudioSourceNode) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (a AVAudioSourceNode) Description() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSourceNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSourceNode) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PullInputBlockFromRenderBlockSync is a synchronous wrapper around [AVAudioSourceNode.PullInputBlockFromRenderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVAudioSourceNodeClass) PullInputBlockFromRenderBlockSync(ctx context.Context) error {

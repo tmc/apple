@@ -32,7 +32,7 @@ func sayPrivate(text, voiceID string) error {
 
 	synth := avfaudio.NewAVSpeechSynthesizer()
 	// Required: without this the synthesizer silently ignores private/Siri voices.
-	pavfaudio.AVSpeechSynthesizerFromID(synth.ID).SetIsInternalSynth(true)
+	pavfaudio.AVSpeechSynthesizer{AVSpeechSynthesizer: avfaudio.AVSpeechSynthesizerFromID(synth.ID)}.SetIsInternalSynth(true)
 
 	done := make(chan struct{})
 	delegate := avfaudio.NewAVSpeechSynthesizerDelegate(avfaudio.AVSpeechSynthesizerDelegateConfig{

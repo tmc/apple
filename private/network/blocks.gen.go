@@ -13,6 +13,8 @@ import (
 //   - [NWBrowseDescriptor.BrowseWithCompletionHandler]
 type ErrorHandler = func(error)
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewErrorBlock wraps a Go [ErrorHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //

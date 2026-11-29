@@ -326,4 +326,16 @@ func TestLiveModelPredictionAndVerifier(t *testing.T) {
 	if _, err := pred.MultiArrays(); err == nil {
 		t.Error("MultiArrays() after Close() = nil error, want error")
 	}
+	if err := wrapped.Close(); err != nil {
+		t.Fatalf("wrapped.Close: %v", err)
+	}
+	if err := m.Close(); err != nil {
+		t.Fatalf("m.Close: %v", err)
+	}
+	if err := m.Close(); err != nil {
+		t.Fatalf("second m.Close: %v", err)
+	}
+	if m.Raw().ID != 0 {
+		t.Errorf("m.Raw().ID after Close = %v, want 0", m.Raw().ID)
+	}
 }

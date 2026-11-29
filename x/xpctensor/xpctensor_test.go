@@ -1,0 +1,310 @@
+//go:build darwin
+
+package xpctensor_test
+
+import (
+	"context"
+	"errors"
+	"testing"
+	"time"
+
+	"github.com/tmc/apple/iosurface"
+	"github.com/tmc/apple/metal"
+	"github.com/tmc/apple/x/xpctensor"
+	"github.com/tmc/apple/x/zerocopy"
+	"github.com/tmc/apple/xpc"
+)
+
+func TestTensorDescValidate(t *testing.T) {
+	tests := []struct {
+		name    string
+		desc    xpctensor.TensorDesc
+		wantErr bool
+	}{
+		{
+			name: "valid fp16 64MiB",
+			desc: xpctensor.TensorDesc{
+				Name:       "weights.qkv",
+				Shape:      []int64{4096, 8192},
+				DType:      xpctensor.DTypeFloat16,
+				ByteLength: 64 << 20,
+			},
+		},
+		{
+			name: "valid raw bytes without shape",
+			desc: xpctensor.TensorDesc{
+				Name:       "kv.cache",
+				ByteLength: 4096,
+			},
+		},
+		{
+			name:    "empty name",
+			desc:    xpctensor.TensorDesc{ByteLength: 4096},
+			wantErr: true,
+		},
+		{
+			name:    "non-positive byte length",
+			desc:    xpctensor.TensorDesc{Name: "x", ByteLength: 0},
+			wantErr: true,
+		},
+		{
+			name: "negative shape dimension",
+			desc: xpctensor.TensorDesc{
+				Name:       "x",
+				Shape:      []int64{4, -2},
+				DType:      xpctensor.DTypeFloat32,
+				ByteLength: 1024,
+			},
+			wantErr: true,
+		},
+		{
+			name: "byte length smaller than shape*dtype",
+			desc: xpctensor.TensorDesc{
+				Name:       "x",
+				Shape:      []int64{1024, 1024},
+				DType:      xpctensor.DTypeFloat16,
+				ByteLength: 1024,
+			},
+			wantErr: true,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.desc.Validate()
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("Validate() err = %v, wantErr %v", err, tc.wantErr)
+			}
+		})
+	}
+}
+
+func TestEncodeDecodeSurface(t *testing.T) {
+	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+	if err != nil {
+		t.Skipf("Metal unavailable: %v", err)
+	}
+	defer pool.Close()
+
+	if _, err := xpctensor.EncodeSurface(0); err == nil {
+		t.Fatal("EncodeSurface(0) = nil, want error")
+	}
+	if _, err := xpctensor.DecodeSurface(xpc.Xpc_object_t{}); err == nil {
+		t.Fatal("DecodeSurface(zero) = nil, want error")
+	}
+
+	slab, err := pool.Acquire(8192)
+	if err != nil {
+		t.Fatalf("Acquire: %v", err)
+	}
+	defer slab.Release()
+
+	xpcObj, err := xpctensor.EncodeSurface(slab.Surface())
+	if err != nil {
+		t.Fatalf("EncodeSurface: %v", err)
+	}
+	defer xpctensor.ReleaseXPCObject(xpcObj)
+
+	decoded, err := xpctensor.DecodeSurface(xpcObj)
+	if err != nil {
+		t.Fatalf("DecodeSurface: %v", err)
+	}
+	defer xpctensor.ReleaseSurface(decoded)
+
+	if iosurface.IOSurfaceGetID(decoded) != iosurface.IOSurfaceGetID(slab.Surface()) {
+		t.Fatalf("surface ID mismatch: got %d, want %d",
+			iosurface.IOSurfaceGetID(decoded), iosurface.IOSurfaceGetID(slab.Surface()))
+	}
+
+	wrapped, err := pool.Wrap(decoded)
+	if err != nil {
+		t.Fatalf("Wrap: %v", err)
+	}
+	defer wrapped.Close()
+
+	if err := zerocopy.Check(slab.Bytes(), wrapped.Bytes()); err != nil {
+		t.Fatalf("zerocopy.Check failed: %v", err)
+	}
+}
+
+func TestBrokerFetchAliasAndLeaseCleanup(t *testing.T) {
+	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+	if err != nil {
+		t.Skipf("Metal unavailable: %v", err)
+	}
+	defer pool.Close()
+
+	const size = 64 << 20 // 64 MiB FP16 tensor [4096, 8192]
+	slab, err := pool.Acquire(size)
+	if err != nil {
+		t.Fatalf("Acquire(64 MiB): %v", err)
+	}
+	defer slab.Release()
+
+	disconnected := make(chan []string, 1)
+	broker, err := xpctensor.NewBroker(xpctensor.BrokerOptions{
+		OnPeerDisconnect: func(_ uint64, released []string) {
+			disconnected <- released
+		},
+	})
+	if err != nil {
+		t.Fatalf("NewBroker: %v", err)
+	}
+	defer broker.Close()
+
+	desc := xpctensor.TensorDesc{
+		Name:       "model.layers.0.mlp",
+		Shape:      []int64{4096, 8192},
+		DType:      xpctensor.DTypeFloat16,
+		ByteLength: size,
+	}
+	if err := broker.Register(desc, slab.Surface()); err != nil {
+		t.Fatalf("Register: %v", err)
+	}
+
+	ep, err := broker.Endpoint()
+	if err != nil {
+		t.Fatalf("Endpoint: %v", err)
+	}
+	client, err := xpctensor.ConnectEndpoint(ep, xpctensor.ClientOptions{Pool: pool})
+	if err != nil {
+		t.Fatalf("ConnectEndpoint: %v", err)
+	}
+
+	list, err := client.List(context.Background())
+	if err != nil {
+		t.Fatalf("List: %v", err)
+	}
+	if len(list) != 1 || list[0].Name != desc.Name || list[0].ByteLength != size {
+		t.Fatalf("List() = %+v, want [%+v]", list, desc)
+	}
+
+	if _, err := client.Fetch(context.Background(), "nonexistent"); !errors.Is(err, xpctensor.ErrNotFound) {
+		t.Fatalf("Fetch(nonexistent) = %v, want ErrNotFound", err)
+	}
+
+	tensor, err := client.Fetch(context.Background(), desc.Name)
+	if err != nil {
+		t.Fatalf("Fetch: %v", err)
+	}
+
+	if tensor.Surface == 0 {
+		t.Fatal("tensor.Surface == 0")
+	}
+	if tensor.MetalBuffer.GetID() == 0 {
+		t.Fatal("tensor.MetalBuffer is nil")
+	}
+	if len(tensor.Bytes()) != size {
+		t.Fatalf("len(tensor.Bytes()) = %d, want %d", len(tensor.Bytes()), size)
+	}
+	if err := tensor.Verify(); err != nil {
+		t.Fatalf("tensor.Verify: %v", err)
+	}
+	if err := zerocopy.Check(slab.Bytes()[:size], tensor.Bytes()); err != nil {
+		t.Fatalf("zerocopy.Check(broker, client): %v", err)
+	}
+
+	if got := broker.LeaseCount(desc.Name); got != 1 {
+		t.Fatalf("LeaseCount = %d, want 1", got)
+	}
+	if got := iosurface.IOSurfaceGetUseCount(slab.Surface()); got < 1 {
+		t.Fatalf("IOSurfaceGetUseCount = %d, want >= 1", got)
+	}
+
+	// Simulate abrupt client disconnect (without closing tensor first):
+	// broker must reclaim the lease and decrement IOSurface use count.
+	if err := client.Close(); err != nil {
+		t.Fatalf("client.Close: %v", err)
+	}
+
+	select {
+	case released := <-disconnected:
+		if len(released) != 1 || released[0] != desc.Name {
+			t.Fatalf("released = %v, want [%s]", released, desc.Name)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("timed out waiting for broker peer disconnect cleanup")
+	}
+
+	if got := broker.LeaseCount(desc.Name); got != 0 {
+		t.Fatalf("LeaseCount after disconnect = %d, want 0", got)
+	}
+	if got := iosurface.IOSurfaceGetUseCount(slab.Surface()); got != 0 {
+		t.Fatalf("IOSurfaceGetUseCount after disconnect = %d, want 0", got)
+	}
+
+	_ = tensor.Close()
+}
+
+func TestClientAndBrokerErrors(t *testing.T) {
+	if _, err := xpctensor.Connect("", xpctensor.ClientOptions{}); err == nil {
+		t.Error("Connect empty name = nil, want error")
+	}
+	if _, err := xpctensor.ConnectEndpoint(xpc.Endpoint{}, xpctensor.ClientOptions{}); err == nil {
+		t.Error("ConnectEndpoint zero = nil, want error")
+	}
+
+	broker, err := xpctensor.NewBroker(xpctensor.BrokerOptions{})
+	if err != nil {
+		t.Fatalf("NewBroker: %v", err)
+	}
+	if err := broker.Close(); err != nil {
+		t.Fatalf("first Close: %v", err)
+	}
+	if err := broker.Close(); err != nil {
+		t.Fatalf("second Close: %v", err)
+	}
+	if _, err := broker.Endpoint(); !errors.Is(err, xpctensor.ErrClosed) {
+		t.Errorf("Endpoint after Close = %v, want ErrClosed", err)
+	}
+}
+
+func BenchmarkFetch64MiB(b *testing.B) {
+	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+	if err != nil {
+		b.Skipf("Metal unavailable: %v", err)
+	}
+	defer pool.Close()
+
+	const size = 64 << 20
+	slab, err := pool.Acquire(size)
+	if err != nil {
+		b.Fatalf("Acquire: %v", err)
+	}
+	defer slab.Release()
+
+	broker, err := xpctensor.NewBroker(xpctensor.BrokerOptions{})
+	if err != nil {
+		b.Fatalf("NewBroker: %v", err)
+	}
+	defer broker.Close()
+
+	desc := xpctensor.TensorDesc{
+		Name:       "bench.64m",
+		Shape:      []int64{4096, 8192},
+		DType:      xpctensor.DTypeFloat16,
+		ByteLength: size,
+	}
+	if err := broker.Register(desc, slab.Surface()); err != nil {
+		b.Fatalf("Register: %v", err)
+	}
+	ep, err := broker.Endpoint()
+	if err != nil {
+		b.Fatalf("Endpoint: %v", err)
+	}
+	client, err := xpctensor.ConnectEndpoint(ep, xpctensor.ClientOptions{Pool: pool})
+	if err != nil {
+		b.Fatalf("ConnectEndpoint: %v", err)
+	}
+	defer client.Close()
+
+	ctx := context.Background()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		tensor, err := client.Fetch(ctx, desc.Name)
+		if err != nil {
+			b.Fatalf("Fetch: %v", err)
+		}
+		_ = tensor.Close()
+	}
+}

@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package fskitbridge helps implement FSKit file systems in Go.
 //
 // An FSKit file system extension exposes three Objective-C classes: a file

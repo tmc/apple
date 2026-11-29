@@ -22,30 +22,40 @@ func getCoreMLMLComputePlanClass() CoreMLMLComputePlanClass {
 	return _CoreMLMLComputePlanClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLMLComputePlanClass returns the class object for CoreML.MLComputePlan.
 func GetCoreMLMLComputePlanClass() CoreMLMLComputePlanClass {
 	return getCoreMLMLComputePlanClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLComputePlanClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLMLComputePlanClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLMLComputePlanClass) Alloc() CoreMLMLComputePlan {
 	rv := objc.SendIfResponds[CoreMLMLComputePlan](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLComputePlan struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLMLComputePlanFromID constructs a [CoreMLMLComputePlan] from an objc.ID.
 func CoreMLMLComputePlanFromID(id objc.ID) CoreMLMLComputePlan {
 	return CoreMLMLComputePlan{objectivec.Object{ID: id}}
@@ -54,11 +64,15 @@ func CoreMLMLComputePlanFromID(id objc.ID) CoreMLMLComputePlan {
 // Ensure CoreMLMLComputePlan implements ICoreMLMLComputePlan.
 var _ ICoreMLMLComputePlan = CoreMLMLComputePlan{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLMLComputePlan] class.
 type ICoreMLMLComputePlan interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLComputePlan) Autorelease() CoreMLMLComputePlan {
 	rv := objc.SendIfResponds[CoreMLMLComputePlan](c.ID, objc.Sel("autorelease"))

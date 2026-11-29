@@ -22,26 +22,35 @@ func getVZCustomMMIODevicePluginBridgeClass() VZCustomMMIODevicePluginBridgeClas
 	return _VZCustomMMIODevicePluginBridgeClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZCustomMMIODevicePluginBridgeClass returns the class object for _VZCustomMMIODevicePluginBridge.
 func GetVZCustomMMIODevicePluginBridgeClass() VZCustomMMIODevicePluginBridgeClass {
 	return getVZCustomMMIODevicePluginBridgeClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZCustomMMIODevicePluginBridgeClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZCustomMMIODevicePluginBridgeClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZCustomMMIODevicePluginBridgeClass) Alloc() VZCustomMMIODevicePluginBridge {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginBridge](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZCustomMMIODevicePluginBridge.InitWithXPCConnectionPersonalityDictionaryPersonalityClassConnectionDelegateOptions]
@@ -49,6 +58,8 @@ type VZCustomMMIODevicePluginBridge struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZCustomMMIODevicePluginBridgeFromID constructs a [VZCustomMMIODevicePluginBridge] from an objc.ID.
 func VZCustomMMIODevicePluginBridgeFromID(id objc.ID) VZCustomMMIODevicePluginBridge {
 	return VZCustomMMIODevicePluginBridge{objectivec.Object{ID: id}}
@@ -57,6 +68,8 @@ func VZCustomMMIODevicePluginBridgeFromID(id objc.ID) VZCustomMMIODevicePluginBr
 // Ensure VZCustomMMIODevicePluginBridge implements IVZCustomMMIODevicePluginBridge.
 var _ IVZCustomMMIODevicePluginBridge = VZCustomMMIODevicePluginBridge{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZCustomMMIODevicePluginBridge] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZCustomMMIODevicePluginBridge interface {
 	InitWithXPCConnectionPersonalityDictionaryPersonalityClassConnectionDelegateOptions(xPCConnection objectivec.IObject, dictionary objectivec.IObject, class objc.Class, delegate objectivec.IObject, options objectivec.IObject) VZCustomMMIODevicePluginBridge
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZCustomMMIODevicePluginBridge) Init() VZCustomMMIODevicePluginBridge {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginBridge](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZCustomMMIODevicePluginBridge) Autorelease() VZCustomMMIODevicePluginBridge {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginBridge](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZCustomMMIODevicePluginBridge creates a new VZCustomMMIODevicePluginBridge instance.
 func NewVZCustomMMIODevicePluginBridge() VZCustomMMIODevicePluginBridge {
 	class := getVZCustomMMIODevicePluginBridgeClass()
@@ -89,12 +108,14 @@ func NewVZCustomMMIODevicePluginBridge() VZCustomMMIODevicePluginBridge {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZCustomMMIODevicePluginBridgeWithXPCConnectionPersonalityDictionaryPersonalityClassConnectionDelegateOptions(xPCConnection objectivec.IObject, dictionary objectivec.IObject, class objc.Class, delegate objectivec.IObject, options objectivec.IObject) VZCustomMMIODevicePluginBridge {
 	instance := getVZCustomMMIODevicePluginBridgeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCConnection:personalityDictionary:personalityClass:connectionDelegate:options:"), xPCConnection, dictionary, class, delegate, options)
 	return VZCustomMMIODevicePluginBridgeFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCustomMMIODevicePluginBridge) InitWithXPCConnectionPersonalityDictionaryPersonalityClassConnectionDelegateOptions(xPCConnection objectivec.IObject, dictionary objectivec.IObject, class objc.Class, delegate objectivec.IObject, options objectivec.IObject) VZCustomMMIODevicePluginBridge {
 	rv := objc.SendIfResponds[VZCustomMMIODevicePluginBridge](v.ID, objc.Sel("initWithXPCConnection:personalityDictionary:personalityClass:connectionDelegate:options:"), xPCConnection, dictionary, class, delegate, options)
 	return rv

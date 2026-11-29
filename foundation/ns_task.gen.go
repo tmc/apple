@@ -104,8 +104,7 @@ func (nc NSTaskClass) Alloc() NSTask {
 //
 // # Termination Handler
 //
-//   - [NSTask.TerminationHandler]: A completion block the system invokes when the task completes.
-//   - [NSTask.SetTerminationHandler]
+//   - [NSTask.SetTerminationHandler]: A completion block the system invokes when the task completes.
 //
 // # Deprecated
 //
@@ -176,8 +175,7 @@ func NSTaskFromID(id objc.ID) NSTask {
 //
 // # Termination Handler
 //
-//   - [INSTask.TerminationHandler]: A completion block the system invokes when the task completes.
-//   - [INSTask.SetTerminationHandler]
+//   - [INSTask.SetTerminationHandler]: A completion block the system invokes when the task completes.
 //
 // # Deprecated
 //
@@ -254,7 +252,6 @@ type INSTask interface {
 	// Topic: Termination Handler
 
 	// A completion block the system invokes when the task completes.
-	TerminationHandler() TaskHandler
 	SetTerminationHandler(value TaskHandler)
 
 	// Topic: Deprecated
@@ -425,7 +422,8 @@ func (t NSTask) WaitUntilExit() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/run(_:arguments:terminationHandler:)
 func (_NSTaskClass NSTaskClass) LaunchedTaskWithExecutableURLArgumentsErrorTerminationHandler(url INSURL, arguments []string, error_ *objc.ID, terminationHandler TaskHandler) NSTask {
-	_block3, _ := NewTaskBlock(terminationHandler)
+	_block3, _cleanup3 := NewTaskBlock(terminationHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](objc.ID(_NSTaskClass.class), objc.Sel("launchedTaskWithExecutableURL:arguments:error:terminationHandler:"), url, arguments, error_, _block3)
 	return NSTaskFromID(rv)
 }
@@ -639,11 +637,6 @@ func (t NSTask) SetStandardOutput(value objectivec.IObject) {
 // [NSTask.WaitUntilExit] returning.
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/terminationHandler
-func (t NSTask) TerminationHandler() TaskHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("terminationHandler"))
-	_ = rv
-	return nil
-}
 func (t NSTask) SetTerminationHandler(value TaskHandler) {
 	block, cleanup := NewTaskBlock(value)
 	defer cleanup()

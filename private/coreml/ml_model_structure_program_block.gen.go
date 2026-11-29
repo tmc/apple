@@ -3,99 +3,30 @@
 package coreml
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLModelStructureProgramBlock] class.
-var (
-	_MLModelStructureProgramBlockClass     MLModelStructureProgramBlockClass
-	_MLModelStructureProgramBlockClassOnce sync.Once
-)
-
-func getMLModelStructureProgramBlockClass() MLModelStructureProgramBlockClass {
-	_MLModelStructureProgramBlockClassOnce.Do(func() {
-		_MLModelStructureProgramBlockClass = MLModelStructureProgramBlockClass{class: objc.GetClass("MLModelStructureProgramBlock")}
-	})
-	return _MLModelStructureProgramBlockClass
-}
-
-// GetMLModelStructureProgramBlockClass returns the class object for MLModelStructureProgramBlock.
-func GetMLModelStructureProgramBlockClass() MLModelStructureProgramBlockClass {
-	return getMLModelStructureProgramBlockClass()
-}
-
-type MLModelStructureProgramBlockClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLModelStructureProgramBlockClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLModelStructureProgramBlockClass) Alloc() MLModelStructureProgramBlock {
-	rv := objc.SendIfResponds[MLModelStructureProgramBlock](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLModelStructureProgramBlock extends [publicapi.MLModelStructureProgramBlock] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLModelStructureProgramBlock{MLModelStructureProgramBlock: x}
+//
 // # Methods
 //
 //   - [MLModelStructureProgramBlock.InitWithInputsOutputNamesOperations]
 type MLModelStructureProgramBlock struct {
-	objectivec.Object
+	publicapi.MLModelStructureProgramBlock
 }
 
-// MLModelStructureProgramBlockFromID constructs a [MLModelStructureProgramBlock] from an objc.ID.
-func MLModelStructureProgramBlockFromID(id objc.ID) MLModelStructureProgramBlock {
-	return MLModelStructureProgramBlock{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLModelStructureProgramBlock = MLModelStructureProgramBlock{}
 
-// Ensure MLModelStructureProgramBlock implements IMLModelStructureProgramBlock.
-var _ IMLModelStructureProgramBlock = MLModelStructureProgramBlock{}
-
-// An interface definition for the [MLModelStructureProgramBlock] class.
-//
-// # Methods
-//
-//   - [IMLModelStructureProgramBlock.InitWithInputsOutputNamesOperations]
-type IMLModelStructureProgramBlock interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithInputsOutputNamesOperations(inputs objectivec.IObject, names objectivec.IObject, operations objectivec.IObject) MLModelStructureProgramBlock
-}
-
-// Init initializes the instance.
-func (m MLModelStructureProgramBlock) Init() MLModelStructureProgramBlock {
-	rv := objc.SendIfResponds[MLModelStructureProgramBlock](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLModelStructureProgramBlock) Autorelease() MLModelStructureProgramBlock {
-	rv := objc.SendIfResponds[MLModelStructureProgramBlock](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLModelStructureProgramBlock creates a new MLModelStructureProgramBlock instance.
-func NewMLModelStructureProgramBlock() MLModelStructureProgramBlock {
-	class := getMLModelStructureProgramBlockClass()
-	rv := objc.SendIfResponds[MLModelStructureProgramBlock](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLModelStructureProgramBlockWithInputsOutputNamesOperations(inputs objectivec.IObject, names objectivec.IObject, operations objectivec.IObject) MLModelStructureProgramBlock {
-	instance := getMLModelStructureProgramBlockClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInputs:outputNames:operations:"), inputs, names, operations)
-	return MLModelStructureProgramBlockFromID(rv)
-}
-
-func (m MLModelStructureProgramBlock) InitWithInputsOutputNamesOperations(inputs objectivec.IObject, names objectivec.IObject, operations objectivec.IObject) MLModelStructureProgramBlock {
-	rv := objc.SendIfResponds[MLModelStructureProgramBlock](m.ID, objc.Sel("initWithInputs:outputNames:operations:"), inputs, names, operations)
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelStructureProgramBlock) InitWithInputsOutputNamesOperations(inputs objectivec.IObject, names objectivec.IObject, operations objectivec.IObject) publicapi.MLModelStructureProgramBlock {
+	rv := objc.SendIfResponds[publicapi.MLModelStructureProgramBlock](m.ID, objc.Sel("initWithInputs:outputNames:operations:"), inputs, names, operations)
 	return rv
 }

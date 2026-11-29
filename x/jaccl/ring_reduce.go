@@ -21,15 +21,56 @@ func reduceRing(dst, gathered []byte, size, blockSize int, dtype DType, op Reduc
 		return nil
 	}
 	chunkSize, split, reverse := ringReductionPlan(count, size, wires, blockSize)
-	for element := 0; element < count; element++ {
-		chunk, offset := element/chunkSize, element%chunkSize
-		start, step := (chunk+1)%size, 1
-		if reverse || offset < split {
-			start, step = (chunk+size-1)%size, -1
+	for chunkStart := 0; chunkStart < count; chunkStart += chunkSize {
+		chunk := chunkStart / chunkSize
+		chunkEnd := min(chunkStart+chunkSize, count)
+		if reverse {
+			if err := reduceRingRange(dst, gathered, size, blockSize, width, chunkStart, chunkEnd, (chunk+size-1)%size, -1, dtype, op); err != nil {
+				return err
+			}
+			continue
 		}
+		mid := min(chunkStart+split, chunkEnd)
+		if err := reduceRingRange(dst, gathered, size, blockSize, width, chunkStart, mid, (chunk+size-1)%size, -1, dtype, op); err != nil {
+			return err
+		}
+		if mid < chunkEnd {
+			if err := reduceRingRange(dst, gathered, size, blockSize, width, mid, chunkEnd, (chunk+1)%size, 1, dtype, op); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// reduceRingRange reduces elements [loElem, hiElem) in the exact right-associated
+// ring order (start + step*(size-1) folded leftward to start) using NEON fused
+// kernels where available.
+func reduceRingRange(dst, gathered []byte, size, blockSize, width, loElem, hiElem, start, step int, dtype DType, op ReduceOp) error {
+	if loElem >= hiElem {
+		return nil
+	}
+	loB := loElem * width
+	hiB := hiElem * width
+	out := dst[loB:hiB]
+	last := (start + step*(size-1) + size) % size
+	prev := (start + step*(size-2) + size) % size
+	handled, err := fuseReduce(out, gathered[prev*blockSize+loB:prev*blockSize+hiB], gathered[last*blockSize+loB:last*blockSize+hiB], dtype, op)
+	if err != nil {
+		return err
+	}
+	if handled {
+		for rank := size - 3; rank >= 0; rank-- {
+			peer := (start + step*rank + size) % size
+			if _, err := fuseReduce(out, gathered[peer*blockSize+loB:peer*blockSize+hiB], out, dtype, op); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	for element := loElem; element < hiElem; element++ {
 		byteOffset := element * width
 		var accumulated [8]byte
-		last := (start + step*(size-1) + size) % size
 		copy(accumulated[:width], gathered[last*blockSize+byteOffset:last*blockSize+byteOffset+width])
 		for rank := size - 2; rank >= 0; rank-- {
 			peer := (start + step*rank + size) % size

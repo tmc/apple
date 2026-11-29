@@ -3,165 +3,91 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacPlatformConfiguration] class.
-var (
-	_VZMacPlatformConfigurationClass     VZMacPlatformConfigurationClass
-	_VZMacPlatformConfigurationClassOnce sync.Once
-)
-
-func getVZMacPlatformConfigurationClass() VZMacPlatformConfigurationClass {
-	_VZMacPlatformConfigurationClassOnce.Do(func() {
-		_VZMacPlatformConfigurationClass = VZMacPlatformConfigurationClass{class: objc.GetClass("VZMacPlatformConfiguration")}
-	})
-	return _VZMacPlatformConfigurationClass
-}
-
-// GetVZMacPlatformConfigurationClass returns the class object for VZMacPlatformConfiguration.
-func GetVZMacPlatformConfigurationClass() VZMacPlatformConfigurationClass {
-	return getVZMacPlatformConfigurationClass()
-}
-
-type VZMacPlatformConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacPlatformConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacPlatformConfigurationClass) Alloc() VZMacPlatformConfiguration {
-	rv := objc.SendIfResponds[VZMacPlatformConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacPlatformConfiguration extends [publicapi.VZMacPlatformConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacPlatformConfiguration{VZMacPlatformConfiguration: x}
+//
 // # Methods
 //
-//   - [VZMacPlatformConfiguration._guestEncryptionWrappingKey]
-//   - [VZMacPlatformConfiguration.Set_guestEncryptionWrappingKey]
-//   - [VZMacPlatformConfiguration._hostAttributeShareOptions]
-//   - [VZMacPlatformConfiguration.Set_hostAttributeShareOptions]
-//   - [VZMacPlatformConfiguration._remoteServiceDiscoveryConfiguration]
-//   - [VZMacPlatformConfiguration.Set_remoteServiceDiscoveryConfiguration]
 //   - [VZMacPlatformConfiguration._setFairPlayEnabled]
+//   - [VZMacPlatformConfiguration.SetFairPlayEnabled]
+//   - [VZMacPlatformConfiguration.CanSetFairPlayEnabled]
 //   - [VZMacPlatformConfiguration._setFakeEncryptionEnabled]
+//   - [VZMacPlatformConfiguration.SetFakeEncryptionEnabled]
+//   - [VZMacPlatformConfiguration.CanSetFakeEncryptionEnabled]
 //   - [VZMacPlatformConfiguration._setGuestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration.SetGuestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration.CanSetGuestEncryptionWrappingKey]
 //   - [VZMacPlatformConfiguration._setHostAttributeShareOptions]
+//   - [VZMacPlatformConfiguration.SetHostAttributeShareOptions]
+//   - [VZMacPlatformConfiguration.CanSetHostAttributeShareOptions]
 //   - [VZMacPlatformConfiguration._setProductionModeEnabled]
+//   - [VZMacPlatformConfiguration.SetProductionModeEnabled]
+//   - [VZMacPlatformConfiguration.CanSetProductionModeEnabled]
 //   - [VZMacPlatformConfiguration._setRemoteServiceDiscoveryConfiguration]
+//   - [VZMacPlatformConfiguration.SetRemoteServiceDiscoveryConfiguration]
+//   - [VZMacPlatformConfiguration.CanSetRemoteServiceDiscoveryConfiguration]
 //   - [VZMacPlatformConfiguration._setSIODescramblerEnabled]
+//   - [VZMacPlatformConfiguration.SetSIODescramblerEnabled]
+//   - [VZMacPlatformConfiguration.CanSetSIODescramblerEnabled]
 //   - [VZMacPlatformConfiguration._setStrongIdentityEnabled]
+//   - [VZMacPlatformConfiguration.SetStrongIdentityEnabled]
+//   - [VZMacPlatformConfiguration.CanSetStrongIdentityEnabled]
 //   - [VZMacPlatformConfiguration._fairPlayEnabled]
+//   - [VZMacPlatformConfiguration.CanFairPlayEnabled]
+//   - [VZMacPlatformConfiguration.FairPlayEnabled]
 //   - [VZMacPlatformConfiguration.Set_fairPlayEnabled]
 //   - [VZMacPlatformConfiguration._fakeEncryptionEnabled]
+//   - [VZMacPlatformConfiguration.CanFakeEncryptionEnabled]
+//   - [VZMacPlatformConfiguration.FakeEncryptionEnabled]
 //   - [VZMacPlatformConfiguration.Set_fakeEncryptionEnabled]
+//   - [VZMacPlatformConfiguration._guestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration.CanGuestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration.GuestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration.Set_guestEncryptionWrappingKey]
+//   - [VZMacPlatformConfiguration._hostAttributeShareOptions]
+//   - [VZMacPlatformConfiguration.CanHostAttributeShareOptions]
+//   - [VZMacPlatformConfiguration.HostAttributeShareOptions]
+//   - [VZMacPlatformConfiguration.Set_hostAttributeShareOptions]
 //   - [VZMacPlatformConfiguration._productionModeEnabled]
+//   - [VZMacPlatformConfiguration.CanProductionModeEnabled]
+//   - [VZMacPlatformConfiguration.ProductionModeEnabled]
 //   - [VZMacPlatformConfiguration.Set_productionModeEnabled]
+//   - [VZMacPlatformConfiguration._remoteServiceDiscoveryConfiguration]
+//   - [VZMacPlatformConfiguration.CanRemoteServiceDiscoveryConfiguration]
+//   - [VZMacPlatformConfiguration.RemoteServiceDiscoveryConfiguration]
+//   - [VZMacPlatformConfiguration.Set_remoteServiceDiscoveryConfiguration]
 //   - [VZMacPlatformConfiguration._sioDescramblerEnabled]
+//   - [VZMacPlatformConfiguration.CanSioDescramblerEnabled]
+//   - [VZMacPlatformConfiguration.SioDescramblerEnabled]
 //   - [VZMacPlatformConfiguration.Set_sioDescramblerEnabled]
+//   - [VZMacPlatformConfiguration.CanSetSioDescramblerEnabled]
+//   - [VZMacPlatformConfiguration.SetSioDescramblerEnabled]
 //   - [VZMacPlatformConfiguration._strongIdentityEnabled]
+//   - [VZMacPlatformConfiguration.CanStrongIdentityEnabled]
+//   - [VZMacPlatformConfiguration.StrongIdentityEnabled]
 //   - [VZMacPlatformConfiguration.Set_strongIdentityEnabled]
 type VZMacPlatformConfiguration struct {
-	VZPlatformConfiguration
+	publicapi.VZMacPlatformConfiguration
 }
 
-// VZMacPlatformConfigurationFromID constructs a [VZMacPlatformConfiguration] from an objc.ID.
-func VZMacPlatformConfigurationFromID(id objc.ID) VZMacPlatformConfiguration {
-	return VZMacPlatformConfiguration{VZPlatformConfiguration: VZPlatformConfigurationFromID(id)}
-}
-
-// Ensure VZMacPlatformConfiguration implements IVZMacPlatformConfiguration.
-var _ IVZMacPlatformConfiguration = VZMacPlatformConfiguration{}
-
-// An interface definition for the [VZMacPlatformConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZMacPlatformConfiguration._guestEncryptionWrappingKey]
-//   - [IVZMacPlatformConfiguration.Set_guestEncryptionWrappingKey]
-//   - [IVZMacPlatformConfiguration._hostAttributeShareOptions]
-//   - [IVZMacPlatformConfiguration.Set_hostAttributeShareOptions]
-//   - [IVZMacPlatformConfiguration._remoteServiceDiscoveryConfiguration]
-//   - [IVZMacPlatformConfiguration.Set_remoteServiceDiscoveryConfiguration]
-//   - [IVZMacPlatformConfiguration._setFairPlayEnabled]
-//   - [IVZMacPlatformConfiguration._setFakeEncryptionEnabled]
-//   - [IVZMacPlatformConfiguration._setGuestEncryptionWrappingKey]
-//   - [IVZMacPlatformConfiguration._setHostAttributeShareOptions]
-//   - [IVZMacPlatformConfiguration._setProductionModeEnabled]
-//   - [IVZMacPlatformConfiguration._setRemoteServiceDiscoveryConfiguration]
-//   - [IVZMacPlatformConfiguration._setSIODescramblerEnabled]
-//   - [IVZMacPlatformConfiguration._setStrongIdentityEnabled]
-//   - [IVZMacPlatformConfiguration._fairPlayEnabled]
-//   - [IVZMacPlatformConfiguration.Set_fairPlayEnabled]
-//   - [IVZMacPlatformConfiguration._fakeEncryptionEnabled]
-//   - [IVZMacPlatformConfiguration.Set_fakeEncryptionEnabled]
-//   - [IVZMacPlatformConfiguration._productionModeEnabled]
-//   - [IVZMacPlatformConfiguration.Set_productionModeEnabled]
-//   - [IVZMacPlatformConfiguration._sioDescramblerEnabled]
-//   - [IVZMacPlatformConfiguration.Set_sioDescramblerEnabled]
-//   - [IVZMacPlatformConfiguration._strongIdentityEnabled]
-//   - [IVZMacPlatformConfiguration.Set_strongIdentityEnabled]
-type IVZMacPlatformConfiguration interface {
-	IVZPlatformConfiguration
-
-	// Topic: Methods
-
-	_guestEncryptionWrappingKey() IVZWrappingKey
-	Set_guestEncryptionWrappingKey(value IVZWrappingKey)
-	_hostAttributeShareOptions() uint64
-	Set_hostAttributeShareOptions(value uint64)
-	_remoteServiceDiscoveryConfiguration() IVZMacRemoteServiceDiscoveryConfiguration
-	Set_remoteServiceDiscoveryConfiguration(value IVZMacRemoteServiceDiscoveryConfiguration)
-	_setFairPlayEnabled(enabled bool)
-	_setFakeEncryptionEnabled(enabled bool)
-	_setGuestEncryptionWrappingKey(key objectivec.IObject)
-	_setHostAttributeShareOptions(options uint64)
-	_setProductionModeEnabled(enabled bool)
-	_setRemoteServiceDiscoveryConfiguration(configuration objectivec.IObject)
-	_setSIODescramblerEnabled(enabled bool)
-	_setStrongIdentityEnabled(enabled bool)
-	_fairPlayEnabled() bool
-	Set_fairPlayEnabled(value bool)
-	_fakeEncryptionEnabled() bool
-	Set_fakeEncryptionEnabled(value bool)
-	_productionModeEnabled() bool
-	Set_productionModeEnabled(value bool)
-	_sioDescramblerEnabled() bool
-	Set_sioDescramblerEnabled(value bool)
-	_strongIdentityEnabled() bool
-	Set_strongIdentityEnabled(value bool)
-}
-
-// Init initializes the instance.
-func (v VZMacPlatformConfiguration) Init() VZMacPlatformConfiguration {
-	rv := objc.SendIfResponds[VZMacPlatformConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacPlatformConfiguration) Autorelease() VZMacPlatformConfiguration {
-	rv := objc.SendIfResponds[VZMacPlatformConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacPlatformConfiguration creates a new VZMacPlatformConfiguration instance.
-func NewVZMacPlatformConfiguration() VZMacPlatformConfiguration {
-	class := getVZMacPlatformConfigurationClass()
-	rv := objc.SendIfResponds[VZMacPlatformConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacPlatformConfiguration = VZMacPlatformConfiguration{}
 
 func (v VZMacPlatformConfiguration) _setFairPlayEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFairPlayEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetFairPlayEnabled is an exported wrapper for the private method _setFairPlayEnabled.
 func (v VZMacPlatformConfiguration) SetFairPlayEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFairPlayEnabled:")) {
@@ -172,6 +98,8 @@ func (v VZMacPlatformConfiguration) SetFairPlayEnabled(enabled bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetFairPlayEnabled reports whether the receiver responds to the private selector _setFairPlayEnabled:.
 func (v VZMacPlatformConfiguration) CanSetFairPlayEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFairPlayEnabled:"))
@@ -180,6 +108,8 @@ func (v VZMacPlatformConfiguration) _setFakeEncryptionEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFakeEncryptionEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetFakeEncryptionEnabled is an exported wrapper for the private method _setFakeEncryptionEnabled.
 func (v VZMacPlatformConfiguration) SetFakeEncryptionEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFakeEncryptionEnabled:")) {
@@ -190,6 +120,8 @@ func (v VZMacPlatformConfiguration) SetFakeEncryptionEnabled(enabled bool) error
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetFakeEncryptionEnabled reports whether the receiver responds to the private selector _setFakeEncryptionEnabled:.
 func (v VZMacPlatformConfiguration) CanSetFakeEncryptionEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFakeEncryptionEnabled:"))
@@ -198,6 +130,8 @@ func (v VZMacPlatformConfiguration) _setGuestEncryptionWrappingKey(key objective
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"), key)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetGuestEncryptionWrappingKey is an exported wrapper for the private method _setGuestEncryptionWrappingKey.
 func (v VZMacPlatformConfiguration) SetGuestEncryptionWrappingKey(key objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setGuestEncryptionWrappingKey:")) {
@@ -208,6 +142,8 @@ func (v VZMacPlatformConfiguration) SetGuestEncryptionWrappingKey(key objectivec
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetGuestEncryptionWrappingKey reports whether the receiver responds to the private selector _setGuestEncryptionWrappingKey:.
 func (v VZMacPlatformConfiguration) CanSetGuestEncryptionWrappingKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"))
@@ -216,6 +152,8 @@ func (v VZMacPlatformConfiguration) _setHostAttributeShareOptions(options uint64
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHostAttributeShareOptions:"), options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetHostAttributeShareOptions is an exported wrapper for the private method _setHostAttributeShareOptions.
 func (v VZMacPlatformConfiguration) SetHostAttributeShareOptions(options uint64) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setHostAttributeShareOptions:")) {
@@ -226,6 +164,8 @@ func (v VZMacPlatformConfiguration) SetHostAttributeShareOptions(options uint64)
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetHostAttributeShareOptions reports whether the receiver responds to the private selector _setHostAttributeShareOptions:.
 func (v VZMacPlatformConfiguration) CanSetHostAttributeShareOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setHostAttributeShareOptions:"))
@@ -234,6 +174,8 @@ func (v VZMacPlatformConfiguration) _setProductionModeEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setProductionModeEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetProductionModeEnabled is an exported wrapper for the private method _setProductionModeEnabled.
 func (v VZMacPlatformConfiguration) SetProductionModeEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setProductionModeEnabled:")) {
@@ -244,6 +186,8 @@ func (v VZMacPlatformConfiguration) SetProductionModeEnabled(enabled bool) error
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetProductionModeEnabled reports whether the receiver responds to the private selector _setProductionModeEnabled:.
 func (v VZMacPlatformConfiguration) CanSetProductionModeEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setProductionModeEnabled:"))
@@ -252,6 +196,8 @@ func (v VZMacPlatformConfiguration) _setRemoteServiceDiscoveryConfiguration(conf
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"), configuration)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetRemoteServiceDiscoveryConfiguration is an exported wrapper for the private method _setRemoteServiceDiscoveryConfiguration.
 func (v VZMacPlatformConfiguration) SetRemoteServiceDiscoveryConfiguration(configuration objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:")) {
@@ -262,6 +208,8 @@ func (v VZMacPlatformConfiguration) SetRemoteServiceDiscoveryConfiguration(confi
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetRemoteServiceDiscoveryConfiguration reports whether the receiver responds to the private selector _setRemoteServiceDiscoveryConfiguration:.
 func (v VZMacPlatformConfiguration) CanSetRemoteServiceDiscoveryConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"))
@@ -270,6 +218,8 @@ func (v VZMacPlatformConfiguration) _setSIODescramblerEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSIODescramblerEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSIODescramblerEnabled is an exported wrapper for the private method _setSIODescramblerEnabled.
 func (v VZMacPlatformConfiguration) SetSIODescramblerEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:")) {
@@ -280,6 +230,8 @@ func (v VZMacPlatformConfiguration) SetSIODescramblerEnabled(enabled bool) error
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetSIODescramblerEnabled reports whether the receiver responds to the private selector _setSIODescramblerEnabled:.
 func (v VZMacPlatformConfiguration) CanSetSIODescramblerEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:"))
@@ -288,6 +240,8 @@ func (v VZMacPlatformConfiguration) _setStrongIdentityEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStrongIdentityEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetStrongIdentityEnabled is an exported wrapper for the private method _setStrongIdentityEnabled.
 func (v VZMacPlatformConfiguration) SetStrongIdentityEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setStrongIdentityEnabled:")) {
@@ -298,6 +252,8 @@ func (v VZMacPlatformConfiguration) SetStrongIdentityEnabled(enabled bool) error
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetStrongIdentityEnabled reports whether the receiver responds to the private selector _setStrongIdentityEnabled:.
 func (v VZMacPlatformConfiguration) CanSetStrongIdentityEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setStrongIdentityEnabled:"))
@@ -308,11 +264,15 @@ func (v VZMacPlatformConfiguration) _fairPlayEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFairPlayEnabled reports whether the receiver responds to the private selector _isFairPlayEnabled.
 func (v VZMacPlatformConfiguration) CanFairPlayEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FairPlayEnabled is an exported wrapper for the private property _fairPlayEnabled.
 func (v VZMacPlatformConfiguration) FairPlayEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFairPlayEnabled")) {
@@ -320,6 +280,8 @@ func (v VZMacPlatformConfiguration) FairPlayEnabled() (bool, error) {
 	}
 	return v._fairPlayEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_fairPlayEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFairPlayEnabled:"), value)
 }
@@ -328,11 +290,15 @@ func (v VZMacPlatformConfiguration) _fakeEncryptionEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFakeEncryptionEnabled reports whether the receiver responds to the private selector _isFakeEncryptionEnabled.
 func (v VZMacPlatformConfiguration) CanFakeEncryptionEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FakeEncryptionEnabled is an exported wrapper for the private property _fakeEncryptionEnabled.
 func (v VZMacPlatformConfiguration) FakeEncryptionEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isFakeEncryptionEnabled")) {
@@ -340,6 +306,8 @@ func (v VZMacPlatformConfiguration) FakeEncryptionEnabled() (bool, error) {
 	}
 	return v._fakeEncryptionEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_fakeEncryptionEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFakeEncryptionEnabled:"), value)
 }
@@ -348,11 +316,15 @@ func (v VZMacPlatformConfiguration) _guestEncryptionWrappingKey() IVZWrappingKey
 	return VZWrappingKeyFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGuestEncryptionWrappingKey reports whether the receiver responds to the private selector _guestEncryptionWrappingKey.
 func (v VZMacPlatformConfiguration) CanGuestEncryptionWrappingKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_guestEncryptionWrappingKey"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GuestEncryptionWrappingKey is an exported wrapper for the private property _guestEncryptionWrappingKey.
 func (v VZMacPlatformConfiguration) GuestEncryptionWrappingKey() (IVZWrappingKey, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_guestEncryptionWrappingKey")) {
@@ -360,6 +332,8 @@ func (v VZMacPlatformConfiguration) GuestEncryptionWrappingKey() (IVZWrappingKey
 	}
 	return v._guestEncryptionWrappingKey(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_guestEncryptionWrappingKey(value IVZWrappingKey) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"), value)
 }
@@ -368,11 +342,15 @@ func (v VZMacPlatformConfiguration) _hostAttributeShareOptions() uint64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanHostAttributeShareOptions reports whether the receiver responds to the private selector _hostAttributeShareOptions.
 func (v VZMacPlatformConfiguration) CanHostAttributeShareOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_hostAttributeShareOptions"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // HostAttributeShareOptions is an exported wrapper for the private property _hostAttributeShareOptions.
 func (v VZMacPlatformConfiguration) HostAttributeShareOptions() (uint64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_hostAttributeShareOptions")) {
@@ -380,6 +358,8 @@ func (v VZMacPlatformConfiguration) HostAttributeShareOptions() (uint64, error) 
 	}
 	return v._hostAttributeShareOptions(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_hostAttributeShareOptions(value uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHostAttributeShareOptions:"), value)
 }
@@ -388,11 +368,15 @@ func (v VZMacPlatformConfiguration) _productionModeEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanProductionModeEnabled reports whether the receiver responds to the private selector _isProductionModeEnabled.
 func (v VZMacPlatformConfiguration) CanProductionModeEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ProductionModeEnabled is an exported wrapper for the private property _productionModeEnabled.
 func (v VZMacPlatformConfiguration) ProductionModeEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isProductionModeEnabled")) {
@@ -400,6 +384,8 @@ func (v VZMacPlatformConfiguration) ProductionModeEnabled() (bool, error) {
 	}
 	return v._productionModeEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_productionModeEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setProductionModeEnabled:"), value)
 }
@@ -408,11 +394,15 @@ func (v VZMacPlatformConfiguration) _remoteServiceDiscoveryConfiguration() IVZMa
 	return VZMacRemoteServiceDiscoveryConfigurationFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanRemoteServiceDiscoveryConfiguration reports whether the receiver responds to the private selector _remoteServiceDiscoveryConfiguration.
 func (v VZMacPlatformConfiguration) CanRemoteServiceDiscoveryConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_remoteServiceDiscoveryConfiguration"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RemoteServiceDiscoveryConfiguration is an exported wrapper for the private property _remoteServiceDiscoveryConfiguration.
 func (v VZMacPlatformConfiguration) RemoteServiceDiscoveryConfiguration() (IVZMacRemoteServiceDiscoveryConfiguration, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_remoteServiceDiscoveryConfiguration")) {
@@ -420,6 +410,8 @@ func (v VZMacPlatformConfiguration) RemoteServiceDiscoveryConfiguration() (IVZMa
 	}
 	return v._remoteServiceDiscoveryConfiguration(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_remoteServiceDiscoveryConfiguration(value IVZMacRemoteServiceDiscoveryConfiguration) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"), value)
 }
@@ -428,11 +420,15 @@ func (v VZMacPlatformConfiguration) _sioDescramblerEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSioDescramblerEnabled reports whether the receiver responds to the private selector _isSIODescramblerEnabled.
 func (v VZMacPlatformConfiguration) CanSioDescramblerEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SioDescramblerEnabled is an exported wrapper for the private property _sioDescramblerEnabled.
 func (v VZMacPlatformConfiguration) SioDescramblerEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isSIODescramblerEnabled")) {
@@ -440,15 +436,21 @@ func (v VZMacPlatformConfiguration) SioDescramblerEnabled() (bool, error) {
 	}
 	return v._sioDescramblerEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_sioDescramblerEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSIODescramblerEnabled:"), value)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetSioDescramblerEnabled reports whether the receiver responds to the private selector _setSIODescramblerEnabled:.
 func (v VZMacPlatformConfiguration) CanSetSioDescramblerEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSioDescramblerEnabled is an exported wrapper for the private property setter Set_sioDescramblerEnabled.
 func (v VZMacPlatformConfiguration) SetSioDescramblerEnabled(value bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:")) {
@@ -462,11 +464,15 @@ func (v VZMacPlatformConfiguration) _strongIdentityEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanStrongIdentityEnabled reports whether the receiver responds to the private selector _isStrongIdentityEnabled.
 func (v VZMacPlatformConfiguration) CanStrongIdentityEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StrongIdentityEnabled is an exported wrapper for the private property _strongIdentityEnabled.
 func (v VZMacPlatformConfiguration) StrongIdentityEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_isStrongIdentityEnabled")) {
@@ -474,6 +480,8 @@ func (v VZMacPlatformConfiguration) StrongIdentityEnabled() (bool, error) {
 	}
 	return v._strongIdentityEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacPlatformConfiguration) Set_strongIdentityEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStrongIdentityEnabled:"), value)
 }

@@ -71,14 +71,16 @@ func (o NSXPCProxyCreatingObject) RemoteObjectProxy() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCProxyCreating/remoteObjectProxyWithErrorHandler(_:)
 func (o NSXPCProxyCreatingObject) RemoteObjectProxyWithErrorHandler(handler ErrorHandler) objectivec.IObject {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("remoteObjectProxyWithErrorHandler:"), _block0)
 	return objectivec.Object{ID: rv}
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCProxyCreating/synchronousRemoteObjectProxyWithErrorHandler(_:)
 func (o NSXPCProxyCreatingObject) SynchronousRemoteObjectProxyWithErrorHandler(handler ErrorHandler) objectivec.IObject {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("synchronousRemoteObjectProxyWithErrorHandler:"), _block0)
 	return objectivec.Object{ID: rv}
 }

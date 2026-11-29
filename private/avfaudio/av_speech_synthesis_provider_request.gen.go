@@ -5,9 +5,9 @@ package avfaudio
 import (
 	"sync"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [AVSpeechSynthesisProviderRequest] class.
@@ -23,111 +23,68 @@ func getAVSpeechSynthesisProviderRequestClass() AVSpeechSynthesisProviderRequest
 	return _AVSpeechSynthesisProviderRequestClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVSpeechSynthesisProviderRequestClass returns the class object for AVSpeechSynthesisProviderRequest.
 func GetAVSpeechSynthesisProviderRequestClass() AVSpeechSynthesisProviderRequestClass {
 	return getAVSpeechSynthesisProviderRequestClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVSpeechSynthesisProviderRequestClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVSpeechSynthesisProviderRequestClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVSpeechSynthesisProviderRequestClass) Alloc() AVSpeechSynthesisProviderRequest {
-	rv := objc.SendIfResponds[AVSpeechSynthesisProviderRequest](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVSpeechSynthesisProviderRequest extends [publicapi.AVSpeechSynthesisProviderRequest] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVSpeechSynthesisProviderRequest{AVSpeechSynthesisProviderRequest: x}
+//
 // # Methods
 //
 //   - [AVSpeechSynthesisProviderRequest.JobIdentifier]
 //   - [AVSpeechSynthesisProviderRequest.SetJobIdentifier]
-//   - [AVSpeechSynthesisProviderRequest.SsmlRepresentation]
 //   - [AVSpeechSynthesisProviderRequest.SetSsmlRepresentation]
-//   - [AVSpeechSynthesisProviderRequest.Voice]
 //   - [AVSpeechSynthesisProviderRequest.SetVoice]
 type AVSpeechSynthesisProviderRequest struct {
-	objectivec.Object
+	publicapi.AVSpeechSynthesisProviderRequest
 }
 
-// AVSpeechSynthesisProviderRequestFromID constructs a [AVSpeechSynthesisProviderRequest] from an objc.ID.
-func AVSpeechSynthesisProviderRequestFromID(id objc.ID) AVSpeechSynthesisProviderRequest {
-	return AVSpeechSynthesisProviderRequest{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVSpeechSynthesisProviderRequest = AVSpeechSynthesisProviderRequest{}
 
-// Ensure AVSpeechSynthesisProviderRequest implements IAVSpeechSynthesisProviderRequest.
-var _ IAVSpeechSynthesisProviderRequest = AVSpeechSynthesisProviderRequest{}
-
-// An interface definition for the [AVSpeechSynthesisProviderRequest] class.
-//
-// # Methods
-//
-//   - [IAVSpeechSynthesisProviderRequest.JobIdentifier]
-//   - [IAVSpeechSynthesisProviderRequest.SetJobIdentifier]
-//   - [IAVSpeechSynthesisProviderRequest.SsmlRepresentation]
-//   - [IAVSpeechSynthesisProviderRequest.SetSsmlRepresentation]
-//   - [IAVSpeechSynthesisProviderRequest.Voice]
-//   - [IAVSpeechSynthesisProviderRequest.SetVoice]
-type IAVSpeechSynthesisProviderRequest interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	JobIdentifier() string
-	SetJobIdentifier(value string)
-	SsmlRepresentation() string
-	SetSsmlRepresentation(value string)
-	Voice() IAVSpeechSynthesisProviderVoice
-	SetVoice(value IAVSpeechSynthesisProviderVoice)
-}
-
-// Init initializes the instance.
-func (a AVSpeechSynthesisProviderRequest) Init() AVSpeechSynthesisProviderRequest {
-	rv := objc.SendIfResponds[AVSpeechSynthesisProviderRequest](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVSpeechSynthesisProviderRequest) Autorelease() AVSpeechSynthesisProviderRequest {
-	rv := objc.SendIfResponds[AVSpeechSynthesisProviderRequest](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVSpeechSynthesisProviderRequest creates a new AVSpeechSynthesisProviderRequest instance.
-func NewAVSpeechSynthesisProviderRequest() AVSpeechSynthesisProviderRequest {
-	class := getAVSpeechSynthesisProviderRequestClass()
-	rv := objc.SendIfResponds[AVSpeechSynthesisProviderRequest](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVSpeechSynthesisProviderRequestClass AVSpeechSynthesisProviderRequestClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVSpeechSynthesisProviderRequestClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechSynthesisProviderRequest) JobIdentifier() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("jobIdentifier"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechSynthesisProviderRequest) SetJobIdentifier(value string) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setJobIdentifier:"), objc.String(value))
 }
-func (a AVSpeechSynthesisProviderRequest) SsmlRepresentation() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("ssmlRepresentation"))
-	return foundation.NSStringFromID(rv).String()
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechSynthesisProviderRequest) SetSsmlRepresentation(value string) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSsmlRepresentation:"), objc.String(value))
 }
-func (a AVSpeechSynthesisProviderRequest) Voice() IAVSpeechSynthesisProviderVoice {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voice"))
-	return AVSpeechSynthesisProviderVoiceFromID(objc.ID(rv))
-}
-func (a AVSpeechSynthesisProviderRequest) SetVoice(value IAVSpeechSynthesisProviderVoice) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVSpeechSynthesisProviderRequest) SetVoice(value publicapi.IAVSpeechSynthesisProviderVoice) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoice:"), value)
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,29 +26,42 @@ func getMLPredictionOptionsClass() MLPredictionOptionsClass {
 	return _MLPredictionOptionsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLPredictionOptionsClass returns the class object for MLPredictionOptions.
 func GetMLPredictionOptionsClass() MLPredictionOptionsClass {
 	return getMLPredictionOptionsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLPredictionOptionsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLPredictionOptionsClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLPredictionOptionsClass) Alloc() MLPredictionOptions {
-	rv := objc.SendIfResponds[MLPredictionOptions](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLPredictionOptions extends [publicapi.MLPredictionOptions] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLPredictionOptions{MLPredictionOptions: x}
+//
 // # Methods
 //
 //   - [MLPredictionOptions._validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings]
+//   - [MLPredictionOptions.ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings]
+//   - [MLPredictionOptions.CanValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings]
+//   - [MLPredictionOptions.EncodeWithCoder]
+//   - [MLPredictionOptions.ValidateExpectationsWithDirectlyBoundInputsOutputsError]
+//   - [MLPredictionOptions.InitWithCoder]
+//   - [MLPredictionOptions.InitWithUsesCPUOnly]
 //   - [MLPredictionOptions.AneExecutionPriority]
 //   - [MLPredictionOptions.SetAneExecutionPriority]
 //   - [MLPredictionOptions.AneQoS]
@@ -62,7 +76,6 @@ func (mc MLPredictionOptionsClass) Alloc() MLPredictionOptions {
 //   - [MLPredictionOptions.SetE5rtStreamReuseExpectation]
 //   - [MLPredictionOptions.EnablePixelBufferDirectBinding]
 //   - [MLPredictionOptions.SetEnablePixelBufferDirectBinding]
-//   - [MLPredictionOptions.EncodeWithCoder]
 //   - [MLPredictionOptions.HasDirectBindingExpectations]
 //   - [MLPredictionOptions.InferenceFrameDataSerialization]
 //   - [MLPredictionOptions.SetInferenceFrameDataSerialization]
@@ -75,136 +88,21 @@ func (mc MLPredictionOptionsClass) Alloc() MLPredictionOptions {
 //   - [MLPredictionOptions.ParentSignpostID]
 //   - [MLPredictionOptions.SetParentSignpostID]
 //   - [MLPredictionOptions.PredictionUsesCPU]
-//   - [MLPredictionOptions.ValidateExpectationsWithDirectlyBoundInputsOutputsError]
 //   - [MLPredictionOptions.WaitSyncPoints]
 //   - [MLPredictionOptions.SetWaitSyncPoints]
-//   - [MLPredictionOptions.InitWithCoder]
-//   - [MLPredictionOptions.InitWithUsesCPUOnly]
 type MLPredictionOptions struct {
-	objectivec.Object
+	publicapi.MLPredictionOptions
 }
 
-// MLPredictionOptionsFromID constructs a [MLPredictionOptions] from an objc.ID.
-func MLPredictionOptionsFromID(id objc.ID) MLPredictionOptions {
-	return MLPredictionOptions{objectivec.Object{ID: id}}
-}
-
-// Ensure MLPredictionOptions implements IMLPredictionOptions.
-var _ IMLPredictionOptions = MLPredictionOptions{}
-
-// An interface definition for the [MLPredictionOptions] class.
-//
-// # Methods
-//
-//   - [IMLPredictionOptions._validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings]
-//   - [IMLPredictionOptions.AneExecutionPriority]
-//   - [IMLPredictionOptions.SetAneExecutionPriority]
-//   - [IMLPredictionOptions.AneQoS]
-//   - [IMLPredictionOptions.SetAneQoS]
-//   - [IMLPredictionOptions.AutomaticOutputBackingMode]
-//   - [IMLPredictionOptions.SetAutomaticOutputBackingMode]
-//   - [IMLPredictionOptions.ClassifyTopK]
-//   - [IMLPredictionOptions.SetClassifyTopK]
-//   - [IMLPredictionOptions.CompletionSyncPoint]
-//   - [IMLPredictionOptions.SetCompletionSyncPoint]
-//   - [IMLPredictionOptions.E5rtStreamReuseExpectation]
-//   - [IMLPredictionOptions.SetE5rtStreamReuseExpectation]
-//   - [IMLPredictionOptions.EnablePixelBufferDirectBinding]
-//   - [IMLPredictionOptions.SetEnablePixelBufferDirectBinding]
-//   - [IMLPredictionOptions.EncodeWithCoder]
-//   - [IMLPredictionOptions.HasDirectBindingExpectations]
-//   - [IMLPredictionOptions.InferenceFrameDataSerialization]
-//   - [IMLPredictionOptions.SetInferenceFrameDataSerialization]
-//   - [IMLPredictionOptions.InputDirectBindingExpectations]
-//   - [IMLPredictionOptions.SetInputDirectBindingExpectations]
-//   - [IMLPredictionOptions.MaxComputationBatchSize]
-//   - [IMLPredictionOptions.SetMaxComputationBatchSize]
-//   - [IMLPredictionOptions.OutputDirectBindingExpectations]
-//   - [IMLPredictionOptions.SetOutputDirectBindingExpectations]
-//   - [IMLPredictionOptions.ParentSignpostID]
-//   - [IMLPredictionOptions.SetParentSignpostID]
-//   - [IMLPredictionOptions.PredictionUsesCPU]
-//   - [IMLPredictionOptions.ValidateExpectationsWithDirectlyBoundInputsOutputsError]
-//   - [IMLPredictionOptions.WaitSyncPoints]
-//   - [IMLPredictionOptions.SetWaitSyncPoints]
-//   - [IMLPredictionOptions.InitWithCoder]
-//   - [IMLPredictionOptions.InitWithUsesCPUOnly]
-type IMLPredictionOptions interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) bool
-	AneExecutionPriority() string
-	SetAneExecutionPriority(value string)
-	AneQoS() uint32
-	SetAneQoS(value uint32)
-	AutomaticOutputBackingMode() foundation.INSDictionary
-	SetAutomaticOutputBackingMode(value foundation.INSDictionary)
-	ClassifyTopK() uint64
-	SetClassifyTopK(value uint64)
-	CompletionSyncPoint() IMLPredictionSyncPoint
-	SetCompletionSyncPoint(value IMLPredictionSyncPoint)
-	E5rtStreamReuseExpectation() string
-	SetE5rtStreamReuseExpectation(value string)
-	EnablePixelBufferDirectBinding() bool
-	SetEnablePixelBufferDirectBinding(value bool)
-	EncodeWithCoder(coder foundation.INSCoder)
-	HasDirectBindingExpectations() bool
-	InferenceFrameDataSerialization() IMLInferenceFrameDataSerialization
-	SetInferenceFrameDataSerialization(value IMLInferenceFrameDataSerialization)
-	InputDirectBindingExpectations() foundation.INSDictionary
-	SetInputDirectBindingExpectations(value foundation.INSDictionary)
-	MaxComputationBatchSize() uint64
-	SetMaxComputationBatchSize(value uint64)
-	OutputDirectBindingExpectations() foundation.INSDictionary
-	SetOutputDirectBindingExpectations(value foundation.INSDictionary)
-	ParentSignpostID() uint64
-	SetParentSignpostID(value uint64)
-	PredictionUsesCPU() bool
-	ValidateExpectationsWithDirectlyBoundInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error)
-	WaitSyncPoints() foundation.INSArray
-	SetWaitSyncPoints(value foundation.INSArray)
-	InitWithCoder(coder foundation.INSCoder) MLPredictionOptions
-	InitWithUsesCPUOnly(cPUOnly bool) MLPredictionOptions
-}
-
-// Init initializes the instance.
-func (m MLPredictionOptions) Init() MLPredictionOptions {
-	rv := objc.SendIfResponds[MLPredictionOptions](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLPredictionOptions) Autorelease() MLPredictionOptions {
-	rv := objc.SendIfResponds[MLPredictionOptions](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLPredictionOptions creates a new MLPredictionOptions instance.
-func NewMLPredictionOptions() MLPredictionOptions {
-	class := getMLPredictionOptionsClass()
-	rv := objc.SendIfResponds[MLPredictionOptions](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLPredictionOptionsWithCoder(coder objectivec.IObject) MLPredictionOptions {
-	instance := getMLPredictionOptionsClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
-	return MLPredictionOptionsFromID(rv)
-}
-
-func NewMLPredictionOptionsWithUsesCPUOnly(cPUOnly bool) MLPredictionOptions {
-	instance := getMLPredictionOptionsClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUsesCPUOnly:"), cPUOnly)
-	return MLPredictionOptionsFromID(rv)
-}
+var _ publicapi.IMLPredictionOptions = MLPredictionOptions{}
 
 func (m MLPredictionOptions) _validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"), expectations, names, unsafe.Pointer(bindings), unsafe.Pointer(bindings2))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings is an exported wrapper for the private method _validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings.
 func (m MLPredictionOptions) ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:")) {
@@ -214,13 +112,19 @@ func (m MLPredictionOptions) ValidateDirectBindingExpectationsDirectlyBoundFeatu
 	return m._validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations, names, bindings, bindings2), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings reports whether the receiver responds to the private selector _validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:.
 func (m MLPredictionOptions) CanValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) ValidateExpectationsWithDirectlyBoundInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validateExpectationsWithDirectlyBoundInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
@@ -234,120 +138,182 @@ func (m MLPredictionOptions) ValidateExpectationsWithDirectlyBoundInputsOutputsE
 	return rv, nil
 
 }
-func (m MLPredictionOptions) InitWithCoder(coder foundation.INSCoder) MLPredictionOptions {
-	rv := objc.SendIfResponds[MLPredictionOptions](m.ID, objc.Sel("initWithCoder:"), coder)
-	return rv
-}
-func (m MLPredictionOptions) InitWithUsesCPUOnly(cPUOnly bool) MLPredictionOptions {
-	rv := objc.SendIfResponds[MLPredictionOptions](m.ID, objc.Sel("initWithUsesCPUOnly:"), cPUOnly)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLPredictionOptions) InitWithCoder(coder foundation.INSCoder) publicapi.MLPredictionOptions {
+	rv := objc.SendIfResponds[publicapi.MLPredictionOptions](m.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLPredictionOptions) InitWithUsesCPUOnly(cPUOnly bool) publicapi.MLPredictionOptions {
+	rv := objc.SendIfResponds[publicapi.MLPredictionOptions](m.ID, objc.Sel("initWithUsesCPUOnly:"), cPUOnly)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLPredictionOptionsClass MLPredictionOptionsClass) DefaultOptions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLPredictionOptionsClass.class), objc.Sel("defaultOptions"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLPredictionOptionsClass MLPredictionOptionsClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLPredictionOptionsClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) AneExecutionPriority() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("aneExecutionPriority"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetAneExecutionPriority(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setAneExecutionPriority:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) AneQoS() uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("aneQoS"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetAneQoS(value uint32) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setAneQoS:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) AutomaticOutputBackingMode() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("automaticOutputBackingMode"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetAutomaticOutputBackingMode(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setAutomaticOutputBackingMode:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) ClassifyTopK() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("classifyTopK"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetClassifyTopK(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassifyTopK:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) CompletionSyncPoint() IMLPredictionSyncPoint {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("completionSyncPoint"))
 	return MLPredictionSyncPointFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetCompletionSyncPoint(value IMLPredictionSyncPoint) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCompletionSyncPoint:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) E5rtStreamReuseExpectation() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("e5rtStreamReuseExpectation"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetE5rtStreamReuseExpectation(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setE5rtStreamReuseExpectation:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) EnablePixelBufferDirectBinding() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("enablePixelBufferDirectBinding"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetEnablePixelBufferDirectBinding(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEnablePixelBufferDirectBinding:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) HasDirectBindingExpectations() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasDirectBindingExpectations"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) InferenceFrameDataSerialization() IMLInferenceFrameDataSerialization {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inferenceFrameDataSerialization"))
 	return MLInferenceFrameDataSerializationFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetInferenceFrameDataSerialization(value IMLInferenceFrameDataSerialization) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInferenceFrameDataSerialization:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) InputDirectBindingExpectations() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputDirectBindingExpectations"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetInputDirectBindingExpectations(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInputDirectBindingExpectations:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) MaxComputationBatchSize() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("maxComputationBatchSize"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetMaxComputationBatchSize(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMaxComputationBatchSize:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) OutputDirectBindingExpectations() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputDirectBindingExpectations"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetOutputDirectBindingExpectations(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOutputDirectBindingExpectations:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) ParentSignpostID() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("parentSignpostID"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetParentSignpostID(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setParentSignpostID:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) PredictionUsesCPU() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("predictionUsesCPU"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) WaitSyncPoints() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("waitSyncPoints"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionOptions) SetWaitSyncPoints(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setWaitSyncPoints:"), value)
 }

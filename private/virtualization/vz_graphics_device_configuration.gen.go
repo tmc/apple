@@ -4,114 +4,37 @@ package virtualization
 
 import (
 	"errors"
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZGraphicsDeviceConfiguration] class.
-var (
-	_VZGraphicsDeviceConfigurationClass     VZGraphicsDeviceConfigurationClass
-	_VZGraphicsDeviceConfigurationClassOnce sync.Once
-)
-
-func getVZGraphicsDeviceConfigurationClass() VZGraphicsDeviceConfigurationClass {
-	_VZGraphicsDeviceConfigurationClassOnce.Do(func() {
-		_VZGraphicsDeviceConfigurationClass = VZGraphicsDeviceConfigurationClass{class: objc.GetClass("VZGraphicsDeviceConfiguration")}
-	})
-	return _VZGraphicsDeviceConfigurationClass
-}
-
-// GetVZGraphicsDeviceConfigurationClass returns the class object for VZGraphicsDeviceConfiguration.
-func GetVZGraphicsDeviceConfigurationClass() VZGraphicsDeviceConfigurationClass {
-	return getVZGraphicsDeviceConfigurationClass()
-}
-
-type VZGraphicsDeviceConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZGraphicsDeviceConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZGraphicsDeviceConfigurationClass) Alloc() VZGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZGraphicsDeviceConfiguration extends [publicapi.VZGraphicsDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZGraphicsDeviceConfiguration{VZGraphicsDeviceConfiguration: x}
+//
 // # Methods
 //
 //   - [VZGraphicsDeviceConfiguration._init]
 //   - [VZGraphicsDeviceConfiguration._initWithConfiguration]
+//   - [VZGraphicsDeviceConfiguration.InitWithConfiguration]
+//   - [VZGraphicsDeviceConfiguration.CanInitWithConfiguration]
 //   - [VZGraphicsDeviceConfiguration.MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex]
 //   - [VZGraphicsDeviceConfiguration.ValidateWithError]
-//   - [VZGraphicsDeviceConfiguration.DebugDescription]
-//   - [VZGraphicsDeviceConfiguration.Description]
 //   - [VZGraphicsDeviceConfiguration.Hash]
 //   - [VZGraphicsDeviceConfiguration.Superclass]
 type VZGraphicsDeviceConfiguration struct {
-	objectivec.Object
+	publicapi.VZGraphicsDeviceConfiguration
 }
 
-// VZGraphicsDeviceConfigurationFromID constructs a [VZGraphicsDeviceConfiguration] from an objc.ID.
-func VZGraphicsDeviceConfigurationFromID(id objc.ID) VZGraphicsDeviceConfiguration {
-	return VZGraphicsDeviceConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZGraphicsDeviceConfiguration implements IVZGraphicsDeviceConfiguration.
-var _ IVZGraphicsDeviceConfiguration = VZGraphicsDeviceConfiguration{}
-
-// An interface definition for the [VZGraphicsDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZGraphicsDeviceConfiguration._init]
-//   - [IVZGraphicsDeviceConfiguration._initWithConfiguration]
-//   - [IVZGraphicsDeviceConfiguration.MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex]
-//   - [IVZGraphicsDeviceConfiguration.ValidateWithError]
-//   - [IVZGraphicsDeviceConfiguration.DebugDescription]
-//   - [IVZGraphicsDeviceConfiguration.Description]
-//   - [IVZGraphicsDeviceConfiguration.Hash]
-//   - [IVZGraphicsDeviceConfiguration.Superclass]
-type IVZGraphicsDeviceConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	_initWithConfiguration(configuration unsafe.Pointer) objectivec.IObject
-	MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-	ValidateWithError() (bool, error)
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZGraphicsDeviceConfiguration) Init() VZGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZGraphicsDeviceConfiguration) Autorelease() VZGraphicsDeviceConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZGraphicsDeviceConfiguration creates a new VZGraphicsDeviceConfiguration instance.
-func NewVZGraphicsDeviceConfiguration() VZGraphicsDeviceConfiguration {
-	class := getVZGraphicsDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZGraphicsDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZGraphicsDeviceConfiguration = VZGraphicsDeviceConfiguration{}
 
 func (v VZGraphicsDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
@@ -122,6 +45,8 @@ func (v VZGraphicsDeviceConfiguration) _initWithConfiguration(configuration unsa
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithConfiguration is an exported wrapper for the private method _initWithConfiguration.
 func (v VZGraphicsDeviceConfiguration) InitWithConfiguration(configuration unsafe.Pointer) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithConfiguration:")) {
@@ -131,14 +56,20 @@ func (v VZGraphicsDeviceConfiguration) InitWithConfiguration(configuration unsaf
 	return v._initWithConfiguration(configuration), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithConfiguration reports whether the receiver responds to the private selector _initWithConfiguration:.
 func (v VZGraphicsDeviceConfiguration) CanInitWithConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithConfiguration:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGraphicsDeviceConfiguration) MakeGraphicsDeviceForVirtualMachineGraphicsDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeGraphicsDeviceForVirtualMachine:graphicsDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGraphicsDeviceConfiguration) ValidateWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
@@ -153,18 +84,13 @@ func (v VZGraphicsDeviceConfiguration) ValidateWithError() (bool, error) {
 
 }
 
-func (v VZGraphicsDeviceConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZGraphicsDeviceConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGraphicsDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGraphicsDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

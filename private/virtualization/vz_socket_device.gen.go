@@ -3,91 +3,27 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZSocketDevice] class.
-var (
-	_VZSocketDeviceClass     VZSocketDeviceClass
-	_VZSocketDeviceClassOnce sync.Once
-)
-
-func getVZSocketDeviceClass() VZSocketDeviceClass {
-	_VZSocketDeviceClassOnce.Do(func() {
-		_VZSocketDeviceClass = VZSocketDeviceClass{class: objc.GetClass("VZSocketDevice")}
-	})
-	return _VZSocketDeviceClass
-}
-
-// GetVZSocketDeviceClass returns the class object for VZSocketDevice.
-func GetVZSocketDeviceClass() VZSocketDeviceClass {
-	return getVZSocketDeviceClass()
-}
-
-type VZSocketDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZSocketDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZSocketDeviceClass) Alloc() VZSocketDevice {
-	rv := objc.SendIfResponds[VZSocketDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZSocketDevice extends [publicapi.VZSocketDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZSocketDevice{VZSocketDevice: x}
+//
 // # Methods
 //
 //   - [VZSocketDevice._init]
 type VZSocketDevice struct {
-	objectivec.Object
+	publicapi.VZSocketDevice
 }
 
-// VZSocketDeviceFromID constructs a [VZSocketDevice] from an objc.ID.
-func VZSocketDeviceFromID(id objc.ID) VZSocketDevice {
-	return VZSocketDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZSocketDevice implements IVZSocketDevice.
-var _ IVZSocketDevice = VZSocketDevice{}
-
-// An interface definition for the [VZSocketDevice] class.
-//
-// # Methods
-//
-//   - [IVZSocketDevice._init]
-type IVZSocketDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-}
-
-// Init initializes the instance.
-func (v VZSocketDevice) Init() VZSocketDevice {
-	rv := objc.SendIfResponds[VZSocketDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZSocketDevice) Autorelease() VZSocketDevice {
-	rv := objc.SendIfResponds[VZSocketDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZSocketDevice creates a new VZSocketDevice instance.
-func NewVZSocketDevice() VZSocketDevice {
-	class := getVZSocketDeviceClass()
-	rv := objc.SendIfResponds[VZSocketDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZSocketDevice = VZSocketDevice{}
 
 func (v VZSocketDevice) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))

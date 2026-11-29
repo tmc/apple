@@ -24,6 +24,9 @@ func Load(_ string, _ *coremlconfig.Config) (*Model, error) {
 // Wrap exposes an existing CoreML model through the runtime helper surface.
 func Wrap(_ any) *Model { return nil }
 
+// Close releases the underlying MLModel if owned.
+func (m *Model) Close() error { return nil }
+
 // Raw returns the underlying MLModel.
 func (m *Model) Raw() any { return nil }
 

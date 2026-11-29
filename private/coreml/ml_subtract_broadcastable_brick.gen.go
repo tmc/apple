@@ -23,26 +23,35 @@ func getMLSubtractBroadcastableBrickClass() MLSubtractBroadcastableBrickClass {
 	return _MLSubtractBroadcastableBrickClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSubtractBroadcastableBrickClass returns the class object for MLSubtractBroadcastableBrick.
 func GetMLSubtractBroadcastableBrickClass() MLSubtractBroadcastableBrickClass {
 	return getMLSubtractBroadcastableBrickClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSubtractBroadcastableBrickClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSubtractBroadcastableBrickClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSubtractBroadcastableBrickClass) Alloc() MLSubtractBroadcastableBrick {
 	rv := objc.SendIfResponds[MLSubtractBroadcastableBrick](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSubtractBroadcastableBrick.ComputeOnCPUWithInputTensorsOutputTensors]
@@ -62,6 +71,8 @@ type MLSubtractBroadcastableBrick struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSubtractBroadcastableBrickFromID constructs a [MLSubtractBroadcastableBrick] from an objc.ID.
 func MLSubtractBroadcastableBrickFromID(id objc.ID) MLSubtractBroadcastableBrick {
 	return MLSubtractBroadcastableBrick{objectivec.Object{ID: id}}
@@ -70,6 +81,8 @@ func MLSubtractBroadcastableBrickFromID(id objc.ID) MLSubtractBroadcastableBrick
 // Ensure MLSubtractBroadcastableBrick implements IMLSubtractBroadcastableBrick.
 var _ IMLSubtractBroadcastableBrick = MLSubtractBroadcastableBrick{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSubtractBroadcastableBrick] class.
 //
 // # Methods
@@ -107,18 +120,24 @@ type IMLSubtractBroadcastableBrick interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSubtractBroadcastableBrick) Init() MLSubtractBroadcastableBrick {
 	rv := objc.SendIfResponds[MLSubtractBroadcastableBrick](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSubtractBroadcastableBrick) Autorelease() MLSubtractBroadcastableBrick {
 	rv := objc.SendIfResponds[MLSubtractBroadcastableBrick](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSubtractBroadcastableBrick creates a new MLSubtractBroadcastableBrick instance.
 func NewMLSubtractBroadcastableBrick() MLSubtractBroadcastableBrick {
 	class := getMLSubtractBroadcastableBrickClass()
@@ -126,60 +145,85 @@ func NewMLSubtractBroadcastableBrick() MLSubtractBroadcastableBrick {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSubtractBroadcastableBrickWithParameters(parameters objectivec.IObject) MLSubtractBroadcastableBrick {
 	instance := getMLSubtractBroadcastableBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLSubtractBroadcastableBrickFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) SetupForInputShapesWithParameters(shapes objectivec.IObject, parameters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setupForInputShapes:withParameters:"), shapes, parameters)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) InitWithParameters(parameters objectivec.IObject) MLSubtractBroadcastableBrick {
 	rv := objc.SendIfResponds[MLSubtractBroadcastableBrick](m.ID, objc.Sel("initWithParameters:"), parameters)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) InputRanks() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputRanks"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) InputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) OutputRanks() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputRanks"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) OutputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSubtractBroadcastableBrick) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

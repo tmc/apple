@@ -1,7 +1,11 @@
+//go:build darwin
+
 package spice
 
 import (
 	"fmt"
+
+	"github.com/tmc/apple/virtualization"
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
@@ -13,18 +17,18 @@ import (
 
 // PortAttachment wraps the private SPICE agent port attachment.
 type PortAttachment struct {
-	raw pvz.VZSpiceAgentPortAttachment
+	raw virtualization.VZSpiceAgentPortAttachment
 }
 
 // NewPortAttachment creates a SPICE agent port attachment.
 func NewPortAttachment(sharesClipboard bool) PortAttachment {
-	attachment := pvz.NewVZSpiceAgentPortAttachment()
+	attachment := virtualization.NewVZSpiceAgentPortAttachment()
 	setSharesClipboard(attachment, sharesClipboard)
 	return PortAttachment{raw: attachment}
 }
 
 // Raw returns the underlying attachment.
-func (p PortAttachment) Raw() pvz.VZSpiceAgentPortAttachment {
+func (p PortAttachment) Raw() virtualization.VZSpiceAgentPortAttachment {
 	return p.raw
 }
 
@@ -38,36 +42,36 @@ func (p PortAttachment) SetSharesClipboard(sharesClipboard bool) {
 	setSharesClipboard(p.raw, sharesClipboard)
 }
 
-func setSharesClipboard(attachment pvz.VZSpiceAgentPortAttachment, sharesClipboard bool) {
+func setSharesClipboard(attachment virtualization.VZSpiceAgentPortAttachment, sharesClipboard bool) {
 	objc.Send[struct{}](attachment.ID, objc.Sel("setSharesClipboard:"), sharesClipboard)
 }
 
 // PortName returns the console port name for the SPICE agent attachment.
 func PortName() string {
-	class := pvz.GetVZSpiceAgentPortAttachmentClass()
+	class := virtualization.GetVZSpiceAgentPortAttachmentClass()
 	rv := objc.Send[objc.ID](objc.ID(class.Class()), objc.Sel("spiceAgentPortName"))
 	return foundation.NSStringFromID(rv).String()
 }
 
 // ConsoleConfig creates a virtio console device configured for SPICE agent use.
-func ConsoleConfig(sharesClipboard bool) (pvz.VZVirtioConsoleDeviceConfiguration, error) {
-	attachment := pvz.NewVZSpiceAgentPortAttachment()
+func ConsoleConfig(sharesClipboard bool) (virtualization.VZVirtioConsoleDeviceConfiguration, error) {
+	attachment := virtualization.NewVZSpiceAgentPortAttachment()
 	if attachment.ID == 0 {
-		return pvz.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create SPICE agent port attachment")
+		return virtualization.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create SPICE agent port attachment")
 	}
 	setSharesClipboard(attachment, sharesClipboard)
 
 	portName := PortName()
-	port := pvz.NewVZVirtioConsolePortConfiguration()
+	port := virtualization.NewVZVirtioConsolePortConfiguration()
 	if port.ID == 0 {
-		return pvz.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create console port configuration")
+		return virtualization.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create console port configuration")
 	}
 	objc.Send[struct{}](port.ID, objc.Sel("setName:"), objc.String(portName))
 	objc.Send[struct{}](port.ID, objc.Sel("setAttachment:"), attachment.VZSerialPortAttachment)
 
-	console := pvz.NewVZVirtioConsoleDeviceConfiguration()
+	console := virtualization.NewVZVirtioConsoleDeviceConfiguration()
 	if console.ID == 0 {
-		return pvz.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create console device configuration")
+		return virtualization.VZVirtioConsoleDeviceConfiguration{}, fmt.Errorf("create console device configuration")
 	}
 	ports := objc.Send[objc.ID](console.ID, objc.Sel("ports"))
 	objc.Send[struct{}](ports, objc.Sel("setObject:atIndexedSubscript:"), port.ID, uint(0))
@@ -159,7 +163,7 @@ func MakeClipboardCapabilities() Capabilities {
 }
 
 // ClipboardConfig is a compatibility helper for the current clipboard package.
-func ClipboardConfig() (pvz.VZVirtioConsoleDeviceConfiguration, error) {
+func ClipboardConfig() (virtualization.VZVirtioConsoleDeviceConfiguration, error) {
 	return ConsoleConfig(true)
 }
 

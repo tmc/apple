@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package swiftui loads app-owned Swift packages that expose SwiftUI content to
 // AppKit.
 //

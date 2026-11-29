@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight_test
 
 import (
@@ -21,14 +23,14 @@ func onScreenWindows(t *testing.T) []skylight.Window {
 	if arr == 0 {
 		t.Skip("CGWindowListCopyWindowInfo returned nil (no window server session?)")
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(arr))
+	defer corefoundation.CFRelease(cfRefTest(uintptr(arr)))
 
 	key := corefoundation.CFStringCreateWithCString(0, "kCGWindowNumber", uint32(corefoundation.KCFStringEncodingUTF8))
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(key))
+	defer corefoundation.CFRelease(cfRefTest(uintptr(key)))
 
 	for i := 0; i < corefoundation.CFArrayGetCount(arr); i++ {
 		d := corefoundation.CFDictionaryRef(uintptr(corefoundation.CFArrayGetValueAtIndex(arr, i)))
-		v := corefoundation.CFDictionaryGetValue(d, unsafe.Pointer(uintptr(key)))
+		v := corefoundation.CFDictionaryGetValue(d, cfPtrTest(uintptr(key)))
 		if v == nil {
 			continue
 		}

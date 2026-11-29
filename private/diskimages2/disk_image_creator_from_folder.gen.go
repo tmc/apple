@@ -153,7 +153,8 @@ func (d DiskImageCreatorFromFolder) CompactAndEjectWithCreateParamsError(params 
 
 }
 func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderCompletionBlock(folder objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createImageWithSrcFolder:completionBlock:"), folder, _block1)
 	return objectivec.Object{ID: rv}
 }

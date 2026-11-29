@@ -5,6 +5,7 @@ package coreml
 import (
 	"sync"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -22,26 +23,33 @@ func getMLKeyClass() MLKeyClass {
 	return _MLKeyClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLKeyClass returns the class object for MLKey.
 func GetMLKeyClass() MLKeyClass {
 	return getMLKeyClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLKeyClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLKeyClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLKeyClass) Alloc() MLKey {
-	rv := objc.SendIfResponds[MLKey](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLKey extends [publicapi.MLKey] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLKey{MLKey: x}
+//
 // # Methods
 //
 //   - [MLKey.DeletingPrefixingScope]
@@ -51,96 +59,48 @@ func (mc MLKeyClass) Alloc() MLKey {
 //   - [MLKey.InitWithKeyName]
 //   - [MLKey.InitWithKeyNameScope]
 type MLKey struct {
-	objectivec.Object
+	publicapi.MLKey
 }
 
-// MLKeyFromID constructs a [MLKey] from an objc.ID.
-func MLKeyFromID(id objc.ID) MLKey {
-	return MLKey{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLKey = MLKey{}
 
-// Ensure MLKey implements IMLKey.
-var _ IMLKey = MLKey{}
-
-// An interface definition for the [MLKey] class.
-//
-// # Methods
-//
-//   - [IMLKey.DeletingPrefixingScope]
-//   - [IMLKey.HasGlobalScope]
-//   - [IMLKey.HasSameNameAsKey]
-//   - [IMLKey.ScopedTo]
-//   - [IMLKey.InitWithKeyName]
-//   - [IMLKey.InitWithKeyNameScope]
-type IMLKey interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	DeletingPrefixingScope(scope objectivec.IObject) objectivec.IObject
-	HasGlobalScope() bool
-	HasSameNameAsKey(key objectivec.IObject) bool
-	ScopedTo(to objectivec.IObject) objectivec.IObject
-	InitWithKeyName(name objectivec.IObject) MLKey
-	InitWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLKey
-}
-
-// Init initializes the instance.
-func (m MLKey) Init() MLKey {
-	rv := objc.SendIfResponds[MLKey](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLKey) Autorelease() MLKey {
-	rv := objc.SendIfResponds[MLKey](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLKey creates a new MLKey instance.
-func NewMLKey() MLKey {
-	class := getMLKeyClass()
-	rv := objc.SendIfResponds[MLKey](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLKeyWithKeyName(name objectivec.IObject) MLKey {
-	instance := getMLKeyClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKeyName:"), name)
-	return MLKeyFromID(rv)
-}
-
-func NewMLKeyWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLKey {
-	instance := getMLKeyClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKeyName:scope:"), name, scope)
-	return MLKeyFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKey) DeletingPrefixingScope(scope objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deletingPrefixingScope:"), scope)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKey) HasGlobalScope() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGlobalScope"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKey) HasSameNameAsKey(key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasSameNameAsKey:"), key)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLKey) ScopedTo(to objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("scopedTo:"), to)
 	return objectivec.Object{ID: rv}
 }
-func (m MLKey) InitWithKeyName(name objectivec.IObject) MLKey {
-	rv := objc.SendIfResponds[MLKey](m.ID, objc.Sel("initWithKeyName:"), name)
-	return rv
-}
-func (m MLKey) InitWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLKey {
-	rv := objc.SendIfResponds[MLKey](m.ID, objc.Sel("initWithKeyName:scope:"), name, scope)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLKey) InitWithKeyName(name objectivec.IObject) publicapi.MLKey {
+	rv := objc.SendIfResponds[publicapi.MLKey](m.ID, objc.Sel("initWithKeyName:"), name)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLKey) InitWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) publicapi.MLKey {
+	rv := objc.SendIfResponds[publicapi.MLKey](m.ID, objc.Sel("initWithKeyName:scope:"), name, scope)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLKeyClass MLKeyClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLKeyClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

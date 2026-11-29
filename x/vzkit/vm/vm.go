@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package vm provides queue management and lifecycle operations for virtual
 // machines.
 package vm

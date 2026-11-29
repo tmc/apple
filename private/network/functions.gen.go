@@ -17,6 +17,7 @@ type unavailableSymbolError struct {
 	cause      error
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (e *unavailableSymbolError) Error() string {
 	if e == nil {
 		return ""
@@ -27,6 +28,7 @@ func (e *unavailableSymbolError) Error() string {
 	return fmt.Sprintf("Network: symbol %s unavailable on this system", e.symbol)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (e *unavailableSymbolError) Unwrap() error {
 	if e == nil {
 		return nil
@@ -79,6 +81,8 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SymbolAddress returns the address of name in Network, whether or not
 // this package generated a binding for it.
 //
@@ -101,6 +105,8 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // BindFunc binds the Network symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -203,11 +209,15 @@ func tryNWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlo
 	return networkCreateSecureTCPForPlain(networkProtocolBlockValue(_nw_parameters_configure_protocol_disableSymbol), _block1), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TryNWParametersCreatePlainTCP initializes parameters for cleartext TCP.
 func TryNWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlock) (NWParameters, error) {
 	return tryNWParametersCreatePlainTCP(configureTCP)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NWParametersCreatePlainTCP initializes parameters for cleartext TCP.
 func NWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlock) NWParameters {
 	result, callErr := tryNWParametersCreatePlainTCP(configureTCP)

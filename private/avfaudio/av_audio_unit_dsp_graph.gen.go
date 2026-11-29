@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -24,26 +25,35 @@ func getAVAudioUnitDSPGraphClass() AVAudioUnitDSPGraphClass {
 	return _AVAudioUnitDSPGraphClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioUnitDSPGraphClass returns the class object for AVAudioUnitDSPGraph.
 func GetAVAudioUnitDSPGraphClass() AVAudioUnitDSPGraphClass {
 	return getAVAudioUnitDSPGraphClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioUnitDSPGraphClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioUnitDSPGraphClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVAudioUnitDSPGraphClass) Alloc() AVAudioUnitDSPGraph {
 	rv := objc.SendIfResponds[AVAudioUnitDSPGraph](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVAudioUnitDSPGraph.AuProcessingStripURL]
@@ -52,17 +62,21 @@ func (ac AVAudioUnitDSPGraphClass) Alloc() AVAudioUnitDSPGraph {
 //   - [AVAudioUnitDSPGraph.LoadAudioUnitProcessingStripAtURLError]
 //   - [AVAudioUnitDSPGraph.LoadDSPGraphAtURLError]
 type AVAudioUnitDSPGraph struct {
-	AVAudioUnit
+	publicapi.AVAudioUnit
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVAudioUnitDSPGraphFromID constructs a [AVAudioUnitDSPGraph] from an objc.ID.
 func AVAudioUnitDSPGraphFromID(id objc.ID) AVAudioUnitDSPGraph {
-	return AVAudioUnitDSPGraph{AVAudioUnit: AVAudioUnitFromID(id)}
+	return AVAudioUnitDSPGraph{AVAudioUnit: publicapi.AVAudioUnitFromID(id)}
 }
 
 // Ensure AVAudioUnitDSPGraph implements IAVAudioUnitDSPGraph.
 var _ IAVAudioUnitDSPGraph = AVAudioUnitDSPGraph{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVAudioUnitDSPGraph] class.
 //
 // # Methods
@@ -73,7 +87,7 @@ var _ IAVAudioUnitDSPGraph = AVAudioUnitDSPGraph{}
 //   - [IAVAudioUnitDSPGraph.LoadAudioUnitProcessingStripAtURLError]
 //   - [IAVAudioUnitDSPGraph.LoadDSPGraphAtURLError]
 type IAVAudioUnitDSPGraph interface {
-	IAVAudioUnit
+	publicapi.IAVAudioUnit
 
 	// Topic: Methods
 
@@ -84,18 +98,24 @@ type IAVAudioUnitDSPGraph interface {
 	LoadDSPGraphAtURLError(url foundation.NSURL) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVAudioUnitDSPGraph) Init() AVAudioUnitDSPGraph {
 	rv := objc.SendIfResponds[AVAudioUnitDSPGraph](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVAudioUnitDSPGraph) Autorelease() AVAudioUnitDSPGraph {
 	rv := objc.SendIfResponds[AVAudioUnitDSPGraph](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVAudioUnitDSPGraph creates a new AVAudioUnitDSPGraph instance.
 func NewAVAudioUnitDSPGraph() AVAudioUnitDSPGraph {
 	class := getAVAudioUnitDSPGraphClass()
@@ -103,16 +123,20 @@ func NewAVAudioUnitDSPGraph() AVAudioUnitDSPGraph {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioUnitDSPGraphWithImpl(impl unsafe.Pointer) AVAudioUnitDSPGraph {
 	instance := getAVAudioUnitDSPGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioUnitDSPGraphFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitDSPGraph) LoadAudioDSPManager() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadAudioDSPManager"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitDSPGraph) LoadAudioUnitProcessingStripAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadAudioUnitProcessingStripAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -126,6 +150,8 @@ func (a AVAudioUnitDSPGraph) LoadAudioUnitProcessingStripAtURLError(url foundati
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitDSPGraph) LoadDSPGraphAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadDSPGraphAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -140,10 +166,13 @@ func (a AVAudioUnitDSPGraph) LoadDSPGraphAtURLError(url foundation.NSURL) (bool,
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitDSPGraph) AuProcessingStripURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("auProcessingStripURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitDSPGraph) DspGraphURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("dspGraphURL"))
 	return foundation.NSURLFromID(objc.ID(rv))

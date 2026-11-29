@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZVhostUserNetworkDeviceAttachment] class.
@@ -24,26 +25,35 @@ func getVZVhostUserNetworkDeviceAttachmentClass() VZVhostUserNetworkDeviceAttach
 	return _VZVhostUserNetworkDeviceAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZVhostUserNetworkDeviceAttachmentClass returns the class object for _VZVhostUserNetworkDeviceAttachment.
 func GetVZVhostUserNetworkDeviceAttachmentClass() VZVhostUserNetworkDeviceAttachmentClass {
 	return getVZVhostUserNetworkDeviceAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZVhostUserNetworkDeviceAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZVhostUserNetworkDeviceAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZVhostUserNetworkDeviceAttachmentClass) Alloc() VZVhostUserNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZVhostUserNetworkDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZVhostUserNetworkDeviceAttachment.GuestChecksumOffload]
@@ -57,17 +67,21 @@ func (vc VZVhostUserNetworkDeviceAttachmentClass) Alloc() VZVhostUserNetworkDevi
 //   - [VZVhostUserNetworkDeviceAttachment.InitWithInterfaceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError]
 //   - [VZVhostUserNetworkDeviceAttachment.InitWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError]
 type VZVhostUserNetworkDeviceAttachment struct {
-	VZNetworkDeviceAttachment
+	publicapi.VZNetworkDeviceAttachment
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZVhostUserNetworkDeviceAttachmentFromID constructs a [VZVhostUserNetworkDeviceAttachment] from an objc.ID.
 func VZVhostUserNetworkDeviceAttachmentFromID(id objc.ID) VZVhostUserNetworkDeviceAttachment {
-	return VZVhostUserNetworkDeviceAttachment{VZNetworkDeviceAttachment: VZNetworkDeviceAttachmentFromID(id)}
+	return VZVhostUserNetworkDeviceAttachment{VZNetworkDeviceAttachment: publicapi.VZNetworkDeviceAttachmentFromID(id)}
 }
 
 // Ensure VZVhostUserNetworkDeviceAttachment implements IVZVhostUserNetworkDeviceAttachment.
 var _ IVZVhostUserNetworkDeviceAttachment = VZVhostUserNetworkDeviceAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZVhostUserNetworkDeviceAttachment] class.
 //
 // # Methods
@@ -83,7 +97,7 @@ var _ IVZVhostUserNetworkDeviceAttachment = VZVhostUserNetworkDeviceAttachment{}
 //   - [IVZVhostUserNetworkDeviceAttachment.InitWithInterfaceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError]
 //   - [IVZVhostUserNetworkDeviceAttachment.InitWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError]
 type IVZVhostUserNetworkDeviceAttachment interface {
-	IVZNetworkDeviceAttachment
+	publicapi.IVZNetworkDeviceAttachment
 
 	// Topic: Methods
 
@@ -99,18 +113,24 @@ type IVZVhostUserNetworkDeviceAttachment interface {
 	InitWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, service int64, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZVhostUserNetworkDeviceAttachment) Init() VZVhostUserNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZVhostUserNetworkDeviceAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZVhostUserNetworkDeviceAttachment) Autorelease() VZVhostUserNetworkDeviceAttachment {
 	rv := objc.SendIfResponds[VZVhostUserNetworkDeviceAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZVhostUserNetworkDeviceAttachment creates a new VZVhostUserNetworkDeviceAttachment instance.
 func NewVZVhostUserNetworkDeviceAttachment() VZVhostUserNetworkDeviceAttachment {
 	class := getVZVhostUserNetworkDeviceAttachmentClass()
@@ -118,6 +138,7 @@ func NewVZVhostUserNetworkDeviceAttachment() VZVhostUserNetworkDeviceAttachment 
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceError(interface_ objectivec.IObject) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
@@ -132,6 +153,7 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceError(interface_ objectiv
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
@@ -146,6 +168,7 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceMaximumTransmissionUnitHo
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, service int64, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
@@ -160,6 +183,7 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceXpcServiceMaximumTransmis
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceError(interface_ objectivec.IObject) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:error:"), interface_, unsafe.Pointer(&errorPtr))
@@ -170,6 +194,8 @@ func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceError(interface_ ob
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
@@ -180,6 +206,8 @@ func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceMaximumTransmission
 	return VZVhostUserNetworkDeviceAttachmentFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) InitWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, service int64, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, service, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
@@ -196,6 +224,8 @@ func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmen
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DefaultMaximumTransmissionUnit is an exported wrapper for the private method _defaultMaximumTransmissionUnit.
 func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmentClass) DefaultMaximumTransmissionUnit() (int64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZVhostUserNetworkDeviceAttachmentClass.class), objc.Sel("_defaultMaximumTransmissionUnit")) {
@@ -205,6 +235,8 @@ func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmen
 	return _VZVhostUserNetworkDeviceAttachmentClass._defaultMaximumTransmissionUnit(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDefaultMaximumTransmissionUnit reports whether the receiver responds to the private selector _defaultMaximumTransmissionUnit.
 func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmentClass) CanDefaultMaximumTransmissionUnit() bool {
 	return objc.RespondsToSelector(objc.ID(_VZVhostUserNetworkDeviceAttachmentClass.class), objc.Sel("_defaultMaximumTransmissionUnit"))
@@ -214,6 +246,8 @@ func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmen
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DefaultOffloadMode is an exported wrapper for the private method _defaultOffloadMode.
 func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmentClass) DefaultOffloadMode() (int64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZVhostUserNetworkDeviceAttachmentClass.class), objc.Sel("_defaultOffloadMode")) {
@@ -223,35 +257,50 @@ func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmen
 	return _VZVhostUserNetworkDeviceAttachmentClass._defaultOffloadMode(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDefaultOffloadMode reports whether the receiver responds to the private selector _defaultOffloadMode.
 func (_VZVhostUserNetworkDeviceAttachmentClass VZVhostUserNetworkDeviceAttachmentClass) CanDefaultOffloadMode() bool {
 	return objc.RespondsToSelector(objc.ID(_VZVhostUserNetworkDeviceAttachmentClass.class), objc.Sel("_defaultOffloadMode"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) GuestChecksumOffload() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("guestChecksumOffload"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) GuestTcpSegmentationOffload() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("guestTcpSegmentationOffload"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) HostChecksumOffload() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("hostChecksumOffload"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) HostTcpSegmentationOffload() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("hostTcpSegmentationOffload"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) Interface() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("interface"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) MaximumTransmissionUnit() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("maximumTransmissionUnit"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVhostUserNetworkDeviceAttachment) XpcService() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("xpcService"))
 	return rv

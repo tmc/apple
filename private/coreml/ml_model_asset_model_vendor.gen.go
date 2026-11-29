@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLModelAssetModelVendorClass() MLModelAssetModelVendorClass {
 	return _MLModelAssetModelVendorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetModelVendorClass returns the class object for MLModelAssetModelVendor.
 func GetMLModelAssetModelVendorClass() MLModelAssetModelVendorClass {
 	return getMLModelAssetModelVendorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetModelVendorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetModelVendorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelAssetModelVendorClass) Alloc() MLModelAssetModelVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelVendor](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelAssetModelVendor.CachedConfiguration]
@@ -59,6 +69,8 @@ type MLModelAssetModelVendor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetModelVendorFromID constructs a [MLModelAssetModelVendor] from an objc.ID.
 func MLModelAssetModelVendorFromID(id objc.ID) MLModelAssetModelVendor {
 	return MLModelAssetModelVendor{objectivec.Object{ID: id}}
@@ -67,6 +79,8 @@ func MLModelAssetModelVendorFromID(id objc.ID) MLModelAssetModelVendor {
 // Ensure MLModelAssetModelVendor implements IMLModelAssetModelVendor.
 var _ IMLModelAssetModelVendor = MLModelAssetModelVendor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelAssetModelVendor] class.
 //
 // # Methods
@@ -84,28 +98,34 @@ type IMLModelAssetModelVendor interface {
 
 	// Topic: Methods
 
-	CachedConfiguration() IMLModelConfiguration
-	SetCachedConfiguration(value IMLModelConfiguration)
-	CachedModel() IMLModel
-	SetCachedModel(value IMLModel)
+	CachedConfiguration() publicapi.IMLModelConfiguration
+	SetCachedConfiguration(value publicapi.IMLModelConfiguration)
+	CachedModel() publicapi.IMLModel
+	SetCachedModel(value publicapi.IMLModel)
 	ModelWithConfigurationCompletionHandler(configuration objectivec.IObject, handler ErrorHandler)
 	ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error)
 	ResourceFactory() IMLModelAssetResourceFactory
 	InitWithResourceFactory(factory objectivec.IObject) MLModelAssetModelVendor
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelAssetModelVendor) Init() MLModelAssetModelVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelVendor](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelAssetModelVendor) Autorelease() MLModelAssetModelVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelVendor](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelAssetModelVendor creates a new MLModelAssetModelVendor instance.
 func NewMLModelAssetModelVendor() MLModelAssetModelVendor {
 	class := getMLModelAssetModelVendorClass()
@@ -113,16 +133,21 @@ func NewMLModelAssetModelVendor() MLModelAssetModelVendor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetModelVendorWithResourceFactory(factory objectivec.IObject) MLModelAssetModelVendor {
 	instance := getMLModelAssetModelVendorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:"), factory)
 	return MLModelAssetModelVendorFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelVendor) ModelWithConfigurationCompletionHandler(configuration objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelWithConfiguration:completionHandler:"), configuration, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelVendor) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -133,30 +158,43 @@ func (m MLModelAssetModelVendor) ModelWithConfigurationError(configuration objec
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelVendor) InitWithResourceFactory(factory objectivec.IObject) MLModelAssetModelVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelVendor](m.ID, objc.Sel("initWithResourceFactory:"), factory)
 	return rv
 }
 
-func (m MLModelAssetModelVendor) CachedConfiguration() IMLModelConfiguration {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelVendor) CachedConfiguration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cachedConfiguration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
-func (m MLModelAssetModelVendor) SetCachedConfiguration(value IMLModelConfiguration) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelVendor) SetCachedConfiguration(value publicapi.IMLModelConfiguration) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCachedConfiguration:"), value)
 }
-func (m MLModelAssetModelVendor) CachedModel() IMLModel {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelVendor) CachedModel() publicapi.IMLModel {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cachedModel"))
-	return MLModelFromID(objc.ID(rv))
+	return publicapi.MLModelFromID(objc.ID(rv))
 }
-func (m MLModelAssetModelVendor) SetCachedModel(value IMLModel) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAssetModelVendor) SetCachedModel(value publicapi.IMLModel) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCachedModel:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetModelVendor) ResourceFactory() IMLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resourceFactory"))
 	return MLModelAssetResourceFactoryFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelWithConfiguration is a synchronous wrapper around [MLModelAssetModelVendor.ModelWithConfigurationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetModelVendor) ModelWithConfiguration(ctx context.Context, configuration objectivec.IObject) error {

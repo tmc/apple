@@ -25,26 +25,35 @@ func getMLFairPlayDecryptSessionManagerClass() MLFairPlayDecryptSessionManagerCl
 	return _MLFairPlayDecryptSessionManagerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLFairPlayDecryptSessionManagerClass returns the class object for MLFairPlayDecryptSessionManager.
 func GetMLFairPlayDecryptSessionManagerClass() MLFairPlayDecryptSessionManagerClass {
 	return getMLFairPlayDecryptSessionManagerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLFairPlayDecryptSessionManagerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLFairPlayDecryptSessionManagerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLFairPlayDecryptSessionManagerClass) Alloc() MLFairPlayDecryptSessionManager {
 	rv := objc.SendIfResponds[MLFairPlayDecryptSessionManager](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLFairPlayDecryptSessionManager.ModelPathToSessionID]
@@ -57,6 +66,8 @@ type MLFairPlayDecryptSessionManager struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLFairPlayDecryptSessionManagerFromID constructs a [MLFairPlayDecryptSessionManager] from an objc.ID.
 func MLFairPlayDecryptSessionManagerFromID(id objc.ID) MLFairPlayDecryptSessionManager {
 	return MLFairPlayDecryptSessionManager{objectivec.Object{ID: id}}
@@ -65,6 +76,8 @@ func MLFairPlayDecryptSessionManagerFromID(id objc.ID) MLFairPlayDecryptSessionM
 // Ensure MLFairPlayDecryptSessionManager implements IMLFairPlayDecryptSessionManager.
 var _ IMLFairPlayDecryptSessionManager = MLFairPlayDecryptSessionManager{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLFairPlayDecryptSessionManager] class.
 //
 // # Methods
@@ -88,18 +101,24 @@ type IMLFairPlayDecryptSessionManager interface {
 	SyncQueue() objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLFairPlayDecryptSessionManager) Init() MLFairPlayDecryptSessionManager {
 	rv := objc.SendIfResponds[MLFairPlayDecryptSessionManager](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLFairPlayDecryptSessionManager) Autorelease() MLFairPlayDecryptSessionManager {
 	rv := objc.SendIfResponds[MLFairPlayDecryptSessionManager](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLFairPlayDecryptSessionManager creates a new MLFairPlayDecryptSessionManager instance.
 func NewMLFairPlayDecryptSessionManager() MLFairPlayDecryptSessionManager {
 	class := getMLFairPlayDecryptSessionManagerClass()
@@ -107,6 +126,7 @@ func NewMLFairPlayDecryptSessionManager() MLFairPlayDecryptSessionManager {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) StartDecryptionOfModelAtPathUsingKeyBlobTeamIdentifierError(path objectivec.IObject, blob objectivec.IObject, identifier objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("startDecryptionOfModelAtPath:usingKeyBlob:teamIdentifier:error:"), path, blob, identifier, unsafe.Pointer(&errorPtr))
@@ -120,10 +140,14 @@ func (m MLFairPlayDecryptSessionManager) StartDecryptionOfModelAtPathUsingKeyBlo
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) StopDecryptionOfModelAtPath(path objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](m.ID, objc.Sel("stopDecryptionOfModelAtPath:"), path)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) StopDecryptionOfModelAtPathError(path objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("stopDecryptionOfModelAtPath:error:"), path, unsafe.Pointer(&errorPtr))
@@ -138,14 +162,19 @@ func (m MLFairPlayDecryptSessionManager) StopDecryptionOfModelAtPathError(path o
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) ModelPathToSessionID() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelPathToSessionID"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) SessionContext() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("sessionContext"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLFairPlayDecryptSessionManager) SyncQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("syncQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))

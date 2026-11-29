@@ -2,11 +2,13 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"os"
 	"os/exec"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -857,4 +859,97 @@ func TestRunTCPLocalhost(t *testing.T) {
 	}
 
 	<-done
+}
+
+func TestDialWithRetry(t *testing.T) {
+	t.Run("retries_econnrefused_until_success", func(t *testing.T) {
+		c1, c2 := net.Pipe()
+		defer c1.Close()
+		defer c2.Close()
+
+		attempts := 0
+		got, err := dialWithRetry(500*time.Millisecond, func(time.Duration) (net.Conn, error) {
+			attempts++
+			if attempts < 3 {
+				return nil, fmt.Errorf("connect: %w", syscall.ECONNREFUSED)
+			}
+			return c1, nil
+		})
+		if err != nil {
+			t.Fatalf("dialWithRetry failed: %v", err)
+		}
+		if got != c1 {
+			t.Fatalf("dialWithRetry returned unexpected conn")
+		}
+		if attempts != 3 {
+			t.Fatalf("attempts = %d, want 3", attempts)
+		}
+	})
+
+	t.Run("fails_immediately_on_other_error", func(t *testing.T) {
+		wantErr := errors.New("no route to host")
+		attempts := 0
+		_, err := dialWithRetry(500*time.Millisecond, func(time.Duration) (net.Conn, error) {
+			attempts++
+			return nil, wantErr
+		})
+		if !errors.Is(err, wantErr) {
+			t.Fatalf("err = %v, want %v", err, wantErr)
+		}
+		if attempts != 1 {
+			t.Fatalf("attempts = %d, want 1", attempts)
+		}
+	})
+
+	t.Run("stops_at_max_wait", func(t *testing.T) {
+		start := time.Now()
+		attempts := 0
+		_, err := dialWithRetry(80*time.Millisecond, func(time.Duration) (net.Conn, error) {
+			attempts++
+			return nil, syscall.ECONNREFUSED
+		})
+		elapsed := time.Since(start)
+		if !errors.Is(err, syscall.ECONNREFUSED) {
+			t.Fatalf("err = %v, want ECONNREFUSED", err)
+		}
+		if attempts < 2 {
+			t.Fatalf("attempts = %d, want >= 2", attempts)
+		}
+		if elapsed > time.Second {
+			t.Fatalf("elapsed = %v, exceeded bounded maxWait", elapsed)
+		}
+	})
+}
+
+func TestErrOrCodeSignedAndUint32Wrapped(t *testing.T) {
+	neg12Uint32 := int(uint32(0xfffffff4)) // 4294967284 == uint32(-12)
+	for _, rc := range []int{12, -12, neg12Uint32} {
+		if got, want := errOrCode(nil, rc), "errno 12 (ENOMEM)"; got != want {
+			t.Errorf("errOrCode(nil, %d) = %q, want %q", rc, got, want)
+		}
+	}
+	if got, want := errOrCode(nil, int32(-12)), "errno 12 (ENOMEM)"; got != want {
+		t.Errorf("errOrCode(nil, int32(-12)) = %q, want %q", got, want)
+	}
+}
+
+func TestValidateRDMAPingpongSize(t *testing.T) {
+	tests := []struct {
+		size    int
+		wantErr bool
+	}{
+		{-1, true},
+		{0, true},
+		{64, false},
+		{512 << 10, false},
+		{1 << 20, false},
+		{(1 << 20) + 1, true},
+		{4 << 20, true},
+	}
+	for _, tt := range tests {
+		err := validateRDMAPingpongSize(tt.size)
+		if (err != nil) != tt.wantErr {
+			t.Errorf("validateRDMAPingpongSize(%d) err=%v, wantErr=%v", tt.size, err, tt.wantErr)
+		}
+	}
 }

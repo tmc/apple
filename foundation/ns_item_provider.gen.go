@@ -116,8 +116,7 @@ func (nc NSItemProviderClass) Alloc() NSItemProvider {
 // # Loading a preview image
 //
 //   - [NSItemProvider.LoadPreviewImageWithOptionsCompletionHandler]: Loads the preview image for the item that the item provider represents.
-//   - [NSItemProvider.PreviewImageHandler]: The custom preview image handler block for the item provider.
-//   - [NSItemProvider.SetPreviewImageHandler]
+//   - [NSItemProvider.SetPreviewImageHandler]: The custom preview image handler block for the item provider.
 //
 // # Registering CloudKit shares
 //
@@ -201,8 +200,7 @@ func NSItemProviderFromID(id objc.ID) NSItemProvider {
 // # Loading a preview image
 //
 //   - [INSItemProvider.LoadPreviewImageWithOptionsCompletionHandler]: Loads the preview image for the item that the item provider represents.
-//   - [INSItemProvider.PreviewImageHandler]: The custom preview image handler block for the item provider.
-//   - [INSItemProvider.SetPreviewImageHandler]
+//   - [INSItemProvider.SetPreviewImageHandler]: The custom preview image handler block for the item provider.
 //
 // # Registering CloudKit shares
 //
@@ -286,7 +284,6 @@ type INSItemProvider interface {
 	// Loads the preview image for the item that the item provider represents.
 	LoadPreviewImageWithOptionsCompletionHandler(options INSDictionary, completionHandler SecureCoding__kindofidErrorHandler)
 	// The custom preview image handler block for the item provider.
-	PreviewImageHandler() ClassErrorHandler
 	SetPreviewImageHandler(value ClassErrorHandler)
 
 	// Topic: Registering CloudKit shares
@@ -654,7 +651,8 @@ func (i NSItemProvider) RegisteredTypeIdentifiersWithFileOptions(fileOptions NSI
 // [NSImage]: https://developer.apple.com/documentation/AppKit/NSImage
 // [UIImage]: https://developer.apple.com/documentation/UIKit/UIImage
 func (i NSItemProvider) LoadItemForTypeIdentifierOptionsCompletionHandler(typeIdentifier string, options INSDictionary, completionHandler SecureCoding__kindofidErrorHandler) {
-	_block2, _ := NewSecureCoding__kindofidErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSecureCoding__kindofidErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](i.ID, objc.Sel("loadItemForTypeIdentifier:options:completionHandler:"), objc.String(typeIdentifier), options, _block2)
 }
 
@@ -670,7 +668,8 @@ func (i NSItemProvider) LoadItemForTypeIdentifierOptionsCompletionHandler(typeId
 //
 // [Data]: https://developer.apple.com/documentation/Foundation/Data
 func (i NSItemProvider) LoadDataRepresentationForTypeIdentifierCompletionHandler(typeIdentifier string, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadDataRepresentationForTypeIdentifier:completionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }
@@ -685,7 +684,8 @@ func (i NSItemProvider) LoadDataRepresentationForTypeIdentifierCompletionHandler
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/loadFileRepresentation(forTypeIdentifier:completionHandler:)
 func (i NSItemProvider) LoadFileRepresentationForTypeIdentifierCompletionHandler(typeIdentifier string, completionHandler URLErrorHandler) INSProgress {
-	_block1, _ := NewURLErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadFileRepresentationForTypeIdentifier:completionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }
@@ -708,7 +708,8 @@ func (i NSItemProvider) LoadFileRepresentationForTypeIdentifierCompletionHandler
 //
 // [URL]: https://developer.apple.com/documentation/Foundation/URL
 func (i NSItemProvider) LoadInPlaceFileRepresentationForTypeIdentifierCompletionHandler(typeIdentifier string, completionHandler URLBoolErrorHandler) INSProgress {
-	_block1, _ := NewURLBoolErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLBoolErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadInPlaceFileRepresentationForTypeIdentifier:completionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }
@@ -718,7 +719,8 @@ func (i NSItemProvider) LoadInPlaceFileRepresentationForTypeIdentifierCompletion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/loadObject(ofClass:completionHandler:)-8ak5d
 func (i NSItemProvider) LoadObjectOfClassCompletionHandler(aClass objc.Class, completionHandler NSItemProviderReadingErrorHandler) INSProgress {
-	_block1, _ := NewNSItemProviderReadingErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewNSItemProviderReadingErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadObjectOfClass:completionHandler:"), aClass, _block1)
 	return NSProgressFromID(rv)
 }
@@ -753,7 +755,8 @@ func (i NSItemProvider) LoadObjectOfClassCompletionHandler(aClass objc.Class, co
 // [NSImage]: https://developer.apple.com/documentation/AppKit/NSImage
 // [UIImage]: https://developer.apple.com/documentation/UIKit/UIImage
 func (i NSItemProvider) LoadPreviewImageWithOptionsCompletionHandler(options INSDictionary, completionHandler SecureCoding__kindofidErrorHandler) {
-	_block1, _ := NewSecureCoding__kindofidErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewSecureCoding__kindofidErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](i.ID, objc.Sel("loadPreviewImageWithOptions:completionHandler:"), options, _block1)
 }
 
@@ -825,7 +828,8 @@ func (i NSItemProvider) RegisterCloudKitShareContainer(share objectivec.IObject,
 // [CKShare]: https://developer.apple.com/documentation/CloudKit/CKShare
 // [NSCloudSharingServiceDelegate]: https://developer.apple.com/documentation/AppKit/NSCloudSharingServiceDelegate
 func (i NSItemProvider) RegisterCloudKitShareWithPreparationHandler(preparationHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(preparationHandler)
+	_block0, _cleanup0 := NewErrorBlock(preparationHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](i.ID, objc.Sel("registerCloudKitShareWithPreparationHandler:"), _block0)
 }
 
@@ -851,7 +855,8 @@ func (i NSItemProvider) RegisteredContentTypesConformingToContentType(contentTyp
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerDataRepresentation(forTypeIdentifier:visibility:loadHandler:)
 func (i NSItemProvider) RegisterDataRepresentationForTypeIdentifierVisibilityLoadHandler(typeIdentifier string, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(loadHandler)
+	_block2, _cleanup2 := NewErrorBlock(loadHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](i.ID, objc.Sel("registerDataRepresentationForTypeIdentifier:visibility:loadHandler:"), objc.String(typeIdentifier), visibility, _block2)
 }
 
@@ -879,7 +884,8 @@ func (i NSItemProvider) RegisterDataRepresentationForTypeIdentifierVisibilityLoa
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerItem(forTypeIdentifier:loadHandler:)
 func (i NSItemProvider) RegisterItemForTypeIdentifierLoadHandler(typeIdentifier string, loadHandler ClassErrorHandler) {
-	_block1, _ := NewClassErrorBlock(loadHandler)
+	_block1, _cleanup1 := NewClassErrorBlock(loadHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](i.ID, objc.Sel("registerItemForTypeIdentifier:loadHandler:"), objc.String(typeIdentifier), _block1)
 }
 
@@ -904,7 +910,8 @@ func (i NSItemProvider) RegisterItemForTypeIdentifierLoadHandler(typeIdentifier 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerFileRepresentation(forTypeIdentifier:fileOptions:visibility:loadHandler:)
 func (i NSItemProvider) RegisterFileRepresentationForTypeIdentifierFileOptionsVisibilityLoadHandler(typeIdentifier string, fileOptions NSItemProviderFileOptions, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
-	_block3, _ := NewErrorBlock(loadHandler)
+	_block3, _cleanup3 := NewErrorBlock(loadHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](i.ID, objc.Sel("registerFileRepresentationForTypeIdentifier:fileOptions:visibility:loadHandler:"), objc.String(typeIdentifier), fileOptions, visibility, _block3)
 }
 
@@ -928,7 +935,8 @@ func (i NSItemProvider) RegisterObjectVisibility(object NSItemProviderWriting, v
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerObject(ofClass:visibility:loadHandler:)-9sndn
 func (i NSItemProvider) RegisterObjectOfClassVisibilityLoadHandler(aClass objc.Class, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(loadHandler)
+	_block2, _cleanup2 := NewErrorBlock(loadHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](i.ID, objc.Sel("registerObjectOfClass:visibility:loadHandler:"), aClass, visibility, _block2)
 }
 
@@ -968,7 +976,8 @@ func (i NSItemProvider) InitWithContentsOfURLContentTypeOpenInPlaceCoordinatedVi
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/loadDataRepresentationForContentType:completionHandler:
 func (i NSItemProvider) LoadDataRepresentationForContentTypeCompletionHandler(contentType objectivec.IObject, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadDataRepresentationForContentType:completionHandler:"), contentType, _block1)
 	return NSProgressFromID(rv)
 }
@@ -978,7 +987,8 @@ func (i NSItemProvider) LoadDataRepresentationForContentTypeCompletionHandler(co
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/loadFileRepresentationForContentType:openInPlace:completionHandler:
 func (i NSItemProvider) LoadFileRepresentationForContentTypeOpenInPlaceCompletionHandler(contentType objectivec.IObject, openInPlace bool, completionHandler URLBoolErrorHandler) INSProgress {
-	_block2, _ := NewURLBoolErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewURLBoolErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("loadFileRepresentationForContentType:openInPlace:completionHandler:"), contentType, openInPlace, _block2)
 	return NSProgressFromID(rv)
 }
@@ -1055,7 +1065,8 @@ func (i NSItemProvider) RegisterCKShareContainerAllowedSharingOptions(share obje
 //
 // [CKShare]: https://developer.apple.com/documentation/CloudKit/CKShare
 func (i NSItemProvider) RegisterCKShareWithContainerAllowedSharingOptionsPreparationHandler(container objectivec.IObject, allowedOptions objectivec.IObject, preparationHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(preparationHandler)
+	_block2, _cleanup2 := NewErrorBlock(preparationHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](i.ID, objc.Sel("registerCKShareWithContainer:allowedSharingOptions:preparationHandler:"), container, allowedOptions, _block2)
 }
 
@@ -1073,7 +1084,8 @@ func (i NSItemProvider) RegisterCKShareWithContainerAllowedSharingOptionsPrepara
 //
 // [NSItemProviderRepresentationVisibility]: https://developer.apple.com/documentation/Foundation/NSItemProviderRepresentationVisibility
 func (i NSItemProvider) RegisterDataRepresentationForContentTypeVisibilityLoadHandler(contentType objectivec.IObject, visibility NSItemProviderRepresentationVisibility, loadHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(loadHandler)
+	_block2, _cleanup2 := NewErrorBlock(loadHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](i.ID, objc.Sel("registerDataRepresentationForContentType:visibility:loadHandler:"), contentType, visibility, _block2)
 }
 
@@ -1082,7 +1094,8 @@ func (i NSItemProvider) RegisterDataRepresentationForContentTypeVisibilityLoadHa
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/registerFileRepresentationForContentType:visibility:openInPlace:loadHandler:
 func (i NSItemProvider) RegisterFileRepresentationForContentTypeVisibilityOpenInPlaceLoadHandler(contentType objectivec.IObject, visibility NSItemProviderRepresentationVisibility, openInPlace bool, loadHandler ErrorHandler) {
-	_block3, _ := NewErrorBlock(loadHandler)
+	_block3, _cleanup3 := NewErrorBlock(loadHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](i.ID, objc.Sel("registerFileRepresentationForContentType:visibility:openInPlace:loadHandler:"), contentType, visibility, openInPlace, _block3)
 }
 
@@ -1141,11 +1154,6 @@ func (i NSItemProvider) RegisteredTypeIdentifiers() []string {
 // file, or return an [NSData] object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/previewImageHandler
-func (i NSItemProvider) PreviewImageHandler() ClassErrorHandler {
-	rv := objc.Send[objc.ID](i.ID, objc.Sel("previewImageHandler"))
-	_ = rv
-	return nil
-}
 func (i NSItemProvider) SetPreviewImageHandler(value ClassErrorHandler) {
 	block, cleanup := NewClassErrorBlock(value)
 	defer cleanup()

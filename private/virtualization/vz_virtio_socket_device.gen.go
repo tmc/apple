@@ -3,100 +3,40 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZVirtioSocketDevice] class.
-var (
-	_VZVirtioSocketDeviceClass     VZVirtioSocketDeviceClass
-	_VZVirtioSocketDeviceClassOnce sync.Once
-)
-
-func getVZVirtioSocketDeviceClass() VZVirtioSocketDeviceClass {
-	_VZVirtioSocketDeviceClassOnce.Do(func() {
-		_VZVirtioSocketDeviceClass = VZVirtioSocketDeviceClass{class: objc.GetClass("VZVirtioSocketDevice")}
-	})
-	return _VZVirtioSocketDeviceClass
-}
-
-// GetVZVirtioSocketDeviceClass returns the class object for VZVirtioSocketDevice.
-func GetVZVirtioSocketDeviceClass() VZVirtioSocketDeviceClass {
-	return getVZVirtioSocketDeviceClass()
-}
-
-type VZVirtioSocketDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZVirtioSocketDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZVirtioSocketDeviceClass) Alloc() VZVirtioSocketDevice {
-	rv := objc.SendIfResponds[VZVirtioSocketDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZVirtioSocketDevice extends [publicapi.VZVirtioSocketDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZVirtioSocketDevice{VZVirtioSocketDevice: x}
+//
 // # Methods
 //
 //   - [VZVirtioSocketDevice._configurationOptions]
+//   - [VZVirtioSocketDevice.ConfigurationOptions]
+//   - [VZVirtioSocketDevice.CanConfigurationOptions]
 //   - [VZVirtioSocketDevice._setDelegate]
+//   - [VZVirtioSocketDevice.SetDelegate]
+//   - [VZVirtioSocketDevice.CanSetDelegate]
 type VZVirtioSocketDevice struct {
-	VZSocketDevice
+	publicapi.VZVirtioSocketDevice
 }
 
-// VZVirtioSocketDeviceFromID constructs a [VZVirtioSocketDevice] from an objc.ID.
-func VZVirtioSocketDeviceFromID(id objc.ID) VZVirtioSocketDevice {
-	return VZVirtioSocketDevice{VZSocketDevice: VZSocketDeviceFromID(id)}
-}
-
-// Ensure VZVirtioSocketDevice implements IVZVirtioSocketDevice.
-var _ IVZVirtioSocketDevice = VZVirtioSocketDevice{}
-
-// An interface definition for the [VZVirtioSocketDevice] class.
-//
-// # Methods
-//
-//   - [IVZVirtioSocketDevice._configurationOptions]
-//   - [IVZVirtioSocketDevice._setDelegate]
-type IVZVirtioSocketDevice interface {
-	IVZSocketDevice
-
-	// Topic: Methods
-
-	_configurationOptions() objectivec.IObject
-	_setDelegate(delegate objectivec.IObject)
-}
-
-// Init initializes the instance.
-func (v VZVirtioSocketDevice) Init() VZVirtioSocketDevice {
-	rv := objc.SendIfResponds[VZVirtioSocketDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZVirtioSocketDevice) Autorelease() VZVirtioSocketDevice {
-	rv := objc.SendIfResponds[VZVirtioSocketDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZVirtioSocketDevice creates a new VZVirtioSocketDevice instance.
-func NewVZVirtioSocketDevice() VZVirtioSocketDevice {
-	class := getVZVirtioSocketDeviceClass()
-	rv := objc.SendIfResponds[VZVirtioSocketDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZVirtioSocketDevice = VZVirtioSocketDevice{}
 
 func (v VZVirtioSocketDevice) _configurationOptions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_configurationOptions"))
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ConfigurationOptions is an exported wrapper for the private method _configurationOptions.
 func (v VZVirtioSocketDevice) ConfigurationOptions() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_configurationOptions")) {
@@ -106,6 +46,8 @@ func (v VZVirtioSocketDevice) ConfigurationOptions() (objectivec.IObject, error)
 	return v._configurationOptions(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConfigurationOptions reports whether the receiver responds to the private selector _configurationOptions.
 func (v VZVirtioSocketDevice) CanConfigurationOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_configurationOptions"))
@@ -114,6 +56,8 @@ func (v VZVirtioSocketDevice) _setDelegate(delegate objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegate:"), delegate)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDelegate is an exported wrapper for the private method _setDelegate.
 func (v VZVirtioSocketDevice) SetDelegate(delegate objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDelegate:")) {
@@ -124,6 +68,8 @@ func (v VZVirtioSocketDevice) SetDelegate(delegate objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDelegate reports whether the receiver responds to the private selector _setDelegate:.
 func (v VZVirtioSocketDevice) CanSetDelegate() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDelegate:"))

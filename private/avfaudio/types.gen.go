@@ -11,10 +11,14 @@ import (
 
 // C struct types
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVCRecordingEngine
 type AVVCRecordingEngine struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVoiceTriggerClientImpl
 type AVVoiceTriggerClientImpl struct {
 	Field1  unsafe.Pointer
@@ -35,10 +39,14 @@ type AVVoiceTriggerClientImpl struct {
 	Field16 bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Averager
 type Averager struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CAStreamBasicDescription
 type CAStreamBasicDescription struct {
 	Field1 float64
@@ -52,21 +60,29 @@ type CAStreamBasicDescription struct {
 	Field9 uint32
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ControllerImpl
 type ControllerImpl struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Impl
 type Impl struct {
 	Field1 unsafe.Pointer
 	Field2 AveragerRef
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MusicTrackEventIteratorImpl
 type MusicTrackEventIteratorImpl struct {
 	Field1 OpaqueMusicEventIteratorRef
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MyAudioQueueBuffer
 type MyAudioQueueBuffer struct {
 	Field1  uint32
@@ -83,22 +99,32 @@ type MyAudioQueueBuffer struct {
 	Field12 bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // OpaqueMusicEventIterator
 type OpaqueMusicEventIterator struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CFDictionary
 type CFDictionary struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // IOSurface
 type IOSurface struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SharedWeakCount
 type SharedWeakCount struct {
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MachPort
 type MachPort struct {
 	Field1 uint32
@@ -107,6 +133,8 @@ type MachPort struct {
 // Mach_port is a type alias for MachPort for use in objc.Send[T] calls.
 type Mach_port = MachPort
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // OpaquePthreadMutex
 type OpaquePthreadMutex struct {
 	__sig    int64
@@ -116,6 +144,8 @@ type OpaquePthreadMutex struct {
 // Opaque_pthread_mutex_t is a type alias for OpaquePthreadMutex for use in objc.Send[T] calls.
 type Opaque_pthread_mutex_t = OpaquePthreadMutex
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RecursiveMutex
 type RecursiveMutex struct {
 	__m_ [8]uint64
@@ -124,6 +154,8 @@ type RecursiveMutex struct {
 // Recursive_mutex is a type alias for RecursiveMutex for use in objc.Send[T] calls.
 type Recursive_mutex = RecursiveMutex
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // XPCTypeS
 type XPCTypeS struct {
 }

@@ -164,7 +164,8 @@ func NewURLSessionDownloadTask() URLSessionDownloadTask {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionDownloadTask/cancel(byProducingResumeData:)
 func (u URLSessionDownloadTask) CancelByProducingResumeData(completionHandler DataHandler) {
-	_block0, _ := NewDataBlock(completionHandler)
+	_block0, _cleanup0 := NewDataBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("cancelByProducingResumeData:"), _block0)
 }
 

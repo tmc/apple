@@ -3,97 +3,37 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZDirectorySharingDevice] class.
-var (
-	_VZDirectorySharingDeviceClass     VZDirectorySharingDeviceClass
-	_VZDirectorySharingDeviceClassOnce sync.Once
-)
-
-func getVZDirectorySharingDeviceClass() VZDirectorySharingDeviceClass {
-	_VZDirectorySharingDeviceClassOnce.Do(func() {
-		_VZDirectorySharingDeviceClass = VZDirectorySharingDeviceClass{class: objc.GetClass("VZDirectorySharingDevice")}
-	})
-	return _VZDirectorySharingDeviceClass
-}
-
-// GetVZDirectorySharingDeviceClass returns the class object for VZDirectorySharingDevice.
-func GetVZDirectorySharingDeviceClass() VZDirectorySharingDeviceClass {
-	return getVZDirectorySharingDeviceClass()
-}
-
-type VZDirectorySharingDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZDirectorySharingDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZDirectorySharingDeviceClass) Alloc() VZDirectorySharingDevice {
-	rv := objc.SendIfResponds[VZDirectorySharingDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZDirectorySharingDevice extends [publicapi.VZDirectorySharingDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZDirectorySharingDevice{VZDirectorySharingDevice: x}
+//
 // # Methods
 //
 //   - [VZDirectorySharingDevice._initWithVirtualMachineDirectorySharingDeviceIndex]
+//   - [VZDirectorySharingDevice.InitWithVirtualMachineDirectorySharingDeviceIndex]
+//   - [VZDirectorySharingDevice.CanInitWithVirtualMachineDirectorySharingDeviceIndex]
 type VZDirectorySharingDevice struct {
-	objectivec.Object
+	publicapi.VZDirectorySharingDevice
 }
 
-// VZDirectorySharingDeviceFromID constructs a [VZDirectorySharingDevice] from an objc.ID.
-func VZDirectorySharingDeviceFromID(id objc.ID) VZDirectorySharingDevice {
-	return VZDirectorySharingDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZDirectorySharingDevice implements IVZDirectorySharingDevice.
-var _ IVZDirectorySharingDevice = VZDirectorySharingDevice{}
-
-// An interface definition for the [VZDirectorySharingDevice] class.
-//
-// # Methods
-//
-//   - [IVZDirectorySharingDevice._initWithVirtualMachineDirectorySharingDeviceIndex]
-type IVZDirectorySharingDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_initWithVirtualMachineDirectorySharingDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-}
-
-// Init initializes the instance.
-func (v VZDirectorySharingDevice) Init() VZDirectorySharingDevice {
-	rv := objc.SendIfResponds[VZDirectorySharingDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZDirectorySharingDevice) Autorelease() VZDirectorySharingDevice {
-	rv := objc.SendIfResponds[VZDirectorySharingDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZDirectorySharingDevice creates a new VZDirectorySharingDevice instance.
-func NewVZDirectorySharingDevice() VZDirectorySharingDevice {
-	class := getVZDirectorySharingDeviceClass()
-	rv := objc.SendIfResponds[VZDirectorySharingDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZDirectorySharingDevice = VZDirectorySharingDevice{}
 
 func (v VZDirectorySharingDevice) _initWithVirtualMachineDirectorySharingDeviceIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_initWithVirtualMachine:directorySharingDeviceIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineDirectorySharingDeviceIndex is an exported wrapper for the private method _initWithVirtualMachineDirectorySharingDeviceIndex.
 func (v VZDirectorySharingDevice) InitWithVirtualMachineDirectorySharingDeviceIndex(machine objectivec.IObject, index uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:directorySharingDeviceIndex:")) {
@@ -103,6 +43,8 @@ func (v VZDirectorySharingDevice) InitWithVirtualMachineDirectorySharingDeviceIn
 	return v._initWithVirtualMachineDirectorySharingDeviceIndex(machine, index), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineDirectorySharingDeviceIndex reports whether the receiver responds to the private selector _initWithVirtualMachine:directorySharingDeviceIndex:.
 func (v VZDirectorySharingDevice) CanInitWithVirtualMachineDirectorySharingDeviceIndex() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:directorySharingDeviceIndex:"))

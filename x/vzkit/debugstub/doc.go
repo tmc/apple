@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package debugstub provides debug stub configuration helpers.
 //
 // It is intended to wrap the private debug stub configuration types used for

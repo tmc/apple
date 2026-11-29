@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetResourceFactoryImpl protocol.
 type MLModelAssetResourceFactoryImpl interface {
 	objectivec.IObject
@@ -24,15 +26,20 @@ type MLModelAssetResourceFactoryImpl interface {
 	ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetResourceFactoryImplObject wraps an existing Objective-C object that conforms to the MLModelAssetResourceFactoryImpl protocol.
 type MLModelAssetResourceFactoryImplObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetResourceFactoryImplObjectFromID constructs a [MLModelAssetResourceFactoryImplObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLModelAssetResourceFactoryImplObjectFromID(id objc.ID) MLModelAssetResourceFactoryImplObject {
@@ -41,10 +48,13 @@ func MLModelAssetResourceFactoryImplObjectFromID(id objc.ID) MLModelAssetResourc
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) CompiledModelURL() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("compiledModelURL"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelAssetDescriptionWithError() (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelAssetDescriptionWithError:"))
 	if err != nil {
@@ -52,6 +62,8 @@ func (o MLModelAssetResourceFactoryImplObject) ModelAssetDescriptionWithError() 
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelStructureWithError() (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelStructureWithError:"))
 	if err != nil {
@@ -59,6 +71,8 @@ func (o MLModelAssetResourceFactoryImplObject) ModelStructureWithError() (object
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelAssetResourceFactoryImplObject) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("modelWithConfiguration:error:"), configuration)
 	if err != nil {

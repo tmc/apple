@@ -23,26 +23,35 @@ func getMLComputePlanDeviceUsageSupportInfoClass() MLComputePlanDeviceUsageSuppo
 	return _MLComputePlanDeviceUsageSupportInfoClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLComputePlanDeviceUsageSupportInfoClass returns the class object for MLComputePlanDeviceUsageSupportInfo.
 func GetMLComputePlanDeviceUsageSupportInfoClass() MLComputePlanDeviceUsageSupportInfoClass {
 	return getMLComputePlanDeviceUsageSupportInfoClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLComputePlanDeviceUsageSupportInfoClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLComputePlanDeviceUsageSupportInfoClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLComputePlanDeviceUsageSupportInfoClass) Alloc() MLComputePlanDeviceUsageSupportInfo {
 	rv := objc.SendIfResponds[MLComputePlanDeviceUsageSupportInfo](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLComputePlanDeviceUsageSupportInfo.ComputeDevice]
@@ -52,6 +61,8 @@ type MLComputePlanDeviceUsageSupportInfo struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLComputePlanDeviceUsageSupportInfoFromID constructs a [MLComputePlanDeviceUsageSupportInfo] from an objc.ID.
 func MLComputePlanDeviceUsageSupportInfoFromID(id objc.ID) MLComputePlanDeviceUsageSupportInfo {
 	return MLComputePlanDeviceUsageSupportInfo{objectivec.Object{ID: id}}
@@ -60,6 +71,8 @@ func MLComputePlanDeviceUsageSupportInfoFromID(id objc.ID) MLComputePlanDeviceUs
 // Ensure MLComputePlanDeviceUsageSupportInfo implements IMLComputePlanDeviceUsageSupportInfo.
 var _ IMLComputePlanDeviceUsageSupportInfo = MLComputePlanDeviceUsageSupportInfo{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLComputePlanDeviceUsageSupportInfo] class.
 //
 // # Methods
@@ -77,18 +90,24 @@ type IMLComputePlanDeviceUsageSupportInfo interface {
 	InitWithComputeDeviceSupportState(device objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportInfo
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLComputePlanDeviceUsageSupportInfo) Init() MLComputePlanDeviceUsageSupportInfo {
 	rv := objc.SendIfResponds[MLComputePlanDeviceUsageSupportInfo](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLComputePlanDeviceUsageSupportInfo) Autorelease() MLComputePlanDeviceUsageSupportInfo {
 	rv := objc.SendIfResponds[MLComputePlanDeviceUsageSupportInfo](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLComputePlanDeviceUsageSupportInfo creates a new MLComputePlanDeviceUsageSupportInfo instance.
 func NewMLComputePlanDeviceUsageSupportInfo() MLComputePlanDeviceUsageSupportInfo {
 	class := getMLComputePlanDeviceUsageSupportInfoClass()
@@ -96,21 +115,26 @@ func NewMLComputePlanDeviceUsageSupportInfo() MLComputePlanDeviceUsageSupportInf
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState(device objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportInfo {
 	instance := getMLComputePlanDeviceUsageSupportInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComputeDevice:supportState:"), device, state)
 	return MLComputePlanDeviceUsageSupportInfoFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputePlanDeviceUsageSupportInfo) InitWithComputeDeviceSupportState(device objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportInfo {
 	rv := objc.SendIfResponds[MLComputePlanDeviceUsageSupportInfo](m.ID, objc.Sel("initWithComputeDevice:supportState:"), device, state)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputePlanDeviceUsageSupportInfo) ComputeDevice() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("computeDevice"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLComputePlanDeviceUsageSupportInfo) State() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("state"))
 	return rv

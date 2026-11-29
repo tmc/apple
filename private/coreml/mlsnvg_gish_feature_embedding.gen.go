@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -24,26 +25,35 @@ func getMLSNVGGishFeatureEmbeddingClass() MLSNVGGishFeatureEmbeddingClass {
 	return _MLSNVGGishFeatureEmbeddingClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSNVGGishFeatureEmbeddingClass returns the class object for _MLSNVGGishFeatureEmbedding.
 func GetMLSNVGGishFeatureEmbeddingClass() MLSNVGGishFeatureEmbeddingClass {
 	return getMLSNVGGishFeatureEmbeddingClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSNVGGishFeatureEmbeddingClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSNVGGishFeatureEmbeddingClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSNVGGishFeatureEmbeddingClass) Alloc() MLSNVGGishFeatureEmbedding {
 	rv := objc.SendIfResponds[MLSNVGGishFeatureEmbedding](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSNVGGishFeatureEmbedding.ModelDescription]
@@ -53,6 +63,8 @@ type MLSNVGGishFeatureEmbedding struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSNVGGishFeatureEmbeddingFromID constructs a [MLSNVGGishFeatureEmbedding] from an objc.ID.
 func MLSNVGGishFeatureEmbeddingFromID(id objc.ID) MLSNVGGishFeatureEmbedding {
 	return MLSNVGGishFeatureEmbedding{objectivec.Object{ID: id}}
@@ -61,6 +73,8 @@ func MLSNVGGishFeatureEmbeddingFromID(id objc.ID) MLSNVGGishFeatureEmbedding {
 // Ensure MLSNVGGishFeatureEmbedding implements IMLSNVGGishFeatureEmbedding.
 var _ IMLSNVGGishFeatureEmbedding = MLSNVGGishFeatureEmbedding{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSNVGGishFeatureEmbedding] class.
 //
 // # Methods
@@ -73,23 +87,29 @@ type IMLSNVGGishFeatureEmbedding interface {
 
 	// Topic: Methods
 
-	ModelDescription() IMLModelDescription
+	ModelDescription() publicapi.IMLModelDescription
 	PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 	InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLSNVGGishFeatureEmbedding, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSNVGGishFeatureEmbedding) Init() MLSNVGGishFeatureEmbedding {
 	rv := objc.SendIfResponds[MLSNVGGishFeatureEmbedding](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSNVGGishFeatureEmbedding) Autorelease() MLSNVGGishFeatureEmbedding {
 	rv := objc.SendIfResponds[MLSNVGGishFeatureEmbedding](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSNVGGishFeatureEmbedding creates a new MLSNVGGishFeatureEmbedding instance.
 func NewMLSNVGGishFeatureEmbedding() MLSNVGGishFeatureEmbedding {
 	class := getMLSNVGGishFeatureEmbeddingClass()
@@ -97,6 +117,7 @@ func NewMLSNVGGishFeatureEmbedding() MLSNVGGishFeatureEmbedding {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSNVGGishFeatureEmbeddingWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLSNVGGishFeatureEmbedding, error) {
 	var errorPtr objc.ID
 	instance := getMLSNVGGishFeatureEmbeddingClass().Alloc()
@@ -111,6 +132,7 @@ func NewMLSNVGGishFeatureEmbeddingWithModelDescriptionParameterDictionaryError(d
 	return MLSNVGGishFeatureEmbeddingFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSNVGGishFeatureEmbedding) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -121,6 +143,8 @@ func (m MLSNVGGishFeatureEmbedding) PredictionFromFeaturesOptionsError(features 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSNVGGishFeatureEmbedding) InitWithModelDescriptionParameterDictionaryError(description objectivec.IObject, dictionary objectivec.IObject) (MLSNVGGishFeatureEmbedding, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithModelDescription:parameterDictionary:error:"), description, dictionary, unsafe.Pointer(&errorPtr))
@@ -132,7 +156,8 @@ func (m MLSNVGGishFeatureEmbedding) InitWithModelDescriptionParameterDictionaryE
 
 }
 
-func (m MLSNVGGishFeatureEmbedding) ModelDescription() IMLModelDescription {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLSNVGGishFeatureEmbedding) ModelDescription() publicapi.IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))
-	return MLModelDescriptionFromID(objc.ID(rv))
+	return publicapi.MLModelDescriptionFromID(objc.ID(rv))
 }

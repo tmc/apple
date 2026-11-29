@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // _VZHIDAdditions protocol.
 type VZHIDAdditions interface {
 	objectivec.IObject
@@ -21,15 +23,20 @@ type VZHIDAdditions interface {
 	_shouldSendHIDReports() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZHIDAdditionsObject wraps an existing Objective-C object that conforms to the VZHIDAdditions protocol.
 type VZHIDAdditionsObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o VZHIDAdditionsObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZHIDAdditionsObjectFromID constructs a [VZHIDAdditionsObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func VZHIDAdditionsObjectFromID(id objc.ID) VZHIDAdditionsObject {

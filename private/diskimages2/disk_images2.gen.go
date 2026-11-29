@@ -247,7 +247,8 @@ func (_DiskImages2Class DiskImages2Class) SetForwardLogs(forwardLogs bool) {
 	objc.SendIfResponds[struct{}](objc.ID(_DiskImages2Class.class), objc.Sel("setForwardLogs:"), forwardLogs)
 }
 func (_DiskImages2Class DiskImages2Class) ConvertWithParamsCompletionBlock(params objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImages2Class.class), objc.Sel("convertWithParams:completionBlock:"), params, _block1)
 	return objectivec.Object{ID: rv}
 }

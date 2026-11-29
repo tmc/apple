@@ -139,6 +139,9 @@ func main() {
 
 	renderer := newTriangleRenderer(device)
 	if *e2e {
+		if err := renderer.checkOffscreen(); err != nil {
+			fatal(err.Error())
+		}
 		fmt.Println("e2e: pass")
 		return
 	}
@@ -324,27 +327,32 @@ func (r *triangleRenderer) drawFrame(view metalkit.MTKView) {
 		r.commandBuff.EndCommandBuffer()
 		return
 	}
+	r.encodeTriangle(encoder, frameIndex, drawableWidth, drawableHeight)
+
+	r.commandBuff.EndCommandBuffer()
+	r.submitCommandBuffer(drawable.MTLDrawableObject)
+	r.queue.SignalEventValue(r.event, r.frameNumber)
+	runtime.KeepAlive(drawable)
+}
+
+func (r *triangleRenderer) encodeTriangle(encoder metal.MTL4RenderCommandEncoder, frameIndex int, width, height uint) {
 	encoder.SetRenderPipelineState(r.renderPipelineState)
 
-	r.updateViewportSize(uint32(drawableWidth), uint32(drawableHeight))
+	r.updateViewportSize(uint32(width), uint32(height))
 	r.updateTriangleVertexData(frameIndex)
 	r.setRenderPassArguments(encoder, frameIndex)
 
 	encoder.SetViewport(metal.MTLViewport{
 		OriginX: 0,
 		OriginY: 0,
-		Width:   float64(drawableWidth),
-		Height:  float64(drawableHeight),
+		Width:   float64(width),
+		Height:  float64(height),
 		Znear:   0,
 		Zfar:    1,
 	})
 	encoder.DrawPrimitivesVertexStartVertexCount(metal.MTLPrimitiveTypeTriangle, 0, 3)
 	encoder.EndEncoding()
 
-	r.commandBuff.EndCommandBuffer()
-	r.submitCommandBuffer(drawable.MTLDrawableObject)
-	r.queue.SignalEventValue(r.event, r.frameNumber)
-	runtime.KeepAlive(drawable)
 }
 
 func (r *triangleRenderer) setRenderPassArguments(encoder metal.MTL4RenderCommandEncoder, frameIndex int) {
@@ -356,7 +364,7 @@ func (r *triangleRenderer) setRenderPassArguments(encoder metal.MTL4RenderComman
 
 func (r *triangleRenderer) submitCommandBuffer(drawable metal.MTLDrawableObject) {
 	r.queue.WaitForDrawable(drawable)
-	objc.Send[struct{}](r.queue.GetID(), objc.Sel("commit:count:"), objc.CArray([]metal.MTL4CommandBuffer{r.commandBuff}), uint(1))
+	r.queue.CommitCount([]metal.MTL4CommandBuffer{r.commandBuff}, 1)
 	r.queue.SignalDrawable(drawable)
 	drawable.Present()
 }

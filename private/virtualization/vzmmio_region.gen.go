@@ -23,26 +23,35 @@ func getVZMMIORegionClass() VZMMIORegionClass {
 	return _VZMMIORegionClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMMIORegionClass returns the class object for _VZMMIORegion.
 func GetVZMMIORegionClass() VZMMIORegionClass {
 	return getVZMMIORegionClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMMIORegionClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMMIORegionClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMMIORegionClass) Alloc() VZMMIORegion {
 	rv := objc.SendIfResponds[VZMMIORegion](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMMIORegion.BaseAddress]
@@ -58,6 +67,8 @@ type VZMMIORegion struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMMIORegionFromID constructs a [VZMMIORegion] from an objc.ID.
 func VZMMIORegionFromID(id objc.ID) VZMMIORegion {
 	return VZMMIORegion{objectivec.Object{ID: id}}
@@ -66,6 +77,8 @@ func VZMMIORegionFromID(id objc.ID) VZMMIORegion {
 // Ensure VZMMIORegion implements IVZMMIORegion.
 var _ IVZMMIORegion = VZMMIORegion{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMMIORegion] class.
 //
 // # Methods
@@ -95,18 +108,24 @@ type IVZMMIORegion interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMMIORegion) Init() VZMMIORegion {
 	rv := objc.SendIfResponds[VZMMIORegion](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMMIORegion) Autorelease() VZMMIORegion {
 	rv := objc.SendIfResponds[VZMMIORegion](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMMIORegion creates a new VZMMIORegion instance.
 func NewVZMMIORegion() VZMMIORegion {
 	class := getVZMMIORegionClass()
@@ -114,51 +133,69 @@ func NewVZMMIORegion() VZMMIORegion {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZMMIORegionWithBaseAddressLength(address uint64, length uint64) VZMMIORegion {
 	instance := getVZMMIORegionClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseAddress:length:"), address, length)
 	return VZMMIORegionFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZMMIORegionWithBaseAddressLengthWriteSynchronously(address uint64, length uint64, synchronously bool) VZMMIORegion {
 	instance := getVZMMIORegionClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseAddress:length:writeSynchronously:"), address, length, synchronously)
 	return VZMMIORegionFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) InitWithBaseAddressLength(address uint64, length uint64) VZMMIORegion {
 	rv := objc.SendIfResponds[VZMMIORegion](v.ID, objc.Sel("initWithBaseAddress:length:"), address, length)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) InitWithBaseAddressLengthWriteSynchronously(address uint64, length uint64, synchronously bool) VZMMIORegion {
 	rv := objc.SendIfResponds[VZMMIORegion](v.ID, objc.Sel("initWithBaseAddress:length:writeSynchronously:"), address, length, synchronously)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) BaseAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("baseAddress"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) Length() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("length"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMMIORegion) WriteSynchronously() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("writeSynchronously"))
 	return rv

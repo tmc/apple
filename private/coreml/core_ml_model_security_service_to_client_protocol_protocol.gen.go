@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLModelSecurityServiceToClientProtocol protocol.
 type CoreMLModelSecurityServiceToClientProtocol interface {
 	objectivec.IObject
@@ -15,15 +17,20 @@ type CoreMLModelSecurityServiceToClientProtocol interface {
 	ClientFeatureValueForNameUniqueKeyForProviderWithReply(name objectivec.IObject, provider objectivec.IObject, reply MLFeatureValueErrorHandler)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLModelSecurityServiceToClientProtocolObject wraps an existing Objective-C object that conforms to the CoreMLModelSecurityServiceToClientProtocol protocol.
 type CoreMLModelSecurityServiceToClientProtocolObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o CoreMLModelSecurityServiceToClientProtocolObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLModelSecurityServiceToClientProtocolObjectFromID constructs a [CoreMLModelSecurityServiceToClientProtocolObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func CoreMLModelSecurityServiceToClientProtocolObjectFromID(id objc.ID) CoreMLModelSecurityServiceToClientProtocolObject {
@@ -32,6 +39,7 @@ func CoreMLModelSecurityServiceToClientProtocolObjectFromID(id objc.ID) CoreMLMo
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o CoreMLModelSecurityServiceToClientProtocolObject) ClientFeatureValueForNameUniqueKeyForProviderWithReply(name objectivec.IObject, provider objectivec.IObject, reply MLFeatureValueErrorHandler) {
 	_block2, _cleanup2 := NewMLFeatureValueErrorBlock(reply)
 	defer _cleanup2()

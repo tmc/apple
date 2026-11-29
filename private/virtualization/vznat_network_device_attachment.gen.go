@@ -3,101 +3,39 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZNATNetworkDeviceAttachment] class.
-var (
-	_VZNATNetworkDeviceAttachmentClass     VZNATNetworkDeviceAttachmentClass
-	_VZNATNetworkDeviceAttachmentClassOnce sync.Once
-)
-
-func getVZNATNetworkDeviceAttachmentClass() VZNATNetworkDeviceAttachmentClass {
-	_VZNATNetworkDeviceAttachmentClassOnce.Do(func() {
-		_VZNATNetworkDeviceAttachmentClass = VZNATNetworkDeviceAttachmentClass{class: objc.GetClass("VZNATNetworkDeviceAttachment")}
-	})
-	return _VZNATNetworkDeviceAttachmentClass
-}
-
-// GetVZNATNetworkDeviceAttachmentClass returns the class object for VZNATNetworkDeviceAttachment.
-func GetVZNATNetworkDeviceAttachmentClass() VZNATNetworkDeviceAttachmentClass {
-	return getVZNATNetworkDeviceAttachmentClass()
-}
-
-type VZNATNetworkDeviceAttachmentClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZNATNetworkDeviceAttachmentClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZNATNetworkDeviceAttachmentClass) Alloc() VZNATNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZNATNetworkDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZNATNetworkDeviceAttachment extends [publicapi.VZNATNetworkDeviceAttachment] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZNATNetworkDeviceAttachment{VZNATNetworkDeviceAttachment: x}
+//
 // # Methods
 //
-//   - [VZNATNetworkDeviceAttachment._interfaceIsolationEnabled]
-//   - [VZNATNetworkDeviceAttachment.Set_interfaceIsolationEnabled]
 //   - [VZNATNetworkDeviceAttachment._setInterfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment.SetInterfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment.CanSetInterfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment._interfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment.CanInterfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment.InterfaceIsolationEnabled]
+//   - [VZNATNetworkDeviceAttachment.Set_interfaceIsolationEnabled]
 type VZNATNetworkDeviceAttachment struct {
-	VZNetworkDeviceAttachment
+	publicapi.VZNATNetworkDeviceAttachment
 }
 
-// VZNATNetworkDeviceAttachmentFromID constructs a [VZNATNetworkDeviceAttachment] from an objc.ID.
-func VZNATNetworkDeviceAttachmentFromID(id objc.ID) VZNATNetworkDeviceAttachment {
-	return VZNATNetworkDeviceAttachment{VZNetworkDeviceAttachment: VZNetworkDeviceAttachmentFromID(id)}
-}
-
-// Ensure VZNATNetworkDeviceAttachment implements IVZNATNetworkDeviceAttachment.
-var _ IVZNATNetworkDeviceAttachment = VZNATNetworkDeviceAttachment{}
-
-// An interface definition for the [VZNATNetworkDeviceAttachment] class.
-//
-// # Methods
-//
-//   - [IVZNATNetworkDeviceAttachment._interfaceIsolationEnabled]
-//   - [IVZNATNetworkDeviceAttachment.Set_interfaceIsolationEnabled]
-//   - [IVZNATNetworkDeviceAttachment._setInterfaceIsolationEnabled]
-type IVZNATNetworkDeviceAttachment interface {
-	IVZNetworkDeviceAttachment
-
-	// Topic: Methods
-
-	_interfaceIsolationEnabled() bool
-	Set_interfaceIsolationEnabled(value bool)
-	_setInterfaceIsolationEnabled(enabled bool)
-}
-
-// Init initializes the instance.
-func (v VZNATNetworkDeviceAttachment) Init() VZNATNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZNATNetworkDeviceAttachment](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZNATNetworkDeviceAttachment) Autorelease() VZNATNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZNATNetworkDeviceAttachment](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZNATNetworkDeviceAttachment creates a new VZNATNetworkDeviceAttachment instance.
-func NewVZNATNetworkDeviceAttachment() VZNATNetworkDeviceAttachment {
-	class := getVZNATNetworkDeviceAttachmentClass()
-	rv := objc.SendIfResponds[VZNATNetworkDeviceAttachment](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZNATNetworkDeviceAttachment = VZNATNetworkDeviceAttachment{}
 
 func (v VZNATNetworkDeviceAttachment) _setInterfaceIsolationEnabled(enabled bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInterfaceIsolationEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetInterfaceIsolationEnabled is an exported wrapper for the private method _setInterfaceIsolationEnabled.
 func (v VZNATNetworkDeviceAttachment) SetInterfaceIsolationEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setInterfaceIsolationEnabled:")) {
@@ -108,6 +46,8 @@ func (v VZNATNetworkDeviceAttachment) SetInterfaceIsolationEnabled(enabled bool)
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetInterfaceIsolationEnabled reports whether the receiver responds to the private selector _setInterfaceIsolationEnabled:.
 func (v VZNATNetworkDeviceAttachment) CanSetInterfaceIsolationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setInterfaceIsolationEnabled:"))
@@ -118,11 +58,15 @@ func (v VZNATNetworkDeviceAttachment) _interfaceIsolationEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInterfaceIsolationEnabled reports whether the receiver responds to the private selector _interfaceIsolationEnabled.
 func (v VZNATNetworkDeviceAttachment) CanInterfaceIsolationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_interfaceIsolationEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InterfaceIsolationEnabled is an exported wrapper for the private property _interfaceIsolationEnabled.
 func (v VZNATNetworkDeviceAttachment) InterfaceIsolationEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_interfaceIsolationEnabled")) {
@@ -130,6 +74,8 @@ func (v VZNATNetworkDeviceAttachment) InterfaceIsolationEnabled() (bool, error) 
 	}
 	return v._interfaceIsolationEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZNATNetworkDeviceAttachment) Set_interfaceIsolationEnabled(value bool) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInterfaceIsolationEnabled:"), value)
 }

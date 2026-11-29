@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package customvirtio provides experimental custom Virtio device helpers.
 //
 // It is intended to wrap private custom Virtio device configuration types,

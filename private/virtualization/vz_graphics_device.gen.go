@@ -5,111 +5,55 @@ package virtualization
 import (
 	"context"
 	"errors"
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZGraphicsDevice] class.
-var (
-	_VZGraphicsDeviceClass     VZGraphicsDeviceClass
-	_VZGraphicsDeviceClassOnce sync.Once
-)
-
-func getVZGraphicsDeviceClass() VZGraphicsDeviceClass {
-	_VZGraphicsDeviceClassOnce.Do(func() {
-		_VZGraphicsDeviceClass = VZGraphicsDeviceClass{class: objc.GetClass("VZGraphicsDevice")}
-	})
-	return _VZGraphicsDeviceClass
-}
-
-// GetVZGraphicsDeviceClass returns the class object for VZGraphicsDevice.
-func GetVZGraphicsDeviceClass() VZGraphicsDeviceClass {
-	return getVZGraphicsDeviceClass()
-}
-
-type VZGraphicsDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZGraphicsDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZGraphicsDeviceClass) Alloc() VZGraphicsDevice {
-	rv := objc.SendIfResponds[VZGraphicsDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZGraphicsDevice extends [publicapi.VZGraphicsDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZGraphicsDevice{VZGraphicsDevice: x}
+//
 // # Methods
 //
 //   - [VZGraphicsDevice._attachDisplayCompletionHandler]
+//   - [VZGraphicsDevice.AttachDisplayCompletionHandler]
+//   - [VZGraphicsDevice.CanAttachDisplayCompletionHandler]
 //   - [VZGraphicsDevice._detachDisplayCompletionHandler]
-//   - [VZGraphicsDevice._displayPortCount]
+//   - [VZGraphicsDevice.DetachDisplayCompletionHandler]
+//   - [VZGraphicsDevice.CanDetachDisplayCompletionHandler]
 //   - [VZGraphicsDevice._initWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays]
+//   - [VZGraphicsDevice.InitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays]
+//   - [VZGraphicsDevice.CanInitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays]
 //   - [VZGraphicsDevice._validateDisplayForHotPlugError]
+//   - [VZGraphicsDevice.ValidateDisplayForHotPlugError]
+//   - [VZGraphicsDevice.CanValidateDisplayForHotPlugError]
+//   - [VZGraphicsDevice._displayPortCount]
+//   - [VZGraphicsDevice.CanDisplayPortCount]
+//   - [VZGraphicsDevice.DisplayPortCount]
+//   - [VZGraphicsDevice._attachDisplay]
+//   - [VZGraphicsDevice._detachDisplay]
 type VZGraphicsDevice struct {
-	objectivec.Object
+	publicapi.VZGraphicsDevice
 }
 
-// VZGraphicsDeviceFromID constructs a [VZGraphicsDevice] from an objc.ID.
-func VZGraphicsDeviceFromID(id objc.ID) VZGraphicsDevice {
-	return VZGraphicsDevice{objectivec.Object{ID: id}}
-}
-
-// Ensure VZGraphicsDevice implements IVZGraphicsDevice.
-var _ IVZGraphicsDevice = VZGraphicsDevice{}
-
-// An interface definition for the [VZGraphicsDevice] class.
-//
-// # Methods
-//
-//   - [IVZGraphicsDevice._attachDisplayCompletionHandler]
-//   - [IVZGraphicsDevice._detachDisplayCompletionHandler]
-//   - [IVZGraphicsDevice._displayPortCount]
-//   - [IVZGraphicsDevice._initWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays]
-//   - [IVZGraphicsDevice._validateDisplayForHotPlugError]
-type IVZGraphicsDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_attachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler)
-	_detachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler)
-	_displayPortCount() uint64
-	_initWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays(machine objectivec.IObject, index uint64, count uint64, displays objectivec.IObject) objectivec.IObject
-	_validateDisplayForHotPlugError(plug objectivec.IObject) (bool, error)
-}
-
-// Init initializes the instance.
-func (v VZGraphicsDevice) Init() VZGraphicsDevice {
-	rv := objc.SendIfResponds[VZGraphicsDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZGraphicsDevice) Autorelease() VZGraphicsDevice {
-	rv := objc.SendIfResponds[VZGraphicsDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZGraphicsDevice creates a new VZGraphicsDevice instance.
-func NewVZGraphicsDevice() VZGraphicsDevice {
-	class := getVZGraphicsDeviceClass()
-	rv := objc.SendIfResponds[VZGraphicsDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZGraphicsDevice = VZGraphicsDevice{}
 
 func (v VZGraphicsDevice) _attachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_attachDisplay:completionHandler:"), display, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AttachDisplayCompletionHandler is an exported wrapper for the private method _attachDisplayCompletionHandler.
 func (v VZGraphicsDevice) AttachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachDisplay:completionHandler:")) {
@@ -120,15 +64,20 @@ func (v VZGraphicsDevice) AttachDisplayCompletionHandler(display objectivec.IObj
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAttachDisplayCompletionHandler reports whether the receiver responds to the private selector _attachDisplay:completionHandler:.
 func (v VZGraphicsDevice) CanAttachDisplayCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_attachDisplay:completionHandler:"))
 }
 func (v VZGraphicsDevice) _detachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_detachDisplay:completionHandler:"), display, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DetachDisplayCompletionHandler is an exported wrapper for the private method _detachDisplayCompletionHandler.
 func (v VZGraphicsDevice) DetachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_detachDisplay:completionHandler:")) {
@@ -139,6 +88,8 @@ func (v VZGraphicsDevice) DetachDisplayCompletionHandler(display objectivec.IObj
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDetachDisplayCompletionHandler reports whether the receiver responds to the private selector _detachDisplay:completionHandler:.
 func (v VZGraphicsDevice) CanDetachDisplayCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_detachDisplay:completionHandler:"))
@@ -148,6 +99,8 @@ func (v VZGraphicsDevice) _initWithVirtualMachineGraphicsDeviceIndexDisplayPortC
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays is an exported wrapper for the private method _initWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays.
 func (v VZGraphicsDevice) InitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays(machine objectivec.IObject, index uint64, count uint64, displays objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:graphicsDeviceIndex:displayPortCount:displays:")) {
@@ -157,6 +110,8 @@ func (v VZGraphicsDevice) InitWithVirtualMachineGraphicsDeviceIndexDisplayPortCo
 	return v._initWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays(machine, index, count, displays), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays reports whether the receiver responds to the private selector _initWithVirtualMachine:graphicsDeviceIndex:displayPortCount:displays:.
 func (v VZGraphicsDevice) CanInitWithVirtualMachineGraphicsDeviceIndexDisplayPortCountDisplays() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:graphicsDeviceIndex:displayPortCount:displays:"))
@@ -175,6 +130,8 @@ func (v VZGraphicsDevice) _validateDisplayForHotPlugError(plug objectivec.IObjec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ValidateDisplayForHotPlugError is an exported wrapper for the private method _validateDisplayForHotPlugError.
 func (v VZGraphicsDevice) ValidateDisplayForHotPlugError(plug objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_validateDisplayForHotPlug:error:")) {
@@ -184,6 +141,8 @@ func (v VZGraphicsDevice) ValidateDisplayForHotPlugError(plug objectivec.IObject
 	return v._validateDisplayForHotPlugError(plug)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanValidateDisplayForHotPlugError reports whether the receiver responds to the private selector _validateDisplayForHotPlug:error:.
 func (v VZGraphicsDevice) CanValidateDisplayForHotPlugError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_validateDisplayForHotPlug:error:"))
@@ -194,11 +153,15 @@ func (v VZGraphicsDevice) _displayPortCount() uint64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDisplayPortCount reports whether the receiver responds to the private selector _displayPortCount.
 func (v VZGraphicsDevice) CanDisplayPortCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_displayPortCount"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DisplayPortCount is an exported wrapper for the private property _displayPortCount.
 func (v VZGraphicsDevice) DisplayPortCount() (uint64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_displayPortCount")) {

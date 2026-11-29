@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,33 @@ func getMLMultiArrayConstraintClass() MLMultiArrayConstraintClass {
 	return _MLMultiArrayConstraintClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLMultiArrayConstraintClass returns the class object for MLMultiArrayConstraint.
 func GetMLMultiArrayConstraintClass() MLMultiArrayConstraintClass {
 	return getMLMultiArrayConstraintClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLMultiArrayConstraintClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLMultiArrayConstraintClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLMultiArrayConstraintClass) Alloc() MLMultiArrayConstraint {
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLMultiArrayConstraint extends [publicapi.MLMultiArrayConstraint] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLMultiArrayConstraint{MLMultiArrayConstraint: x}
+//
 // # Methods
 //
 //   - [MLMultiArrayConstraint.DefaultOptionalValue]
@@ -55,77 +63,18 @@ func (mc MLMultiArrayConstraintClass) Alloc() MLMultiArrayConstraint {
 //   - [MLMultiArrayConstraint.InitWithShapeDataTypeShapeConstraint]
 //   - [MLMultiArrayConstraint.InitWithShapeDataTypeShapeConstraintDefaultOptionalValue]
 type MLMultiArrayConstraint struct {
-	objectivec.Object
+	publicapi.MLMultiArrayConstraint
 }
 
-// MLMultiArrayConstraintFromID constructs a [MLMultiArrayConstraint] from an objc.ID.
-func MLMultiArrayConstraintFromID(id objc.ID) MLMultiArrayConstraint {
-	return MLMultiArrayConstraint{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLMultiArrayConstraint = MLMultiArrayConstraint{}
 
-// Ensure MLMultiArrayConstraint implements IMLMultiArrayConstraint.
-var _ IMLMultiArrayConstraint = MLMultiArrayConstraint{}
-
-// An interface definition for the [MLMultiArrayConstraint] class.
-//
-// # Methods
-//
-//   - [IMLMultiArrayConstraint.DefaultOptionalValue]
-//   - [IMLMultiArrayConstraint.IsAllowedDataTypeError]
-//   - [IMLMultiArrayConstraint.IsAllowedShapeError]
-//   - [IMLMultiArrayConstraint.IsAllowedValueError]
-//   - [IMLMultiArrayConstraint.IsAllowedValueIsNeuralNetworkInputOrOutputUsingRank5MappingFeatureNameError]
-//   - [IMLMultiArrayConstraint.InitWithShapeDataTypeShapeConstraint]
-//   - [IMLMultiArrayConstraint.InitWithShapeDataTypeShapeConstraintDefaultOptionalValue]
-type IMLMultiArrayConstraint interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	DefaultOptionalValue() objectivec.IObject
-	IsAllowedDataTypeError(type_ int64) (bool, error)
-	IsAllowedShapeError(shape objectivec.IObject) (bool, error)
-	IsAllowedValueError(value objectivec.IObject) (bool, error)
-	IsAllowedValueIsNeuralNetworkInputOrOutputUsingRank5MappingFeatureNameError(value objectivec.IObject, output bool, rank5Mapping bool, name objectivec.IObject) (bool, error)
-	InitWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) MLMultiArrayConstraint
-	InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLMultiArrayConstraint
-}
-
-// Init initializes the instance.
-func (m MLMultiArrayConstraint) Init() MLMultiArrayConstraint {
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLMultiArrayConstraint) Autorelease() MLMultiArrayConstraint {
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLMultiArrayConstraint creates a new MLMultiArrayConstraint instance.
-func NewMLMultiArrayConstraint() MLMultiArrayConstraint {
-	class := getMLMultiArrayConstraintClass()
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) MLMultiArrayConstraint {
-	instance := getMLMultiArrayConstraintClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:shapeConstraint:"), shape, type_, constraint)
-	return MLMultiArrayConstraintFromID(rv)
-}
-
-func NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLMultiArrayConstraint {
-	instance := getMLMultiArrayConstraintClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
-	return MLMultiArrayConstraintFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayConstraint) DefaultOptionalValue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("defaultOptionalValue"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayConstraint) IsAllowedDataTypeError(type_ int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedDataType:error:"), type_, unsafe.Pointer(&errorPtr))
@@ -139,6 +88,8 @@ func (m MLMultiArrayConstraint) IsAllowedDataTypeError(type_ int64) (bool, error
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayConstraint) IsAllowedShapeError(shape objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedShape:error:"), shape, unsafe.Pointer(&errorPtr))
@@ -152,6 +103,8 @@ func (m MLMultiArrayConstraint) IsAllowedShapeError(shape objectivec.IObject) (b
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayConstraint) IsAllowedValueError(value objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:error:"), value, unsafe.Pointer(&errorPtr))
@@ -165,6 +118,8 @@ func (m MLMultiArrayConstraint) IsAllowedValueError(value objectivec.IObject) (b
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArrayConstraint) IsAllowedValueIsNeuralNetworkInputOrOutputUsingRank5MappingFeatureNameError(value objectivec.IObject, output bool, rank5Mapping bool, name objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isAllowedValue:isNeuralNetworkInputOrOutput:usingRank5Mapping:featureName:error:"), value, output, rank5Mapping, name, unsafe.Pointer(&errorPtr))
@@ -178,23 +133,32 @@ func (m MLMultiArrayConstraint) IsAllowedValueIsNeuralNetworkInputOrOutputUsingR
 	return rv, nil
 
 }
-func (m MLMultiArrayConstraint) InitWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) MLMultiArrayConstraint {
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:"), shape, type_, constraint)
-	return rv
-}
-func (m MLMultiArrayConstraint) InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLMultiArrayConstraint {
-	rv := objc.SendIfResponds[MLMultiArrayConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArrayConstraint) InitWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) publicapi.MLMultiArrayConstraint {
+	rv := objc.SendIfResponds[publicapi.MLMultiArrayConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:"), shape, type_, constraint)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArrayConstraint) InitWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) publicapi.MLMultiArrayConstraint {
+	rv := objc.SendIfResponds[publicapi.MLMultiArrayConstraint](m.ID, objc.Sel("initWithShape:dataType:shapeConstraint:defaultOptionalValue:"), shape, type_, constraint, value)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayConstraintClass MLMultiArrayConstraintClass) ConstraintWithShapeDataType(shape objectivec.IObject, type_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayConstraintClass.class), objc.Sel("constraintWithShape:dataType:"), shape, type_)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayConstraintClass MLMultiArrayConstraintClass) ConstraintWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayConstraintClass.class), objc.Sel("constraintWithShape:dataType:shapeConstraint:"), shape, type_, constraint)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayConstraintClass MLMultiArrayConstraintClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLMultiArrayConstraintClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

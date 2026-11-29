@@ -1,5 +1,9 @@
 // Package oslog writes messages to the unified logging system (os_log).
 //
+// For reading entries back from the unified log store (OSLogStore, OSLogEntry),
+// see the generated bindings in [github.com/tmc/apple/oslog]. This package is
+// the companion write-side overlay.
+//
 // The os_log family (os_log, os_log_error, os_log_with_type, …) is a set of C
 // macros in <os/log.h>, not exported functions: clang parses the format string
 // at compile time and builds a companion argument buffer via

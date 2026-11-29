@@ -1,13 +1,13 @@
 # fsevents
 
-Watch a directory with the journal-backed FSEvents service:
+Watch a directory with Apple's journal-backed FSEvents service using
+[`x/fswatch`](../../../x/fswatch):
 
 ```sh
 go run ./examples/coreservices/fsevents -path . -duration 30s
 touch a-file
 ```
 
-The callback prints event IDs, raw event flags, and paths. It requests
-file-level events and uses the dispatch-queue API. The example resolves the
-FSEvents subframework directly because current macOS releases do not expose
-these symbols through the CoreServices umbrella dylib.
+The watcher prints event IDs, typed event flags (`Created`, `Modified`,
+`Removed`, `Renamed`, `IsFile`, `IsDir`), and paths, and exits cleanly on
+timeout or Ctrl-C.

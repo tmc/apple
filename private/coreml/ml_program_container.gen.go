@@ -25,30 +25,40 @@ func getMLProgramContainerClass() MLProgramContainerClass {
 	return _MLProgramContainerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProgramContainerClass returns the class object for MLProgramContainer.
 func GetMLProgramContainerClass() MLProgramContainerClass {
 	return getMLProgramContainerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramContainerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProgramContainerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProgramContainerClass) Alloc() MLProgramContainer {
 	rv := objc.SendIfResponds[MLProgramContainer](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramContainer struct {
 	MLNeuralNetworkContainer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramContainerFromID constructs a [MLProgramContainer] from an objc.ID.
 func MLProgramContainerFromID(id objc.ID) MLProgramContainer {
 	return MLProgramContainer{MLNeuralNetworkContainer: MLNeuralNetworkContainerFromID(id)}
@@ -57,23 +67,31 @@ func MLProgramContainerFromID(id objc.ID) MLProgramContainer {
 // Ensure MLProgramContainer implements IMLProgramContainer.
 var _ IMLProgramContainer = MLProgramContainer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProgramContainer] class.
 type IMLProgramContainer interface {
 	IMLNeuralNetworkContainer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProgramContainer) Init() MLProgramContainer {
 	rv := objc.SendIfResponds[MLProgramContainer](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProgramContainer) Autorelease() MLProgramContainer {
 	rv := objc.SendIfResponds[MLProgramContainer](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProgramContainer creates a new MLProgramContainer instance.
 func NewMLProgramContainer() MLProgramContainer {
 	class := getMLProgramContainerClass()
@@ -81,24 +99,28 @@ func NewMLProgramContainer() MLProgramContainer {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramContainerWithFeatureDescriptionsModelDescriptionOutputLayerNamesClassScoreVectorNameClassLabelsIsEncryptedModelVersionInfo(descriptions objectivec.IObject, description objectivec.IObject, names objectivec.IObject, name objectivec.IObject, labels objectivec.IObject, encrypted bool, info objectivec.IObject) MLProgramContainer {
 	instance := getMLProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeatureDescriptions:modelDescription:outputLayerNames:classScoreVectorName:classLabels:isEncrypted:modelVersionInfo:"), descriptions, description, names, name, labels, encrypted, info)
 	return MLProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramContainerWithFeatureDescriptionsModelDescriptionOutputLayerNamesClassScoreVectorNameClassLabelsIsEncryptedModelVersionInfoCompilerVersionInfo(descriptions objectivec.IObject, description objectivec.IObject, names objectivec.IObject, name objectivec.IObject, labels objectivec.IObject, encrypted bool, info objectivec.IObject, info2 objectivec.IObject) MLProgramContainer {
 	instance := getMLProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeatureDescriptions:modelDescription:outputLayerNames:classScoreVectorName:classLabels:isEncrypted:modelVersionInfo:compilerVersionInfo:"), descriptions, description, names, name, labels, encrypted, info, info2)
 	return MLProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramContainerWithFilePathInputLayerNamesOutputLayerNamesParameters(path objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, parameters objectivec.IObject) MLProgramContainer {
 	instance := getMLProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:inputLayerNames:outputLayerNames:parameters:"), path, names, names2, parameters)
 	return MLProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLProgramContainerClass MLProgramContainerClass) PopulateInputNameToShapeMapFromContainerForFunctionProgramWithValidationError(map_ unsafe.Pointer, container objectivec.IObject, function unsafe.Pointer, program unsafe.Pointer, validation bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_MLProgramContainerClass.class), objc.Sel("populateInputNameToShapeMap:fromContainer:forFunction:program:withValidation:error:"), map_, container, function, program, validation, unsafe.Pointer(&errorPtr))
@@ -112,6 +134,8 @@ func (_MLProgramContainerClass MLProgramContainerClass) PopulateInputNameToShape
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLProgramContainerClass MLProgramContainerClass) UpdateOptionalDefaultValueParametersInContainerUsingProgramFunctionNameModelDescription(container objectivec.IObject, program unsafe.Pointer, name objectivec.IObject, description objectivec.IObject) {
 	objc.SendIfResponds[struct{}](objc.ID(_MLProgramContainerClass.class), objc.Sel("updateOptionalDefaultValueParametersInContainer:usingProgram:functionName:modelDescription:"), container, program, name, description)
 }

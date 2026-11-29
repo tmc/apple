@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Command keychain demonstrates macOS Security framework keychain operations
 // using the generated security and corefoundation bindings.
 //
@@ -58,7 +60,7 @@ func init() {
 			fmt.Fprintf(os.Stderr, "keychain: load %s: %v\n", name, err)
 			os.Exit(1)
 		}
-		return *(*unsafe.Pointer)(unsafe.Pointer(sym))
+		return *(*unsafe.Pointer)(cfPtr(sym))
 	}
 
 	kSecClass = loadSym(secLib, "kSecClass")
@@ -80,30 +82,30 @@ func main() {
 	serviceStr := corefoundation.CFStringCreateWithCString(0, service, kCFStringEncodingUTF8)
 	accountStr := corefoundation.CFStringCreateWithCString(0, account, kCFStringEncodingUTF8)
 	passwordData := cfDataFromBytes([]byte(password))
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(serviceStr))
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(accountStr))
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(passwordData))
+	defer cfRelease(uintptr(serviceStr))
+	defer cfRelease(uintptr(accountStr))
+	defer cfRelease(uintptr(passwordData))
 
 	// Delete any existing item first.
 	deleteQuery := cfDict(
 		kSecClass, kSecClassGenericPassword,
-		unsafe.Pointer(kSecAttrService), unsafe.Pointer(serviceStr),
-		unsafe.Pointer(kSecAttrAccount), unsafe.Pointer(accountStr),
+		kSecAttrService, cfPtr(uintptr(serviceStr)),
+		kSecAttrAccount, cfPtr(uintptr(accountStr)),
 	)
-	security.SecItemDelete(corefoundation.CFDictionaryRef(deleteQuery))
-	corefoundation.CFRelease(corefoundation.CFTypeRef(deleteQuery))
+	security.SecItemDelete(deleteQuery)
+	cfRelease(uintptr(deleteQuery))
 
 	// Add password to keychain.
 	fmt.Printf("Adding password for %s/%s\n", service, account)
 	addAttrs := cfDict(
 		kSecClass, kSecClassGenericPassword,
-		unsafe.Pointer(kSecAttrService), unsafe.Pointer(serviceStr),
-		unsafe.Pointer(kSecAttrAccount), unsafe.Pointer(accountStr),
-		unsafe.Pointer(kSecValueData), unsafe.Pointer(passwordData),
+		kSecAttrService, cfPtr(uintptr(serviceStr)),
+		kSecAttrAccount, cfPtr(uintptr(accountStr)),
+		kSecValueData, cfPtr(uintptr(passwordData)),
 	)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(addAttrs))
+	defer cfRelease(uintptr(addAttrs))
 
-	status := security.SecItemAdd(corefoundation.CFDictionaryRef(addAttrs), nil)
+	status := security.SecItemAdd(addAttrs, nil)
 	if status != 0 {
 		fmt.Fprintf(os.Stderr, "SecItemAdd failed: OSStatus %d\n", status)
 		os.Exit(1)
@@ -114,15 +116,15 @@ func main() {
 	fmt.Println("Retrieving password")
 	retrieveQuery := cfDict(
 		kSecClass, kSecClassGenericPassword,
-		unsafe.Pointer(kSecAttrService), unsafe.Pointer(serviceStr),
-		unsafe.Pointer(kSecAttrAccount), unsafe.Pointer(accountStr),
-		unsafe.Pointer(kSecReturnData), kCFBooleanTrue,
-		unsafe.Pointer(kSecMatchLimit), kSecMatchLimitOne,
+		kSecAttrService, cfPtr(uintptr(serviceStr)),
+		kSecAttrAccount, cfPtr(uintptr(accountStr)),
+		kSecReturnData, kCFBooleanTrue,
+		kSecMatchLimit, kSecMatchLimitOne,
 	)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(retrieveQuery))
+	defer cfRelease(uintptr(retrieveQuery))
 
 	var result corefoundation.CFTypeRef
-	status = security.SecItemCopyMatching(corefoundation.CFDictionaryRef(retrieveQuery), &result)
+	status = security.SecItemCopyMatching(retrieveQuery, &result)
 	if status != 0 {
 		fmt.Fprintf(os.Stderr, "SecItemCopyMatching failed: OSStatus %d\n", status)
 		os.Exit(1)
@@ -142,12 +144,12 @@ func main() {
 	fmt.Println("Deleting keychain item")
 	cleanupQuery := cfDict(
 		kSecClass, kSecClassGenericPassword,
-		unsafe.Pointer(kSecAttrService), unsafe.Pointer(serviceStr),
-		unsafe.Pointer(kSecAttrAccount), unsafe.Pointer(accountStr),
+		kSecAttrService, cfPtr(uintptr(serviceStr)),
+		kSecAttrAccount, cfPtr(uintptr(accountStr)),
 	)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cleanupQuery))
+	defer cfRelease(uintptr(cleanupQuery))
 
-	status = security.SecItemDelete(corefoundation.CFDictionaryRef(cleanupQuery))
+	status = security.SecItemDelete(cleanupQuery)
 	if status != 0 {
 		fmt.Fprintf(os.Stderr, "SecItemDelete failed: OSStatus %d\n", status)
 		os.Exit(1)
@@ -155,8 +157,18 @@ func main() {
 	fmt.Println("  deleted")
 }
 
+func cfPtr(u uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&u))
+}
+
+func cfRelease(ref uintptr) {
+	if ref != 0 {
+		corefoundation.CFRelease(corefoundation.CFTypeRef(cfPtr(ref)))
+	}
+}
+
 // cfDict builds a CFDictionary from alternating key/value unsafe.Pointer pairs.
-func cfDict(pairs ...unsafe.Pointer) unsafe.Pointer {
+func cfDict(pairs ...unsafe.Pointer) corefoundation.CFDictionaryRef {
 	n := len(pairs) / 2
 	keys := make([]unsafe.Pointer, n)
 	vals := make([]unsafe.Pointer, n)
@@ -166,13 +178,13 @@ func cfDict(pairs ...unsafe.Pointer) unsafe.Pointer {
 	}
 	cbs := corefoundation.KCFTypeDictionaryKeyCallBacks
 	vcbs := corefoundation.KCFTypeDictionaryValueCallBacks
-	return unsafe.Pointer(corefoundation.CFDictionaryCreate(0,
+	return corefoundation.CFDictionaryCreate(0,
 		unsafe.Pointer(&keys[0]),
 		unsafe.Pointer(&vals[0]),
 		n,
 		&cbs,
 		&vcbs,
-	))
+	)
 }
 
 // cfDataFromBytes creates a CFData from a Go byte slice.

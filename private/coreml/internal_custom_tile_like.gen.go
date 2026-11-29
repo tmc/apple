@@ -25,26 +25,35 @@ func getInternalCustomTileLikeClass() InternalCustomTileLikeClass {
 	return _InternalCustomTileLikeClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetInternalCustomTileLikeClass returns the class object for InternalCustomTileLike.
 func GetInternalCustomTileLikeClass() InternalCustomTileLikeClass {
 	return getInternalCustomTileLikeClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type InternalCustomTileLikeClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ic InternalCustomTileLikeClass) Class() objc.Class {
 	return ic.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ic InternalCustomTileLikeClass) Alloc() InternalCustomTileLike {
 	rv := objc.SendIfResponds[InternalCustomTileLike](objc.ID(ic.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [InternalCustomTileLike.EvaluateOnCPUWithInputsOutputsError]
@@ -56,6 +65,8 @@ type InternalCustomTileLike struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InternalCustomTileLikeFromID constructs a [InternalCustomTileLike] from an objc.ID.
 func InternalCustomTileLikeFromID(id objc.ID) InternalCustomTileLike {
 	return InternalCustomTileLike{objectivec.Object{ID: id}}
@@ -64,6 +75,8 @@ func InternalCustomTileLikeFromID(id objc.ID) InternalCustomTileLike {
 // Ensure InternalCustomTileLike implements IInternalCustomTileLike.
 var _ IInternalCustomTileLike = InternalCustomTileLike{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [InternalCustomTileLike] class.
 //
 // # Methods
@@ -85,18 +98,24 @@ type IInternalCustomTileLike interface {
 	InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomTileLike, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (i InternalCustomTileLike) Init() InternalCustomTileLike {
 	rv := objc.SendIfResponds[InternalCustomTileLike](i.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (i InternalCustomTileLike) Autorelease() InternalCustomTileLike {
 	rv := objc.SendIfResponds[InternalCustomTileLike](i.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewInternalCustomTileLike creates a new InternalCustomTileLike instance.
 func NewInternalCustomTileLike() InternalCustomTileLike {
 	class := getInternalCustomTileLikeClass()
@@ -104,6 +123,7 @@ func NewInternalCustomTileLike() InternalCustomTileLike {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewInternalCustomTileLikeWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomTileLike, error) {
 	var errorPtr objc.ID
 	instance := getInternalCustomTileLikeClass().Alloc()
@@ -118,6 +138,7 @@ func NewInternalCustomTileLikeWithParameterDictionaryError(dictionary objectivec
 	return InternalCustomTileLikeFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomTileLike) EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:"), inputs, outputs, unsafe.Pointer(&errorPtr))
@@ -131,6 +152,8 @@ func (i InternalCustomTileLike) EvaluateOnCPUWithInputsOutputsError(inputs objec
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomTileLike) OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("outputShapesForInputShapes:error:"), shapes, unsafe.Pointer(&errorPtr))
@@ -141,6 +164,8 @@ func (i InternalCustomTileLike) OutputShapesForInputShapesError(shapes objective
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomTileLike) SetWeightDataError(data objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("setWeightData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -154,6 +179,8 @@ func (i InternalCustomTileLike) SetWeightDataError(data objectivec.IObject) (boo
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomTileLike) InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomTileLike, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("initWithParameterDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
@@ -165,6 +192,7 @@ func (i InternalCustomTileLike) InitWithParameterDictionaryError(dictionary obje
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (i InternalCustomTileLike) InputRank() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("inputRank"))
 	return rv

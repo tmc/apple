@@ -40,6 +40,36 @@ func TestLiveMeter(t *testing.T) {
 	}
 }
 
+func TestMeterNilAndZeroStop(t *testing.T) {
+	var nilMeter *Meter
+	if _, err := nilMeter.Stop(); err == nil {
+		t.Error("(*Meter)(nil).Stop() = nil error, want error")
+	}
+	var zeroMeter Meter
+	if _, err := zeroMeter.Stop(); err == nil {
+		t.Error("(&Meter{}).Stop() = nil error, want error")
+	}
+}
+
+func TestLiveMeterDoubleStop(t *testing.T) {
+	m, err := Start(100 * time.Millisecond)
+	if err != nil {
+		t.Fatal(err)
+	}
+	burnCPU(200 * time.Millisecond)
+	r1, err1 := m.Stop()
+	if err1 != nil {
+		t.Fatalf("first Stop: %v", err1)
+	}
+	r2, err2 := m.Stop()
+	if err2 != nil {
+		t.Fatalf("second Stop: %v", err2)
+	}
+	if r1 != r2 {
+		t.Errorf("second Stop returned different report: %+v vs %+v", r2, r1)
+	}
+}
+
 // TestLivePowermetricsAgreement runs both backends over the same CPU burn
 // and demands the CPU rails agree within a factor of two — a cross-check
 // that the unprivileged IOReport numbers are the same physics powermetrics

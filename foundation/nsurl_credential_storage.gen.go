@@ -236,7 +236,8 @@ func (u URLCredentialStorage) DefaultCredentialForProtectionSpace(space INSURLPr
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/getDefaultCredential(for:task:completionHandler:)
 func (u URLCredentialStorage) GetDefaultCredentialForProtectionSpaceTaskCompletionHandler(space INSURLProtectionSpace, task INSURLSessionTask, completionHandler URLCredentialHandler) {
-	_block2, _ := NewURLCredentialBlock(completionHandler)
+	_block2, _cleanup2 := NewURLCredentialBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](u.ID, objc.Sel("getDefaultCredentialForProtectionSpace:task:completionHandler:"), space, task, _block2)
 }
 

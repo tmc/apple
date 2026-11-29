@@ -24,26 +24,35 @@ func getVZDiskImageClass() VZDiskImageClass {
 	return _VZDiskImageClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZDiskImageClass returns the class object for _VZDiskImage.
 func GetVZDiskImageClass() VZDiskImageClass {
 	return getVZDiskImageClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZDiskImageClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZDiskImageClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZDiskImageClass) Alloc() VZDiskImage {
 	rv := objc.SendIfResponds[VZDiskImage](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZDiskImage.URL]
@@ -59,6 +68,8 @@ type VZDiskImage struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZDiskImageFromID constructs a [VZDiskImage] from an objc.ID.
 func VZDiskImageFromID(id objc.ID) VZDiskImage {
 	return VZDiskImage{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func VZDiskImageFromID(id objc.ID) VZDiskImage {
 // Ensure VZDiskImage implements IVZDiskImage.
 var _ IVZDiskImage = VZDiskImage{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZDiskImage] class.
 //
 // # Methods
@@ -96,18 +109,24 @@ type IVZDiskImage interface {
 	IsReadOnly() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZDiskImage) Init() VZDiskImage {
 	rv := objc.SendIfResponds[VZDiskImage](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZDiskImage) Autorelease() VZDiskImage {
 	rv := objc.SendIfResponds[VZDiskImage](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZDiskImage creates a new VZDiskImage instance.
 func NewVZDiskImage() VZDiskImage {
 	class := getVZDiskImageClass()
@@ -115,6 +134,7 @@ func NewVZDiskImage() VZDiskImage {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZDiskImageWithDescriptorError(descriptor objectivec.IObject) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageClass().Alloc()
@@ -129,6 +149,7 @@ func NewVZDiskImageWithDescriptorError(descriptor objectivec.IObject) (VZDiskIma
 	return VZDiskImageFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZDiskImageWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageClass().Alloc()
@@ -143,6 +164,7 @@ func NewVZDiskImageWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDisk
 	return VZDiskImageFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) InitWithDescriptorError(descriptor objectivec.IObject) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
@@ -153,6 +175,8 @@ func (v VZDiskImage) InitWithDescriptorError(descriptor objectivec.IObject) (VZD
 	return VZDiskImageFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) InitWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
@@ -164,30 +188,43 @@ func (v VZDiskImage) InitWithURLReadOnlyError(url foundation.NSURL, only bool) (
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) URL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("URL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) CachingMode() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("cachingMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) Identifier() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("identifier"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) IsReadOnly() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) SynchronizationMode() int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("synchronizationMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) UpdateDiskSize() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateDiskSize"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZDiskImage) SetUpdateDiskSize(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setUpdateDiskSize:"), value)
 }

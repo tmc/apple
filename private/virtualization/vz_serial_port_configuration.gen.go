@@ -5,9 +5,9 @@ package virtualization
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZSerialPortConfiguration] class.
@@ -23,114 +23,69 @@ func getVZSerialPortConfigurationClass() VZSerialPortConfigurationClass {
 	return _VZSerialPortConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZSerialPortConfigurationClass returns the class object for VZSerialPortConfiguration.
 func GetVZSerialPortConfigurationClass() VZSerialPortConfigurationClass {
 	return getVZSerialPortConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZSerialPortConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZSerialPortConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (vc VZSerialPortConfigurationClass) Alloc() VZSerialPortConfiguration {
-	rv := objc.SendIfResponds[VZSerialPortConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZSerialPortConfiguration extends [publicapi.VZSerialPortConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZSerialPortConfiguration{VZSerialPortConfiguration: x}
+//
 // # Methods
 //
 //   - [VZSerialPortConfiguration._init]
 //   - [VZSerialPortConfiguration.MakeSerialPortForVirtualMachineSerialPortIndex]
-//   - [VZSerialPortConfiguration.DebugDescription]
-//   - [VZSerialPortConfiguration.Description]
 //   - [VZSerialPortConfiguration.Hash]
 //   - [VZSerialPortConfiguration.Superclass]
 type VZSerialPortConfiguration struct {
-	objectivec.Object
+	publicapi.VZSerialPortConfiguration
 }
 
-// VZSerialPortConfigurationFromID constructs a [VZSerialPortConfiguration] from an objc.ID.
-func VZSerialPortConfigurationFromID(id objc.ID) VZSerialPortConfiguration {
-	return VZSerialPortConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZSerialPortConfiguration implements IVZSerialPortConfiguration.
-var _ IVZSerialPortConfiguration = VZSerialPortConfiguration{}
-
-// An interface definition for the [VZSerialPortConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZSerialPortConfiguration._init]
-//   - [IVZSerialPortConfiguration.MakeSerialPortForVirtualMachineSerialPortIndex]
-//   - [IVZSerialPortConfiguration.DebugDescription]
-//   - [IVZSerialPortConfiguration.Description]
-//   - [IVZSerialPortConfiguration.Hash]
-//   - [IVZSerialPortConfiguration.Superclass]
-type IVZSerialPortConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	MakeSerialPortForVirtualMachineSerialPortIndex(machine objectivec.IObject, index uint64) objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZSerialPortConfiguration) Init() VZSerialPortConfiguration {
-	rv := objc.SendIfResponds[VZSerialPortConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZSerialPortConfiguration) Autorelease() VZSerialPortConfiguration {
-	rv := objc.SendIfResponds[VZSerialPortConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZSerialPortConfiguration creates a new VZSerialPortConfiguration instance.
-func NewVZSerialPortConfiguration() VZSerialPortConfiguration {
-	class := getVZSerialPortConfigurationClass()
-	rv := objc.SendIfResponds[VZSerialPortConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZSerialPortConfiguration = VZSerialPortConfiguration{}
 
 func (v VZSerialPortConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSerialPortConfiguration) MakeSerialPortForVirtualMachineSerialPortIndex(machine objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeSerialPortForVirtualMachine:serialPortIndex:"), machine, index)
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_VZSerialPortConfigurationClass VZSerialPortConfigurationClass) SerialPortType() int64 {
 	rv := objc.SendIfResponds[int64](objc.ID(_VZSerialPortConfigurationClass.class), objc.Sel("serialPortType"))
 	return rv
 }
 
-func (v VZSerialPortConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZSerialPortConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSerialPortConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZSerialPortConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

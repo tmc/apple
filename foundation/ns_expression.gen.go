@@ -131,10 +131,6 @@ func (nc NSExpressionClass) Alloc() NSExpression {
 //   - [NSExpression.FalseExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to false.
 //   - [NSExpression.TrueExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to true.
 //
-// # Accessing the Expression Block
-//
-//   - [NSExpression.ExpressionBlock]: The block that executes to evaluate the expression.
-//
 // See: https://developer.apple.com/documentation/Foundation/NSExpression
 type NSExpression struct {
 	objectivec.Object
@@ -177,10 +173,6 @@ func NSExpressionFromID(id objc.ID) NSExpression {
 //   - [INSExpression.AllowEvaluation]: Forces a securely decoded expression to allow evaluation.
 //   - [INSExpression.FalseExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to false.
 //   - [INSExpression.TrueExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to true.
-//
-// # Accessing the Expression Block
-//
-//   - [INSExpression.ExpressionBlock]: The block that executes to evaluate the expression.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression
 type INSExpression interface {
@@ -228,11 +220,6 @@ type INSExpression interface {
 	FalseExpression() INSExpression
 	// An expression to evalutate if a conditional expression’s predicate evaluates to true.
 	TrueExpression() INSExpression
-
-	// Topic: Accessing the Expression Block
-
-	// The block that executes to evaluate the expression.
-	ExpressionBlock() IObjectIObjectHandler
 
 	// Encodes the receiver using a given archiver.
 	EncodeWithCoder(coder INSCoder)
@@ -858,7 +845,8 @@ func (_NSExpressionClass NSExpressionClass) ExpressionForAnyKey() NSExpression {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(block:arguments:)
 func (_NSExpressionClass NSExpressionClass) ExpressionForBlockArguments(block IObjectIObjectHandler, arguments []NSExpression) NSExpression {
-	_block0, _ := NewIObjectIObjectBlock(block)
+	_block0, _cleanup0 := NewIObjectIObjectBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_NSExpressionClass.class), objc.Sel("expressionForBlock:arguments:"), _block0, arguments)
 	return NSExpressionFromID(rv)
 }
@@ -1061,15 +1049,6 @@ func (e NSExpression) FalseExpression() INSExpression {
 func (e NSExpression) TrueExpression() INSExpression {
 	rv := objc.Send[objc.ID](e.ID, objc.Sel("trueExpression"))
 	return NSExpressionFromID(objc.ID(rv))
-}
-
-// The block that executes to evaluate the expression.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSExpression/expressionBlock
-func (e NSExpression) ExpressionBlock() IObjectIObjectHandler {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("expressionBlock"))
-	_ = rv
-	return nil
 }
 
 // Protocol methods for NSCopying

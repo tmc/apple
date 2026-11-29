@@ -120,3 +120,71 @@ func (failingBackend) allGather(context.Context, []byte, []byte) error { return 
 func (failingBackend) allReduce(context.Context, []byte, []byte, DType, ReduceOp) error {
 	return nil
 }
+
+type preWireLockBackend struct {
+	mu          sync.Mutex
+	entered     chan struct{}
+	enteredOnce sync.Once
+	release     chan struct{}
+	beginClosed bool
+}
+
+func (b *preWireLockBackend) beginClose()  { b.beginClosed = true }
+func (b *preWireLockBackend) close() error { return nil }
+func (b *preWireLockBackend) send(ctx context.Context, _ int, _ []byte) error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return preWireError{err}
+	}
+	b.enteredOnce.Do(func() {
+		close(b.entered)
+		<-b.release
+	})
+	return nil
+}
+func (b *preWireLockBackend) recv(context.Context, int, []byte) error         { return nil }
+func (b *preWireLockBackend) barrier(context.Context) error                   { return nil }
+func (b *preWireLockBackend) allGather(context.Context, []byte, []byte) error { return nil }
+func (b *preWireLockBackend) allReduce(context.Context, []byte, []byte, DType, ReduceOp) error {
+	return nil
+}
+
+func TestGroupPreWireContextCancelDoesNotPoison(t *testing.T) {
+	// H3: If op 2's ctx expires while waiting for operationMu before touching
+	// the wire, Group must NOT poison itself or call beginClose(), and op 3
+	// must succeed.
+	backend := &preWireLockBackend{
+		entered: make(chan struct{}),
+		release: make(chan struct{}),
+	}
+	g := &Group{rank: 0, size: 2, backend: backend}
+
+	op1Err := make(chan error, 1)
+	go func() {
+		op1Err <- g.Send(context.Background(), 1, []byte("op1"))
+	}()
+	<-backend.entered
+
+	ctx2, cancel2 := context.WithTimeout(context.Background(), 10*time.Millisecond)
+	defer cancel2()
+	op2Err := make(chan error, 1)
+	go func() {
+		op2Err <- g.Send(ctx2, 1, []byte("op2"))
+	}()
+	<-ctx2.Done()
+	close(backend.release)
+
+	if err := <-op1Err; err != nil {
+		t.Fatalf("op1 error = %v, want nil", err)
+	}
+	if err := <-op2Err; !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("op2 error = %v, want context.DeadlineExceeded", err)
+	}
+	if backend.beginClosed {
+		t.Fatal("pre-wire context expiry called backend.beginClose()")
+	}
+	if err := g.Send(context.Background(), 1, []byte("op3")); err != nil {
+		t.Fatalf("op3 after pre-wire expiry error = %v, want nil", err)
+	}
+}

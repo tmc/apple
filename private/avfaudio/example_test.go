@@ -18,10 +18,10 @@ func ExampleGetAVSpeechSynthesizerClass() {
 	// class name: AVSpeechSynthesizer
 }
 
-func ExampleGetAVAudioEngineClass() {
-	cls := avfaudio.GetAVAudioEngineClass()
+func ExampleGetAVAudioSharedPCMBufferClass() {
+	cls := avfaudio.GetAVAudioSharedPCMBufferClass()
 	name := objc.GoString(objectivec.Class_getName(cls.Class()))
 	fmt.Println("class name:", name)
 	// Output:
-	// class name: AVAudioEngine
+	// class name: AVAudioSharedPCMBuffer
 }

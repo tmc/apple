@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModeling protocol.
 type MLModeling interface {
 	objectivec.IObject
@@ -63,15 +65,20 @@ type MLModeling interface {
 	SupportsConcurrentSubmissions() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelingObject wraps an existing Objective-C object that conforms to the MLModeling protocol.
 type MLModelingObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelingObjectFromID constructs a [MLModelingObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLModelingObjectFromID(id objc.ID) MLModelingObject {
@@ -80,29 +87,42 @@ func MLModelingObjectFromID(id objc.ID) MLModelingObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) Configuration() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("configuration"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) EnableInstrumentsTracing() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enableInstrumentsTracing"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) ExecutionSchedule() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("executionSchedule"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) Metadata() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("metadata"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) ModelDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("modelDescription"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) ModelPath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("modelPath"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) NewRequestForModelInputFeaturesOptionsError(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRequestForModel:inputFeatures:options:error:"), model, features, options)
 	if err != nil {
@@ -110,6 +130,8 @@ func (o MLModelingObject) NewRequestForModelInputFeaturesOptionsError(model obje
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) ParameterValueForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("parameterValueForKey:error:"), key)
 	if err != nil {
@@ -117,6 +139,8 @@ func (o MLModelingObject) ParameterValueForKeyError(key objectivec.IObject) (obj
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionFromFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:error:"), features)
 	if err != nil {
@@ -124,6 +148,8 @@ func (o MLModelingObject) PredictionFromFeaturesError(features objectivec.IObjec
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options)
 	if err != nil {
@@ -131,10 +157,14 @@ func (o MLModelingObject) PredictionFromFeaturesOptionsError(features objectivec
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionTypeForKTrace() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("predictionTypeForKTrace"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionsFromBatchError(batch objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionsFromBatch:error:"), batch)
 	if err != nil {
@@ -142,6 +172,8 @@ func (o MLModelingObject) PredictionsFromBatchError(batch objectivec.IObject) (o
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) PredictionsFromBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("predictionsFromBatch:options:error:"), batch, options)
 	if err != nil {
@@ -149,17 +181,25 @@ func (o MLModelingObject) PredictionsFromBatchOptionsError(batch objectivec.IObj
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) RecordsPredictionEvent() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("recordsPredictionEvent"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) SetModelPathModelName(path objectivec.IObject, name objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setModelPath:modelName:"), path, name)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) SignpostID() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("signpostID"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLModelingObject) SupportsConcurrentSubmissions() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsConcurrentSubmissions"))
 	return rv

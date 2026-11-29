@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package mailbox provides experimental mailbox device helpers.
 //
 // It is intended to wrap private mailbox device configuration and attachment

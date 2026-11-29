@@ -56,7 +56,11 @@ func Remap(src uintptr, size uintptr, opts RemapOptions) (uintptr, error) {
 // Bytes returns a byte view of a mapping returned by Remap. The caller must
 // keep the mapping alive until all uses of the returned slice have finished.
 func Bytes(addr uintptr, size uintptr) []byte {
-	return unsafe.Slice((*byte)(unsafe.Pointer(addr)), size)
+	if addr == 0 || size == 0 {
+		return nil
+	}
+	ptr := *(*unsafe.Pointer)(unsafe.Pointer(&addr))
+	return unsafe.Slice((*byte)(ptr), size)
 }
 
 // Unmap releases a mapping returned by Remap.

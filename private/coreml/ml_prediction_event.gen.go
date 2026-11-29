@@ -23,26 +23,35 @@ func getMLPredictionEventClass() MLPredictionEventClass {
 	return _MLPredictionEventClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLPredictionEventClass returns the class object for MLPredictionEvent.
 func GetMLPredictionEventClass() MLPredictionEventClass {
 	return getMLPredictionEventClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLPredictionEventClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLPredictionEventClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLPredictionEventClass) Alloc() MLPredictionEvent {
 	rv := objc.SendIfResponds[MLPredictionEvent](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLPredictionEvent.BundleIdentifier]
@@ -59,6 +68,8 @@ type MLPredictionEvent struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPredictionEventFromID constructs a [MLPredictionEvent] from an objc.ID.
 func MLPredictionEventFromID(id objc.ID) MLPredictionEvent {
 	return MLPredictionEvent{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func MLPredictionEventFromID(id objc.ID) MLPredictionEvent {
 // Ensure MLPredictionEvent implements IMLPredictionEvent.
 var _ IMLPredictionEvent = MLPredictionEvent{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLPredictionEvent] class.
 //
 // # Methods
@@ -98,18 +111,24 @@ type IMLPredictionEvent interface {
 	SetModelType(value foundation.NSNumber)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLPredictionEvent) Init() MLPredictionEvent {
 	rv := objc.SendIfResponds[MLPredictionEvent](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLPredictionEvent) Autorelease() MLPredictionEvent {
 	rv := objc.SendIfResponds[MLPredictionEvent](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLPredictionEvent creates a new MLPredictionEvent instance.
 func NewMLPredictionEvent() MLPredictionEvent {
 	class := getMLPredictionEventClass()
@@ -117,39 +136,57 @@ func NewMLPredictionEvent() MLPredictionEvent {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) LastReportedMetric() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("lastReportedMetric"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) MaybeLogPredictionEvent(event uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("maybeLogPredictionEvent:"), event)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) BundleIdentifier() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bundleIdentifier"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) SetBundleIdentifier(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBundleIdentifier:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) FirstPartyExecutable() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("firstPartyExecutable"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) SetFirstPartyExecutable(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setFirstPartyExecutable:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) ModelName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) SetModelName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) ModelType() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelType"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPredictionEvent) SetModelType(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelType:"), value)
 }

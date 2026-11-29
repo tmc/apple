@@ -5,36 +5,11 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
-	"strings"
 	"testing"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
 )
-
-func TestRDMACall3ABI(t *testing.T) {
-	const word = unsafe.Sizeof(uintptr(0))
-	if got, want := unsafe.Sizeof(rdmaCall3Args{}), 42*word; got != want {
-		t.Fatalf("rdmaCall3Args size = %d, want %d", got, want)
-	}
-	var args rdmaCall3Args
-	for _, tt := range []struct {
-		name string
-		got  uintptr
-		want uintptr
-	}{
-		{"a1", unsafe.Offsetof(args.a1) / word, 1},
-		{"f1", unsafe.Offsetof(args.f1) / word, 33},
-		{"arm64R8", unsafe.Offsetof(args.arm64R8) / word, 41},
-	} {
-		if tt.got != tt.want {
-			t.Fatalf("rdmaCall3Args %s offset = %d words, want %d", tt.name, tt.got, tt.want)
-		}
-	}
-	if rdmaSyscallXABI0 == 0 {
-		t.Fatal("purego syscall trampoline is unavailable")
-	}
-}
 
 func TestRDMACall3ProductionLink(t *testing.T) {
 	// The fixture is under testdata so that it stays out of ./... and out of
@@ -46,17 +21,8 @@ func TestRDMACall3ProductionLink(t *testing.T) {
 		t.Fatalf("build production smoke: %v\n%s", err, out)
 	}
 
-	nm := exec.Command("go", "tool", "nm", "-size", binary)
-	out, err := nm.CombinedOutput()
-	if err != nil {
-		t.Fatalf("inspect production smoke: %v\n%s", err, out)
-	}
-	if !strings.Contains(string(out), " R github.com/ebitengine/purego.syscallXABI0") {
-		t.Fatalf("production smoke does not link initialized purego syscallXABI0:\n%s", out)
-	}
-
 	run := exec.Command(binary)
-	out, err = run.CombinedOutput()
+	out, err := run.CombinedOutput()
 	if err != nil {
 		t.Fatalf("run production smoke: %v\n%s", err, out)
 	}
@@ -135,9 +101,51 @@ func TestDatapathWrappersCall3(t *testing.T) {
 func TestDatapathWrappersCall3Allocs(t *testing.T) {
 	fn := buildDatapathTestFunction(t)
 	var wc IbvWC
-	poller := IbvCQPoller{cq: 7, fnPtr: fn}
+	poller := IbvCQPoller{cq: 7, fnPtr: fn, args: new([3]uintptr)}
 	if allocs := testing.AllocsPerRun(1000, func() { _ = poller.Poll(3, &wc) }); allocs != 0 {
 		t.Fatalf("Poll allocs = %v, want 0", allocs)
+	}
+}
+
+func TestDatapathWrappersZeroAllocsUnderMigration(t *testing.T) {
+	prev := runtime.GOMAXPROCS(4)
+	defer runtime.GOMAXPROCS(prev)
+
+	fn := buildDatapathTestFunction(t)
+	var wc IbvWC
+	var sendWR IbvSendWR
+	var badSend *IbvSendWR
+	var recvWR IbvRecvWR
+	var badRecv *IbvRecvWR
+
+	poller := IbvCQPoller{cq: 7, fnPtr: fn, args: new([3]uintptr)}
+	poster := IbvQPPoster{qp: 7, sendPtr: fn, recvPtr: fn, sendArgs: new([3]uintptr), recvArgs: new([3]uintptr)}
+
+	tests := []struct {
+		name string
+		call func()
+	}{
+		{"poll", func() { _ = poller.Poll(3, &wc) }},
+		{"post_send", func() { _ = poster.PostSend(&sendWR, &badSend) }},
+		{"post_recv", func() { _ = poster.PostRecv(&recvWR, &badRecv) }},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			// Exercise GC and scheduler P-migration before measuring.
+			for range 8 {
+				tt.call()
+				runtime.Gosched()
+			}
+			runtime.GC()
+			runtime.Gosched()
+
+			if allocs := testing.AllocsPerRun(200, func() {
+				tt.call()
+				runtime.Gosched()
+			}); allocs != 0 {
+				t.Fatalf("%s allocs under migration = %v, want 0", tt.name, allocs)
+			}
+		})
 	}
 }
 

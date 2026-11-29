@@ -10,6 +10,7 @@ import (
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZTemporaryRAMStorageDeviceAttachment] class.
@@ -25,26 +26,35 @@ func getVZTemporaryRAMStorageDeviceAttachmentClass() VZTemporaryRAMStorageDevice
 	return _VZTemporaryRAMStorageDeviceAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZTemporaryRAMStorageDeviceAttachmentClass returns the class object for _VZTemporaryRAMStorageDeviceAttachment.
 func GetVZTemporaryRAMStorageDeviceAttachmentClass() VZTemporaryRAMStorageDeviceAttachmentClass {
 	return getVZTemporaryRAMStorageDeviceAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZTemporaryRAMStorageDeviceAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZTemporaryRAMStorageDeviceAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZTemporaryRAMStorageDeviceAttachmentClass) Alloc() VZTemporaryRAMStorageDeviceAttachment {
 	rv := objc.SendIfResponds[VZTemporaryRAMStorageDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZTemporaryRAMStorageDeviceAttachment.URL]
@@ -52,17 +62,21 @@ func (vc VZTemporaryRAMStorageDeviceAttachmentClass) Alloc() VZTemporaryRAMStora
 //   - [VZTemporaryRAMStorageDeviceAttachment.InitWithURLReadOnlyError]
 //   - [VZTemporaryRAMStorageDeviceAttachment.IsReadOnly]
 type VZTemporaryRAMStorageDeviceAttachment struct {
-	VZStorageDeviceAttachment
+	publicapi.VZStorageDeviceAttachment
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZTemporaryRAMStorageDeviceAttachmentFromID constructs a [VZTemporaryRAMStorageDeviceAttachment] from an objc.ID.
 func VZTemporaryRAMStorageDeviceAttachmentFromID(id objc.ID) VZTemporaryRAMStorageDeviceAttachment {
-	return VZTemporaryRAMStorageDeviceAttachment{VZStorageDeviceAttachment: VZStorageDeviceAttachmentFromID(id)}
+	return VZTemporaryRAMStorageDeviceAttachment{VZStorageDeviceAttachment: publicapi.VZStorageDeviceAttachmentFromID(id)}
 }
 
 // Ensure VZTemporaryRAMStorageDeviceAttachment implements IVZTemporaryRAMStorageDeviceAttachment.
 var _ IVZTemporaryRAMStorageDeviceAttachment = VZTemporaryRAMStorageDeviceAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZTemporaryRAMStorageDeviceAttachment] class.
 //
 // # Methods
@@ -72,7 +86,7 @@ var _ IVZTemporaryRAMStorageDeviceAttachment = VZTemporaryRAMStorageDeviceAttach
 //   - [IVZTemporaryRAMStorageDeviceAttachment.InitWithURLReadOnlyError]
 //   - [IVZTemporaryRAMStorageDeviceAttachment.IsReadOnly]
 type IVZTemporaryRAMStorageDeviceAttachment interface {
-	IVZStorageDeviceAttachment
+	publicapi.IVZStorageDeviceAttachment
 
 	// Topic: Methods
 
@@ -82,18 +96,24 @@ type IVZTemporaryRAMStorageDeviceAttachment interface {
 	IsReadOnly() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZTemporaryRAMStorageDeviceAttachment) Init() VZTemporaryRAMStorageDeviceAttachment {
 	rv := objc.SendIfResponds[VZTemporaryRAMStorageDeviceAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZTemporaryRAMStorageDeviceAttachment) Autorelease() VZTemporaryRAMStorageDeviceAttachment {
 	rv := objc.SendIfResponds[VZTemporaryRAMStorageDeviceAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZTemporaryRAMStorageDeviceAttachment creates a new VZTemporaryRAMStorageDeviceAttachment instance.
 func NewVZTemporaryRAMStorageDeviceAttachment() VZTemporaryRAMStorageDeviceAttachment {
 	class := getVZTemporaryRAMStorageDeviceAttachmentClass()
@@ -101,6 +121,7 @@ func NewVZTemporaryRAMStorageDeviceAttachment() VZTemporaryRAMStorageDeviceAttac
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZTemporaryRAMStorageDeviceAttachmentWithURLReadOnlyError(url foundation.NSURL, only bool) (VZTemporaryRAMStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZTemporaryRAMStorageDeviceAttachmentClass().Alloc()
@@ -116,10 +137,13 @@ func NewVZTemporaryRAMStorageDeviceAttachmentWithURLReadOnlyError(url foundation
 }
 
 func (v VZTemporaryRAMStorageDeviceAttachment) _getAttachmentWithQueueCompletionHandler(queue dispatch.Queue, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_getAttachmentWithQueue:completionHandler:"), uintptr(queue.Handle()), _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAttachmentWithQueueCompletionHandler is an exported wrapper for the private method _getAttachmentWithQueueCompletionHandler.
 func (v VZTemporaryRAMStorageDeviceAttachment) GetAttachmentWithQueueCompletionHandler(queue dispatch.Queue, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_getAttachmentWithQueue:completionHandler:")) {
@@ -130,10 +154,14 @@ func (v VZTemporaryRAMStorageDeviceAttachment) GetAttachmentWithQueueCompletionH
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGetAttachmentWithQueueCompletionHandler reports whether the receiver responds to the private selector _getAttachmentWithQueue:completionHandler:.
 func (v VZTemporaryRAMStorageDeviceAttachment) CanGetAttachmentWithQueueCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_getAttachmentWithQueue:completionHandler:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZTemporaryRAMStorageDeviceAttachment) InitWithURLReadOnlyError(url foundation.NSURL, only bool) (VZTemporaryRAMStorageDeviceAttachment, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
@@ -145,10 +173,13 @@ func (v VZTemporaryRAMStorageDeviceAttachment) InitWithURLReadOnlyError(url foun
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZTemporaryRAMStorageDeviceAttachment) URL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("URL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZTemporaryRAMStorageDeviceAttachment) IsReadOnly() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isReadOnly"))
 	return rv
