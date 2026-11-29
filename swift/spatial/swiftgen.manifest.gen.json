@@ -1,0 +1,16 @@
+[
+  "axis_with_factors.gen.go",
+  "axis_with_factors_float.gen.go",
+  "dimension3_d_set.gen.go",
+  "doc.gen.go",
+  "enums.gen.go",
+  "functions.gen.go",
+  "hasher.gen.go",
+  "helpers.gen.go",
+  "library.gen.go",
+  "mirror.gen.go",
+  "never.gen.go",
+  "protocols.gen.go",
+  "structs.gen.go",
+  "world_reference_coordinate_space.gen.go"
+]

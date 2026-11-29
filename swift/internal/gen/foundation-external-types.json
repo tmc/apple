@@ -1,0 +1,34 @@
+[
+  {
+    "swiftName": "Foundation.Data",
+    "mangledName": "10Foundation4DataV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Data",
+    "packageAlias": "swiftfoundation"
+  },
+  {
+    "swiftName": "Foundation.Date",
+    "mangledName": "10Foundation4DateV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Date",
+    "packageAlias": "swiftfoundation"
+  },
+  {
+    "swiftName": "Foundation.Locale",
+    "mangledName": "10Foundation6LocaleV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "Locale",
+    "packageAlias": "swiftfoundation"
+  },
+  {
+    "swiftName": "Foundation.URL",
+    "mangledName": "10Foundation3URLV",
+    "kind": "swift_value",
+    "importPath": "github.com/tmc/apple/swift/foundation",
+    "goType": "URL",
+    "packageAlias": "swiftfoundation"
+  }
+]

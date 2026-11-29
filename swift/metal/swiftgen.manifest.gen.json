@@ -1,0 +1,21 @@
+[
+  "data.gen.go",
+  "dispatch_data.gen.go",
+  "doc.gen.go",
+  "functions.gen.go",
+  "helpers.gen.go",
+  "library.gen.go",
+  "mtl4_buffer_range.gen.go",
+  "mtl_compute_pipeline_descriptor.gen.go",
+  "mtl_log_container.gen.go",
+  "mtl_log_container_iterator.gen.go",
+  "mtl_mesh_render_pipeline_descriptor.gen.go",
+  "mtl_rasterization_rate_layer_descriptor.gen.go",
+  "mtl_rasterization_rate_map_descriptor.gen.go",
+  "mtl_render_pipeline_descriptor.gen.go",
+  "mtl_tensor_extents.gen.go",
+  "mtl_tile_render_pipeline_descriptor.gen.go",
+  "structs.gen.go",
+  "unsafe_raw_pointer.gen.go",
+  "url.gen.go"
+]

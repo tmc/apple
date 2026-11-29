@@ -1,0 +1,162 @@
+[
+  {
+    "swiftName": "Metal.MTL4CommandBuffer",
+    "mangledName": "So17MTL4CommandBufferP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4CommandBuffer"
+  },
+  {
+    "swiftName": "Metal.MTL4CommandEncoder",
+    "mangledName": "So18MTL4CommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4CommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTL4CommandQueue",
+    "mangledName": "So16MTL4CommandQueueP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4CommandQueue"
+  },
+  {
+    "swiftName": "Metal.MTL4ComputeCommandEncoder",
+    "mangledName": "So25MTL4ComputeCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4ComputeCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTL4CounterHeap",
+    "mangledName": "So15MTL4CounterHeapP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4CounterHeap"
+  },
+  {
+    "swiftName": "Metal.MTL4RenderCommandEncoder",
+    "mangledName": "So24MTL4RenderCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4RenderCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLAccelerationStructureCommandEncoder",
+    "mangledName": "So38MTLAccelerationStructureCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLAccelerationStructureCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLArgumentEncoder",
+    "mangledName": "So18MTLArgumentEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLArgumentEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLBlitCommandEncoder",
+    "mangledName": "So21MTLBlitCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLBlitCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLBuffer",
+    "mangledName": "So9MTLBufferP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLBuffer"
+  },
+  {
+    "swiftName": "Metal.MTLCommandBuffer",
+    "mangledName": "So16MTLCommandBufferP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLCommandBuffer"
+  },
+  {
+    "swiftName": "Metal.MTLCommandQueue",
+    "mangledName": "So15MTLCommandQueueP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLCommandQueue"
+  },
+  {
+    "swiftName": "Metal.MTLComputeCommandEncoder",
+    "mangledName": "So24MTLComputeCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLComputeCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLCounterSampleBuffer",
+    "mangledName": "So22MTLCounterSampleBufferP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLCounterSampleBuffer"
+  },
+  {
+    "swiftName": "Metal.MTLIndirectCommandBuffer",
+    "mangledName": "So24MTLIndirectCommandBufferP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLIndirectCommandBuffer"
+  },
+  {
+    "swiftName": "Metal.MTLIntersectionFunctionTable",
+    "mangledName": "So28MTLIntersectionFunctionTableP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLIntersectionFunctionTable"
+  },
+  {
+    "swiftName": "Metal.MTLLogContainer",
+    "mangledName": "So15MTLLogContainerP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLLogContainer"
+  },
+  {
+    "swiftName": "Metal.MTLRenderCommandEncoder",
+    "mangledName": "So23MTLRenderCommandEncoderP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLRenderCommandEncoder"
+  },
+  {
+    "swiftName": "Metal.MTLResidencySet",
+    "mangledName": "So15MTLResidencySetP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLResidencySet"
+  },
+  {
+    "swiftName": "Metal.MTLVisibleFunctionTable",
+    "mangledName": "So23MTLVisibleFunctionTableP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLVisibleFunctionTable"
+  }
+]
