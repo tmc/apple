@@ -413,7 +413,7 @@ type compiledDequantMatmul struct {
 	keepBuffers []metal.MTLBuffer
 }
 
-func compileDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig, aVals []uint16, wBytes []byte, scaleVals []uint16, zpBytes []byte) (*compiledDequantMatmul, error) {
+func compileDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig, aVals []uint16, wBytes []byte, scaleBytes []byte, zpBytes []byte) (*compiledDequantMatmul, error) {
 	graph := mpsg.NewMPSGraph()
 	if graph.GetID() == 0 {
 		return nil, fmt.Errorf("create MPSGraph failed")
@@ -422,10 +422,12 @@ func compileDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig, aVals []ui
 	fdt := cfg.dtype.mpsDataType()
 	qdt := cfg.qbits.mpsDataType()
 	// MPSNDArrayQuantizedMatrixMultiplication requires float16 or float32 scales
-	// for fused int4 dequant+matmul (bfloat16 scale triggers an MPS assertion).
+	// for fused int4 dequant+matmul (bfloat16 scale triggers an MPS assertion),
+	// and on macOS 27 float16 scales with bfloat16 output produce wrong results.
+	// Using float32 scales avoids both issues.
 	scaleDT := fdt
 	if cfg.qbits == quantInt4 && cfg.dtype == dtypeBF16 {
-		scaleDT = dtypeFP16.mpsDataType()
+		scaleDT = uint32(mps.MPSDataTypeFloat32)
 	}
 
 	aShape := shapeNSArray(cfg.m, cfg.k)
@@ -457,7 +459,14 @@ func compileDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig, aVals []ui
 
 	var wDeq mpsg.IMPSGraphTensor
 	if cfg.qbits == quantInt4 {
-		wDeq = graph.DequantizeTensorScaleTensorZeroPointTensorDataTypeName(wT, scaleT, zpT, fdt, "dequant_w_i4")
+		if cfg.dtype == dtypeBF16 {
+			// On macOS 27.2.1, fused int4 dequant->bf16->matmul silently writes zeros.
+			// Dequantizing to float32 and casting to bf16 avoids the broken fusion.
+			wDeq = graph.DequantizeTensorScaleTensorZeroPointTensorDataTypeName(wT, scaleT, zpT, uint32(mps.MPSDataTypeFloat32), "dequant_w_i4")
+			wDeq = graph.CastTensorToTypeName(wDeq, fdt, "cast_w_bf16")
+		} else {
+			wDeq = graph.DequantizeTensorScaleTensorZeroPointTensorDataTypeName(wT, scaleT, zpT, fdt, "dequant_w_i4")
+		}
 	} else {
 		wDeq = graph.DequantizeTensorScaleTensorZeroPointTensorDataTypeAxisName(wT, scaleT, zpT, fdt, cfg.axis, "dequant_w_i8")
 	}
@@ -503,7 +512,7 @@ func compileDequantMatmul(ctx *metalContext, cfg dequantMatmulConfig, aVals []ui
 	if err != nil {
 		return nil, err
 	}
-	scaleBuf, err := newSharedBufferU16(ctx.device, scaleVals)
+	scaleBuf, err := newSharedBufferBytes(ctx.device, scaleBytes)
 	if err != nil {
 		return nil, err
 	}

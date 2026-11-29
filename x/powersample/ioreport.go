@@ -87,9 +87,10 @@ type iorMeter struct {
 	stopReport *Report
 	stopErr    error
 
-	mu      sync.Mutex
-	energy  Power // joules
-	samples int
+	mu           sync.Mutex
+	energy       Power // joules
+	samples      int
+	seenChannels int
 }
 
 func startIOReport(interval time.Duration) (*iorMeter, error) {
@@ -178,6 +179,7 @@ func (m *iorMeter) sample() {
 		if !ok {
 			continue
 		}
+		m.seenChannels++
 		*field += j
 		m.energy.Combined += j
 	}
@@ -211,8 +213,8 @@ func (m *iorMeter) stop() (*Report, error) {
 			}
 		}
 		m.stopReport = r
-		if r.Samples == 0 || r.Energy.Combined == 0 {
-			m.stopErr = fmt.Errorf("powersample: IOReport returned no energy over %v — channel names changed on this macOS version?", r.Duration)
+		if r.Samples == 0 || m.seenChannels == 0 {
+			m.stopErr = fmt.Errorf("powersample: IOReport returned no energy channels over %v — channel names changed on this macOS version?", r.Duration)
 		}
 	})
 	return m.stopReport, m.stopErr

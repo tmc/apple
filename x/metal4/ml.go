@@ -5,6 +5,7 @@ package metal4
 import (
 	"errors"
 	"fmt"
+	"os"
 	"os/exec"
 	"slices"
 	"strings"
@@ -13,6 +14,11 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
 )
+
+// ErrToolNotFound is returned by [BuildMLPackage] when Xcode's
+// metal-package-builder utility is not installed (for example, when the
+// optional MetalToolchain component has not been downloaded).
+var ErrToolNotFound = errors.New("metal4: metal-package-builder not found (install with: xcodebuild -downloadComponent MetalToolchain)")
 
 // MLBinding describes an input or output tensor binding reported by
 // [metal.MTL4MachineLearningPipelineReflection].
@@ -58,7 +64,12 @@ type MLPipeline struct {
 // BuildMLPackage converts a Core ML model package (.mlpackage) into a Metal 4
 // machine learning package (.mtlpackage) using Xcode's metal-package-builder.
 //
-// On macOS 26.6.2, [metal.MTLDevice.NewLibraryWithURLError] loads .mtlpackage
+// It searches the active xcrun toolchain first, then falls back to
+// /Applications/Xcode.app and /Applications/Xcode-beta.app. If
+// metal-package-builder is not installed in any developer directory, it
+// returns [ErrToolNotFound].
+//
+// On macOS 26.6.2+, [metal.MTLDevice.NewLibraryWithURLError] loads .mtlpackage
 // directories produced by metal-package-builder (containing
 // library.mpsgraphpackage and manifest.json); it rejects raw .mlpackage and
 // .mlmodelc directories.
@@ -69,7 +80,14 @@ func BuildMLPackage(mlpackagePath, mtlpackagePath string) error {
 	if mtlpackagePath == "" {
 		return errors.New("metal4: empty mtlpackage path")
 	}
-	cmd := exec.Command("xcrun", "metal-package-builder", "-ml", mlpackagePath, "-o", mtlpackagePath)
+	tool, devDir, err := findMetalPackageBuilder()
+	if err != nil {
+		return err
+	}
+	cmd := exec.Command(tool, "-ml", mlpackagePath, "-o", mtlpackagePath)
+	if devDir != "" {
+		cmd.Env = withDeveloperDir(os.Environ(), devDir)
+	}
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		msg := strings.TrimSpace(string(out))
@@ -79,6 +97,46 @@ func BuildMLPackage(mlpackagePath, mtlpackagePath string) error {
 		return fmt.Errorf("metal4: metal-package-builder: %w", err)
 	}
 	return nil
+}
+
+func findMetalPackageBuilder() (tool, devDir string, err error) {
+	if _, err := exec.LookPath("xcrun"); err != nil {
+		return "", "", ErrToolNotFound
+	}
+	devDirs := []string{
+		"",
+		"/Applications/Xcode.app/Contents/Developer",
+		"/Applications/Xcode-beta.app/Contents/Developer",
+	}
+	for _, dir := range devDirs {
+		if dir != "" {
+			if _, statErr := os.Stat(dir); statErr != nil {
+				continue
+			}
+		}
+		cmd := exec.Command("xcrun", "--find", "metal-package-builder")
+		if dir != "" {
+			cmd.Env = withDeveloperDir(os.Environ(), dir)
+		}
+		out, findErr := cmd.Output()
+		if findErr != nil {
+			continue
+		}
+		if p := strings.TrimSpace(string(out)); p != "" {
+			return p, dir, nil
+		}
+	}
+	return "", "", ErrToolNotFound
+}
+
+func withDeveloperDir(env []string, dir string) []string {
+	out := make([]string, 0, len(env)+1)
+	for _, kv := range env {
+		if !strings.HasPrefix(kv, "DEVELOPER_DIR=") {
+			out = append(out, kv)
+		}
+	}
+	return append(out, "DEVELOPER_DIR="+dir)
 }
 
 // NewMLPipelineFromURL loads a Metal ML library from path (typically a
