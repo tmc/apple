@@ -9,8 +9,8 @@ func TestDatapathWrappersAllocs(t *testing.T) {
 	var recvWR IbvRecvWR
 	var badRecv *IbvRecvWR
 	fn := buildDatapathTestFunction(t)
-	poller := IbvCQPoller{cq: 1, fnPtr: fn}
-	poster := IbvQPPoster{qp: 1, sendPtr: fn, recvPtr: fn}
+	poller := IbvCQPoller{cq: 1, fnPtr: fn, args: new([3]uintptr)}
+	poster := IbvQPPoster{qp: 1, sendPtr: fn, recvPtr: fn, sendArgs: new([3]uintptr), recvArgs: new([3]uintptr)}
 
 	tests := []struct {
 		name string
@@ -34,8 +34,8 @@ func BenchmarkDatapathWrappers(b *testing.B) {
 	var recvWR IbvRecvWR
 	var badRecv *IbvRecvWR
 	fn := buildDatapathTestFunction(b)
-	poller := IbvCQPoller{cq: 1, fnPtr: fn}
-	poster := IbvQPPoster{qp: 1, sendPtr: fn, recvPtr: fn}
+	poller := IbvCQPoller{cq: 1, fnPtr: fn, args: new([3]uintptr)}
+	poster := IbvQPPoster{qp: 1, sendPtr: fn, recvPtr: fn, sendArgs: new([3]uintptr), recvArgs: new([3]uintptr)}
 
 	b.Run("poll", func(b *testing.B) {
 		b.ReportAllocs()

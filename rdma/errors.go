@@ -259,9 +259,23 @@ func rdmaWithDevice(err error, device string) error {
 	return &copy
 }
 
+// normalizeErrno converts signed negative errnos (e.g. -12) and zero-extended
+// 32-bit negative returns from C/purego (e.g. 4294967284 == uint32(-12)) into
+// positive POSIX errno values.
+func normalizeErrno(errno int) int {
+	if errno > 0x7fffffff && errno <= 0xffffffff {
+		errno = int(int32(errno))
+	}
+	if errno < 0 {
+		errno = -errno
+	}
+	return errno
+}
+
 // ErrnoText returns a compact name for common Apple RDMA errno values.
 func ErrnoText(errno int) string {
-	switch errno {
+	e := normalizeErrno(errno)
+	switch e {
 	case 1:
 		return "errno 1 (EPERM)"
 	case 2:
@@ -291,13 +305,14 @@ func ErrnoText(errno int) string {
 	case 96:
 		return "errno 96 (EPROTONOSUPPORT)"
 	default:
-		return fmt.Sprintf("errno %d", errno)
+		return fmt.Sprintf("errno %d", e)
 	}
 }
 
 // ErrnoName returns the symbolic name for common Apple RDMA errno values.
 func ErrnoName(errno int) string {
-	switch errno {
+	e := normalizeErrno(errno)
+	switch e {
 	case 1:
 		return "EPERM"
 	case 2:
@@ -327,7 +342,7 @@ func ErrnoName(errno int) string {
 	case 96:
 		return "EPROTONOSUPPORT"
 	default:
-		return fmt.Sprintf("errno %d", errno)
+		return fmt.Sprintf("errno %d", e)
 	}
 }
 
@@ -335,5 +350,6 @@ func ErrnoName(errno int) string {
 // EOPNOTSUPP value. Darwin strerror(102) is "Operation not supported on
 // socket".
 func IsUnsupportedErrno(errno int) bool {
-	return errno == int(syscall.ENOTSUP) || errno == 102
+	e := normalizeErrno(errno)
+	return e == int(syscall.ENOTSUP) || e == 102
 }

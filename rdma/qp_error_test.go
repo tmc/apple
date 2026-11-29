@@ -3,15 +3,20 @@ package rdma
 import (
 	"errors"
 	"strings"
+	"syscall"
 	"testing"
 	"unsafe"
 )
 
 func TestModifyQPErrorIncludesRTRDiagnostics(t *testing.T) {
-	var raw [64]byte
-	*(*RDMAContext)(unsafe.Pointer(&raw[0])) = 123
-	*(*uint32)(unsafe.Pointer(&raw[52])) = 777
-	qp := RDMAQP(uintptr(unsafe.Pointer(&raw[0])))
+	mem, err := syscall.Mmap(-1, 0, syscall.Getpagesize(), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_ANON|syscall.MAP_PRIVATE)
+	if err != nil {
+		t.Fatalf("mmap: %v", err)
+	}
+	t.Cleanup(func() { _ = syscall.Munmap(mem) })
+	*(*RDMAContext)(unsafe.Pointer(&mem[0])) = 123
+	*(*uint32)(unsafe.Pointer(&mem[52])) = 777
+	qp := RDMAQP(uintptr(unsafe.Pointer(&mem[0])))
 	rdmaRememberContext(123, "rdma_en_test")
 	t.Cleanup(func() { rdmaForgetContext(123) })
 
@@ -31,7 +36,7 @@ func TestModifyQPErrorIncludesRTRDiagnostics(t *testing.T) {
 		},
 	}
 	mask := IBV_QP_STATE | IBV_QP_AV | IBV_QP_PATH_MTU | IBV_QP_DEST_QPN | IBV_QP_RQ_PSN
-	err := NewModifyQPError(qp, &attr, mask, 60, nil)
+	err = NewModifyQPError(qp, &attr, mask, 60, nil)
 	if !errors.Is(err, ErrProviderStatus) {
 		t.Fatalf("NewModifyQPError error = %v, want ErrProviderStatus", err)
 	}

@@ -2,6 +2,7 @@ package rdma
 
 import (
 	"strings"
+	"syscall"
 	"testing"
 	"unsafe"
 )
@@ -74,16 +75,18 @@ func TestCompletionChannelProviderWrappers(t *testing.T) {
 		t.Fatalf("IbvDestroyCompChannel = rc %d err %v channel %d, want rc 0 channel 2", rc, err, gotChannel)
 	}
 
+	var gotCQPtr, gotCtxPtr uintptr
 	_ibvGetCqEvent = func(channel RDMACompChannel, cq uintptr, cqContext uintptr) int {
-		*(*RDMACQ)(unsafe.Pointer(cq)) = 3
-		*(*uintptr)(unsafe.Pointer(cqContext)) = 4
+		gotCQPtr = cq
+		gotCtxPtr = cqContext
 		return 0
 	}
 	var cq RDMACQ
 	var cqContext uintptr
 	rc, err = IbvGetCqEvent(2, &cq, &cqContext)
-	if err != nil || rc != 0 || cq != 3 || cqContext != 4 {
-		t.Fatalf("IbvGetCqEvent = rc %d err %v cq %d ctx %d, want rc 0 cq 3 ctx 4", rc, err, cq, cqContext)
+	if err != nil || rc != 0 || gotCQPtr != uintptr(unsafe.Pointer(&cq)) || gotCtxPtr != uintptr(unsafe.Pointer(&cqContext)) {
+		t.Fatalf("IbvGetCqEvent = rc %d err %v cqPtr %#x ctxPtr %#x, want rc 0 cqPtr %#x ctxPtr %#x",
+			rc, err, gotCQPtr, gotCtxPtr, uintptr(unsafe.Pointer(&cq)), uintptr(unsafe.Pointer(&cqContext)))
 	}
 
 	var ackCQ RDMACQ
@@ -111,7 +114,14 @@ func TestCompletionChannelProviderErrors(t *testing.T) {
 		fd      int32
 		refcnt  int32
 	}
-	ch := RDMACompChannel(uintptr(unsafe.Pointer(&channel{context: 1})))
+	mem, err := syscall.Mmap(-1, 0, syscall.Getpagesize(), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_ANON|syscall.MAP_PRIVATE)
+	if err != nil {
+		t.Fatalf("mmap: %v", err)
+	}
+	t.Cleanup(func() { _ = syscall.Munmap(mem) })
+	chPtr := (*channel)(unsafe.Pointer(&mem[0]))
+	*chPtr = channel{context: 1}
+	ch := RDMACompChannel(uintptr(unsafe.Pointer(chPtr)))
 	_ibvDestroyCompChannel = func(RDMACompChannel) int { return -1 }
 	if _, err := IbvDestroyCompChannel(ch); err == nil || !strings.Contains(err.Error(), "provider returned negative status") {
 		t.Fatalf("IbvDestroyCompChannel negative err = %v, want provider returned negative status", err)
@@ -134,16 +144,24 @@ func TestCompletionChannelStructAccessors(t *testing.T) {
 		context RDMAContext
 		channel RDMACompChannel
 	}
-	ch := channel{context: 11, fd: 42, refcnt: 1}
-	rawCQ := cq{context: 11, channel: RDMACompChannel(uintptr(unsafe.Pointer(&ch)))}
+	mem, err := syscall.Mmap(-1, 0, syscall.Getpagesize(), syscall.PROT_READ|syscall.PROT_WRITE, syscall.MAP_ANON|syscall.MAP_PRIVATE)
+	if err != nil {
+		t.Fatalf("mmap: %v", err)
+	}
+	t.Cleanup(func() { _ = syscall.Munmap(mem) })
 
-	if got := IbvCompChannelFD(RDMACompChannel(uintptr(unsafe.Pointer(&ch)))); got != 42 {
+	ch := (*channel)(unsafe.Pointer(&mem[0]))
+	*ch = channel{context: 11, fd: 42, refcnt: 1}
+	rawCQ := (*cq)(unsafe.Pointer(&mem[64]))
+	*rawCQ = cq{context: 11, channel: RDMACompChannel(uintptr(unsafe.Pointer(ch)))}
+
+	if got := IbvCompChannelFD(RDMACompChannel(uintptr(unsafe.Pointer(ch)))); got != 42 {
 		t.Fatalf("IbvCompChannelFD = %d, want 42", got)
 	}
-	if got := IbvCQChannel(RDMACQ(uintptr(unsafe.Pointer(&rawCQ)))); got != RDMACompChannel(uintptr(unsafe.Pointer(&ch))) {
-		t.Fatalf("IbvCQChannel = %d, want %d", got, uintptr(unsafe.Pointer(&ch)))
+	if got := IbvCQChannel(RDMACQ(uintptr(unsafe.Pointer(rawCQ)))); got != RDMACompChannel(uintptr(unsafe.Pointer(ch))) {
+		t.Fatalf("IbvCQChannel = %d, want %d", got, uintptr(unsafe.Pointer(ch)))
 	}
-	if got := rdmaContextFromCompChannel(RDMACompChannel(uintptr(unsafe.Pointer(&ch)))); got != 11 {
+	if got := rdmaContextFromCompChannel(RDMACompChannel(uintptr(unsafe.Pointer(ch)))); got != 11 {
 		t.Fatalf("rdmaContextFromCompChannel = %d, want 11", got)
 	}
 }
