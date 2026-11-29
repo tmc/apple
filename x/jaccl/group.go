@@ -31,6 +31,11 @@ type groupBackend interface {
 	allReduce(context.Context, []byte, []byte, DType, ReduceOp) error
 }
 
+type bufferRegistrar interface {
+	registerBuffer([]byte) error
+	unregisterBuffer([]byte) error
+}
+
 // Open validates cfg and opens an RDMA group.
 func Open(ctx context.Context, cfg Config) (*Group, error) {
 	if ctx == nil {
@@ -102,6 +107,57 @@ func (g *Group) Close() error {
 	close(g.closeDone)
 	g.mu.Unlock()
 	return err
+}
+
+// RegisterBuffer pre-registers a page-aligned buffer (e.g. mmap or Metal
+// unified-memory slab) across all RDMA links in the group so subsequent
+// collectives can use zero-copy direct MRs without hot-path ibv_reg_mr skew.
+// Callers should synchronize peers (e.g. Barrier) after registration and call
+// UnregisterBuffer before freeing or unmapping buf.
+func (g *Group) RegisterBuffer(buf []byte) error {
+	if g == nil {
+		return ErrClosed
+	}
+	g.mu.Lock()
+	if g.closing {
+		g.mu.Unlock()
+		return ErrClosed
+	}
+	if g.poison != nil {
+		err := g.poison
+		g.mu.Unlock()
+		return err
+	}
+	reg, ok := g.backend.(bufferRegistrar)
+	if !ok {
+		g.mu.Unlock()
+		return nil
+	}
+	g.operations.Add(1)
+	g.mu.Unlock()
+	defer g.operations.Done()
+	return reg.registerBuffer(buf)
+}
+
+// UnregisterBuffer deregisters a buffer previously registered with RegisterBuffer.
+func (g *Group) UnregisterBuffer(buf []byte) error {
+	if g == nil {
+		return nil
+	}
+	g.mu.Lock()
+	if g.closing {
+		g.mu.Unlock()
+		return nil
+	}
+	reg, ok := g.backend.(bufferRegistrar)
+	if !ok {
+		g.mu.Unlock()
+		return nil
+	}
+	g.operations.Add(1)
+	g.mu.Unlock()
+	defer g.operations.Done()
+	return reg.unregisterBuffer(buf)
 }
 
 // Send transfers src to dst.
@@ -181,6 +237,16 @@ func (g *Group) AllMin(ctx context.Context, dst, src []byte, dtype DType) error 
 	return g.AllReduce(ctx, dst, src, dtype, Min)
 }
 
+// preWireError wraps an error that occurred before any work request or control
+// message was posted on the wire, so Group.call returns the underlying error
+// without poisoning the Group or closing the backend.
+type preWireError struct {
+	err error
+}
+
+func (e preWireError) Error() string { return e.err.Error() }
+func (e preWireError) Unwrap() error { return e.err }
+
 func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend) error) error {
 	if ctx == nil {
 		ctx = context.Background()
@@ -212,6 +278,10 @@ func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend
 	err := fn(backend)
 	if err == nil || errors.Is(err, ErrClosed) {
 		return err
+	}
+	var preWire preWireError
+	if errors.As(err, &preWire) {
+		return fmt.Errorf("%s: %w", operation, preWire.err)
 	}
 	g.mu.Lock()
 	if !g.closing && g.poison == nil {

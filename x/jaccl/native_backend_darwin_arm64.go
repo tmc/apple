@@ -6,18 +6,24 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"runtime"
 	"sort"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/rdma"
 )
 
-// nativeBackend owns a fully connected set of native UC links. Its operation
-// mutex gives the control connection a single reader and makes epochs globally
-// ordered for this rank.
+// directMRMinBytes is the minimum payload size for attempting zero-copy direct
+// MR caching. Smaller payloads stage through the pre-registered 512 KiB slots.
+const directMRMinBytes = 64 << 10
+
+// nativeBackend owns a connected set of native UC links. Its operation mutex
+// serializes collectives and keeps link work-ID epochs monotonic per rank.
 type nativeBackend struct {
 	cfg Config
 
+	deviceList   *rdma.DeviceList
 	devices      map[string]*nativeDevice
 	links        map[int]*nativeLink
 	allLinks     map[linkKey]*nativeLink
@@ -28,6 +34,15 @@ type nativeBackend struct {
 	coordinator  *coordinator
 	peer         *controlPeer
 	p2p          *p2pBroker
+	mrCache      *mrCache
+
+	// Cached peer-indexed slice and reusable scratch buffers for Ring and
+	// Size >= 3 mesh collectives (avoids per-op heap allocations).
+	meshPeers   []*nativeLink
+	meshWires   [][]*nativeLink // [wire][peer]; nil unless the mesh has 2+ wires
+	ringScratch []byte
+	meshScratch meshScratch
+	qos         wireQoSScratch // guarded by operationMu
 
 	closed      chan struct{}
 	closeOnce   sync.Once
@@ -56,13 +71,21 @@ func (b *nativeBackend) close() error {
 	defer b.operationMu.Unlock()
 	var errs []error
 	errs = append(errs, b.closeErr)
-	for _, key := range sortedLinkKeys(b.allLinks) {
-		errs = append(errs, b.allLinks[key].Close())
-		b.allLinks[key] = nil
+	// Teardown order: closeNativeLinks (QP -> MR -> CQ) -> mrCache.Close ->
+	// deallocNativeLinkPDs (PD) -> nativeDevice.Close (ctx) -> DeviceList.Close.
+	errs = append(errs, closeNativeLinks(b.allLinks))
+	if b.mrCache != nil {
+		errs = append(errs, b.mrCache.Close())
+		b.mrCache = nil
 	}
+	errs = append(errs, deallocNativeLinkPDs(b.allLinks))
 	for _, name := range sortedDeviceNames(b.devices) {
 		errs = append(errs, b.devices[name].Close())
 		b.devices[name] = nil
+	}
+	if b.deviceList != nil {
+		errs = append(errs, b.deviceList.Close())
+		b.deviceList = nil
 	}
 	return errors.Join(errs...)
 }
@@ -91,23 +114,133 @@ func (b *nativeBackend) closeControl() error {
 	return nil
 }
 
+// bindLinks ensures every nativeLink sees b.closed and populates the cached
+// peer slice for mesh collectives. Called under b.operationMu.
+func (b *nativeBackend) bindLinks() {
+	if b.meshPeers != nil {
+		return
+	}
+	for _, link := range b.allLinks {
+		if link != nil {
+			link.closed = b.closed
+		}
+	}
+	for _, link := range b.links {
+		if link != nil {
+			link.closed = b.closed
+		}
+	}
+	for _, link := range b.ringLeft {
+		if link != nil {
+			link.closed = b.closed
+		}
+	}
+	for _, link := range b.ringRight {
+		if link != nil {
+			link.closed = b.closed
+		}
+	}
+	peers := make([]*nativeLink, b.cfg.Size)
+	for peer, link := range b.links {
+		if peer >= 0 && peer < len(peers) {
+			peers[peer] = link
+		}
+	}
+	b.meshPeers = peers
+	b.meshWires = b.stripeWires()
+}
+
+// stripeWires returns the mesh wires indexed [wire][peer], or nil when the
+// backend is a ring or every peer has a single wire.
+func (b *nativeBackend) stripeWires() [][]*nativeLink {
+	if b.ring {
+		return nil
+	}
+	var wires [][]*nativeLink
+	for wire := range jacclMeshMaxWires {
+		row := make([]*nativeLink, b.cfg.Size)
+		complete := true
+		for peer := range row {
+			if peer == b.cfg.Rank {
+				continue
+			}
+			if row[peer] = b.allLinks[linkKey{Peer: peer, Wire: wire}]; row[peer] == nil {
+				complete = false
+			}
+		}
+		if !complete {
+			break
+		}
+		wires = append(wires, row)
+	}
+	if len(wires) < 2 {
+		return nil
+	}
+	return wires
+}
+
+// stripedAllReduce splits a large mesh all-reduce across every wire, one
+// concurrent pipeline per wire. Each wire runs on its own locked,
+// UserInteractive thread.
+func (b *nativeBackend) stripedAllReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp) error {
+	elemSize, err := dtype.Size()
+	if err != nil {
+		return err
+	}
+	rank, size := b.cfg.Rank, b.cfg.Size
+	if size > 2 {
+		return runStripes(ctx, len(src), elemSize, len(b.meshWires), func(ctx context.Context, wire, lo, hi int) error {
+			var qos wireQoSScratch
+			wt := lockWireThread(&qos)
+			defer wt.unlock(&qos)
+			return meshAllReduce(ctx, rank, size, b.meshWires[wire], dst[lo:hi], src[lo:hi], dtype, op)
+		})
+	}
+	inSrc := src
+	if slicesOverlap(dst, src) {
+		// Consuming one stripe must not overwrite bytes another stripe
+		// has yet to send.
+		inSrc = b.meshScratch.ensureOwn(src)
+	}
+	return runStripes(ctx, len(src), elemSize, len(b.meshWires), func(ctx context.Context, wire, lo, hi int) error {
+		link := b.meshWires[wire][1-rank]
+		var qos wireQoSScratch
+		wt := lockWireThread(&qos)
+		defer wt.unlock(&qos)
+		stripeSrc := inSrc[lo:hi]
+		consumer := reduceChunkConsumer{dst: dst[lo:hi], src: stripeSrc, dtype: dtype, op: op, rank: rank}
+		if addr, length, ok := b.acquireDirectSend(link, stripeSrc); ok {
+			defer b.releaseDirectSend(link, addr, length, stripeSrc)
+		}
+		return driveWire(ctx, link, consumer, stripeSrc, 0)
+	})
+}
+
+// mrCacheStats reports the MR cache counters for benchmark telemetry.
+func (b *nativeBackend) mrCacheStats() mrCacheStats {
+	if b == nil {
+		return mrCacheStats{}
+	}
+	b.operationMu.Lock()
+	defer b.operationMu.Unlock()
+	return b.mrCache.stats()
+}
+
 func (b *nativeBackend) send(ctx context.Context, dst int, src []byte) error {
 	if b == nil || dst == b.cfg.Rank || b.links[dst] == nil {
 		return fmt.Errorf("send to rank %d: %w", dst, ErrProtocol)
 	}
-	op := operation{Name: "transfer", Length: len(src), Source: b.cfg.Rank, Destination: dst}
-	return b.pointToPoint(ctx, op, dst, src, nil, true)
+	return b.pointToPoint(ctx, dst, src, nil, true)
 }
 
 func (b *nativeBackend) recv(ctx context.Context, src int, dst []byte) error {
 	if b == nil || src == b.cfg.Rank || b.links[src] == nil {
 		return fmt.Errorf("recv from rank %d: %w", src, ErrProtocol)
 	}
-	op := operation{Name: "transfer", Length: len(dst), Source: src, Destination: b.cfg.Rank}
-	return b.pointToPoint(ctx, op, src, nil, dst, false)
+	return b.pointToPoint(ctx, src, nil, dst, false)
 }
 
-func (b *nativeBackend) pointToPoint(ctx context.Context, op operation, peer int, src, dst []byte, sending bool) error {
+func (b *nativeBackend) pointToPoint(ctx context.Context, peer int, src, dst []byte, sending bool) error {
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -119,51 +252,48 @@ func (b *nativeBackend) pointToPoint(ctx context.Context, op operation, peer int
 	default:
 	}
 	if err := ctx.Err(); err != nil {
-		return err
+		return preWireError{err}
 	}
-	if b.p2pEpoch[peer] == ^uint32(0) {
-		return fmt.Errorf("point-to-point epoch for rank %d exhausted: %w", peer, ErrProtocol)
-	}
-	b.p2pEpoch[peer]++
+	b.bindLinks()
 	links := b.pointToPointLinks(peer, sending)
 	if len(links) == 0 {
 		return fmt.Errorf("point-to-point link for rank %d: %w", peer, ErrProtocol)
-	}
-	if !b.ring || len(links) == 1 {
-		return b.pointToPointWire(ctx, op, b.p2pEpoch[peer], peer, links[0], src, dst, sending)
 	}
 	length := len(src)
 	if !sending {
 		length = len(dst)
 	}
 	if length == 0 {
-		return b.pointToPointWire(ctx, op, b.p2pEpoch[peer], peer, links[0], src, dst, sending)
+		return nil
+	}
+	if !b.ring || len(links) == 1 {
+		wt := lockWireThread(&b.qos)
+		defer wt.unlock(&b.qos)
+		if sending {
+			if addr, length, ok := b.acquireDirectSend(links[0], src); ok {
+				defer b.releaseDirectSend(links[0], addr, length, src)
+			}
+			return wireSend(ctx, links[0], src)
+		}
+		if addr, length, ok := b.acquireDirectRecv(links[0], dst); ok {
+			defer b.releaseDirectRecv(links[0], addr, length, dst)
+		}
+		return wireRecv(ctx, links[0], dst)
 	}
 	for wire, link := range links {
 		start, end := pointToPointWireRange(length, wire, len(links))
 		if start == end {
 			continue
 		}
-		wireOp := op
-		wireOp.Length = end - start
 		if sending {
-			if err := b.pointToPointWire(ctx, wireOp, b.p2pEpoch[peer], peer, link, src[start:end], nil, true); err != nil {
+			if err := wireSend(ctx, link, src[start:end]); err != nil {
 				return fmt.Errorf("point-to-point wire %d: %w", wire, err)
 			}
-		} else if err := b.pointToPointWire(ctx, wireOp, b.p2pEpoch[peer], peer, link, nil, dst[start:end], false); err != nil {
+		} else if err := wireRecv(ctx, link, dst[start:end]); err != nil {
 			return fmt.Errorf("point-to-point wire %d: %w", wire, err)
 		}
 	}
 	return nil
-}
-
-func (b *nativeBackend) pointToPointWire(ctx context.Context, op operation, epoch uint32, peer int, link *nativeLink, src, dst []byte, sending bool) error {
-	session, err := b.openP2P(ctx, op, epoch)
-	if err != nil {
-		return err
-	}
-	defer session.close()
-	return b.transferLink(ctx, epoch, peer, link, src, dst, sending, session.exchangeCredits)
 }
 
 func (b *nativeBackend) pointToPointLinks(peer int, sending bool) []*nativeLink {
@@ -206,51 +336,218 @@ func (b *nativeBackend) barrier(ctx context.Context) error {
 	return b.collective(ctx, operation{Name: "barrier"}, func(uint32) error { return nil })
 }
 
+func (b *nativeBackend) registerBuffer(buf []byte) error {
+	if b == nil || b.mrCache == nil || len(buf) < directMRMinBytes || !supportsDynamicMR() {
+		return nil
+	}
+	b.operationMu.Lock()
+	defer b.operationMu.Unlock()
+	addr := uintptr(unsafe.Pointer(unsafe.SliceData(buf)))
+	length := uintptr(len(buf))
+	var errs []error
+	for _, link := range b.allLinks {
+		if link == nil || link.pd == 0 {
+			continue
+		}
+		_, ok, err := b.mrCache.Acquire(uintptr(link.pd), addr, length)
+		if err != nil {
+			errs = append(errs, err)
+			continue
+		}
+		if ok {
+			b.mrCache.Release(uintptr(link.pd), addr, length)
+		}
+	}
+	runtime.KeepAlive(buf)
+	return errors.Join(errs...)
+}
+
+func (b *nativeBackend) unregisterBuffer(buf []byte) error {
+	if b == nil || b.mrCache == nil || len(buf) < directMRMinBytes {
+		return nil
+	}
+	b.operationMu.Lock()
+	defer b.operationMu.Unlock()
+	addr := uintptr(unsafe.Pointer(unsafe.SliceData(buf)))
+	length := uintptr(len(buf))
+	var errs []error
+	for _, link := range b.allLinks {
+		if link == nil || link.pd == 0 {
+			continue
+		}
+		if err := b.mrCache.Invalidate(uintptr(link.pd), addr, length); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	runtime.KeepAlive(buf)
+	return errors.Join(errs...)
+}
+
+func (b *nativeBackend) acquireDirectSend(link *nativeLink, src []byte) (uintptr, uintptr, bool) {
+	if b.mrCache == nil || link == nil || link.pd == 0 || len(src) < directMRMinBytes {
+		return 0, 0, false
+	}
+	addr := uintptr(unsafe.Pointer(unsafe.SliceData(src)))
+	length := uintptr(len(src))
+	handle, ok := b.mrCache.Lookup(uintptr(link.pd), addr, length)
+	if !ok {
+		return 0, 0, false
+	}
+	link.directSendBase = uint64(addr)
+	link.directSendLen = uint64(length)
+	link.directSendLKey = handle.lkey
+	return addr, length, true
+}
+
+func (b *nativeBackend) releaseDirectSend(link *nativeLink, addr, length uintptr, src []byte) {
+	link.directSendBase = 0
+	link.directSendLen = 0
+	link.directSendLKey = 0
+	b.mrCache.Release(uintptr(link.pd), addr, length)
+	runtime.KeepAlive(src)
+}
+
+func (b *nativeBackend) acquireDirectRecv(link *nativeLink, dst []byte) (uintptr, uintptr, bool) {
+	if b.mrCache == nil || link == nil || link.pd == 0 || len(dst) < directMRMinBytes {
+		return 0, 0, false
+	}
+	addr := uintptr(unsafe.Pointer(unsafe.SliceData(dst)))
+	length := uintptr(len(dst))
+	handle, ok := b.mrCache.Lookup(uintptr(link.pd), addr, length)
+	if !ok {
+		return 0, 0, false
+	}
+	link.directRecvBase = uint64(addr)
+	link.directRecvLen = uint64(length)
+	link.directRecvLKey = handle.lkey
+	return addr, length, true
+}
+
+func (b *nativeBackend) releaseDirectRecv(link *nativeLink, addr, length uintptr, dst []byte) {
+	link.directRecvBase = 0
+	link.directRecvLen = 0
+	link.directRecvLKey = 0
+	b.mrCache.Release(uintptr(link.pd), addr, length)
+	runtime.KeepAlive(dst)
+}
+
+func (b *nativeBackend) enterFastCollective(ctx context.Context) error {
+	if b == nil {
+		return ErrClosed
+	}
+	select {
+	case <-b.closed:
+		return ErrClosed
+	default:
+	}
+	if err := ctx.Err(); err != nil {
+		return preWireError{err}
+	}
+	b.bindLinks()
+	return nil
+}
+
 func (b *nativeBackend) allGather(ctx context.Context, dst, src []byte) error {
-	return b.collective(ctx, operation{Name: "all gather", Length: len(src)}, func(epoch uint32) error {
-		if b.cfg.Size == 1 {
-			copy(dst, src)
-			return nil
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	b.operationMu.Lock()
+	defer b.operationMu.Unlock()
+	if err := b.enterFastCollective(ctx); err != nil {
+		return err
+	}
+	if b.cfg.Size == 1 || len(src) == 0 {
+		copy(dst, src)
+		return nil
+	}
+	if b.ring {
+		return b.ringGather(ctx, dst, src)
+	}
+	copy(dst[b.cfg.Rank*len(src):], src)
+	if len(b.meshWires) > 1 && len(src) >= meshStripeMinBytes {
+		return meshStripedAllGather(ctx, b.cfg.Rank, b.cfg.Size, b.meshWires, dst, len(src), lockWireThreadFunc)
+	}
+	if b.cfg.Size == 2 {
+		peer := 1 - b.cfg.Rank
+		link := b.meshPeers[peer]
+		if link == nil {
+			return fmt.Errorf("all gather link to rank %d: %w", peer, ErrProtocol)
 		}
-		if b.ring {
-			return b.ringGather(ctx, epoch, dst, src)
+		recvDst := dst[peer*len(src) : (peer+1)*len(src)]
+		wt := lockWireThread(&b.qos)
+		defer wt.unlock(&b.qos)
+		if !slicesOverlap(dst, src) {
+			if addr, length, ok := b.acquireDirectSend(link, src); ok {
+				defer b.releaseDirectSend(link, addr, length, src)
+			}
+			if addr, length, ok := b.acquireDirectRecv(link, recvDst); ok {
+				defer b.releaseDirectRecv(link, addr, length, recvDst)
+			}
 		}
-		copy(dst[b.cfg.Rank*len(src):], src)
-		return b.exchange(ctx, epoch, src, func(peer, offset, length int, data []byte) error {
-			start := peer*len(src) + offset
-			copy(dst[start:start+length], data)
-			return nil
-		})
-	})
+		return wireExchangeInto(ctx, link, src, recvDst, 0)
+	}
+	return meshAllGatherWithScratch(ctx, b.cfg.Rank, b.cfg.Size, b.meshPeers, dst, len(src), &b.meshScratch)
 }
 
 func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp) error {
-	return b.collective(ctx, operation{Name: "all reduce", Length: len(src), DType: dtype, Reduce: op}, func(epoch uint32) error {
-		if b.cfg.Size == 1 {
-			copy(dst, src)
-			return nil
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	b.operationMu.Lock()
+	defer b.operationMu.Unlock()
+	if err := b.enterFastCollective(ctx); err != nil {
+		return err
+	}
+	if b.cfg.Size == 1 || len(src) == 0 {
+		copy(dst, src)
+		return nil
+	}
+	if b.ring {
+		need := b.cfg.Size * len(src)
+		if cap(b.ringScratch) < need {
+			b.ringScratch = make([]byte, need)
 		}
-		if b.ring {
-			gathered := make([]byte, b.cfg.Size*len(src))
-			if err := b.ringGather(ctx, epoch, gathered, src); err != nil {
-				return err
-			}
-			return reduceRing(dst, gathered, b.cfg.Size, len(src), dtype, op, len(b.ringLeft))
-		}
-		gathered := make([]byte, b.cfg.Size*len(src))
-		copy(gathered[b.cfg.Rank*len(src):], src)
-		if err := b.exchange(ctx, epoch, src, func(peer, offset, length int, data []byte) error {
-			start := peer*len(src) + offset
-			copy(gathered[start:start+length], data)
-			return nil
-		}); err != nil {
+		gathered := b.ringScratch[:need]
+		if err := b.ringGather(ctx, gathered, src); err != nil {
 			return err
 		}
-		if meshUsesRingReduction(b.cfg.Size, len(src), dtype) {
-			return reduceRing(dst, gathered, b.cfg.Size, len(src), dtype, op, 1)
+		return reduceRing(dst, gathered, b.cfg.Size, len(src), dtype, op, len(b.ringLeft))
+	}
+	if len(b.meshWires) > 1 && len(src) >= meshStripeMinBytes {
+		return b.stripedAllReduce(ctx, dst, src, dtype, op)
+	}
+	if b.cfg.Size == 2 {
+		peer := 1 - b.cfg.Rank
+		link := b.meshPeers[peer]
+		if link == nil {
+			return fmt.Errorf("all reduce link to rank %d: %w", peer, ErrProtocol)
 		}
-		return reduceRankMajor(dst, gathered, b.cfg.Size, len(src), dtype, op)
-	})
+		alias := slicesOverlap(dst, src)
+		inSrc := src
+		if alias && len(src) > nativeSlotBytes {
+			// Multi-chunk in-place reduce: copy src so consuming an earlier
+			// chunk cannot overwrite bytes not yet staged for sending.
+			inSrc = b.meshScratch.ensureOwn(src)
+			alias = false
+		}
+		consumer := reduceChunkConsumer{
+			dst:   dst,
+			src:   inSrc,
+			dtype: dtype,
+			op:    op,
+			rank:  b.cfg.Rank,
+			alias: alias,
+		}
+		wt := lockWireThread(&b.qos)
+		defer wt.unlock(&b.qos)
+		if !alias {
+			if addr, length, ok := b.acquireDirectSend(link, inSrc); ok {
+				defer b.releaseDirectSend(link, addr, length, inSrc)
+			}
+		}
+		return driveWire(ctx, link, consumer, inSrc, 0)
+	}
+	return meshAllReduceWithScratch(ctx, b.cfg.Rank, b.cfg.Size, b.meshPeers, dst, src, dtype, op, &b.meshScratch)
 }
 
 func (b *nativeBackend) collective(ctx context.Context, op operation, fn func(uint32) error) error {
@@ -268,7 +565,7 @@ func (b *nativeBackend) collective(ctx context.Context, op operation, fn func(ui
 	default:
 	}
 	if err := ctx.Err(); err != nil {
-		return err
+		return preWireError{err}
 	}
 	if b.epoch == ^uint32(0) {
 		return fmt.Errorf("operation epoch exhausted: %w", ErrProtocol)
@@ -301,250 +598,6 @@ func (b *nativeBackend) collective(ctx context.Context, op operation, fn func(ui
 	return nil
 }
 
-func (b *nativeBackend) exchange(ctx context.Context, epoch uint32, src []byte, consume func(peer, offset, length int, data []byte) error) error {
-	if len(src) == 0 {
-		return nil
-	}
-	chunks := (len(src) + nativeSlotBytes - 1) / nativeSlotBytes
-	if chunks > workIDGenerationMax+1 {
-		return fmt.Errorf("payload length %d needs %d generations: %w", len(src), chunks, ErrProtocol)
-	}
-	states := make(map[int]*nativeReceiveState, len(b.links))
-	credits := make([]creditRecord, 0, len(b.links))
-	for _, peer := range sortedLinkPeers(b.links) {
-		state, err := b.armReceive(peer, epoch)
-		if err != nil {
-			return err
-		}
-		states[peer] = state
-		credits = append(credits, state.credit)
-	}
-	for chunk := 0; chunk < chunks; chunk++ {
-		inbound, err := b.exchangeCredits(ctx, epoch, credits)
-		if err != nil {
-			return err
-		}
-		if err := b.validateInboundCredits(inbound, uint16(chunk)); err != nil {
-			return err
-		}
-		if chunk > 0 {
-			for _, peer := range sortedLinkPeers(b.links) {
-				id, err := states[peer].slots.takeCredit()
-				if err != nil {
-					return fmt.Errorf("reserve receive rank %d chunk %d: %w", peer, chunk, err)
-				}
-				if id != states[peer].recvID {
-					return fmt.Errorf("receive credit rank %d chunk %d id=%#x want=%#x: %w", peer, chunk, id, states[peer].recvID, ErrProtocol)
-				}
-			}
-		}
-		offset := chunk * nativeSlotBytes
-		length := min(nativeSlotBytes, len(src)-offset)
-		for _, peer := range sortedLinkPeers(b.links) {
-			id, err := workID{Epoch: epoch, Peer: peer, Kind: workSend, Slot: 0, Generation: uint16(chunk)}.encode()
-			if err != nil {
-				return err
-			}
-			if err := b.links[peer].postSend(0, src[offset:offset+length], id); err != nil {
-				return fmt.Errorf("post send rank %d chunk %d: %w", peer, chunk, err)
-			}
-			states[peer].sendID = id
-		}
-		for _, peer := range sortedLinkPeers(b.links) {
-			state := states[peer]
-			if err := b.links[peer].waitPair(ctx, b.closed, state.sendID, state.recvID, length); err != nil {
-				return fmt.Errorf("wait rank %d chunk %d: %w", peer, chunk, err)
-			}
-			slot, err := state.slots.complete(state.recvID)
-			if err != nil {
-				return fmt.Errorf("complete rank %d chunk %d: %w", peer, chunk, err)
-			}
-			if err := consume(peer, offset, length, b.links[peer].recv[slot*nativeSlotBytes:slot*nativeSlotBytes+length]); err != nil {
-				return err
-			}
-			if err := state.slots.consume(slot); err != nil {
-				return fmt.Errorf("consume rank %d chunk %d: %w", peer, chunk, err)
-			}
-			if chunk+1 < chunks {
-				id, err := state.slots.repost(slot)
-				if err != nil {
-					return fmt.Errorf("repost rank %d chunk %d: %w", peer, chunk, err)
-				}
-				if err := b.links[peer].postRecv(slot, nativeSlotBytes, id); err != nil {
-					return fmt.Errorf("post repost rank %d chunk %d: %w", peer, chunk, err)
-				}
-				state.recvID = id
-				state.credit = creditRecord{Peer: peer, Slot: slot, Generation: decodeWorkID(id).Generation}
-			}
-		}
-		credits = credits[:0]
-		if chunk+1 < chunks {
-			for _, peer := range sortedLinkPeers(b.links) {
-				credits = append(credits, states[peer].credit)
-			}
-		}
-	}
-	// The final credit exchange finishes the control-plane handshake without
-	// leaving a receive work request that could consume the next operation.
-	_, err := b.exchangeCredits(ctx, epoch, credits)
-	return err
-}
-
-// transfer carries one matched Send or Recv over its directly connected UC
-// link. The coordinator brokers only control-session matching and credits;
-// payload never traverses it.
-func (b *nativeBackend) transferLink(ctx context.Context, epoch uint32, peer int, link *nativeLink, src, dst []byte, sending bool, exchange func(context.Context, []creditRecord) ([]creditRecord, error)) error {
-	length := len(src)
-	if !sending {
-		length = len(dst)
-	}
-	if length == 0 {
-		return nil
-	}
-	chunks := (length + nativeSlotBytes - 1) / nativeSlotBytes
-	if chunks > workIDGenerationMax+1 {
-		return fmt.Errorf("transfer length %d needs %d generations: %w", length, chunks, ErrProtocol)
-	}
-	var state *nativeReceiveState
-	var credits []creditRecord
-	if !sending {
-		var err error
-		state, err = b.armReceiveLink(peer, link, epoch)
-		if err != nil {
-			return err
-		}
-		credits = []creditRecord{state.credit}
-	}
-	for chunk := 0; chunk < chunks; chunk++ {
-		inbound, err := exchange(ctx, credits)
-		if err != nil {
-			return err
-		}
-		offset := chunk * nativeSlotBytes
-		chunkLength := min(nativeSlotBytes, length-offset)
-		if sending {
-			if len(inbound) != 1 || inbound[0].Peer != peer || inbound[0].Slot != 0 || inbound[0].Generation != uint16(chunk) {
-				return fmt.Errorf("transfer chunk %d received %#v credits: %w", chunk, inbound, ErrProtocol)
-			}
-			id, err := workID{Epoch: epoch, Peer: peer, Kind: workSend, Slot: 0, Generation: uint16(chunk)}.encode()
-			if err != nil {
-				return err
-			}
-			if err := link.postSend(0, src[offset:offset+chunkLength], id); err != nil {
-				return fmt.Errorf("post send chunk %d: %w", chunk, err)
-			}
-			if err := link.waitCompletion(ctx, b.closed, id, rdma.IBV_WC_SEND, 0); err != nil {
-				return fmt.Errorf("wait send chunk %d: %w", chunk, err)
-			}
-			continue
-		}
-		if len(inbound) != 0 {
-			return fmt.Errorf("receiver got %#v credits: %w", inbound, ErrProtocol)
-		}
-		if chunk > 0 {
-			id, err := state.slots.takeCredit()
-			if err != nil || id != state.recvID {
-				return fmt.Errorf("reserve receive chunk %d: %w", chunk, errors.Join(err, ErrProtocol))
-			}
-		}
-		if err := link.waitCompletion(ctx, b.closed, state.recvID, rdma.IBV_WC_RECV, chunkLength); err != nil {
-			return fmt.Errorf("wait receive chunk %d: %w", chunk, err)
-		}
-		slot, err := state.slots.complete(state.recvID)
-		if err != nil {
-			return fmt.Errorf("complete receive chunk %d: %w", chunk, err)
-		}
-		copy(dst[offset:offset+chunkLength], link.recv[slot*nativeSlotBytes:slot*nativeSlotBytes+chunkLength])
-		if err := state.slots.consume(slot); err != nil {
-			return fmt.Errorf("consume receive chunk %d: %w", chunk, err)
-		}
-		if chunk+1 < chunks {
-			id, err := state.slots.repost(slot)
-			if err != nil {
-				return fmt.Errorf("repost receive chunk %d: %w", chunk, err)
-			}
-			if err := link.postRecv(slot, nativeSlotBytes, id); err != nil {
-				return fmt.Errorf("post receive chunk %d: %w", chunk, err)
-			}
-			state.recvID = id
-			credits = []creditRecord{{Peer: peer, Slot: slot, Generation: decodeWorkID(id).Generation}}
-		} else {
-			credits = nil
-		}
-	}
-	_, err := exchange(ctx, credits)
-	return err
-}
-
-type nativeReceiveState struct {
-	slots  *receiveSlots
-	recvID uint64
-	sendID uint64
-	credit creditRecord
-}
-
-func (b *nativeBackend) armReceive(peer int, epoch uint32) (*nativeReceiveState, error) {
-	link := b.links[peer]
-	if link == nil {
-		return nil, fmt.Errorf("receive link to rank %d: %w", peer, ErrProtocol)
-	}
-	return b.armReceiveLink(peer, link, epoch)
-}
-
-func (b *nativeBackend) armReceiveLink(peer int, link *nativeLink, epoch uint32) (*nativeReceiveState, error) {
-	slots, err := newReceiveSlots(peer, epoch, nativeSlotDepth)
-	if err != nil {
-		return nil, err
-	}
-	ids, err := slots.postInitial()
-	if err != nil {
-		return nil, err
-	}
-	if len(ids) != 1 {
-		return nil, fmt.Errorf("receive slots depth %d: %w", len(ids), ErrProtocol)
-	}
-	if err := link.postRecv(0, nativeSlotBytes, ids[0]); err != nil {
-		return nil, fmt.Errorf("post initial receive rank %d: %w", peer, err)
-	}
-	if _, err := slots.takeCredit(); err != nil {
-		return nil, fmt.Errorf("reserve initial receive rank %d: %w", peer, err)
-	}
-	return &nativeReceiveState{
-		slots: slots, recvID: ids[0],
-		credit: creditRecord{Peer: peer, Slot: 0, Generation: decodeWorkID(ids[0]).Generation},
-	}, nil
-}
-
-func (b *nativeBackend) exchangeCredits(ctx context.Context, epoch uint32, credits []creditRecord) ([]creditRecord, error) {
-	if b.coordinator != nil {
-		return b.coordinator.exchangeCredits(ctx, b.cfg, epoch, credits)
-	}
-	return b.peer.exchangeCredits(ctx, b.cfg, epoch, credits)
-}
-
-func (b *nativeBackend) validateInboundCredits(credits []creditRecord, generation uint16) error {
-	if len(credits) != len(b.links) {
-		return fmt.Errorf("received %d credits, want %d: %w", len(credits), len(b.links), ErrProtocol)
-	}
-	seen := make(map[int]bool, len(credits))
-	for _, credit := range credits {
-		if b.links[credit.Peer] == nil || credit.Slot != 0 || credit.Generation != generation || seen[credit.Peer] {
-			return fmt.Errorf("credit from rank %d slot %d: %w", credit.Peer, credit.Slot, ErrProtocol)
-		}
-		seen[credit.Peer] = true
-	}
-	return nil
-}
-
-func sortedLinkPeers(links map[int]*nativeLink) []int {
-	peers := make([]int, 0, len(links))
-	for peer := range links {
-		peers = append(peers, peer)
-	}
-	sort.Ints(peers)
-	return peers
-}
-
 func sortedLinkKeys(links map[linkKey]*nativeLink) []linkKey {
 	keys := make([]linkKey, 0, len(links))
 	for key := range links {
@@ -572,11 +625,22 @@ func sortedDeviceNames(devices map[string]*nativeDevice) []string {
 }
 
 func (b *nativeBackend) primaryDevice() *nativeDevice {
-	if b == nil || len(b.devices) != 1 {
+	if b == nil || len(b.devices) == 0 {
 		return nil
 	}
-	for _, device := range b.devices {
-		return device
+	var first *nativeDevice
+	for _, name := range sortedDeviceNames(b.devices) {
+		device := b.devices[name]
+		if device == nil {
+			continue
+		}
+		if first == nil {
+			first = device
+			continue
+		}
+		if device.name != first.name {
+			return nil
+		}
 	}
-	return nil
+	return first
 }

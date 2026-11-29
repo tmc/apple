@@ -2,7 +2,13 @@
 
 package jaccl
 
-import "testing"
+import (
+	"bytes"
+	"context"
+	"errors"
+	"testing"
+	"time"
+)
 
 func TestRingWireRange(t *testing.T) {
 	tests := []struct {
@@ -57,4 +63,39 @@ func TestPointToPointWireRange(t *testing.T) {
 			t.Fatalf("range(10, %d, 3) = %d, %d, want %d, %d", wire, start, end, bounds[0], bounds[1])
 		}
 	}
+}
+
+func TestRingStageMidChunkCancelAndPoison(t *testing.T) {
+	// H5: Concurrent wireSend / wireRecv in driveRingStage must cancel the
+	// sibling direction promptly on mid-chunk error and poison the failed link.
+	const slotSize = 256
+	sendA, peerRecv := newStrictUCTransportPair(0, 1, slotSize)
+	recvA, peerSend := newStrictUCTransportPair(0, 1, slotSize)
+
+	// Inject mid-chunk completion error on sendA after 2 sends.
+	sendA.injectStatus = 4 // IBV_WC_LOC_PROT_ERR
+	sendA.injectAfter = 2
+
+	payload := bytes.Repeat([]byte{0x42}, 8*slotSize)
+	dstA := make([]byte, len(payload))
+	dstPeer := make([]byte, len(payload))
+
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+
+	peerErr := make(chan error, 1)
+	go func() {
+		peerErr <- driveRingStage(ctx, peerSend, peerRecv, payload, dstPeer)
+	}()
+
+	err := driveRingStage(ctx, sendA, recvA, payload, dstA)
+	if !errors.Is(err, ErrProtocol) {
+		t.Fatalf("driveRingStage error = %v, want ErrProtocol", err)
+	}
+	// Failed send link must be poisoned for subsequent ops.
+	if nextErr := wireSend(context.Background(), sendA, payload[:slotSize]); !errors.Is(nextErr, ErrPoisoned) {
+		t.Fatalf("post-failure send link error = %v, want ErrPoisoned", nextErr)
+	}
+	cancel()
+	<-peerErr
 }

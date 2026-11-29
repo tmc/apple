@@ -5,6 +5,7 @@ import "fmt"
 const (
 	jacclMeshMaxPeers = 8
 	jacclRingMaxWires = 4
+	jacclMeshMaxWires = 4
 )
 
 // linkPlan identifies one local UC connection selected from Config.Devices.
@@ -131,7 +132,8 @@ func (c Config) meshLinkPlans() ([]linkPlan, error) {
 	if c.Size > jacclMeshMaxPeers {
 		return nil, fmt.Errorf("mesh size %d exceeds JACCL limit %d: %w", c.Size, jacclMeshMaxPeers, ErrInvalidConfig)
 	}
-	plans := make([]linkPlan, 0, c.Size-1)
+	wires := c.meshWireCount()
+	plans := make([]linkPlan, 0, (c.Size-1)*wires)
 	for peer := 0; peer < c.Size; peer++ {
 		if peer == c.Rank {
 			continue
@@ -140,9 +142,27 @@ func (c Config) meshLinkPlans() ([]linkPlan, error) {
 		if len(names) == 0 {
 			return nil, fmt.Errorf("mesh device %d->%d is empty: %w", c.Rank, peer, ErrInvalidConfig)
 		}
-		plans = append(plans, linkPlan{Peer: peer, Device: names[0]})
+		for wire := range wires {
+			plans = append(plans, linkPlan{Peer: peer, Wire: wire, Device: names[wire]})
+		}
 	}
 	return plans, nil
+}
+
+// meshWireCount reports how many wires every mesh link uses: the smallest
+// configured device count over all directed links, capped at
+// jacclMeshMaxWires. Every rank derives the same count from the shared matrix,
+// so both ends of a link agree on the stripe layout.
+func (c Config) meshWireCount() int {
+	wires := jacclMeshMaxWires
+	for i, row := range c.Devices {
+		for j, names := range row {
+			if i != j {
+				wires = min(wires, len(names))
+			}
+		}
+	}
+	return max(wires, 1)
 }
 
 func (c Config) ringLinkPlans() ([]linkPlan, error) {
