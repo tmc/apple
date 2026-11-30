@@ -359,8 +359,17 @@ func (b *nativeBackend) registerBuffer(buf []byte) error {
 		}
 	}
 	runtime.KeepAlive(buf)
-	return errors.Join(errs...)
+	err := errors.Join(errs...)
+	if err != nil && addr+length > providerMRAddrLimit {
+		return fmt.Errorf("register buffer at %#x: address is above 1 TiB, which Apple's RDMA provider does not register (Go heap memory lives there; use mmap or Metal memory): %w", addr, err)
+	}
+	return err
 }
+
+// providerMRAddrLimit is the highest end address Apple's RDMA provider has
+// been observed to register (macOS 27.2). ibv_reg_mr returns ENOMEM for any
+// range that reaches it, which includes all Go heap memory.
+const providerMRAddrLimit = 1 << 40
 
 func (b *nativeBackend) unregisterBuffer(buf []byte) error {
 	if b == nil || b.mrCache == nil || len(buf) < directMRMinBytes {

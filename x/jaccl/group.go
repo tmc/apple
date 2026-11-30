@@ -112,6 +112,9 @@ func (g *Group) Close() error {
 // RegisterBuffer pre-registers a page-aligned buffer (e.g. mmap or Metal
 // unified-memory slab) across all RDMA links in the group so subsequent
 // collectives can use zero-copy direct MRs without hot-path ibv_reg_mr skew.
+// Apple's RDMA provider registers only memory below 1 TiB, so a buffer from
+// the Go heap cannot be registered; collectives on it use staging copies.
+// Buffers smaller than 64 KiB are not registered and RegisterBuffer returns nil.
 // Callers should synchronize peers (e.g. Barrier) after registration and call
 // UnregisterBuffer before freeing or unmapping buf.
 func (g *Group) RegisterBuffer(buf []byte) error {
