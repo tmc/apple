@@ -1,9 +1,9 @@
 # workgroup-decode
 
-Benchmarks latency-critical decode steps pinned to Apple Silicon performance
-(P) cores using `x/workgroup` (`UserInteractive` QoS + `os_workgroup`) against
-efficiency (E) core `Background` QoS execution while `runtime.NumCPU()`
-competing background workers saturate the background scheduler band.
+Compares decode latency at `UserInteractive` QoS with an `os_workgroup`
+against decode latency at `Background` QoS. Competing workers run at the
+same QoS as the low-priority decode mode. On macOS build 26B131, the low-priority
+mode and competing workers use `Utility` because setting `Background` can hang.
 
 ## Running
 
@@ -15,7 +15,7 @@ Flags:
 
 - `-steps`: timed decode steps per mode (default `200`)
 - `-work`: inner-loop FMA iterations per decode step (default `32768`)
-- `-bg-workers`: competing `Background`-QoS workers (default `runtime.NumCPU()`)
+- `-bg-workers`: competing low-priority workers (default `runtime.NumCPU()`)
 
 ## Measured Results
 

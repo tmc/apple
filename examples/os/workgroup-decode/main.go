@@ -1,12 +1,13 @@
 //go:build darwin
 
-// Command workgroup-decode compares latency-critical decode steps pinned to
-// Apple Silicon P-cores (UserInteractive QoS + os_workgroup) against E-core
-// Background QoS execution under competing background CPU load.
+// Command workgroup-decode compares latency-critical decode steps at
+// UserInteractive QoS with os_workgroup against lower-QoS execution
+// under competing CPU load.
 package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -78,8 +79,8 @@ func main() {
 	w.Flush()
 
 	if pcore.P99 > 0 && ecore.P99 > 0 && ecore.Throughput > 0 {
-		fmt.Printf("\nP-core speedup vs Background: %.2fx lower p99 latency, %.2fx higher throughput\n",
-			float64(ecore.P99)/float64(pcore.P99),
+		fmt.Printf("\nP-core speedup vs %s: %.2fx lower p99 latency, %.2fx higher throughput\n",
+			ecore.ReportedQoS, float64(ecore.P99)/float64(pcore.P99),
 			pcore.Throughput/ecore.Throughput,
 		)
 	}
@@ -99,16 +100,28 @@ func runBenchmark(ctx context.Context, cfg config) (pcore, ecore modeResult, err
 	}
 	defer g.Close()
 
-	// Start competing background CPU load pinned at Background QoS.
+	lowQoS := workgroup.Background
+	err = workgroup.RunPinned(ctx, lowQoS, nil, func(context.Context) error { return nil })
+	if errors.Is(err, workgroup.ErrBackgroundQoSUnavailable) {
+		lowQoS = workgroup.Utility
+	} else if err != nil {
+		return pcore, ecore, err
+	}
+
+	// Start competing CPU load at the same QoS as the low-priority mode.
 	bgCtx, cancelBg := context.WithCancel(ctx)
 	var bgWG sync.WaitGroup
-	started := make(chan struct{}, cfg.bgWorkers)
+	started := make(chan error, cfg.bgWorkers)
+	defer func() {
+		cancelBg()
+		bgWG.Wait()
+	}()
 	for i := range cfg.bgWorkers {
 		bgWG.Add(1)
 		go func(seed int) {
 			defer bgWG.Done()
-			_ = workgroup.RunPinned(bgCtx, workgroup.Background, nil, func(ctx context.Context) error {
-				started <- struct{}{}
+			err := workgroup.RunPinned(bgCtx, lowQoS, nil, func(ctx context.Context) error {
+				started <- nil
 				var acc float64 = float64(seed + 1)
 				for ctx.Err() == nil {
 					acc = decodeStep(4096, acc)
@@ -116,21 +129,22 @@ func runBenchmark(ctx context.Context, cfg config) (pcore, ecore modeResult, err
 				runtime.KeepAlive(acc)
 				return nil
 			})
+			if err != nil {
+				started <- err
+			}
 		}(i)
 	}
 	for range cfg.bgWorkers {
-		<-started
+		if err := <-started; err != nil {
+			return pcore, ecore, fmt.Errorf("start competing worker: %w", err)
+		}
 	}
-	defer func() {
-		cancelBg()
-		bgWG.Wait()
-	}()
 
 	pcore, err = measureMode(ctx, "P-core decode", workgroup.UserInteractive, g, cfg.steps, cfg.work)
 	if err != nil {
 		return pcore, ecore, err
 	}
-	ecore, err = measureMode(ctx, "E-core background", workgroup.Background, nil, cfg.steps, cfg.work)
+	ecore, err = measureMode(ctx, "Low-priority decode", lowQoS, nil, cfg.steps, cfg.work)
 	if err != nil {
 		return pcore, ecore, err
 	}

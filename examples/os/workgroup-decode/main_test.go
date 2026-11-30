@@ -55,8 +55,8 @@ func TestRunBenchmark(t *testing.T) {
 		t.Errorf("pcore.MaxParallelThreads = %d, want > 0", pcore.MaxParallelThreads)
 	}
 
-	if ecore.ReportedQoS != workgroup.Background {
-		t.Errorf("ecore.ReportedQoS = %s, want Background", ecore.ReportedQoS)
+	if ecore.ReportedQoS != ecore.RequestedQoS {
+		t.Errorf("ecore.ReportedQoS = %s, want %s", ecore.ReportedQoS, ecore.RequestedQoS)
 	}
 	if ecore.InWorkgroup {
 		t.Error("ecore.InWorkgroup = true, want false")

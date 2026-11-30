@@ -3,7 +3,9 @@
 package workgroup
 
 import (
+	"errors"
 	"fmt"
+	"sync"
 	"syscall"
 )
 
@@ -44,12 +46,26 @@ func (c QoSClass) String() string {
 	}
 }
 
+// ErrBackgroundQoSUnavailable is returned when the OS has a known hang in
+// pthread_set_qos_class_self_np for [Background].
+var ErrBackgroundQoSUnavailable = errors.New("workgroup: background qos unavailable on macOS build 26B131")
+
+var backgroundQoSUnavailable = sync.OnceValue(func() bool {
+	build, _ := syscall.Sysctl("kern.osversion")
+	return build == "26B131"
+})
+
 // SetThreadQoS sets the requested QoS class and relative priority of the
 // calling OS thread via pthread_set_qos_class_self_np.
 //
 // relPriority must be in [MinRelativePriority, 0]. Callers should hold
 // [runtime.LockOSThread] for the duration that the QoS class is needed.
+// On macOS build 26B131, requesting [Background] returns
+// [ErrBackgroundQoSUnavailable].
 func SetThreadQoS(class QoSClass, relPriority int) error {
+	if class == Background && backgroundQoSUnavailable() {
+		return ErrBackgroundQoSUnavailable
+	}
 	if err := loadSymbols(); err != nil {
 		return err
 	}

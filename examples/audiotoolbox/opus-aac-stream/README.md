@@ -19,6 +19,12 @@ CGO_ENABLED=0 go run ./examples/audiotoolbox/opus-aac-stream -dur 5s
 ```
 
 Exit status is 1 if any profile fails a quality, compression, or latency gate.
+The unit tests assert audio quality and compression. Run the benchmark to
+measure codec latency and real-time factor on the current host.
+
+```sh
+go test -run '^$' -bench '^BenchmarkProfiles$' ./examples/audiotoolbox/opus-aac-stream
+```
 
 ## Measured Output
 

@@ -23,12 +23,25 @@ func TestProfiles(t *testing.T) {
 			if res.Ratio < 8.0 {
 				t.Errorf("compression ratio %.2fx < 8.0x", res.Ratio)
 			}
-			if res.Per20msLatency >= time.Millisecond {
-				t.Errorf("per-20ms latency %v >= 1ms", res.Per20msLatency)
+		})
+	}
+}
+
+func BenchmarkProfiles(b *testing.B) {
+	for _, p := range defaultProfiles() {
+		b.Run(p.Name, func(b *testing.B) {
+			var latency time.Duration
+			var rtf float64
+			for b.Loop() {
+				res, err := runProfile(p, time.Second)
+				if err != nil {
+					b.Fatal(err)
+				}
+				latency += res.Per20msLatency
+				rtf += res.RTF
 			}
-			if res.RTF >= 0.05 {
-				t.Errorf("RTF %.5f >= 0.05", res.RTF)
-			}
+			b.ReportMetric(float64(latency)/float64(b.N), "ns/20ms-audio")
+			b.ReportMetric(rtf/float64(b.N), "rtf")
 		})
 	}
 }
