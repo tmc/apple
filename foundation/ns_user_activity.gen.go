@@ -618,7 +618,8 @@ func (u NSUserActivity) Invalidate() {
 // [NSApplication]: https://developer.apple.com/documentation/AppKit/NSApplication
 // [UIApplication]: https://developer.apple.com/documentation/UIKit/UIApplication
 func (u NSUserActivity) GetContinuationStreamsWithCompletionHandler(completionHandler InputStreamOutputStreamErrorHandler) {
-	_block0, _ := NewInputStreamOutputStreamErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewInputStreamOutputStreamErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("getContinuationStreamsWithCompletionHandler:"), _block0)
 }
 
@@ -654,7 +655,8 @@ func (u NSUserActivity) ItemProviderVisibilityForRepresentationWithTypeIdentifie
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProviderWriting/loadData(withTypeIdentifier:forItemProviderCompletionHandler:)
 func (u NSUserActivity) LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier string, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }
@@ -681,7 +683,8 @@ func (u NSUserActivity) WritableTypeIdentifiersForItemProvider() []string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/deleteAllSavedUserActivities(completionHandler:)
 func (_NSUserActivityClass NSUserActivityClass) DeleteAllSavedUserActivitiesWithCompletionHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteAllSavedUserActivitiesWithCompletionHandler:"), _block0)
 }
 
@@ -702,7 +705,8 @@ func (_NSUserActivityClass NSUserActivityClass) DeleteAllSavedUserActivitiesWith
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)
 func (_NSUserActivityClass NSUserActivityClass) DeleteSavedUserActivitiesWithPersistentIdentifiersCompletionHandler(persistentIdentifiers []string, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteSavedUserActivitiesWithPersistentIdentifiers:completionHandler:"), persistentIdentifiers, _block1)
 }
 

@@ -97,7 +97,8 @@ func NewDIController2ClientDelegate() DIController2ClientDelegate {
 }
 
 func (d DIController2ClientDelegate) AttachCompletedWithHandleReply(handle objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("attachCompletedWithHandle:reply:"), handle, _block1)
 }
 

@@ -65,6 +65,8 @@
 //   - [MPSCNNMultiaryKernel]
 //   - [MPSCNNNeuronGeLUNode]
 //   - [MPSCommandBuffer]
+//   - [MPSFColorConversion]
+//   - [MPSFunction]
 //   - [MPSImageCanny]
 //   - [MPSImageEDLines]
 //   - [MPSImageNormalizedHistogram]: A filter that computes the normalized histogram of an image.

@@ -120,6 +120,11 @@ type MTLBlitCommandEncoder interface {
 	// See: https://developer.apple.com/documentation/Metal/MTLBlitCommandEncoder/resetTextureAccessCounters(_:region:mipLevel:slice:)
 	ResetTextureAccessCountersRegionMipLevelSlice(texture MTLTexture, region MTLRegion, mipLevel uint, slice uint)
 
+	// Encodes a command to copy data from a slice of a plane of a tensor into a slice of a plane of another tensor.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLBlitCommandEncoder/copy(from:sourceOrigin:sourceDimensions:sourcePlane:to:destinationOrigin:destinationDimensions:destinationPlane:)
+	CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(sourceTensor MTLTensor, sourceOrigin IMTLTensorExtents, sourceDimensions IMTLTensorExtents, sourcePlane MTLTensorPlaneType, destinationTensor MTLTensor, destinationOrigin IMTLTensorExtents, destinationDimensions IMTLTensorExtents, destinationPlane MTLTensorPlaneType)
+
 	// Encodes a command that copies commands from one indirect command buffer into another.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLBlitCommandEncoder/copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:
@@ -1056,6 +1061,54 @@ func (o MTLBlitCommandEncoderObject) GetTextureAccessCountersRegionMipLevelSlice
 // See: https://developer.apple.com/documentation/Metal/MTLBlitCommandEncoder/resetTextureAccessCounters(_:region:mipLevel:slice:)
 func (o MTLBlitCommandEncoderObject) ResetTextureAccessCountersRegionMipLevelSlice(texture MTLTexture, region MTLRegion, mipLevel uint, slice uint) {
 	objc.Send[struct{}](o.ID, objc.Sel("resetTextureAccessCounters:region:mipLevel:slice:"), texture, region, mipLevel, slice)
+}
+
+// Encodes a command to copy data from a slice of a plane of a tensor into a
+// slice of a plane of another tensor.
+//
+// sourceTensor: A tensor instance the method copies data from.
+//
+// sourceOrigin: An array of per-dimension offsets that together locate the first element to
+// copy in `sourceTensor`. Each element in this array corresponds to the
+// dimension at the same index in `sourceDimensions`. Each offset value
+// represents the number of elements from the start of that dimension.
+//
+// sourceDimensions: An array of per-dimension sizes that together define the extent of the
+// slice to copy from `sourceTensor`. Each element in this array corresponds
+// to the dimension at the same index in `sourceOrigin`. Each size value
+// represents the number of elements to include along that dimension, starting
+// from the corresponding offset in `sourceOrigin`.
+//
+// sourcePlane: The plane the method copies data from.
+//
+// destinationTensor: A tensor instance the method copies data to.
+//
+// destinationOrigin: An array of per-dimension offsets that together locate the first element to
+// write in `destinationTensor`. Each element in this array corresponds to the
+// dimension at the same index in `destinationDimensions`. Each offset value
+// represents the number of elements from the start of that dimension.
+//
+// destinationDimensions: An array of per-dimension sizes that together define the extent of the
+// slice to write in `destinationTensor`. Each element in this array
+// corresponds to the dimension at the same index in `destinationOrigin`. Each
+// size value represents the number of elements to include along that
+// dimension, starting from the corresponding offset in `destinationOrigin`.
+//
+// destinationPlane: The plane the method copies data to.
+//
+// # Discussion
+//
+// If `sourceTensor` and `destinationTensor` are not aliasable, this command
+// applies a reshape operation. For auxiliary planes, specify origin and
+// dimensions in plane coordinates by applying the corresponding auxiliary
+// plane’s block factors.
+//
+// Ensure the first dimension of `sourceOrigin`, `sourceDimensions`,
+// `destinationOrigin`, and `destinationDimensions` is byte aligned.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLBlitCommandEncoder/copy(from:sourceOrigin:sourceDimensions:sourcePlane:to:destinationOrigin:destinationDimensions:destinationPlane:)
+func (o MTLBlitCommandEncoderObject) CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(sourceTensor MTLTensor, sourceOrigin IMTLTensorExtents, sourceDimensions IMTLTensorExtents, sourcePlane MTLTensorPlaneType, destinationTensor MTLTensor, destinationOrigin IMTLTensorExtents, destinationDimensions IMTLTensorExtents, destinationPlane MTLTensorPlaneType) {
+	objc.Send[struct{}](o.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:"), sourceTensor, sourceOrigin, sourceDimensions, sourcePlane, destinationTensor, destinationOrigin, destinationDimensions, destinationPlane)
 }
 
 // Encodes a command that copies commands from one indirect command buffer

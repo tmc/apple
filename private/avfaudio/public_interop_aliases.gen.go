@@ -5,7 +5,6 @@ import publicapi "github.com/tmc/apple/avfaudio"
 
 type AVAudioConnectionPoint = publicapi.AVAudioConnectionPoint
 type AVAudioFormat = publicapi.AVAudioFormat
-type AVAudioSinkNode = publicapi.AVAudioSinkNode
 type AVSpeechSynthesisMarker = publicapi.AVSpeechSynthesisMarker
 type IAVAudioApplication = publicapi.IAVAudioApplication
 type IAVAudioBuffer = publicapi.IAVAudioBuffer
@@ -28,6 +27,7 @@ type IAVAudioRecorder = publicapi.IAVAudioRecorder
 type IAVAudioRoutingArbiter = publicapi.IAVAudioRoutingArbiter
 type IAVAudioSequencer = publicapi.IAVAudioSequencer
 type IAVAudioSessionCapability = publicapi.IAVAudioSessionCapability
+type IAVAudioSinkNode = publicapi.IAVAudioSinkNode
 type IAVAudioSourceNode = publicapi.IAVAudioSourceNode
 type IAVAudioTime = publicapi.IAVAudioTime
 type IAVAudioUnit = publicapi.IAVAudioUnit

@@ -213,7 +213,8 @@ func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserUnixTask/execute(withArguments:completionHandler:)
 func (u NSUserUnixTask) ExecuteWithArgumentsCompletionHandler(arguments []string, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("executeWithArguments:completionHandler:"), arguments, _block1)
 }
 

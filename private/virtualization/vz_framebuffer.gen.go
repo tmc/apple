@@ -23,26 +23,35 @@ func getVZFramebufferClass() VZFramebufferClass {
 	return _VZFramebufferClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZFramebufferClass returns the class object for _VZFramebuffer.
 func GetVZFramebufferClass() VZFramebufferClass {
 	return getVZFramebufferClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZFramebufferClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZFramebufferClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZFramebufferClass) Alloc() VZFramebuffer {
 	rv := objc.SendIfResponds[VZFramebuffer](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZFramebuffer._takeScreenshotWithCompletionHandlerImageConversionBlock]
@@ -50,6 +59,8 @@ type VZFramebuffer struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZFramebufferFromID constructs a [VZFramebuffer] from an objc.ID.
 func VZFramebufferFromID(id objc.ID) VZFramebuffer {
 	return VZFramebuffer{objectivec.Object{ID: id}}
@@ -58,6 +69,8 @@ func VZFramebufferFromID(id objc.ID) VZFramebuffer {
 // Ensure VZFramebuffer implements IVZFramebuffer.
 var _ IVZFramebuffer = VZFramebuffer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZFramebuffer] class.
 //
 // # Methods
@@ -71,18 +84,24 @@ type IVZFramebuffer interface {
 	_takeScreenshotWithCompletionHandlerImageConversionBlock(handler VoidHandler, block VoidHandler)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZFramebuffer) Init() VZFramebuffer {
 	rv := objc.SendIfResponds[VZFramebuffer](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZFramebuffer) Autorelease() VZFramebuffer {
 	rv := objc.SendIfResponds[VZFramebuffer](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZFramebuffer creates a new VZFramebuffer instance.
 func NewVZFramebuffer() VZFramebuffer {
 	class := getVZFramebufferClass()
@@ -91,11 +110,15 @@ func NewVZFramebuffer() VZFramebuffer {
 }
 
 func (v VZFramebuffer) _takeScreenshotWithCompletionHandlerImageConversionBlock(handler VoidHandler, block VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
-	_block1, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:imageConversionBlock:"), _block0, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TakeScreenshotWithCompletionHandlerImageConversionBlock is an exported wrapper for the private method _takeScreenshotWithCompletionHandlerImageConversionBlock.
 func (v VZFramebuffer) TakeScreenshotWithCompletionHandlerImageConversionBlock(handler VoidHandler, block VoidHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:imageConversionBlock:")) {
@@ -106,6 +129,8 @@ func (v VZFramebuffer) TakeScreenshotWithCompletionHandlerImageConversionBlock(h
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanTakeScreenshotWithCompletionHandlerImageConversionBlock reports whether the receiver responds to the private selector _takeScreenshotWithCompletionHandler:imageConversionBlock:.
 func (v VZFramebuffer) CanTakeScreenshotWithCompletionHandlerImageConversionBlock() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:imageConversionBlock:"))

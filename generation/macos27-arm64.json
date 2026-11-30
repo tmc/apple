@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "macos27-arm64",
+  "sdk": {
+    "version": "27.2",
+    "build": "26B118"
+  },
+  "compiler_sha256": "04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b",
+  "libclang_sha256": "d1e77bb4d9750041d443c2dd3d5147ca2fa2769959a1aceecf91a8c03bbf5e37",
+  "target": "arm64-apple-macosx26.0",
+  "api_ceiling": "27.2",
+  "runtime_floor": "26.0",
+  "skip_deprecated": "0"
+}

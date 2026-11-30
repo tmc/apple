@@ -504,7 +504,8 @@ func (f NSFileCoordinator) InitWithFilePresenter(filePresenterOrNil NSFilePresen
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (f NSFileCoordinator) CoordinateAccessWithIntentsQueueByAccessor(intents []NSFileAccessIntent, queue INSOperationQueue, accessor ErrorHandler) {
-	_block2, _ := NewErrorBlock(accessor)
+	_block2, _cleanup2 := NewErrorBlock(accessor)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("coordinateAccessWithIntents:queue:byAccessor:"), intents, queue, _block2)
 }
 

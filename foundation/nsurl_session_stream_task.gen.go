@@ -201,7 +201,8 @@ func NewURLSessionStreamTask() URLSessionStreamTask {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/readData(ofMinLength:maxLength:timeout:completionHandler:)
 func (u URLSessionStreamTask) ReadDataOfMinLengthMaxLengthTimeoutCompletionHandler(minBytes uint, maxBytes uint, timeout float64, completionHandler DataBoolErrorHandler) {
-	_block3, _ := NewDataBoolErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewDataBoolErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](u.ID, objc.Sel("readDataOfMinLength:maxLength:timeout:completionHandler:"), minBytes, maxBytes, timeout, _block3)
 }
 
@@ -230,7 +231,8 @@ func (u URLSessionStreamTask) ReadDataOfMinLengthMaxLengthTimeoutCompletionHandl
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/write(_:timeout:completionHandler:)
 func (u URLSessionStreamTask) WriteDataTimeoutCompletionHandler(data INSData, timeout float64, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](u.ID, objc.Sel("writeData:timeout:completionHandler:"), data, timeout, _block2)
 }
 

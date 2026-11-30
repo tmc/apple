@@ -3,48 +3,23 @@
 package avfaudio
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [AVAudioPlayer] class.
-var (
-	_AVAudioPlayerClass     AVAudioPlayerClass
-	_AVAudioPlayerClassOnce sync.Once
-)
-
-func getAVAudioPlayerClass() AVAudioPlayerClass {
-	_AVAudioPlayerClassOnce.Do(func() {
-		_AVAudioPlayerClass = AVAudioPlayerClass{class: objc.GetClass("AVAudioPlayer")}
-	})
-	return _AVAudioPlayerClass
-}
-
-// GetAVAudioPlayerClass returns the class object for AVAudioPlayer.
-func GetAVAudioPlayerClass() AVAudioPlayerClass {
-	return getAVAudioPlayerClass()
-}
-
-type AVAudioPlayerClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVAudioPlayerClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioPlayerClass) Alloc() AVAudioPlayer {
-	rv := objc.SendIfResponds[AVAudioPlayer](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioPlayer extends [publicapi.AVAudioPlayer] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioPlayer{AVAudioPlayer: x}
+//
 // # Methods
 //
 //   - [AVAudioPlayer.STSLabel]
+//   - [AVAudioPlayer.AutoreleaseDelegate]
 //   - [AVAudioPlayer.DecodeError]
 //   - [AVAudioPlayer.FinishedPlaying]
 //   - [AVAudioPlayer.Impl]
@@ -55,132 +30,74 @@ func (ac AVAudioPlayerClass) Alloc() AVAudioPlayer {
 //   - [AVAudioPlayer.SetUseInjectionDevice]
 //   - [AVAudioPlayer.UseInjectionDevice]
 //   - [AVAudioPlayer.InitBase]
-//   - [AVAudioPlayer.IsMeteringEnabled]
-//   - [AVAudioPlayer.SetMeteringEnabled]
-//   - [AVAudioPlayer.IsPlaying]
 type AVAudioPlayer struct {
-	objectivec.Object
+	publicapi.AVAudioPlayer
 }
 
-// AVAudioPlayerFromID constructs a [AVAudioPlayer] from an objc.ID.
-func AVAudioPlayerFromID(id objc.ID) AVAudioPlayer {
-	return AVAudioPlayer{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVAudioPlayer = AVAudioPlayer{}
 
-// Ensure AVAudioPlayer implements IAVAudioPlayer.
-var _ IAVAudioPlayer = AVAudioPlayer{}
-
-// An interface definition for the [AVAudioPlayer] class.
-//
-// # Methods
-//
-//   - [IAVAudioPlayer.STSLabel]
-//   - [IAVAudioPlayer.DecodeError]
-//   - [IAVAudioPlayer.FinishedPlaying]
-//   - [IAVAudioPlayer.Impl]
-//   - [IAVAudioPlayer.MixToUplink]
-//   - [IAVAudioPlayer.PrivRemoveSessionListener]
-//   - [IAVAudioPlayer.SetMixToUplink]
-//   - [IAVAudioPlayer.SetSTSLabel]
-//   - [IAVAudioPlayer.SetUseInjectionDevice]
-//   - [IAVAudioPlayer.UseInjectionDevice]
-//   - [IAVAudioPlayer.InitBase]
-//   - [IAVAudioPlayer.IsMeteringEnabled]
-//   - [IAVAudioPlayer.SetMeteringEnabled]
-//   - [IAVAudioPlayer.IsPlaying]
-type IAVAudioPlayer interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	STSLabel() objectivec.IObject
-	DecodeError(error_ objectivec.IObject)
-	FinishedPlaying(playing objectivec.IObject)
-	Impl() objectivec.IObject
-	MixToUplink() bool
-	PrivRemoveSessionListener()
-	SetMixToUplink(uplink bool)
-	SetSTSLabel(sTSLabel objectivec.IObject)
-	SetUseInjectionDevice(device bool)
-	UseInjectionDevice() bool
-	InitBase() AVAudioPlayer
-	IsMeteringEnabled() bool
-	SetMeteringEnabled(value bool)
-	IsPlaying() bool
-}
-
-// Init initializes the instance.
-func (a AVAudioPlayer) Init() AVAudioPlayer {
-	rv := objc.SendIfResponds[AVAudioPlayer](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioPlayer) Autorelease() AVAudioPlayer {
-	rv := objc.SendIfResponds[AVAudioPlayer](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioPlayer creates a new AVAudioPlayer instance.
-func NewAVAudioPlayer() AVAudioPlayer {
-	class := getAVAudioPlayerClass()
-	rv := objc.SendIfResponds[AVAudioPlayer](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioPlayerBase() AVAudioPlayer {
-	instance := getAVAudioPlayerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initBase"))
-	return AVAudioPlayerFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) STSLabel() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("STSLabel"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioPlayer) AutoreleaseDelegate() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("autoreleaseDelegate"))
+	return objectivec.Object{ID: rv}
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) DecodeError(error_ objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("decodeError:"), error_)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) FinishedPlaying(playing objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("finishedPlaying:"), playing)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) Impl() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("impl"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) MixToUplink() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mixToUplink"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) PrivRemoveSessionListener() {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privRemoveSessionListener"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) SetMixToUplink(uplink bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMixToUplink:"), uplink)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) SetSTSLabel(sTSLabel objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSTSLabel:"), sTSLabel)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) SetUseInjectionDevice(device bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setUseInjectionDevice:"), device)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) UseInjectionDevice() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("useInjectionDevice"))
 	return rv
 }
-func (a AVAudioPlayer) InitBase() AVAudioPlayer {
-	rv := objc.SendIfResponds[AVAudioPlayer](a.ID, objc.Sel("initBase"))
-	return rv
-}
 
-func (a AVAudioPlayer) IsMeteringEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isMeteringEnabled"))
-	return rv
-}
-func (a AVAudioPlayer) SetMeteringEnabled(value bool) {
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMeteringEnabled:"), value)
-}
-func (a AVAudioPlayer) IsPlaying() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioPlayer) InitBase() publicapi.AVAudioPlayer {
+	rv := objc.SendIfResponds[publicapi.AVAudioPlayer](a.ID, objc.Sel("initBase"))
 	return rv
 }

@@ -25,26 +25,35 @@ func getVZCPUExitContextClass() VZCPUExitContextClass {
 	return _VZCPUExitContextClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZCPUExitContextClass returns the class object for _VZCPUExitContext.
 func GetVZCPUExitContextClass() VZCPUExitContextClass {
 	return getVZCPUExitContextClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZCPUExitContextClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZCPUExitContextClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZCPUExitContextClass) Alloc() VZCPUExitContext {
 	rv := objc.SendIfResponds[VZCPUExitContext](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZCPUExitContext.CPUIndex]
@@ -59,6 +68,8 @@ type VZCPUExitContext struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZCPUExitContextFromID constructs a [VZCPUExitContext] from an objc.ID.
 func VZCPUExitContextFromID(id objc.ID) VZCPUExitContext {
 	return VZCPUExitContext{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func VZCPUExitContextFromID(id objc.ID) VZCPUExitContext {
 // Ensure VZCPUExitContext implements IVZCPUExitContext.
 var _ IVZCPUExitContext = VZCPUExitContext{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZCPUExitContext] class.
 //
 // # Methods
@@ -94,18 +107,24 @@ type IVZCPUExitContext interface {
 	SetSystemRegisterValueError(register uint16, value uint64) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZCPUExitContext) Init() VZCPUExitContext {
 	rv := objc.SendIfResponds[VZCPUExitContext](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZCPUExitContext) Autorelease() VZCPUExitContext {
 	rv := objc.SendIfResponds[VZCPUExitContext](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZCPUExitContext creates a new VZCPUExitContext instance.
 func NewVZCPUExitContext() VZCPUExitContext {
 	class := getVZCPUExitContextClass()
@@ -113,6 +132,7 @@ func NewVZCPUExitContext() VZCPUExitContext {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) GetPhysicalAddressForVirtualAddressError(address2 uint64) (uint64, error) {
 	var address uint64
 	var errorPtr objc.ID
@@ -126,6 +146,8 @@ func (v VZCPUExitContext) GetPhysicalAddressForVirtualAddressError(address2 uint
 	}
 	return address, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) GetRegisterValueError(register uint32) (uint64, error) {
 	var value uint64
 	var errorPtr objc.ID
@@ -139,6 +161,8 @@ func (v VZCPUExitContext) GetRegisterValueError(register uint32) (uint64, error)
 	}
 	return value, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) GetSIMDRegisterValueError(sIMDRegister uint32, value *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getSIMDRegister:value:error:"), sIMDRegister, unsafe.Pointer(value), unsafe.Pointer(&errorPtr))
@@ -152,6 +176,8 @@ func (v VZCPUExitContext) GetSIMDRegisterValueError(sIMDRegister uint32, value *
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) GetSystemRegisterValueError(register uint16) (uint64, error) {
 	var value uint64
 	var errorPtr objc.ID
@@ -165,6 +191,8 @@ func (v VZCPUExitContext) GetSystemRegisterValueError(register uint16) (uint64, 
 	}
 	return value, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) GuestMemoryAtPhysicalAddressLengthError(address uint64, length uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("guestMemoryAtPhysicalAddress:length:error:"), address, length, unsafe.Pointer(&errorPtr))
@@ -175,6 +203,8 @@ func (v VZCPUExitContext) GuestMemoryAtPhysicalAddressLengthError(address uint64
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) SetRegisterValueError(register uint32, value uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("setRegister:value:error:"), register, value, unsafe.Pointer(&errorPtr))
@@ -188,6 +218,8 @@ func (v VZCPUExitContext) SetRegisterValueError(register uint32, value uint64) (
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) SetSystemRegisterValueError(register uint16, value uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("setSystemRegister:value:error:"), register, value, unsafe.Pointer(&errorPtr))
@@ -202,6 +234,7 @@ func (v VZCPUExitContext) SetSystemRegisterValueError(register uint16, value uin
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZCPUExitContext) CPUIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("CPUIndex"))
 	return rv

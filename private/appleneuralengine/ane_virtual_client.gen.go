@@ -71,8 +71,6 @@ func (ac ANEVirtualClientClass) Alloc() ANEVirtualClient {
 //   - [ANEVirtualClient.CopyModelOptionFilesOptionsVmData]
 //   - [ANEVirtualClient.CopyOptionsDictionaryVmData]
 //   - [ANEVirtualClient.CopyOptionsVmData]
-//   - [ANEVirtualClient.CopyToIOSurfaceLengthIoSID]
-//   - [ANEVirtualClient.CopyToIOSurfaceSizeIoSID]
 //   - [ANEVirtualClient.DoEvaluateWithModelOptionsRequestQosCompletionEventError]
 //   - [ANEVirtualClient.DoEvaluateWithModelLegacyOptionsRequestQosCompletionEventError]
 //   - [ANEVirtualClient.DoJsonParsingMatchWeightName]
@@ -111,7 +109,28 @@ func (ac ANEVirtualClientClass) Alloc() ANEVirtualClient {
 //   - [ANEVirtualClient.UpdatePerformanceStats]
 //   - [ANEVirtualClient.ValidateEnvironmentForPrecompiledBinarySupport]
 //   - [ANEVirtualClient.ValidateNetworkCreateUuidFunctionDirectoryPathScratchPadPathMilTextData]
-//   - [ANEVirtualClient.ValidateNetworkCreateMLIRValidation_params]
+//   - [ANEVirtualClient.AssetExistsOnHost]
+//   - [ANEVirtualClient.CompileModelLegacyOptionsQosError]
+//   - [ANEVirtualClient.CompiledModelExistsForLegacy]
+//   - [ANEVirtualClient.CopyModelAttributesToDictionaryDictionaryVmData]
+//   - [ANEVirtualClient.CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey]
+//   - [ANEVirtualClient.CreateIOSurfaceWithDataLengthIoSID]
+//   - [ANEVirtualClient.CreateIOSurfaceWithDataSizeIoSID]
+//   - [ANEVirtualClient.CreateValidationResultForNetworkCreateMLIRValidation_params]
+//   - [ANEVirtualClient.DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [ANEVirtualClient.DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [ANEVirtualClient.DoUnmapMutableWeightsForModelAndProcedure]
+//   - [ANEVirtualClient.LoadModelLegacyOptionsQosError]
+//   - [ANEVirtualClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [ANEVirtualClient.PurgeCompiledModelLegacy]
+//   - [ANEVirtualClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [ANEVirtualClient.TransferAssetsToHostAtPathWithUUIDModelType]
+//   - [ANEVirtualClient.TransferAssetsToHostAtPathUnlockedWithUUIDModelType]
+//   - [ANEVirtualClient.TransferDirectoryMetaDataToHostWithUUID]
+//   - [ANEVirtualClient.TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith]
+//   - [ANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface]
+//   - [ANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface]
+//   - [ANEVirtualClient.UnmapMutableWeightsForModelAndProcedure]
 //   - [ANEVirtualClient.InitWithSingletonAccess]
 type ANEVirtualClient struct {
 	objectivec.Object
@@ -151,8 +170,6 @@ var _ IANEVirtualClient = ANEVirtualClient{}
 //   - [IANEVirtualClient.CopyModelOptionFilesOptionsVmData]
 //   - [IANEVirtualClient.CopyOptionsDictionaryVmData]
 //   - [IANEVirtualClient.CopyOptionsVmData]
-//   - [IANEVirtualClient.CopyToIOSurfaceLengthIoSID]
-//   - [IANEVirtualClient.CopyToIOSurfaceSizeIoSID]
 //   - [IANEVirtualClient.DoEvaluateWithModelOptionsRequestQosCompletionEventError]
 //   - [IANEVirtualClient.DoEvaluateWithModelLegacyOptionsRequestQosCompletionEventError]
 //   - [IANEVirtualClient.DoJsonParsingMatchWeightName]
@@ -191,7 +208,28 @@ var _ IANEVirtualClient = ANEVirtualClient{}
 //   - [IANEVirtualClient.UpdatePerformanceStats]
 //   - [IANEVirtualClient.ValidateEnvironmentForPrecompiledBinarySupport]
 //   - [IANEVirtualClient.ValidateNetworkCreateUuidFunctionDirectoryPathScratchPadPathMilTextData]
-//   - [IANEVirtualClient.ValidateNetworkCreateMLIRValidation_params]
+//   - [IANEVirtualClient.AssetExistsOnHost]
+//   - [IANEVirtualClient.CompileModelLegacyOptionsQosError]
+//   - [IANEVirtualClient.CompiledModelExistsForLegacy]
+//   - [IANEVirtualClient.CopyModelAttributesToDictionaryDictionaryVmData]
+//   - [IANEVirtualClient.CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey]
+//   - [IANEVirtualClient.CreateIOSurfaceWithDataLengthIoSID]
+//   - [IANEVirtualClient.CreateIOSurfaceWithDataSizeIoSID]
+//   - [IANEVirtualClient.CreateValidationResultForNetworkCreateMLIRValidation_params]
+//   - [IANEVirtualClient.DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [IANEVirtualClient.DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [IANEVirtualClient.DoUnmapMutableWeightsForModelAndProcedure]
+//   - [IANEVirtualClient.LoadModelLegacyOptionsQosError]
+//   - [IANEVirtualClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [IANEVirtualClient.PurgeCompiledModelLegacy]
+//   - [IANEVirtualClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [IANEVirtualClient.TransferAssetsToHostAtPathWithUUIDModelType]
+//   - [IANEVirtualClient.TransferAssetsToHostAtPathUnlockedWithUUIDModelType]
+//   - [IANEVirtualClient.TransferDirectoryMetaDataToHostWithUUID]
+//   - [IANEVirtualClient.TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith]
+//   - [IANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface]
+//   - [IANEVirtualClient.TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface]
+//   - [IANEVirtualClient.UnmapMutableWeightsForModelAndProcedure]
 //   - [IANEVirtualClient.InitWithSingletonAccess]
 type IANEVirtualClient interface {
 	objectivec.IObject
@@ -220,8 +258,6 @@ type IANEVirtualClient interface {
 	CopyModelOptionFilesOptionsVmData(files objectivec.IObject, options objectivec.IObject, data *VMData)
 	CopyOptionsDictionaryVmData(options objectivec.IObject, dictionary corefoundation.CFDictionaryRef, data *VMData)
 	CopyOptionsVmData(options objectivec.IObject, data *VMData)
-	CopyToIOSurfaceLengthIoSID(iOSurface objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef
-	CopyToIOSurfaceSizeIoSID(iOSurface string, size uint64, sid *uint32) iosurface.IOSurfaceRef
 	DoEvaluateWithModelOptionsRequestQosCompletionEventError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32, event objectivec.IObject) (bool, error)
 	DoEvaluateWithModelLegacyOptionsRequestQosCompletionEventError(legacy objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32, event objectivec.IObject) (bool, error)
 	DoJsonParsingMatchWeightName(name objectivec.IObject) objectivec.IObject
@@ -260,7 +296,28 @@ type IANEVirtualClient interface {
 	UpdatePerformanceStats(stats *VMData) objectivec.IObject
 	ValidateEnvironmentForPrecompiledBinarySupport() bool
 	ValidateNetworkCreateUuidFunctionDirectoryPathScratchPadPathMilTextData(create uint64, uuid objectivec.IObject, function objectivec.IObject, path objectivec.IObject, path2 objectivec.IObject, data objectivec.IObject) corefoundation.CFDictionaryRef
-	ValidateNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+	AssetExistsOnHost(host objectivec.IObject) bool
+	CompileModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
+	CompiledModelExistsForLegacy(legacy objectivec.IObject) bool
+	CopyModelAttributesToDictionaryDictionaryVmData(dictionary objectivec.IObject, dictionary2 corefoundation.CFDictionaryRef, data *VMData)
+	CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey(data objectivec.IObject, options objectivec.IObject, dictionary corefoundation.CFDictionaryRef, data2 *VMData, key bool)
+	CreateIOSurfaceWithDataLengthIoSID(data objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef
+	CreateIOSurfaceWithDataSizeIoSID(data string, size uint64, sid *uint32) iosurface.IOSurfaceRef
+	CreateValidationResultForNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+	DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
+	DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
+	DoUnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
+	LoadModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
+	MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
+	PurgeCompiledModelLegacy(legacy objectivec.IObject)
+	SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
+	TransferAssetsToHostAtPathWithUUIDModelType(path objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool
+	TransferAssetsToHostAtPathUnlockedWithUUIDModelType(unlocked objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool
+	TransferDirectoryMetaDataToHostWithUUID(host objectivec.IObject, uuid objectivec.IObject) bool
+	TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith(path objectivec.IObject, size uint32, uuid objectivec.IObject, with objectivec.IObject) bool
+	TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, bytes uint32, iOSurface iosurface.IOSurfaceRef) bool
+	TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, iOSurface iosurface.IOSurfaceRef) bool
+	UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
 	InitWithSingletonAccess() ANEVirtualClient
 }
 
@@ -378,14 +435,6 @@ func (a ANEVirtualClient) CopyOptionsDictionaryVmData(options objectivec.IObject
 }
 func (a ANEVirtualClient) CopyOptionsVmData(options objectivec.IObject, data *VMData) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("copyOptions:vmData:"), options, unsafe.Pointer(data))
-}
-func (a ANEVirtualClient) CopyToIOSurfaceLengthIoSID(iOSurface objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:length:ioSID:"), iOSurface, length, unsafe.Pointer(sid))
-	return iosurface.IOSurfaceRef(rv)
-}
-func (a ANEVirtualClient) CopyToIOSurfaceSizeIoSID(iOSurface string, size uint64, sid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:size:ioSID:"), unsafe.Pointer(unsafe.StringData(iOSurface+"\x00")), size, unsafe.Pointer(sid))
-	return iosurface.IOSurfaceRef(rv)
 }
 func (a ANEVirtualClient) DoEvaluateWithModelOptionsRequestQosCompletionEventError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32, event objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -629,9 +678,144 @@ func (a ANEVirtualClient) ValidateNetworkCreateUuidFunctionDirectoryPathScratchP
 	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](a.ID, objc.Sel("validateNetworkCreate:uuid:function:directoryPath:scratchPadPath:milTextData:"), create, uuid, function, path, path2, data)
 	return corefoundation.CFDictionaryRef(rv)
 }
-func (a ANEVirtualClient) ValidateNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef {
-	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](a.ID, objc.Sel("validateNetworkCreateMLIR:validation_params:"), mlir, validation_params)
+func (a ANEVirtualClient) AssetExistsOnHost(host objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("assetExistsOnHost:"), host)
+	return rv
+}
+func (a ANEVirtualClient) CompileModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compileModelLegacy:options:qos:error:"), legacy, options, qos, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("compileModelLegacy:options:qos:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEVirtualClient) CompiledModelExistsForLegacy(legacy objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("compiledModelExistsForLegacy:"), legacy)
+	return rv
+}
+func (a ANEVirtualClient) CopyModelAttributesToDictionaryDictionaryVmData(dictionary objectivec.IObject, dictionary2 corefoundation.CFDictionaryRef, data *VMData) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("copyModelAttributesToDictionary:dictionary:vmData:"), dictionary, dictionary2, unsafe.Pointer(data))
+}
+func (a ANEVirtualClient) CopyModelMetaDataOptionsDictionaryVmDataShouldEncodeKey(data objectivec.IObject, options objectivec.IObject, dictionary corefoundation.CFDictionaryRef, data2 *VMData, key bool) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("copyModelMetaData:options:dictionary:vmData:shouldEncodeKey:"), data, options, dictionary, unsafe.Pointer(data2), key)
+}
+func (a ANEVirtualClient) CreateIOSurfaceWithDataLengthIoSID(data objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef {
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("createIOSurfaceWithData:length:ioSID:"), data, length, unsafe.Pointer(sid))
+	return iosurface.IOSurfaceRef(rv)
+}
+func (a ANEVirtualClient) CreateIOSurfaceWithDataSizeIoSID(data string, size uint64, sid *uint32) iosurface.IOSurfaceRef {
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("createIOSurfaceWithData:size:ioSID:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, unsafe.Pointer(sid))
+	return iosurface.IOSurfaceRef(rv)
+}
+func (a ANEVirtualClient) CreateValidationResultForNetworkCreateMLIRValidation_params(mlir uint64, validation_params corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef {
+	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](a.ID, objc.Sel("createValidationResultForNetworkCreateMLIR:validation_params:"), mlir, validation_params)
 	return corefoundation.CFDictionaryRef(rv)
+}
+func (a ANEVirtualClient) DoMapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error) {
+	var size uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doMapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error:"), model, procedure, buffer, unsafe.Pointer(&size), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("doMapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error: returned NO with nil NSError")
+	}
+	return size, nil
+}
+func (a ANEVirtualClient) DoSyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doSyncMutableWeightsForModel:andProcedure:fromOffset:withSize:error:"), model, procedure, offset, size, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("doSyncMutableWeightsForModel:andProcedure:fromOffset:withSize:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEVirtualClient) DoUnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("doUnmapMutableWeightsForModel:andProcedure:"), model, procedure)
+	return rv
+}
+func (a ANEVirtualClient) LoadModelLegacyOptionsQosError(legacy objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("loadModelLegacy:options:qos:error:"), legacy, options, qos, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("loadModelLegacy:options:qos:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEVirtualClient) MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error) {
+	var size uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("mapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error:"), model, procedure, buffer, unsafe.Pointer(&size), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("mapMutableWeightsForModel:andProcedure:mappedWeightsBuffer:size:error: returned NO with nil NSError")
+	}
+	return size, nil
+}
+func (a ANEVirtualClient) PurgeCompiledModelLegacy(legacy objectivec.IObject) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModelLegacy:"), legacy)
+}
+func (a ANEVirtualClient) SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("syncMutableWeightsForModel:andProcedure:fromOffset:withSize:error:"), model, procedure, offset, size, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("syncMutableWeightsForModel:andProcedure:fromOffset:withSize:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (a ANEVirtualClient) TransferAssetsToHostAtPathWithUUIDModelType(path objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferAssetsToHostAtPath:withUUID:modelType:"), path, uuid, type_)
+	return rv
+}
+func (a ANEVirtualClient) TransferAssetsToHostAtPathUnlockedWithUUIDModelType(unlocked objectivec.IObject, uuid objectivec.IObject, type_ objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferAssetsToHostAtPathUnlocked:withUUID:modelType:"), unlocked, uuid, type_)
+	return rv
+}
+func (a ANEVirtualClient) TransferDirectoryMetaDataToHostWithUUID(host objectivec.IObject, uuid objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferDirectoryMetaDataToHost:withUUID:"), host, uuid)
+	return rv
+}
+func (a ANEVirtualClient) TransferFileToHostWithPathWithChunkSizeWithUUIDOverWriteFileNameWith(path objectivec.IObject, size uint32, uuid objectivec.IObject, with objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferFileToHostWithPath:withChunkSize:withUUID:overWriteFileNameWith:"), path, size, uuid, with)
+	return rv
+}
+func (a ANEVirtualClient) TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithChunkSizeBytesWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, bytes uint32, iOSurface iosurface.IOSurfaceRef) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferFileToHostWithPath:withUUID:withModelInputPath:overWriteFileNameWith:chunkSizeBytes:withExistingIOSurface:"), path, uuid, path2, with, bytes, iOSurface)
+	return rv
+}
+func (a ANEVirtualClient) TransferFileToHostWithPathWithUUIDWithModelInputPathOverWriteFileNameWithWithExistingIOSurface(path objectivec.IObject, uuid objectivec.IObject, path2 objectivec.IObject, with objectivec.IObject, iOSurface iosurface.IOSurfaceRef) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("transferFileToHostWithPath:withUUID:withModelInputPath:overWriteFileNameWith:withExistingIOSurface:"), path, uuid, path2, with, iOSurface)
+	return rv
+}
+func (a ANEVirtualClient) UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("unmapMutableWeightsForModel:andProcedure:"), model, procedure)
+	return rv
 }
 func (a ANEVirtualClient) InitWithSingletonAccess() ANEVirtualClient {
 	rv := objc.SendIfResponds[ANEVirtualClient](a.ID, objc.Sel("initWithSingletonAccess"))
@@ -672,13 +856,6 @@ func (_ANEVirtualClientClass ANEVirtualClientClass) DictionaryGetUInt32ForKeyKey
 func (_ANEVirtualClientClass ANEVirtualClientClass) DictionaryGetUInt64ForKeyKey(key corefoundation.CFDictionaryRef, key2 corefoundation.CFStringRef) uint64 {
 	rv := objc.SendIfResponds[uint64](objc.ID(_ANEVirtualClientClass.class), objc.Sel("dictionaryGetUInt64ForKey:key:"), key, key2)
 	return rv
-}
-func (_ANEVirtualClientClass ANEVirtualClientClass) FreeModelFileIOSurfaces(iOSurfaces corefoundation.CFArrayRef) {
-	objc.SendIfResponds[struct{}](objc.ID(_ANEVirtualClientClass.class), objc.Sel("freeModelFileIOSurfaces:"), iOSurfaces)
-}
-func (_ANEVirtualClientClass ANEVirtualClientClass) GetCFDictionaryFromIOSurfaceDataLength(iOSurface iosurface.IOSurfaceRef, length uint64) corefoundation.CFDictionaryRef {
-	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("getCFDictionaryFromIOSurface:dataLength:"), iOSurface, length)
-	return corefoundation.CFDictionaryRef(rv)
 }
 func (_ANEVirtualClientClass ANEVirtualClientClass) GetCodeSigningIdentity() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("getCodeSigningIdentity"))
@@ -740,6 +917,50 @@ func (_ANEVirtualClientClass ANEVirtualClientClass) UpdateErrorErrorLengthErrorC
 func (_ANEVirtualClientClass ANEVirtualClientClass) UpdatePerformanceStatsPerformanceStatsLengthPerfStatsRawIOSurfaceRefPerformanceStatsRawLengthHwExecutionTime(stats iosurface.IOSurfaceRef, length uint64, ref iosurface.IOSurfaceRef, length2 uint64, time uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("updatePerformanceStats:performanceStatsLength:perfStatsRawIOSurfaceRef:performanceStatsRawLength:hwExecutionTime:"), stats, length, ref, length2, time)
 	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) AssetTransferLockForUUID(uuid objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("assetTransferLockForUUID:"), uuid)
+	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) CreateCFDictionaryFromIOSurfaceDataLength(iOSurface iosurface.IOSurfaceRef, length uint64) corefoundation.CFDictionaryRef {
+	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("createCFDictionaryFromIOSurface:dataLength:"), iOSurface, length)
+	return corefoundation.CFDictionaryRef(rv)
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) DeserializeHostErrorFromData(data objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("deserializeHostErrorFromData:"), data)
+	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) DoesPathMatchPatternWithFullPath(path objectivec.IObject, pattern objectivec.IObject, path2 objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEVirtualClientClass.class), objc.Sel("doesPath:matchPattern:withFullPath:"), path, pattern, path2)
+	return rv
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) ExtractMpsConstantsIOSurfaceIDsIoSIDArrayKeysArray(iDs objectivec.IObject, sIDArray *uint32, array *[64]int8) uint32 {
+	rv := objc.SendIfResponds[uint32](objc.ID(_ANEVirtualClientClass.class), objc.Sel("extractMpsConstantsIOSurfaceIDs:ioSIDArray:keysArray:"), iDs, unsafe.Pointer(sIDArray), array)
+	return rv
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) FindMatchingAssetPathsInDirectory(paths objectivec.IObject, directory objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("findMatchingAssetPaths:inDirectory:"), paths, directory)
+	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) FindPathsMatchingPatternInDirectory(pattern objectivec.IObject, directory objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("findPathsMatchingPattern:inDirectory:"), pattern, directory)
+	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) GetPatternsForModelType(type_ objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEVirtualClientClass.class), objc.Sel("getPatternsForModelType:"), type_)
+	return objectivec.Object{ID: rv}
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) PopulateCSIdentityMaxLength(cSIdentity string, length uint64) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEVirtualClientClass.class), objc.Sel("populateCSIdentity:maxLength:"), unsafe.Pointer(unsafe.StringData(cSIdentity+"\x00")), length)
+	return rv
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) PopulateNSStringToBufferMaxLength(nSString objectivec.IObject, buffer string, length uint64) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEVirtualClientClass.class), objc.Sel("populateNSString:toBuffer:maxLength:"), nSString, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
+	return rv
+}
+func (_ANEVirtualClientClass ANEVirtualClientClass) PopulateUUIDMaxLengthFromString(uuid string, length uint64, string_ objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEVirtualClientClass.class), objc.Sel("populateUUID:maxLength:fromString:"), unsafe.Pointer(unsafe.StringData(uuid+"\x00")), length, string_)
+	return rv
 }
 
 func (a ANEVirtualClient) Connect() uint32 {

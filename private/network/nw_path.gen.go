@@ -79,6 +79,7 @@ func (nc NWPathClass) Alloc() NWPath {
 //   - [NWPath.FallbackEligible]
 //   - [NWPath.FallbackInterface]
 //   - [NWPath.FallbackInterfaceIndex]
+//   - [NWPath.FallbackIsOpportunistic]
 //   - [NWPath.FallbackIsPreferred]
 //   - [NWPath.FallbackIsWeak]
 //   - [NWPath.FilterControlUnit]
@@ -184,6 +185,7 @@ var _ INWPath = NWPath{}
 //   - [INWPath.FallbackEligible]
 //   - [INWPath.FallbackInterface]
 //   - [INWPath.FallbackInterfaceIndex]
+//   - [INWPath.FallbackIsOpportunistic]
 //   - [INWPath.FallbackIsPreferred]
 //   - [INWPath.FallbackIsWeak]
 //   - [INWPath.FilterControlUnit]
@@ -274,6 +276,7 @@ type INWPath interface {
 	FallbackEligible() bool
 	FallbackInterface() INWInterface
 	FallbackInterfaceIndex() uint32
+	FallbackIsOpportunistic() bool
 	FallbackIsPreferred() bool
 	FallbackIsWeak() bool
 	FilterControlUnit() uint32
@@ -655,6 +658,12 @@ func (n NWPath) FallbackInterface() INWInterface {
 // SPI: undocumented; may change or disappear between OS releases.
 func (n NWPath) FallbackInterfaceIndex() uint32 {
 	rv := objc.SendIfResponds[uint32](n.ID, objc.Sel("fallbackInterfaceIndex"))
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (n NWPath) FallbackIsOpportunistic() bool {
+	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("fallbackIsOpportunistic"))
 	return rv
 }
 

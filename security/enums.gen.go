@@ -11802,7 +11802,7 @@ func (e CE_DataType) String() string {
 }
 
 // See: https://developer.apple.com/documentation/Security/CE_GeneralNameType-c.enum
-type CE_GeneralNameType int
+type CE_GeneralNameType uint32
 
 const (
 	GNT_DNSName       CE_GeneralNameType = 2

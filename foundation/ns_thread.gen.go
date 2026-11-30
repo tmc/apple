@@ -370,7 +370,8 @@ func (t Thread) Cancel() {
 
 // See: https://developer.apple.com/documentation/Foundation/Thread/init(block:)
 func (t Thread) InitWithBlock(block VoidHandler) Thread {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[Thread](t.ID, objc.Sel("initWithBlock:"), _block0)
 	return rv
 }
@@ -515,7 +516,8 @@ func (_ThreadClass ThreadClass) SetThreadPriority(p float64) bool {
 
 // See: https://developer.apple.com/documentation/Foundation/Thread/detachNewThread(_:)
 func (_ThreadClass ThreadClass) DetachNewThreadWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("detachNewThreadWithBlock:"), _block0)
 }
 

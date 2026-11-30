@@ -15,11 +15,6 @@ type MTLTensorBinding interface {
 	objectivec.IObject
 	MTLBinding
 
-	// An array of the tensor’s auxiliary planes.
-	//
-	// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/auxiliaryPlanes
-	AuxiliaryPlanes() []objectivec.IObject
-
 	// The array of sizes, in elements, one for each dimension of this tensor.
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/dimensions
@@ -34,6 +29,11 @@ type MTLTensorBinding interface {
 	//
 	// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/tensorDataType
 	TensorDataType() MTLTensorDataType
+
+	// An array of the tensor’s auxiliary planes.
+	//
+	// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/auxiliaryPlanes
+	AuxiliaryPlanes() []MTLTensorAuxiliaryPlaneType
 }
 
 // MTLTensorBindingObject wraps an existing Objective-C object that conforms to the MTLTensorBinding protocol.
@@ -51,16 +51,6 @@ func MTLTensorBindingObjectFromID(id objc.ID) MTLTensorBindingObject {
 	return MTLTensorBindingObject{
 		Object: objectivec.ObjectFromID(id),
 	}
-}
-
-// An array of the tensor’s auxiliary planes.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/auxiliaryPlanes
-func (o MTLTensorBindingObject) AuxiliaryPlanes() []objectivec.IObject {
-	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("auxiliaryPlanes"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLBinding/access
@@ -131,4 +121,16 @@ func (o MTLTensorBindingObject) IndexType() MTLDataType {
 func (o MTLTensorBindingObject) TensorDataType() MTLTensorDataType {
 	rv := objc.Send[MTLTensorDataType](o.ID, objc.Sel("tensorDataType"))
 	return MTLTensorDataType(rv)
+}
+
+// An array of the tensor’s auxiliary planes.
+//
+// See: https://developer.apple.com/documentation/Metal/MTLTensorBinding/auxiliaryPlanes
+func (o MTLTensorBindingObject) AuxiliaryPlanes() []MTLTensorAuxiliaryPlaneType {
+	rvIDs := objc.Send[[]objc.ID](o.ID, objc.Sel("auxiliaryPlanes"))
+	result := make([]MTLTensorAuxiliaryPlaneType, len(rvIDs))
+	for i, id := range rvIDs {
+		result[i] = MTLTensorAuxiliaryPlaneTypeFromID(id)
+	}
+	return result
 }

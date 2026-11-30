@@ -425,7 +425,8 @@ func (r RunLoop) AcceptInputForModeBeforeDate(mode NSRunLoopMode, limitDate INSD
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/perform(_:)
 func (r RunLoop) PerformBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("performBlock:"), _block0)
 }
 
@@ -438,7 +439,8 @@ func (r RunLoop) PerformBlock(block VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/perform(inModes:block:)
 func (r RunLoop) PerformInModesBlock(modes []string, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("performInModes:block:"), modes, _block1)
 }
 

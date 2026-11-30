@@ -62,7 +62,6 @@ func (bc BlockOperationClass) Alloc() BlockOperation {
 // # Managing the Blocks in the Operation
 //
 //   - [BlockOperation.AddExecutionBlock]: Adds the specified block to the receiver’s list of blocks to perform.
-//   - [BlockOperation.ExecutionBlocks]: The blocks associated with the receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/BlockOperation
 //
@@ -89,7 +88,6 @@ func NSBlockOperationFromID(id objc.ID) BlockOperation { return BlockOperationFr
 // # Managing the Blocks in the Operation
 //
 //   - [IBlockOperation.AddExecutionBlock]: Adds the specified block to the receiver’s list of blocks to perform.
-//   - [IBlockOperation.ExecutionBlocks]: The blocks associated with the receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/BlockOperation
 type IBlockOperation interface {
@@ -99,8 +97,6 @@ type IBlockOperation interface {
 
 	// Adds the specified block to the receiver’s list of blocks to perform.
 	AddExecutionBlock(block VoidHandler)
-	// The blocks associated with the receiver.
-	ExecutionBlocks() UnsafePointerVoidHandler
 }
 
 // Init initializes the instance.
@@ -137,7 +133,8 @@ func NewBlockOperation() BlockOperation {
 //
 // See: https://developer.apple.com/documentation/Foundation/BlockOperation/addExecutionBlock(_:)
 func (b BlockOperation) AddExecutionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](b.ID, objc.Sel("addExecutionBlock:"), _block0)
 }
 
@@ -153,23 +150,10 @@ func (b BlockOperation) AddExecutionBlock(block VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/BlockOperation/init(block:)
 func (_BlockOperationClass BlockOperationClass) BlockOperationWithBlock(block VoidHandler) BlockOperation {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_BlockOperationClass.class), objc.Sel("blockOperationWithBlock:"), _block0)
 	return NSBlockOperationFromID(rv)
-}
-
-// The blocks associated with the receiver.
-//
-// # Discussion
-//
-// The blocks in this array are copies of those originally added using the
-// [NSBlockOperation.AddExecutionBlock] method.
-//
-// See: https://developer.apple.com/documentation/Foundation/BlockOperation/executionBlocks
-func (b BlockOperation) ExecutionBlocks() UnsafePointerVoidHandler {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("executionBlocks"))
-	_ = rv
-	return nil
 }
 
 // BlockOperationWithBlockSync is a synchronous wrapper around [BlockOperation.BlockOperationWithBlock].

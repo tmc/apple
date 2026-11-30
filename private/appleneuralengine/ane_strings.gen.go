@@ -391,13 +391,6 @@ func (_ANEStringsClass ANEStringsClass) Testing_zeroModelName() objectivec.IObje
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("testing_zeroModelName"))
 	return objectivec.Object{ID: rv}
 }
-func (_ANEStringsClass ANEStringsClass) TrimmedModelPathTrimmedPath(path objectivec.IObject, path2 *objc.ID) bool {
-	if path2 == nil {
-		return false
-	}
-	rv := objc.SendIfResponds[bool](objc.ID(_ANEStringsClass.class), objc.Sel("trimmedModelPath:trimmedPath:"), path, unsafe.Pointer(path2))
-	return rv
-}
 func (_ANEStringsClass ANEStringsClass) UserCloneDirectory() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("userCloneDirectory"))
 	return objectivec.Object{ID: rv}
@@ -426,7 +419,23 @@ func (_ANEStringsClass ANEStringsClass) Vm_forceValidationOnGuestBootArg() objec
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("vm_forceValidationOnGuestBootArg"))
 	return objectivec.Object{ID: rv}
 }
-func (_ANEStringsClass ANEStringsClass) Vm_tmpBaseDirectory() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("vm_tmpBaseDirectory"))
+func (_ANEStringsClass ANEStringsClass) LargeModelCompilerServiceAccessEntitlement() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("largeModelCompilerServiceAccessEntitlement"))
 	return objectivec.Object{ID: rv}
+}
+func (_ANEStringsClass ANEStringsClass) LargeModelCompilerServiceBundleID() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("largeModelCompilerServiceBundleID"))
+	return objectivec.Object{ID: rv}
+}
+func (_ANEStringsClass ANEStringsClass) ModelSourceContainerName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("modelSourceContainerName"))
+	return objectivec.Object{ID: rv}
+}
+func (_ANEStringsClass ANEStringsClass) MutableWeightsMappingAccessEntitlement() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEStringsClass.class), objc.Sel("mutableWeightsMappingAccessEntitlement"))
+	return objectivec.Object{ID: rv}
+}
+func (_ANEStringsClass ANEStringsClass) TrimmedModelPathTrimmedPathOut(path objectivec.IObject, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_ANEStringsClass.class), objc.Sel("trimmedModelPath:trimmedPathOut:"), path, unsafe.Pointer(out))
+	return rv
 }

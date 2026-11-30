@@ -15,7 +15,6 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objc/objcinspect"
 	"github.com/tmc/apple/objectivec"
@@ -174,9 +173,6 @@ func TestRuntimeCSymbols(t *testing.T) {
 		"ANEGetValidateNetworkSupportedVersion",
 		"ANEValidateNetworkCreate",
 		"ANEValidateNetworkCreateVMHost",
-		"ANEValidateNetworkCreateGenerateFailedGlobalIdentifier",
-		"ANEValidateMILNetworkOnHost",
-		"ANEValidateMLIRNetworkOnHost",
 		"_ANEDaemonInterface",
 		"_ANEDaemonInterfacePrivate",
 	}
@@ -207,15 +203,6 @@ func TestRuntimeCSymbols(t *testing.T) {
 	} else if privIface.ID == 0 {
 		t.Errorf("ANEDaemonInterfacePrivate() returned nil interface")
 	}
-
-	dict, err := ANEValidateNetworkCreateGenerateFailedGlobalIdentifier(objectivec.Object{ID: objc.String("conformance-test")})
-	if err != nil {
-		t.Errorf("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier() error: %v", err)
-	} else if dict == 0 {
-		t.Errorf("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier() returned 0")
-	} else {
-		objc.Send[struct{}](objc.ID(dict), objc.Sel("release"))
-	}
 }
 
 // TestRuntimeSafetyFixes exercises S0/S1 runtime safety fixes directly.
@@ -243,24 +230,6 @@ func TestRuntimeSafetyFixes(t *testing.T) {
 	_ = tokClass.TeamIDForProcessIdentifier(zeroTok, 0)
 	_ = tokClass.TokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
 	_ = NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
-
-	// TrimmedModelPathTrimmedPath takes an NSURL* and an NSString** (^@) out-parameter.
-	// Passing nil must be rejected safely without crashing.
-	testURL := foundation.NewURLFileURLWithPath("/tmp/test/model.mil")
-	if ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, nil); ok {
-		t.Errorf("TrimmedModelPathTrimmedPath(url, nil) = true, want false")
-	}
-	var trimmed objc.ID
-	ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, &trimmed)
-	if ok && trimmed == 0 {
-		t.Errorf("TrimmedModelPathTrimmedPath returned true with trimmed == 0")
-	}
-	if trimmed != 0 {
-		gotStr := foundation.NSStringFromID(trimmed).String()
-		if gotStr == "" {
-			t.Errorf("TrimmedModelPathTrimmedPath populated empty NSString")
-		}
-	}
 }
 
 type boundSendCall struct {

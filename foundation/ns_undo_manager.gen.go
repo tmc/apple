@@ -762,7 +762,8 @@ func (u UndoManager) SetActionIsDiscardable(discardable bool) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUndoManager/registerUndoWithTarget:handler:
 func (u UndoManager) RegisterUndoWithTargetHandler(target objectivec.IObject, undoHandler ObjectHandler) {
-	_block1, _ := NewObjectBlock(undoHandler)
+	_block1, _cleanup1 := NewObjectBlock(undoHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("registerUndoWithTarget:handler:"), target, _block1)
 }
 

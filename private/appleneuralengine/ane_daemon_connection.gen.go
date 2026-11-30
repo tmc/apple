@@ -61,6 +61,10 @@ func (ac ANEDaemonConnectionClass) Alloc() ANEDaemonConnection {
 //   - [ANEDaemonConnection.ReportTelemetryToPPSPlayload]
 //   - [ANEDaemonConnection.Restricted]
 //   - [ANEDaemonConnection.UnloadModelOptionsQosWithReply]
+//   - [ANEDaemonConnection.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply]
+//   - [ANEDaemonConnection.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply]
+//   - [ANEDaemonConnection.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply]
+//   - [ANEDaemonConnection.UpdateSourcePathForModelTrackedByHashToWithReply]
 //   - [ANEDaemonConnection.InitWithMachServiceNameRestricted]
 type ANEDaemonConnection struct {
 	objectivec.Object
@@ -93,6 +97,10 @@ var _ IANEDaemonConnection = ANEDaemonConnection{}
 //   - [IANEDaemonConnection.ReportTelemetryToPPSPlayload]
 //   - [IANEDaemonConnection.Restricted]
 //   - [IANEDaemonConnection.UnloadModelOptionsQosWithReply]
+//   - [IANEDaemonConnection.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply]
+//   - [IANEDaemonConnection.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply]
+//   - [IANEDaemonConnection.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply]
+//   - [IANEDaemonConnection.UpdateSourcePathForModelTrackedByHashToWithReply]
 //   - [IANEDaemonConnection.InitWithMachServiceNameRestricted]
 type IANEDaemonConnection interface {
 	objectivec.IObject
@@ -114,6 +122,10 @@ type IANEDaemonConnection interface {
 	ReportTelemetryToPPSPlayload(pps objectivec.IObject, playload objectivec.IObject)
 	Restricted() bool
 	UnloadModelOptionsQosWithReply(model objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler)
+	CompiledModelExistsInCacheForLimitToCurrentProcessWithReply(for_ objectivec.IObject, process bool, reply VoidHandler)
+	UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply(hash objectivec.IObject, group objectivec.IObject, reply VoidHandler)
+	UpdatePurgeabilityLevelForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler)
+	UpdateSourcePathForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler)
 	InitWithMachServiceNameRestricted(name objectivec.IObject, restricted bool) ANEDaemonConnection
 }
 
@@ -143,55 +155,87 @@ func NewANEDaemonConnectionWithMachServiceNameRestricted(name objectivec.IObject
 }
 
 func (a ANEDaemonConnection) BeginRealTimeTaskWithReply(reply VoidHandler) {
-	_block0, _ := NewVoidBlock(reply)
+	_block0, _cleanup0 := NewVoidBlock(reply)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beginRealTimeTaskWithReply:"), _block0)
 }
 func (a ANEDaemonConnection) CompileModelSandboxExtensionOptionsQosWithReply(model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
-	_block4, _ := NewVoidBlock(reply)
+	_block4, _cleanup4 := NewVoidBlock(reply)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compileModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
 }
 func (a ANEDaemonConnection) CompiledModelExistsForWithReply(for_ objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compiledModelExistsFor:withReply:"), for_, _block1)
 }
 func (a ANEDaemonConnection) CompiledModelExistsMatchingHashWithReply(hash objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compiledModelExistsMatchingHash:withReply:"), hash, _block1)
 }
 func (a ANEDaemonConnection) EchoWithReply(echo objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("echo:withReply:"), echo, _block1)
 }
 func (a ANEDaemonConnection) EndRealTimeTaskWithReply(reply VoidHandler) {
-	_block0, _ := NewVoidBlock(reply)
+	_block0, _cleanup0 := NewVoidBlock(reply)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("endRealTimeTaskWithReply:"), _block0)
 }
 func (a ANEDaemonConnection) LoadModelSandboxExtensionOptionsQosWithReply(model objectivec.IObject, extension objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
-	_block4, _ := NewVoidBlock(reply)
+	_block4, _cleanup4 := NewVoidBlock(reply)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("loadModel:sandboxExtension:options:qos:withReply:"), model, extension, options, qos, _block4)
 }
 func (a ANEDaemonConnection) LoadModelNewInstanceOptionsModelInstParamsQosWithReply(instance objectivec.IObject, options objectivec.IObject, params objectivec.IObject, qos uint32, reply VoidHandler) {
-	_block4, _ := NewVoidBlock(reply)
+	_block4, _cleanup4 := NewVoidBlock(reply)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("loadModelNewInstance:options:modelInstParams:qos:withReply:"), instance, options, params, qos, _block4)
 }
 func (a ANEDaemonConnection) PrepareChainingWithModelOptionsChainingReqQosWithReply(model objectivec.IObject, options objectivec.IObject, req objectivec.IObject, qos uint32, reply VoidHandler) {
-	_block4, _ := NewVoidBlock(reply)
+	_block4, _cleanup4 := NewVoidBlock(reply)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("prepareChainingWithModel:options:chainingReq:qos:withReply:"), model, options, req, qos, _block4)
 }
 func (a ANEDaemonConnection) PurgeCompiledModelWithReply(model objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModel:withReply:"), model, _block1)
 }
 func (a ANEDaemonConnection) PurgeCompiledModelMatchingHashWithReply(hash objectivec.IObject, reply VoidHandler) {
-	_block1, _ := NewVoidBlock(reply)
+	_block1, _cleanup1 := NewVoidBlock(reply)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("purgeCompiledModelMatchingHash:withReply:"), hash, _block1)
 }
 func (a ANEDaemonConnection) ReportTelemetryToPPSPlayload(pps objectivec.IObject, playload objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("reportTelemetryToPPS:playload:"), pps, playload)
 }
 func (a ANEDaemonConnection) UnloadModelOptionsQosWithReply(model objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler) {
-	_block3, _ := NewVoidBlock(reply)
+	_block3, _cleanup3 := NewVoidBlock(reply)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("unloadModel:options:qos:withReply:"), model, options, qos, _block3)
+}
+func (a ANEDaemonConnection) CompiledModelExistsInCacheForLimitToCurrentProcessWithReply(for_ objectivec.IObject, process bool, reply VoidHandler) {
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("compiledModelExistsInCacheFor:limitToCurrentProcess:withReply:"), for_, process, _block2)
+}
+func (a ANEDaemonConnection) UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply(hash objectivec.IObject, group objectivec.IObject, reply VoidHandler) {
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateCachedModelLocationForModelTrackedByHash:toAppGroup:withReply:"), hash, group, _block2)
+}
+func (a ANEDaemonConnection) UpdatePurgeabilityLevelForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler) {
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updatePurgeabilityLevelForModelTrackedByHash:to:withReply:"), hash, to, _block2)
+}
+func (a ANEDaemonConnection) UpdateSourcePathForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler) {
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateSourcePathForModelTrackedByHash:to:withReply:"), hash, to, _block2)
 }
 func (a ANEDaemonConnection) InitWithMachServiceNameRestricted(name objectivec.IObject, restricted bool) ANEDaemonConnection {
 	rv := objc.SendIfResponds[ANEDaemonConnection](a.ID, objc.Sel("initWithMachServiceName:restricted:"), name, restricted)
@@ -386,6 +430,66 @@ func (a ANEDaemonConnection) PurgeCompiledModelMatchingHashWithReplySync(ctx con
 func (a ANEDaemonConnection) UnloadModelOptionsQosWithReplySync(ctx context.Context, model objectivec.IObject, options objectivec.IObject, qos uint32) error {
 	done := make(chan struct{}, 1)
 	a.UnloadModelOptionsQosWithReply(model, options, qos, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// CompiledModelExistsInCacheForLimitToCurrentProcessWithReplySync is a synchronous wrapper around [ANEDaemonConnection.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply].
+// It blocks until the completion handler fires or the context is cancelled.
+func (a ANEDaemonConnection) CompiledModelExistsInCacheForLimitToCurrentProcessWithReplySync(ctx context.Context, for_ objectivec.IObject, process bool) error {
+	done := make(chan struct{}, 1)
+	a.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply(for_, process, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply].
+// It blocks until the completion handler fires or the context is cancelled.
+func (a ANEDaemonConnection) UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReplySync(ctx context.Context, hash objectivec.IObject, group objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	a.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply(hash, group, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// UpdatePurgeabilityLevelForModelTrackedByHashToWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply].
+// It blocks until the completion handler fires or the context is cancelled.
+func (a ANEDaemonConnection) UpdatePurgeabilityLevelForModelTrackedByHashToWithReplySync(ctx context.Context, hash objectivec.IObject, to objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	a.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply(hash, to, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// UpdateSourcePathForModelTrackedByHashToWithReplySync is a synchronous wrapper around [ANEDaemonConnection.UpdateSourcePathForModelTrackedByHashToWithReply].
+// It blocks until the completion handler fires or the context is cancelled.
+func (a ANEDaemonConnection) UpdateSourcePathForModelTrackedByHashToWithReplySync(ctx context.Context, hash objectivec.IObject, to objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	a.UpdateSourcePathForModelTrackedByHashToWithReply(hash, to, func() {
 		done <- struct{}{}
 	})
 	select {

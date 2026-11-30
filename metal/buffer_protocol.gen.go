@@ -223,13 +223,12 @@ func (o MTLBufferObject) NewRemoteBufferViewForDevice(device MTLDevice) MTLBuffe
 // size of the data type in bytes otherwise.
 //
 // This method doesn’t create tensors that contain auxiliary planes. Use
-// [makeTensor(descriptor:attachments:)] instead to create a multi-plane
+// [NewTensorWithDescriptorAttachmentsError] instead to create a multi-plane
 // tensor with per-plane buffer backing storage.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLBuffer/makeTensor(descriptor:offset:)
 //
 // [MTLTensorDataType]: https://developer.apple.com/documentation/Metal/MTLTensorDataType
-// [makeTensor(descriptor:attachments:)]: https://developer.apple.com/documentation/Metal/MTLDevice/makeTensor(descriptor:attachments:)
 func (o MTLBufferObject) NewTensorWithDescriptorOffsetError(descriptor IMTLTensorDescriptor, offset uint) (MTLTensor, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTensorWithDescriptor:offset:error:"), descriptor, offset)
 	if err != nil {

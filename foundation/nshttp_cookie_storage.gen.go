@@ -300,7 +300,8 @@ func (h HTTPCookieStorage) StoreCookiesForTask(cookies []NSHTTPCookie, task INSU
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/getCookiesFor(_:completionHandler:)
 func (h HTTPCookieStorage) GetCookiesForTaskCompletionHandler(task INSURLSessionTask, completionHandler NSHTTPCookieArrayHandler) {
-	_block1, _ := NewNSHTTPCookieArrayBlock(completionHandler)
+	_block1, _cleanup1 := NewNSHTTPCookieArrayBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](h.ID, objc.Sel("getCookiesForTask:completionHandler:"), task, _block1)
 }
 

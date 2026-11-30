@@ -274,15 +274,6 @@ func NewAppleImageFeatureExtractorWithNameInputDescriptionOutputDescriptionOrder
 	return NewMLAppleImageFeatureExtractorWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError is the pre-v0.6.19 name of NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError.
-//
-// Deprecated: use NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError.
-//
-//go:fix inline
-func NewAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters objectivec.IObject, description objectivec.IObject, type_ int, configuration objectivec.IObject) (MLAppleImageFeatureExtractor, error) {
-	return NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters, description, int32(type_), configuration)
-}
-
 // NewAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError is the pre-v0.6.19 name of NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError.
 //
 // Deprecated: use NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError.
@@ -904,15 +895,6 @@ func NewComputeDataSourceWithFeatureProviderForPredictionNeuralNetworkEngineErro
 	return NewMLComputeDataSourceWithFeatureProviderForPredictionNeuralNetworkEngineError(provider, prediction, engine)
 }
 
-// NewComputePlanCostWithWeight is the pre-v0.6.19 name of NewMLComputePlanCostWithWeight.
-//
-// Deprecated: use NewMLComputePlanCostWithWeight.
-//
-//go:fix inline
-func NewComputePlanCostWithWeight(weight float64) MLComputePlanCost {
-	return NewMLComputePlanCostWithWeight(weight)
-}
-
 // NewComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState is the pre-v0.6.19 name of NewMLComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState.
 //
 // Deprecated: use NewMLComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState.
@@ -929,24 +911,6 @@ func NewComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState(device ob
 //go:fix inline
 func NewComputePlanDeviceUsageSupportStatePatternWithPatternSupportState(pattern objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportStatePattern {
 	return NewMLComputePlanDeviceUsageSupportStatePatternWithPatternSupportState(pattern, state)
-}
-
-// NewComputePlanDeviceUsageWithSupportedComputeDevicesPreferredComputeDeviceDeviceSupportInfoArray is the pre-v0.6.19 name of NewMLComputePlanDeviceUsageWithSupportedComputeDevicesPreferredComputeDeviceDeviceSupportInfoArray.
-//
-// Deprecated: use NewMLComputePlanDeviceUsageWithSupportedComputeDevicesPreferredComputeDeviceDeviceSupportInfoArray.
-//
-//go:fix inline
-func NewComputePlanDeviceUsageWithSupportedComputeDevicesPreferredComputeDeviceDeviceSupportInfoArray(devices objectivec.IObject, device objectivec.IObject, array objectivec.IObject) MLComputePlanDeviceUsage {
-	return NewMLComputePlanDeviceUsageWithSupportedComputeDevicesPreferredComputeDeviceDeviceSupportInfoArray(devices, device, array)
-}
-
-// NewComputePlanWithModelStructureModelDescriptionModelAssetStorageTypeExecutionScheduleConfiguration is the pre-v0.6.19 name of NewMLComputePlanWithModelStructureModelDescriptionModelAssetStorageTypeExecutionScheduleConfiguration.
-//
-// Deprecated: use NewMLComputePlanWithModelStructureModelDescriptionModelAssetStorageTypeExecutionScheduleConfiguration.
-//
-//go:fix inline
-func NewComputePlanWithModelStructureModelDescriptionModelAssetStorageTypeExecutionScheduleConfiguration(structure objectivec.IObject, description objectivec.IObject, type_ int64, schedule objectivec.IObject, configuration objectivec.IObject) MLComputePlan {
-	return NewMLComputePlanWithModelStructureModelDescriptionModelAssetStorageTypeExecutionScheduleConfiguration(structure, description, type_, schedule, configuration)
 }
 
 // NewConcatNDBrickWithParameters is the pre-v0.6.19 name of NewMLConcatNDBrickWithParameters.
@@ -1192,42 +1156,6 @@ func NewDictVectorizerWithNameInputDescriptionOutputDescriptionOrderedInputFeatu
 	return NewMLDictVectorizerWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewDictionaryConstraintWithKeyType is the pre-v0.6.19 name of NewMLDictionaryConstraintWithKeyType.
-//
-// Deprecated: use NewMLDictionaryConstraintWithKeyType.
-//
-//go:fix inline
-func NewDictionaryConstraintWithKeyType(type_ int64) MLDictionaryConstraint {
-	return NewMLDictionaryConstraintWithKeyType(type_)
-}
-
-// NewDictionaryFeatureProviderWithFeatureProvider is the pre-v0.6.19 name of NewMLDictionaryFeatureProviderWithFeatureProvider.
-//
-// Deprecated: use NewMLDictionaryFeatureProviderWithFeatureProvider.
-//
-//go:fix inline
-func NewDictionaryFeatureProviderWithFeatureProvider(provider objectivec.IObject) MLDictionaryFeatureProvider {
-	return NewMLDictionaryFeatureProviderWithFeatureProvider(provider)
-}
-
-// NewDictionaryFeatureProviderWithFeatureProviderFeatureNames is the pre-v0.6.19 name of NewMLDictionaryFeatureProviderWithFeatureProviderFeatureNames.
-//
-// Deprecated: use NewMLDictionaryFeatureProviderWithFeatureProviderFeatureNames.
-//
-//go:fix inline
-func NewDictionaryFeatureProviderWithFeatureProviderFeatureNames(provider objectivec.IObject, names objectivec.IObject) MLDictionaryFeatureProvider {
-	return NewMLDictionaryFeatureProviderWithFeatureProviderFeatureNames(provider, names)
-}
-
-// NewDictionaryFeatureProviderWithFeatureValueDictionary is the pre-v0.6.19 name of NewMLDictionaryFeatureProviderWithFeatureValueDictionary.
-//
-// Deprecated: use NewMLDictionaryFeatureProviderWithFeatureValueDictionary.
-//
-//go:fix inline
-func NewDictionaryFeatureProviderWithFeatureValueDictionary(dictionary objectivec.IObject) MLDictionaryFeatureProvider {
-	return NewMLDictionaryFeatureProviderWithFeatureValueDictionary(dictionary)
-}
-
 // NewDivideBroadcastableBrickWithParameters is the pre-v0.6.19 name of NewMLDivideBroadcastableBrickWithParameters.
 //
 // Deprecated: use NewMLDivideBroadcastableBrickWithParameters.
@@ -1408,15 +1336,6 @@ func NewExpBrickWithParameters(parameters objectivec.IObject) MLExpBrick {
 	return NewMLExpBrickWithParameters(parameters)
 }
 
-// NewFeatureDescriptionWithNameTypeOptionalContraints is the pre-v0.6.19 name of NewMLFeatureDescriptionWithNameTypeOptionalContraints.
-//
-// Deprecated: use NewMLFeatureDescriptionWithNameTypeOptionalContraints.
-//
-//go:fix inline
-func NewFeatureDescriptionWithNameTypeOptionalContraints(name objectivec.IObject, type_ int64, optional bool, contraints objectivec.IObject) MLFeatureDescription {
-	return NewMLFeatureDescriptionWithNameTypeOptionalContraints(name, type_, optional, contraints)
-}
-
 // NewFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5MappingOptionalInputTypesPassthroughStateFeatures is the pre-v0.6.19 name of NewMLFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5MappingOptionalInputTypesPassthroughStateFeatures.
 //
 // Deprecated: use NewMLFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5MappingOptionalInputTypesPassthroughStateFeatures.
@@ -1424,24 +1343,6 @@ func NewFeatureDescriptionWithNameTypeOptionalContraints(name objectivec.IObject
 //go:fix inline
 func NewFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5MappingOptionalInputTypesPassthroughStateFeatures(descriptions objectivec.IObject, values objectivec.IObject, rank5Mapping bool, types objectivec.IObject, features bool) MLFeatureProviderConformer {
 	return NewMLFeatureProviderConformerWithFeatureDescriptionsDefaultValuesUsingRank5MappingOptionalInputTypesPassthroughStateFeatures(descriptions, values, rank5Mapping, types, features)
-}
-
-// NewFeatureValueWithUndefinedValueAndType is the pre-v0.6.19 name of NewMLFeatureValueWithUndefinedValueAndType.
-//
-// Deprecated: use NewMLFeatureValueWithUndefinedValueAndType.
-//
-//go:fix inline
-func NewFeatureValueWithUndefinedValueAndType(type_ int64) MLFeatureValue {
-	return NewMLFeatureValueWithUndefinedValueAndType(type_)
-}
-
-// NewFeatureValueWithValueType is the pre-v0.6.19 name of NewMLFeatureValueWithValueType.
-//
-// Deprecated: use NewMLFeatureValueWithValueType.
-//
-//go:fix inline
-func NewFeatureValueWithValueType(value objectivec.IObject, type_ int64) MLFeatureValue {
-	return NewMLFeatureValueWithValueType(value, type_)
 }
 
 // NewFeatureVectorizerWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLFeatureVectorizerWithDescriptionConfiguration.
@@ -1525,15 +1426,6 @@ func NewGPUComputeDeviceRegistryWithMetalDeviceObserver(observer objectivec.IObj
 	return NewMLGPUComputeDeviceRegistryWithMetalDeviceObserver(observer)
 }
 
-// NewGPUComputeDeviceWithMetalDevice is the pre-v0.6.19 name of NewMLGPUComputeDeviceWithMetalDevice.
-//
-// Deprecated: use NewMLGPUComputeDeviceWithMetalDevice.
-//
-//go:fix inline
-func NewGPUComputeDeviceWithMetalDevice(device objectivec.IObject) MLGPUComputeDevice {
-	return NewMLGPUComputeDeviceWithMetalDevice(device)
-}
-
 // NewGatherBrickWithParameters is the pre-v0.6.19 name of NewMLGatherBrickWithParameters.
 //
 // Deprecated: use NewMLGatherBrickWithParameters.
@@ -1613,42 +1505,6 @@ func NewIdentityWithDescriptionConfiguration(description objectivec.IObject, con
 //go:fix inline
 func NewIdentityWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLIdentity {
 	return NewMLIdentityWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
-}
-
-// NewImageConstraintWithPixelsWidePixelsHighPixelTypeSizeConstraint is the pre-v0.6.19 name of NewMLImageConstraintWithPixelsWidePixelsHighPixelTypeSizeConstraint.
-//
-// Deprecated: use NewMLImageConstraintWithPixelsWidePixelsHighPixelTypeSizeConstraint.
-//
-//go:fix inline
-func NewImageConstraintWithPixelsWidePixelsHighPixelTypeSizeConstraint(wide int64, high int64, type_ uint64, constraint objectivec.IObject) MLImageConstraint {
-	return NewMLImageConstraintWithPixelsWidePixelsHighPixelTypeSizeConstraint(wide, high, type_, constraint)
-}
-
-// NewImageSizeConstraintUnspecified is the pre-v0.6.19 name of NewMLImageSizeConstraintUnspecified.
-//
-// Deprecated: use NewMLImageSizeConstraintUnspecified.
-//
-//go:fix inline
-func NewImageSizeConstraintUnspecified() MLImageSizeConstraint {
-	return NewMLImageSizeConstraintUnspecified()
-}
-
-// NewImageSizeConstraintWithEnumeratedImageSizes is the pre-v0.6.19 name of NewMLImageSizeConstraintWithEnumeratedImageSizes.
-//
-// Deprecated: use NewMLImageSizeConstraintWithEnumeratedImageSizes.
-//
-//go:fix inline
-func NewImageSizeConstraintWithEnumeratedImageSizes(sizes objectivec.IObject) MLImageSizeConstraint {
-	return NewMLImageSizeConstraintWithEnumeratedImageSizes(sizes)
-}
-
-// NewImageSizeWithPixelsWidePixelsHigh is the pre-v0.6.19 name of NewMLImageSizeWithPixelsWidePixelsHigh.
-//
-// Deprecated: use NewMLImageSizeWithPixelsWidePixelsHigh.
-//
-//go:fix inline
-func NewImageSizeWithPixelsWidePixelsHigh(wide int64, high int64) MLImageSize {
-	return NewMLImageSizeWithPixelsWidePixelsHigh(wide, high)
 }
 
 // NewImputerWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLImputerWithDescriptionConfiguration.
@@ -1840,24 +1696,6 @@ func NewKNearestNeighborsClassifierWithNameInputDescriptionOutputDescriptionOrde
 	return NewMLKNearestNeighborsClassifierWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewKeyWithKeyName is the pre-v0.6.19 name of NewMLKeyWithKeyName.
-//
-// Deprecated: use NewMLKeyWithKeyName.
-//
-//go:fix inline
-func NewKeyWithKeyName(name objectivec.IObject) MLKey {
-	return NewMLKeyWithKeyName(name)
-}
-
-// NewKeyWithKeyNameScope is the pre-v0.6.19 name of NewMLKeyWithKeyNameScope.
-//
-// Deprecated: use NewMLKeyWithKeyNameScope.
-//
-//go:fix inline
-func NewKeyWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLKey {
-	return NewMLKeyWithKeyNameScope(name, scope)
-}
-
 // NewLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeNameSupportedComputeUnitsLayerIndex is the pre-v0.6.19 name of NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeNameSupportedComputeUnitsLayerIndex.
 //
 // Deprecated: use NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeNameSupportedComputeUnitsLayerIndex.
@@ -2047,24 +1885,6 @@ func NewMetalDeviceChangeInfoWithMetalDeviceChangeType(device objectivec.IObject
 	return NewMLMetalDeviceChangeInfoWithMetalDeviceChangeType(device, type_)
 }
 
-// NewMetricKeyWithKeyName is the pre-v0.6.19 name of NewMLMetricKeyWithKeyName.
-//
-// Deprecated: use NewMLMetricKeyWithKeyName.
-//
-//go:fix inline
-func NewMetricKeyWithKeyName(name objectivec.IObject) MLMetricKey {
-	return NewMLMetricKeyWithKeyName(name)
-}
-
-// NewMetricKeyWithKeyNameScope is the pre-v0.6.19 name of NewMLMetricKeyWithKeyNameScope.
-//
-// Deprecated: use NewMLMetricKeyWithKeyNameScope.
-//
-//go:fix inline
-func NewMetricKeyWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLMetricKey {
-	return NewMLMetricKeyWithKeyNameScope(name, scope)
-}
-
 // NewModelAssetDescriptionFromModelDescriptionSpecification is the pre-v0.6.19 name of NewMLModelAssetDescriptionFromModelDescriptionSpecification.
 //
 // Deprecated: use NewMLModelAssetDescriptionFromModelDescriptionSpecification.
@@ -2173,42 +1993,6 @@ func NewModelAssetResourceFactoryWithImpl(impl objectivec.IObject) MLModelAssetR
 	return NewMLModelAssetResourceFactoryWithImpl(impl)
 }
 
-// NewModelAssetWithArchiveData is the pre-v0.6.19 name of NewMLModelAssetWithArchiveData.
-//
-// Deprecated: use NewMLModelAssetWithArchiveData.
-//
-//go:fix inline
-func NewModelAssetWithArchiveData(data objectivec.IObject) MLModelAsset {
-	return NewMLModelAssetWithArchiveData(data)
-}
-
-// NewModelAssetWithResourceFactoryConfiguration is the pre-v0.6.19 name of NewMLModelAssetWithResourceFactoryConfiguration.
-//
-// Deprecated: use NewMLModelAssetWithResourceFactoryConfiguration.
-//
-//go:fix inline
-func NewModelAssetWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset {
-	return NewMLModelAssetWithResourceFactoryConfiguration(factory, configuration)
-}
-
-// NewModelAssetWithURLConfigurationError is the pre-v0.6.19 name of NewMLModelAssetWithURLConfigurationError.
-//
-// Deprecated: use NewMLModelAssetWithURLConfigurationError.
-//
-//go:fix inline
-func NewModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
-	return NewMLModelAssetWithURLConfigurationError(url, configuration)
-}
-
-// NewModelAssetWithURLError is the pre-v0.6.19 name of NewMLModelAssetWithURLError.
-//
-// Deprecated: use NewMLModelAssetWithURLError.
-//
-//go:fix inline
-func NewModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
-	return NewMLModelAssetWithURLError(url)
-}
-
 // NewModelCollectionWithIdentifier is the pre-v0.6.19 name of NewMLModelCollectionWithIdentifier.
 //
 // Deprecated: use NewMLModelCollectionWithIdentifier.
@@ -2216,159 +2000,6 @@ func NewModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
 //go:fix inline
 func NewModelCollectionWithIdentifier(identifier objectivec.IObject) MLModelCollection {
 	return NewMLModelCollectionWithIdentifier(identifier)
-}
-
-// NewModelConfigurationWithComputeUnits is the pre-v0.6.19 name of NewMLModelConfigurationWithComputeUnits.
-//
-// Deprecated: use NewMLModelConfigurationWithComputeUnits.
-//
-//go:fix inline
-func NewModelConfigurationWithComputeUnits(units int64) MLModelConfiguration {
-	return NewMLModelConfigurationWithComputeUnits(units)
-}
-
-// NewModelDescriptionFromModelDescriptionSpecification is the pre-v0.6.19 name of NewMLModelDescriptionFromModelDescriptionSpecification.
-//
-// Deprecated: use NewMLModelDescriptionFromModelDescriptionSpecification.
-//
-//go:fix inline
-func NewModelDescriptionFromModelDescriptionSpecification(specification unsafe.Pointer) MLModelDescription {
-	return NewMLModelDescriptionFromModelDescriptionSpecification(specification)
-}
-
-// NewModelDescriptionFromRawCompiledModelArchiveError is the pre-v0.6.19 name of NewMLModelDescriptionFromRawCompiledModelArchiveError.
-//
-// Deprecated: use NewMLModelDescriptionFromRawCompiledModelArchiveError.
-//
-//go:fix inline
-func NewModelDescriptionFromRawCompiledModelArchiveError(archive MLModelInputArchiverRef) (MLModelDescription, error) {
-	return NewMLModelDescriptionFromRawCompiledModelArchiveError(archive)
-}
-
-// NewModelDescriptionFromRawModelDescriptionSpecification is the pre-v0.6.19 name of NewMLModelDescriptionFromRawModelDescriptionSpecification.
-//
-// Deprecated: use NewMLModelDescriptionFromRawModelDescriptionSpecification.
-//
-//go:fix inline
-func NewModelDescriptionFromRawModelDescriptionSpecification(specification unsafe.Pointer) MLModelDescription {
-	return NewMLModelDescriptionFromRawModelDescriptionSpecification(specification)
-}
-
-// NewModelDescriptionFromRawModelSpecification is the pre-v0.6.19 name of NewMLModelDescriptionFromRawModelSpecification.
-//
-// Deprecated: use NewMLModelDescriptionFromRawModelSpecification.
-//
-//go:fix inline
-func NewModelDescriptionFromRawModelSpecification(specification unsafe.Pointer) MLModelDescription {
-	return NewMLModelDescriptionFromRawModelSpecification(specification)
-}
-
-// NewModelDescriptionFromSingleFunctionCompiledModelArchiveError is the pre-v0.6.19 name of NewMLModelDescriptionFromSingleFunctionCompiledModelArchiveError.
-//
-// Deprecated: use NewMLModelDescriptionFromSingleFunctionCompiledModelArchiveError.
-//
-//go:fix inline
-func NewModelDescriptionFromSingleFunctionCompiledModelArchiveError(archive MLModelInputArchiverRef) (MLModelDescription, error) {
-	return NewMLModelDescriptionFromSingleFunctionCompiledModelArchiveError(archive)
-}
-
-// NewModelDescriptionFromSingleFunctionModelDescriptionSpecification is the pre-v0.6.19 name of NewMLModelDescriptionFromSingleFunctionModelDescriptionSpecification.
-//
-// Deprecated: use NewMLModelDescriptionFromSingleFunctionModelDescriptionSpecification.
-//
-//go:fix inline
-func NewModelDescriptionFromSingleFunctionModelDescriptionSpecification(specification unsafe.Pointer) MLModelDescription {
-	return NewMLModelDescriptionFromSingleFunctionModelDescriptionSpecification(specification)
-}
-
-// NewModelDescriptionFromSingleFunctionModelSpecification is the pre-v0.6.19 name of NewMLModelDescriptionFromSingleFunctionModelSpecification.
-//
-// Deprecated: use NewMLModelDescriptionFromSingleFunctionModelSpecification.
-//
-//go:fix inline
-func NewModelDescriptionFromSingleFunctionModelSpecification(specification unsafe.Pointer) MLModelDescription {
-	return NewMLModelDescriptionFromSingleFunctionModelSpecification(specification)
-}
-
-// NewModelDescriptionOnlyWithSpecificationConfigurationError is the pre-v0.6.19 name of NewMLModelDescriptionOnlyWithSpecificationConfigurationError.
-//
-// Deprecated: use NewMLModelDescriptionOnlyWithSpecificationConfigurationError.
-//
-//go:fix inline
-func NewModelDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLModel, error) {
-	return NewMLModelDescriptionOnlyWithSpecificationConfigurationError(specification, configuration)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath(descriptions objectivec.IObject, descriptions2 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, descriptions3 objectivec.IObject, updatable bool, descriptions4 objectivec.IObject, descriptions5 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, metadata objectivec.IObject, name3 objectivec.IObject, name4 objectivec.IObject, labels objectivec.IObject, url foundation.NSURL, path objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath(descriptions, descriptions2, name, name2, descriptions3, updatable, descriptions4, descriptions5, names, names2, metadata, name3, name4, labels, url, path)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameMetadata is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameMetadata.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameMetadata.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameMetadata(descriptions objectivec.IObject, descriptions2 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, metadata objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameMetadata(descriptions, descriptions2, name, name2, metadata)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsMetadata is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsMetadata.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsMetadata.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsMetadata(descriptions objectivec.IObject, descriptions2 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, descriptions3 objectivec.IObject, metadata objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsMetadata(descriptions, descriptions2, name, name2, descriptions3, metadata)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadata is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadata.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadata.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadata(descriptions objectivec.IObject, descriptions2 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, descriptions3 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, metadata objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsPredictedFeatureNamePredictedProbabilitiesNameTrainingInputDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesMetadata(descriptions, descriptions2, name, name2, descriptions3, names, names2, metadata)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesOrderedStateFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesOrderedStateFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesOrderedStateFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesOrderedStateFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath(descriptions objectivec.IObject, descriptions2 objectivec.IObject, descriptions3 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, descriptions4 objectivec.IObject, updatable bool, descriptions5 objectivec.IObject, descriptions6 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, names3 objectivec.IObject, metadata objectivec.IObject, name3 objectivec.IObject, name4 objectivec.IObject, labels objectivec.IObject, url foundation.NSURL, path objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionDescriptionsIsUpdatableTrainingInputDescriptionsParameterDescriptionsOrderedInputFeatureNamesOrderedOutputFeatureNamesOrderedStateFeatureNamesMetadataDefaultFunctionNameFunctionNameClassLabelsModelURLModelPath(descriptions, descriptions2, descriptions3, name, name2, descriptions4, updatable, descriptions5, descriptions6, names, names2, names3, metadata, name3, name4, labels, url, path)
-}
-
-// NewModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionName is the pre-v0.6.19 name of NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionName.
-//
-// Deprecated: use NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionName.
-//
-//go:fix inline
-func NewModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionName(descriptions objectivec.IObject, descriptions2 objectivec.IObject, descriptions3 objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, name3 objectivec.IObject) MLModelDescription {
-	return NewMLModelDescriptionWithInputDescriptionsOutputDescriptionsStateDescriptionsPredictedFeatureNamePredictedProbabilitiesNameFunctionName(descriptions, descriptions2, descriptions3, name, name2, name3)
-}
-
-// NewModelDescriptionWithModelDescriptionSpecificationError is the pre-v0.6.19 name of NewMLModelDescriptionWithModelDescriptionSpecificationError.
-//
-// Deprecated: use NewMLModelDescriptionWithModelDescriptionSpecificationError.
-//
-//go:fix inline
-func NewModelDescriptionWithModelDescriptionSpecificationError(specification unsafe.Pointer) (MLModelDescription, error) {
-	return NewMLModelDescriptionWithModelDescriptionSpecificationError(specification)
-}
-
-// NewModelDescriptionWithModelSpecificationError is the pre-v0.6.19 name of NewMLModelDescriptionWithModelSpecificationError.
-//
-// Deprecated: use NewMLModelDescriptionWithModelSpecificationError.
-//
-//go:fix inline
-func NewModelDescriptionWithModelSpecificationError(specification unsafe.Pointer) (MLModelDescription, error) {
-	return NewMLModelDescriptionWithModelSpecificationError(specification)
 }
 
 // NewModelEngineWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLModelEngineWithDescriptionConfiguration.
@@ -2389,15 +2020,6 @@ func NewModelEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureN
 	return NewMLModelEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewModelInterfaceAndMetadataWithCompiledArchiveError is the pre-v0.6.19 name of NewMLModelInterfaceAndMetadataWithCompiledArchiveError.
-//
-// Deprecated: use NewMLModelInterfaceAndMetadataWithCompiledArchiveError.
-//
-//go:fix inline
-func NewModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLModel, error) {
-	return NewMLModelInterfaceAndMetadataWithCompiledArchiveError(archive)
-}
-
 // NewModelMetadataWithName is the pre-v0.6.19 name of NewMLModelMetadataWithName.
 //
 // Deprecated: use NewMLModelMetadataWithName.
@@ -2414,24 +2036,6 @@ func NewModelMetadataWithName(name objectivec.IObject) MLModelMetadata {
 //go:fix inline
 func NewModelMetadataWithNameShortDescriptionVersionStringAuthorLicenseCreatorDefined(name objectivec.IObject, description objectivec.IObject, string_ objectivec.IObject, author objectivec.IObject, license objectivec.IObject, defined objectivec.IObject) MLModelMetadata {
 	return NewMLModelMetadataWithNameShortDescriptionVersionStringAuthorLicenseCreatorDefined(name, description, string_, author, license, defined)
-}
-
-// NewModelStructureNeuralNetworkLayerWithNameTypeInputNamesOutputNamesPath is the pre-v0.6.19 name of NewMLModelStructureNeuralNetworkLayerWithNameTypeInputNamesOutputNamesPath.
-//
-// Deprecated: use NewMLModelStructureNeuralNetworkLayerWithNameTypeInputNamesOutputNamesPath.
-//
-//go:fix inline
-func NewModelStructureNeuralNetworkLayerWithNameTypeInputNamesOutputNamesPath(name objectivec.IObject, type_ objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, path objectivec.IObject) MLModelStructureNeuralNetworkLayer {
-	return NewMLModelStructureNeuralNetworkLayerWithNameTypeInputNamesOutputNamesPath(name, type_, names, names2, path)
-}
-
-// NewModelStructureNeuralNetworkWithLayers is the pre-v0.6.19 name of NewMLModelStructureNeuralNetworkWithLayers.
-//
-// Deprecated: use NewMLModelStructureNeuralNetworkWithLayers.
-//
-//go:fix inline
-func NewModelStructureNeuralNetworkWithLayers(layers objectivec.IObject) MLModelStructureNeuralNetwork {
-	return NewMLModelStructureNeuralNetworkWithLayers(layers)
 }
 
 // NewModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError is the pre-v0.6.19 name of NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError.
@@ -2452,150 +2056,6 @@ func NewModelStructurePathWithNeuralNetworkLayerNameScopedModelNames(name object
 	return NewMLModelStructurePathWithNeuralNetworkLayerNameScopedModelNames(name, names)
 }
 
-// NewModelStructurePipelineWithSubModelNamesSubModels is the pre-v0.6.19 name of NewMLModelStructurePipelineWithSubModelNamesSubModels.
-//
-// Deprecated: use NewMLModelStructurePipelineWithSubModelNamesSubModels.
-//
-//go:fix inline
-func NewModelStructurePipelineWithSubModelNamesSubModels(names objectivec.IObject, models objectivec.IObject) MLModelStructurePipeline {
-	return NewMLModelStructurePipelineWithSubModelNamesSubModels(names, models)
-}
-
-// NewModelStructureProgramArgumentWithBindings is the pre-v0.6.19 name of NewMLModelStructureProgramArgumentWithBindings.
-//
-// Deprecated: use NewMLModelStructureProgramArgumentWithBindings.
-//
-//go:fix inline
-func NewModelStructureProgramArgumentWithBindings(bindings objectivec.IObject) MLModelStructureProgramArgument {
-	return NewMLModelStructureProgramArgumentWithBindings(bindings)
-}
-
-// NewModelStructureProgramArgumentWithMILArguments is the pre-v0.6.19 name of NewMLModelStructureProgramArgumentWithMILArguments.
-//
-// Deprecated: use NewMLModelStructureProgramArgumentWithMILArguments.
-//
-//go:fix inline
-func NewModelStructureProgramArgumentWithMILArguments(mILArguments unsafe.Pointer) MLModelStructureProgramArgument {
-	return NewMLModelStructureProgramArgumentWithMILArguments(mILArguments)
-}
-
-// NewModelStructureProgramBindingWithName is the pre-v0.6.19 name of NewMLModelStructureProgramBindingWithName.
-//
-// Deprecated: use NewMLModelStructureProgramBindingWithName.
-//
-//go:fix inline
-func NewModelStructureProgramBindingWithName(name objectivec.IObject) MLModelStructureProgramBinding {
-	return NewMLModelStructureProgramBindingWithName(name)
-}
-
-// NewModelStructureProgramBindingWithValue is the pre-v0.6.19 name of NewMLModelStructureProgramBindingWithValue.
-//
-// Deprecated: use NewMLModelStructureProgramBindingWithValue.
-//
-//go:fix inline
-func NewModelStructureProgramBindingWithValue(value objectivec.IObject) MLModelStructureProgramBinding {
-	return NewMLModelStructureProgramBindingWithValue(value)
-}
-
-// NewModelStructureProgramBlockWithInputsOutputNamesOperations is the pre-v0.6.19 name of NewMLModelStructureProgramBlockWithInputsOutputNamesOperations.
-//
-// Deprecated: use NewMLModelStructureProgramBlockWithInputsOutputNamesOperations.
-//
-//go:fix inline
-func NewModelStructureProgramBlockWithInputsOutputNamesOperations(inputs objectivec.IObject, names objectivec.IObject, operations objectivec.IObject) MLModelStructureProgramBlock {
-	return NewMLModelStructureProgramBlockWithInputsOutputNamesOperations(inputs, names, operations)
-}
-
-// NewModelStructureProgramFunctionWithInputsBlock is the pre-v0.6.19 name of NewMLModelStructureProgramFunctionWithInputsBlock.
-//
-// Deprecated: use NewMLModelStructureProgramFunctionWithInputsBlock.
-//
-//go:fix inline
-func NewModelStructureProgramFunctionWithInputsBlock(inputs objectivec.IObject, block objectivec.IObject) MLModelStructureProgramFunction {
-	return NewMLModelStructureProgramFunctionWithInputsBlock(inputs, block)
-}
-
-// NewModelStructureProgramNamedValueTypeWithMILNamedValueType is the pre-v0.6.19 name of NewMLModelStructureProgramNamedValueTypeWithMILNamedValueType.
-//
-// Deprecated: use NewMLModelStructureProgramNamedValueTypeWithMILNamedValueType.
-//
-//go:fix inline
-func NewModelStructureProgramNamedValueTypeWithMILNamedValueType(type_ unsafe.Pointer) MLModelStructureProgramNamedValueType {
-	return NewMLModelStructureProgramNamedValueTypeWithMILNamedValueType(type_)
-}
-
-// NewModelStructureProgramNamedValueTypeWithNameType is the pre-v0.6.19 name of NewMLModelStructureProgramNamedValueTypeWithNameType.
-//
-// Deprecated: use NewMLModelStructureProgramNamedValueTypeWithNameType.
-//
-//go:fix inline
-func NewModelStructureProgramNamedValueTypeWithNameType(name objectivec.IObject, type_ objectivec.IObject) MLModelStructureProgramNamedValueType {
-	return NewMLModelStructureProgramNamedValueTypeWithNameType(name, type_)
-}
-
-// NewModelStructureProgramOperationWithMILOperationPath is the pre-v0.6.19 name of NewMLModelStructureProgramOperationWithMILOperationPath.
-//
-// Deprecated: use NewMLModelStructureProgramOperationWithMILOperationPath.
-//
-//go:fix inline
-func NewModelStructureProgramOperationWithMILOperationPath(mILOperation unsafe.Pointer, path unsafe.Pointer) MLModelStructureProgramOperation {
-	return NewMLModelStructureProgramOperationWithMILOperationPath(mILOperation, path)
-}
-
-// NewModelStructureProgramOperationWithOperatorNameInputsOutputsBlocksPathMilTextLocationMilId is the pre-v0.6.19 name of NewMLModelStructureProgramOperationWithOperatorNameInputsOutputsBlocksPathMilTextLocationMilId.
-//
-// Deprecated: use NewMLModelStructureProgramOperationWithOperatorNameInputsOutputsBlocksPathMilTextLocationMilId.
-//
-//go:fix inline
-func NewModelStructureProgramOperationWithOperatorNameInputsOutputsBlocksPathMilTextLocationMilId(name objectivec.IObject, inputs objectivec.IObject, outputs objectivec.IObject, blocks objectivec.IObject, path objectivec.IObject, location objectivec.IObject, id objectivec.IObject) MLModelStructureProgramOperation {
-	return NewMLModelStructureProgramOperationWithOperatorNameInputsOutputsBlocksPathMilTextLocationMilId(name, inputs, outputs, blocks, path, location, id)
-}
-
-// NewModelStructureProgramWithFunctions is the pre-v0.6.19 name of NewMLModelStructureProgramWithFunctions.
-//
-// Deprecated: use NewMLModelStructureProgramWithFunctions.
-//
-//go:fix inline
-func NewModelStructureProgramWithFunctions(functions objectivec.IObject) MLModelStructureProgram {
-	return NewMLModelStructureProgramWithFunctions(functions)
-}
-
-// NewModelStructureWithNeuralNetwork is the pre-v0.6.19 name of NewMLModelStructureWithNeuralNetwork.
-//
-// Deprecated: use NewMLModelStructureWithNeuralNetwork.
-//
-//go:fix inline
-func NewModelStructureWithNeuralNetwork(network objectivec.IObject) MLModelStructure {
-	return NewMLModelStructureWithNeuralNetwork(network)
-}
-
-// NewModelStructureWithNeuralNetworkProgramPipeline is the pre-v0.6.19 name of NewMLModelStructureWithNeuralNetworkProgramPipeline.
-//
-// Deprecated: use NewMLModelStructureWithNeuralNetworkProgramPipeline.
-//
-//go:fix inline
-func NewModelStructureWithNeuralNetworkProgramPipeline(network objectivec.IObject, program objectivec.IObject, pipeline objectivec.IObject) MLModelStructure {
-	return NewMLModelStructureWithNeuralNetworkProgramPipeline(network, program, pipeline)
-}
-
-// NewModelStructureWithPipeline is the pre-v0.6.19 name of NewMLModelStructureWithPipeline.
-//
-// Deprecated: use NewMLModelStructureWithPipeline.
-//
-//go:fix inline
-func NewModelStructureWithPipeline(pipeline objectivec.IObject) MLModelStructure {
-	return NewMLModelStructureWithPipeline(pipeline)
-}
-
-// NewModelStructureWithProgram is the pre-v0.6.19 name of NewMLModelStructureWithProgram.
-//
-// Deprecated: use NewMLModelStructureWithProgram.
-//
-//go:fix inline
-func NewModelStructureWithProgram(program objectivec.IObject) MLModelStructure {
-	return NewMLModelStructureWithProgram(program)
-}
-
 // NewModelSwiftEngineWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLModelSwiftEngineWithDescriptionConfiguration.
 //
 // Deprecated: use NewMLModelSwiftEngineWithDescriptionConfiguration.
@@ -2614,42 +2074,6 @@ func NewModelSwiftEngineWithNameInputDescriptionOutputDescriptionOrderedInputFea
 	return NewMLModelSwiftEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewModelWithConfiguration is the pre-v0.6.19 name of NewMLModelWithConfiguration.
-//
-// Deprecated: use NewMLModelWithConfiguration.
-//
-//go:fix inline
-func NewModelWithConfiguration(configuration objectivec.IObject) MLModel {
-	return NewMLModelWithConfiguration(configuration)
-}
-
-// NewModelWithDescription is the pre-v0.6.19 name of NewMLModelWithDescription.
-//
-// Deprecated: use NewMLModelWithDescription.
-//
-//go:fix inline
-func NewModelWithDescription(description objectivec.IObject) MLModel {
-	return NewMLModelWithDescription(description)
-}
-
-// NewModelWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLModelWithDescriptionConfiguration.
-//
-// Deprecated: use NewMLModelWithDescriptionConfiguration.
-//
-//go:fix inline
-func NewModelWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLModel {
-	return NewMLModelWithDescriptionConfiguration(description, configuration)
-}
-
-// NewModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration is the pre-v0.6.19 name of NewMLModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration.
-//
-// Deprecated: use NewMLModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration.
-//
-//go:fix inline
-func NewModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLModel {
-	return NewMLModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
-}
-
 // NewMultiArrayAsNSArrayWrapperWrappingMultiArray is the pre-v0.6.19 name of NewMLMultiArrayAsNSArrayWrapperWrappingMultiArray.
 //
 // Deprecated: use NewMLMultiArrayAsNSArrayWrapperWrappingMultiArray.
@@ -2666,51 +2090,6 @@ func NewMultiArrayAsNSArrayWrapperWrappingMultiArray(array objectivec.IObject) M
 //go:fix inline
 func NewMultiArrayBufferLayoutWithShapeStrides(shape objectivec.IObject, strides objectivec.IObject) MLMultiArrayBufferLayout {
 	return NewMLMultiArrayBufferLayoutWithShapeStrides(shape, strides)
-}
-
-// NewMultiArrayConstraintWithShapeDataTypeShapeConstraint is the pre-v0.6.19 name of NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraint.
-//
-// Deprecated: use NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraint.
-//
-//go:fix inline
-func NewMultiArrayConstraintWithShapeDataTypeShapeConstraint(shape objectivec.IObject, type_ int64, constraint objectivec.IObject) MLMultiArrayConstraint {
-	return NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraint(shape, type_, constraint)
-}
-
-// NewMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue is the pre-v0.6.19 name of NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue.
-//
-// Deprecated: use NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue.
-//
-//go:fix inline
-func NewMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLMultiArrayConstraint {
-	return NewMLMultiArrayConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape, type_, constraint, value)
-}
-
-// NewMultiArrayShapeConstraintUnspecified is the pre-v0.6.19 name of NewMLMultiArrayShapeConstraintUnspecified.
-//
-// Deprecated: use NewMLMultiArrayShapeConstraintUnspecified.
-//
-//go:fix inline
-func NewMultiArrayShapeConstraintUnspecified() MLMultiArrayShapeConstraint {
-	return NewMLMultiArrayShapeConstraintUnspecified()
-}
-
-// NewMultiArrayShapeConstraintWithEnumeratedShapes is the pre-v0.6.19 name of NewMLMultiArrayShapeConstraintWithEnumeratedShapes.
-//
-// Deprecated: use NewMLMultiArrayShapeConstraintWithEnumeratedShapes.
-//
-//go:fix inline
-func NewMultiArrayShapeConstraintWithEnumeratedShapes(shapes objectivec.IObject) MLMultiArrayShapeConstraint {
-	return NewMLMultiArrayShapeConstraintWithEnumeratedShapes(shapes)
-}
-
-// NewMultiArrayShapeConstraintWithSizeRangeForDimension is the pre-v0.6.19 name of NewMLMultiArrayShapeConstraintWithSizeRangeForDimension.
-//
-// Deprecated: use NewMLMultiArrayShapeConstraintWithSizeRangeForDimension.
-//
-//go:fix inline
-func NewMultiArrayShapeConstraintWithSizeRangeForDimension(dimension objectivec.IObject) MLMultiArrayShapeConstraint {
-	return NewMLMultiArrayShapeConstraintWithSizeRangeForDimension(dimension)
 }
 
 // NewMultiArrayViewExpandingDimensionsOfMultiArrayAxis is the pre-v0.6.19 name of NewMLMultiArrayViewExpandingDimensionsOfMultiArrayAxis.
@@ -2783,51 +2162,6 @@ func NewMultiArrayViewWithShapeDataTypeStorageOrderBufferAlignment(shape objecti
 //go:fix inline
 func NewMultiArrayViewWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArrayView, error) {
 	return NewMLMultiArrayViewWithShapeDataTypeStorageOrderError(shape, type_, order)
-}
-
-// NewMultiArrayWithArrayDataType is the pre-v0.6.19 name of NewMLMultiArrayWithArrayDataType.
-//
-// Deprecated: use NewMLMultiArrayWithArrayDataType.
-//
-//go:fix inline
-func NewMultiArrayWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray {
-	return NewMLMultiArrayWithArrayDataType(array, type_)
-}
-
-// NewMultiArrayWithPixelBufferShapeStrides is the pre-v0.6.19 name of NewMLMultiArrayWithPixelBufferShapeStrides.
-//
-// Deprecated: use NewMLMultiArrayWithPixelBufferShapeStrides.
-//
-//go:fix inline
-func NewMultiArrayWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) MLMultiArray {
-	return NewMLMultiArrayWithPixelBufferShapeStrides(buffer, shape, strides)
-}
-
-// NewMultiArrayWithScalarsShapeDataType is the pre-v0.6.19 name of NewMLMultiArrayWithScalarsShapeDataType.
-//
-// Deprecated: use NewMLMultiArrayWithScalarsShapeDataType.
-//
-//go:fix inline
-func NewMultiArrayWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArray {
-	return NewMLMultiArrayWithScalarsShapeDataType(scalars, shape, type_)
-}
-
-// NewMultiArrayWithShapeDataTypeStorageOrderBufferAlignment is the pre-v0.6.19 name of NewMLMultiArrayWithShapeDataTypeStorageOrderBufferAlignment.
-//
-// Deprecated: use NewMLMultiArrayWithShapeDataTypeStorageOrderBufferAlignment.
-//
-//go:fix inline
-func NewMultiArrayWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArray {
-	return NewMLMultiArrayWithShapeDataTypeStorageOrderBufferAlignment(shape, type_, order, alignment)
-}
-
-// NewMultiArrayWithShapeDataTypeStorageOrderError is the pre-v0.6.19 name of NewMLMultiArrayWithShapeDataTypeStorageOrderError.
-//
-// Deprecated: use NewMLMultiArrayWithShapeDataTypeStorageOrderError.
-//
-//go:fix inline
-func NewMultiArrayWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArray, error) {
-	return NewMLMultiArrayWithShapeDataTypeStorageOrderError(shape, type_, order)
 }
 
 // NewMultiFunctionProgramContainerWithContainerProgramError is the pre-v0.6.19 name of NewMLMultiFunctionProgramContainerWithContainerProgramError.
@@ -2936,15 +2270,6 @@ func NewNearestNeighborsSingleKdTreeIndexWithDatasetNumberOfDimensionsLeafSizeEr
 //go:fix inline
 func NewNeuralEngineComputeDeviceRegistryWithNeuralEngineDevice(device objectivec.IObject) MLNeuralEngineComputeDeviceRegistry {
 	return NewMLNeuralEngineComputeDeviceRegistryWithNeuralEngineDevice(device)
-}
-
-// NewNeuralEngineComputeDeviceWithTotalCoreCount is the pre-v0.6.19 name of NewMLNeuralEngineComputeDeviceWithTotalCoreCount.
-//
-// Deprecated: use NewMLNeuralEngineComputeDeviceWithTotalCoreCount.
-//
-//go:fix inline
-func NewNeuralEngineComputeDeviceWithTotalCoreCount(count int64) MLNeuralEngineComputeDevice {
-	return NewMLNeuralEngineComputeDeviceWithTotalCoreCount(count)
 }
 
 // NewNeuralNetworkCompilerDescriptionOnlyWithSpecificationConfigurationError is the pre-v0.6.19 name of NewMLNeuralNetworkCompilerDescriptionOnlyWithSpecificationConfigurationError.
@@ -3289,15 +2614,6 @@ func NewNonMaximumSuppressionWithParametersModelDescriptionConfigurationError(pa
 	return NewMLNonMaximumSuppressionWithParametersModelDescriptionConfigurationError(parameters, description, configuration)
 }
 
-// NewNormalizerWithDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration is the pre-v0.6.19 name of NewMLNormalizerWithDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration.
-//
-// Deprecated: use NewMLNormalizerWithDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration.
-//
-//go:fix inline
-func NewNormalizerWithDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(with int, name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLNormalizer {
-	return NewMLNormalizerWithDataTransformerNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(int32(with), name, description, description2, names, names2, configuration)
-}
-
 // NewNormalizerWithDescriptionConfiguration is the pre-v0.6.19 name of NewMLNormalizerWithDescriptionConfiguration.
 //
 // Deprecated: use NewMLNormalizerWithDescriptionConfiguration.
@@ -3343,15 +2659,6 @@ func NewOneHotEncoderWithNameInputDescriptionOutputDescriptionOrderedInputFeatur
 	return NewMLOneHotEncoderWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewOptimizationHintsWithCoder is the pre-v0.6.19 name of NewMLOptimizationHintsWithCoder.
-//
-// Deprecated: use NewMLOptimizationHintsWithCoder.
-//
-//go:fix inline
-func NewOptimizationHintsWithCoder(coder objectivec.IObject) MLOptimizationHints {
-	return NewMLOptimizationHintsWithCoder(coder)
-}
-
 // NewOutputBackingsVerifierWithOutputDescriptions is the pre-v0.6.19 name of NewMLOutputBackingsVerifierWithOutputDescriptions.
 //
 // Deprecated: use NewMLOutputBackingsVerifierWithOutputDescriptions.
@@ -3368,24 +2675,6 @@ func NewOutputBackingsVerifierWithOutputDescriptions(descriptions objectivec.IOb
 //go:fix inline
 func NewParameterContainerWithCoder(coder objectivec.IObject) MLParameterContainer {
 	return NewMLParameterContainerWithCoder(coder)
-}
-
-// NewParameterKeyWithKeyName is the pre-v0.6.19 name of NewMLParameterKeyWithKeyName.
-//
-// Deprecated: use NewMLParameterKeyWithKeyName.
-//
-//go:fix inline
-func NewParameterKeyWithKeyName(name objectivec.IObject) MLParameterKey {
-	return NewMLParameterKeyWithKeyName(name)
-}
-
-// NewParameterKeyWithKeyNameScope is the pre-v0.6.19 name of NewMLParameterKeyWithKeyNameScope.
-//
-// Deprecated: use NewMLParameterKeyWithKeyNameScope.
-//
-//go:fix inline
-func NewParameterKeyWithKeyNameScope(name objectivec.IObject, scope objectivec.IObject) MLParameterKey {
-	return NewMLParameterKeyWithKeyNameScope(name, scope)
 }
 
 // NewPipelineClassifierWithEngineDescriptionConfigurationError is the pre-v0.6.19 name of NewMLPipelineClassifierWithEngineDescriptionConfigurationError.
@@ -3449,24 +2738,6 @@ func NewPrecisionRecallCurveWithPrecisionValuesPrecisionConfidenceThresholdsReca
 //go:fix inline
 func NewPredictionEventMetricWithBundleIdentifierModelNameFirstPartyExecutableModelTypeFeaturesPredictionDurationFeaturesPredictionCountSoFar(identifier objectivec.IObject, name objectivec.IObject, executable objectivec.IObject, type_ objectivec.IObject, duration float64, far int64) MLPredictionEventMetric {
 	return NewMLPredictionEventMetricWithBundleIdentifierModelNameFirstPartyExecutableModelTypeFeaturesPredictionDurationFeaturesPredictionCountSoFar(identifier, name, executable, type_, duration, far)
-}
-
-// NewPredictionOptionsWithCoder is the pre-v0.6.19 name of NewMLPredictionOptionsWithCoder.
-//
-// Deprecated: use NewMLPredictionOptionsWithCoder.
-//
-//go:fix inline
-func NewPredictionOptionsWithCoder(coder objectivec.IObject) MLPredictionOptions {
-	return NewMLPredictionOptionsWithCoder(coder)
-}
-
-// NewPredictionOptionsWithUsesCPUOnly is the pre-v0.6.19 name of NewMLPredictionOptionsWithUsesCPUOnly.
-//
-// Deprecated: use NewMLPredictionOptionsWithUsesCPUOnly.
-//
-//go:fix inline
-func NewPredictionOptionsWithUsesCPUOnly(cPUOnly bool) MLPredictionOptions {
-	return NewMLPredictionOptionsWithUsesCPUOnly(cPUOnly)
 }
 
 // NewPredictionSyncPointWithSharedEventValue is the pre-v0.6.19 name of NewMLPredictionSyncPointWithSharedEventValue.
@@ -3838,15 +3109,6 @@ func NewSecureModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureN
 	return NewMLSecureModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name, description, description2, names, names2, configuration)
 }
 
-// NewSequenceWithArrayType is the pre-v0.6.19 name of NewMLSequenceWithArrayType.
-//
-// Deprecated: use NewMLSequenceWithArrayType.
-//
-//go:fix inline
-func NewSequenceWithArrayType(array objectivec.IObject, type_ int64) MLSequence {
-	return NewMLSequenceWithArrayType(array, type_)
-}
-
 // NewSequnceAsFeatureValueArrayWrappingSequence is the pre-v0.6.19 name of NewMLSequnceAsFeatureValueArrayWrappingSequence.
 //
 // Deprecated: use NewMLSequnceAsFeatureValueArrayWrappingSequence.
@@ -3919,24 +3181,6 @@ func NewStackNDBrickWithParameters(parameters objectivec.IObject) MLStackNDBrick
 	return NewMLStackNDBrickWithParameters(parameters)
 }
 
-// NewStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue is the pre-v0.6.19 name of NewMLStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue.
-//
-// Deprecated: use NewMLStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue.
-//
-//go:fix inline
-func NewStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape objectivec.IObject, type_ int64, constraint objectivec.IObject, value objectivec.IObject) MLStateConstraint {
-	return NewMLStateConstraintWithShapeDataTypeShapeConstraintDefaultOptionalValue(shape, type_, constraint, value)
-}
-
-// NewStateWithBackings is the pre-v0.6.19 name of NewMLStateWithBackings.
-//
-// Deprecated: use NewMLStateWithBackings.
-//
-//go:fix inline
-func NewStateWithBackings(backings objectivec.IObject) MLState {
-	return NewMLStateWithBackings(backings)
-}
-
 // NewStreamingInputDataSourceWithBatchSize is the pre-v0.6.19 name of NewMLStreamingInputDataSourceWithBatchSize.
 //
 // Deprecated: use NewMLStreamingInputDataSourceWithBatchSize.
@@ -3991,15 +3235,6 @@ func NewSupportVectorRegressorWithEngineDescriptionConfigurationError(engine obj
 	return NewMLSupportVectorRegressorWithEngineDescriptionConfigurationError(engine, description, configuration)
 }
 
-// NewTaskWithState is the pre-v0.6.19 name of NewMLTaskWithState.
-//
-// Deprecated: use NewMLTaskWithState.
-//
-//go:fix inline
-func NewTaskWithState(state int64) MLTask {
-	return NewMLTaskWithState(state)
-}
-
 // NewTileBrickWithParameters is the pre-v0.6.19 name of NewMLTileBrickWithParameters.
 //
 // Deprecated: use NewMLTileBrickWithParameters.
@@ -4025,24 +3260,6 @@ func NewTransposeBrickWithParameters(parameters objectivec.IObject) MLTransposeB
 //go:fix inline
 func NewTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError(archive unsafe.Pointer, configuration objectivec.IObject) (MLTreeEnsembleXGBoostUpdateEngine, error) {
 	return NewMLTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError(archive, configuration)
-}
-
-// NewUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError is the pre-v0.6.19 name of NewMLUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError.
-//
-// Deprecated: use NewMLUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError.
-//
-//go:fix inline
-func NewUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError(url foundation.NSURL, data objectivec.IObject, configuration objectivec.IObject, handlers objectivec.IObject) (MLUpdateTask, error) {
-	return NewMLUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError(url, data, configuration, handlers)
-}
-
-// NewUpdateTaskWithState is the pre-v0.6.19 name of NewMLUpdateTaskWithState.
-//
-// Deprecated: use NewMLUpdateTaskWithState.
-//
-//go:fix inline
-func NewUpdateTaskWithState(state int64) MLUpdateTask {
-	return NewMLUpdateTaskWithState(state)
 }
 
 // NewVersionInfoWithMajorMinorPatchVariant is the pre-v0.6.19 name of NewMLVersionInfoWithMajorMinorPatchVariant.

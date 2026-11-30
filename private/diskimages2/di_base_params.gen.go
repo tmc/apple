@@ -137,8 +137,8 @@ type IDIBaseParams interface {
 	// Topic: Methods
 
 	RAMdisk() bool
-	BlockSize() uint32
-	SetBlockSize(value uint32)
+	BlockSize() uint64
+	SetBlockSize(value uint64)
 	CryptoHeader() unsafe.Pointer
 	DeserializationError() foundation.NSError
 	SetDeserializationError(value foundation.NSError)
@@ -327,11 +327,11 @@ func (d DIBaseParams) RAMdisk() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("RAMdisk"))
 	return rv
 }
-func (d DIBaseParams) BlockSize() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("blockSize"))
+func (d DIBaseParams) BlockSize() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("blockSize"))
 	return rv
 }
-func (d DIBaseParams) SetBlockSize(value uint32) {
+func (d DIBaseParams) SetBlockSize(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBlockSize:"), value)
 }
 func (d DIBaseParams) CryptoHeader() unsafe.Pointer {

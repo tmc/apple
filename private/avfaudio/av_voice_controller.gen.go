@@ -26,26 +26,35 @@ func getAVVoiceControllerClass() AVVoiceControllerClass {
 	return _AVVoiceControllerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVVoiceControllerClass returns the class object for AVVoiceController.
 func GetAVVoiceControllerClass() AVVoiceControllerClass {
 	return getAVVoiceControllerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVVoiceControllerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVVoiceControllerClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVVoiceControllerClass) Alloc() AVVoiceController {
 	rv := objc.SendIfResponds[AVVoiceController](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVVoiceController.IsDeviceAvailableInLocalRouteError]
@@ -139,6 +148,8 @@ type AVVoiceController struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVoiceControllerFromID constructs a [AVVoiceController] from an objc.ID.
 func AVVoiceControllerFromID(id objc.ID) AVVoiceController {
 	return AVVoiceController{objectivec.Object{ID: id}}
@@ -147,6 +158,8 @@ func AVVoiceControllerFromID(id objc.ID) AVVoiceController {
 // Ensure AVVoiceController implements IAVVoiceController.
 var _ IAVVoiceController = AVVoiceController{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVVoiceController] class.
 //
 // # Methods
@@ -332,18 +345,24 @@ type IAVVoiceController interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVVoiceController) Init() AVVoiceController {
 	rv := objc.SendIfResponds[AVVoiceController](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVVoiceController) Autorelease() AVVoiceController {
 	rv := objc.SendIfResponds[AVVoiceController](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVVoiceController creates a new AVVoiceController instance.
 func NewAVVoiceController() AVVoiceController {
 	class := getAVVoiceControllerClass()
@@ -351,6 +370,7 @@ func NewAVVoiceController() AVVoiceController {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVVoiceControllerVoiceControllerForClientWithError(client int64) (AVVoiceController, error) {
 	var errorPtr objc.ID
 	instance := getAVVoiceControllerClass().Alloc()
@@ -365,6 +385,7 @@ func NewAVVoiceControllerVoiceControllerForClientWithError(client int64) (AVVoic
 	return AVVoiceControllerFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVVoiceControllerWithError() (AVVoiceController, error) {
 	var errorPtr objc.ID
 	instance := getAVVoiceControllerClass().Alloc()
@@ -379,6 +400,7 @@ func NewAVVoiceControllerWithError() (AVVoiceController, error) {
 	return AVVoiceControllerFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) IsDeviceAvailableInLocalRouteError(route objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("IsDeviceAvailableInLocalRoute:error:"), route, unsafe.Pointer(&errorPtr))
@@ -403,6 +425,8 @@ func (a AVVoiceController) _bringUpWithError(up int64) (int64, error) {
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // BringUpWithError is an exported wrapper for the private method _bringUpWithError.
 func (a AVVoiceController) BringUpWithError(up int64) (int64, error) {
 	if !objc.RespondsToSelector(a.ID, objc.Sel("_bringUp:withError:")) {
@@ -412,6 +436,8 @@ func (a AVVoiceController) BringUpWithError(up int64) (int64, error) {
 	return a._bringUpWithError(up)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanBringUpWithError reports whether the receiver responds to the private selector _bringUp:withError:.
 func (a AVVoiceController) CanBringUpWithError() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_bringUp:withError:"))
@@ -426,6 +452,8 @@ func (a AVVoiceController) _teardownWithError() error {
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmError(stream uint64, prewarm bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:error:"), stream, prewarm, unsafe.Pointer(&errorPtr))
@@ -439,6 +467,8 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmError(stream ui
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmRecordModeError(stream uint64, prewarm bool, mode bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:recordMode:error:"), stream, prewarm, mode, unsafe.Pointer(&errorPtr))
@@ -452,12 +482,18 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmRecordModeError
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) AlertPlaybackFinishedWithSettings(settings objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("alertPlaybackFinishedWithSettings:"), settings)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) BeganRecordingStatus(recording uint64, status int32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beganRecording:status:"), recording, status)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) CleanSlateWithError() error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cleanSlateWithError:"), unsafe.Pointer(&errorPtr))
@@ -468,10 +504,15 @@ func (a AVVoiceController) CleanSlateWithError() error {
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("configureAlertBehaviorForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("configureAlertBehaviorForStream:error:"), stream, unsafe.Pointer(&errorPtr))
@@ -485,13 +526,20 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objective
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) ConfigureVoiceTriggerClientCompletionBlocks() {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("configureVoiceTriggerClientCompletionBlocks"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletion(stream uint64, options uint64, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:completion:"), stream, options, _block2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(stream uint64, options uint64) error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:error:"), stream, options, unsafe.Pointer(&errorPtr))
@@ -502,9 +550,13 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(strea
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) DeactivateAudioSessionWithOptions(options uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionWithOptions:"), options)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(stream uint64, enable bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enableSmartRoutingConsiderationForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
@@ -518,51 +570,81 @@ func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(s
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) EnableTriangleModeForStreamEnableWithCompletion(stream uint64, enable bool, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableTriangleModeForStream:enable:withCompletion:"), stream, enable, _block2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) EncodeError(error_ int32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeError:"), error_)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) EndpointDetectedAtTime(time float64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("endpointDetectedAtTime:"), time)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) FinishedRecordingStatus(recording uint64, status int32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("finishedRecording:status:"), recording, status)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetAveragePowerForStreamForChannel(stream uint64, channel uint64) float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("getAveragePowerForStream:forChannel:"), stream, channel)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetCurrentSessionState() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("getCurrentSessionState"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetCurrentSessionStateForStream(stream uint64) int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("getCurrentSessionStateForStream:"), stream)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetCurrentStreamState(state uint64) int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("getCurrentStreamState:"), state)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetDeviceLatenciesForStreamWithCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getDeviceLatenciesForStream:withCompletion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetInputChannelInfoForStreamCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getInputChannelInfoForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetPeakPowerForStreamForChannel(stream uint64, channel uint64) float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("getPeakPowerForStream:forChannel:"), stream, channel)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetPlaybackRouteForStreamWithCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getPlaybackRouteForStream:withCompletion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetPlaybackRouteForStreamWithError(stream uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getPlaybackRouteForStream:withError:"), stream, unsafe.Pointer(&errorPtr))
@@ -573,34 +655,52 @@ func (a AVVoiceController) GetPlaybackRouteForStreamWithError(stream uint64) (ob
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetRecordBufferDurationForStream(stream uint64) float64 {
 	rv := objc.SendIfResponds[float64](a.ID, objc.Sel("getRecordBufferDurationForStream:"), stream)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetRecordDeviceInfoForStream(stream uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getRecordDeviceInfoForStream:"), stream)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetRecordModeForStream(stream uint64) int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("getRecordModeForStream:"), stream)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) GetRecordSettingsForStream(stream uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getRecordSettingsForStream:"), stream)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) HandleAudioHALDeviceWentAway(away uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handleAudioHALDeviceWentAway:"), away)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) HandlePluginDidPublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handlePluginDidPublishDevice:withDevice:"), device, device2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) HandlePluginDidUnpublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handlePluginDidUnpublishDevice:withDevice:"), device, device2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) InterspeechPointDetectedAtTime(time float64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("interspeechPointDetectedAtTime:"), time)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) IsDuckingSupportedOnPickedRouteForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isDuckingSupportedOnPickedRouteForStream:error:"), stream, unsafe.Pointer(&errorPtr))
@@ -614,32 +714,50 @@ func (a AVVoiceController) IsDuckingSupportedOnPickedRouteForStreamError(stream 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) IsMeteringEnabledForStream(stream uint64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isMeteringEnabledForStream:"), stream)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) MockPluginEndpoint() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("mockPluginEndpoint"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) NotifyEventOccuredError(occured uint64, error_ objectivec.IObject) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyEventOccured:error:"), occured, error_)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) NotifyStreamInvalidated(invalidated uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyStreamInvalidated:"), invalidated)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) PlayAlertWithOverrideCompletion(alert int32, override int64, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("playAlert:withOverride:completion:"), alert, override, _block2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) PlayAlertSoundForTypeOverrideMode(type_ int32, mode int64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playAlertSoundForType:overrideMode:"), type_, mode)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) PrepareRecordForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("prepareRecordForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("prepareRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
@@ -653,22 +771,34 @@ func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RemoveStreamCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("removeStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetAlertSoundFromURLForType(url foundation.NSURL, type_ int32) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setAlertSoundFromURL:forType:"), url, type_)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetAnnounceCallsEnabledForStreamEnable(stream uint64, enable bool) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setAnnounceCallsEnabledForStream:enable:"), stream, enable)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetContextCompletion(context objectivec.IObject, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setContext:completion:"), context, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:error:"), context, unsafe.Pointer(&errorPtr))
@@ -679,6 +809,8 @@ func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetContextStreamTypeError(context objectivec.IObject, type_ *int64) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:streamType:error:"), context, type_, unsafe.Pointer(&errorPtr))
@@ -689,6 +821,8 @@ func (a AVVoiceController) SetContextStreamTypeError(context objectivec.IObject,
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetContextForStreamForStreamError(stream objectivec.IObject, stream2 uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setContextForStream:forStream:error:"), stream, stream2, unsafe.Pointer(&errorPtr))
@@ -702,6 +836,8 @@ func (a AVVoiceController) SetContextForStreamForStreamError(stream objectivec.I
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetDuckOthersForStreamWithSettingsError(stream uint64, settings objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setDuckOthersForStream:withSettings:error:"), stream, settings, unsafe.Pointer(&errorPtr))
@@ -715,6 +851,8 @@ func (a AVVoiceController) SetDuckOthersForStreamWithSettingsError(stream uint64
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetEnableInterruptionByRecordingClientsForStreamEnableError(stream uint64, enable bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setEnableInterruptionByRecordingClientsForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
@@ -728,6 +866,8 @@ func (a AVVoiceController) SetEnableInterruptionByRecordingClientsForStreamEnabl
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordModeForStreamRecordModeError(stream uint64, mode int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setRecordModeForStream:recordMode:error:"), stream, mode, unsafe.Pointer(&errorPtr))
@@ -744,18 +884,28 @@ func (a AVVoiceController) SetRecordModeForStreamRecordModeError(stream uint64, 
 
 var _avvoicecontroller_setrecordstatuschangeblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordStatusChangeBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordStatusChangeBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StartKeepAliveQueueForStreamCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startKeepAliveQueueForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StartRecordForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startRecordForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StartRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("startRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
@@ -769,23 +919,38 @@ func (a AVVoiceController) StartRecordForStreamError(stream objectivec.IObject) 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudioCallback(settings objectivec.IObject, completion VoidHandler, completion2 VoidHandler, callback VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
-	_block2, _ := NewVoidBlock(completion2)
-	_block3, _ := NewVoidBlock(callback)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(completion2)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startRecordWithSettings:completion:alertCompletion:audioCallback:"), settings, _block1, _block2, _block3)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StartpointDetected() {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startpointDetected"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StopKeepAliveQueueForStreamCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("stopKeepAliveQueueForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StopRecordForStreamCompletion(stream uint64, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("stopRecordForStream:completion:"), stream, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("stopRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
@@ -799,6 +964,8 @@ func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error)
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) TeardownWithError() error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("teardownWithError:"), unsafe.Pointer(&errorPtr))
@@ -809,10 +976,14 @@ func (a AVVoiceController) TeardownWithError() error {
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) UpdateMeterForStream(stream uint64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("updateMeterForStream:"), stream)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) InitVoiceControllerForClientWithError(client int64) (AVVoiceController, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
@@ -823,6 +994,8 @@ func (a AVVoiceController) InitVoiceControllerForClientWithError(client int64) (
 	return AVVoiceControllerFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) InitWithError() (AVVoiceController, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
@@ -834,76 +1007,115 @@ func (a AVVoiceController) InitWithError() (AVVoiceController, error) {
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) AlertVolume() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("alertVolume"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetAlertVolume(value float32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAlertVolume:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) Description() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) EndpointerDelegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("endpointerDelegate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetEndpointerDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setEndpointerDelegate:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) Metrics() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("metrics"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RecordDelegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("recordDelegate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordDelegate:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RecordEndWaitTime() float64 {
 	rv := objc.SendIfResponds[float64](a.ID, objc.Sel("recordEndWaitTime"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordEndWaitTime(value float64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordEndWaitTime:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RecordEndpointMode() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("recordEndpointMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordEndpointMode(value int32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordEndpointMode:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RecordInterspeechWaitTime() float64 {
 	rv := objc.SendIfResponds[float64](a.ID, objc.Sel("recordInterspeechWaitTime"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordInterspeechWaitTime(value float64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordInterspeechWaitTime:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) RecordStartWaitTime() float64 {
 	rv := objc.SendIfResponds[float64](a.ID, objc.Sel("recordStartWaitTime"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) SetRecordStartWaitTime(value float64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordStartWaitTime:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceController) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ConfigureAlertBehaviorForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.ConfigureAlertBehaviorForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
@@ -919,6 +1131,8 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletionSync(ctx con
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DeactivateAudioSessionForStreamWithOptionsCompletionSync is a synchronous wrapper around [AVVoiceController.DeactivateAudioSessionForStreamWithOptionsCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletionSync(ctx context.Context, stream uint64, options uint64) error {
@@ -934,6 +1148,8 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletionS
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableTriangleModeForStreamEnable is a synchronous wrapper around [AVVoiceController.EnableTriangleModeForStreamEnableWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) EnableTriangleModeForStreamEnable(ctx context.Context, stream uint64, enable bool) error {
@@ -949,6 +1165,8 @@ func (a AVVoiceController) EnableTriangleModeForStreamEnable(ctx context.Context
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetDeviceLatenciesForStream is a synchronous wrapper around [AVVoiceController.GetDeviceLatenciesForStreamWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetDeviceLatenciesForStream(ctx context.Context, stream uint64) error {
@@ -964,6 +1182,8 @@ func (a AVVoiceController) GetDeviceLatenciesForStream(ctx context.Context, stre
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetInputChannelInfoForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.GetInputChannelInfoForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetInputChannelInfoForStreamCompletionSync(ctx context.Context, stream uint64) error {
@@ -979,6 +1199,8 @@ func (a AVVoiceController) GetInputChannelInfoForStreamCompletionSync(ctx contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetPlaybackRouteForStream is a synchronous wrapper around [AVVoiceController.GetPlaybackRouteForStreamWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetPlaybackRouteForStream(ctx context.Context, stream uint64) error {
@@ -994,6 +1216,8 @@ func (a AVVoiceController) GetPlaybackRouteForStream(ctx context.Context, stream
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PlayAlertWithOverrideCompletionSync is a synchronous wrapper around [AVVoiceController.PlayAlertWithOverrideCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) PlayAlertWithOverrideCompletionSync(ctx context.Context, alert int32, override int64) error {
@@ -1009,6 +1233,8 @@ func (a AVVoiceController) PlayAlertWithOverrideCompletionSync(ctx context.Conte
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PrepareRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.PrepareRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) PrepareRecordForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
@@ -1024,6 +1250,8 @@ func (a AVVoiceController) PrepareRecordForStreamCompletionSync(ctx context.Cont
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RemoveStreamCompletionSync is a synchronous wrapper around [AVVoiceController.RemoveStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) RemoveStreamCompletionSync(ctx context.Context, stream uint64) error {
@@ -1039,6 +1267,8 @@ func (a AVVoiceController) RemoveStreamCompletionSync(ctx context.Context, strea
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetContextCompletionSync is a synchronous wrapper around [AVVoiceController.SetContextCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) SetContextCompletionSync(ctx context.Context, context objectivec.IObject) error {
@@ -1054,6 +1284,8 @@ func (a AVVoiceController) SetContextCompletionSync(ctx context.Context, context
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetRecordStatusChangeBlockSync is a synchronous wrapper around [AVVoiceController.SetRecordStatusChangeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) SetRecordStatusChangeBlockSync(ctx context.Context) error {
@@ -1069,6 +1301,8 @@ func (a AVVoiceController) SetRecordStatusChangeBlockSync(ctx context.Context) e
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StartKeepAliveQueueForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StartKeepAliveQueueForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartKeepAliveQueueForStreamCompletionSync(ctx context.Context, stream uint64) error {
@@ -1084,6 +1318,8 @@ func (a AVVoiceController) StartKeepAliveQueueForStreamCompletionSync(ctx contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StartRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StartRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartRecordForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
@@ -1099,6 +1335,8 @@ func (a AVVoiceController) StartRecordForStreamCompletionSync(ctx context.Contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StartRecordWithSettingsCompletionAlertCompletionAudioCallbackSync is a synchronous wrapper around [AVVoiceController.StartRecordWithSettingsCompletionAlertCompletionAudioCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudioCallbackSync(ctx context.Context, settings objectivec.IObject, completion VoidHandler, completion2 VoidHandler) error {
@@ -1114,6 +1352,8 @@ func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudio
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StopKeepAliveQueueForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StopKeepAliveQueueForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StopKeepAliveQueueForStreamCompletionSync(ctx context.Context, stream uint64) error {
@@ -1129,6 +1369,8 @@ func (a AVVoiceController) StopKeepAliveQueueForStreamCompletionSync(ctx context
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StopRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StopRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StopRecordForStreamCompletionSync(ctx context.Context, stream uint64) error {

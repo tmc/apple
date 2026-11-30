@@ -190,7 +190,8 @@ func NewURLSessionWebSocketTask() URLSessionWebSocketTask {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionWebSocketTask/sendPing(pongReceiveHandler:)
 func (u URLSessionWebSocketTask) SendPingWithPongReceiveHandler(pongReceiveHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(pongReceiveHandler)
+	_block0, _cleanup0 := NewErrorBlock(pongReceiveHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("sendPingWithPongReceiveHandler:"), _block0)
 }
 
@@ -227,7 +228,8 @@ func (u URLSessionWebSocketTask) CancelWithCloseCodeReason(closeCode NSURLSessio
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketTask/receiveMessageWithCompletionHandler:
 func (u URLSessionWebSocketTask) ReceiveMessageWithCompletionHandler(completionHandler URLSessionWebSocketMessageErrorHandler) {
-	_block0, _ := NewURLSessionWebSocketMessageErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewURLSessionWebSocketMessageErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("receiveMessageWithCompletionHandler:"), _block0)
 }
 
@@ -245,7 +247,8 @@ func (u URLSessionWebSocketTask) ReceiveMessageWithCompletionHandler(completionH
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketTask/sendMessage:completionHandler:
 func (u URLSessionWebSocketTask) SendMessageCompletionHandler(message INSURLSessionWebSocketMessage, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("sendMessage:completionHandler:"), message, _block1)
 }
 

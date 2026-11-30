@@ -167,7 +167,8 @@ func (a ANERequest) IoSurfacesCount() uint64 {
 // passed is safe, so this wrapper deliberately reads argument one only. Do
 // not add parameters without new evidence.
 func (a ANERequest) SetCompletionHandler(handler BoolHandler) {
-	_block0, _ := NewBoolBlock(handler)
+	_block0, _cleanup0 := NewBoolBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (a ANERequest) Validate() bool {

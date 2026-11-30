@@ -221,7 +221,8 @@ func NewExtensionContext() NSExtensionContext {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/completeRequest(returningItems:completionHandler:)
 func (e NSExtensionContext) CompleteRequestReturningItemsCompletionHandler(items INSArray, completionHandler BoolHandler) {
-	_block1, _ := NewBoolBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](e.ID, objc.Sel("completeRequestReturningItems:completionHandler:"), items, _block1)
 }
 
@@ -261,7 +262,8 @@ func (e NSExtensionContext) CancelRequestWithError(error_ INSError) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/open(_:completionHandler:)
 func (e NSExtensionContext) OpenURLCompletionHandler(URL INSURL, completionHandler BoolHandler) {
-	_block1, _ := NewBoolBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](e.ID, objc.Sel("openURL:completionHandler:"), URL, _block1)
 }
 
@@ -306,7 +308,8 @@ func (e NSExtensionContext) MediaPlayingPaused() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/loadBroadcastingApplicationInfo(completion:)
 func (e NSExtensionContext) LoadBroadcastingApplicationInfoWithCompletion(handler StringStringImageHandler) {
-	_block0, _ := NewStringStringImageBlock(handler)
+	_block0, _cleanup0 := NewStringStringImageBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](e.ID, objc.Sel("loadBroadcastingApplicationInfoWithCompletion:"), _block0)
 }
 

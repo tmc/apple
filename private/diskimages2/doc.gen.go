@@ -9,11 +9,11 @@
 //   - [DIAttachParams]
 //   - [BaseDiskImageCreator]
 //   - [DIEncryptionFrontend]
+//   - [DiskImageParamsXPC]
 //   - [DICreateParams]
 //   - [DIBaseParams]
-//   - [DiskImageParamsXPC]
 //   - [DiskImageGraphNode]
-//   - [DIError]
+//   - [AAS3DownloadSession]
 package diskimages2
 
 import (

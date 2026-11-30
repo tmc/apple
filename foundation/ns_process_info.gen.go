@@ -637,7 +637,8 @@ func (p ProcessInfo) EndActivity(activity objectivec.NSObject) {
 //
 // [ProcessInfo.ActivityOptions]: https://developer.apple.com/documentation/Foundation/ProcessInfo/ActivityOptions
 func (p ProcessInfo) PerformActivityWithOptionsReasonUsingBlock(options NSActivityOptions, reason string, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.Send[struct{}](p.ID, objc.Sel("performActivityWithOptions:reason:usingBlock:"), options, objc.String(reason), _block2)
 }
 

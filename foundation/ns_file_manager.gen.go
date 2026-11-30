@@ -1815,7 +1815,8 @@ func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url 
 // [NSPOSIXErrorDomain]: https://developer.apple.com/documentation/Foundation/NSPOSIXErrorDomain
 // [featureUnsupported]: https://developer.apple.com/documentation/Foundation/CocoaError/featureUnsupported
 func (f FileManager) PauseSyncForUbiquitousItemAtURLCompletionHandler(url INSURL, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("pauseSyncForUbiquitousItemAtURL:completionHandler:"), url, _block1)
 }
 
@@ -1853,7 +1854,8 @@ func (f FileManager) PauseSyncForUbiquitousItemAtURLCompletionHandler(url INSURL
 // [featureUnsupported]: https://developer.apple.com/documentation/Foundation/CocoaError/featureUnsupported
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandler(url INSURL, behavior NSFileManagerResumeSyncBehavior, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("resumeSyncForUbiquitousItemAtURL:withBehavior:completionHandler:"), url, behavior, _block2)
 }
 
@@ -1894,7 +1896,8 @@ func (f FileManager) ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandl
 //
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url INSURL, completionHandler FileVersionErrorHandler) {
-	_block1, _ := NewFileVersionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewFileVersionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("fetchLatestRemoteVersionOfItemAtURL:completionHandler:"), url, _block1)
 }
 
@@ -1934,7 +1937,8 @@ func (f FileManager) FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url IN
 // [localVersionConflictingWithServer]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/localVersionConflictingWithServer
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicyCompletionHandler(url INSURL, conflictResolutionPolicy NSFileManagerUploadLocalVersionConflictPolicy, completionHandler FileVersionErrorHandler) {
-	_block2, _ := NewFileVersionErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewFileVersionErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("uploadLocalVersionOfUbiquitousItemAtURL:withConflictResolutionPolicy:completionHandler:"), url, conflictResolutionPolicy, _block2)
 }
 
@@ -2679,7 +2683,8 @@ func (f FileManager) ChangeCurrentDirectoryPath(path string) bool {
 //
 // [FileManager.UnmountOptions]: https://developer.apple.com/documentation/Foundation/FileManager/UnmountOptions
 func (f FileManager) UnmountVolumeAtURLOptionsCompletionHandler(url INSURL, mask NSFileManagerUnmountOptions, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("unmountVolumeAtURL:options:completionHandler:"), url, mask, _block2)
 }
 
@@ -2751,7 +2756,8 @@ func (f FileManager) UnmountVolumeAtURLOptionsCompletionHandler(url INSURL, mask
 //
 // [FileManager.DirectoryEnumerationOptions]: https://developer.apple.com/documentation/Foundation/FileManager/DirectoryEnumerationOptions
 func (f FileManager) EnumeratorAtURLIncludingPropertiesForKeysOptionsErrorHandler(url INSURL, keys []string, mask NSDirectoryEnumerationOptions, handler BoolURLErrorHandler) INSDirectoryEnumerator {
-	_block3, _ := NewBoolURLErrorBlock(handler)
+	_block3, _cleanup3 := NewBoolURLErrorBlock(handler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("enumeratorAtURL:includingPropertiesForKeys:options:errorHandler:"), url, keys, mask, _block3)
 	return NSDirectoryEnumeratorFromID(rv)
 }

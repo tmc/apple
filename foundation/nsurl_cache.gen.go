@@ -336,7 +336,8 @@ func (u URLCache) StoreCachedResponseForRequest(cachedResponse INSCachedURLRespo
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/getCachedResponse(for:completionHandler:)
 func (u URLCache) GetCachedResponseForDataTaskCompletionHandler(dataTask INSURLSessionDataTask, completionHandler CachedURLResponseHandler) {
-	_block1, _ := NewCachedURLResponseBlock(completionHandler)
+	_block1, _cleanup1 := NewCachedURLResponseBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("getCachedResponseForDataTask:completionHandler:"), dataTask, _block1)
 }
 

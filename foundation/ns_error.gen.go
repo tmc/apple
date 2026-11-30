@@ -363,7 +363,8 @@ func (e NSError) InitWithCoder(coder INSCoder) NSError {
 //
 // [NSLocalizedDescriptionKey]: https://developer.apple.com/documentation/Foundation/NSLocalizedDescriptionKey
 func (_NSErrorClass NSErrorClass) SetUserInfoValueProviderForDomainProvider(errorDomain NSErrorDomain, provider IObjectErrorHandler) {
-	_block1, _ := NewIObjectErrorBlock(provider)
+	_block1, _cleanup1 := NewIObjectErrorBlock(provider)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSErrorClass.class), objc.Sel("setUserInfoValueProviderForDomain:provider:"), objc.String(string(errorDomain)), _block1)
 }
 

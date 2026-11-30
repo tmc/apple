@@ -24,26 +24,35 @@ func getMLMultiFunctionProgramContainerClass() MLMultiFunctionProgramContainerCl
 	return _MLMultiFunctionProgramContainerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLMultiFunctionProgramContainerClass returns the class object for MLMultiFunctionProgramContainer.
 func GetMLMultiFunctionProgramContainerClass() MLMultiFunctionProgramContainerClass {
 	return getMLMultiFunctionProgramContainerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLMultiFunctionProgramContainerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLMultiFunctionProgramContainerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLMultiFunctionProgramContainerClass) Alloc() MLMultiFunctionProgramContainer {
 	rv := objc.SendIfResponds[MLMultiFunctionProgramContainer](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLMultiFunctionProgramContainer.SetActiveFunction]
@@ -56,6 +65,8 @@ type MLMultiFunctionProgramContainer struct {
 	MLProgramContainer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLMultiFunctionProgramContainerFromID constructs a [MLMultiFunctionProgramContainer] from an objc.ID.
 func MLMultiFunctionProgramContainerFromID(id objc.ID) MLMultiFunctionProgramContainer {
 	return MLMultiFunctionProgramContainer{MLProgramContainer: MLProgramContainerFromID(id)}
@@ -64,6 +75,8 @@ func MLMultiFunctionProgramContainerFromID(id objc.ID) MLMultiFunctionProgramCon
 // Ensure MLMultiFunctionProgramContainer implements IMLMultiFunctionProgramContainer.
 var _ IMLMultiFunctionProgramContainer = MLMultiFunctionProgramContainer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLMultiFunctionProgramContainer] class.
 //
 // # Methods
@@ -87,18 +100,24 @@ type IMLMultiFunctionProgramContainer interface {
 	InitWithContainerProgramError(container objectivec.IObject, program unsafe.Pointer) (MLMultiFunctionProgramContainer, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLMultiFunctionProgramContainer) Init() MLMultiFunctionProgramContainer {
 	rv := objc.SendIfResponds[MLMultiFunctionProgramContainer](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLMultiFunctionProgramContainer) Autorelease() MLMultiFunctionProgramContainer {
 	rv := objc.SendIfResponds[MLMultiFunctionProgramContainer](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLMultiFunctionProgramContainer creates a new MLMultiFunctionProgramContainer instance.
 func NewMLMultiFunctionProgramContainer() MLMultiFunctionProgramContainer {
 	class := getMLMultiFunctionProgramContainerClass()
@@ -106,6 +125,7 @@ func NewMLMultiFunctionProgramContainer() MLMultiFunctionProgramContainer {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramContainerWithContainerProgramError(container objectivec.IObject, program unsafe.Pointer) (MLMultiFunctionProgramContainer, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiFunctionProgramContainerClass().Alloc()
@@ -120,24 +140,28 @@ func NewMLMultiFunctionProgramContainerWithContainerProgramError(container objec
 	return MLMultiFunctionProgramContainerFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramContainerWithFeatureDescriptionsModelDescriptionOutputLayerNamesClassScoreVectorNameClassLabelsIsEncryptedModelVersionInfo(descriptions objectivec.IObject, description objectivec.IObject, names objectivec.IObject, name objectivec.IObject, labels objectivec.IObject, encrypted bool, info objectivec.IObject) MLMultiFunctionProgramContainer {
 	instance := getMLMultiFunctionProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeatureDescriptions:modelDescription:outputLayerNames:classScoreVectorName:classLabels:isEncrypted:modelVersionInfo:"), descriptions, description, names, name, labels, encrypted, info)
 	return MLMultiFunctionProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramContainerWithFeatureDescriptionsModelDescriptionOutputLayerNamesClassScoreVectorNameClassLabelsIsEncryptedModelVersionInfoCompilerVersionInfo(descriptions objectivec.IObject, description objectivec.IObject, names objectivec.IObject, name objectivec.IObject, labels objectivec.IObject, encrypted bool, info objectivec.IObject, info2 objectivec.IObject) MLMultiFunctionProgramContainer {
 	instance := getMLMultiFunctionProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeatureDescriptions:modelDescription:outputLayerNames:classScoreVectorName:classLabels:isEncrypted:modelVersionInfo:compilerVersionInfo:"), descriptions, description, names, name, labels, encrypted, info, info2)
 	return MLMultiFunctionProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramContainerWithFilePathInputLayerNamesOutputLayerNamesParameters(path objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, parameters objectivec.IObject) MLMultiFunctionProgramContainer {
 	instance := getMLMultiFunctionProgramContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:inputLayerNames:outputLayerNames:parameters:"), path, names, names2, parameters)
 	return MLMultiFunctionProgramContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiFunctionProgramContainer) InitWithContainerProgramError(container objectivec.IObject, program unsafe.Pointer) (MLMultiFunctionProgramContainer, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithContainer:program:error:"), container, program, unsafe.Pointer(&errorPtr))
@@ -149,23 +173,33 @@ func (m MLMultiFunctionProgramContainer) InitWithContainerProgramError(container
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetActiveFunction sets the activeFunction property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiFunctionProgramContainer/activeFunction
 func (m MLMultiFunctionProgramContainer) SetActiveFunction(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setActiveFunction:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiFunctionProgramContainer) FunctionNameToInputLayersNames() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionNameToInputLayersNames"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiFunctionProgramContainer) SetFunctionNameToInputLayersNames(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setFunctionNameToInputLayersNames:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiFunctionProgramContainer) FunctionNameToOutputLayersNames() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionNameToOutputLayersNames"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiFunctionProgramContainer) SetFunctionNameToOutputLayersNames(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setFunctionNameToOutputLayersNames:"), value)
 }

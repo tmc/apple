@@ -3708,7 +3708,7 @@ func (e IOUSBHostCIUserClient) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryDirection uint
+type IfInterfaceAdvisoryDirection uint8
 
 const (
 	IF_INTERFACE_ADVISORY_DIRECTION_RX IfInterfaceAdvisoryDirection = 2
@@ -3726,7 +3726,7 @@ func (e IfInterfaceAdvisoryDirection) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryFreqBand uint
+type IfInterfaceAdvisoryFreqBand uint8
 
 const (
 	IF_INTERFACE_ADVISORY_FREQ_BAND_NOT_AVAIL IfInterfaceAdvisoryFreqBand = 0
@@ -3744,7 +3744,7 @@ func (e IfInterfaceAdvisoryFreqBand) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryInterfaceType uint
+type IfInterfaceAdvisoryInterfaceType uint8
 
 const (
 	IF_INTERFACE_ADVISORY_INTERFACE_TYPE_CELL IfInterfaceAdvisoryInterfaceType = 2
@@ -3762,28 +3762,40 @@ func (e IfInterfaceAdvisoryInterfaceType) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryNotificationTypeCellular uint
+type IfInterfaceAdvisoryNotificationTypeCellular uint8
 
 const (
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT    IfInterfaceAdvisoryNotificationTypeCellular = 0
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT    IfInterfaceAdvisoryNotificationTypeCellular = 3
 	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT                       IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE            IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT                  IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT             IfInterfaceAdvisoryNotificationTypeCellular = 0
-	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA                    IfInterfaceAdvisoryNotificationTypeCellular = 0
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT IfInterfaceAdvisoryNotificationTypeCellular = 4
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE            IfInterfaceAdvisoryNotificationTypeCellular = 2
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT                  IfInterfaceAdvisoryNotificationTypeCellular = 5
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT             IfInterfaceAdvisoryNotificationTypeCellular = 6
+	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA                    IfInterfaceAdvisoryNotificationTypeCellular = 1
 )
 
 func (e IfInterfaceAdvisoryNotificationTypeCellular) String() string {
 	switch e {
 	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT:
 		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_BANDWIDTH_LIMITATION_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DEFAULT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_DISCONTINUOUS_RECEPTION_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_MEASUREMENT_UPDATE"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_OUTAGE_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_THERMAL_CRA_EVENT"
+	case IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA:
+		return "IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_CELLULAR_UPLINK_CRA"
 	default:
 		return fmt.Sprintf("IfInterfaceAdvisoryNotificationTypeCellular(%d)", e)
 	}
 }
 
-type IfInterfaceAdvisoryNotificationTypeWifi uint
+type IfInterfaceAdvisoryNotificationTypeWifi uint8
 
 const (
 	IF_INTERFACE_ADVISORY_NOTIFICATION_TYPE_WIFI_UNDEFINED IfInterfaceAdvisoryNotificationTypeWifi = 0
@@ -3798,7 +3810,7 @@ func (e IfInterfaceAdvisoryNotificationTypeWifi) String() string {
 	}
 }
 
-type IfInterfaceAdvisoryRateSuggestionRamp int
+type IfInterfaceAdvisoryRateSuggestionRamp int32
 
 const (
 	IF_INTERFACE_ADVISORY_RATE_SUGGESTION_RAMP_DOWN    IfInterfaceAdvisoryRateSuggestionRamp = -2147483648

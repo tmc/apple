@@ -180,7 +180,8 @@ func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, erro
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserAppleScriptTask/execute(withAppleEvent:completionHandler:)
 func (u NSUserAppleScriptTask) ExecuteWithAppleEventCompletionHandler(event INSAppleEventDescriptor, handler AppleEventDescriptorErrorHandler) {
-	_block1, _ := NewAppleEventDescriptorErrorBlock(handler)
+	_block1, _cleanup1 := NewAppleEventDescriptorErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("executeWithAppleEvent:completionHandler:"), event, _block1)
 }
 
