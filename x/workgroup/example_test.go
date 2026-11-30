@@ -34,7 +34,7 @@ func Example() {
 }
 
 func ExampleRunPinned() {
-	err := workgroup.RunPinned(context.Background(), workgroup.Background, nil, func(ctx context.Context) error {
+	err := workgroup.RunPinned(context.Background(), workgroup.Utility, nil, func(ctx context.Context) error {
 		qos, _, err := workgroup.CurrentThreadQoS()
 		if err != nil {
 			return err
@@ -46,7 +46,7 @@ func ExampleRunPinned() {
 		log.Fatal(err)
 	}
 	// Output:
-	// Background
+	// Utility
 }
 
 func ExampleSetThreadQoS() {

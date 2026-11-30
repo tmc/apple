@@ -64,6 +64,9 @@ func TestSetAndCurrentThreadQoS(t *testing.T) {
 			}()
 
 			if err := workgroup.SetThreadQoS(tt.class, tt.rel); err != nil {
+				if errors.Is(err, workgroup.ErrBackgroundQoSUnavailable) {
+					t.Skip(err)
+				}
 				t.Fatalf("SetThreadQoS(%s, %d) failed: %v", tt.class, tt.rel, err)
 			}
 			gotClass, gotRel, err := workgroup.CurrentThreadQoS()

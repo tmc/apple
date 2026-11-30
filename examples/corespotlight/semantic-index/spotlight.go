@@ -107,8 +107,10 @@ func (s *SpotlightSession) Cleanup() error {
 	if !s.available || len(s.itemIDs) == 0 {
 		return nil
 	}
-	domains := foundation.NewNSMutableArray()
-	objc.Send[objc.ID](domains.ID, objc.Sel("addObject:"), objc.String(s.domainID))
+	items := foundation.NewNSMutableArray()
+	for _, id := range s.itemIDs {
+		objc.Send[objc.ID](items.ID, objc.Sel("addObject:"), objc.String(id))
+	}
 
 	done := make(chan error, 1)
 	block, release := corespotlight.NewErrorBlock(func(err error) {
@@ -118,11 +120,11 @@ func (s *SpotlightSession) Cleanup() error {
 
 	objc.Send[objc.ID](
 		s.idx.ID,
-		objc.Sel("deleteSearchableItemsWithDomainIdentifiers:completionHandler:"),
-		domains.ID,
+		objc.Sel("deleteSearchableItemsWithIdentifiers:completionHandler:"),
+		items.ID,
 		block,
 	)
-	if err := waitSpotlight(done, "deleteSearchableItemsWithDomainIdentifiers"); err != nil {
+	if err := waitSpotlight(done, "deleteSearchableItemsWithIdentifiers"); err != nil {
 		return err
 	}
 	s.itemIDs = nil
