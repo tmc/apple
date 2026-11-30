@@ -16,11 +16,20 @@ case $# in
 2) ;;
 *) echo "usage: $0 [--framework SwiftModule] [swiftgen [docc-cache]]" >&2; exit 2 ;;
 esac
-if ! command_path=$(command -v -- "$1") || [[ ! -x "$command_path" || ! -d "$2" ]]; then
-	echo "expected an executable swiftgen ($1) and a DocC cache directory ($2)" >&2
+if [[ ! -d "$2" ]]; then
+	echo "expected a DocC cache directory ($2)" >&2
 	exit 2
 fi
-swiftgen=$(cd "$(dirname "$command_path")" && pwd)/$(basename "$command_path")
+case "$selected" in
+MusicKit|Synchronization|TabularData|TipKit|WeatherKit|WidgetKit) ;;
+*)
+	if ! command_path=$(command -v -- "$1") || [[ ! -x "$command_path" ]]; then
+		echo "expected an executable swiftgen ($1)" >&2
+		exit 2
+	fi
+	swiftgen=$(cd "$(dirname "$command_path")" && pwd)/$(basename "$command_path")
+	;;
+esac
 doc_cache=$(cd "$2" && pwd)
 root=$(cd "$(dirname "$0")/../.." && pwd)
 gate="$root/internal/swiftgate"
@@ -54,17 +63,41 @@ generate() {
 	if [[ $framework == Foundation ]]; then
 		census_modules+=(Observation)
 	fi
-	"$swiftgen" gen -framework "$framework" -pkg "$pkg" -all-types \
-		-macos 26.0 -min-macos "$floor" -doc-cache "$doc_cache" \
-		-out-dir "$scratch/output" -cache "$probe_cache" \
-		-report "$scratch/$pkg.generation.json" "$@"
-	"$swiftgen" census -macos 26.0 -json -declarations "${census_modules[@]}" >"$scratch/$pkg.census.json"
-	"$swiftgen" ledger -census "$scratch/$pkg.census.json" \
-		-report "$scratch/$pkg.generation.json" >"$scratch/$pkg.ledger.json"
-	jq --arg kind census -c -f "$gate/project-receipt.jq" "$scratch/$pkg.census.json" \
-		>"$scratch/output/$pkg/census.gen.json"
-	jq --arg kind ledger -c -f "$gate/project-receipt.jq" "$scratch/$pkg.ledger.json" \
-		>"$scratch/output/$pkg/ledger.gen.json"
+	case "$framework" in
+	MusicKit|Synchronization|TabularData|TipKit|WeatherKit|WidgetKit)
+		"${APPLEGEN:-applegen}" swift gen --framework "$framework" --package "$pkg" \
+			--macos 26.0 --min-macos "$floor" --doc-cache "$doc_cache" \
+			--output "$scratch/output" --probe-cache "$probe_cache"
+		jq -e '.Baseline | {
+			directory: .Directory,
+			generatorRevision: .GeneratorRevision,
+			generationTarget: .GenerationTarget,
+			minimumMacOS: .MinimumMacOS,
+			interfaces: [.Interfaces[] | {
+				module: .Module, target: .Target, macosFilter: .MacOSFilter,
+				interfaceSHA256: .InterfaceSHA256, compiler: .Compiler
+			}],
+			population: .Population,
+			available: .Available,
+			counts: .Counts,
+			matchedOperations: .MatchedOperations
+		}' "$scratch/output/$pkg/swiftgate.gen.json" >"$scratch/$pkg.pin.json"
+		return
+		;;
+	*)
+		"$swiftgen" gen -framework "$framework" -pkg "$pkg" -all-types \
+			-macos 26.0 -min-macos "$floor" -doc-cache "$doc_cache" \
+			-out-dir "$scratch/output" -cache "$probe_cache" \
+			-report "$scratch/$pkg.generation.json" "$@"
+		"$swiftgen" census -macos 26.0 -json -declarations "${census_modules[@]}" >"$scratch/$pkg.census.json"
+		"$swiftgen" ledger -census "$scratch/$pkg.census.json" \
+			-report "$scratch/$pkg.generation.json" >"$scratch/$pkg.ledger.json"
+		jq --arg kind census -c -f "$gate/project-receipt.jq" "$scratch/$pkg.census.json" \
+			>"$scratch/output/$pkg/census.gen.json"
+		jq --arg kind ledger -c -f "$gate/project-receipt.jq" "$scratch/$pkg.ledger.json" \
+			>"$scratch/output/$pkg/ledger.gen.json"
+		;;
+	esac
 	jq -en --arg dir "$pkg" --arg floor "$floor" \
 		--slurpfile census "$scratch/$pkg.census.json" \
 		--slurpfile ledger "$scratch/$pkg.ledger.json" '
@@ -100,6 +133,12 @@ generate Network network 14.0
 generate Spatial spatial 14.0
 generate AppleArchive applearchive 14.0
 generate Translation translation 14.0
+generate MusicKit musickit 14.0
+generate Synchronization synchronization 14.0
+generate TabularData tabulardata 14.0
+generate TipKit tipkit 14.0
+generate WeatherKit weatherkit 14.0
+generate WidgetKit widgetkit 14.0
 
 if ((${#packages[@]} == 0)); then
 	echo "unknown Swift framework: $selected" >&2
@@ -130,7 +169,7 @@ fi
 
 for pkg in "${packages[@]}"; do
 	mkdir -p "$root/$pkg"
-	find "$root/$pkg" -maxdepth 1 \( -name '*.gen.go' -o -name 'swiftgen.manifest.gen.json' \) -delete
+	find "$root/$pkg" -maxdepth 1 \( -name '*.gen.go' -o -name 'swiftgen.manifest.gen.json' -o -name 'swiftgate.gen.json' \) -delete
 	cp "$scratch/output/$pkg/"* "$root/$pkg/"
 done
 cp "$scratch/install-baseline.json" "$gate/baseline.json"
