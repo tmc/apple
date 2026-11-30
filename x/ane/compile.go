@@ -1017,16 +1017,30 @@ func packageClient(fallback appleneuralengine.ANEClient) appleneuralengine.ANECl
 }
 
 // buildWeightsDict creates an NSDictionary
-// { path: { "offset": 0, "data": blob }, ... }.
+// { path: { "offset": 0, relPath: blob }, ... }.
+//
+// On macOS 27.2.1 (26B131), _ANEInMemoryModelDescriptor computes perFileHashes
+// keyed by each inner dictionary's NSData key and _ANEInMemoryModel writes each
+// blob to <tmpDir>/<innerKey>. Using a constant key like "data" causes multiple
+// weight files to collide in perFileHashes and on disk, failing ANECompilerService
+// verifyBundleAtPath with a TOCTOU hash mismatch. Keying each blob by its
+// bundle-relative path (e.g. "weights/w0.bin") keeps every file distinct and
+// matches the layout written by prepopulateTempDir.
 func buildWeightsDict(files []WeightFile) objectivec.IObject {
 	outer := foundation.NewNSMutableDictionary()
 	for _, wf := range files {
 		data := foundation.NewDataFromBytes(wf.Blob)
 		offset := foundation.GetNSNumberClass().NumberWithInt(0)
 
+		dataKey := "data"
+		if rel, err := cleanWeightPath(wf.Path); err == nil {
+			dataKey = rel
+		}
 		inner := foundation.NewNSMutableDictionary()
-		inner.SetObjectForKey(offset, foundation.NSCopyingObject{Object: objectivec.Object{ID: objc.String("offset")}})
-		inner.SetObjectForKey(data, foundation.NSCopyingObject{Object: objectivec.Object{ID: objc.String("data")}})
+		if dataKey != "offset" {
+			inner.SetObjectForKey(offset, foundation.NSCopyingObject{Object: objectivec.Object{ID: objc.String("offset")}})
+		}
+		inner.SetObjectForKey(data, foundation.NSCopyingObject{Object: objectivec.Object{ID: objc.String(dataKey)}})
 		outer.SetObjectForKey(inner, foundation.NSCopyingObject{Object: objectivec.Object{ID: objc.String(wf.Path)}})
 	}
 

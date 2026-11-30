@@ -103,7 +103,11 @@ func (m *Model) EvalBidirectional(waitPort uint32, waitValue uint64, signalPort 
 }
 
 const (
-	eventTypeSignal                     = int64(5)
+	// eventTypeSignal is the _ANESignalEventType passed to _ANESharedSignalEvent.
+	// Value 0 is the default completion signal event type (and the fallback used
+	// by _ANEProgramForEvaluation for out-of-range values). On macOS 27.2.1
+	// (26B131), type 5 no longer signals the IOSurfaceSharedEvent upon completion.
+	eventTypeSignal                     = int64(0)
 	defaultSharedEventCompletionTimeout = 5 * time.Second
 )
 
