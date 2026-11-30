@@ -129,6 +129,30 @@
       "matchedOperations": 128
     },
     {
+      "directory": "musickit",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "MusicKit",
+          "target": "arm64e-apple-macos27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "074a07d1bf860ed2adb61b8200456b9d7425143ecea87679455395f6c9007e7e",
+          "compiler": "Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.4 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 1093,
+      "available": 1053,
+      "counts": {
+        "generated": 675,
+        "generated type": 126,
+        "skipped": 252,
+        "unavailable": 40
+      },
+      "matchedOperations": 700
+    },
+    {
       "directory": "network",
       "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
@@ -200,6 +224,77 @@
       "matchedOperations": 369
     },
     {
+      "directory": "synchronization",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "Synchronization",
+          "target": "arm64e-apple-macosx27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "265dca2bc3bc3a529622c71274347790f712fd1259d7e4d9a6b61d571a6f9488",
+          "compiler": "Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 301,
+      "available": 301,
+      "counts": {
+        "generated": 12,
+        "generated type": 11,
+        "skipped": 278
+      },
+      "matchedOperations": 12
+    },
+    {
+      "directory": "tabulardata",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "TabularData",
+          "target": "arm64e-apple-macos27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "8adcb10446f66ab7bf20b30c2ac7c30e129db7a75c0602f538ea99bf7b61494e",
+          "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.4 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 694,
+      "available": 694,
+      "counts": {
+        "generated": 297,
+        "generated type": 39,
+        "skipped": 358
+      },
+      "matchedOperations": 359
+    },
+    {
+      "directory": "tipkit",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "TipKit",
+          "target": "arm64e-apple-macos27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "06bf697cf96870d47c1a440ebafa1bdf5e2f54ce575663581510e619034122d7",
+          "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 270,
+      "available": 263,
+      "counts": {
+        "generated": 108,
+        "generated type": 37,
+        "not callable": 2,
+        "skipped": 116,
+        "unavailable": 7
+      },
+      "matchedOperations": 118
+    },
+    {
       "directory": "translation",
       "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
@@ -222,6 +317,54 @@
         "unavailable": 22
       },
       "matchedOperations": 30
+    },
+    {
+      "directory": "weatherkit",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "WeatherKit",
+          "target": "arm64e-apple-macos27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "6de2c7cda4d45ecce7ee0b461e804bb53ed114beb02bc5e473f88c5950e02691",
+          "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.4 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 477,
+      "available": 477,
+      "counts": {
+        "generated": 191,
+        "generated type": 53,
+        "skipped": 233
+      },
+      "matchedOperations": 293
+    },
+    {
+      "directory": "widgetkit",
+      "generatorRevision": "7a6c7e4858f26e3145b485338e676ffc181ba1b8",
+      "generationTarget": "arm64-apple-macos14.0",
+      "minimumMacOS": "14.0",
+      "interfaces": [
+        {
+          "module": "WidgetKit",
+          "target": "arm64e-apple-macos27.2",
+          "macosFilter": "26.0",
+          "interfaceSHA256": "2e204c7ee55c59cdf5e3039025b49b15b7490225be3813a2ddb29e57b2405942",
+          "compiler": "Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+        }
+      ],
+      "population": 358,
+      "available": 222,
+      "counts": {
+        "generated": 67,
+        "generated type": 37,
+        "not callable": 4,
+        "skipped": 114,
+        "unavailable": 136
+      },
+      "matchedOperations": 72
     }
   ]
 }
