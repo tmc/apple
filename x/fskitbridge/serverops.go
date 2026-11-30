@@ -72,6 +72,7 @@ func (s *Server) volumeMethods() []objc.MethodDef {
 }
 
 func (s *Server) impVolumeActivate(self objc.ID, _ objc.SEL, options, reply objc.ID) {
+	defer s.recoverIMP("volumeActivate")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		s.replyErr("activate", s.reply.ObjectError(reply, 0, POSIXError(syscall.EINVAL)))
@@ -81,18 +82,22 @@ func (s *Server) impVolumeActivate(self objc.ID, _ objc.SEL, options, reply objc
 }
 
 func (s *Server) impVolumeDeactivate(self objc.ID, _ objc.SEL, options, reply objc.ID) {
+	defer s.recoverIMP("volumeDeactivate")
 	s.replyErr("deactivate", s.reply.Error(reply, 0))
 }
 
 func (s *Server) impVolumeMount(self objc.ID, _ objc.SEL, options, reply objc.ID) {
+	defer s.recoverIMP("volumeMount")
 	s.replyErr("mount", s.reply.Error(reply, 0))
 }
 
 func (s *Server) impVolumeUnmount(self objc.ID, _ objc.SEL, reply objc.ID) {
+	defer s.recoverIMP("volumeUnmount")
 	s.replyErr("unmount", s.reply.Void(reply))
 }
 
 func (s *Server) impVolumeGetAttributes(self objc.ID, _ objc.SEL, desired, item, reply objc.ID) {
+	defer s.recoverIMP("volumeGetAttributes")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -108,6 +113,7 @@ func (s *Server) impVolumeGetAttributes(self objc.ID, _ objc.SEL, desired, item,
 }
 
 func (s *Server) impVolumeSetAttributes(self objc.ID, _ objc.SEL, attrs, item, reply objc.ID) {
+	defer s.recoverIMP("volumeSetAttributes")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -184,6 +190,7 @@ func consume(request fskit.FSItemSetAttributesRequest, attr fskit.FSItemAttribut
 }
 
 func (s *Server) impVolumeLookup(self objc.ID, _ objc.SEL, name, directory, reply objc.ID) {
+	defer s.recoverIMP("volumeLookup")
 	volume, ok := s.volumeFor(self)
 	dir, dirOK := s.itemFor(directory)
 	if !ok || !dirOK {
@@ -199,10 +206,12 @@ func (s *Server) impVolumeLookup(self objc.ID, _ objc.SEL, name, directory, repl
 }
 
 func (s *Server) impVolumeLookupWithPacker(self objc.ID, _ objc.SEL, name, directory, packer, reply objc.ID) {
+	defer s.recoverIMP("volumeLookupWithPacker")
 	s.impVolumeLookup(self, 0, name, directory, reply)
 }
 
 func (s *Server) impVolumeReclaim(self objc.ID, _ objc.SEL, item, reply objc.ID) {
+	defer s.recoverIMP("volumeReclaim")
 	if volume, ok := s.volumeFor(self); ok {
 		if it, ok := s.itemFor(item); ok {
 			volume.impl.Reclaim(it)
@@ -217,6 +226,7 @@ func (s *Server) impVolumeReclaim(self objc.ID, _ objc.SEL, item, reply objc.ID)
 }
 
 func (s *Server) impVolumeEnumerate(self objc.ID, _ objc.SEL, directory objc.ID, cookie, verifier uint64, attrs, packer, reply objc.ID) {
+	defer s.recoverIMP("volumeEnumerate")
 	volume, ok := s.volumeFor(self)
 	dir, dirOK := s.itemFor(directory)
 	if !ok || !dirOK {
@@ -240,6 +250,7 @@ func (s *Server) impVolumeEnumerate(self objc.ID, _ objc.SEL, directory objc.ID,
 }
 
 func (s *Server) impVolumeReadSymbolicLink(self objc.ID, _ objc.SEL, item, reply objc.ID) {
+	defer s.recoverIMP("volumeReadSymbolicLink")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -260,6 +271,7 @@ func (s *Server) impVolumeReadSymbolicLink(self objc.ID, _ objc.SEL, item, reply
 }
 
 func (s *Server) impVolumeCreateItem(self objc.ID, _ objc.SEL, name objc.ID, typ fskit.FSItemType, directory, attrs, reply objc.ID) {
+	defer s.recoverIMP("volumeCreateItem")
 	volume, ok := s.volumeFor(self)
 	dir, dirOK := s.itemFor(directory)
 	if !ok || !dirOK {
@@ -288,6 +300,7 @@ func (s *Server) impVolumeCreateItem(self objc.ID, _ objc.SEL, name objc.ID, typ
 }
 
 func (s *Server) impVolumeCreateSymbolicLink(self objc.ID, _ objc.SEL, name, directory, attrs, contents, reply objc.ID) {
+	defer s.recoverIMP("volumeCreateSymbolicLink")
 	volume, ok := s.volumeFor(self)
 	dir, dirOK := s.itemFor(directory)
 	if !ok || !dirOK {
@@ -308,6 +321,7 @@ func (s *Server) impVolumeCreateSymbolicLink(self objc.ID, _ objc.SEL, name, dir
 }
 
 func (s *Server) impVolumeCreateLink(self objc.ID, _ objc.SEL, item, name, directory, reply objc.ID) {
+	defer s.recoverIMP("volumeCreateLink")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	dir, dirOK := s.itemFor(directory)
@@ -328,6 +342,7 @@ func (s *Server) impVolumeCreateLink(self objc.ID, _ objc.SEL, item, name, direc
 }
 
 func (s *Server) impVolumeRemoveItem(self objc.ID, _ objc.SEL, item, name, directory, reply objc.ID) {
+	defer s.recoverIMP("volumeRemoveItem")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	dir, dirOK := s.itemFor(directory)
@@ -348,6 +363,7 @@ func (s *Server) impVolumeRemoveItem(self objc.ID, _ objc.SEL, item, name, direc
 }
 
 func (s *Server) impVolumeRenameItem(self objc.ID, _ objc.SEL, item, sourceDirectory, sourceName, destinationName, destinationDirectory, overItem, reply objc.ID) {
+	defer s.recoverIMP("volumeRenameItem")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	srcDir, srcOK := s.itemFor(sourceDirectory)
@@ -378,6 +394,7 @@ func (s *Server) impVolumeRenameItem(self objc.ID, _ objc.SEL, item, sourceDirec
 }
 
 func (s *Server) impVolumeRead(self objc.ID, _ objc.SEL, item objc.ID, offset int64, length uintptr, buffer, reply objc.ID) {
+	defer s.recoverIMP("volumeRead")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -402,6 +419,7 @@ func (s *Server) impVolumeRead(self objc.ID, _ objc.SEL, item objc.ID, offset in
 }
 
 func (s *Server) impVolumeWrite(self objc.ID, _ objc.SEL, contents, item objc.ID, offset int64, reply objc.ID) {
+	defer s.recoverIMP("volumeWrite")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -418,6 +436,7 @@ func (s *Server) impVolumeWrite(self objc.ID, _ objc.SEL, contents, item objc.ID
 }
 
 func (s *Server) impVolumeOpenItem(self objc.ID, _ objc.SEL, item objc.ID, modes fskit.FSVolumeOpenModes, reply objc.ID) {
+	defer s.recoverIMP("volumeOpenItem")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -434,6 +453,7 @@ func (s *Server) impVolumeOpenItem(self objc.ID, _ objc.SEL, item objc.ID, modes
 }
 
 func (s *Server) impVolumeCloseItem(self objc.ID, _ objc.SEL, item objc.ID, modes fskit.FSVolumeOpenModes, reply objc.ID) {
+	defer s.recoverIMP("volumeCloseItem")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -450,6 +470,7 @@ func (s *Server) impVolumeCloseItem(self objc.ID, _ objc.SEL, item objc.ID, mode
 }
 
 func (s *Server) impVolumeIsOpenCloseInhibited(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeIsOpenCloseInhibited")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return true
@@ -458,9 +479,12 @@ func (s *Server) impVolumeIsOpenCloseInhibited(self objc.ID, _ objc.SEL) bool {
 	return !openClose
 }
 
-func (s *Server) impVolumeSetBoolNoop(self objc.ID, _ objc.SEL, value bool) {}
+func (s *Server) impVolumeSetBoolNoop(self objc.ID, _ objc.SEL, value bool) {
+	defer s.recoverIMP("volumeSetBoolNoop")
+}
 
 func (s *Server) impVolumeCheckAccess(self objc.ID, _ objc.SEL, item objc.ID, access fskit.FSAccessMask, reply objc.ID) {
+	defer s.recoverIMP("volumeCheckAccess")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -480,6 +504,7 @@ func (s *Server) impVolumeCheckAccess(self objc.ID, _ objc.SEL, item objc.ID, ac
 }
 
 func (s *Server) impVolumeIsAccessCheckInhibited(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeIsAccessCheckInhibited")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return true
@@ -489,6 +514,7 @@ func (s *Server) impVolumeIsAccessCheckInhibited(self objc.ID, _ objc.SEL) bool 
 }
 
 func (s *Server) impVolumePreallocate(self objc.ID, _ objc.SEL, item objc.ID, offset int64, length uintptr, flags fskit.FSPreallocateFlags, reply objc.ID) {
+	defer s.recoverIMP("volumePreallocate")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -509,6 +535,7 @@ func (s *Server) impVolumePreallocate(self objc.ID, _ objc.SEL, item objc.ID, of
 }
 
 func (s *Server) impVolumeIsPreallocateInhibited(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeIsPreallocateInhibited")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return true
@@ -518,6 +545,7 @@ func (s *Server) impVolumeIsPreallocateInhibited(self objc.ID, _ objc.SEL) bool 
 }
 
 func (s *Server) impVolumeGetXattr(self objc.ID, _ objc.SEL, name, item, reply objc.ID) {
+	defer s.recoverIMP("volumeGetXattr")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -538,6 +566,7 @@ func (s *Server) impVolumeGetXattr(self objc.ID, _ objc.SEL, name, item, reply o
 }
 
 func (s *Server) impVolumeSetXattr(self objc.ID, _ objc.SEL, name, value, item objc.ID, policy fskit.FSSetXattrPolicy, reply objc.ID) {
+	defer s.recoverIMP("volumeSetXattr")
 	volume, ok := s.volumeFor(self)
 	it, itemOK := s.itemFor(item)
 	if !ok || !itemOK {
@@ -599,6 +628,7 @@ func xattrErrnoOf(err error) syscall.Errno {
 }
 
 func (s *Server) impVolumeListXattrs(self objc.ID, _ objc.SEL, item, reply objc.ID) {
+	defer s.recoverIMP("volumeListXattrs")
 	array, errID := s.xattrNameArray(self, item)
 	if errID != 0 {
 		s.replyErr("listXattrs", s.reply.ObjectError(reply, 0, errID))
@@ -608,6 +638,7 @@ func (s *Server) impVolumeListXattrs(self objc.ID, _ objc.SEL, item, reply objc.
 }
 
 func (s *Server) impVolumeSupportedXattrNames(self objc.ID, _ objc.SEL, item objc.ID) objc.ID {
+	defer s.recoverIMP("volumeSupportedXattrNames")
 	// supportedXattrNamesForItem: returns an array with no error channel;
 	// on failure report no names, but log it rather than discard silently.
 	array, errID := s.xattrNameArray(self, item)
@@ -640,6 +671,7 @@ func (s *Server) xattrNameArray(self, item objc.ID) (objc.ID, objc.ID) {
 }
 
 func (s *Server) impVolumeXattrOperationsInhibited(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeXattrOperationsInhibited")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return true
@@ -649,16 +681,22 @@ func (s *Server) impVolumeXattrOperationsInhibited(self objc.ID, _ objc.SEL) boo
 }
 
 func (s *Server) impVolumeSetVolumeName(self objc.ID, _ objc.SEL, name, reply objc.ID) {
+	defer s.recoverIMP("volumeSetVolumeName")
 	s.replyErr("setVolumeName", s.reply.ObjectError(reply, 0, POSIXError(syscall.ENOTSUP)))
 }
 
-func (s *Server) impVolumeIsVolumeRenameInhibited(self objc.ID, _ objc.SEL) bool { return true }
+func (s *Server) impVolumeIsVolumeRenameInhibited(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeIsVolumeRenameInhibited")
+	return true
+}
 
 func (s *Server) impVolumeSynchronize(self objc.ID, _ objc.SEL, flags uint64, reply objc.ID) {
+	defer s.recoverIMP("volumeSynchronize")
 	s.replyErr("synchronize", s.reply.Error(reply, 0))
 }
 
 func (s *Server) impVolumeSupportedCapabilities(self objc.ID, _ objc.SEL) objc.ID {
+	defer s.recoverIMP("volumeSupportedCapabilities")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return 0
@@ -680,13 +718,16 @@ func (s *Server) impVolumeSupportedCapabilities(self objc.ID, _ objc.SEL) objc.I
 }
 
 func (s *Server) impVolumeRequestedMountOptions(self objc.ID, _ objc.SEL) fskit.FSMountOptions {
+	defer s.recoverIMP("volumeRequestedMountOptions")
 	return 0
 }
 
 func (s *Server) impVolumeSetRequestedMountOptions(self objc.ID, _ objc.SEL, value fskit.FSMountOptions) {
+	defer s.recoverIMP("volumeSetRequestedMountOptions")
 }
 
 func (s *Server) impVolumeStatistics(self objc.ID, _ objc.SEL) objc.ID {
+	defer s.recoverIMP("volumeStatistics")
 	volume, ok := s.volumeFor(self)
 	if !ok {
 		return 0
@@ -716,48 +757,64 @@ func (s *Server) pathConf(self objc.ID) PathConf {
 }
 
 func (s *Server) impVolumeEnableOpenUnlinkEmulation(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeEnableOpenUnlinkEmulation")
 	return s.pathConf(self).OpenUnlinkEmulation
 }
 
 func (s *Server) impVolumeMaximumLinkCount(self objc.ID, _ objc.SEL) int {
+	defer s.recoverIMP("volumeMaximumLinkCount")
 	return s.pathConf(self).MaximumLinkCount
 }
 
 func (s *Server) impVolumeMaximumNameLength(self objc.ID, _ objc.SEL) int {
+	defer s.recoverIMP("volumeMaximumNameLength")
 	return s.pathConf(self).MaximumNameLength
 }
 
 func (s *Server) impVolumeMaximumFileSize(self objc.ID, _ objc.SEL) uint64 {
+	defer s.recoverIMP("volumeMaximumFileSize")
 	return s.pathConf(self).MaximumFileSize
 }
 
 func (s *Server) impVolumeMaximumFileSizeInBits(self objc.ID, _ objc.SEL) int {
+	defer s.recoverIMP("volumeMaximumFileSizeInBits")
 	return bits.Len64(s.pathConf(self).MaximumFileSize)
 }
 
 func (s *Server) impVolumeMaximumXattrSize(self objc.ID, _ objc.SEL) int {
+	defer s.recoverIMP("volumeMaximumXattrSize")
 	return s.pathConf(self).MaximumXattrSize
 }
 
 func (s *Server) impVolumeMaximumXattrSizeInBits(self objc.ID, _ objc.SEL) int {
+	defer s.recoverIMP("volumeMaximumXattrSizeInBits")
 	return s.pathConf(self).MaximumXattrSize * 8
 }
 
 func (s *Server) impVolumeRestrictsOwnershipChanges(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeRestrictsOwnershipChanges")
 	return s.pathConf(self).RestrictsOwnershipChanges
 }
 
 func (s *Server) impVolumeTruncatesLongNames(self objc.ID, _ objc.SEL) bool {
+	defer s.recoverIMP("volumeTruncatesLongNames")
 	return s.pathConf(self).TruncatesLongNames
 }
 
 func (s *Server) impVolumeDealloc(self objc.ID, _ objc.SEL) {
+	defer s.recoverIMP("volumeDealloc")
 	s.volumes.Delete(self)
+	objc.SendSuper[struct{}](self, objc.Sel("dealloc"))
 }
 
 func (s *Server) impItemDealloc(self objc.ID, _ objc.SEL) {
+	defer s.recoverIMP("itemDealloc")
 	if v, ok := s.items.LoadAndDelete(self); ok {
 		entry := v.(*serverItem)
-		entry.vol.Reclaim(entry.item)
+		s.objs.CompareAndDelete(entry.item, self)
+		if entry.vol != nil {
+			entry.vol.Reclaim(entry.item)
+		}
 	}
+	objc.SendSuper[struct{}](self, objc.Sel("dealloc"))
 }
