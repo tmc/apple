@@ -90,6 +90,19 @@ deprecated API kept (`skip_deprecated: "0"`).
 
 ### Notes for maintainers
 
+The full SDK 27.2 regeneration is still under qualification. The generator
+candidate at appledocs commit `307c01c32c3600dc6bc8835281e9981dca795edd`
+uses SDK linker aliases for symbol lookup and preserves the existing Go names.
+On macOS 27.2.1, the Accelerate candidate registered all seven BNNS symbols
+that previously disappeared during generation. Their 14 Go wrappers retain
+the existing signatures.
+
+The early signature comparison on the regenerated Accelerate, Accessibility,
+and AppKit bindings reported 13 removed block getters. Those getters discarded
+the Objective-C result and returned nil. Their removal affects Go source
+compatibility. The existing ColorSync and WindowRef signatures were preserved
+in that comparison. Full-tree verification remains pending.
+
 Affected packages (`objc`, `objectivec`, `foundation`, `security`, `kernel`
 enums, `private/appleneuralengine`, `private/coreml`, `private/avfaudio`,
 `private/network`, and `private/diskimages2`) were regenerated with a pinned
@@ -101,7 +114,7 @@ SHA256 `a5597702863331f5935b00250ba897634d61eafe9467fdc0796c10c720f9e2ec`) using
 and a clean `--sibling-root` excluding `appstoreconnectapi`.
 (`private/virtualization` retains the `v0.6.20` companion bindings because live
 macOS 27.2.1 exposes both `VZCustomVirtioDevice` and `_VZCustomVirtioDevice`,
-which currently collide on `vz_custom_virtio_device.gen.go` in `applegen`.)
+which collided on `vz_custom_virtio_device.gen.go` in that generator build.)
 
 `applegen verify --tree .` checks 491,001 cross-package references over 254
 packages with 0 undeclared symbols; `applegen verify --tree . --packed` checks
