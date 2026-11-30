@@ -1,5 +1,101 @@
 # Release notes
 
+## v0.7.0-beta.2
+
+### Overview
+
+This release converges the `v0.6.20` feature wave, the Swift framework bindings
+wave (`work/reconciled`, `bacef53d2`), breaking SDK enum-width fixes held for
+`v0.7.0`, and live **macOS 27.2.1 (`26B131`) arm64** runtime qualification and
+fixes onto the `v0.7.0` line.
+
+`generation/macos27-arm64.json` records the updated macOS 27 generation profile:
+Xcode 27.2 (`27B52`), SDK `MacOSX27.2.sdk` (version `27.2`, build `26B118`),
+target `arm64-apple-macosx26.0`, API ceiling `27.2`, runtime floor `26.0`,
+deprecated API kept (`skip_deprecated: "0"`).
+
+### Converged v0.6.20 and Swift bindings
+
+- **`v0.6.20` convergence (`88e8d1515`):** Brings in `appstoreconnectapi`, 27
+  new and expanded `x/*` packages, 59 new examples, `rdma` (`purego v0.11.3`)
+  and `x/jaccl` ARM64 NEON / `FEAT_BF16` reductions + strict UC pipeline, the
+  `objc` `SetBlockSignature` copy-on-mutate race fix, and the `--private-companion`
+  layout for `private/{virtualization,coreml,avfaudio,network}` and typed
+  `private/diskimages2`.
+- **Swift framework bindings (`work/reconciled`, `bacef53d2`):** Merges the
+  11-commit Swift bindings wave under `swift/*` with generation entry points,
+  fidelity/coverage receipts, `swiftgate` inline-wrapper verification,
+  `swift/cryptokit` Secure Enclave defaults, `swift/foundationmodels`
+  client-local defaults, and live examples.
+
+### Breaking struct and enum-width fixes
+
+- **`security.CE_GeneralName` / `security.CE_GeneralNameType`:** Fixed
+  `CE_GeneralNameType` underlying type from `int` to `uint32` to match the C
+  SDK ABI.
+- **`kernel.Ifnet_interface_advisory_header`:** Fixed
+  `IfInterfaceAdvisoryDirection`, `IfInterfaceAdvisoryFreqBand`,
+  `IfInterfaceAdvisoryInterfaceType`, and
+  `IfInterfaceAdvisoryNotificationTypeCellular` enum widths from `uint` to
+  `uint8` and resolved all `IfInterfaceAdvisoryNotificationTypeCellular` enum
+  values via clang SDK enrichment (`PopulateEnumValues`).
+
+### Live macOS 27.2.1 (`26B131`) qualification and fixes
+
+- **`private/appleneuralengine`:** Re-introspected against the live macOS 27.2.1
+  dyld shared cache, dropping 3 C functions
+  (`ANEValidateNetworkCreateGenerateFailedGlobalIdentifier`,
+  `ANEValidateMILNetworkOnHost`, `ANEValidateMLIRNetworkOnHost`) and 11 ObjC
+  selectors across `_ANEModel`, `_ANEIOSurfaceObject`, `_ANEVirtualClient`,
+  `_ANEStrings`, and `_ANECloneHelper` removed in macOS 27.2.1.
+  `TestRuntimeObjCConformance` verifies 952 live calls across 78 bound types.
+- **`x/ane` (`fix/macos27-ane`, `8db6f1b3c`):**
+  - `x/ane/compile.go`: Key each inner weight blob in `buildWeightsDict` by its
+    cleaned bundle-relative path (matching `prepopulateTempDir`) instead of the
+    constant `"data"`, fixing `verifyBundleAtPath: invalid model` on multi-file
+    weight bundles (`TestWeightsInOneFileExceedFileCeiling`,
+    `TestExampleANESmoke/modelchain`).
+  - `x/ane/sharedevent.go`: Use `eventTypeSignal = 0` for
+    `_ANESharedSignalEvent` completion signals, fixing macOS 27.2.1 shared-event
+    wait timeouts (`TestSharedEventEvalWithCompletionHandler`) and
+    `examples/iosurface/ane-metal-pingpong` (`TestPingPongHardware`).
+- **`x/powersample`, `x/lldb`, `x/metal4`, `flash-sdpa-bench` (`fix/macos27-runtime`, `ec7fe7049`):**
+  - `x/powersample`: Track recognized IOReport channels so a frozen
+    `AppleT6041PMGR` CPU energy counter does not emit a false channel-rename
+    error; skip `TestLiveMeter` when CPU energy stays 0 J under burn.
+  - `x/lldb`: Prefer Xcode's `SharedFrameworks/LLDB.framework` over Command Line
+    Tools' `debugserver` to avoid 75s launch stalls on macOS 27.2.1, and keep
+    C-string launch args alive.
+  - `x/metal4` & `examples/metal/metal4-ml-network`: Add `ErrToolNotFound` and
+    Xcode/Xcode-beta `DEVELOPER_DIR` fallback when `metalToolchain` is not
+    installed; skip hardware ML package tests on `ErrToolNotFound`.
+  - `examples/metalperformanceshadersgraph/flash-sdpa-bench`: Dequantize `int4`
+    + `bf16` via `float32` scales + cast to `bf16` to avoid macOS 27.2.1
+    `MPSNDArrayQuantizedMatrixMultiplication` zero-output bug.
+
+### Notes for maintainers
+
+Affected packages (`objc`, `objectivec`, `foundation`, `security`, `kernel`
+enums, `private/appleneuralengine`, `private/coreml`, `private/avfaudio`,
+`private/network`, and `private/diskimages2`) were regenerated with a pinned
+`applegen` binary built from `appledocs`
+`03daee1b1459e824cb7268bc0175395c5962124e` (branch `prep/macos27-gen`, binary
+SHA256 `a5597702863331f5935b00250ba897634d61eafe9467fdc0796c10c720f9e2ec`) using
+`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, Xcode 27.2
+`DYLD_FALLBACK_FRAMEWORK_PATH`, `--generation-profile generation/macos27-arm64.json`,
+and a clean `--sibling-root` excluding `appstoreconnectapi`.
+(`private/virtualization` retains the `v0.6.20` companion bindings because live
+macOS 27.2.1 exposes both `VZCustomVirtioDevice` and `_VZCustomVirtioDevice`,
+which currently collide on `vz_custom_virtio_device.gen.go` in `applegen`.)
+
+`applegen verify --tree .` checks 491,001 cross-package references over 254
+packages with 0 undeclared symbols; `applegen verify --tree . --packed` checks
+4,066 sites across 253 packages / 7,640 files with 0 invalid packages and only
+the 4 pre-existing 2-byte-in-4-byte-window sites in `kernel/types.gen.go`.
+`internal/signaturegate` passes all gates against baseline `7b66b9767d`
+(`v0.6.17`), comparing 5,774 files with 363 entries in `knownFindings` (0 new,
+0 stale, 0 uncommitted) and 0 SDK enum width mismatches.
+
 ## v0.7.0-beta.1
 
 ### Overview
