@@ -73,6 +73,21 @@ deprecated API kept (`skip_deprecated: "0"`).
     + `bf16` via `float32` scales + cast to `bf16` to avoid macOS 27.2.1
     `MPSNDArrayQuantizedMatrixMultiplication` zero-output bug.
 
+- **`x/workgroup`:** On build `26B131`, setting Background QoS can
+  stall inside Darwin's `__bsdthread_ctl`. The package returns a
+  build-specific error for Background QoS and the decode example uses Utility
+  on that build.
+- **Bonjour and Core Spotlight:** The six-package runtime run recorded
+  40 passed, 1 skipped, and 2 failed, including subtests. The skip was the
+  Background QoS round trip. Native Network.framework and DNS-SD probes
+  reproduced the Bonjour discovery timeouts. DNS-SD local-only probes
+  delivered results and the system reported no policy denial. Core Spotlight
+  cleanup by identifier passed in that run. A later repeat stalled during
+  indexing on all three attempts. These runtime findings remain open.
+- **AudioConverter:** The stream tests check SNR and compression. The
+  benchmark reports codec timing and the CLI retains its latency and
+  real-time-factor limits.
+
 ### Notes for maintainers
 
 Affected packages (`objc`, `objectivec`, `foundation`, `security`, `kernel`
