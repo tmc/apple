@@ -4,6 +4,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"os"
@@ -21,28 +22,37 @@ import (
 )
 
 const (
-	channels = 128
-	spatial  = 512
-	elements = channels * spatial
-	runs     = 20
-	calls    = 100
+	runs  = 20
+	calls = 100
 )
 
 func main() {
 	log.SetFlags(0)
-	if len(os.Args) != 2 || os.Getenv("GPU_LOCK_HELD") == "" {
-		log.Fatal("usage (under gpu-lock and memguard): coremlbench model.mlmodelc")
+	channels := flag.Int("channels", 128, "fixture channels")
+	spatial := flag.Int("spatial", 512, "fixture positions")
+	fp16 := flag.Bool("fp16", false, "fixture uses FP16 inputs and outputs")
+	planOnly := flag.Bool("plan-only", false, "check placement without prediction")
+	flag.Parse()
+	if flag.NArg() != 1 || *channels <= 0 || *spatial <= 0 || os.Getenv("GPU_LOCK_HELD") == "" {
+		log.Fatal("usage (under gpu-lock and memguard): coremlbench [flags] model.mlmodelc")
 	}
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if err := run(os.Args[1]); err != nil {
+	pool := foundation.NewNSAutoreleasePool()
+	defer pool.Drain()
+	path := flag.Arg(0)
+	if err := requireANEPlan(path); err != nil {
 		log.Fatal(err)
+	}
+	if !*planOnly {
+		if err := run(path, *channels, *spatial, *fp16); err != nil {
+			log.Fatal(err)
+		}
 	}
 }
 
-func run(path string) error {
-	pool := foundation.NewNSAutoreleasePool()
-	defer pool.Drain()
+func run(path string, channels, spatial int, fp16 bool) error {
+	elements := channels * spatial
 
 	// Use the same compiled MIL and weight blob on both paths.
 	mil, err := os.ReadFile(filepath.Join(path, "model.mil"))
@@ -70,9 +80,13 @@ func run(path string) error {
 	if err != nil {
 		return err
 	}
-	shape := []foundation.NSNumber{foundation.NewNSNumberWithInt(1), foundation.NewNSNumberWithInt(channels),
-		foundation.NewNSNumberWithInt(1), foundation.NewNSNumberWithInt(spatial)}
-	input, err := coreml.NewMLMultiArrayWithShapeDataTypeError(shape, coreml.MLMultiArrayDataTypeFloat32)
+	shape := []foundation.NSNumber{foundation.NewNSNumberWithInt(1), foundation.NewNSNumberWithInteger(channels),
+		foundation.NewNSNumberWithInt(1), foundation.NewNSNumberWithInteger(spatial)}
+	dtype := coreml.MLMultiArrayDataTypeFloat32
+	if fp16 {
+		dtype = coreml.MLMultiArrayDataTypeFloat16
+	}
+	input, err := coreml.NewMLMultiArrayWithShapeDataTypeError(shape, dtype)
 	if err != nil {
 		return err
 	}
@@ -83,7 +97,7 @@ func run(path string) error {
 		return err
 	}
 
-	coreInput := unsafe.Slice((*float32)(input.DataPointer()), elements)
+	coreInput := make([]float32, elements)
 	directOutput := make([]float32, elements)
 	request := direct.RawRequest()
 	inputSurface, outputSurface := direct.InputSurface(0), direct.OutputSurface(0)
@@ -94,13 +108,28 @@ func run(path string) error {
 		for i := range coreInput {
 			coreInput[i] = float32((i*13+i/spatial+offset)%7 - 3)
 		}
-		if err := direct.WriteInputF32(0, coreInput); err != nil {
-			return err
+		if fp16 {
+			words := unsafe.Slice((*uint16)(input.DataPointer()), elements)
+			for i, x := range coreInput {
+				words[i] = ane.Float32ToFP16(x)
+			}
+			if err := direct.WriteInputFP16(0, coreInput); err != nil {
+				return err
+			}
+		} else {
+			copy(unsafe.Slice((*float32)(input.DataPointer()), elements), coreInput)
+			if err := direct.WriteInputF32(0, coreInput); err != nil {
+				return err
+			}
 		}
 		if err := direct.Eval(); err != nil {
 			return err
 		}
-		if err := direct.ReadOutputF32(0, directOutput); err != nil {
+		read := direct.ReadOutputF32
+		if fp16 {
+			read = direct.ReadOutputFP16
+		}
+		if err := read(0, directOutput); err != nil {
 			return err
 		}
 		output, err := model.PredictionFromFeaturesError(provider)
@@ -108,10 +137,17 @@ func run(path string) error {
 			return err
 		}
 		array := output.FeatureValueForName("y").MultiArrayValue()
-		if array.Count() != elements || array.DataType() != coreml.MLMultiArrayDataTypeFloat32 {
+		if array.Count() != elements || array.DataType() != dtype {
 			return fmt.Errorf("unexpected Core ML output count %d or dtype %v", array.Count(), array.DataType())
 		}
-		coreOutput := unsafe.Slice((*float32)(array.DataPointer()), elements)
+		coreOutput := make([]float32, elements)
+		if fp16 {
+			for i, x := range unsafe.Slice((*uint16)(array.DataPointer()), elements) {
+				coreOutput[i] = ane.FP16ToFloat32(x)
+			}
+		} else {
+			copy(coreOutput, unsafe.Slice((*float32)(array.DataPointer()), elements))
+		}
 		for i := range coreInput {
 			c, x := i/spatial, i%spatial
 			var sum float32
@@ -182,15 +218,31 @@ func run(path string) error {
 			stats.HWExecutionNS, stats.PerfStatsEntries, len(stats.PerfCounters), len(stats.RawStatsData))
 	}
 
+	return nil
+}
+
+func requireANEPlan(path string) error {
 	plan, err := coremlconfig.LoadPlan(path, coremlconfig.PlanOptions{ComputeUnits: coremlconfig.ComputeUnitsCPUAndNeuralEngine})
 	if err != nil {
-		fmt.Printf("Core ML compute plan unavailable: %v\n", err)
-	} else if !plan.Analyzable() {
-		fmt.Printf("Core ML compute plan unavailable: %s\n", plan.Unreadable())
-	} else {
-		for _, op := range plan.Operations() {
-			fmt.Printf("Core ML plan: %s preferred=%s supported=%v\n", op.Name, op.Device, op.Supported)
+		return fmt.Errorf("refusing to time: Core ML compute plan: %w", err)
+	}
+	if !plan.Analyzable() {
+		return fmt.Errorf("refusing to time: Core ML compute plan: %s", plan.Unreadable())
+	}
+	compute := 0
+	var rejected []string
+	for _, op := range plan.Operations() {
+		if op.Name == "const" {
+			continue
 		}
+		compute++
+		fmt.Printf("Core ML plan: %s preferred=%s supported=%v\n", op.Name, op.Device, op.Supported)
+		if op.Device != coremlconfig.DeviceNeuralEngine {
+			rejected = append(rejected, fmt.Sprintf("%s prefers %s", op.Name, op.Device))
+		}
+	}
+	if compute == 0 || len(rejected) != 0 {
+		return fmt.Errorf("refusing to time: expected ANE preference for every compute operation (%d operations, %v)", compute, rejected)
 	}
 	return nil
 }
