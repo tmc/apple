@@ -190,3 +190,14 @@ func (p *Pipeline) Metal() *MetalDevice             { return nil }
 func (p *Pipeline) MetalEvent() any                 { return nil }
 func (p *Pipeline) ANEEvent() *SharedEvent          { return nil }
 func (p *Pipeline) Close() error                    { return nil }
+
+// Procedure is a named entry point in a loaded MIL model.
+type Procedure struct{}
+
+func (m *Model) ProcedureNames() ([]string, error)          { return nil, ErrNoANE }
+func (m *Model) Procedure(name string) (*Procedure, error)  { return nil, ErrNoANE }
+func (p *Procedure) InputLayouts() []TensorLayout           { return nil }
+func (p *Procedure) OutputLayouts() []TensorLayout          { return nil }
+func (p *Procedure) WriteInput(i int, data []float32) error { return ErrNoANE }
+func (p *Procedure) ReadOutput(i int, data []float32) error { return ErrNoANE }
+func (p *Procedure) Eval(links ...ProcedureLink) error      { return ErrNoANE }

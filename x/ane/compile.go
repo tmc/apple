@@ -345,6 +345,10 @@ func parseModelLayouts(attrs foundation.INSDictionary) ([]TensorLayout, []Tensor
 		return nil, nil, err
 	}
 
+	return parseProcedureLayouts(proc, inputSymbols, outputSymbols)
+}
+
+func parseProcedureLayouts(proc objectivec.IObject, inputSymbols, outputSymbols map[string]int) ([]TensorLayout, []TensorLayout, error) {
 	// Parse LiveInputList.
 	inputListID := dictGet(proc, "LiveInputList")
 	if inputListID == 0 {
@@ -496,27 +500,14 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (apple
 		return appleneuralengine.ANERequest{}, nil, nil, &ANEError{Op: "map", Err: fmt.Errorf("input and output layouts must be specified")}
 	}
 
-	// Create input IOSurfaces.
-	inputs := make([]coregraphics.IOSurfaceRef, len(inputLayouts))
-	for i, layout := range inputLayouts {
-		ref, err := createSurfaceForLayout(layout)
-		if err != nil {
-			releaseSurfaces(inputs[:i])
-			return appleneuralengine.ANERequest{}, nil, nil, &ANEError{Op: "map", Err: err}
-		}
-		inputs[i] = ref
+	inputs, err := createSurfaces(inputLayouts)
+	if err != nil {
+		return appleneuralengine.ANERequest{}, nil, nil, err
 	}
-
-	// Create output IOSurfaces.
-	outputs := make([]coregraphics.IOSurfaceRef, len(outputLayouts))
-	for i, layout := range outputLayouts {
-		ref, err := createSurfaceForLayout(layout)
-		if err != nil {
-			releaseSurfaces(inputs)
-			releaseSurfaces(outputs[:i])
-			return appleneuralengine.ANERequest{}, nil, nil, &ANEError{Op: "map", Err: err}
-		}
-		outputs[i] = ref
+	outputs, err := createSurfaces(outputLayouts)
+	if err != nil {
+		releaseSurfaces(inputs)
+		return appleneuralengine.ANERequest{}, nil, nil, err
 	}
 
 	request, err := buildRequest(inputs, outputs, inputLayouts, outputLayouts)
@@ -526,6 +517,19 @@ func createRequestAndSurfaces(inputLayouts, outputLayouts []TensorLayout) (apple
 		return appleneuralengine.ANERequest{}, nil, nil, err
 	}
 	return request, inputs, outputs, nil
+}
+
+func createSurfaces(layouts []TensorLayout) ([]coregraphics.IOSurfaceRef, error) {
+	surfaces := make([]coregraphics.IOSurfaceRef, len(layouts))
+	for i, layout := range layouts {
+		ref, err := createSurfaceForLayout(layout)
+		if err != nil {
+			releaseSurfaces(surfaces[:i])
+			return nil, &ANEError{Op: "map", Err: err}
+		}
+		surfaces[i] = ref
+	}
+	return surfaces, nil
 }
 
 // buildRequest wraps existing IOSurfaces in an ANERequest.

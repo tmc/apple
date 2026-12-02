@@ -39,6 +39,7 @@ type Model struct {
 	inputLayouts  []TensorLayout
 	outputLayouts []TensorLayout
 
+	procedures      map[string]*procedureState
 	mu              sync.Mutex
 	mapped          bool // IOSurfaces are mapped
 	closed          bool
@@ -405,6 +406,11 @@ func (m *Model) Close() error {
 	}
 	m.closed = true
 	runtime.SetFinalizer(m, nil)
+
+	for _, procedure := range m.procedures {
+		procedure.release()
+	}
+	m.procedures = nil
 
 	var unloadErr error
 	switch m.modelType {
