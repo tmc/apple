@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.7.0
+
+- Remove the private Virtualization framebuffer attachment API, which is
+  unavailable on macOS 27.2.1 (26B131). Display capture and framebuffer views
+  remain available through `x/vzkit/framebuffer`.
+
 ## v0.7.0-beta.2
 
 ### Overview

@@ -63,42 +63,6 @@ func (d Display) TakeScreenshot(ctx context.Context) error {
 	return err
 }
 
-// Framebuffer wraps a private framebuffer object.
-type Framebuffer struct {
-	raw pvz.VZFramebuffer
-}
-
-// NewFramebuffer creates a new framebuffer wrapper.
-func NewFramebuffer() Framebuffer {
-	return Framebuffer{raw: pvz.NewVZFramebuffer()}
-}
-
-// FromFramebuffer wraps an existing framebuffer.
-func FromFramebuffer(raw pvz.VZFramebuffer) Framebuffer {
-	return Framebuffer{raw: raw}
-}
-
-// Raw returns the underlying framebuffer.
-func (f Framebuffer) Raw() pvz.VZFramebuffer {
-	return f.raw
-}
-
-// TakeScreenshot triggers the private framebuffer screenshot path.
-// The generated binding currently exposes only completion and conversion blocks
-// without typed image payloads, so this helper just waits for completion.
-func (f Framebuffer) TakeScreenshot(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.raw.TakeScreenshotWithCompletionHandlerImageConversionBlock(func() {
-		done <- nil
-	}, func() {})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
 // View wraps a framebuffer view.
 type View struct {
 	raw pvz.VZFramebufferView
@@ -117,21 +81,6 @@ func NewViewWithFrame(frame corefoundation.CGRect) View {
 // Raw returns the underlying framebuffer view.
 func (v View) Raw() pvz.VZFramebufferView {
 	return v.raw
-}
-
-// Framebuffer returns the attached framebuffer.
-func (v View) Framebuffer() *pvz.VZFramebuffer {
-	fb := v.raw.Framebuffer()
-	if fb == nil || fb.GetID() == 0 {
-		return nil
-	}
-	concrete := pvz.VZFramebufferFromID(fb.GetID())
-	return &concrete
-}
-
-// SetFramebuffer attaches a framebuffer to the view.
-func (v View) SetFramebuffer(framebuffer *pvz.VZFramebuffer) {
-	v.raw.SetFramebuffer(framebuffer)
 }
 
 // FramebufferSize returns the framebuffer size.
@@ -166,14 +115,6 @@ func (v View) DisplayProtectionOptions() objectivec.IObject {
 		return nil
 	}
 	return raw
-}
-// AttachFramebuffer allocates a framebuffer and attaches it to the view.
-func (v View) AttachFramebuffer(framebuffer *pvz.VZFramebuffer) error {
-	if framebuffer == nil || framebuffer.ID == 0 {
-		return fmt.Errorf("framebuffer required")
-	}
-	v.SetFramebuffer(framebuffer)
-	return nil
 }
 
 // LinearFramebufferConfig describes a private linear framebuffer device.

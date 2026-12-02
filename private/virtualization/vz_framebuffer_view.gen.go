@@ -60,8 +60,6 @@ func (vc VZFramebufferViewClass) Alloc() VZFramebufferView {
 //   - [VZFramebufferView.Cursor]
 //   - [VZFramebufferView.SetCursor]
 //   - [VZFramebufferView.DisplayProtectionOptions]
-//   - [VZFramebufferView.Framebuffer]
-//   - [VZFramebufferView.SetFramebuffer]
 //   - [VZFramebufferView.FramebufferDidUpdateGraphicsOrientation]
 //   - [VZFramebufferView.FramebufferDidUpdateColorSpace]
 //   - [VZFramebufferView.FramebufferSize]
@@ -97,8 +95,6 @@ var _ IVZFramebufferView = VZFramebufferView{}
 //   - [IVZFramebufferView.Cursor]
 //   - [IVZFramebufferView.SetCursor]
 //   - [IVZFramebufferView.DisplayProtectionOptions]
-//   - [IVZFramebufferView.Framebuffer]
-//   - [IVZFramebufferView.SetFramebuffer]
 //   - [IVZFramebufferView.FramebufferDidUpdateGraphicsOrientation]
 //   - [IVZFramebufferView.FramebufferDidUpdateColorSpace]
 //   - [IVZFramebufferView.FramebufferSize]
@@ -119,8 +115,6 @@ type IVZFramebufferView interface {
 	Cursor() appkit.NSCursor
 	SetCursor(value appkit.NSCursor)
 	DisplayProtectionOptions() foundation.NSNumber
-	Framebuffer() IVZFramebuffer
-	SetFramebuffer(value IVZFramebuffer)
 	FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64)
 	FramebufferDidUpdateColorSpace(space objectivec.IObject)
 	FramebufferSize() corefoundation.CGSize
@@ -216,17 +210,6 @@ func (v VZFramebufferView) Description() string {
 func (v VZFramebufferView) DisplayProtectionOptions() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("displayProtectionOptions"))
 	return foundation.NSNumberFromID(objc.ID(rv))
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-func (v VZFramebufferView) Framebuffer() IVZFramebuffer {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebuffer"))
-	return VZFramebufferFromID(objc.ID(rv))
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-func (v VZFramebufferView) SetFramebuffer(value IVZFramebuffer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFramebuffer:"), value)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
