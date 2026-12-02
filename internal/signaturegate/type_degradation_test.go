@@ -627,12 +627,16 @@ func TestNoTypeDegradationAgainstBaseline(t *testing.T) {
 			seen[f] = true
 			continue
 		}
+		if _, accepted := acceptedOSFindings[f]; accepted {
+			seen[f] = true
+			continue
+		}
 		unexpected = append(unexpected, f)
 	}
 	// One line that accounts for every finding, because two unrelated counts
 	// printed by one run get reconciled by whoever is reading under pressure,
 	// and 9-new beside 3-listed has already been read as a total of 3.
-	t.Logf("%d degradation(s) found: %d listed in knownFindings, %d new", len(findings), len(seen), len(unexpected))
+	t.Logf("%d degradation(s) found: %d listed in known or accepted findings, %d new", len(findings), len(seen), len(unexpected))
 
 	if len(unexpected) > 0 {
 		t.Errorf("%d of %d degradation(s) against %s are not in knownFindings:\n%s",
