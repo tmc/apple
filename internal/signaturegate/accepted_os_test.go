@@ -1,6 +1,7 @@
 package signaturegate
 
-// acceptedOSFindings lists exact API differences witnessed on a newer OS.
+// acceptedOSFindings lists exact API differences witnessed on a newer OS,
+// including intentionally opaque parameters with unrecoverable signatures.
 // Older generated trees may omit these rows.
 var acceptedOSFindings = map[string]string{
 	"private/skylight/types.gen.go: CGXConnection.Field100: objectivec.Object -> float64 (named type lost its identity)":                                                                                               "26B131: e8858bd676 replay emits CGXConnection.Field100 as float64; the older record encoding was not retained",
@@ -47,4 +48,6 @@ var acceptedOSFindings = map[string]string{
 	"private/texttospeech/tts_wrapped_audio_queue.gen.go: TTSWrappedAudioQueue.BufferCallback(param 0): audiotoolbox.AudioQueueBuffer -> *audiotoolbox.AudioQueueBuffer (named type lost its identity)":                "Prior generated pointer correction; the TTSWrappedAudioQueue API is absent on 26B131",
 	"private/texttospeech/tts_wrapped_audio_queue_buffer.gen.go: TTSWrappedAudioQueueBuffer.AqBuffer(result 0): audiotoolbox.AudioQueueBuffer -> *audiotoolbox.AudioQueueBuffer (named type lost its identity)":        "Prior generated pointer correction; the TTSWrappedAudioQueue API is absent on 26B131",
 	"private/texttospeech/tts_wrapped_audio_queue_buffer.gen.go: TTSWrappedAudioQueueBuffer.SetAqBuffer(param 0): audiotoolbox.AudioQueueBuffer -> *audiotoolbox.AudioQueueBuffer (named type lost its identity)":      "Prior generated pointer correction; the TTSWrappedAudioQueue API is absent on 26B131",
+	"private/iogpu/iogpu_metal4_command_queue.gen.go: IOGPUMetal4CommandQueue.SetScheduledHandler(param 0): VoidHandler -> unsafe.Pointer (named type lost its identity)":                                              "block signature unrecoverable on 26B131",
+	"private/iogpu/iogpu_metal_mtl_late_eval_event.gen.go: IOGPUMetalMTLLateEvalEvent.NotifyListenerAtValueBlock(param 2): VoidHandler -> unsafe.Pointer (named type lost its identity)":                               "block signature unrecoverable on 26B131",
 }

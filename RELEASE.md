@@ -6,6 +6,11 @@
   unavailable on macOS 27.2.1 (26B131). Display capture and framebuffer views
   remain available through `x/vzkit/framebuffer`.
 
+- Private IOGPU bindings use typed callbacks for bytes-no-copy deallocation
+  and memory data sources. The Metal 4 queue scheduled handler and late
+  evaluation event notification now take opaque block pointers on macOS
+  27.2.1 (26B131).
+
 ## v0.7.0-beta.2
 
 ### Overview
