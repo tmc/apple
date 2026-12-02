@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"path"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -60,18 +59,14 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 	// device permits about fifteen live program instances, so leaking them
 	// makes the sixteenth compile in a process fail with 0x50004.
 	// retainObjects claims what the returned Model keeps.
-	defer drainPool(newPool())
-
-	// Build the network text as NSData.
-	networkText := foundation.NewDataFromBytes(opts.MILText)
-
-	// Build the weights dictionary. Weightless MIL still expects an empty
-	// dictionary here; passing nil can fail descriptor creation for ops like
-	// softmax.
-	weightFiles, err := compileWeightFiles(opts)
+	weightFiles, err := preflightMIL(opts)
 	if err != nil {
 		return nil, &ANEError{Op: "compile", Err: err}
 	}
+	defer drainPool(newPool())
+
+	networkText := foundation.NewDataFromBytes(opts.MILText)
+	// Even weightless MIL can require a non-nil empty dictionary.
 	weightsDict := buildWeightsDict(weightFiles)
 
 	// Create the model descriptor.
@@ -194,64 +189,6 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 	keepTmpDir = true
 	runtime.SetFinalizer(m, (*Model).Close)
 	return m, nil
-}
-
-func compileWeightFiles(opts CompileOptions) ([]WeightFile, error) {
-	files := make([]WeightFile, 0, len(opts.WeightFiles)+1)
-	if len(opts.WeightBlob) > 0 {
-		path := opts.WeightPath
-		if path == "" {
-			path = "@model_path/weights/weight.bin"
-		}
-		files = append(files, WeightFile{Path: path, Blob: opts.WeightBlob})
-	}
-	files = append(files, opts.WeightFiles...)
-
-	seen := make(map[string]struct{}, len(files))
-	for i := range files {
-		wf := &files[i]
-		if wf.Blob == nil || len(wf.Blob) == 0 {
-			return nil, fmt.Errorf("weight file %q has empty blob", wf.Path)
-		}
-		rel, err := cleanWeightPath(wf.Path)
-		if err != nil {
-			return nil, fmt.Errorf("weight file %q: %w", wf.Path, err)
-		}
-		canonical := "@model_path/" + rel
-		if _, ok := seen[canonical]; ok {
-			return nil, fmt.Errorf("duplicate weight path %q", wf.Path)
-		}
-		seen[canonical] = struct{}{}
-	}
-	return files, nil
-}
-
-func cleanWeightPath(p string) (string, error) {
-	if p == "" {
-		return "", fmt.Errorf("empty path")
-	}
-	const prefix = "@model_path/"
-	if !strings.HasPrefix(p, prefix) {
-		return "", fmt.Errorf("must start with %q", prefix)
-	}
-	rel := p[len(prefix):]
-	if rel == "" {
-		return "", fmt.Errorf("path points to root")
-	}
-	if strings.Contains(rel, "\\") {
-		return "", fmt.Errorf("path contains backslashes")
-	}
-	cleaned := path.Clean(rel)
-	if cleaned == "." || cleaned == ".." || strings.HasPrefix(cleaned, "../") {
-		return "", fmt.Errorf("path escapes root")
-	}
-	parts := strings.Split(cleaned, "/")
-	for _, part := range parts {
-		if part == "" || part == "." || part == ".." {
-			return "", fmt.Errorf("invalid path segment %q", part)
-		}
-	}
-	return cleaned, nil
 }
 
 // validatePackageBundle rejects .mlmodelc bundles that contain model.mil
@@ -770,14 +707,13 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 	// device permits about fifteen live program instances, so leaking them
 	// makes the sixteenth compile in a process fail with 0x50004.
 	// retainObjects claims what the returned Model keeps.
-	defer drainPool(newPool())
-
-	networkText := foundation.NewDataFromBytes(opts.MILText)
-
-	weightFiles, err := compileWeightFiles(opts)
+	weightFiles, err := preflightMIL(opts)
 	if err != nil {
 		return nil, &ANEError{Op: "compile", Err: err}
 	}
+	defer drainPool(newPool())
+
+	networkText := foundation.NewDataFromBytes(opts.MILText)
 	weightsDict := buildWeightsDict(weightFiles)
 
 	descClass := appleneuralengine.GetANEInMemoryModelDescriptorClass()
