@@ -6,6 +6,8 @@ import (
 )
 
 var (
+	ErrInvalidMIL                 = errors.New("ane: invalid MIL input")
+	ErrInvalidWeightBlob          = errors.New("ane: invalid MIL weight blob")
 	ErrNoANE                      = errors.New("ane: no ANE hardware available")
 	ErrCompileBudgetExhausted     = errors.New("ane: compile budget exhausted")
 	ErrMapFailed                  = errors.New("ane: IOSurface mapping failed")

@@ -143,3 +143,40 @@ func fp16Bytes(data []float32) []byte {
 func alignUp(n, align int) int {
 	return (n + align - 1) &^ (align - 1)
 }
+
+// ValidateBlob checks the boundaries of a MIL Blob Storage v2 file. It accepts
+// packed records and records with 64-byte alignment padding.
+func ValidateBlob(data []byte) error {
+	if len(data) < blobHeaderSize || binary.LittleEndian.Uint32(data[4:]) != blobVersion {
+		return fmt.Errorf("invalid storage v2 header")
+	}
+	count := binary.LittleEndian.Uint32(data)
+	off := blobHeaderSize
+	if count == 0 || uint64(count) > uint64((len(data)-off)/blobMetaSize) {
+		return fmt.Errorf("invalid record count %d", count)
+	}
+	for i := range count {
+		if i > 0 && len(data)-off >= 4 && binary.LittleEndian.Uint32(data[off:]) != blobSentinel {
+			padding := (blobAlignment - off%blobAlignment) % blobAlignment
+			if padding <= len(data)-off {
+				for _, b := range data[off : off+padding] {
+					if b != 0 {
+						return fmt.Errorf("record %d: invalid alignment padding", i)
+					}
+				}
+				off += padding
+			}
+		}
+		if len(data)-off < blobMetaSize || binary.LittleEndian.Uint32(data[off:]) != blobSentinel {
+			return fmt.Errorf("record %d: invalid metadata", i)
+		}
+		size := binary.LittleEndian.Uint64(data[off+8:])
+		start := binary.LittleEndian.Uint64(data[off+16:])
+		off += blobMetaSize
+		if start != uint64(off) || size > uint64(len(data)-off) {
+			return fmt.Errorf("record %d: invalid payload range", i)
+		}
+		off += int(size)
+	}
+	return nil
+}
