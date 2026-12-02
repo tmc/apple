@@ -40,12 +40,13 @@ func (m *Model) mapRequest(req objectivec.IObject, cacheInference bool) (func(),
 				}
 			}
 		}
-		ok, err := m.inMemModel.MapIOSurfacesWithRequestCacheInferenceError(req, cacheInference)
+		model := m.inMemModel
+		ok, err := model.MapIOSurfacesWithRequestCacheInferenceError(req, cacheInference)
 		if err != nil || !ok {
 			return nil, boolNSError("map IOSurfaces failed", ok, err)
 		}
 		return func() {
-			m.inMemModel.UnmapIOSurfacesWithRequest(req)
+			model.UnmapIOSurfacesWithRequest(req)
 		}, nil
 	case ModelTypePackage:
 		ok, err := m.aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(m.aneModel, req, cacheInference)

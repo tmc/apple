@@ -155,3 +155,11 @@ func (s CompileStats) String() string {
 	}
 	return fmt.Sprintf("CompileStats{compile=%dns load=%dns total=%dns}", s.CompileNS, s.LoadNS, s.TotalNS)
 }
+
+// ProcedureLink binds a procedure's output IOSurface to an input for one
+// evaluation of another procedure in the same model. Indices are zero-based.
+type ProcedureLink struct {
+	Source *Procedure
+	Output int
+	Input  int
+}
