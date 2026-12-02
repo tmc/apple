@@ -97,6 +97,16 @@ func run(path string, channels, spatial int, fp16 bool) error {
 		return err
 	}
 
+	backing, err := coreml.NewMLMultiArrayWithShapeDataTypeError(shape, dtype)
+	if err != nil {
+		return err
+	}
+	options := coreml.NewMLPredictionOptions()
+	defer options.Release()
+	outputs := foundation.NewNSDictionaryWithObjectForKey(backing, foundation.NewNSStringWithString("y"))
+	options.SetOutputBackings(outputs)
+	backingPointer := backing.DataPointer()
+
 	coreInput := make([]float32, elements)
 	directOutput := make([]float32, elements)
 	request := direct.RawRequest()
@@ -148,6 +158,24 @@ func run(path string, channels, spatial int, fp16 bool) error {
 		} else {
 			copy(coreOutput, unsafe.Slice((*float32)(array.DataPointer()), elements))
 		}
+		backed, err := model.PredictionFromFeaturesOptionsError(provider, options)
+		if err != nil {
+			return fmt.Errorf("Core ML output backings: %w", err)
+		}
+		backedArray := backed.FeatureValueForName("y").MultiArrayValue()
+		if backedArray.Count() != elements || backedArray.DataType() != dtype ||
+			backingPointer == nil || backing.DataPointer() != backingPointer || backedArray.DataPointer() != backingPointer {
+			return fmt.Errorf("Core ML did not return the preallocated output buffer")
+		}
+		if fp16 {
+			for i, x := range unsafe.Slice((*uint16)(backingPointer), elements) {
+				if got := ane.FP16ToFloat32(x); got != coreOutput[i] {
+					return fmt.Errorf("backed parity mismatch at %d: got %g, want %g", i, got, coreOutput[i])
+				}
+			}
+		} else if !slices.Equal(unsafe.Slice((*float32)(backingPointer), elements), coreOutput) {
+			return fmt.Errorf("backed parity mismatch")
+		}
 		for i := range coreInput {
 			c, x := i/spatial, i%spatial
 			var sum float32
@@ -166,9 +194,14 @@ func run(path string, channels, spatial int, fp16 bool) error {
 	}
 	fmt.Printf("parity: both paths matched all %d values on two distinct inputs\n", elements)
 	fmt.Println("direct ANE reused the request and both IOSurfaces")
+	fmt.Println("Core ML returned the same preallocated output data pointer for both inputs")
 
 	predict := func() error {
 		_, err := model.PredictionFromFeaturesError(provider)
+		return err
+	}
+	predictBacked := func() error {
+		_, err := model.PredictionFromFeaturesOptionsError(provider, options)
 		return err
 	}
 	for _, experiment := range []struct {
@@ -176,7 +209,8 @@ func run(path string, channels, spatial int, fp16 bool) error {
 		fn   [2]func() error
 	}{
 		{"CoreML/CoreML (A/A)", [2]func() error{predict, predict}},
-		{"CoreML/direct-ANE (A/B)", [2]func() error{predict, direct.Eval}},
+		{"CoreML/default-vs-backed (A/B)", [2]func() error{predict, predictBacked}},
+		{"CoreML-backed/direct-ANE (A/B)", [2]func() error{predictBacked, direct.Eval}},
 	} {
 		for _, f := range experiment.fn {
 			if _, err := sample(f); err != nil {
