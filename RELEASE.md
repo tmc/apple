@@ -1,5 +1,47 @@
 # Release notes
 
+## v0.6.21
+
+### Hardened RDMA and JACCL (`x/jaccl`)
+
+- **UC stall detection and peer abort recovery:** Adds built-in `OpTimeout`
+  wire-stall detection (scoped to wire stalls after peer arrival), TCP peer
+  abort propagation, a `closeControl`/`abortPeers` race fix, TCP epoch queries
+  to detect chunk-0 UC loss without bounding arrival, and
+  `TestStrictUCDropBehavior` for UC message loss adjudication.
+- **QoS, stripe pool, and multi-wire AllReduce:** Defaults to sticky-M
+  `UserInteractive` QoS (caching `stickyThread` only when `lockWireThread`
+  promotes the OS thread), adds `Config.WireQoS`, introduces a zero-alloc
+  `stripePool` with persistent per-wire QoS, interleaves 2-rank multi-wire
+  AllReduce on a single thread, and optimizes the small-message decode fast
+  path and NEON sum kernels.
+- **MR cache improvements:** Supports sub-range MR lookup, multi-PD buffer
+  registration, and non-page-multiple lengths for page-aligned buffers.
+
+### Hardened ANE (`x/ane` and `examples/ane`)
+
+- **macOS 27 host compatibility:** Keys `_ANEInMemoryModelDescriptor` inner
+  weight dictionaries by cleaned bundle-relative path (fixing
+  `verifyBundleAtPath: invalid model` on multi-weight MIL bundles on macOS
+  27.2.1) and uses `eventTypeSignal = 0` on `_ANESharedSignalEvent` (fixing
+  shared-event timeouts on macOS 27.2.1).
+- **Preflight validation and named MIL procedures:** Validates raw MIL and
+  weight blobs before compile (`x/ane/preflight.go`) and exposes named MIL
+  procedures and per-call links (`x/ane/procedure.go`).
+- **Benchmarks:** Adds `examples/ane/coremlbench` comparing warmed Core ML
+  prediction (including reusable output backings) against direct ANE
+  evaluation, requiring verified ANE placement before timing.
+
+### Notes for maintainers
+
+Built on top of `v0.6.20` (`generation/macos26-arm64.json`, macOS 26.5 SDK
+ceiling / 26.0 runtime floor, no binding regeneration). Verified with
+`GOWORK=off`: `go build ./...`, `go test -run='^$' ./...`,
+`GOOS=linux GOARCH=arm64 go build ./x/ane/... ./x/espresso ./x/coreml*`,
+`go test -race -count=1 ./x/jaccl ./rdma ./objc/...`, live ANE tests
+(`./x/ane/...`, `./examples/ane`, `./examples/iosurface/ane-metal-pingpong`),
+`./internal/signaturegate`, and `applegen verify --tree .`.
+
 ## v0.6.20
 
 ### New packages and examples
