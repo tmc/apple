@@ -2,6 +2,28 @@
 
 ## v0.7.0
 
+- **New `x/metal` and `x/metalmem` packages (zero new external dependencies):**
+  Promoted from `tmc/lib/apple` as flat, Darwin-only (`//go:build darwin`)
+  packages built directly on `metal` and `objc`:
+  - `x/metal`: High-level Metal compute ergonomics — `Device` / `WrapDevice`,
+    content-hashed MSL `Compiler`, fixed-width scalar `SetScalar` dispatch
+    helpers, autorelease-safe `WaitCommandBuffer`, `GPUTiming`, and
+    mutex-serialized `StartCapture`.
+  - `x/metalmem`: POD-constrained (`Element`) unified-memory `Slice[T]`,
+    page-aligned `AllocMMapZeroCopy` with deferred `munmap` inside Metal's
+    buffer deallocator block, `Arena` (eager device validation, sticky errors,
+    nil-receiver safe), and thread-safe `Tracker`. All constructors accept raw
+    `metal.MTLDevice` with no dependency on `x/metal`.
+
+- **Converged `v0.6.21` (`e8c7af754`):** Brings in hardened `rdma` and
+  `x/jaccl` transport/reduction paths, hardened `x/ane` (named MIL procedures,
+  reusable output backings, and benchmarks), and `x/fskitbridge`.
+
+- **`swift/` submodule (`github.com/tmc/apple/swift`):** All 17 Swift
+  framework packages verified on macOS 27.2.1 (`26B131`). Release tags are
+  published in pairs (`v0.7.0` + `swift/v0.7.0`, or `v0.7.0-beta.2` +
+  `swift/v0.7.0-beta.2`).
+
 - Remove the private Virtualization framebuffer attachment API, which is
   unavailable on macOS 27.2.1 (26B131). Display capture and framebuffer views
   remain available through `x/vzkit/framebuffer`.
