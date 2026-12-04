@@ -278,3 +278,65 @@ func TestMeshWireCountPlans(t *testing.T) {
 		t.Fatalf("plans = %d, %v; want cap %d", len(plans), err, jacclMeshMaxWires)
 	}
 }
+
+func TestParseStripeMinBytes(t *testing.T) {
+	tests := []struct {
+		raw  string
+		want int
+	}{
+		{"", meshStripeMinBytes},
+		{"   ", meshStripeMinBytes},
+		{"65536", 65536},
+		{"256k", 256 << 10},
+		{"256KB", 256 << 10},
+		{"256KiB", 256 << 10},
+		{"1m", 1 << 20},
+		{"1MB", 1 << 20},
+		{"2MiB", 2 << 20},
+		{"0", meshStripeMinBytes},
+		{"-1", meshStripeMinBytes},
+		{"notanumber", meshStripeMinBytes},
+		{"9999999999999999999m", meshStripeMinBytes},
+	}
+	for _, tc := range tests {
+		if got := parseStripeMinBytes(tc.raw); got != tc.want {
+			t.Errorf("parseStripeMinBytes(%q) = %d, want %d", tc.raw, got, tc.want)
+		}
+	}
+}
+
+func TestMeshStripedAllReduceAtDefaultThreshold(t *testing.T) {
+	const size, payload = 2, meshStripeMinBytes
+	ws, meshes := stripedWires(size, 2, 64<<10)
+	inputs := make([][]byte, size)
+	outputs := make([][]byte, size)
+	for r := range size {
+		inputs[r] = make([]byte, payload)
+		for i := 0; i < payload; i += 4 {
+			binary.LittleEndian.PutUint32(inputs[r][i:], uint32(r+i))
+		}
+		outputs[r] = make([]byte, payload)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	errCh := make(chan error, size)
+	for r := range size {
+		go func() { errCh <- meshStripedAllReduce(ctx, r, size, ws[r], outputs[r], inputs[r], UInt32, Sum) }()
+	}
+	for range size {
+		if err := <-errCh; err != nil {
+			t.Fatal(err)
+		}
+	}
+	var wire1Bytes int64
+	for r := range size {
+		for j := range size {
+			if got := meshes[1].peers[r][j]; got != nil {
+				wire1Bytes += got.bytesSent.Load()
+			}
+		}
+	}
+	if wire1Bytes == 0 {
+		t.Fatalf("wire 1 carried 0 bytes at default threshold %d", payload)
+	}
+}

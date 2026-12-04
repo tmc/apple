@@ -25,6 +25,8 @@ const (
 	frameOperation
 	frameCredit
 	frameAbort
+	frameEpochQuery
+	frameEpochReply
 )
 
 type controlFrame struct {
@@ -120,7 +122,7 @@ func (f controlFrame) validate() error {
 	if f.Version != protocolVersion {
 		return fmt.Errorf("control frame version %d: %w", f.Version, ErrProtocol)
 	}
-	if f.Kind < frameHello || f.Kind > frameAbort {
+	if f.Kind < frameHello || f.Kind > frameEpochReply {
 		return fmt.Errorf("control frame kind %d: %w", f.Kind, ErrProtocol)
 	}
 	if f.GroupID == "" {

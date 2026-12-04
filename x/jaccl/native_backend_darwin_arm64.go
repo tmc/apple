@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"sort"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/tmc/apple/rdma"
@@ -43,13 +44,103 @@ type nativeBackend struct {
 	ringScratch []byte
 	meshScratch meshScratch
 	qos         wireQoSScratch // guarded by operationMu
+	wireQoS     WireQoSMode    // resolved from cfg.effectiveWireQoS in bindLinks
+	stripes     stripePool     // lazy persistent workers for multi-wire collectives
 
 	closed      chan struct{}
 	closeOnce   sync.Once
 	closeErr    error
+	aborted     chan struct{}
+	abortOnce   sync.Once
+	abortErr    atomic.Pointer[error]
+	onPeerAbort func(error)
 	operationMu sync.Mutex
 	epoch       uint32
 	p2pEpoch    map[int]uint32
+}
+
+func (b *nativeBackend) peerAbortErr() error {
+	if b != nil {
+		if err := b.abortErr.Load(); err != nil && *err != nil {
+			return *err
+		}
+	}
+	return ErrPeerAborted
+}
+
+func (b *nativeBackend) signalPeerAbort(err error) {
+	if b == nil {
+		return
+	}
+	if err == nil {
+		err = ErrPeerAborted
+	}
+	b.abortOnce.Do(func() {
+		b.abortErr.Store(&err)
+		if b.aborted != nil {
+			close(b.aborted)
+		}
+		if b.onPeerAbort != nil {
+			b.onPeerAbort(err)
+		}
+	})
+}
+
+func (b *nativeBackend) localPeerEpoch(peer int) uint32 {
+	if b == nil {
+		return 0
+	}
+	if link := b.links[peer]; link != nil {
+		return link.opEpoch.Load()
+	}
+	return 0
+}
+
+func (b *nativeBackend) queryPeerEpoch(ctx context.Context, peer int) (uint32, error) {
+	if b == nil {
+		return 0, ErrClosed
+	}
+	if b.coordinator != nil {
+		return b.coordinator.queryPeerEpoch(ctx, b.cfg, peer)
+	}
+	if b.peer != nil {
+		return b.peer.queryEpoch(ctx, b.cfg, b.peer.incarnation, peer)
+	}
+	return 0, ErrClosed
+}
+
+func (b *nativeBackend) startAbortWatch(onAbort func(error)) {
+	if b == nil {
+		return
+	}
+	b.onPeerAbort = onAbort
+	handle := func(origin int, reason string) {
+		b.signalPeerAbort(formatPeerAbort(origin, reason))
+	}
+	if b.coordinator != nil {
+		b.coordinator.startControlReader(b.cfg, handle, b.localPeerEpoch)
+		return
+	}
+	if b.peer != nil {
+		b.peer.startControlReader(b.cfg, b.peer.incarnation, handle, b.localPeerEpoch, nil)
+	}
+}
+
+func (b *nativeBackend) abortPeers(reason error) {
+	if b == nil {
+		return
+	}
+	msg := ""
+	if reason != nil {
+		msg = reason.Error()
+	}
+	if b.coordinator != nil {
+		_ = b.coordinator.broadcastAbort(b.cfg, b.cfg.Rank, msg)
+		return
+	}
+	if b.peer != nil {
+		_ = b.peer.sendAbort(b.cfg, b.cfg.Rank, msg)
+	}
 }
 
 func (b *nativeBackend) beginClose() {
@@ -69,6 +160,7 @@ func (b *nativeBackend) close() error {
 	b.beginClose()
 	b.operationMu.Lock()
 	defer b.operationMu.Unlock()
+	b.stripes.close()
 	var errs []error
 	errs = append(errs, b.closeErr)
 	// Teardown order: closeNativeLinks (QP -> MR -> CQ) -> mrCache.Close ->
@@ -87,58 +179,61 @@ func (b *nativeBackend) close() error {
 		errs = append(errs, b.deviceList.Close())
 		b.deviceList = nil
 	}
+	b.p2p = nil
+	b.coordinator = nil
+	b.peer = nil
 	return errors.Join(errs...)
 }
 
 func (b *nativeBackend) closeControl() error {
+	var errs []error
 	if b.p2p != nil {
-		err := b.p2p.close()
-		b.p2p = nil
-		if b.coordinator != nil {
-			coordinator := b.coordinator
-			b.coordinator = nil
-			return errors.Join(err, coordinator.close())
-		}
-		return err
+		errs = append(errs, b.p2p.close())
 	}
 	if b.coordinator != nil {
-		err := b.coordinator.close()
-		b.coordinator = nil
-		return err
+		errs = append(errs, b.coordinator.close())
 	}
 	if b.peer != nil {
-		err := b.peer.close()
-		b.peer = nil
-		return err
+		errs = append(errs, b.peer.close())
 	}
-	return nil
+	return errors.Join(errs...)
 }
 
-// bindLinks ensures every nativeLink sees b.closed and populates the cached
-// peer slice for mesh collectives. Called under b.operationMu.
+// bindLinks ensures every nativeLink sees b.closed, b.aborted, and the
+// configured stall timeout, and populates the cached peer slice for mesh
+// collectives. Called under b.operationMu.
 func (b *nativeBackend) bindLinks() {
 	if b.meshPeers != nil {
 		return
 	}
-	for _, link := range b.allLinks {
-		if link != nil {
-			link.closed = b.closed
+	opTimeout := b.cfg.effectiveOpTimeout()
+	hasControl := b.coordinator != nil || b.peer != nil
+	bind := func(link *nativeLink) {
+		if link == nil {
+			return
 		}
+		link.closed = b.closed
+		link.aborted = b.aborted
+		link.abortErr = b.peerAbortErr
+		link.opTimeout = opTimeout
+		if hasControl {
+			peer := link.peer
+			link.queryPeerEpoch = func(ctx context.Context) (uint32, error) {
+				return b.queryPeerEpoch(ctx, peer)
+			}
+		}
+	}
+	for _, link := range b.allLinks {
+		bind(link)
 	}
 	for _, link := range b.links {
-		if link != nil {
-			link.closed = b.closed
-		}
+		bind(link)
 	}
 	for _, link := range b.ringLeft {
-		if link != nil {
-			link.closed = b.closed
-		}
+		bind(link)
 	}
 	for _, link := range b.ringRight {
-		if link != nil {
-			link.closed = b.closed
-		}
+		bind(link)
 	}
 	peers := make([]*nativeLink, b.cfg.Size)
 	for peer, link := range b.links {
@@ -148,6 +243,8 @@ func (b *nativeBackend) bindLinks() {
 	}
 	b.meshPeers = peers
 	b.meshWires = b.stripeWires()
+	b.wireQoS = b.cfg.effectiveWireQoS()
+	b.stripes.qosMode = b.wireQoS
 }
 
 // stripeWires returns the mesh wires indexed [wire][peer], or nil when the
@@ -180,20 +277,26 @@ func (b *nativeBackend) stripeWires() [][]*nativeLink {
 }
 
 // stripedAllReduce splits a large mesh all-reduce across every wire, one
-// concurrent pipeline per wire. Each wire runs on its own locked,
-// UserInteractive thread.
+// concurrent pipeline per wire. Wire 0 runs inline reusing b.qos; wires 1..W-1
+// run on persistent stripePool workers with per-worker sticky QoS state.
 func (b *nativeBackend) stripedAllReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp) error {
 	elemSize, err := dtype.Size()
 	if err != nil {
 		return err
 	}
+	if b.stripes.wire0QoS == nil {
+		b.stripes.wire0QoS = &b.qos
+	}
 	rank, size := b.cfg.Rank, b.cfg.Size
 	if size > 2 {
-		return runStripes(ctx, len(src), elemSize, len(b.meshWires), func(ctx context.Context, wire, lo, hi int) error {
-			var qos wireQoSScratch
-			wt := lockWireThread(&qos)
-			defer wt.unlock(&qos)
-			return meshAllReduce(ctx, rank, size, b.meshWires[wire], dst[lo:hi], src[lo:hi], dtype, op)
+		return b.stripes.dispatch(ctx, len(b.meshWires), len(src), elemSize, runMultiRankStripeAllReduce, stripeJob{
+			backend: b,
+			dst:     dst,
+			src:     src,
+			dtype:   dtype,
+			op:      op,
+			rank:    rank,
+			size:    size,
 		})
 	}
 	inSrc := src
@@ -202,18 +305,62 @@ func (b *nativeBackend) stripedAllReduce(ctx context.Context, dst, src []byte, d
 		// has yet to send.
 		inSrc = b.meshScratch.ensureOwn(src)
 	}
-	return runStripes(ctx, len(src), elemSize, len(b.meshWires), func(ctx context.Context, wire, lo, hi int) error {
-		link := b.meshWires[wire][1-rank]
-		var qos wireQoSScratch
-		wt := lockWireThread(&qos)
-		defer wt.unlock(&qos)
-		stripeSrc := inSrc[lo:hi]
-		consumer := reduceChunkConsumer{dst: dst[lo:hi], src: stripeSrc, dtype: dtype, op: op, rank: rank}
-		if addr, length, ok := b.acquireDirectSend(link, stripeSrc); ok {
-			defer b.releaseDirectSend(link, addr, length, stripeSrc)
+	return b.stripedTwoRankAllReduce(ctx, dst, inSrc, dtype, op, elemSize)
+}
+
+type directSendPin struct {
+	link   *nativeLink
+	addr   uintptr
+	length uintptr
+	src    []byte
+}
+
+// stripedTwoRankAllReduce drives all 2-rank mesh wires concurrently from the
+// caller's single locked UserInteractive OS thread via driveMultiWire, avoiding
+// per-op worker wakeup and channel synchronization overhead.
+func (b *nativeBackend) stripedTwoRankAllReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp, elemSize int) error {
+	wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
+	defer wt.unlock(&b.qos)
+
+	rank := b.cfg.Rank
+	peer := 1 - rank
+	wires := len(b.meshWires)
+	if wires > jacclMeshMaxWires {
+		wires = jacclMeshMaxWires
+	}
+	var links [jacclMeshMaxWires]*nativeLink
+	var consumers [jacclMeshMaxWires]reduceChunkConsumer
+	var srcs [jacclMeshMaxWires][]byte
+	var pins [jacclMeshMaxWires]directSendPin
+	n := 0
+	pinCount := 0
+	for w := range wires {
+		lo, hi := stripeRange(len(src), elemSize, wires, w)
+		if lo >= hi {
+			continue
 		}
-		return driveWire(ctx, link, consumer, stripeSrc, 0)
-	})
+		link := b.meshWires[w][peer]
+		stripeSrc := src[lo:hi]
+		links[n] = link
+		consumers[n] = reduceChunkConsumer{
+			dst:   dst[lo:hi],
+			src:   stripeSrc,
+			dtype: dtype,
+			op:    op,
+			rank:  rank,
+		}
+		srcs[n] = stripeSrc
+		if addr, length, ok := b.acquireDirectSend(link, stripeSrc); ok {
+			pins[pinCount] = directSendPin{link: link, addr: addr, length: length, src: stripeSrc}
+			pinCount++
+		}
+		n++
+	}
+	err := driveMultiWire(ctx, links[:n], consumers[:n], srcs[:n])
+	for i := pinCount - 1; i >= 0; i-- {
+		b.releaseDirectSend(pins[i].link, pins[i].addr, pins[i].length, pins[i].src)
+	}
+	return err
 }
 
 // mrCacheStats reports the MR cache counters for benchmark telemetry.
@@ -247,6 +394,8 @@ func (b *nativeBackend) pointToPoint(ctx context.Context, peer int, src, dst []b
 	b.operationMu.Lock()
 	defer b.operationMu.Unlock()
 	select {
+	case <-b.aborted:
+		return b.peerAbortErr()
 	case <-b.closed:
 		return ErrClosed
 	default:
@@ -267,7 +416,7 @@ func (b *nativeBackend) pointToPoint(ctx context.Context, peer int, src, dst []b
 		return nil
 	}
 	if !b.ring || len(links) == 1 {
-		wt := lockWireThread(&b.qos)
+		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
 		defer wt.unlock(&b.qos)
 		if sending {
 			if addr, length, ok := b.acquireDirectSend(links[0], src); ok {
@@ -336,6 +485,33 @@ func (b *nativeBackend) barrier(ctx context.Context) error {
 	return b.collective(ctx, operation{Name: "barrier"}, func(uint32) error { return nil })
 }
 
+// uniqueLinkPDs returns the deduplicated non-zero protection domains across
+// b.allLinks, falling back to b.links when b.allLinks is empty.
+func (b *nativeBackend) uniqueLinkPDs() []uintptr {
+	var pds []uintptr
+	add := func(link *nativeLink) {
+		if link == nil || link.pd == 0 {
+			return
+		}
+		pd := uintptr(link.pd)
+		if containsPD(pds, pd) {
+			return
+		}
+		pds = append(pds, pd)
+	}
+	if len(b.allLinks) > 0 {
+		for _, key := range sortedLinkKeys(b.allLinks) {
+			add(b.allLinks[key])
+		}
+		return pds
+	}
+	for _, link := range b.links {
+		add(link)
+	}
+	sort.Slice(pds, func(i, j int) bool { return pds[i] < pds[j] })
+	return pds
+}
+
 func (b *nativeBackend) registerBuffer(buf []byte) error {
 	if b == nil || b.mrCache == nil || len(buf) < directMRMinBytes || !supportsDynamicMR() {
 		return nil
@@ -344,22 +520,8 @@ func (b *nativeBackend) registerBuffer(buf []byte) error {
 	defer b.operationMu.Unlock()
 	addr := uintptr(unsafe.Pointer(unsafe.SliceData(buf)))
 	length := uintptr(len(buf))
-	var errs []error
-	for _, link := range b.allLinks {
-		if link == nil || link.pd == 0 {
-			continue
-		}
-		_, ok, err := b.mrCache.Acquire(uintptr(link.pd), addr, length)
-		if err != nil {
-			errs = append(errs, err)
-			continue
-		}
-		if ok {
-			b.mrCache.Release(uintptr(link.pd), addr, length)
-		}
-	}
+	err := b.mrCache.RegisterOnPDs(b.uniqueLinkPDs(), addr, length)
 	runtime.KeepAlive(buf)
-	err := errors.Join(errs...)
 	if err != nil && addr+length > providerMRAddrLimit {
 		return fmt.Errorf("register buffer at %#x: address is above 1 TiB, which Apple's RDMA provider does not register (Go heap memory lives there; use mmap or Metal memory): %w", addr, err)
 	}
@@ -379,17 +541,9 @@ func (b *nativeBackend) unregisterBuffer(buf []byte) error {
 	defer b.operationMu.Unlock()
 	addr := uintptr(unsafe.Pointer(unsafe.SliceData(buf)))
 	length := uintptr(len(buf))
-	var errs []error
-	for _, link := range b.allLinks {
-		if link == nil || link.pd == 0 {
-			continue
-		}
-		if err := b.mrCache.Invalidate(uintptr(link.pd), addr, length); err != nil {
-			errs = append(errs, err)
-		}
-	}
+	err := b.mrCache.UnregisterOnPDs(b.uniqueLinkPDs(), addr, length)
 	runtime.KeepAlive(buf)
-	return errors.Join(errs...)
+	return err
 }
 
 func (b *nativeBackend) acquireDirectSend(link *nativeLink, src []byte) (uintptr, uintptr, bool) {
@@ -445,6 +599,8 @@ func (b *nativeBackend) enterFastCollective(ctx context.Context) error {
 		return ErrClosed
 	}
 	select {
+	case <-b.aborted:
+		return b.peerAbortErr()
 	case <-b.closed:
 		return ErrClosed
 	default:
@@ -473,8 +629,8 @@ func (b *nativeBackend) allGather(ctx context.Context, dst, src []byte) error {
 		return b.ringGather(ctx, dst, src)
 	}
 	copy(dst[b.cfg.Rank*len(src):], src)
-	if len(b.meshWires) > 1 && len(src) >= meshStripeMinBytes {
-		return meshStripedAllGather(ctx, b.cfg.Rank, b.cfg.Size, b.meshWires, dst, len(src), lockWireThreadFunc)
+	if len(b.meshWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
+		return meshStripedAllGather(ctx, b.cfg.Rank, b.cfg.Size, b.meshWires, dst, len(src), lockWireThreadFuncWithMode(b.wireQoS))
 	}
 	if b.cfg.Size == 2 {
 		peer := 1 - b.cfg.Rank
@@ -483,7 +639,7 @@ func (b *nativeBackend) allGather(ctx context.Context, dst, src []byte) error {
 			return fmt.Errorf("all gather link to rank %d: %w", peer, ErrProtocol)
 		}
 		recvDst := dst[peer*len(src) : (peer+1)*len(src)]
-		wt := lockWireThread(&b.qos)
+		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
 		defer wt.unlock(&b.qos)
 		if !slicesOverlap(dst, src) {
 			if addr, length, ok := b.acquireDirectSend(link, src); ok {
@@ -522,7 +678,7 @@ func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DT
 		}
 		return reduceRing(dst, gathered, b.cfg.Size, len(src), dtype, op, len(b.ringLeft))
 	}
-	if len(b.meshWires) > 1 && len(src) >= meshStripeMinBytes {
+	if len(b.meshWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
 		return b.stripedAllReduce(ctx, dst, src, dtype, op)
 	}
 	if b.cfg.Size == 2 {
@@ -547,7 +703,7 @@ func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DT
 			rank:  b.cfg.Rank,
 			alias: alias,
 		}
-		wt := lockWireThread(&b.qos)
+		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
 		defer wt.unlock(&b.qos)
 		if !alias {
 			if addr, length, ok := b.acquireDirectSend(link, inSrc); ok {
@@ -569,6 +725,8 @@ func (b *nativeBackend) collective(ctx context.Context, op operation, fn func(ui
 	b.operationMu.Lock()
 	defer b.operationMu.Unlock()
 	select {
+	case <-b.aborted:
+		return b.peerAbortErr()
 	case <-b.closed:
 		return ErrClosed
 	default:

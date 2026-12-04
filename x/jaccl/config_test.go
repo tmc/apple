@@ -4,6 +4,7 @@ import (
 	"errors"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 type testTopology map[int][]int
@@ -33,6 +34,7 @@ func TestConfigValidate(t *testing.T) {
 		{"self peer", func(c *Config) { c.Topology = testTopology{0: {0}} }},
 		{"duplicate peer", func(c *Config) { c.Topology = testTopology{0: {1, 1}} }},
 		{"out of range peer", func(c *Config) { c.Topology = testTopology{0: {2}} }},
+		{"invalid wire qos", func(c *Config) { c.WireQoS = WireQoSMode(99) }},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -316,5 +318,128 @@ func TestDTypeSize(t *testing.T) {
 	}
 	if _, err := DType(99).Size(); !errors.Is(err, ErrProtocol) {
 		t.Fatalf("invalid dtype error = %v, want ErrProtocol", err)
+	}
+}
+
+func TestConfigEffectiveOpTimeout(t *testing.T) {
+	if got := (Config{}).effectiveOpTimeout(); got != DefaultOpTimeout {
+		t.Fatalf("zero OpTimeout = %v, want %v", got, DefaultOpTimeout)
+	}
+	if got := (Config{OpTimeout: 250 * time.Millisecond}).effectiveOpTimeout(); got != 250*time.Millisecond {
+		t.Fatalf("explicit OpTimeout = %v, want 250ms", got)
+	}
+	if got := (Config{OpTimeout: -1}).effectiveOpTimeout(); got != 0 {
+		t.Fatalf("negative OpTimeout = %v, want 0 (disabled)", got)
+	}
+}
+
+func TestConfigFromEnvOpTimeout(t *testing.T) {
+	devices := filepath.Join("testdata", "jaccl_devices.json")
+	t.Setenv("JACCL_IBV_DEVICES", devices)
+	t.Setenv("JACCL_COORDINATOR", "127.0.0.1:29400")
+	t.Setenv("JACCL_RANK", "0")
+
+	t.Setenv("JACCL_OP_TIMEOUT", "3s")
+	cfg, err := ConfigFromEnv()
+	if err != nil {
+		t.Fatalf("ConfigFromEnv with JACCL_OP_TIMEOUT=3s: %v", err)
+	}
+	if cfg.OpTimeout != 3*time.Second {
+		t.Fatalf("OpTimeout = %v, want 3s", cfg.OpTimeout)
+	}
+
+	t.Setenv("JACCL_OP_TIMEOUT", "-1s")
+	cfg, err = ConfigFromEnv()
+	if err != nil {
+		t.Fatalf("ConfigFromEnv with JACCL_OP_TIMEOUT=-1s: %v", err)
+	}
+	if cfg.effectiveOpTimeout() != 0 {
+		t.Fatalf("negative JACCL_OP_TIMEOUT effective = %v, want 0", cfg.effectiveOpTimeout())
+	}
+
+	t.Setenv("JACCL_OP_TIMEOUT", "not-a-duration")
+	if _, err := ConfigFromEnv(); !errors.Is(err, ErrInvalidConfig) {
+		t.Fatalf("invalid JACCL_OP_TIMEOUT err = %v, want ErrInvalidConfig", err)
+	}
+}
+
+func TestConfigWireQoS(t *testing.T) {
+	base := Config{
+		Rank:        0,
+		Size:        2,
+		GroupID:     "test",
+		Coordinator: "127.0.0.1:9000",
+		Port:        1,
+		Topology:    Mesh(2),
+	}
+	for _, mode := range []WireQoSMode{WireQoSDefault, WireQoSSticky, WireQoSPerOp, WireQoSNone} {
+		cfg := base
+		cfg.WireQoS = mode
+		if err := cfg.Validate(); err != nil {
+			t.Fatalf("Validate(%s) = %v, want nil", mode, err)
+		}
+	}
+	invalid := base
+	invalid.WireQoS = WireQoSMode(42)
+	if err := invalid.Validate(); !errors.Is(err, ErrInvalidConfig) {
+		t.Fatalf("Validate(invalid) = %v, want ErrInvalidConfig", err)
+	}
+	if got := WireQoSPerOp.String(); got != "per_op" {
+		t.Fatalf("WireQoSPerOp.String() = %q, want %q", got, "per_op")
+	}
+	if got := WireQoSMode(42).String(); got != "WireQoSMode(42)" {
+		t.Fatalf("invalid String() = %q, want WireQoSMode(42)", got)
+	}
+
+	t.Setenv("JACCL_WIRE_QOS", "")
+	t.Setenv("MLX_JACCL_WIRE_QOS", "")
+	if got := (Config{}).effectiveWireQoS(); got != WireQoSSticky {
+		t.Fatalf("default effectiveWireQoS = %v, want sticky", got)
+	}
+
+	t.Setenv("JACCL_WIRE_QOS", "per_op")
+	if got := (Config{}).effectiveWireQoS(); got != WireQoSPerOp {
+		t.Fatalf("env per_op effectiveWireQoS = %v, want per_op", got)
+	}
+	// Explicit non-zero Config.WireQoS overrides env.
+	if got := (Config{WireQoS: WireQoSNone}).effectiveWireQoS(); got != WireQoSNone {
+		t.Fatalf("explicit WireQoSNone effectiveWireQoS = %v, want none", got)
+	}
+}
+
+func TestConfigFromEnvWireQoS(t *testing.T) {
+	devices := filepath.Join("testdata", "jaccl_devices.json")
+	t.Setenv("JACCL_IBV_DEVICES", devices)
+	t.Setenv("JACCL_COORDINATOR", "127.0.0.1:29400")
+	t.Setenv("JACCL_RANK", "0")
+	t.Setenv("MLX_JACCL_WIRE_QOS", "")
+
+	tests := []struct {
+		raw  string
+		want WireQoSMode
+	}{
+		{"", WireQoSDefault},
+		{"default", WireQoSDefault},
+		{"sticky", WireQoSSticky},
+		{"pinned", WireQoSSticky},
+		{"per_op", WireQoSPerOp},
+		{"per-op", WireQoSPerOp},
+		{"none", WireQoSNone},
+		{"off", WireQoSNone},
+	}
+	for _, tc := range tests {
+		t.Setenv("JACCL_WIRE_QOS", tc.raw)
+		cfg, err := ConfigFromEnv()
+		if err != nil {
+			t.Fatalf("ConfigFromEnv(JACCL_WIRE_QOS=%q): %v", tc.raw, err)
+		}
+		if cfg.WireQoS != tc.want {
+			t.Fatalf("JACCL_WIRE_QOS=%q -> WireQoS = %v, want %v", tc.raw, cfg.WireQoS, tc.want)
+		}
+	}
+
+	t.Setenv("JACCL_WIRE_QOS", "bogus")
+	if _, err := ConfigFromEnv(); !errors.Is(err, ErrInvalidConfig) {
+		t.Fatalf("invalid JACCL_WIRE_QOS err = %v, want ErrInvalidConfig", err)
 	}
 }

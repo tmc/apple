@@ -36,6 +36,10 @@ type bufferRegistrar interface {
 	unregisterBuffer([]byte) error
 }
 
+type peerAborter interface {
+	abortPeers(reason error)
+}
+
 // Open validates cfg and opens an RDMA group.
 func Open(ctx context.Context, cfg Config) (*Group, error) {
 	if ctx == nil {
@@ -115,8 +119,9 @@ func (g *Group) Close() error {
 // Apple's RDMA provider registers only memory below 1 TiB, so a buffer from
 // the Go heap cannot be registered; collectives on it use staging copies.
 // Shared Metal buffers (macOS 27.2) land below 1 TiB and register.
-// Buffers smaller than 64 KiB, or whose start or length is not a multiple of
-// the page size, are not registered and RegisterBuffer returns nil.
+// Buffers smaller than 64 KiB, or whose start address is not a multiple of the
+// page size, are not registered and RegisterBuffer returns nil; any non-zero
+// length is accepted when the start address is page-aligned.
 // Callers should synchronize peers (e.g. Barrier) after registration and call
 // UnregisterBuffer before freeing or unmapping buf.
 func (g *Group) RegisterBuffer(buf []byte) error {
@@ -252,6 +257,22 @@ type preWireError struct {
 func (e preWireError) Error() string { return e.err.Error() }
 func (e preWireError) Unwrap() error { return e.err }
 
+// poisonFromPeer records an out-of-band peer abort so subsequent operations
+// fail closed with ErrPoisoned wrapping ErrPeerAborted.
+func (g *Group) poisonFromPeer(err error) {
+	if g == nil {
+		return
+	}
+	if err == nil {
+		err = ErrPeerAborted
+	}
+	g.mu.Lock()
+	if !g.closing && g.poison == nil {
+		g.poison = err
+	}
+	g.mu.Unlock()
+}
+
 func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend) error) error {
 	if ctx == nil {
 		ctx = context.Background()
@@ -293,6 +314,11 @@ func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend
 		g.poison = err
 	}
 	g.mu.Unlock()
+	if !errors.Is(err, ErrPeerAborted) {
+		if aborter, ok := backend.(peerAborter); ok {
+			aborter.abortPeers(err)
+		}
+	}
 	backend.beginClose()
 	return err
 }

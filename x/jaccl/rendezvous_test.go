@@ -139,3 +139,88 @@ func TestReciprocalTopology(t *testing.T) {
 		t.Fatalf("asymmetric topology error = %v, want ErrProtocol", err)
 	}
 }
+
+func TestCoordinatorRelaysPeerAbortToAllRanks(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	addr := listener.Addr().String()
+	cfgs := []Config{
+		{Rank: 0, Size: 3, GroupID: "abort-3rank", Coordinator: addr, Port: 1, Topology: Mesh(3)},
+		{Rank: 1, Size: 3, GroupID: "abort-3rank", Coordinator: addr, Port: 1, Topology: Mesh(3)},
+		{Rank: 2, Size: 3, GroupID: "abort-3rank", Coordinator: addr, Port: 1, Topology: Mesh(3)},
+	}
+	coordCh := make(chan *coordinator, 1)
+	coordErr := make(chan error, 1)
+	go func() {
+		c, err := listenRendezvousWithListener(context.Background(), cfgs[0], listener)
+		if err != nil {
+			coordErr <- err
+			return
+		}
+		coordCh <- c
+	}()
+	type peerRes struct {
+		p   *controlPeer
+		err error
+	}
+	p1Ch := make(chan peerRes, 1)
+	p2Ch := make(chan peerRes, 1)
+	go func() {
+		p, err := dialRendezvous(context.Background(), cfgs[1])
+		p1Ch <- peerRes{p: p, err: err}
+	}()
+	go func() {
+		p, err := dialRendezvous(context.Background(), cfgs[2])
+		p2Ch <- peerRes{p: p, err: err}
+	}()
+	r1 := <-p1Ch
+	if r1.err != nil {
+		t.Fatal(r1.err)
+	}
+	p1 := r1.p
+	defer p1.close()
+	r2 := <-p2Ch
+	if r2.err != nil {
+		t.Fatal(r2.err)
+	}
+	p2 := r2.p
+	defer p2.close()
+
+	var root *coordinator
+	select {
+	case err := <-coordErr:
+		t.Fatal(err)
+	case root = <-coordCh:
+		defer root.close()
+	case <-time.After(time.Second):
+		t.Fatal("coordinator rendezvous timed out")
+	}
+
+	gotRoot := make(chan error, 1)
+	gotPeer2 := make(chan error, 1)
+	root.startReader(cfgs[0], func(origin int, reason string) {
+		gotRoot <- formatPeerAbort(origin, reason)
+	})
+	p1.startReader(cfgs[1], p1.incarnation, nil)
+	p2.startReader(cfgs[2], p2.incarnation, func(origin int, reason string) {
+		gotPeer2 <- formatPeerAbort(origin, reason)
+	})
+
+	if err := p1.sendAbort(cfgs[1], 1, "stall timeout"); err != nil {
+		t.Fatalf("p1.sendAbort: %v", err)
+	}
+
+	for name, ch := range map[string]<-chan error{"rank0": gotRoot, "rank2": gotPeer2} {
+		select {
+		case err := <-ch:
+			if !errors.Is(err, ErrPeerAborted) {
+				t.Fatalf("%s abort err = %v, want ErrPeerAborted", name, err)
+			}
+		case <-time.After(time.Second):
+			t.Fatalf("%s did not receive relayed abort", name)
+		}
+	}
+}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 )
 
 // wireCompletion is the transport-neutral view of a single RDMA work completion.
@@ -39,6 +40,15 @@ type wireTransport interface {
 	postDirectRecv(offset, length int, id uint64) error
 	postDirectSend(offset, length int, id uint64) error
 	poll(ctx context.Context, maxCompletions int) ([]wireCompletion, error)
+}
+
+// multiWireTransport extends wireTransport with non-blocking polling so a
+// single locked OS thread can interleave multiple RDMA wires (for example dual
+// Thunderbolt 5 cables) without goroutine wakeup or channel sync overhead.
+type multiWireTransport interface {
+	wireTransport
+	pollOnce(maxCompletions int) ([]wireCompletion, error)
+	checkStall(ctx context.Context, deadline time.Time, deadlineChecked bool) (time.Time, bool, error)
 }
 
 // chunkConsumer processes one completed receive chunk directly out of the
@@ -174,7 +184,7 @@ func driveWire[T wireTransport, C chunkConsumer](ctx context.Context, t T, consu
 	if len(src) == 0 {
 		return nil
 	}
-	if chunkCountFor(len(src), t.slotBytes()) == 1 {
+	if len(src) <= t.slotBytes() {
 		return driveOneChunk(ctx, t, consume, src, base)
 	}
 	return drivePipeline(ctx, t, consume, src, base, false, false)
@@ -188,22 +198,23 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		return err
 	}
 	peer := t.peerID()
+	if peer < 0 || peer > workIDPeerMax {
+		return t.failWire(fmt.Errorf("work peer %d: %w", peer, ErrProtocol))
+	}
 	n := len(src)
-	recvID, err := workID{Epoch: epoch, Peer: peer, Kind: workRecv, Slot: 0, Generation: 0}.encode()
-	if err != nil {
-		return t.failWire(err)
-	}
-	sendID, err := workID{Epoch: epoch, Peer: peer, Kind: workSend, Slot: 0, Generation: 0}.encode()
-	if err != nil {
-		return t.failWire(err)
-	}
+	// Slot=0, Generation=0 are fixed on the single-chunk path.
+	idBase := uint64(epoch)<<32 | uint64(peer)<<20
+	recvID := idBase | uint64(workRecv)<<18
+	sendID := idBase | uint64(workSend)<<18
+	directRecv := t.hasDirectRecv()
+	directSend := t.hasDirectSend()
 	sink := activeWireSpans
 	var sp wireSpanSample
 	var t0, t1 uint64
 	if sink != nil {
 		t0 = sink.nowNS()
 	}
-	if t.hasDirectRecv() {
+	if directRecv {
 		if err := t.postDirectRecv(0, n, recvID); err != nil {
 			return t.failWire(fmt.Errorf("post direct recv chunk 0: %w", err))
 		}
@@ -217,7 +228,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		sp.postRecvNS = t1 - t0
 		t0 = t1
 	}
-	if t.hasDirectSend() {
+	if directSend {
 		if err := t.postDirectSend(0, n, sendID); err != nil {
 			return t.failWire(fmt.Errorf("post direct send chunk 0: %w", err))
 		}
@@ -244,7 +255,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 	}
 	seenSend := false
 	seenRecv := false
-	consumed := t.hasDirectRecv()
+	consumed := directRecv
 	for !seenSend || !seenRecv {
 		need := 2
 		if seenSend || seenRecv {
@@ -256,7 +267,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		wrs, err := t.poll(ctx, need)
 		if err != nil {
 			return t.failWire(fmt.Errorf("poll single chunk (n=%d seenSend=%v seenRecv=%v directSend=%v directRecv=%v): %w",
-				n, seenSend, seenRecv, t.hasDirectSend(), t.hasDirectRecv(), err))
+				n, seenSend, seenRecv, directSend, directRecv, err))
 		}
 		if sink != nil {
 			sp.pollWaitNS += sink.nowNS() - t0
@@ -575,4 +586,135 @@ func wireRecv[T wireTransport](ctx context.Context, t T, dst []byte) error {
 		return nil
 	}
 	return drivePipeline(ctx, t, copyConsumer{dst: dst}, dst, 0, true, false)
+}
+
+const (
+	multiWirePollCheckInterval = 256
+	multiWirePollSpinLimit     = 1 << 16
+	multiWirePollBackoffSleep  = 10 * time.Microsecond
+)
+
+// driveMultiWire exchanges striped payloads across up to jacclMeshMaxWires
+// links concurrently from a single caller thread. Receives are armed across
+// every active wire before any sends are posted, and completions are polled in
+// one tight round-robin loop with zero heap allocations.
+func driveMultiWire[T multiWireTransport, C chunkConsumer](ctx context.Context, wires []T, consumers []C, srcs [][]byte) error {
+	if len(wires) == 0 {
+		return nil
+	}
+	if len(wires) > jacclMeshMaxWires || len(consumers) != len(wires) || len(srcs) != len(wires) {
+		return fmt.Errorf("multi-wire dispatch: wires=%d consumers=%d srcs=%d: %w", len(wires), len(consumers), len(srcs), ErrProtocol)
+	}
+	var pipes [jacclMeshMaxWires]wirePipeline[T, C]
+	var deadlines [jacclMeshMaxWires]time.Time
+	var deadlineChecked [jacclMeshMaxWires]bool
+	active := 0
+	for i := range wires {
+		if len(srcs[i]) == 0 {
+			continue
+		}
+		t := wires[i]
+		slotStride := t.slotBytes()
+		chunkSize := pipelineChunkSize(slotStride, len(srcs[i]))
+		chunks := chunkCountFor(len(srcs[i]), chunkSize)
+		if chunks > workIDGenerationMax+1 {
+			return fmt.Errorf("wire %d payload needs %d chunks (max %d): %w", i, chunks, workIDGenerationMax+1, ErrProtocol)
+		}
+		pipes[active] = wirePipeline[T, C]{
+			t:          t,
+			consume:    consumers[i],
+			payload:    srcs[i],
+			slotStride: slotStride,
+			chunkSize:  chunkSize,
+			chunks:     chunks,
+			credit:     nativeSendCredit,
+		}
+		active++
+	}
+	if active == 0 {
+		return nil
+	}
+	failAll := func(err error) error {
+		for w := range active {
+			pipes[w].t.failWire(err)
+		}
+		return err
+	}
+	for w := range active {
+		epoch, err := pipes[w].t.beginOp()
+		if err != nil {
+			return failAll(err)
+		}
+		pipes[w].epoch = epoch
+		pipes[w].peer = pipes[w].t.peerID()
+	}
+	// Arm receives across every wire before posting any sends (I5).
+	for w := range active {
+		if err := pipes[w].armReceives(); err != nil {
+			return failAll(err)
+		}
+	}
+	for w := range active {
+		if err := pipes[w].postSends(ctx); err != nil {
+			return failAll(err)
+		}
+	}
+	remaining := active
+	for spins := 0; remaining > 0; {
+		progressed := false
+		for w := range active {
+			p := &pipes[w]
+			inflight := p.inFlight()
+			if inflight == 0 {
+				continue
+			}
+			batch := min(inflight, 2*nativeSlotDepth)
+			wrs, err := p.t.pollOnce(batch)
+			if err != nil {
+				return failAll(fmt.Errorf("wire %d poll: %w (%s)", w, err, p.describeOutstanding()))
+			}
+			if len(wrs) == 0 {
+				continue
+			}
+			progressed = true
+			deadlineChecked[w] = false
+			deadlines[w] = time.Time{}
+			for _, wr := range wrs {
+				if err := p.apply(wr); err != nil {
+					return failAll(fmt.Errorf("wire %d: %w", w, err))
+				}
+			}
+			if err := p.advance(ctx); err != nil {
+				return failAll(fmt.Errorf("wire %d: %w", w, err))
+			}
+			if p.inFlight() == 0 {
+				if p.recvDone != p.chunks || p.sendDone != p.chunks {
+					return failAll(fmt.Errorf("wire %d exchange ended unfinished: %s: %w", w, p.describeOutstanding(), ErrProtocol))
+				}
+				remaining--
+			}
+		}
+		if progressed {
+			spins = 0
+			continue
+		}
+		spins++
+		if spins&(multiWirePollCheckInterval-1) != 0 {
+			continue
+		}
+		for w := range active {
+			if pipes[w].inFlight() == 0 {
+				continue
+			}
+			var err error
+			deadlines[w], deadlineChecked[w], err = pipes[w].t.checkStall(ctx, deadlines[w], deadlineChecked[w])
+			if err != nil {
+				return failAll(fmt.Errorf("wire %d poll: %w (%s)", w, err, pipes[w].describeOutstanding()))
+			}
+		}
+		if spins >= multiWirePollSpinLimit {
+			time.Sleep(multiWirePollBackoffSleep)
+		}
+	}
+	return nil
 }

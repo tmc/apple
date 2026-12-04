@@ -54,27 +54,35 @@ TEXT ·reduceFloat16SumNEON(SB), NOSPLIT, $0-48
 	MOVD dst_len+8(FP), R1
 	MOVD src_base+24(FP), R2
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT tail32
-	VLD1 (R0), [V0.B16, V1.B16, V2.B16, V3.B16]
-	VLD1.P 64(R2), [V4.B16, V5.B16, V6.B16, V7.B16]
+	FLDPQ (R0), (F0, F1)
+	FLDPQ 32(R0), (F2, F3)
+	FLDPQ (R2), (F4, F5)
+	FLDPQ 32(R2), (F6, F7)
+	ADD $64, R2
 	WORD $0x4e441400 // fadd.8h v0, v0, v4
 	WORD $0x4e451421 // fadd.8h v1, v1, v5
 	WORD $0x4e461442 // fadd.8h v2, v2, v6
 	WORD $0x4e471463 // fadd.8h v3, v3, v7
-	VST1.P [V0.B16, V1.B16, V2.B16, V3.B16], 64(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F0, F1), (R0)
+	FSTPQ (F2, F3), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 tail32:
 	CMP $32, R1
 	BLT done
-	VLD1 (R0), [V0.B16, V1.B16]
-	VLD1.P 32(R2), [V2.B16, V3.B16]
+	FLDPQ (R0), (F0, F1)
+	FLDPQ (R2), (F2, F3)
 	WORD $0x4e421400 // fadd.8h v0, v0, v2
 	WORD $0x4e431421 // fadd.8h v1, v1, v3
-	VST1.P [V0.B16, V1.B16], 32(R0)
+	FSTPQ (F0, F1), (R0)
 
 done:
 	RET
@@ -89,27 +97,36 @@ TEXT ·fuseFloat16SumNEON(SB), NOSPLIT, $0-72
 	MOVD a_base+24(FP), R2
 	MOVD b_base+48(FP), R3
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT tail32
-	VLD1.P 64(R2), [V0.B16, V1.B16, V2.B16, V3.B16]
-	VLD1.P 64(R3), [V4.B16, V5.B16, V6.B16, V7.B16]
+	FLDPQ (R2), (F0, F1)
+	FLDPQ 32(R2), (F2, F3)
+	FLDPQ (R3), (F4, F5)
+	FLDPQ 32(R3), (F6, F7)
+	ADD $64, R2
+	ADD $64, R3
 	WORD $0x4e441400 // fadd.8h v0, v0, v4
 	WORD $0x4e451421 // fadd.8h v1, v1, v5
 	WORD $0x4e461442 // fadd.8h v2, v2, v6
 	WORD $0x4e471463 // fadd.8h v3, v3, v7
-	VST1.P [V0.B16, V1.B16, V2.B16, V3.B16], 64(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F0, F1), (R0)
+	FSTPQ (F2, F3), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 tail32:
 	CMP $32, R1
 	BLT done
-	VLD1.P 32(R2), [V0.B16, V1.B16]
-	VLD1.P 32(R3), [V2.B16, V3.B16]
+	FLDPQ (R2), (F0, F1)
+	FLDPQ (R3), (F2, F3)
 	WORD $0x4e421400 // fadd.8h v0, v0, v2
 	WORD $0x4e431421 // fadd.8h v1, v1, v3
-	VST1.P [V0.B16, V1.B16], 32(R0)
+	FSTPQ (F0, F1), (R0)
 
 done:
 	RET
@@ -425,14 +442,14 @@ TEXT ·reduceBFloat16SumBF16(SB), NOSPLIT, $0-48
 	MOVD dst_len+8(FP), R1
 	MOVD src_base+24(FP), R2
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT loop32
-	VLD1 (R0), [V2.B16, V3.B16]
-	ADD $32, R0, R4
-	VLD1 (R4), [V6.B16, V7.B16]
-	VLD1.P 32(R2), [V4.B16, V5.B16]
-	VLD1.P 32(R2), [V24.B16, V25.B16]
+	FLDPQ (R0), (F2, F3)
+	FLDPQ 32(R0), (F6, F7)
+	FLDPQ (R2), (F4, F5)
+	FLDPQ 32(R2), (F24, F25)
+	ADD $64, R2
 	WORD $0x6e613850 // shll2.4s v16, v2, #16
 	WORD $0x2e613842 // shll.4s  v2,  v2, #16
 	WORD $0x6e613891 // shll2.4s v17, v4, #16
@@ -465,16 +482,21 @@ loop64:
 	WORD $0x4ea16b46 // bfcvtn2.8h v6, v26
 	WORD $0x0ea168e7 // bfcvtn.4h  v7, v7
 	WORD $0x4ea16b87 // bfcvtn2.8h v7, v28
-	VST1.P [V2.B16, V3.B16], 32(R0)
-	VST1.P [V6.B16, V7.B16], 32(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F2, F3), (R0)
+	FSTPQ (F6, F7), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 loop32:
 	CMP $32, R1
 	BLT tail16
-	VLD1 (R0), [V2.B16, V3.B16]
-	VLD1.P 32(R2), [V4.B16, V5.B16]
+	FLDPQ (R0), (F2, F3)
+	FLDPQ (R2), (F4, F5)
+	ADD $32, R2
 	WORD $0x6e613850 // shll2.4s v16, v2, #16
 	WORD $0x2e613842 // shll.4s  v2,  v2, #16
 	WORD $0x6e613891 // shll2.4s v17, v4, #16
@@ -491,9 +513,10 @@ loop32:
 	WORD $0x4ea16a02 // bfcvtn2.8h v2, v16
 	WORD $0x0ea16863 // bfcvtn.4h  v3, v3
 	WORD $0x4ea16a43 // bfcvtn2.8h v3, v18
-	VST1.P [V2.B16, V3.B16], 32(R0)
+	FSTPQ (F2, F3), (R0)
+	ADD $32, R0
 	SUB $32, R1
-	B loop32
+	CBZ R1, done
 
 tail16:
 	CMP $16, R1
@@ -523,13 +546,15 @@ TEXT ·fuseBFloat16SumBF16(SB), NOSPLIT, $0-72
 	MOVD a_base+24(FP), R2
 	MOVD b_base+48(FP), R3
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT loop32
-	VLD1.P 32(R2), [V2.B16, V3.B16]
-	VLD1.P 32(R2), [V6.B16, V7.B16]
-	VLD1.P 32(R3), [V4.B16, V5.B16]
-	VLD1.P 32(R3), [V24.B16, V25.B16]
+	FLDPQ (R2), (F2, F3)
+	FLDPQ 32(R2), (F6, F7)
+	FLDPQ (R3), (F4, F5)
+	FLDPQ 32(R3), (F24, F25)
+	ADD $64, R2
+	ADD $64, R3
 	WORD $0x6e613850 // shll2.4s v16, v2, #16
 	WORD $0x2e613842 // shll.4s  v2,  v2, #16
 	WORD $0x6e613891 // shll2.4s v17, v4, #16
@@ -562,16 +587,22 @@ loop64:
 	WORD $0x4ea16b46 // bfcvtn2.8h v6, v26
 	WORD $0x0ea168e7 // bfcvtn.4h  v7, v7
 	WORD $0x4ea16b87 // bfcvtn2.8h v7, v28
-	VST1.P [V2.B16, V3.B16], 32(R0)
-	VST1.P [V6.B16, V7.B16], 32(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F2, F3), (R0)
+	FSTPQ (F6, F7), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 loop32:
 	CMP $32, R1
 	BLT tail16
-	VLD1.P 32(R2), [V2.B16, V3.B16]
-	VLD1.P 32(R3), [V4.B16, V5.B16]
+	FLDPQ (R2), (F2, F3)
+	FLDPQ (R3), (F4, F5)
+	ADD $32, R2
+	ADD $32, R3
 	WORD $0x6e613850 // shll2.4s v16, v2, #16
 	WORD $0x2e613842 // shll.4s  v2,  v2, #16
 	WORD $0x6e613891 // shll2.4s v17, v4, #16
@@ -588,9 +619,10 @@ loop32:
 	WORD $0x4ea16a02 // bfcvtn2.8h v2, v16
 	WORD $0x0ea16863 // bfcvtn.4h  v3, v3
 	WORD $0x4ea16a43 // bfcvtn2.8h v3, v18
-	VST1.P [V2.B16, V3.B16], 32(R0)
+	FSTPQ (F2, F3), (R0)
+	ADD $32, R0
 	SUB $32, R1
-	B loop32
+	CBZ R1, done
 
 tail16:
 	CMP $16, R1
@@ -968,27 +1000,35 @@ TEXT ·reduceFloat32SumNEON(SB), NOSPLIT, $0-48
 	MOVD dst_len+8(FP), R1
 	MOVD src_base+24(FP), R2
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT tail32
-	VLD1 (R0), [V0.S4, V1.S4, V2.S4, V3.S4]
-	VLD1.P 64(R2), [V4.S4, V5.S4, V6.S4, V7.S4]
+	FLDPQ (R0), (F0, F1)
+	FLDPQ 32(R0), (F2, F3)
+	FLDPQ (R2), (F4, F5)
+	FLDPQ 32(R2), (F6, F7)
+	ADD $64, R2
 	WORD $0x4e24d400 // fadd.4s v0, v0, v4
 	WORD $0x4e25d421 // fadd.4s v1, v1, v5
 	WORD $0x4e26d442 // fadd.4s v2, v2, v6
 	WORD $0x4e27d463 // fadd.4s v3, v3, v7
-	VST1.P [V0.S4, V1.S4, V2.S4, V3.S4], 64(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F0, F1), (R0)
+	FSTPQ (F2, F3), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 tail32:
 	CMP $32, R1
 	BLT done
-	VLD1 (R0), [V0.S4, V1.S4]
-	VLD1.P 32(R2), [V2.S4, V3.S4]
+	FLDPQ (R0), (F0, F1)
+	FLDPQ (R2), (F2, F3)
 	WORD $0x4e22d400 // fadd.4s v0, v0, v2
 	WORD $0x4e23d421 // fadd.4s v1, v1, v3
-	VST1.P [V0.S4, V1.S4], 32(R0)
+	FSTPQ (F0, F1), (R0)
 
 done:
 	RET
@@ -1003,27 +1043,36 @@ TEXT ·fuseFloat32SumNEON(SB), NOSPLIT, $0-72
 	MOVD a_base+24(FP), R2
 	MOVD b_base+48(FP), R3
 
+	SUBS $64, R1
+	BLT end64
 loop64:
-	CMP $64, R1
-	BLT tail32
-	VLD1.P 64(R2), [V0.S4, V1.S4, V2.S4, V3.S4]
-	VLD1.P 64(R3), [V4.S4, V5.S4, V6.S4, V7.S4]
+	FLDPQ (R2), (F0, F1)
+	FLDPQ 32(R2), (F2, F3)
+	FLDPQ (R3), (F4, F5)
+	FLDPQ 32(R3), (F6, F7)
+	ADD $64, R2
+	ADD $64, R3
 	WORD $0x4e24d400 // fadd.4s v0, v0, v4
 	WORD $0x4e25d421 // fadd.4s v1, v1, v5
 	WORD $0x4e26d442 // fadd.4s v2, v2, v6
 	WORD $0x4e27d463 // fadd.4s v3, v3, v7
-	VST1.P [V0.S4, V1.S4, V2.S4, V3.S4], 64(R0)
-	SUB $64, R1
-	B loop64
+	FSTPQ (F0, F1), (R0)
+	FSTPQ (F2, F3), 32(R0)
+	ADD $64, R0
+	SUBS $64, R1
+	BGE loop64
+end64:
+	ADDS $64, R1
+	BEQ done
 
 tail32:
 	CMP $32, R1
 	BLT done
-	VLD1.P 32(R2), [V0.S4, V1.S4]
-	VLD1.P 32(R3), [V2.S4, V3.S4]
+	FLDPQ (R2), (F0, F1)
+	FLDPQ (R3), (F2, F3)
 	WORD $0x4e22d400 // fadd.4s v0, v0, v2
 	WORD $0x4e23d421 // fadd.4s v1, v1, v3
-	VST1.P [V0.S4, V1.S4], 32(R0)
+	FSTPQ (F0, F1), (R0)
 
 done:
 	RET

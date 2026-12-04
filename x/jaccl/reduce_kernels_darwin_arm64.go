@@ -30,7 +30,9 @@ func reduceFloat16Sum(dst, src []byte) {
 	if n != 0 {
 		reduceFloat16SumNEON(dst[:n], src[:n])
 	}
-	reduceFloat16SumScalar(dst[n:], src[n:])
+	if n < len(src) {
+		reduceFloat16SumScalar(dst[n:], src[n:])
+	}
 }
 
 func fuseFloat16Sum(dst, a, b []byte) {
@@ -38,7 +40,9 @@ func fuseFloat16Sum(dst, a, b []byte) {
 	if n != 0 {
 		fuseFloat16SumNEON(dst[:n], a[:n], b[:n])
 	}
-	fuseFloat16SumScalar(dst[n:], a[n:], b[n:])
+	if n < len(a) {
+		fuseFloat16SumScalar(dst[n:], a[n:], b[n:])
+	}
 }
 
 func reduceFloat16Max(dst, src []byte) {
@@ -82,7 +86,9 @@ func reduceBFloat16Sum(dst, src []byte) {
 			reduceBFloat16SumNEON(dst[:n], src[:n])
 		}
 	}
-	reduceBFloat16SumScalar(dst[n:], src[n:])
+	if n < len(src) {
+		reduceBFloat16SumScalar(dst[n:], src[n:])
+	}
 }
 
 func fuseBFloat16Sum(dst, a, b []byte) {
@@ -94,7 +100,9 @@ func fuseBFloat16Sum(dst, a, b []byte) {
 			fuseBFloat16SumNEON(dst[:n], a[:n], b[:n])
 		}
 	}
-	fuseBFloat16SumScalar(dst[n:], a[n:], b[n:])
+	if n < len(a) {
+		fuseBFloat16SumScalar(dst[n:], a[n:], b[n:])
+	}
 }
 
 func reduceBFloat16Max(dst, src []byte) {
@@ -134,7 +142,9 @@ func reduceFloat32Sum(dst, src []byte) {
 	if n != 0 {
 		reduceFloat32SumNEON(dst[:n], src[:n])
 	}
-	reduceFloat32SumScalar(dst[n:], src[n:])
+	if n < len(src) {
+		reduceFloat32SumScalar(dst[n:], src[n:])
+	}
 }
 
 func fuseFloat32Sum(dst, a, b []byte) {
@@ -142,7 +152,9 @@ func fuseFloat32Sum(dst, a, b []byte) {
 	if n != 0 {
 		fuseFloat32SumNEON(dst[:n], a[:n], b[:n])
 	}
-	fuseFloat32SumScalar(dst[n:], a[n:], b[n:])
+	if n < len(a) {
+		fuseFloat32SumScalar(dst[n:], a[n:], b[n:])
+	}
 }
 
 func reduceFloat32Max(dst, src []byte) {

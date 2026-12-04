@@ -97,7 +97,7 @@ func (c *coordinator) agree(ctx context.Context, cfg Config, epoch uint32, local
 		return err
 	}
 	for rank, peer := range c.peers {
-		frame, err := readControlFrameContext(ctx, peer.conn)
+		frame, err := peer.readFrame(ctx)
 		if err != nil {
 			return fmt.Errorf("read rank %d operation: %w", rank, err)
 		}
@@ -167,7 +167,7 @@ func (p *controlPeer) agree(ctx context.Context, cfg Config, epoch uint32, local
 	}); err != nil {
 		return fmt.Errorf("send operation: %w", err)
 	}
-	frame, err := readControlFrameContext(ctx, p.conn)
+	frame, err := p.readFrame(ctx)
 	if err != nil {
 		return fmt.Errorf("read operation acknowledgement: %w", err)
 	}

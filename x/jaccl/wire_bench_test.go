@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"runtime/metrics"
 	"runtime/pprof"
 	"sort"
 	"strconv"
@@ -540,6 +541,39 @@ func runWireBenchSweep(
 	procs int,
 ) error {
 	useMmap := os.Getenv("JACCL_BENCH_MMAP") == "1"
+
+	// Untimed throwaway pre-sweep (64 KiB float32 x 500 ops) matching
+	// upstream_wire_bench.cpp so neither CPU DVFS nor the Thunderbolt RDMA
+	// link starts the first timed cell cold.
+	{
+		const (
+			preBytes = 64 << 10
+			preIters = 500
+		)
+		preSrc, freePreSrc, err := allocWireBenchBuffer(preBytes, false)
+		if err != nil {
+			return fmt.Errorf("pre-sweep src: %w", err)
+		}
+		preDst, freePreDst, err := allocWireBenchBuffer(preBytes, false)
+		if err != nil {
+			freePreSrc()
+			return fmt.Errorf("pre-sweep dst: %w", err)
+		}
+		fillWireBenchBuffer(preSrc, Float32, float32(group.Rank()+1)+0.25)
+		for i := range preIters {
+			if err := runWireBenchCollective(ctx, group, "allsum", preDst, preSrc, Float32); err != nil {
+				freePreDst()
+				freePreSrc()
+				return fmt.Errorf("pre-sweep[%d]: %w", i, err)
+			}
+		}
+		freePreDst()
+		freePreSrc()
+		if err := group.Barrier(ctx); err != nil {
+			return fmt.Errorf("pre-sweep barrier: %w", err)
+		}
+	}
+
 	for _, dt := range dtypes {
 		for _, sz := range sizes {
 			func() {
@@ -600,21 +634,21 @@ func runWireBenchSweep(
 					}
 				}
 
-				// Warmup and pre-barrier stay strictly outside timing.
+				// Warmup stays strictly outside timing.
 				for wi := range warmup {
 					if err := runWireBenchCollective(ctx, group, op, dst, src, dt.dtype); err != nil {
 						t.Fatalf("%s/%s warmup[%d] rank=%d: %v", dt.name, sz.name, wi, group.Rank(), err)
 					}
 				}
-				if err := group.Barrier(ctx); err != nil {
-					t.Fatalf("%s/%s pre-barrier: %v", dt.name, sz.name, err)
-				}
 
 				samples := make([]time.Duration, iters)
-
-				// Pre-quiesce GC before reading MemStats so background runtime
-				// activity does not introduce allocs/op noise.
-				runtime.GC()
+				gapUS := wireBenchPositiveIntEnv("JACCL_BENCH_GAP_US")
+				// Tiny 1-element Float32 RDMA AllSum buffer used for the
+				// post-pre-barrier RDMA sync and (when gapUS > 0) the
+				// post-sleep RDMA barrier so neither GC/TCP exit skew nor peer
+				// sleep oversleep lands in a timed op.
+				syncSrc := make([]byte, 4)
+				syncDst := make([]byte, 4)
 
 				var cpuFile *os.File
 				if cpuProfileDir != "" {
@@ -640,21 +674,47 @@ func runWireBenchSweep(
 					}
 				}
 
-				var msBefore, msAfter runtime.MemStats
-				runtime.ReadMemStats(&msBefore)
-
 				var spanSink *wireSpanSink
 				if os.Getenv("JACCL_WIRE_SPANS") == "1" {
 					spanSink = newWireSpanSink(iters)
 					activeWireSpans = spanSink
 				}
 
-				gapUS := wireBenchPositiveIntEnv("JACCL_BENCH_GAP_US")
+				// Pre-quiesce GC strictly before the pre-barrier so STW pauses
+				// do not skew iter=0 across ranks.
+				runtime.GC()
+
+				if err := group.Barrier(ctx); err != nil {
+					t.Fatalf("%s/%s pre-barrier: %v", dt.name, sz.name, err)
+				}
+
+				// Read cumulative allocation count via runtime/metrics (no STW,
+				// 0 allocs) after the TCP pre-barrier so Barrier allocs are
+				// excluded and no STW pause precedes iter=0.
+				allocSample := [1]metrics.Sample{{Name: "/gc/heap/allocs:objects"}}
+				metrics.Read(allocSample[:])
+				allocsBefore := allocSample[0].Value.Uint64()
+
+				// Final untimed 4-byte RDMA sync so both ranks enter iter=0
+				// aligned (matching C++ group->barrier() over RDMA).
+				if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+					activeWireSpans = nil
+					t.Fatalf("%s/%s pre-sync allsum_4B: %v", dt.name, sz.name, err)
+				}
+
+				promosBefore := wireQoSPromotionCount()
+				var gapBarrierPromos uint64
 				if rec != nil {
 					spanName := op + "_" + sz.name
 					for i := 0; i < iters; i++ {
 						if gapUS > 0 && i > 0 {
 							time.Sleep(time.Duration(gapUS) * time.Microsecond)
+							bp := wireQoSPromotionCount()
+							if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+								activeWireSpans = nil
+								t.Fatalf("%s/%s iter %d gap-barrier allsum_4B: %v", dt.name, sz.name, i, err)
+							}
+							gapBarrierPromos += wireQoSPromotionCount() - bp
 						}
 						sp := rec.BeginSignpost(spanName, nil)
 						start := time.Now()
@@ -670,6 +730,12 @@ func runWireBenchSweep(
 					for i := 0; i < iters; i++ {
 						if gapUS > 0 && i > 0 {
 							time.Sleep(time.Duration(gapUS) * time.Microsecond)
+							bp := wireQoSPromotionCount()
+							if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+								activeWireSpans = nil
+								t.Fatalf("%s/%s iter %d gap-barrier allsum_4B: %v", dt.name, sz.name, i, err)
+							}
+							gapBarrierPromos += wireQoSPromotionCount() - bp
 						}
 						start := time.Now()
 						if err := runWireBenchCollective(ctx, group, op, dst, src, dt.dtype); err != nil {
@@ -679,9 +745,12 @@ func runWireBenchSweep(
 						samples[i] = time.Since(start)
 					}
 				}
+				promosTotal := wireQoSPromotionCount() - promosBefore
+				promosTimed := promosTotal - gapBarrierPromos
 				activeWireSpans = nil
 
-				runtime.ReadMemStats(&msAfter)
+				metrics.Read(allocSample[:])
+				allocsAfter := allocSample[0].Value.Uint64()
 				if spanSink != nil && group.Rank() == 0 {
 					ss := spanSink.summarize()
 					t.Logf("wire_spans op=%s dtype=%s size=%s n=%d post_recv_ns=%d stage_copy_ns=%d post_send_ns=%d poll_wait_ns=%d reduce_ns=%d sum_ns=%d",
@@ -730,7 +799,7 @@ func runWireBenchSweep(
 					t.Fatalf("%s/%s verify dst: %v", dt.name, sz.name, err)
 				}
 
-				allocsPerOp := float64(msAfter.Mallocs-msBefore.Mallocs) / float64(iters)
+				allocsPerOp := float64(allocsAfter-allocsBefore) / float64(iters)
 				if memProfileDir != "" {
 					runtime.GC()
 					mp := filepath.Join(memProfileDir, fmt.Sprintf("mem_%s_%s_%s_rank%d.pprof", topo, dt.name, sz.name, group.Rank()))
@@ -762,7 +831,7 @@ func runWireBenchSweep(
 				if group.Rank() == 0 {
 					fmt.Println(formatBenchstatLine(op, topo, dt.name, sz.name, group.Size(), procs, iters, summary))
 				}
-				t.Logf("wire_bench op=%s topo=%s dtype=%s rank=%d size=%d bytes=%s iters=%d mean_us=%.2f p50_us=%.2f p95_us=%.2f p99_us=%.2f max_us=%.2f busbw_GBs=%.3f allocs_op=%.2f",
+				t.Logf("wire_bench op=%s topo=%s dtype=%s rank=%d size=%d bytes=%s iters=%d mean_us=%.2f p50_us=%.2f p95_us=%.2f p99_us=%.2f max_us=%.2f busbw_GBs=%.3f allocs_op=%.2f gap_us=%d gap_barrier=allsum_4B qos_promos=%d qos_promos_total=%d",
 					wireBenchOpName(op), topo, dt.name, group.Rank(), group.Size(), sz.name, iters,
 					float64(summary.mean.Nanoseconds())/1e3,
 					float64(summary.p50.Nanoseconds())/1e3,
@@ -771,6 +840,9 @@ func runWireBenchSweep(
 					float64(summary.max.Nanoseconds())/1e3,
 					summary.busbw,
 					summary.allocs,
+					gapUS,
+					promosTimed,
+					promosTotal,
 				)
 			}()
 		}
@@ -914,6 +986,469 @@ func TestWireBenchStats(t *testing.T) {
 		fillWireBenchBuffer(buf, dt.dtype, 3.5)
 		if err := verifyWireBenchDst("allsum", buf, len(buf), dt.dtype, 2); err != nil {
 			t.Fatalf("%s verify failed: %v", dt.name, err)
+		}
+	}
+}
+
+const (
+	llmDecodeLayers      = 80
+	llmDecodeOpsPerLayer = 2
+	llmDecodeOpsPerToken = llmDecodeLayers * llmDecodeOpsPerLayer // 160 AllSum ops/token
+)
+
+type llmBenchCase struct {
+	shape  string
+	name   string
+	bytes  int
+	iters  int
+	warmup int
+}
+
+var llmDecodeCases = []llmBenchCase{
+	{shape: "70B_b1", name: "16KiB", bytes: 16 << 10, iters: llmDecodeOpsPerToken, warmup: 16},
+	{shape: "70B_b4", name: "64KiB", bytes: 64 << 10, iters: llmDecodeOpsPerToken, warmup: 16},
+	{shape: "70B_b8", name: "128KiB", bytes: 128 << 10, iters: llmDecodeOpsPerToken, warmup: 16},
+}
+
+var llmPrefillCases = []llmBenchCase{
+	{shape: "seq256_d8192", name: "4MiB", bytes: 4 << 20, iters: 20, warmup: 5},
+	{shape: "seq1024_d8192", name: "16MiB", bytes: 16 << 20, iters: 10, warmup: 5},
+}
+
+var llmMoEP2PCases = []llmBenchCase{
+	{shape: "ep_256KiB", name: "256KiB", bytes: 256 << 10, iters: 50, warmup: 10},
+	{shape: "ep_1MiB", name: "1MiB", bytes: 1 << 20, iters: 30, warmup: 5},
+}
+
+func parseLLMDecodeGaps(raw string) ([]int, error) {
+	if strings.TrimSpace(raw) == "" {
+		return []int{0, 200}, nil
+	}
+	var gaps []int
+	for _, tok := range strings.Split(raw, ",") {
+		s := strings.TrimSpace(tok)
+		if s == "" {
+			continue
+		}
+		v, err := strconv.Atoi(s)
+		if err != nil || v < 0 {
+			return nil, fmt.Errorf("invalid JACCL_LLM_GAP_US entry %q: want non-negative integer", tok)
+		}
+		gaps = append(gaps, v)
+	}
+	if len(gaps) == 0 {
+		return nil, fmt.Errorf("JACCL_LLM_GAP_US produced empty set")
+	}
+	return gaps, nil
+}
+
+type llmBenchResult struct {
+	phase       string
+	shape       string
+	topo        string
+	sizeName    string
+	rank        int
+	ranks       int
+	ops         int
+	gapUS       int
+	summary     wireBenchSummary
+	commMsTok   float64
+	mrHits      uint64
+	mrFallbacks uint64
+	qosPromos   uint64
+}
+
+func formatLLMBenchLine(r llmBenchResult) string {
+	return fmt.Sprintf(
+		"llm_bench phase=%s shape=%s topo=%s dtype=bfloat16 rank=%d size=%d bytes=%s ops=%d gap_us=%d p50_us=%.2f p99_us=%.2f comm_ms_per_tok=%.3f busbw_GBs=%.3f allocs_op=%.2f mr_hits=%d mr_fallbacks=%d qos_promos=%d",
+		r.phase,
+		r.shape,
+		r.topo,
+		r.rank,
+		r.ranks,
+		r.sizeName,
+		r.ops,
+		r.gapUS,
+		float64(r.summary.p50.Nanoseconds())/1e3,
+		float64(r.summary.p99.Nanoseconds())/1e3,
+		r.commMsTok,
+		r.summary.busbw,
+		r.summary.allocs,
+		r.mrHits,
+		r.mrFallbacks,
+		r.qosPromos,
+	)
+}
+
+func runLLMPreSweep(ctx context.Context, group *Group) error {
+	const (
+		preBytes = 64 << 10
+		preIters = 500
+	)
+	preSrc, freePreSrc, err := allocWireBenchBuffer(preBytes, false)
+	if err != nil {
+		return fmt.Errorf("pre-sweep src: %w", err)
+	}
+	defer freePreSrc()
+	preDst, freePreDst, err := allocWireBenchBuffer(preBytes, false)
+	if err != nil {
+		return fmt.Errorf("pre-sweep dst: %w", err)
+	}
+	defer freePreDst()
+	fillWireBenchBuffer(preSrc, Float32, float32(group.Rank()+1)+0.25)
+	for i := range preIters {
+		if err := group.AllSum(ctx, preDst, preSrc, Float32); err != nil {
+			return fmt.Errorf("pre-sweep[%d]: %w", i, err)
+		}
+	}
+	if err := group.Barrier(ctx); err != nil {
+		return fmt.Errorf("pre-sweep barrier: %w", err)
+	}
+	return nil
+}
+
+// allocRegisteredLLMBuffers allocates page-aligned mmap src/dst buffers, faults
+// dst pages, registers both with group.RegisterBuffer, and synchronizes peers
+// with a Barrier so no rank sends a UC packet while its peer is registering.
+func allocRegisteredLLMBuffers(ctx context.Context, group *Group, size int, fillVal float32) (src, dst []byte, cleanup func(), err error) {
+	src, freeSrc, err := allocWireBenchBuffer(size, true)
+	if err != nil {
+		return nil, nil, nil, fmt.Errorf("mmap src: %w", err)
+	}
+	dst, freeDst, err := allocWireBenchBuffer(size, true)
+	if err != nil {
+		freeSrc()
+		return nil, nil, nil, fmt.Errorf("mmap dst: %w", err)
+	}
+	fillWireBenchBuffer(src, BFloat16, fillVal)
+	for i := 0; i < len(dst); i += 4096 {
+		dst[i] = 0
+	}
+	if err := group.RegisterBuffer(src); err != nil {
+		freeDst()
+		freeSrc()
+		return nil, nil, nil, fmt.Errorf("register src: %w", err)
+	}
+	if err := group.RegisterBuffer(dst); err != nil {
+		_ = group.UnregisterBuffer(src)
+		freeDst()
+		freeSrc()
+		return nil, nil, nil, fmt.Errorf("register dst: %w", err)
+	}
+	cleanup = func() {
+		_ = group.UnregisterBuffer(dst)
+		_ = group.UnregisterBuffer(src)
+		freeDst()
+		freeSrc()
+	}
+	if err := group.Barrier(ctx); err != nil {
+		cleanup()
+		return nil, nil, nil, fmt.Errorf("post-register barrier: %w", err)
+	}
+	return src, dst, cleanup, nil
+}
+
+// TestLLMDecodeBench exercises realistic multi-machine LLM serving RDMA
+// patterns gated by JACCL_LLM_BENCH=1:
+//   - Decode TP-2 (bf16): 80-layer x 2 AllSum = 160 ops/token at 16/64/128 KiB
+//     with configurable compute gap JACCL_LLM_GAP_US (default "0,200").
+//   - Prefill TP-2 (bf16): 4 MiB (seq=256, d=8192) and 16 MiB (seq=1024,
+//     d=8192) AllSum exercising multi-cable striping.
+//   - MoE Expert Parallelism P2P (bf16): 256 KiB and 1 MiB Send/Recv exchange.
+func TestLLMDecodeBench(t *testing.T) {
+	if os.Getenv("JACCL_LLM_BENCH") != "1" {
+		t.Skip("UNMEASURED: set JACCL_LLM_BENCH=1 for live LLM serving wire benchmarks")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+
+	topo := wireBenchTopo()
+	gaps, err := parseLLMDecodeGaps(os.Getenv("JACCL_LLM_GAP_US"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tokens := wireBenchPositiveIntEnv("JACCL_LLM_TOKENS")
+	if tokens == 0 {
+		tokens = 1
+	}
+
+	group, err := openWireBenchGroup(ctx, topo)
+	if err != nil {
+		t.Fatalf("open llm bench group: %v", err)
+	}
+	defer func() {
+		if err := group.Close(); err != nil {
+			t.Errorf("close llm bench group: %v", err)
+		}
+	}()
+
+	if os.Getenv("JACCL_BENCH_LATENCY_CRITICAL") == "1" {
+		guard, err := daemon.AcquireLatencyCritical("jaccl-llm-bench")
+		if err != nil {
+			t.Fatalf("AcquireLatencyCritical: %v", err)
+		}
+		defer func() { _ = guard.Close() }()
+	}
+
+	if err := runLLMPreSweep(ctx, group); err != nil {
+		t.Fatal(err)
+	}
+
+	syncSrc := make([]byte, 4)
+	syncDst := make([]byte, 4)
+	allocSample := [1]metrics.Sample{{Name: "/gc/heap/allocs:objects"}}
+	fillVal := float32(group.Rank()+1) + 0.25
+
+	runAllSumPhase := func(phase string, c llmBenchCase, iters, gapUS int) {
+		src, dst, cleanup, err := allocRegisteredLLMBuffers(ctx, group, c.bytes, fillVal)
+		if err != nil {
+			t.Fatalf("%s/%s: %v", phase, c.shape, err)
+		}
+		defer cleanup()
+
+		for wi := range c.warmup {
+			if err := group.AllSum(ctx, dst, src, BFloat16); err != nil {
+				t.Fatalf("%s/%s warmup[%d]: %v", phase, c.shape, wi, err)
+			}
+		}
+
+		samples := make([]time.Duration, iters)
+		runtime.GC()
+		if err := group.Barrier(ctx); err != nil {
+			t.Fatalf("%s/%s pre-barrier: %v", phase, c.shape, err)
+		}
+
+		metrics.Read(allocSample[:])
+		allocsBefore := allocSample[0].Value.Uint64()
+
+		if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+			t.Fatalf("%s/%s pre-sync allsum_4B: %v", phase, c.shape, err)
+		}
+
+		mrBefore, haveMR := wireBenchMRStats(group)
+		promosBefore := wireQoSPromotionCount()
+		var gapBarrierPromos uint64
+
+		for i := range iters {
+			if gapUS > 0 && i > 0 {
+				time.Sleep(time.Duration(gapUS) * time.Microsecond)
+				bp := wireQoSPromotionCount()
+				if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+					t.Fatalf("%s/%s iter %d gap-barrier allsum_4B: %v", phase, c.shape, i, err)
+				}
+				gapBarrierPromos += wireQoSPromotionCount() - bp
+			}
+			start := time.Now()
+			if err := group.AllSum(ctx, dst, src, BFloat16); err != nil {
+				t.Fatalf("%s/%s iter %d: %v", phase, c.shape, i, err)
+			}
+			samples[i] = time.Since(start)
+		}
+
+		promosTimed := (wireQoSPromotionCount() - promosBefore) - gapBarrierPromos
+		metrics.Read(allocSample[:])
+		allocsAfter := allocSample[0].Value.Uint64()
+
+		var mrHits, mrFallbacks uint64
+		if haveMR {
+			mrAfter, _ := wireBenchMRStats(group)
+			mrHits = mrAfter.Hits - mrBefore.Hits
+			mrFallbacks = mrAfter.Fallbacks - mrBefore.Fallbacks
+		}
+
+		if err := group.Barrier(ctx); err != nil {
+			t.Fatalf("%s/%s post-barrier: %v", phase, c.shape, err)
+		}
+		if err := verifyWireBenchDst("allsum", dst, c.bytes, BFloat16, group.Size()); err != nil {
+			t.Fatalf("%s/%s verify dst: %v", phase, c.shape, err)
+		}
+
+		allocsPerOp := float64(allocsAfter-allocsBefore) / float64(iters)
+		summary := summarizeWireBench(samples, c.bytes, group.Size(), allocsPerOp)
+		res := llmBenchResult{
+			phase:       phase,
+			shape:       c.shape,
+			topo:        topo,
+			sizeName:    c.name,
+			rank:        group.Rank(),
+			ranks:       group.Size(),
+			ops:         iters,
+			gapUS:       gapUS,
+			summary:     summary,
+			commMsTok:   float64(summary.mean.Nanoseconds()) * float64(llmDecodeOpsPerToken) / 1e6,
+			mrHits:      mrHits,
+			mrFallbacks: mrFallbacks,
+			qosPromos:   promosTimed,
+		}
+		line := formatLLMBenchLine(res)
+		if group.Rank() == 0 {
+			fmt.Println(line)
+		}
+		t.Log(line)
+	}
+
+	// Phase 1: Decode TP-2 (bf16), 80 layers x 2 AllSum = 160 ops/token.
+	for _, gapUS := range gaps {
+		for _, c := range llmDecodeCases {
+			runAllSumPhase("decode", c, tokens*c.iters, gapUS)
+		}
+	}
+
+	// Phase 2: Prefill TP-2 (bf16), 4 MiB and 16 MiB AllSum (2-cable striping).
+	for _, c := range llmPrefillCases {
+		runAllSumPhase("prefill", c, c.iters, 0)
+	}
+
+	// Phase 3: MoE Expert Parallelism P2P (bf16), Send/Recv ping-pong exchange.
+	if group.Size() != 2 {
+		t.Logf("llm_bench phase=moe_p2p skipped: requires 2 ranks, have %d", group.Size())
+		return
+	}
+	peer := 1 - group.Rank()
+	peerVal := float32(peer+1) + 0.25
+
+	exchangeP2P := func(dst, src []byte) error {
+		if group.Rank() == 0 {
+			if err := group.Send(ctx, peer, src); err != nil {
+				return err
+			}
+			return group.Recv(ctx, peer, dst)
+		}
+		if err := group.Recv(ctx, peer, dst); err != nil {
+			return err
+		}
+		return group.Send(ctx, peer, src)
+	}
+
+	for _, c := range llmMoEP2PCases {
+		func() {
+			src, dst, cleanup, err := allocRegisteredLLMBuffers(ctx, group, c.bytes, fillVal)
+			if err != nil {
+				t.Fatalf("moe_p2p/%s: %v", c.shape, err)
+			}
+			defer cleanup()
+
+			for wi := range c.warmup {
+				if err := exchangeP2P(dst, src); err != nil {
+					t.Fatalf("moe_p2p/%s warmup[%d]: %v", c.shape, wi, err)
+				}
+			}
+
+			samples := make([]time.Duration, c.iters)
+			runtime.GC()
+			if err := group.Barrier(ctx); err != nil {
+				t.Fatalf("moe_p2p/%s pre-barrier: %v", c.shape, err)
+			}
+
+			metrics.Read(allocSample[:])
+			allocsBefore := allocSample[0].Value.Uint64()
+
+			if err := group.AllSum(ctx, syncDst, syncSrc, Float32); err != nil {
+				t.Fatalf("moe_p2p/%s pre-sync allsum_4B: %v", c.shape, err)
+			}
+
+			mrBefore, haveMR := wireBenchMRStats(group)
+			promosBefore := wireQoSPromotionCount()
+
+			for i := range c.iters {
+				start := time.Now()
+				if err := exchangeP2P(dst, src); err != nil {
+					t.Fatalf("moe_p2p/%s iter %d: %v", c.shape, i, err)
+				}
+				samples[i] = time.Since(start)
+			}
+
+			promosTimed := wireQoSPromotionCount() - promosBefore
+			metrics.Read(allocSample[:])
+			allocsAfter := allocSample[0].Value.Uint64()
+
+			var mrHits, mrFallbacks uint64
+			if haveMR {
+				mrAfter, _ := wireBenchMRStats(group)
+				mrHits = mrAfter.Hits - mrBefore.Hits
+				mrFallbacks = mrAfter.Fallbacks - mrBefore.Fallbacks
+			}
+
+			if err := group.Barrier(ctx); err != nil {
+				t.Fatalf("moe_p2p/%s post-barrier: %v", c.shape, err)
+			}
+			if err := verifyWireBenchUniform(dst, BFloat16, peerVal); err != nil {
+				t.Fatalf("moe_p2p/%s verify dst: %v", c.shape, err)
+			}
+
+			allocsPerOp := float64(allocsAfter-allocsBefore) / float64(c.iters)
+			// One ping-pong exchange moves 2*c.bytes sequentially over the link
+			// (rank 0 -> 1 then rank 1 -> 0).
+			summary := summarizeWireBench(samples, 2*c.bytes, group.Size(), allocsPerOp)
+			res := llmBenchResult{
+				phase:       "moe_p2p",
+				shape:       c.shape,
+				topo:        topo,
+				sizeName:    c.name,
+				rank:        group.Rank(),
+				ranks:       group.Size(),
+				ops:         c.iters,
+				gapUS:       0,
+				summary:     summary,
+				commMsTok:   float64(summary.mean.Nanoseconds()) * float64(llmDecodeOpsPerToken) / 1e6,
+				mrHits:      mrHits,
+				mrFallbacks: mrFallbacks,
+				qosPromos:   promosTimed,
+			}
+			line := formatLLMBenchLine(res)
+			if group.Rank() == 0 {
+				fmt.Println(line)
+			}
+			t.Log(line)
+		}()
+	}
+}
+
+func TestLLMDecodeBenchHelpers(t *testing.T) {
+	gaps, err := parseLLMDecodeGaps("")
+	if err != nil || len(gaps) != 2 || gaps[0] != 0 || gaps[1] != 200 {
+		t.Fatalf("default gaps = %v, %v; want [0 200], nil", gaps, err)
+	}
+	gaps, err = parseLLMDecodeGaps("0, 50, 200")
+	if err != nil || len(gaps) != 3 || gaps[0] != 0 || gaps[1] != 50 || gaps[2] != 200 {
+		t.Fatalf("custom gaps = %v, %v; want [0 50 200], nil", gaps, err)
+	}
+	for _, bad := range []string{"-1", "abc", ","} {
+		if _, err := parseLLMDecodeGaps(bad); err == nil {
+			t.Fatalf("parseLLMDecodeGaps(%q) = nil error, want error", bad)
+		}
+	}
+
+	s := summarizeWireBench([]time.Duration{40 * time.Microsecond, 60 * time.Microsecond}, 16<<10, 2, 0)
+	line := formatLLMBenchLine(llmBenchResult{
+		phase:       "decode",
+		shape:       "70B_b1",
+		topo:        "mesh",
+		sizeName:    "16KiB",
+		rank:        0,
+		ranks:       2,
+		ops:         llmDecodeOpsPerToken,
+		gapUS:       200,
+		summary:     s,
+		commMsTok:   float64(s.mean.Nanoseconds()) * float64(llmDecodeOpsPerToken) / 1e6,
+		mrHits:      160,
+		mrFallbacks: 0,
+		qosPromos:   1,
+	})
+	for _, want := range []string{
+		"llm_bench phase=decode shape=70B_b1",
+		"ops=160 gap_us=200",
+		"p50_us=60.00",
+		"p99_us=60.00",
+		"comm_ms_per_tok=8.000",
+		"busbw_GBs=",
+		"allocs_op=0.00",
+		"mr_hits=160",
+		"mr_fallbacks=0",
+		"qos_promos=1",
+	} {
+		if !strings.Contains(line, want) {
+			t.Fatalf("formatLLMBenchLine missing %q in:\n%s", want, line)
 		}
 	}
 }

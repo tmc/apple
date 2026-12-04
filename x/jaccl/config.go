@@ -3,7 +3,71 @@ package jaccl
 import (
 	"fmt"
 	"strings"
+	"time"
 )
+
+// DefaultOpTimeout is the built-in wire-stall (no-progress) timeout applied to
+// RDMA operations when the caller's context has no deadline and
+// Config.OpTimeout is zero. It bounds wire stalls after both ranks have entered
+// the operation (resetting on each completion), NOT peer arrival or Barrier
+// agreement (which remain bounded only by the caller's context). Quiet-host
+// 64 MiB collectives measure p99 = 7.34 ms; 10s provides >1300x headroom over
+// normal tail latency while bounding silent UC message loss.
+const DefaultOpTimeout = 10 * time.Second
+
+// WireQoSMode controls darwin/arm64 OS-thread QoS management during RDMA
+// operations. On other platforms it has no effect.
+type WireQoSMode uint8
+
+const (
+	// WireQoSDefault defers to the JACCL_WIRE_QOS environment variable, or
+	// WireQoSSticky when unset.
+	WireQoSDefault WireQoSMode = iota
+	// WireQoSSticky promotes each OS thread to UserInteractive on its first
+	// operation and leaves it promoted across subsequent calls.
+	WireQoSSticky
+	// WireQoSPerOp raises the thread to UserInteractive on entry and restores
+	// its prior QoS class on return.
+	WireQoSPerOp
+	// WireQoSNone disables thread QoS management while still pinning the
+	// goroutine to its OS thread during RDMA completion polling.
+	WireQoSNone
+)
+
+// String returns the canonical name of m.
+func (m WireQoSMode) String() string {
+	switch m {
+	case WireQoSDefault:
+		return "default"
+	case WireQoSSticky:
+		return "sticky"
+	case WireQoSPerOp:
+		return "per_op"
+	case WireQoSNone:
+		return "none"
+	default:
+		return fmt.Sprintf("WireQoSMode(%d)", m)
+	}
+}
+
+func (m WireQoSMode) valid() bool {
+	return m <= WireQoSNone
+}
+
+func parseWireQoSConfigMode(raw string) (WireQoSMode, error) {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "", "default":
+		return WireQoSDefault, nil
+	case "sticky", "pinned":
+		return WireQoSSticky, nil
+	case "per_op", "per-op":
+		return WireQoSPerOp, nil
+	case "none", "off":
+		return WireQoSNone, nil
+	default:
+		return WireQoSDefault, fmt.Errorf("wire qos mode %q: %w", raw, ErrInvalidConfig)
+	}
+}
 
 // Config describes one rank in a group.
 type Config struct {
@@ -19,6 +83,39 @@ type Config struct {
 	PreferRing bool
 	Port       uint8
 	Topology   Topology
+	// OpTimeout bounds how long an operation waits without wire progress after
+	// both ranks have entered the operation when the caller's context has no
+	// deadline. It does not bound peer arrival or Barrier agreement. Zero
+	// selects DefaultOpTimeout; a negative value disables the built-in timeout.
+	OpTimeout time.Duration
+	// WireQoS controls darwin/arm64 OS-thread QoS management during RDMA
+	// operations. Zero (WireQoSDefault) defers to JACCL_WIRE_QOS or
+	// WireQoSSticky when unset.
+	WireQoS WireQoSMode
+}
+
+func (c Config) effectiveOpTimeout() time.Duration {
+	if c.OpTimeout < 0 {
+		return 0
+	}
+	if c.OpTimeout == 0 {
+		return DefaultOpTimeout
+	}
+	return c.OpTimeout
+}
+
+// effectiveWireQoS resolves c.WireQoS, deferring WireQoSDefault to
+// JACCL_WIRE_QOS (or WireQoSSticky when unset or unrecognized).
+func (c Config) effectiveWireQoS() WireQoSMode {
+	if c.WireQoS != WireQoSDefault && c.WireQoS.valid() {
+		return c.WireQoS
+	}
+	if raw, ok := firstEnv("JACCL_WIRE_QOS", "MLX_JACCL_WIRE_QOS"); ok {
+		if mode, err := parseWireQoSConfigMode(raw); err == nil && mode != WireQoSDefault {
+			return mode
+		}
+	}
+	return WireQoSSticky
 }
 
 // Topology reports the directly connected peers for a rank.
@@ -29,7 +126,16 @@ type Topology interface {
 	Peers(rank int) []int
 }
 
+// Validate reports whether c is a valid group configuration.
+func (c Config) Validate() error {
+	_, err := c.validate()
+	return err
+}
+
 func (c Config) validate() ([]int, error) {
+	if !c.WireQoS.valid() {
+		return nil, fmt.Errorf("wire qos mode %d: %w", c.WireQoS, ErrInvalidConfig)
+	}
 	peers, err := c.validateTopology()
 	if err != nil {
 		return nil, err
