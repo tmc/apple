@@ -42,9 +42,11 @@ type mrCacheEntry struct {
 }
 
 // mrCache is a bounded LRU cache of registered RDMA memory regions keyed by
-// (pd, baseAddr, alignedLen). Unaligned buffers, zero-length buffers, or
-// requests when all cached entries are pinned automatically fall back to the
-// 512 KiB staging slots (Acquire returns ok=false, err=nil).
+// (pd, baseAddr, alignedLen). Buffers whose start address is not page-aligned,
+// zero-length buffers, or requests when all cached entries are pinned
+// automatically fall back to the 512 KiB staging slots (Acquire returns
+// ok=false, err=nil). Any non-zero length is accepted when the start address is
+// page-aligned, matching Apple's RDMA provider.
 type mrCache struct {
 	mu           sync.Mutex
 	cap          int
@@ -90,14 +92,16 @@ func newMRCache(capacity int, pageSize uintptr, register mrRegisterFunc, deregis
 	}, nil
 }
 
-// isAligned reports whether [addr, addr+length) is page-aligned, does not wrap
-// uintptr, and is eligible for direct MR caching rather than staging fallback.
+// isAligned reports whether addr is page-aligned, [addr, addr+length) is
+// non-empty without uintptr wraparound, and is eligible for direct MR caching
+// rather than staging fallback. Apple's RDMA provider requires a page-aligned
+// start address (EINVAL otherwise) but accepts any positive length.
 func (c *mrCache) isAligned(addr, length uintptr) bool {
 	if addr == 0 || length == 0 || addr+length < addr {
 		return false
 	}
 	mask := c.pageSize - 1
-	return addr&mask == 0 && length&mask == 0
+	return addr&mask == 0
 }
 
 // rangesOverlap reports whether half-open intervals [aStart, aStart+aLen) and
@@ -112,8 +116,39 @@ func rangesOverlap(aStart, aLen, bStart, bLen uintptr) bool {
 	return aStart-bStart < bLen
 }
 
-// Lookup returns a pinned MR handle for (pd, addr, length) only if it is
-// already registered in the cache. It performs no provider syscalls and never
+// findContainingLocked scans the bounded LRU list (<= maxMRCacheCap entries)
+// for an entry on pd whose registered range [baseAddr, baseAddr+alignedLen)
+// contains [addr, addr+length). When requirePinned is false, evicting entries
+// are skipped; when requirePinned is true, only entries with pins > 0 match.
+func (c *mrCache) findContainingLocked(pd, addr, length uintptr, requirePinned bool) *mrCacheEntry {
+	if addr == 0 || length == 0 || addr+length < addr {
+		return nil
+	}
+	end := addr + length
+	for elem := c.lru.Front(); elem != nil; elem = elem.Next() {
+		entry := elem.Value.(*mrCacheEntry)
+		if entry.key.pd != pd {
+			continue
+		}
+		if requirePinned {
+			if entry.pins == 0 {
+				continue
+			}
+		} else if entry.evicting {
+			continue
+		}
+		if addr >= entry.key.baseAddr && end <= entry.key.baseAddr+entry.key.alignedLen {
+			return entry
+		}
+	}
+	return nil
+}
+
+// Lookup returns a pinned MR handle for (pd, addr, length) if it is already
+// registered in the cache, either as an exact key or as a sub-range contained
+// within a registered parent MR on pd. Sub-ranges do not need to be
+// page-aligned because RDMA ibv_sge accepts any byte range inside a registered
+// MR using the parent MR's lkey. Lookup performs no provider syscalls and never
 // allocates, making it safe on latency-sensitive UC hot paths where asymmetric
 // ibv_reg_mr syscalls could cause un-armed receive drops. Every call that
 // returns ok=true must be balanced by a matching Release call.
@@ -122,7 +157,7 @@ func (c *mrCache) Lookup(pd, addr, length uintptr) (mrHandle, bool) {
 		return mrHandle{}, false
 	}
 	c.mu.Lock()
-	if c.closed || !c.isAligned(addr, length) {
+	if c.closed || addr == 0 || length == 0 || addr+length < addr {
 		c.fallbacks++
 		c.mu.Unlock()
 		return mrHandle{}, false
@@ -130,6 +165,9 @@ func (c *mrCache) Lookup(pd, addr, length uintptr) (mrHandle, bool) {
 	key := mrCacheKey{pd: pd, baseAddr: addr, alignedLen: length}
 	entry, ok := c.entries[key]
 	if !ok || entry.evicting {
+		entry = c.findContainingLocked(pd, addr, length, false)
+	}
+	if entry == nil {
 		c.fallbacks++
 		c.mu.Unlock()
 		return mrHandle{}, false
@@ -262,7 +300,9 @@ func (c *mrCache) Acquire(pd, addr, length uintptr) (mrHandle, bool, error) {
 }
 
 // Release decrements the pin count for (pd, addr, length), making the entry
-// eligible for LRU eviction once its pin count reaches zero.
+// eligible for LRU eviction once its pin count reaches zero. If (pd, addr, length)
+// is not an exact key, Release falls back to unpinning a pinned containing
+// parent entry on pd.
 func (c *mrCache) Release(pd, addr, length uintptr) {
 	if c == nil || pd == 0 {
 		return
@@ -272,7 +312,69 @@ func (c *mrCache) Release(pd, addr, length uintptr) {
 	key := mrCacheKey{pd: pd, baseAddr: addr, alignedLen: length}
 	if entry, ok := c.entries[key]; ok && entry.pins > 0 {
 		entry.pins--
+		return
 	}
+	if entry := c.findContainingLocked(pd, addr, length, true); entry != nil {
+		entry.pins--
+	}
+}
+
+// RegisterOnPDs pre-registers [addr, addr+length) on every unique non-zero
+// protection domain in pds and releases the temporary pin so the entries remain
+// cached for Lookup. If registration fails on a later PD, any PDs registered
+// earlier in the call are invalidated before returning the error.
+func (c *mrCache) RegisterOnPDs(pds []uintptr, addr, length uintptr) error {
+	if c == nil || len(pds) == 0 {
+		return nil
+	}
+	registered := make([]uintptr, 0, len(pds))
+	for i, pd := range pds {
+		if pd == 0 || containsPD(pds[:i], pd) {
+			continue
+		}
+		_, ok, err := c.Acquire(pd, addr, length)
+		if err != nil {
+			errs := []error{err}
+			for _, prevPD := range registered {
+				if invErr := c.Invalidate(prevPD, addr, length); invErr != nil {
+					errs = append(errs, invErr)
+				}
+			}
+			return errors.Join(errs...)
+		}
+		if ok {
+			c.Release(pd, addr, length)
+			registered = append(registered, pd)
+		}
+	}
+	return nil
+}
+
+// UnregisterOnPDs invalidates [addr, addr+length) on every unique non-zero
+// protection domain in pds.
+func (c *mrCache) UnregisterOnPDs(pds []uintptr, addr, length uintptr) error {
+	if c == nil || len(pds) == 0 {
+		return nil
+	}
+	var errs []error
+	for i, pd := range pds {
+		if pd == 0 || containsPD(pds[:i], pd) {
+			continue
+		}
+		if err := c.Invalidate(pd, addr, length); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errors.Join(errs...)
+}
+
+func containsPD(pds []uintptr, pd uintptr) bool {
+	for _, existing := range pds {
+		if existing == pd {
+			return true
+		}
+	}
+	return false
 }
 
 // Invalidate removes and deregisters the exact cached MR for (pd, addr, length).

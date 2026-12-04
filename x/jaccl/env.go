@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 )
 
 // ConfigFromEnv reads the standalone JACCL configuration variables. It accepts
@@ -40,6 +41,20 @@ func ConfigFromEnv() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
+	var opTimeout time.Duration
+	if timeoutText, ok := firstEnv("JACCL_OP_TIMEOUT", "MLX_JACCL_OP_TIMEOUT"); ok && strings.TrimSpace(timeoutText) != "" {
+		opTimeout, err = time.ParseDuration(strings.TrimSpace(timeoutText))
+		if err != nil {
+			return Config{}, fmt.Errorf("JACCL_OP_TIMEOUT %q: %w", timeoutText, ErrInvalidConfig)
+		}
+	}
+	var wireQoS WireQoSMode
+	if qosText, ok := firstEnv("JACCL_WIRE_QOS", "MLX_JACCL_WIRE_QOS"); ok && strings.TrimSpace(qosText) != "" {
+		wireQoS, err = parseWireQoSConfigMode(qosText)
+		if err != nil {
+			return Config{}, fmt.Errorf("JACCL_WIRE_QOS %q: %w", qosText, ErrInvalidConfig)
+		}
+	}
 	return Config{
 		Rank:        rank,
 		Size:        len(devices),
@@ -50,6 +65,8 @@ func ConfigFromEnv() (Config, error) {
 		Topology:    topology,
 		Devices:     devices,
 		PreferRing:  preferRing,
+		OpTimeout:   opTimeout,
+		WireQoS:     wireQoS,
 	}, nil
 }
 

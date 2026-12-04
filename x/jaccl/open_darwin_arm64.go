@@ -131,13 +131,16 @@ func open(ctx context.Context, cfg Config) (*Group, error) {
 		peer:         peer,
 		mrCache:      mrCache,
 		closed:       make(chan struct{}),
+		aborted:      make(chan struct{}),
 		p2pEpoch:     make(map[int]uint32),
 	}
 	backend.bindLinks()
 	if coordinator != nil {
 		backend.p2p = newP2PBroker(cfg, coordinator, backend.closed)
 	}
-	return &Group{rank: cfg.Rank, size: cfg.Size, backend: backend}, nil
+	g := &Group{rank: cfg.Rank, size: cfg.Size, backend: backend}
+	backend.startAbortWatch(g.poisonFromPeer)
+	return g, nil
 }
 
 func connectLinks(ctx context.Context, links map[linkKey]*nativeLink, local map[linkKey]nativeDestination, remote []destinationRecord) error {

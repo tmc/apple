@@ -127,3 +127,102 @@ func TestNativeBackendConcurrentCloseFirstOp(t *testing.T) {
 		}
 	}
 }
+
+func TestNativeBackendConcurrentCloseAndAbort(t *testing.T) {
+	// Concurrent Group.Close() racing against an op timeout/abort in Group.call
+	// must be race-free and panic-free under -race (no nil-deref on coordinator/peer).
+	for range 30 {
+		rootConn, peerConn := net.Pipe()
+		cfg0 := Config{Rank: 0, Size: 2, GroupID: "close-abort", Coordinator: "unused", Port: 1, Topology: Mesh(2)}
+		cfg1 := Config{Rank: 1, Size: 2, GroupID: "close-abort", Coordinator: "unused", Port: 1, Topology: Mesh(2)}
+
+		root := &nativeBackend{
+			cfg: cfg0,
+			coordinator: &coordinator{
+				incarnation: 1,
+				topology:    [][]int{{1}, {0}},
+				peers: map[int]*controlPeer{
+					1: {conn: rootConn, rank: 1, groupID: "close-abort", incarnation: 1},
+				},
+			},
+			closed:  make(chan struct{}),
+			aborted: make(chan struct{}),
+		}
+		peer := &nativeBackend{
+			cfg:     cfg1,
+			peer:    &controlPeer{conn: peerConn, rank: 0, groupID: "close-abort", incarnation: 1},
+			closed:  make(chan struct{}),
+			aborted: make(chan struct{}),
+		}
+		g0 := &Group{rank: 0, size: 2, backend: root}
+		g1 := &Group{rank: 1, size: 2, backend: peer}
+		root.startAbortWatch(g0.poisonFromPeer)
+		peer.startAbortWatch(g1.poisonFromPeer)
+
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Millisecond)
+		opDone := make(chan error, 1)
+		go func() {
+			opDone <- g0.Barrier(ctx)
+		}()
+		closeDone := make(chan error, 1)
+		go func() {
+			closeDone <- g0.Close()
+		}()
+		<-opDone
+		<-closeDone
+		cancel()
+		_ = g1.Close()
+	}
+}
+
+func TestNativeBackendBarrierArrivalSkewSucceeds(t *testing.T) {
+	// nativeBackend.collective (Barrier) must not wrap ctx in OpTimeout before
+	// agree(), so legitimate arrival skew exceeding OpTimeout succeeds when the
+	// caller passes context.Background().
+	const opTimeout = 40 * time.Millisecond
+	const skew = opTimeout + 40*time.Millisecond
+
+	rootConn, peerConn := net.Pipe()
+	cfg0 := Config{Rank: 0, Size: 2, GroupID: "skew", Coordinator: "unused", Port: 1, Topology: Mesh(2), OpTimeout: opTimeout}
+	cfg1 := Config{Rank: 1, Size: 2, GroupID: "skew", Coordinator: "unused", Port: 1, Topology: Mesh(2), OpTimeout: opTimeout}
+
+	root := &nativeBackend{
+		cfg: cfg0,
+		coordinator: &coordinator{
+			incarnation: 1,
+			topology:    [][]int{{1}, {0}},
+			peers: map[int]*controlPeer{
+				1: {conn: rootConn, rank: 1, groupID: "skew", incarnation: 1},
+			},
+		},
+		closed:  make(chan struct{}),
+		aborted: make(chan struct{}),
+	}
+	peer := &nativeBackend{
+		cfg:     cfg1,
+		peer:    &controlPeer{conn: peerConn, rank: 0, groupID: "skew", incarnation: 1},
+		closed:  make(chan struct{}),
+		aborted: make(chan struct{}),
+	}
+	g0 := &Group{rank: 0, size: 2, backend: root}
+	g1 := &Group{rank: 1, size: 2, backend: peer}
+	root.startAbortWatch(g0.poisonFromPeer)
+	peer.startAbortWatch(g1.poisonFromPeer)
+	defer g0.Close()
+	defer g1.Close()
+
+	err0Ch := make(chan error, 1)
+	err1Ch := make(chan error, 1)
+	go func() { err0Ch <- g0.Barrier(context.Background()) }()
+	go func() {
+		time.Sleep(skew)
+		err1Ch <- g1.Barrier(context.Background())
+	}()
+
+	if err := <-err0Ch; err != nil {
+		t.Fatalf("nativeBackend barrier arrival skew rank 0 err = %v, want nil", err)
+	}
+	if err := <-err1Ch; err != nil {
+		t.Fatalf("nativeBackend barrier arrival skew rank 1 err = %v, want nil", err)
+	}
+}

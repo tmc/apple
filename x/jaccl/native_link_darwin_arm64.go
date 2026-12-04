@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"runtime"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
@@ -15,7 +16,7 @@ import (
 )
 
 const (
-	pollCheckInterval = 64
+	pollCheckInterval = 256
 	pollSpinLimit     = 16384
 	pollBackoffSleep  = 10 * time.Microsecond
 )
@@ -56,10 +57,18 @@ type nativeLink struct {
 	pollScratch [2 * nativeSlotDepth]wireCompletion
 
 	// Single-owner per-link datapath state, serialized by nativeBackend.operationMu
-	// (one goroutine drives a given link at a time).
-	opEpoch uint32
-	poison  error
-	closed  <-chan struct{}
+	// (one goroutine drives a given link at a time). opEpoch is atomic so the
+	// background TCP control reader can answer frameEpochQuery without touching
+	// the datapath; localEpoch mirrors opEpoch so beginOp avoids an atomic RMW.
+	localEpoch     uint32
+	opEpoch        atomic.Uint32
+	peerArrived    bool
+	poison         error
+	closed         <-chan struct{}
+	aborted        <-chan struct{}
+	abortErr       func() error
+	queryPeerEpoch func(ctx context.Context) (uint32, error)
+	opTimeout      time.Duration
 
 	// Optional zero-copy direct MR bindings for the current operation, pinned in
 	// nativeBackend.mrCache and released strictly after WR completion.
@@ -434,11 +443,32 @@ func (l *nativeLink) beginOp() (uint32, error) {
 	if l.poison != nil {
 		return 0, fmt.Errorf("link to rank %d: %w: %w", l.peer, ErrPoisoned, l.poison)
 	}
-	l.opEpoch++
-	if l.opEpoch == 0 {
-		l.opEpoch = 1
+	if l.aborted != nil {
+		select {
+		case <-l.aborted:
+			err := l.peerAbortErr()
+			l.failWire(err)
+			return 0, err
+		default:
+		}
 	}
-	return l.opEpoch, nil
+	next := l.localEpoch + 1
+	if next == 0 {
+		next = 1
+	}
+	l.localEpoch = next
+	l.opEpoch.Store(next)
+	l.peerArrived = false
+	return next, nil
+}
+
+func (l *nativeLink) peerAbortErr() error {
+	if l != nil && l.abortErr != nil {
+		if err := l.abortErr(); err != nil {
+			return err
+		}
+	}
+	return ErrPeerAborted
 }
 
 func (l *nativeLink) failWire(err error) error {
@@ -482,51 +512,107 @@ func (l *nativeLink) postSend(slot, length int, id uint64) error {
 	return nil
 }
 
-func (l *nativeLink) poll(ctx context.Context, maxCompletions int) ([]wireCompletion, error) {
+func (l *nativeLink) pollOnce(maxCompletions int) ([]wireCompletion, error) {
 	if l == nil || l.poller == (rdma.IbvCQPoller{}) {
 		return nil, fmt.Errorf("poll completion: %w", ErrProtocol)
 	}
 	if maxCompletions <= 0 || maxCompletions > len(l.pollWC) {
 		maxCompletions = len(l.pollWC)
 	}
-	for spins := 0; ; {
-		n := l.poller.Poll(maxCompletions, &l.pollWC[0])
-		if n < 0 {
-			return nil, fmt.Errorf("ibv_poll_cq: rc=%d", n)
-		}
-		if n > maxCompletions {
-			return nil, fmt.Errorf("ibv_poll_cq: returned %d for capacity %d: %w", n, maxCompletions, ErrProtocol)
-		}
-		if n > 0 {
-			for i := 0; i < n; i++ {
-				wc := l.pollWC[i]
-				var kind workKind
-				switch wc.Opcode {
-				case rdma.IBV_WC_SEND:
-					kind = workSend
-				case rdma.IBV_WC_RECV:
-					kind = workRecv
-				}
-				l.pollScratch[i] = wireCompletion{
-					ID:      wc.WRID,
-					Kind:    kind,
-					Bytes:   int(wc.ByteLen),
-					Success: wc.Status == rdma.IBV_WC_SUCCESS,
-					Status:  wc.Status,
-				}
+	n := l.poller.Poll(maxCompletions, &l.pollWC[0])
+	if n < 0 {
+		return nil, fmt.Errorf("ibv_poll_cq: rc=%d", n)
+	}
+	if n > maxCompletions {
+		return nil, fmt.Errorf("ibv_poll_cq: returned %d for capacity %d: %w", n, maxCompletions, ErrProtocol)
+	}
+	if n == 0 {
+		return nil, nil
+	}
+	for i := 0; i < n; i++ {
+		wc := &l.pollWC[i]
+		var kind workKind
+		switch wc.Opcode {
+		case rdma.IBV_WC_SEND:
+			kind = workSend
+		case rdma.IBV_WC_RECV:
+			kind = workRecv
+			if wc.Status == rdma.IBV_WC_SUCCESS {
+				l.peerArrived = true
 			}
-			return l.pollScratch[:n], nil
+		}
+		l.pollScratch[i] = wireCompletion{
+			ID:      wc.WRID,
+			Kind:    kind,
+			Bytes:   int(wc.ByteLen),
+			Success: wc.Status == rdma.IBV_WC_SUCCESS,
+			Status:  wc.Status,
+		}
+	}
+	return l.pollScratch[:n], nil
+}
+
+func (l *nativeLink) checkStall(ctx context.Context, deadline time.Time, deadlineChecked bool) (time.Time, bool, error) {
+	select {
+	case <-ctx.Done():
+		return deadline, deadlineChecked, ctx.Err()
+	case <-l.aborted:
+		return deadline, deadlineChecked, l.peerAbortErr()
+	case <-l.closed:
+		return deadline, deadlineChecked, ErrClosed
+	default:
+	}
+	if l.opTimeout <= 0 {
+		return deadline, deadlineChecked, nil
+	}
+	if !deadlineChecked {
+		deadlineChecked = true
+		if _, ok := ctx.Deadline(); !ok {
+			deadline = time.Now().Add(l.opTimeout)
+		}
+		return deadline, deadlineChecked, nil
+	}
+	if !deadline.IsZero() && time.Now().After(deadline) {
+		if l.peerArrived {
+			return deadline, deadlineChecked, context.DeadlineExceeded
+		}
+		if l.queryPeerEpoch != nil {
+			peerEpoch, err := l.queryPeerEpoch(ctx)
+			if err != nil {
+				if errors.Is(err, ErrPeerAborted) || ctx.Err() != nil {
+					return deadline, deadlineChecked, err
+				}
+				return deadline, deadlineChecked, fmt.Errorf("query peer %d epoch: %w", l.peer, err)
+			}
+			if epochAtOrPast(peerEpoch, l.localEpoch) {
+				return deadline, deadlineChecked, context.DeadlineExceeded
+			}
+		}
+		// Peer has not entered this op yet (arrival skew); wait another OpTimeout.
+		deadline = time.Now().Add(l.opTimeout)
+	}
+	return deadline, deadlineChecked, nil
+}
+
+func (l *nativeLink) poll(ctx context.Context, maxCompletions int) ([]wireCompletion, error) {
+	if l == nil || l.poller == (rdma.IbvCQPoller{}) {
+		return nil, fmt.Errorf("poll completion: %w", ErrProtocol)
+	}
+	var deadline time.Time
+	var deadlineChecked bool
+	for spins := 0; ; {
+		wcs, err := l.pollOnce(maxCompletions)
+		if err != nil || len(wcs) > 0 {
+			return wcs, err
 		}
 		spins++
 		if spins&(pollCheckInterval-1) != 0 {
 			continue
 		}
-		select {
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		case <-l.closed:
-			return nil, ErrClosed
-		default:
+		var errStall error
+		deadline, deadlineChecked, errStall = l.checkStall(ctx, deadline, deadlineChecked)
+		if errStall != nil {
+			return nil, errStall
 		}
 		if spins >= pollSpinLimit {
 			time.Sleep(pollBackoffSleep)

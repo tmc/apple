@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"net"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -29,6 +30,8 @@ type strictUCTransport struct {
 
 	mu           *sync.Mutex
 	opEpoch      uint32
+	atomicEpoch  atomic.Uint32
+	peerArrived  bool
 	sentInOp     uint32
 	poison       error
 	remote       *strictUCTransport
@@ -42,10 +45,17 @@ type strictUCTransport struct {
 	noGrace      bool
 	injectStatus int32
 	injectAfter  int
+	dropSendAt   int // 1-based send index to start silently dropping on the wire (UC loss)
+	dropCount    int // number of consecutive sends to drop starting at dropSendAt (defaults to 1 when dropSendAt > 0)
 	sendCount    int
-	onSend       func(id uint64, data []byte)
-	bytesSent    atomic.Int64
-	drops        atomic.Int64
+	onSend         func(id uint64, data []byte)
+	closed         chan struct{}
+	aborted        <-chan struct{}
+	abortErr       func() error
+	queryPeerEpoch func(ctx context.Context) (uint32, error)
+	opTimeout      time.Duration
+	bytesSent      atomic.Int64
+	drops          atomic.Int64
 }
 
 type strictUCWork struct {
@@ -102,11 +112,33 @@ func (t *strictUCTransport) beginOp() (uint32, error) {
 	if t.poison != nil {
 		return 0, fmt.Errorf("strict uc link to peer %d: %w: %w", t.peer, ErrPoisoned, t.poison)
 	}
+	if t.aborted != nil {
+		select {
+		case <-t.aborted:
+			err := t.peerAbortErr()
+			if t.poison == nil {
+				t.poison = err
+			}
+			return 0, err
+		default:
+		}
+	}
 	t.opEpoch++
 	if t.opEpoch == 0 {
 		t.opEpoch = 1
 	}
+	t.atomicEpoch.Store(t.opEpoch)
+	t.peerArrived = false
 	return t.opEpoch, nil
+}
+
+func (t *strictUCTransport) peerAbortErr() error {
+	if t != nil && t.abortErr != nil {
+		if err := t.abortErr(); err != nil {
+			return err
+		}
+	}
+	return ErrPeerAborted
 }
 
 func (t *strictUCTransport) failWire(err error) error {
@@ -169,6 +201,20 @@ func (t *strictUCTransport) postSend(slot, length int, id uint64) error {
 
 func (t *strictUCTransport) deliverLocked(id uint64, length int, data []byte) {
 	peer := t.remote
+	if t.dropSendAt > 0 {
+		cnt := t.dropCount
+		if cnt <= 0 {
+			cnt = 1
+		}
+		seq := t.sendCount + 1
+		if seq >= t.dropSendAt && seq < t.dropSendAt+cnt {
+			// Model silent UC packet loss in flight: sender sees normal local send
+			// completion, while peer's armed receive is never satisfied.
+			peer.drops.Add(1)
+			t.completeSendLocked(id, length)
+			return
+		}
+	}
 	w := peer.armed[0]
 	n := copy(peer.armed, peer.armed[1:])
 	peer.armed = peer.armed[:n]
@@ -229,6 +275,13 @@ func (t *strictUCTransport) poll(ctx context.Context, maxCompletions int) ([]wir
 	if maxCompletions <= 0 || maxCompletions > len(t.scratch) {
 		maxCompletions = len(t.scratch)
 	}
+	var timer *time.Timer
+	var timerC <-chan time.Time
+	defer func() {
+		if timer != nil {
+			timer.Stop()
+		}
+	}()
 	for {
 		t.mu.Lock()
 		if len(t.cq) > 0 {
@@ -236,6 +289,11 @@ func (t *strictUCTransport) poll(ctx context.Context, maxCompletions int) ([]wir
 			copy(t.scratch[:n], t.cq[:n])
 			remaining := copy(t.cq, t.cq[n:])
 			t.cq = t.cq[:remaining]
+			for i := 0; i < n; i++ {
+				if t.scratch[i].Kind == workRecv && t.scratch[i].Success {
+					t.peerArrived = true
+				}
+			}
 			if len(t.cq) > 0 {
 				select {
 				case t.cqNotify <- struct{}{}:
@@ -245,11 +303,40 @@ func (t *strictUCTransport) poll(ctx context.Context, maxCompletions int) ([]wir
 			t.mu.Unlock()
 			return t.scratch[:n], nil
 		}
+		arrived := t.peerArrived
 		t.mu.Unlock()
+
+		if timer == nil && t.opTimeout > 0 {
+			if _, ok := ctx.Deadline(); !ok {
+				timer = time.NewTimer(t.opTimeout)
+				timerC = timer.C
+			}
+		}
 
 		select {
 		case <-ctx.Done():
 			return nil, ctx.Err()
+		case <-t.aborted:
+			return nil, t.peerAbortErr()
+		case <-t.closed:
+			return nil, ErrClosed
+		case <-timerC:
+			if arrived {
+				return nil, context.DeadlineExceeded
+			}
+			if t.queryPeerEpoch != nil {
+				peerEpoch, err := t.queryPeerEpoch(ctx)
+				if err != nil {
+					if errors.Is(err, ErrPeerAborted) || ctx.Err() != nil {
+						return nil, err
+					}
+					return nil, fmt.Errorf("query peer %d epoch: %w", t.peer, err)
+				}
+				if epochAtOrPast(peerEpoch, t.atomicEpoch.Load()) {
+					return nil, context.DeadlineExceeded
+				}
+			}
+			timer.Reset(t.opTimeout)
 		case <-t.cqNotify:
 		}
 	}
@@ -639,5 +726,980 @@ func TestStrictUCDepth4CreditAckByteZeroed(t *testing.T) {
 	}
 	if got := nonZeroAck.Load(); got != 0 {
 		t.Fatalf("observed %d non-zero credit ack sends, want 0", got)
+	}
+}
+
+type strictUCGroupBackend struct {
+	cfg          Config
+	rank         int
+	wire         *strictUCTransport
+	coordinator  *coordinator
+	peer         *controlPeer
+	disableAbort bool
+	epoch        uint32
+	closeOnce    sync.Once
+	closed       chan struct{}
+	closeErr     error
+	aborted      chan struct{}
+	abortOnce    sync.Once
+	abortErr     atomic.Pointer[error]
+	onPeerAbort  func(error)
+}
+
+func (b *strictUCGroupBackend) peerAbortErr() error {
+	if err := b.abortErr.Load(); err != nil && *err != nil {
+		return *err
+	}
+	return ErrPeerAborted
+}
+
+func (b *strictUCGroupBackend) signalPeerAbort(err error) {
+	if err == nil {
+		err = ErrPeerAborted
+	}
+	b.abortOnce.Do(func() {
+		b.abortErr.Store(&err)
+		if b.aborted != nil {
+			close(b.aborted)
+		}
+		if b.onPeerAbort != nil {
+			b.onPeerAbort(err)
+		}
+	})
+}
+
+func (b *strictUCGroupBackend) abortPeers(reason error) {
+	if b.disableAbort {
+		return
+	}
+	msg := ""
+	if reason != nil {
+		msg = reason.Error()
+	}
+	if b.coordinator != nil {
+		_ = b.coordinator.broadcastAbort(b.cfg, b.cfg.Rank, msg)
+		return
+	}
+	if b.peer != nil {
+		_ = b.peer.sendAbort(b.cfg, b.cfg.Rank, msg)
+	}
+}
+
+func newStrictUCGroupPairWithOpts(t *testing.T, slotSize int, opTimeout time.Duration, enableAbort bool) (*Group, *Group, *strictUCTransport, *strictUCTransport) {
+	t.Helper()
+	a, b := newStrictUCTransportPair(0, 1, slotSize)
+	a.opTimeout = opTimeout
+	b.opTimeout = opTimeout
+
+	ba := &strictUCGroupBackend{rank: 0, wire: a, disableAbort: !enableAbort, closed: make(chan struct{}), aborted: make(chan struct{})}
+	bb := &strictUCGroupBackend{rank: 1, wire: b, disableAbort: !enableAbort, closed: make(chan struct{}), aborted: make(chan struct{})}
+	a.closed = ba.closed
+	b.closed = bb.closed
+	a.aborted = ba.aborted
+	b.aborted = bb.aborted
+	a.abortErr = ba.peerAbortErr
+	b.abortErr = bb.peerAbortErr
+
+	g0 := &Group{rank: 0, size: 2, backend: ba}
+	g1 := &Group{rank: 1, size: 2, backend: bb}
+	ba.onPeerAbort = g0.poisonFromPeer
+	bb.onPeerAbort = g1.poisonFromPeer
+
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen tcp abort coordinator: %v", err)
+	}
+	addr := ln.Addr().String()
+	cfg0 := Config{Rank: 0, Size: 2, GroupID: "strict-uc", Coordinator: addr, Port: 1, Topology: Mesh(2), OpTimeout: opTimeout}
+	cfg1 := Config{Rank: 1, Size: 2, GroupID: "strict-uc", Coordinator: addr, Port: 1, Topology: Mesh(2), OpTimeout: opTimeout}
+	ba.cfg = cfg0
+	bb.cfg = cfg1
+
+	type coordRes struct {
+		c   *coordinator
+		err error
+	}
+	resCh := make(chan coordRes, 1)
+	go func() {
+		c, err := listenRendezvousWithListener(context.Background(), cfg0, ln)
+		resCh <- coordRes{c: c, err: err}
+	}()
+	peer, err := dialRendezvous(context.Background(), cfg1)
+	if err != nil {
+		_ = ln.Close()
+		t.Fatalf("dialRendezvous: %v", err)
+	}
+	res := <-resCh
+	if res.err != nil {
+		_ = peer.close()
+		t.Fatalf("listenRendezvousWithListener: %v", res.err)
+	}
+	ba.coordinator = res.c
+	bb.peer = peer
+	ba.coordinator.startControlReader(cfg0, func(origin int, reason string) {
+		ba.signalPeerAbort(formatPeerAbort(origin, reason))
+	}, func(int) uint32 {
+		return a.atomicEpoch.Load()
+	})
+	bb.peer.startControlReader(cfg1, bb.peer.incarnation, func(origin int, reason string) {
+		bb.signalPeerAbort(formatPeerAbort(origin, reason))
+	}, func(int) uint32 {
+		return b.atomicEpoch.Load()
+	}, nil)
+	a.queryPeerEpoch = func(ctx context.Context) (uint32, error) {
+		return ba.coordinator.queryPeerEpoch(ctx, cfg0, 1)
+	}
+	b.queryPeerEpoch = func(ctx context.Context) (uint32, error) {
+		return bb.peer.queryEpoch(ctx, cfg1, bb.peer.incarnation, 0)
+	}
+	return g0, g1, a, b
+}
+
+func (b *strictUCGroupBackend) beginClose() {
+	b.closeOnce.Do(func() {
+		close(b.closed)
+		var errs []error
+		if b.coordinator != nil {
+			errs = append(errs, b.coordinator.close())
+		}
+		if b.peer != nil {
+			errs = append(errs, b.peer.close())
+		}
+		b.closeErr = errors.Join(errs...)
+	})
+}
+
+func (b *strictUCGroupBackend) close() error {
+	b.beginClose()
+	return b.closeErr
+}
+
+func (b *strictUCGroupBackend) send(ctx context.Context, peer int, src []byte) error {
+	return wireSend(ctx, b.wire, src)
+}
+
+func (b *strictUCGroupBackend) recv(ctx context.Context, peer int, dst []byte) error {
+	return wireRecv(ctx, b.wire, dst)
+}
+
+func (b *strictUCGroupBackend) barrier(ctx context.Context) error {
+	select {
+	case <-b.aborted:
+		return b.peerAbortErr()
+	case <-b.closed:
+		return ErrClosed
+	default:
+	}
+	b.epoch++
+	op := operation{Name: "barrier"}
+	var err error
+	if b.coordinator != nil {
+		err = b.coordinator.agree(ctx, b.cfg, b.epoch, op)
+	} else {
+		err = b.peer.agree(ctx, b.cfg, b.epoch, op)
+	}
+	if err != nil {
+		select {
+		case <-b.aborted:
+			return b.peerAbortErr()
+		case <-b.closed:
+			return ErrClosed
+		default:
+		}
+		return err
+	}
+	return nil
+}
+
+func (b *strictUCGroupBackend) allGather(ctx context.Context, dst, src []byte) error {
+	n := len(src)
+	copy(dst[b.rank*n:(b.rank+1)*n], src)
+	peerRank := 1 - b.rank
+	return wireExchangeInto(ctx, b.wire, src, dst[peerRank*n:(peerRank+1)*n], 0)
+}
+
+func (b *strictUCGroupBackend) allReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp) error {
+	return driveWire(ctx, b.wire, reduceChunkConsumer{
+		dst:   dst,
+		src:   src,
+		dtype: dtype,
+		op:    op,
+		rank:  b.rank,
+		alias: len(dst) > 0 && len(src) > 0 && &dst[0] == &src[0],
+	}, src, 0)
+}
+
+func TestStrictUCDropBehavior(t *testing.T) {
+	const (
+		slotSize = 256
+		deadline = 60 * time.Millisecond
+		maxWait  = 500 * time.Millisecond
+	)
+
+	// On IB/RoCE Unreliable Connected (UC) transport, a single lost packet leaves
+	// the receiver stalled in poll() while the sender may finish the affected op
+	// (because recvDone+credit >= chunks). With out-of-band TCP coordinator abort,
+	// when the stalled rank times out (via caller ctx deadline or built-in
+	// OpTimeout), it sends frameAbort over TCP; the peer's background reader
+	// poisons its group and unblocks any in-flight poll() with ErrPeerAborted.
+	cases := []struct {
+		name         string
+		kind         string // "sendrecv" or "allreduce"
+		payloadBytes int
+		dropRank     int // 0 or 1
+		dropSendAt   int // 1-based send index to drop on wire
+		dropCount    int
+	}{
+		{
+			name:         "send_phase_1drop",
+			kind:         "sendrecv",
+			payloadBytes: 8 * slotSize,
+			dropRank:     0,
+			dropSendAt:   2,
+			dropCount:    1,
+		},
+		{
+			name:         "recv_ack_phase_1drop",
+			kind:         "sendrecv",
+			payloadBytes: 8 * slotSize,
+			dropRank:     1,
+			dropSendAt:   2,
+			dropCount:    1,
+		},
+		{
+			name:         "allreduce_pipelined_1drop",
+			kind:         "allreduce",
+			payloadBytes: 12 * slotSize,
+			dropRank:     0,
+			dropSendAt:   2,
+			dropCount:    1,
+		},
+		{
+			name:         "allreduce_single_chunk_1drop",
+			kind:         "allreduce",
+			payloadBytes: slotSize,
+			dropRank:     0,
+			dropSendAt:   1,
+			dropCount:    1,
+		},
+		{
+			name:         "allreduce_pipelined_over_credit_drop",
+			kind:         "allreduce",
+			payloadBytes: 12 * slotSize,
+			dropRank:     0,
+			dropSendAt:   2,
+			dropCount:    nativeSendCredit + 1,
+		},
+	}
+
+	assertTimeoutOrPeerAbort := func(t *testing.T, rank int, err error) {
+		t.Helper()
+		if err == nil {
+			t.Fatalf("rank %d err = nil, want DeadlineExceeded or ErrPeerAborted", rank)
+		}
+		if !errors.Is(err, context.DeadlineExceeded) && !errors.Is(err, ErrPeerAborted) {
+			t.Fatalf("rank %d err = %v, want DeadlineExceeded or ErrPeerAborted", rank, err)
+		}
+	}
+
+	assertPoisoned := func(t *testing.T, rank int, g *Group) {
+		t.Helper()
+		if err := g.Barrier(context.Background()); !errors.Is(err, ErrPoisoned) {
+			t.Fatalf("rank %d follow-up op after failure = %v, want ErrPoisoned", rank, err)
+		}
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			g0, g1, a, b := newStrictUCGroupPairWithOpts(t, slotSize, 0, true)
+			if tc.dropRank == 0 {
+				a.dropSendAt = tc.dropSendAt
+				a.dropCount = tc.dropCount
+			} else {
+				b.dropSendAt = tc.dropSendAt
+				b.dropCount = tc.dropCount
+			}
+
+			src0 := make([]byte, tc.payloadBytes)
+			src1 := make([]byte, tc.payloadBytes)
+			dst0 := make([]byte, tc.payloadBytes)
+			dst1 := make([]byte, tc.payloadBytes)
+
+			// Give the stalled rank the short deadline and the peer a long
+			// follow-up deadline so the peer can only fail promptly via the
+			// out-of-band TCP abort channel (not its own timeout).
+			ctx, cancel := context.WithTimeout(context.Background(), deadline)
+			defer cancel()
+			followCtx, followCancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer followCancel()
+
+			err0Ch := make(chan error, 1)
+			err1Ch := make(chan error, 1)
+			start := time.Now()
+			switch tc.kind {
+			case "sendrecv":
+				go func() {
+					err := g0.Send(ctx, 1, src0)
+					if err == nil {
+						err = g0.Barrier(followCtx)
+					}
+					err0Ch <- err
+				}()
+				go func() {
+					err := g1.Recv(ctx, 0, dst1)
+					if err == nil {
+						err = g1.Barrier(followCtx)
+					}
+					err1Ch <- err
+				}()
+			case "allreduce":
+				go func() {
+					err := g0.AllReduce(ctx, dst0, src0, Float32, Sum)
+					if err == nil {
+						err = g0.Barrier(followCtx)
+					}
+					err0Ch <- err
+				}()
+				go func() {
+					err := g1.AllReduce(ctx, dst1, src1, Float32, Sum)
+					if err == nil {
+						err = g1.Barrier(followCtx)
+					}
+					err1Ch <- err
+				}()
+			default:
+				t.Fatalf("unknown kind %q", tc.kind)
+			}
+
+			var err0, err1 error
+			select {
+			case err0 = <-err0Ch:
+			case <-time.After(maxWait):
+				t.Fatalf("rank 0 hung past %v (deadline %v)", maxWait, deadline)
+			}
+			select {
+			case err1 = <-err1Ch:
+			case <-time.After(maxWait):
+				t.Fatalf("rank 1 hung past %v (deadline %v)", maxWait, deadline)
+			}
+			elapsed := time.Since(start)
+
+			assertTimeoutOrPeerAbort(t, 0, err0)
+			assertTimeoutOrPeerAbort(t, 1, err1)
+			if !errors.Is(err0, context.DeadlineExceeded) && !errors.Is(err1, context.DeadlineExceeded) {
+				t.Fatalf("neither rank saw DeadlineExceeded: err0=%v err1=%v", err0, err1)
+			}
+			if tc.dropCount == 1 && !errors.Is(err0, ErrPeerAborted) && !errors.Is(err1, ErrPeerAborted) {
+				t.Fatalf("neither rank saw ErrPeerAborted on 1-drop: err0=%v err1=%v", err0, err1)
+			}
+			if gotDrops := a.drops.Load() + b.drops.Load(); gotDrops != int64(tc.dropCount) {
+				t.Fatalf("drops = %d, want %d", gotDrops, tc.dropCount)
+			}
+
+			assertPoisoned(t, 0, g0)
+			assertPoisoned(t, 1, g1)
+
+			if err := g0.Close(); err != nil {
+				t.Fatalf("g0.Close: %v", err)
+			}
+			if err := g1.Close(); err != nil {
+				t.Fatalf("g1.Close: %v", err)
+			}
+			t.Logf("elapsed=%v err0=%v err1=%v drops=%d",
+				elapsed.Round(time.Millisecond), err0, err1, a.drops.Load()+b.drops.Load())
+		})
+	}
+
+	// In-flight UC poll() unblock: when both ranks are stalled inside UC poll()
+	// (over-credit drop) and rank 1 times out first, its TCP abort frame must
+	// unblock rank 0's in-flight UC poll() immediately with ErrPeerAborted
+	// rather than waiting for rank 0's 5s context deadline.
+	t.Run("in_flight_uc_poll_unblocked_by_peer_abort", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, 0, true)
+		a.dropSendAt = 2
+		a.dropCount = nativeSendCredit + 1
+
+		src0 := make([]byte, 12*slotSize)
+		src1 := make([]byte, 12*slotSize)
+		dst0 := make([]byte, 12*slotSize)
+		dst1 := make([]byte, 12*slotSize)
+
+		ctx0, cancel0 := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel0()
+		ctx1, cancel1 := context.WithTimeout(context.Background(), deadline)
+		defer cancel1()
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		start := time.Now()
+		go func() { err0Ch <- g0.AllReduce(ctx0, dst0, src0, Float32, Sum) }()
+		go func() { err1Ch <- g1.AllReduce(ctx1, dst1, src1, Float32, Sum) }()
+
+		var err0, err1 error
+		select {
+		case err0 = <-err0Ch:
+		case <-time.After(maxWait):
+			t.Fatalf("rank 0 in-flight UC poll hung past %v", maxWait)
+		}
+		select {
+		case err1 = <-err1Ch:
+		case <-time.After(maxWait):
+			t.Fatalf("rank 1 hung past %v", maxWait)
+		}
+		if !errors.Is(err1, context.DeadlineExceeded) {
+			t.Fatalf("rank 1 err = %v, want context.DeadlineExceeded", err1)
+		}
+		if !errors.Is(err0, ErrPeerAborted) {
+			t.Fatalf("rank 0 err = %v, want ErrPeerAborted", err0)
+		}
+		assertPoisoned(t, 0, g0)
+		assertPoisoned(t, 1, g1)
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		t.Logf("elapsed=%v err0=%v err1=%v", time.Since(start).Round(time.Millisecond), err0, err1)
+	})
+
+	// Built-in stall timeout: with context.Background() (no caller deadline) and
+	// OpTimeout configured, a 1-drop collective times out on the victim rank and
+	// aborts the peer over TCP so BOTH ranks fail closed.
+	t.Run("builtin_op_timeout_no_ctx_deadline", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		a.dropSendAt = 2
+		a.dropCount = 1
+
+		src0 := make([]byte, 12*slotSize)
+		src1 := make([]byte, 12*slotSize)
+		dst0 := make([]byte, 12*slotSize)
+		dst1 := make([]byte, 12*slotSize)
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		start := time.Now()
+		go func() {
+			err := g0.AllReduce(context.Background(), dst0, src0, Float32, Sum)
+			if err == nil {
+				err = g0.Barrier(context.Background())
+			}
+			err0Ch <- err
+		}()
+		go func() {
+			err := g1.AllReduce(context.Background(), dst1, src1, Float32, Sum)
+			if err == nil {
+				err = g1.Barrier(context.Background())
+			}
+			err1Ch <- err
+		}()
+
+		var err0, err1 error
+		select {
+		case err0 = <-err0Ch:
+		case <-time.After(maxWait):
+			t.Fatalf("rank 0 hung past %v with built-in opTimeout %v", maxWait, deadline)
+		}
+		select {
+		case err1 = <-err1Ch:
+		case <-time.After(maxWait):
+			t.Fatalf("rank 1 hung past %v with built-in opTimeout %v", maxWait, deadline)
+		}
+		if !errors.Is(err1, context.DeadlineExceeded) {
+			t.Fatalf("rank 1 err = %v, want context.DeadlineExceeded", err1)
+		}
+		if !errors.Is(err0, ErrPeerAborted) {
+			t.Fatalf("rank 0 err = %v, want ErrPeerAborted", err0)
+		}
+		assertPoisoned(t, 0, g0)
+		assertPoisoned(t, 1, g1)
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		t.Logf("elapsed=%v err0=%v err1=%v", time.Since(start).Round(time.Millisecond), err0, err1)
+	})
+
+	// Negative control: when the out-of-band TCP abort channel is disabled,
+	// ONLY rank 1 errors on timeout; rank 0 stays blocked inside UC poll()
+	// past 2*deadline (exact counterpart of in_flight_uc_poll_unblocked_by_peer_abort)
+	// until Group.Close() tears it down.
+	t.Run("control_abort_disabled_only_one_rank_errors", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, 0, false)
+		a.dropSendAt = 2
+		a.dropCount = nativeSendCredit + 1
+
+		src0 := make([]byte, 12*slotSize)
+		src1 := make([]byte, 12*slotSize)
+		dst0 := make([]byte, 12*slotSize)
+		dst1 := make([]byte, 12*slotSize)
+
+		ctx0, cancel0 := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel0()
+		ctx1, cancel1 := context.WithTimeout(context.Background(), deadline)
+		defer cancel1()
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.AllReduce(ctx0, dst0, src0, Float32, Sum) }()
+		go func() { err1Ch <- g1.AllReduce(ctx1, dst1, src1, Float32, Sum) }()
+
+		select {
+		case err1 := <-err1Ch:
+			if !errors.Is(err1, context.DeadlineExceeded) {
+				t.Fatalf("control: rank 1 err = %v, want context.DeadlineExceeded", err1)
+			}
+		case <-time.After(maxWait):
+			t.Fatalf("control: rank 1 hung past %v", maxWait)
+		}
+
+		// Without the abort channel, rank 0 must NOT error within 2*deadline.
+		select {
+		case err0 := <-err0Ch:
+			t.Fatalf("control: rank 0 errored without abort channel: %v", err0)
+		case <-time.After(2 * deadline):
+		}
+
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		err0 := <-err0Ch
+		if !errors.Is(err0, ErrClosed) {
+			t.Fatalf("control: post-Close rank 0 err = %v, want ErrClosed", err0)
+		}
+		t.Logf("control passed: with abort disabled only rank 1 errored; rank 0 blocked in UC poll past %v until Close() (%v)", 2*deadline, err0)
+	})
+
+	// Negative control: with built-in timeout disabled (opTimeout=0) and
+	// context.Background(), a dropped message blocks the affected rank
+	// indefinitely until Group.Close() tears down the backend.
+	t.Run("control_no_timeout_blocks_until_close", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, 0, true)
+		a.dropSendAt = 2
+		a.dropCount = 1
+
+		src0 := make([]byte, 12*slotSize)
+		src1 := make([]byte, 12*slotSize)
+		dst0 := make([]byte, 12*slotSize)
+		dst1 := make([]byte, 12*slotSize)
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.AllReduce(context.Background(), dst0, src0, Float32, Sum) }()
+		go func() { err1Ch <- g1.AllReduce(context.Background(), dst1, src1, Float32, Sum) }()
+
+		// Rank 0 returns nil (asymmetric 1-drop); rank 1 must remain blocked
+		// past deadline because neither ctx nor opTimeout has a deadline.
+		if err := <-err0Ch; err != nil {
+			t.Fatalf("control: rank 0 err = %v, want nil", err)
+		}
+		select {
+		case err := <-err1Ch:
+			t.Fatalf("control: rank 1 returned early without timeout: %v", err)
+		case <-time.After(deadline):
+		}
+
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		err1 := <-err1Ch
+		if !errors.Is(err1, ErrClosed) {
+			t.Fatalf("post-Close rank 1 err = %v, want ErrClosed", err1)
+		}
+		t.Logf("control passed: rank 1 blocked past %v without timeout, then unblocked on Close() with %v", deadline, err1)
+	})
+
+	// Arrival skew: rank 1 enters Barrier and AllReduce well after OpTimeout
+	// (with context.Background(), no caller deadline). Because OpTimeout bounds
+	// wire stalls after peer arrival and not arrival itself, both ranks must
+	// succeed cleanly.
+	t.Run("arrival_skew_succeeds", func(t *testing.T) {
+		const skew = deadline + 40*time.Millisecond
+		g0, g1, _, _ := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		defer g0.Close()
+		defer g1.Close()
+
+		// 1. Barrier arrival skew.
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.Barrier(context.Background()) }()
+		go func() {
+			time.Sleep(skew)
+			err1Ch <- g1.Barrier(context.Background())
+		}()
+		if err := <-err0Ch; err != nil {
+			t.Fatalf("barrier arrival skew rank 0 err = %v, want nil", err)
+		}
+		if err := <-err1Ch; err != nil {
+			t.Fatalf("barrier arrival skew rank 1 err = %v, want nil", err)
+		}
+
+		// 2. AllReduce arrival skew (both single-chunk and multi-chunk).
+		for _, nbytes := range []int{slotSize, 8 * slotSize} {
+			src0 := bytes.Repeat([]byte{0x00, 0x00, 0x80, 0x3f}, nbytes/4) // 1.0f
+			src1 := bytes.Repeat([]byte{0x00, 0x00, 0x00, 0x40}, nbytes/4) // 2.0f
+			want := bytes.Repeat([]byte{0x00, 0x00, 0x40, 0x40}, nbytes/4) // 3.0f
+			dst0 := make([]byte, nbytes)
+			dst1 := make([]byte, nbytes)
+
+			go func() { err0Ch <- g0.AllReduce(context.Background(), dst0, src0, Float32, Sum) }()
+			go func() {
+				time.Sleep(skew)
+				err1Ch <- g1.AllReduce(context.Background(), dst1, src1, Float32, Sum)
+			}()
+			if err := <-err0Ch; err != nil {
+				t.Fatalf("allreduce(%dB) arrival skew rank 0 err = %v, want nil", nbytes, err)
+			}
+			if err := <-err1Ch; err != nil {
+				t.Fatalf("allreduce(%dB) arrival skew rank 1 err = %v, want nil", nbytes, err)
+			}
+			if !bytes.Equal(dst0, want) || !bytes.Equal(dst1, want) {
+				t.Fatalf("allreduce(%dB) arrival skew payload mismatch", nbytes)
+			}
+		}
+	})
+
+	// Long progressing op: total runtime (~180ms) exceeds OpTimeout (60ms), but
+	// chunks complete every ~15ms throughout. Because OpTimeout resets on every
+	// completion (no-progress timer), both ranks must succeed.
+	t.Run("long_progressing_op_succeeds", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		defer g0.Close()
+		defer g1.Close()
+
+		a.onSend = func(uint64, []byte) {
+			time.Sleep(15 * time.Millisecond)
+		}
+
+		nbytes := 12 * slotSize
+		src0 := bytes.Repeat([]byte{0x00, 0x00, 0x80, 0x3f}, nbytes/4) // 1.0f
+		src1 := bytes.Repeat([]byte{0x00, 0x00, 0x00, 0x40}, nbytes/4) // 2.0f
+		want := bytes.Repeat([]byte{0x00, 0x00, 0x40, 0x40}, nbytes/4) // 3.0f
+		dst0 := make([]byte, nbytes)
+		dst1 := make([]byte, nbytes)
+
+		start := time.Now()
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.AllReduce(context.Background(), dst0, src0, Float32, Sum) }()
+		go func() { err1Ch <- g1.AllReduce(context.Background(), dst1, src1, Float32, Sum) }()
+
+		if err := <-err0Ch; err != nil {
+			t.Fatalf("long progressing op rank 0 err = %v, want nil", err)
+		}
+		if err := <-err1Ch; err != nil {
+			t.Fatalf("long progressing op rank 1 err = %v, want nil", err)
+		}
+		elapsed := time.Since(start)
+		if elapsed <= deadline {
+			t.Fatalf("long progressing op finished in %v <= OpTimeout %v (test vacuous)", elapsed, deadline)
+		}
+		if !bytes.Equal(dst0, want) || !bytes.Equal(dst1, want) {
+			t.Fatal("long progressing op payload mismatch")
+		}
+		t.Logf("long progressing op passed: elapsed=%v > OpTimeout=%v", elapsed.Round(time.Millisecond), deadline)
+	})
+
+	// Negative control: a whole-op timer (wrapping ctx before arrival/agree)
+	// fails the exact same arrival-skew scenario with DeadlineExceeded +
+	// ErrPeerAborted, proving arrival_skew_succeeds is non-vacuous.
+	t.Run("control_whole_op_timer_fails_arrival_skew", func(t *testing.T) {
+		const skew = deadline + 40*time.Millisecond
+		g0, g1, _, _ := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		defer g0.Close()
+		defer g1.Close()
+
+		ctx0, cancel0 := context.WithTimeout(context.Background(), deadline)
+		defer cancel0()
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.Barrier(ctx0) }()
+		go func() {
+			time.Sleep(skew)
+			err1Ch <- g1.Barrier(context.Background())
+		}()
+		err0 := <-err0Ch
+		err1 := <-err1Ch
+		if !errors.Is(err0, context.DeadlineExceeded) {
+			t.Fatalf("whole-op control rank 0 err = %v, want context.DeadlineExceeded", err0)
+		}
+		if !errors.Is(err1, ErrPeerAborted) {
+			t.Fatalf("whole-op control rank 1 err = %v, want ErrPeerAborted", err1)
+		}
+	})
+
+	// Single-chunk (chunk-0) 1-drop with context.Background() (no caller
+	// deadline): peerArrived stays false, so after OpTimeout the receiver
+	// queries the peer's opEpoch over TCP, sees peerEpoch >= myEpoch, fails
+	// with DeadlineExceeded, and aborts the peer with ErrPeerAborted within
+	// ~2*OpTimeout.
+	t.Run("single_chunk_1drop_background_ctx_via_epoch_query", func(t *testing.T) {
+		g0, g1, a, _ := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		a.dropSendAt = 1
+		a.dropCount = 1
+
+		src0 := make([]byte, slotSize)
+		src1 := make([]byte, slotSize)
+		dst0 := make([]byte, slotSize)
+		dst1 := make([]byte, slotSize)
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		start := time.Now()
+		go func() {
+			err := g0.AllReduce(context.Background(), dst0, src0, Float32, Sum)
+			if err == nil {
+				err = g0.Barrier(context.Background())
+			}
+			err0Ch <- err
+		}()
+		go func() {
+			err := g1.AllReduce(context.Background(), dst1, src1, Float32, Sum)
+			if err == nil {
+				err = g1.Barrier(context.Background())
+			}
+			err1Ch <- err
+		}()
+
+		var err0, err1 error
+		limit := 2*deadline + 100*time.Millisecond
+		select {
+		case err0 = <-err0Ch:
+		case <-time.After(limit):
+			t.Fatalf("rank 0 hung past %v on single-chunk 1-drop", limit)
+		}
+		select {
+		case err1 = <-err1Ch:
+		case <-time.After(limit):
+			t.Fatalf("rank 1 hung past %v on single-chunk 1-drop", limit)
+		}
+		elapsed := time.Since(start)
+		if !errors.Is(err1, context.DeadlineExceeded) {
+			t.Fatalf("rank 1 err = %v, want context.DeadlineExceeded", err1)
+		}
+		if !errors.Is(err0, ErrPeerAborted) {
+			t.Fatalf("rank 0 err = %v, want ErrPeerAborted", err0)
+		}
+		assertPoisoned(t, 0, g0)
+		assertPoisoned(t, 1, g1)
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		t.Logf("single-chunk 1-drop via epoch query passed: elapsed=%v err0=%v err1=%v",
+			elapsed.Round(time.Millisecond), err0, err1)
+	})
+
+	// Negative control: with the TCP epoch query disabled on a single-chunk
+	// 1-drop under context.Background(), the receiver cannot distinguish loss
+	// from arrival skew and blocks past 2*OpTimeout until Close().
+	t.Run("control_epoch_query_disabled_single_chunk_blocks_until_close", func(t *testing.T) {
+		g0, g1, a, b := newStrictUCGroupPairWithOpts(t, slotSize, deadline, true)
+		a.dropSendAt = 1
+		a.dropCount = 1
+		a.queryPeerEpoch = nil
+		b.queryPeerEpoch = nil
+
+		src0 := make([]byte, slotSize)
+		src1 := make([]byte, slotSize)
+		dst0 := make([]byte, slotSize)
+		dst1 := make([]byte, slotSize)
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- g0.AllReduce(context.Background(), dst0, src0, Float32, Sum) }()
+		go func() { err1Ch <- g1.AllReduce(context.Background(), dst1, src1, Float32, Sum) }()
+
+		if err := <-err0Ch; err != nil {
+			t.Fatalf("control: rank 0 err = %v, want nil", err)
+		}
+		select {
+		case err := <-err1Ch:
+			t.Fatalf("control: rank 1 returned early with epoch query disabled: %v", err)
+		case <-time.After(2 * deadline):
+		}
+
+		if err := g0.Close(); err != nil {
+			t.Fatalf("g0.Close: %v", err)
+		}
+		if err := g1.Close(); err != nil {
+			t.Fatalf("g1.Close: %v", err)
+		}
+		err1 := <-err1Ch
+		if !errors.Is(err1, ErrClosed) {
+			t.Fatalf("control: post-Close rank 1 err = %v, want ErrClosed", err1)
+		}
+		t.Logf("control passed: with epoch query disabled rank 1 blocked past %v until Close() (%v)", 2*deadline, err1)
+	})
+}
+
+func (t *strictUCTransport) pollOnce(maxCompletions int) ([]wireCompletion, error) {
+	if maxCompletions <= 0 || maxCompletions > len(t.scratch) {
+		maxCompletions = len(t.scratch)
+	}
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if len(t.cq) == 0 {
+		return nil, nil
+	}
+	n := min(maxCompletions, len(t.cq))
+	copy(t.scratch[:n], t.cq[:n])
+	remaining := copy(t.cq, t.cq[n:])
+	t.cq = t.cq[:remaining]
+	for i := 0; i < n; i++ {
+		if t.scratch[i].Kind == workRecv && t.scratch[i].Success {
+			t.peerArrived = true
+		}
+	}
+	return t.scratch[:n], nil
+}
+
+func (t *strictUCTransport) checkStall(ctx context.Context, deadline time.Time, deadlineChecked bool) (time.Time, bool, error) {
+	select {
+	case <-ctx.Done():
+		return deadline, deadlineChecked, ctx.Err()
+	case <-t.aborted:
+		return deadline, deadlineChecked, t.peerAbortErr()
+	case <-t.closed:
+		return deadline, deadlineChecked, ErrClosed
+	default:
+	}
+	if t.opTimeout <= 0 {
+		return deadline, deadlineChecked, nil
+	}
+	if !deadlineChecked {
+		deadlineChecked = true
+		if _, ok := ctx.Deadline(); !ok {
+			deadline = time.Now().Add(t.opTimeout)
+		}
+		return deadline, deadlineChecked, nil
+	}
+	if !deadline.IsZero() && time.Now().After(deadline) {
+		t.mu.Lock()
+		arrived := t.peerArrived
+		t.mu.Unlock()
+		if arrived {
+			return deadline, deadlineChecked, context.DeadlineExceeded
+		}
+		deadline = time.Now().Add(t.opTimeout)
+	}
+	return deadline, deadlineChecked, nil
+}
+
+func TestDriveMultiWireAllReduceParityAndZeroAllocs(t *testing.T) {
+	const slotSize = 4096
+	for _, wires := range []int{2, 4} {
+		t.Run(fmt.Sprintf("wires=%d", wires), func(t *testing.T) {
+			r0Wires := make([]*strictUCTransport, wires)
+			r1Wires := make([]*strictUCTransport, wires)
+			for w := range wires {
+				a, b := newStrictUCTransportPair(0, 1, slotSize)
+				r0Wires[w], r1Wires[w] = a, b
+			}
+			const total = 16 * slotSize // 4 chunks per wire at wires=4, 8 chunks per wire at wires=2
+			src0 := make([]byte, total)
+			src1 := make([]byte, total)
+			dst0 := make([]byte, total)
+			dst1 := make([]byte, total)
+			want := make([]byte, total)
+			for i := 0; i < total/4; i++ {
+				a := float32(i%97) * 0.5
+				b := float32((i+13)%89) * 0.25
+				binary.LittleEndian.PutUint32(src0[i*4:], math.Float32bits(a))
+				binary.LittleEndian.PutUint32(src1[i*4:], math.Float32bits(b))
+				binary.LittleEndian.PutUint32(want[i*4:], math.Float32bits(a+b))
+			}
+
+			runOnce := func() error {
+				c0 := make([]reduceChunkConsumer, wires)
+				c1 := make([]reduceChunkConsumer, wires)
+				s0 := make([][]byte, wires)
+				s1 := make([][]byte, wires)
+				for w := range wires {
+					lo, hi := stripeRange(total, 4, wires, w)
+					s0[w] = src0[lo:hi]
+					s1[w] = src1[lo:hi]
+					c0[w] = reduceChunkConsumer{dst: dst0[lo:hi], src: s0[w], dtype: Float32, op: Sum, rank: 0}
+					c1[w] = reduceChunkConsumer{dst: dst1[lo:hi], src: s1[w], dtype: Float32, op: Sum, rank: 1}
+				}
+				errCh := make(chan error, 1)
+				go func() { errCh <- driveMultiWire(context.Background(), r1Wires, c1, s1) }()
+				if err := driveMultiWire(context.Background(), r0Wires, c0, s0); err != nil {
+					<-errCh
+					return err
+				}
+				return <-errCh
+			}
+
+			if err := runOnce(); err != nil {
+				t.Fatalf("driveMultiWire: %v", err)
+			}
+			if !bytes.Equal(dst0, want) {
+				t.Fatalf("rank 0 dst mismatch")
+			}
+			if !bytes.Equal(dst1, want) {
+				t.Fatalf("rank 1 dst mismatch")
+			}
+
+			if raceEnabled {
+				return
+			}
+			// Verify 0 allocs/op on self-loopback multi-wire steady state.
+			var loopWires [jacclMeshMaxWires]*strictUCTransport
+			var loopConsumers [jacclMeshMaxWires]reduceChunkConsumer
+			var loopSrcs [jacclMeshMaxWires][]byte
+			for w := range wires {
+				lw, _ := newStrictUCTransportPair(0, 0, slotSize)
+				lw.remote = lw
+				loopWires[w] = lw
+				lo, hi := stripeRange(total, 4, wires, w)
+				loopSrcs[w] = src0[lo:hi]
+				loopConsumers[w] = reduceChunkConsumer{dst: dst0[lo:hi], src: loopSrcs[w], dtype: Float32, op: Sum, rank: 0}
+			}
+			if err := driveMultiWire(context.Background(), loopWires[:wires], loopConsumers[:wires], loopSrcs[:wires]); err != nil {
+				t.Fatalf("loopback warmup: %v", err)
+			}
+			allocs := testing.AllocsPerRun(20, func() {
+				if err := driveMultiWire(context.Background(), loopWires[:wires], loopConsumers[:wires], loopSrcs[:wires]); err != nil {
+					t.Errorf("loopback: %v", err)
+				}
+			})
+			if allocs != 0 {
+				t.Fatalf("driveMultiWire allocs/op = %.2f, want 0", allocs)
+			}
+		})
+	}
+}
+
+func TestDriveMultiWireCancelPoisonsAllWires(t *testing.T) {
+	const slotSize = 4096
+	a0, _ := newStrictUCTransportPair(0, 1, slotSize)
+	a1, _ := newStrictUCTransportPair(0, 1, slotSize)
+	wires := []*strictUCTransport{a0, a1}
+	src := make([]byte, 2*slotSize)
+	dst := make([]byte, 2*slotSize)
+	srcs := [][]byte{src[:slotSize], src[slotSize:]}
+	consumers := []reduceChunkConsumer{
+		{dst: dst[:slotSize], src: srcs[0], dtype: Float32, op: Sum, rank: 0},
+		{dst: dst[slotSize:], src: srcs[1], dtype: Float32, op: Sum, rank: 0},
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
+	defer cancel()
+	err := driveMultiWire(ctx, wires, consumers, srcs)
+	if !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("driveMultiWire timeout err = %v, want context.DeadlineExceeded", err)
+	}
+	if a0.poison == nil || a1.poison == nil {
+		t.Fatalf("expected both wires poisoned on failure, got a0=%v a1=%v", a0.poison, a1.poison)
 	}
 }

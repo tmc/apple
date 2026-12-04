@@ -4,6 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
+	"os"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -321,13 +325,63 @@ func firstMeshPeerError(errs []error) error {
 }
 
 const (
-	// meshStripeMinBytes is the smallest payload striped across multiple
-	// wires; smaller payloads stay on wire 0.
-	meshStripeMinBytes = 512 << 10
+	// meshStripeMinBytes is the default smallest payload striped across
+	// multiple wires; smaller payloads stay on wire 0. Override with the
+	// JACCL_STRIPE_MIN_BYTES environment variable.
+	meshStripeMinBytes = 256 << 10
 	// meshStripeAlign keeps stripe boundaries page aligned so each stripe
 	// can register directly with the MR cache.
 	meshStripeAlign = 16 << 10
 )
+
+var stripeMinBytesCache struct {
+	once sync.Once
+	val  int
+}
+
+// effectiveMeshStripeMinBytes returns the active multi-wire striping threshold
+// in bytes, reading JACCL_STRIPE_MIN_BYTES once and falling back to
+// meshStripeMinBytes.
+func effectiveMeshStripeMinBytes() int {
+	stripeMinBytesCache.once.Do(func() {
+		stripeMinBytesCache.val = parseStripeMinBytes(os.Getenv("JACCL_STRIPE_MIN_BYTES"))
+	})
+	return stripeMinBytesCache.val
+}
+
+// parseStripeMinBytes parses JACCL_STRIPE_MIN_BYTES (plain byte counts or
+// optional K/KB/KiB/M/MB/MiB suffixes). Invalid or non-positive values fall
+// back to meshStripeMinBytes.
+func parseStripeMinBytes(raw string) int {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return meshStripeMinBytes
+	}
+	var shift uint
+	lower := strings.ToLower(s)
+	switch {
+	case strings.HasSuffix(lower, "mib"):
+		shift, s = 20, strings.TrimSpace(s[:len(s)-3])
+	case strings.HasSuffix(lower, "mb"):
+		shift, s = 20, strings.TrimSpace(s[:len(s)-2])
+	case strings.HasSuffix(lower, "m"):
+		shift, s = 20, strings.TrimSpace(s[:len(s)-1])
+	case strings.HasSuffix(lower, "kib"):
+		shift, s = 10, strings.TrimSpace(s[:len(s)-3])
+	case strings.HasSuffix(lower, "kb"):
+		shift, s = 10, strings.TrimSpace(s[:len(s)-2])
+	case strings.HasSuffix(lower, "k"):
+		shift, s = 10, strings.TrimSpace(s[:len(s)-1])
+	}
+	n, err := strconv.ParseInt(s, 10, 64)
+	if err != nil || n <= 0 {
+		return meshStripeMinBytes
+	}
+	if shift > 0 && n > math.MaxInt>>shift {
+		return meshStripeMinBytes
+	}
+	return int(n << shift)
+}
 
 // stripeRange reports the byte range of stripe i when total bytes of
 // elemSize-wide elements are split across wires stripes. Boundaries are
@@ -380,7 +434,7 @@ func meshStripedAllReduce[T wireTransport](ctx context.Context, rank, size int, 
 	if err != nil {
 		return err
 	}
-	if len(wires) < 2 || len(src) < meshStripeMinBytes {
+	if len(wires) < 2 || len(src) < effectiveMeshStripeMinBytes() {
 		if len(wires) == 0 {
 			return fmt.Errorf("mesh all reduce has no wires: %w", ErrProtocol)
 		}

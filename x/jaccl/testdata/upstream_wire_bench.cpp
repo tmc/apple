@@ -389,6 +389,20 @@ int main() {
       std::fflush(stdout);
     }
 
+    // Untimed throwaway pre-sweep (64 KiB float32 x 500 ops) so neither CPU DVFS
+    // nor the Thunderbolt RDMA link starts the first timed cell cold.
+    {
+      constexpr std::size_t kPreBytes = 64u << 10;
+      constexpr int kPreIters = 500;
+      AlignedBuffer pre_src(kPreBytes, 64);
+      AlignedBuffer pre_dst(kPreBytes, 64);
+      fill_buffer(pre_src.ptr, kPreBytes, jaccl::Float32, static_cast<float>(rank + 1) + 0.25f);
+      for (int i = 0; i < kPreIters; ++i) {
+        run_collective(*group, "allsum", pre_src.ptr, pre_dst.ptr, kPreBytes, jaccl::Float32);
+      }
+      group->barrier();
+    }
+
     for (const auto& dt : dtypes) {
       for (const auto& sz : sizes) {
         const int iters = iter_override > 0 ? iter_override : sz.iters;

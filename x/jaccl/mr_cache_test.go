@@ -179,12 +179,29 @@ func TestMRCachePinnedAndUnalignedFallback(t *testing.T) {
 		}
 	}()
 
-	// Unaligned address and unaligned length must fall back cleanly (ok=false, err=nil).
+	// Unaligned start address must fall back cleanly (ok=false, err=nil).
 	if _, ok, err := cache.Acquire(pd, page+64, page); err != nil || ok {
 		t.Fatalf("unaligned addr = (%v, %v), want (false, nil)", ok, err)
 	}
-	if _, ok, err := cache.Acquire(pd, page, page+64); err != nil || ok {
-		t.Fatalf("unaligned len = (%v, %v), want (false, nil)", ok, err)
+	// Page-aligned start with non-page-multiple length (e.g. odd-sized MLX Metal
+	// array) must register cleanly; Apple's RDMA provider accepts any length.
+	const oddLen = 1000 * 1000 * 4 // 4,000,000 bytes (not a 16 KiB multiple)
+	hOdd, ok, err := cache.Acquire(pd, 10*page, oddLen)
+	if err != nil || !ok {
+		t.Fatalf("aligned addr with non-page-multiple len = (%v, %v), want (true, nil)", ok, err)
+	}
+	// 2-wire halves of the odd-sized buffer must also hit via sub-range Lookup.
+	hHalf0, ok0 := cache.Lookup(pd, 10*page, oddLen/2)
+	hHalf1, ok1 := cache.Lookup(pd, 10*page+oddLen/2, oddLen/2)
+	if !ok0 || !ok1 || hHalf0 != hOdd || hHalf1 != hOdd {
+		t.Fatalf("odd-len sub-range Lookup = (%v,%v) handles=(%+v,%+v), want (true,true) matching %+v",
+			ok0, ok1, hHalf0, hHalf1, hOdd)
+	}
+	cache.Release(pd, 10*page, oddLen/2)
+	cache.Release(pd, 10*page+oddLen/2, oddLen/2)
+	cache.Release(pd, 10*page, oddLen)
+	if err := cache.Invalidate(pd, 10*page, oddLen); err != nil {
+		t.Fatalf("Invalidate odd-len: %v", err)
 	}
 
 	// Pin both slots at capacity=2; a 3rd entry must fall back to staging slots.
@@ -514,5 +531,295 @@ func TestMRCacheLookupZeroAlloc(t *testing.T) {
 	}
 	if _, ok := cache.Lookup(pd, addr, 64<<10); ok {
 		t.Fatal("Lookup after Invalidate unexpectedly hit")
+	}
+}
+
+func TestMRCacheSubRangeLookupAndRelease(t *testing.T) {
+	const (
+		page = 16 << 10
+		size = 1 << 20
+		pd   = uintptr(0xaaaa)
+	)
+	prov := newFakeMRProvider()
+	cache, err := newMRCache(4, page, prov.register, prov.deregister)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := cache.Close(); err != nil {
+			t.Errorf("Close: %v", err)
+		}
+		if prov.activeCount() != 0 {
+			t.Errorf("active after Close = %d, want 0", prov.activeCount())
+		}
+	}()
+
+	base := uintptr(0x1000000)
+	parent, ok, err := cache.Acquire(pd, base, size)
+	if err != nil || !ok {
+		t.Fatalf("Acquire parent = (%+v, %v, %v)", parent, ok, err)
+	}
+	cache.Release(pd, base, size)
+
+	cases := []struct {
+		name   string
+		offset uintptr
+		length uintptr
+	}{
+		{"2-wire half 0", 0, size / 2},
+		{"2-wire half 1", size / 2, size / 2},
+		{"4-wire quarter 0", 0, size / 4},
+		{"4-wire quarter 1", size / 4, size / 4},
+		{"4-wire quarter 2", size / 2, size / 4},
+		{"4-wire quarter 3", 3 * size / 4, size / 4},
+		{"unaligned head byte", 1, 7},
+		{"unaligned middle slice", 123, 65537},
+		{"unaligned tail byte", size - 1, 1},
+		{"non-page-multiple length", 4096, 100000},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got, ok := cache.Lookup(pd, base+tc.offset, tc.length)
+			if !ok || got != parent {
+				t.Fatalf("Lookup(%#x, %d) = (%+v, %v), want (%+v, true)", base+tc.offset, tc.length, got, ok, parent)
+			}
+			cache.Release(pd, base+tc.offset, tc.length)
+		})
+	}
+	if prov.regCnt.Load() != 1 {
+		t.Fatalf("regCnt = %d, want 1 (sub-range lookups must reuse parent MR)", prov.regCnt.Load())
+	}
+	if err := cache.Invalidate(pd, base, size); err != nil {
+		t.Fatalf("Invalidate after sub-range releases = %v", err)
+	}
+}
+
+func TestMRCacheSubRangeRejectsPartialAndOutOfBounds(t *testing.T) {
+	const (
+		page = 16 << 10
+		size = 64 << 10
+		pd1  = uintptr(0xbbbb)
+		pd2  = uintptr(0xcccc)
+	)
+	prov := newFakeMRProvider()
+	cache, err := newMRCache(4, page, prov.register, prov.deregister)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cache.Close() }()
+
+	base := uintptr(0x2000000)
+	if _, ok, err := cache.Acquire(pd1, base, size); err != nil || !ok {
+		t.Fatalf("Acquire parent: %v %v", ok, err)
+	}
+	cache.Release(pd1, base, size)
+
+	misses := []struct {
+		name   string
+		pd     uintptr
+		addr   uintptr
+		length uintptr
+	}{
+		{"partial left overlap", pd1, base - 4096, 8192},
+		{"partial right overlap", pd1, base + size - 4096, 8192},
+		{"superset", pd1, base - 4096, size + 8192},
+		{"adjacent before", pd1, base - 4096, 4096},
+		{"adjacent after", pd1, base + size, 4096},
+		{"wrong pd", pd2, base, size / 2},
+		{"zero addr", pd1, 0, 4096},
+		{"zero length", pd1, base, 0},
+		{"uintptr wraparound", pd1, ^uintptr(0) - 15, 32},
+	}
+	for _, tc := range misses {
+		t.Run(tc.name, func(t *testing.T) {
+			if h, ok := cache.Lookup(tc.pd, tc.addr, tc.length); ok || h.mr != 0 {
+				t.Fatalf("Lookup(%#x, %#x, %d) = (%+v, %v), want (zero, false)", tc.pd, tc.addr, tc.length, h, ok)
+			}
+		})
+	}
+	st := cache.stats()
+	if st.Hits != 0 {
+		t.Fatalf("hits = %d, want 0", st.Hits)
+	}
+	if st.Fallbacks != uint64(len(misses)) {
+		t.Fatalf("fallbacks = %d, want %d", st.Fallbacks, len(misses))
+	}
+}
+
+func TestMRCacheSubRangeEvictionProtection(t *testing.T) {
+	const (
+		page = 16 << 10
+		size = 1 << 20
+		pd   = uintptr(0xdddd)
+	)
+	prov := newFakeMRProvider()
+	cache, err := newMRCache(1, page, prov.register, prov.deregister)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := cache.Close(); err != nil {
+			t.Errorf("Close: %v", err)
+		}
+		if prov.activeCount() != 0 {
+			t.Errorf("active after Close = %d, want 0", prov.activeCount())
+		}
+	}()
+
+	baseA := uintptr(0x3000000)
+	baseB := uintptr(0x4000000)
+	if _, ok, err := cache.Acquire(pd, baseA, size); err != nil || !ok {
+		t.Fatalf("Acquire A: %v %v", ok, err)
+	}
+	cache.Release(pd, baseA, size)
+
+	// Pin both halves concurrently (2-wire stripe).
+	if _, ok := cache.Lookup(pd, baseA, size/2); !ok {
+		t.Fatal("Lookup half 0 missed")
+	}
+	if _, ok := cache.Lookup(pd, baseA+size/2, size/2); !ok {
+		t.Fatal("Lookup half 1 missed")
+	}
+
+	// Eviction and Invalidate must both be blocked while sub-ranges are pinned.
+	if _, ok, err := cache.Acquire(pd, baseB, size); err != nil || ok {
+		t.Fatalf("Acquire B while A pinned = (%v, %v), want (false, nil)", ok, err)
+	}
+	if err := cache.Invalidate(pd, baseA, size); !errors.Is(err, ErrProtocol) {
+		t.Fatalf("Invalidate A while pinned = %v, want ErrProtocol", err)
+	}
+
+	// Releasing only half 0 must still protect A until half 1 is released.
+	cache.Release(pd, baseA, size/2)
+	if _, ok, err := cache.Acquire(pd, baseB, size); err != nil || ok {
+		t.Fatalf("Acquire B with half 1 still pinned = (%v, %v), want (false, nil)", ok, err)
+	}
+
+	// Releasing half 1 unpins A completely so B can evict A.
+	cache.Release(pd, baseA+size/2, size/2)
+	if _, ok, err := cache.Acquire(pd, baseB, size); err != nil || !ok {
+		t.Fatalf("Acquire B after full release = (%v, %v), want (true, nil)", ok, err)
+	}
+	cache.Release(pd, baseB, size)
+	if st := cache.stats(); st.Evictions != 1 {
+		t.Fatalf("evictions = %d, want 1", st.Evictions)
+	}
+}
+
+func TestMRCacheSubRangeLookupZeroAlloc(t *testing.T) {
+	const (
+		page = 16 << 10
+		size = 1 << 20
+		pd   = uintptr(0xeeee)
+	)
+	prov := newFakeMRProvider()
+	cache, err := newMRCache(4, page, prov.register, prov.deregister)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = cache.Close() }()
+
+	base := uintptr(0x5000000)
+	parent, ok, err := cache.Acquire(pd, base, size)
+	if err != nil || !ok {
+		t.Fatalf("Acquire parent: %v %v", ok, err)
+	}
+	cache.Release(pd, base, size)
+
+	checks := []struct {
+		name   string
+		addr   uintptr
+		length uintptr
+	}{
+		{"exact", base, size},
+		{"2-wire half 1", base + size/2, size / 2},
+		{"unaligned sub-range", base + 77, 131073},
+	}
+	for _, tc := range checks {
+		t.Run(tc.name, func(t *testing.T) {
+			allocs := testing.AllocsPerRun(50, func() {
+				got, ok := cache.Lookup(pd, tc.addr, tc.length)
+				if !ok || got != parent {
+					t.Fatalf("Lookup = (%+v, %v), want (%+v, true)", got, ok, parent)
+				}
+				cache.Release(pd, tc.addr, tc.length)
+			})
+			if allocs != 0 {
+				t.Fatalf("%s Lookup+Release allocs/op = %.2f, want 0", tc.name, allocs)
+			}
+		})
+	}
+}
+
+func TestMRCacheMultiPDRegisterAndRollback(t *testing.T) {
+	const (
+		page = 16 << 10
+		size = 1 << 20
+		pd1  = uintptr(0x1001)
+		pd2  = uintptr(0x1002)
+		pd3  = uintptr(0x1003)
+	)
+	prov := newFakeMRProvider()
+	var failPD atomic.Uintptr
+	errInjected := errors.New("injected pd register failure")
+	cache, err := newMRCache(8, page,
+		func(pd, addr, length uintptr) (mrHandle, error) {
+			if pd == failPD.Load() {
+				return mrHandle{}, errInjected
+			}
+			return prov.register(pd, addr, length)
+		},
+		prov.deregister,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := cache.Close(); err != nil {
+			t.Errorf("Close: %v", err)
+		}
+		if prov.activeCount() != 0 {
+			t.Errorf("active after Close = %d, want 0", prov.activeCount())
+		}
+	}()
+
+	base := uintptr(0x6000000)
+	// Duplicate PDs and zero PD must be deduplicated/skipped.
+	if err := cache.RegisterOnPDs([]uintptr{pd1, pd2, pd1, 0, pd3}, base, size); err != nil {
+		t.Fatalf("RegisterOnPDs: %v", err)
+	}
+	if prov.regCnt.Load() != 3 || prov.activeCount() != 3 {
+		t.Fatalf("regCnt=%d active=%d, want 3", prov.regCnt.Load(), prov.activeCount())
+	}
+
+	// Every PD must resolve sub-range lookups to its own MR handle.
+	h1, ok1 := cache.Lookup(pd1, base, size/2)
+	h2, ok2 := cache.Lookup(pd2, base+size/2, size/2)
+	h3, ok3 := cache.Lookup(pd3, base+128, 32768)
+	if !ok1 || !ok2 || !ok3 {
+		t.Fatalf("multi-PD sub-range Lookup ok=(%v,%v,%v), want all true", ok1, ok2, ok3)
+	}
+	if h1 == h2 || h2 == h3 || h1 == h3 {
+		t.Fatalf("expected distinct MR handles per PD, got %+v %+v %+v", h1, h2, h3)
+	}
+	cache.Release(pd1, base, size/2)
+	cache.Release(pd2, base+size/2, size/2)
+	cache.Release(pd3, base+128, 32768)
+
+	if err := cache.UnregisterOnPDs([]uintptr{pd1, pd2, pd2, 0, pd3}, base, size); err != nil {
+		t.Fatalf("UnregisterOnPDs: %v", err)
+	}
+	if prov.activeCount() != 0 || cache.len() != 0 {
+		t.Fatalf("after UnregisterOnPDs active=%d len=%d, want 0", prov.activeCount(), cache.len())
+	}
+
+	// Failure on pd3 must roll back pd1 and pd2 so no partial registrations remain.
+	failPD.Store(pd3)
+	base2 := uintptr(0x7000000)
+	if err := cache.RegisterOnPDs([]uintptr{pd1, pd2, pd3}, base2, size); !errors.Is(err, errInjected) {
+		t.Fatalf("RegisterOnPDs rollback err = %v, want %v", err, errInjected)
+	}
+	if prov.activeCount() != 0 || cache.len() != 0 {
+		t.Fatalf("after rollback active=%d len=%d, want 0", prov.activeCount(), cache.len())
 	}
 }

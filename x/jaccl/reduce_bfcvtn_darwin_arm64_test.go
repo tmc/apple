@@ -90,3 +90,69 @@ func BenchmarkFuseBFloat16SumSWvsBFCVTN(b *testing.B) {
 		})
 	}
 }
+
+func BenchmarkReduceSmallDecode(b *testing.B) {
+	sizes := []int{4 << 10, 8 << 10, 16 << 10, 32 << 10, 64 << 10}
+	dtypes := []struct {
+		name  string
+		dtype DType
+		fill  func(a, c []byte)
+	}{
+		{
+			name:  "BFloat16Sum",
+			dtype: BFloat16,
+			fill: func(a, c []byte) {
+				for i := 0; i < len(a); i += 2 {
+					binary.LittleEndian.PutUint16(a[i:], 0x3f80)
+					binary.LittleEndian.PutUint16(c[i:], 0x3f00)
+				}
+			},
+		},
+		{
+			name:  "Float16Sum",
+			dtype: Float16,
+			fill: func(a, c []byte) {
+				for i := 0; i < len(a); i += 2 {
+					binary.LittleEndian.PutUint16(a[i:], 0x3c00)
+					binary.LittleEndian.PutUint16(c[i:], 0x3800)
+				}
+			},
+		},
+		{
+			name:  "Float32Sum",
+			dtype: Float32,
+			fill: func(a, c []byte) {
+				for i := 0; i < len(a); i += 4 {
+					binary.LittleEndian.PutUint32(a[i:], 0x3fa00000)
+					binary.LittleEndian.PutUint32(c[i:], 0x3f000000)
+				}
+			},
+		},
+	}
+	for _, dt := range dtypes {
+		for _, sz := range sizes {
+			a := make([]byte, sz)
+			c := make([]byte, sz)
+			dst := make([]byte, sz)
+			dt.fill(a, c)
+			b.Run(fmt.Sprintf("%s/Fuse/%dKiB", dt.name, sz>>10), func(b *testing.B) {
+				b.SetBytes(int64(sz))
+				b.ReportAllocs()
+				for range b.N {
+					if _, err := fuseReduce(dst, a, c, dt.dtype, Sum); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+			b.Run(fmt.Sprintf("%s/InPlace/%dKiB", dt.name, sz>>10), func(b *testing.B) {
+				b.SetBytes(int64(sz))
+				b.ReportAllocs()
+				for range b.N {
+					if err := reduce(dst, c, dt.dtype, Sum); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+		}
+	}
+}

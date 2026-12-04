@@ -17,4 +17,8 @@ var (
 
 	// ErrPoisoned reports a group made unsafe by a transport failure.
 	ErrPoisoned = errors.New("jaccl: group poisoned")
+
+	// ErrPeerAborted reports that a peer rank failed and aborted the group over
+	// the out-of-band TCP control channel.
+	ErrPeerAborted = errors.New("jaccl: peer aborted")
 )
