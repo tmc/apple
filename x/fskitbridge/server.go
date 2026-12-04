@@ -4,7 +4,10 @@ package fskitbridge
 
 import (
 	"errors"
+	"fmt"
 	"log"
+	"os"
+	"runtime/debug"
 	"sync"
 	"unsafe"
 
@@ -172,21 +175,40 @@ func (s *Server) fileSystemMethods() []objc.MethodDef {
 }
 
 func (s *Server) impProbeResource(self objc.ID, _ objc.SEL, resource, reply objc.ID) {
+	defer s.recoverIMP("probeResource")
 	s.ProbeResource(self, resource, reply)
 }
 
 func (s *Server) impLoadResource(self objc.ID, _ objc.SEL, resource, options, reply objc.ID) {
+	defer s.recoverIMP("loadResource")
 	s.LoadResource(self, resource, options, reply)
 }
 
 func (s *Server) impUnloadResource(self objc.ID, _ objc.SEL, resource, options, reply objc.ID) {
+	defer s.recoverIMP("unloadResource")
 	s.UnloadResource(self, resource, options, reply)
 }
 
 func (s *Server) impFileSystemDealloc(self objc.ID, _ objc.SEL) {
+	defer s.recoverIMP("fileSystemDealloc")
 	s.loaded.Delete(self)
-	if err := s.cfg.FileSystem.Unload(); err != nil {
-		s.logf("unload on dealloc: %v", err)
+	if s.cfg.FileSystem != nil {
+		if err := s.cfg.FileSystem.Unload(); err != nil {
+			s.logf("unload on dealloc: %v", err)
+		}
+	}
+	objc.SendSuper[struct{}](self, objc.Sel("dealloc"))
+}
+
+// recoverIMP turns a panic in an Objective-C IMP callback into a logged
+// process exit. A panic must not unwind across the Objective-C/FSKit
+// boundary; exiting lets the extension host restart cleanly.
+func (s *Server) recoverIMP(name string) {
+	if r := recover(); r != nil {
+		stack := debug.Stack()
+		s.logf("%s panic: %v\n%s", name, r, stack)
+		fmt.Fprintf(os.Stderr, "fskitbridge: %s panic: %v\n%s\n", name, r, stack)
+		os.Exit(2)
 	}
 }
 
