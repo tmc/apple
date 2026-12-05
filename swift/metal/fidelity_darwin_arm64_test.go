@@ -81,3 +81,29 @@ func TestBlitFillOverlayLive(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestDeviceSampleTimestampsOverlayLive(t *testing.T) {
+	lib, err := swiftmetal.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer lib.Close()
+	if err := swiftruntime.WithAutoreleasePool(func() error {
+		device := applemetal.MTLCreateSystemDefaultDevice()
+		if device.GetID() == 0 {
+			return fmt.Errorf("no default Metal device")
+		}
+		defer swiftobjc.Release(uintptr(device.GetID()))
+
+		cpu, gpu, err := lib.MTLDeviceSampleTimestamps(device)
+		if err != nil {
+			return fmt.Errorf("Swift Metal sampleTimestamps: %w", err)
+		}
+		if cpu == 0 || gpu == 0 {
+			return fmt.Errorf("sampleTimestamps = (cpu=%d, gpu=%d), want non-zero", cpu, gpu)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+}

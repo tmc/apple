@@ -39,7 +39,6 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 			return fmt.Errorf("Metal device returned no compiler")
 		}
 		defer swiftobjc.Release(uintptr(compiler.GetID()))
-		compilerID := uintptr(compiler.GetID())
 
 		const kernel = "wave_c_test"
 		libraryDesc := applemetal.NewMTL4LibraryDescriptor()
@@ -48,7 +47,7 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		libraryID, err := lib.MTL4CompilerMakeLibrary(ctx, compilerID, uintptr(libraryDesc.GetID()))
+		libraryID, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, uintptr(libraryDesc.GetID()))
 		if libraryID != 0 {
 			defer swiftobjc.Release(libraryID)
 		}
@@ -67,7 +66,7 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 		pipelineDesc := applemetal.NewMTL4ComputePipelineDescriptor()
 		defer swiftobjc.Release(uintptr(pipelineDesc.GetID()))
 		pipelineDesc.SetComputeFunctionDescriptor(functionDesc)
-		pipelineID, err := lib.MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(compilerID, uintptr(pipelineDesc.GetID()), 0, 0)
+		pipelineID, err := lib.MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(compiler, uintptr(pipelineDesc.GetID()), 0, 0)
 		if pipelineID != 0 {
 			defer swiftobjc.Release(pipelineID)
 		}
@@ -79,7 +78,7 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 		}
 
 		libraryDesc.SetSource("not valid metal source")
-		if got, err := lib.MTL4CompilerMakeLibrary(ctx, compilerID, uintptr(libraryDesc.GetID())); got != 0 || err == nil {
+		if got, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, uintptr(libraryDesc.GetID())); got != 0 || err == nil {
 			if got != 0 {
 				_ = swiftobjc.Release(got)
 			}

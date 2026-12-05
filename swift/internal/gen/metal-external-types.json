@@ -1,5 +1,13 @@
 [
   {
+    "swiftName": "Metal.MTL4Archive",
+    "mangledName": "So11MTL4ArchiveP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4Archive"
+  },
+  {
     "swiftName": "Metal.MTL4CommandBuffer",
     "mangledName": "So17MTL4CommandBufferP",
     "kind": "objc_protocol",
@@ -22,6 +30,14 @@
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
     "goType": "MTL4CommandQueue"
+  },
+  {
+    "swiftName": "Metal.MTL4Compiler",
+    "mangledName": "So12MTL4CompilerP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTL4Compiler"
   },
   {
     "swiftName": "Metal.MTL4ComputeCommandEncoder",
@@ -112,6 +128,14 @@
     "goType": "MTLCounterSampleBuffer"
   },
   {
+    "swiftName": "Metal.MTLDevice",
+    "mangledName": "So9MTLDeviceP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLDevice"
+  },
+  {
     "swiftName": "Metal.MTLIndirectCommandBuffer",
     "mangledName": "So24MTLIndirectCommandBufferP",
     "kind": "objc_protocol",
@@ -150,6 +174,22 @@
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
     "goType": "MTLResidencySet"
+  },
+  {
+    "swiftName": "Metal.MTLResourceViewPool",
+    "mangledName": "So19MTLResourceViewPoolP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLResourceViewPool"
+  },
+  {
+    "swiftName": "Metal.MTLTexture",
+    "mangledName": "So10MTLTextureP",
+    "kind": "objc_protocol",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLTexture"
   },
   {
     "swiftName": "Metal.MTLVisibleFunctionTable",

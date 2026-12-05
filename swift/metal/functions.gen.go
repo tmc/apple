@@ -1866,7 +1866,12 @@ var planMTLDeviceGetDefaultSamplePositions = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtldevice/getdefaultsamplepositions%28samplecount:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLDeviceGetDefaultSamplePositions(receiver uintptr, arg0 int) (value []MTLSamplePosition, resultErr error) {
+func (l *Library) MTLDeviceGetDefaultSamplePositions(swiftgenReceiver applemetal.MTLDevice, arg0 int) (value []MTLSamplePosition, resultErr error) {
+	if swiftgenReceiver == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return nil, swiftgo.ErrClosed
 	}
@@ -1941,7 +1946,12 @@ var planMTLDeviceSampleTimestamps = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtldevice/sampletimestamps%28%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLDeviceSampleTimestamps(receiver uintptr) (uint64, uint64, error) {
+func (l *Library) MTLDeviceSampleTimestamps(swiftgenReceiver applemetal.MTLDevice) (uint64, uint64, error) {
+	if swiftgenReceiver == nil {
+		return 0, 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, 0, swiftgo.ErrClosed
 	}
@@ -5550,7 +5560,12 @@ var planMTLTextureMakeTextureView = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtltexture/maketextureview%28pixelformat:texturetype:levels:slices:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
-func (l *Library) MTLTextureMakeTextureView(receiver uintptr, arg0 uint64, arg1 uint64, arg2 [2]int, arg3 [2]int) (value uintptr, resultErr error) {
+func (l *Library) MTLTextureMakeTextureView(swiftgenReceiver applemetal.MTLTexture, arg0 uint64, arg1 uint64, arg2 [2]int, arg3 [2]int) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6677,7 +6692,12 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-7dqdm for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6726,9 +6746,32 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+//
+// Creates a new compute pipeline state asynchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A compute pipeline state descriptor, describing the compute pipeline to create.
+//   - dynamicLinkingDescriptor: An optional parameter that provides additional configuration for linking the pipeline state object.
+//   - compilerTaskOptions: A description of the compilation process itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A compute pipeline state upon success, otherwise this method throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-19x for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6799,7 +6842,12 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-84kox for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6848,9 +6896,36 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+//
+// Creates a new render pipeline state asynchronously.
+//
+// Use this method to build any render pipeline type, including render, tile, and mesh render pipeline states. The type of the descriptor you pass indicates the pipeline type this method builds.
+//
+// Passing in a compute pipeline descriptor to the descriptor parameter produces an error.
+//
+// # Swift parameters
+//
+//   - descriptor: A render, tile, or mesh pipeline state descriptor that describes the pipeline to create.
+//   - dynamicLinkingDescriptor: An optional parameter that provides additional configuration for linking the pipeline state object.
+//   - compilerTaskOptions: A description of the compilation process itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A render pipeline state if operation upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-66wsk for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6928,7 +7003,12 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline = 
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-2636j for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6979,9 +7059,43 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBor
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:).
+//
+// # Creates a new render pipeline state from another, previously unspecialized, pipeline state
+//
+// Metal specializes the pipeline state with new state values the descriptor provides, observing the following rules:
+//
+//   - The compiler only updates properties that were originally specified as . It doesn’t modify other already-specialized properties
+//
+//   - The compiler sets to their default behavior any unspecialized properties that your passed-in descriptor doesn’t specialize
+//
+// Additionally, there are some cases where the Metal can’t specialize a pipeline:
+//
+//   - If the original pipeline state object doesn’t have any unspecialized properties
+//
+//   - You can’t re-specialize a previosuly specialized pipeline state object
+//
+// # Swift parameters
+//
+//   - descriptor: A render pipeline state descriptor or any type: default, tile, or mesh render pipeline descriptor.
+//   - pipeline: A render pipeline state containing unspecialized substate.
+//
+// # Return value
+//
+// A fully-specialized pipeline state object upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-7s2wp for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7050,7 +7164,12 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions = swiftcall.
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-5o46e for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7098,9 +7217,31 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcO
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:).
+//
+// Creates a new binary visible or intersection function asynchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A binary function descriptor to use for creating the binary function.
+//   - compilerTaskOptions: A descriptor of the compilation itself, providing parameters that influence execution of the compilation process.
+//
+// # Return value
+//
+// A binary function upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-hkc4 for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7148,9 +7289,30 @@ var planMTL4CompilerMakeLibrary = swiftasync.Plan{
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeLibrary calls Swift method MTL4Compiler.makeLibrary(descriptor:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeLibrary calls Swift method MTL4Compiler.makeLibrary(descriptor:).
+//
+// Creates a new Metal library asynchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A description of the library to create.
+//
+// # Return value
+//
+// A Metal library instance upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makelibrary%28descriptor:%29-6c46o for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7198,9 +7360,26 @@ var planMTL4CompilerMakeDynamicLibraryLibrary = swiftasync.Plan{
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeDynamicLibraryLibrary calls Swift method MTL4Compiler.makeDynamicLibrary(library:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeDynamicLibraryLibrary calls Swift method MTL4Compiler.makeDynamicLibrary(library:).
+//
+// Creates a new Metal library instance asynchronously.
+//
+// # Return value
+//
+// A dynamic metal library upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makedynamiclibrary%28library:%29-7f4yz for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7248,9 +7427,30 @@ var planMTL4CompilerMakeDynamicLibraryURL = swiftasync.Plan{
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeDynamicLibraryURL calls Swift method MTL4Compiler.makeDynamicLibrary(url:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeDynamicLibraryURL calls Swift method MTL4Compiler.makeDynamicLibrary(url:).
+//
+// Creates a new dynamic library from the contents of a file at an URL location synchronously.
+//
+// # Swift parameters
+//
+//   - url: An URL referencing a file whose contents this compiler uses to build a dynamic library.
+//
+// # Return value
+//
+// A dynamic metal library upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makedynamiclibrary%28url:%29-18tis for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeDynamicLibraryURL(ctx context.Context, receiver uintptr, arg0 *URL) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeDynamicLibraryURL(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 *URL) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7317,7 +7517,12 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptor = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-909v1 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(receiver uintptr, arg0 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7364,9 +7569,30 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:).
+//
+// Creates a new machine learning pipeline state asynchronously.
+//
+// # Swift parameters
+//
+//   - descriptor: A machine learning pipeline state descriptor to use for creating the new pipeline state.
+//
+// # Return value
+//
+// A machine learning pipeline state upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-36hxx for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7432,7 +7658,12 @@ var planMTL4ArchiveMakeComputePipelineState = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4archive/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ArchiveMakeComputePipelineState(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4ArchiveMakeComputePipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7506,7 +7737,12 @@ var planMTL4ArchiveMakeRenderPipelineState = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4archive/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ArchiveMakeRenderPipelineState(receiver uintptr, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4ArchiveMakeRenderPipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7842,7 +8078,12 @@ var planMTLResourceViewPoolCopyResourceViews = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlresourceviewpool/copyresourceviews%28sourcepool:sourcerange:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLResourceViewPoolCopyResourceViews(receiver uintptr, arg0 uintptr, arg1 [2]int, arg2 int) (value MTLResourceID, resultErr error) {
+func (l *Library) MTLResourceViewPoolCopyResourceViews(swiftgenReceiver applemetal.MTLResourceViewPool, arg0 uintptr, arg1 [2]int, arg2 int) (value MTLResourceID, resultErr error) {
+	if swiftgenReceiver == nil {
+		return MTLResourceID{}, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return MTLResourceID{}, swiftgo.ErrClosed
 	}
