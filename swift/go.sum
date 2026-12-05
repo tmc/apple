@@ -2,5 +2,5 @@ github.com/ebitengine/purego v0.11.3 h1:OB+JLpdm7ioymhyA+6s5kbb/uOuYycAgL8NNTFc5
 github.com/ebitengine/purego v0.11.3/go.mod h1:DCHPP08djqhNSoTfImcnHYQRZmd0qhakvrozqaEYhGQ=
 github.com/tmc/apple v0.6.21 h1:hQVBv90OgVybiiCb+yf0CIZZ+RI/e6/Gf1prxvQutOg=
 github.com/tmc/apple v0.6.21/go.mod h1:OF0o6Cl0RCqZxU7TQ7dcyqXmBqnzHMxS9X+HjrSVGZY=
-github.com/tmc/swiftgo v0.2.1 h1:D5e/ZS8bAdCS9bMLrZw1rkJjQmZLGphJsUdRZrZ+Erc=
-github.com/tmc/swiftgo v0.2.1/go.mod h1:QrgxxbFvvtz9fTZhIc7C+b2N328IbilUn7Q4fnLbqZI=
+github.com/tmc/swiftgo v0.2.2 h1:li9eF7E/bnBXO/AaMGQ815saHWFYdBJ9nQ91vShZ8Jc=
+github.com/tmc/swiftgo v0.2.2/go.mod h1:QrgxxbFvvtz9fTZhIc7C+b2N328IbilUn7Q4fnLbqZI=
