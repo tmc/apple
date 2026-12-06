@@ -72,9 +72,9 @@ type Engine struct {
 	cfg           Config
 	device        metal.MTLDeviceObject
 	queue         metal.MTLCommandQueue
-	persistentTGs int
-	threadsPerTG  int
-	barrierEpoch  uint32
+	persistentTGs  int
+	threadsPerTG   int
+	barrierCapIter int
 
 	// Pipelines
 	pPersistent        metal.MTLComputePipelineState
@@ -129,9 +129,11 @@ func NewEngine(cfg Config, w *Weights) (*Engine, error) {
 		return nil, fmt.Errorf("metalmoe: failed to create Metal command queue")
 	}
 
-	lib, err := device.NewLibraryWithSourceOptionsError(kernelSource, nil)
+	compileOpts := metal.NewMTLCompileOptions()
+	compileOpts.SetLanguageVersion(metal.MTLLanguageVersion4_0)
+	lib, err := device.NewLibraryWithSourceOptionsError(kernelSource, compileOpts)
 	if err != nil {
-		return nil, fmt.Errorf("metalmoe: compile kernel.metal: %w", err)
+		return nil, fmt.Errorf("metalmoe: compile kernel.metal (Metal 4.0): %w", err)
 	}
 
 	compile := func(name string) (metal.MTLComputePipelineState, error) {
@@ -154,11 +156,11 @@ func NewEngine(cfg Config, w *Weights) (*Engine, error) {
 	}
 
 	// Choose a hardware-resident persistent TG count.
-	// On M4 Max (40 GPU cores), 4 TGs/core = 160 resident TGs; 80 is well within
-	// guaranteed residency while saturating memory bandwidth. For small test
-	// shapes, 8 TGs avoids spinning idle workers.
+	// On M4 Max (40 GPU cores), 4 TGs/core = 160 resident TGs (640 SIMDgroups),
+	// matching Uzu's MoeMega persistent grid to saturate unified memory bandwidth.
+	// For small test shapes, 8 TGs avoids spinning idle workers.
 	if cfg.HiddenDim >= 1024 {
-		e.persistentTGs = 80
+		e.persistentTGs = 160
 	} else {
 		e.persistentTGs = 8
 	}
@@ -259,8 +261,10 @@ func NewEngine(cfg Config, w *Weights) (*Engine, error) {
 	if e.bufOutput, err = allocZero("output", uint(cfg.HiddenDim)*4); err != nil {
 		return nil, err
 	}
-	// 2 cache lines (128 bytes) for 64B-aligned barrier counters at [0] and [16].
-	if e.bufBarriers, err = allocZero("barriers", 128); err != nil {
+	// Per-dispatch 64B-aligned barrier & queue slab (2560 bytes per iter,
+	// enough for 5 control counters + up to 33 per-slot arrival counters).
+	e.barrierCapIter = 128
+	if e.bufBarriers, err = allocZero("barriers", uint(e.barrierCapIter)*barrierStrideBytes); err != nil {
 		return nil, err
 	}
 
@@ -321,10 +325,18 @@ func (e *Engine) runInternal(x []float32, mode Mode, iters int, flags MutationFl
 	outView := unsafe.Slice((*float32)(e.bufOutput.Contents()), e.cfg.HiddenDim)
 	clear(outView)
 
-	// Reset barrier counters and epoch cleanly before encoding a new batch.
+	// Ensure barrier slab covers all iterations and zero it cleanly before dispatch.
 	if mode == ModePersistent {
-		clear(unsafe.Slice((*byte)(e.bufBarriers.Contents()), 128))
-		e.barrierEpoch = 0
+		if iters > e.barrierCapIter {
+			nbytes := uint(iters) * barrierStrideBytes
+			buf := e.device.NewBufferWithLengthOptions(nbytes, metal.MTLResourceStorageModeShared)
+			if buf.GetID() == 0 {
+				return nil, RunStats{}, fmt.Errorf("metalmoe: grow barriers (%d bytes) failed", nbytes)
+			}
+			e.bufBarriers = buf
+			e.barrierCapIter = iters
+		}
+		clear(unsafe.Slice((*byte)(e.bufBarriers.Contents()), uint(iters)*barrierStrideBytes))
 	}
 
 	cb := e.queue.CommandBuffer()
@@ -336,10 +348,10 @@ func (e *Engine) runInternal(x []float32, mode Mode, iters int, flags MutationFl
 		return nil, RunStats{}, fmt.Errorf("metalmoe: failed to create compute command encoder")
 	}
 
-	for range iters {
+	for iter := range iters {
 		switch mode {
 		case ModePersistent:
-			e.encodePersistent(enc, flags)
+			e.encodePersistent(enc, iter, flags)
 		case ModeBaseline:
 			e.encodeBaseline(enc, flags)
 		default:
@@ -412,9 +424,10 @@ func (e *Engine) packParams(barrierTarget uint32, flags MutationFlags) [40]byte 
 	return b
 }
 
-func (e *Engine) encodePersistent(enc metal.MTLComputeCommandEncoder, flags MutationFlags) {
-	e.barrierEpoch += uint32(e.persistentTGs)
-	params := e.packParams(e.barrierEpoch, flags)
+const barrierStrideBytes = 2560 // 64B-aligned control + up to 33 slot counters, 256B-aligned
+
+func (e *Engine) encodePersistent(enc metal.MTLComputeCommandEncoder, iter int, flags MutationFlags) {
+	params := e.packParams(0, flags)
 
 	enc.SetComputePipelineState(e.pPersistent)
 	enc.SetBytesLengthAtIndex(params[:], 0)
@@ -427,13 +440,14 @@ func (e *Engine) encodePersistent(enc metal.MTLComputeCommandEncoder, flags Muta
 	enc.SetBufferWithOffsetAtIndex(e.bufExpertGate, 0, 7)
 	enc.SetBufferWithOffsetAtIndex(e.bufExpertUp, 0, 8)
 	enc.SetBufferWithOffsetAtIndex(e.bufExpertDown, 0, 9)
-	enc.SetBufferWithOffsetAtIndex(e.bufTopKIdx, 0, 10)
-	enc.SetBufferWithOffsetAtIndex(e.bufTopKW, 0, 11)
-	enc.SetBufferWithOffsetAtIndex(e.bufSharedScalarOut, 0, 12)
-	enc.SetBufferWithOffsetAtIndex(e.bufSharedH, 0, 13)
-	enc.SetBufferWithOffsetAtIndex(e.bufExpertH, 0, 14)
-	enc.SetBufferWithOffsetAtIndex(e.bufOutput, 0, 15)
-	enc.SetBufferWithOffsetAtIndex(e.bufBarriers, 0, 16)
+	enc.SetBufferWithOffsetAtIndex(e.bufRouterLogits, 0, 10)
+	enc.SetBufferWithOffsetAtIndex(e.bufTopKIdx, 0, 11)
+	enc.SetBufferWithOffsetAtIndex(e.bufTopKW, 0, 12)
+	enc.SetBufferWithOffsetAtIndex(e.bufSharedScalarOut, 0, 13)
+	enc.SetBufferWithOffsetAtIndex(e.bufSharedH, 0, 14)
+	enc.SetBufferWithOffsetAtIndex(e.bufExpertH, 0, 15)
+	enc.SetBufferWithOffsetAtIndex(e.bufOutput, 0, 16)
+	enc.SetBufferWithOffsetAtIndex(e.bufBarriers, uint(iter)*barrierStrideBytes, 17)
 
 	enc.DispatchThreadgroupsThreadsPerThreadgroup(
 		metal.MTLSize{Width: uint(e.persistentTGs), Height: 1, Depth: 1},

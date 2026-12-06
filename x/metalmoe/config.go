@@ -41,7 +41,7 @@ func SmallConfig() Config {
 
 // QwenA3BDecodeConfig returns a Qwen-A3B-like decode configuration
 // (hidden=2048, num_experts=64, top_k=8, moe_inter=768, shared_inter=768).
-// Total float32 weight footprint is ~1.16 GiB (1185 MiB); active bytes read
+// Total float32 weight footprint is ~1.14 GiB (1170.5 MiB); active bytes read
 // per batch-1 decode layer is ~162.5 MiB (170.4 MB).
 func QwenA3BDecodeConfig() Config {
 	return Config{
@@ -50,6 +50,22 @@ func QwenA3BDecodeConfig() Config {
 		TopK:           8,
 		MoEInterDim:    768,
 		SharedInterDim: 768,
+		NormalizeTopK:  true,
+		Seed:           0x9e3779b97f4a7c15,
+	}
+}
+
+// Qwen435BA3BConfig returns the exact Qwen4-35B-A3B MoE layer geometry
+// (H=2048, E=256, K=8, MI=512, SI=512, SoftmaxRouting, SiLU, 1 shared expert
+// with scalar gate). Total float32 weight footprint is ~3.01 GiB; active bytes
+// per batch-1 decode layer is ~111.0 MiB (116.4 MB).
+func Qwen435BA3BConfig() Config {
+	return Config{
+		HiddenDim:      2048,
+		NumExperts:     256,
+		TopK:           8,
+		MoEInterDim:    512,
+		SharedInterDim: 512,
 		NormalizeTopK:  true,
 		Seed:           0x9e3779b97f4a7c15,
 	}
