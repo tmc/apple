@@ -69,12 +69,20 @@ host policy outside a normal `go test` run.
   availability for the Ethernet tunnel and transparent proxy provider
   subclasses.
 
+- `networkrelay-tailnet-demo`: unlike the others, a command that builds an
+  `NERelay` configuration for a networkrelay2tailscale relay (HTTP/2 or
+  HTTP/3 URL, match domains, PKCS#12 identity) and loads, saves, or removes it
+  through `NERelayManager`. Its tests are in memory only. Run as a plain
+  binary, load succeeds and save and remove fail with
+  `NEConfigurationErrorDomain` code 10 (permission denied).
+
 ## Deliberately Not Covered By Local Examples
 
 - Manager preference operations such as load, save, and remove on
   `NEVPNManager`, `NETunnelProviderManager`, `NEFilterManager`,
   `NEDNSSettingsManager`, `NEDNSProxyManager`, `NEAppProxyProviderManager`,
-  `NERelayManager`, and `NETransparentProxyManager`.
+  `NERelayManager`, and `NETransparentProxyManager`, except where
+  `networkrelay-tailnet-demo` notes otherwise.
 - DNS proxy manager property coverage. `NEDNSProxyManager.sharedManager`
   returned nil in a normal local process during example validation, so the
   local examples do not claim DNS proxy manager round-trip coverage.
