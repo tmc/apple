@@ -96,10 +96,12 @@ func newMRCache(capacity int, pageSize uintptr, register mrRegisterFunc, deregis
 // [addr, addr+length) is non-empty without uintptr wraparound, and the region
 // is eligible for direct MR registration rather than staging fallback.
 // Apple's IOUserRDMA provider accepts non-page-multiple lengths in ibv_reg_mr
-// without error but can fail sends at runtime with IBV_WC_LOC_PROT_ERR (status
-// 4, observed at 65,540 B = 4 pages + 4 B) and log IOConnectUnmapMemory
-// kr=0xe00002bc on deregister. Registering the page-aligned backing slab and
-// passing an odd-length sub-slice to collectives still hits via Lookup.
+// without error (4,000,000 B passed), yet fails sends with IBV_WC_LOC_PROT_ERR
+// (status 4) and logs IOConnectUnmapMemory kr=0xe00002bc on some odd lengths
+// (observed at 65,540 B = 4 pages + 4 B). Conservatively requiring a
+// page-aligned length avoids runtime protection faults; callers with odd
+// logical payloads can register the page-aligned backing slab and pass any
+// sub-slice to collectives for zero-copy sub-range Lookup.
 func (c *mrCache) isAligned(addr, length uintptr) bool {
 	if addr == 0 || length == 0 || addr+length < addr {
 		return false
