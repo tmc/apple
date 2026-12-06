@@ -183,25 +183,35 @@ func TestMRCachePinnedAndUnalignedFallback(t *testing.T) {
 	if _, ok, err := cache.Acquire(pd, page+64, page); err != nil || ok {
 		t.Fatalf("unaligned addr = (%v, %v), want (false, nil)", ok, err)
 	}
-	// Page-aligned start with non-page-multiple length (e.g. odd-sized MLX Metal
-	// array) must register cleanly; Apple's RDMA provider accepts any length.
-	const oddLen = 1000 * 1000 * 4 // 4,000,000 bytes (not a 16 KiB multiple)
-	hOdd, ok, err := cache.Acquire(pd, 10*page, oddLen)
-	if err != nil || !ok {
-		t.Fatalf("aligned addr with non-page-multiple len = (%v, %v), want (true, nil)", ok, err)
+	// Non-page-multiple lengths (e.g. 65540 B = 4 pages + 4 B) must fall back
+	// cleanly rather than registering a partial tail page (Apple IOUserRDMA
+	// accepts them in ibv_reg_mr but fails sends with IBV_WC_LOC_PROT_ERR).
+	for _, oddLen := range []uintptr{4*page + 4, 1000 * 1000 * 4} {
+		if _, ok, err := cache.Acquire(pd, 10*page, oddLen); err != nil || ok {
+			t.Fatalf("non-page-multiple len %d = (%v, %v), want (false, nil)", oddLen, ok, err)
+		}
 	}
-	// 2-wire halves of the odd-sized buffer must also hit via sub-range Lookup.
+	// Registering the page-aligned backing slab lets odd-length sub-slices and
+	// their 2-wire halves hit via sub-range Lookup.
+	const oddLen = 4*page + 4
+	const backingLen = 5 * page
+	hBacking, ok, err := cache.Acquire(pd, 10*page, backingLen)
+	if err != nil || !ok {
+		t.Fatalf("page-aligned backing slab = (%v, %v), want (true, nil)", ok, err)
+	}
+	hSub, okSub := cache.Lookup(pd, 10*page, oddLen)
 	hHalf0, ok0 := cache.Lookup(pd, 10*page, oddLen/2)
 	hHalf1, ok1 := cache.Lookup(pd, 10*page+oddLen/2, oddLen/2)
-	if !ok0 || !ok1 || hHalf0 != hOdd || hHalf1 != hOdd {
-		t.Fatalf("odd-len sub-range Lookup = (%v,%v) handles=(%+v,%+v), want (true,true) matching %+v",
-			ok0, ok1, hHalf0, hHalf1, hOdd)
+	if !okSub || !ok0 || !ok1 || hSub != hBacking || hHalf0 != hBacking || hHalf1 != hBacking {
+		t.Fatalf("odd-len sub-range Lookup = (%v,%v,%v), want all true matching %+v",
+			okSub, ok0, ok1, hBacking)
 	}
+	cache.Release(pd, 10*page, oddLen)
 	cache.Release(pd, 10*page, oddLen/2)
 	cache.Release(pd, 10*page+oddLen/2, oddLen/2)
-	cache.Release(pd, 10*page, oddLen)
-	if err := cache.Invalidate(pd, 10*page, oddLen); err != nil {
-		t.Fatalf("Invalidate odd-len: %v", err)
+	cache.Release(pd, 10*page, backingLen)
+	if err := cache.Invalidate(pd, 10*page, backingLen); err != nil {
+		t.Fatalf("Invalidate backing slab: %v", err)
 	}
 
 	// Pin both slots at capacity=2; a 3rd entry must fall back to staging slots.

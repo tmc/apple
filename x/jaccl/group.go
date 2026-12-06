@@ -119,9 +119,12 @@ func (g *Group) Close() error {
 // Apple's RDMA provider registers only memory below 1 TiB, so a buffer from
 // the Go heap cannot be registered; collectives on it use staging copies.
 // Shared Metal buffers (macOS 27.2) land below 1 TiB and register.
-// Buffers smaller than 64 KiB, or whose start address is not a multiple of the
-// page size, are not registered and RegisterBuffer returns nil; any non-zero
-// length is accepted when the start address is page-aligned.
+// Buffers smaller than 64 KiB, or whose start address or length is not a
+// multiple of the page size, are not registered and RegisterBuffer returns nil.
+// Callers with non-page-multiple logical payloads should register the
+// page-aligned backing buffer (e.g. full mmap or Metal allocatedSize) and pass
+// any sub-slice to collectives, which still uses zero-copy direct MRs via
+// sub-range lookup.
 // Callers should synchronize peers (e.g. Barrier) after registration and call
 // UnregisterBuffer before freeing or unmapping buf.
 func (g *Group) RegisterBuffer(buf []byte) error {

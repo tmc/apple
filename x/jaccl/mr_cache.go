@@ -42,11 +42,11 @@ type mrCacheEntry struct {
 }
 
 // mrCache is a bounded LRU cache of registered RDMA memory regions keyed by
-// (pd, baseAddr, alignedLen). Buffers whose start address is not page-aligned,
-// zero-length buffers, or requests when all cached entries are pinned
-// automatically fall back to the 512 KiB staging slots (Acquire returns
-// ok=false, err=nil). Any non-zero length is accepted when the start address is
-// page-aligned, matching Apple's RDMA provider.
+// (pd, baseAddr, alignedLen). Buffers whose start address or length is not
+// page-aligned, zero-length buffers, or requests when all cached entries are
+// pinned automatically fall back to the 512 KiB staging slots (Acquire returns
+// ok=false, err=nil). Sub-ranges of any length inside a registered page-aligned
+// parent MR still hit via Lookup.
 type mrCache struct {
 	mu           sync.Mutex
 	cap          int
@@ -92,16 +92,20 @@ func newMRCache(capacity int, pageSize uintptr, register mrRegisterFunc, deregis
 	}, nil
 }
 
-// isAligned reports whether addr is page-aligned, [addr, addr+length) is
-// non-empty without uintptr wraparound, and is eligible for direct MR caching
-// rather than staging fallback. Apple's RDMA provider requires a page-aligned
-// start address (EINVAL otherwise) but accepts any positive length.
+// isAligned reports whether addr and length are both page-aligned,
+// [addr, addr+length) is non-empty without uintptr wraparound, and the region
+// is eligible for direct MR registration rather than staging fallback.
+// Apple's IOUserRDMA provider accepts non-page-multiple lengths in ibv_reg_mr
+// without error but can fail sends at runtime with IBV_WC_LOC_PROT_ERR (status
+// 4, observed at 65,540 B = 4 pages + 4 B) and log IOConnectUnmapMemory
+// kr=0xe00002bc on deregister. Registering the page-aligned backing slab and
+// passing an odd-length sub-slice to collectives still hits via Lookup.
 func (c *mrCache) isAligned(addr, length uintptr) bool {
 	if addr == 0 || length == 0 || addr+length < addr {
 		return false
 	}
 	mask := c.pageSize - 1
-	return addr&mask == 0
+	return addr&mask == 0 && length&mask == 0
 }
 
 // rangesOverlap reports whether half-open intervals [aStart, aStart+aLen) and
