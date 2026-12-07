@@ -40,7 +40,7 @@ var planMTLBlitCommandEncoderFill = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlblitcommandencoder/fill%28buffer:range:value:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLBlitCommandEncoderFill(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 uintptr, arg1 [2]int, arg2 uint8) (resultErr error) {
+func (l *Library) MTLBlitCommandEncoderFill(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 applemetal.MTLBuffer, arg1 [2]int, arg2 uint8) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -49,7 +49,12 @@ func (l *Library) MTLBlitCommandEncoderFill(swiftgenReceiver applemetal.MTLBlitC
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -71,7 +76,7 @@ func (l *Library) MTLBlitCommandEncoderFill(swiftgenReceiver applemetal.MTLBlitC
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 		swiftcall.Uint8(arg2),
 	}
@@ -98,7 +103,7 @@ var planMTLBlitCommandEncoderResetCommandsInBuffer = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlblitcommandencoder/resetcommandsinbuffer%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLBlitCommandEncoderResetCommandsInBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLBlitCommandEncoderResetCommandsInBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -107,7 +112,12 @@ func (l *Library) MTLBlitCommandEncoderResetCommandsInBuffer(swiftgenReceiver ap
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -129,7 +139,7 @@ func (l *Library) MTLBlitCommandEncoderResetCommandsInBuffer(swiftgenReceiver ap
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -159,7 +169,7 @@ var planMTLBlitCommandEncoderCopyIndirectCommandBuffer = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlblitcommandencoder/copyindirectcommandbuffer%28_:sourcerange:destination:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLBlitCommandEncoderCopyIndirectCommandBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 uintptr, arg1 [2]int, arg2 uintptr, arg3 int) (resultErr error) {
+func (l *Library) MTLBlitCommandEncoderCopyIndirectCommandBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int, arg2 applemetal.MTLIndirectCommandBuffer, arg3 int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -168,13 +178,23 @@ func (l *Library) MTLBlitCommandEncoderCopyIndirectCommandBuffer(swiftgenReceive
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
 		return fmt.Errorf("invalid Swift range bounds")
 	}
-	if arg2 == 0 {
+	if arg2 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg2 := uintptr(arg2.GetID())
+	defer runtime.KeepAlive(arg2)
+	if objArg2 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -193,9 +213,9 @@ func (l *Library) MTLBlitCommandEncoderCopyIndirectCommandBuffer(swiftgenReceive
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
-		swiftcall.Int(arg2),
+		swiftcall.Int(objArg2),
 		swiftcall.Int(uintptr(arg3)),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -227,7 +247,7 @@ var planMTLBlitCommandEncoderOptimizeIndirectCommandBuffer = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlblitcommandencoder/optimizeindirectcommandbuffer%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLBlitCommandEncoderOptimizeIndirectCommandBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLBlitCommandEncoderOptimizeIndirectCommandBuffer(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -236,7 +256,12 @@ func (l *Library) MTLBlitCommandEncoderOptimizeIndirectCommandBuffer(swiftgenRec
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -258,7 +283,7 @@ func (l *Library) MTLBlitCommandEncoderOptimizeIndirectCommandBuffer(swiftgenRec
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -290,7 +315,7 @@ var planMTLBlitCommandEncoderResolveCounters = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlblitcommandencoder/resolvecounters%28_:range:destinationbuffer:destinationoffset:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLBlitCommandEncoderResolveCounters(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 uintptr, arg1 [2]int, arg2 uintptr, arg3 int) (resultErr error) {
+func (l *Library) MTLBlitCommandEncoderResolveCounters(swiftgenReceiver applemetal.MTLBlitCommandEncoder, arg0 applemetal.MTLCounterSampleBuffer, arg1 [2]int, arg2 applemetal.MTLBuffer, arg3 int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -299,13 +324,23 @@ func (l *Library) MTLBlitCommandEncoderResolveCounters(swiftgenReceiver applemet
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
 		return fmt.Errorf("invalid Swift range bounds")
 	}
-	if arg2 == 0 {
+	if arg2 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg2 := uintptr(arg2.GetID())
+	defer runtime.KeepAlive(arg2)
+	if objArg2 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -324,9 +359,9 @@ func (l *Library) MTLBlitCommandEncoderResolveCounters(swiftgenReceiver applemet
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
-		swiftcall.Int(arg2),
+		swiftcall.Int(objArg2),
 		swiftcall.Int(uintptr(arg3)),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -2133,7 +2168,12 @@ var planMTLFunctionConstantValuesSetConstantValues = swiftcall.Plan{
 // Introduced in macOS 10.12.
 //
 // See https://developer.apple.com/documentation/metal/mtlfunctionconstantvalues/setconstantvalues%28_:type:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLFunctionConstantValuesSetConstantValues(receiver uintptr, arg0 *UnsafeRawPointer, arg1 uint64, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLFunctionConstantValuesSetConstantValues(swiftgenReceiver applemetal.IMTLFunctionConstantValues, arg0 *UnsafeRawPointer, arg1 uint64, arg2 [2]int) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
@@ -4806,7 +4846,7 @@ var planMTLRenderCommandEncoderExecuteCommandsInBufferRange = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/executecommandsinbuffer%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4815,7 +4855,12 @@ func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferRange(swiftgenRe
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -4837,7 +4882,7 @@ func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferRange(swiftgenRe
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -4864,7 +4909,7 @@ var planMTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer = swiftcall
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/executecommandsinbuffer%28_:indirectbuffer:offset:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 uintptr, arg1 uintptr, arg2 int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 applemetal.MTLBuffer, arg2 int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4873,10 +4918,20 @@ func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer(s
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return swiftgo.ErrClosed
 	}
-	if arg1 == 0 {
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return swiftgo.ErrClosed
+	}
+	if arg1 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg1 := uintptr(arg1.GetID())
+	defer runtime.KeepAlive(arg1)
+	if objArg1 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -4895,8 +4950,8 @@ func (l *Library) MTLRenderCommandEncoderExecuteCommandsInBufferIndirectBuffer(s
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
 		swiftcall.Int(uintptr(arg2)),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -5422,7 +5477,12 @@ var planMTLRenderPassDescriptorSetSamplePositions = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlrenderpassdescriptor/setsamplepositions%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderPassDescriptorSetSamplePositions(receiver uintptr, arg0 []MTLSamplePosition) (resultErr error) {
+func (l *Library) MTLRenderPassDescriptorSetSamplePositions(swiftgenReceiver applemetal.IMTLRenderPassDescriptor, arg0 []MTLSamplePosition) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
@@ -5483,7 +5543,12 @@ var planMTLRenderPassDescriptorGetSamplePositions = swiftcall.Plan{Symbol: "$sSo
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlrenderpassdescriptor/getsamplepositions%28%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderPassDescriptorGetSamplePositions(receiver uintptr) (value []MTLSamplePosition, resultErr error) {
+func (l *Library) MTLRenderPassDescriptorGetSamplePositions(swiftgenReceiver applemetal.IMTLRenderPassDescriptor) (value []MTLSamplePosition, resultErr error) {
+	if swiftgenReceiver == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return nil, swiftgo.ErrClosed
 	}
@@ -5611,7 +5676,12 @@ var planMTLRasterizationRateSampleArrayGetAt = swiftcall.Plan{
 }
 
 // MTLRasterizationRateSampleArrayGetAt reads Swift MTLRasterizationRateSampleArray.(_:). The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRasterizationRateSampleArrayGetAt(receiver uintptr, arg0 int) (value float32, resultErr error) {
+func (l *Library) MTLRasterizationRateSampleArrayGetAt(swiftgenReceiver applemetal.IMTLRasterizationRateSampleArray, arg0 int) (value float32, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -5639,7 +5709,12 @@ var planMTLRasterizationRateSampleArraySetAt = swiftcall.Plan{
 }
 
 // MTLRasterizationRateSampleArraySetAt writes Swift MTLRasterizationRateSampleArray.(_:). The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRasterizationRateSampleArraySetAt(receiver uintptr, arg0 float32, arg1 int) (resultErr error) {
+func (l *Library) MTLRasterizationRateSampleArraySetAt(swiftgenReceiver applemetal.IMTLRasterizationRateSampleArray, arg0 float32, arg1 int) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
@@ -5785,7 +5860,7 @@ var planMTL4RenderCommandEncoderExecuteCommands = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/executecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4RenderCommandEncoderExecuteCommands(swiftgenReceiver applemetal.MTL4RenderCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTL4RenderCommandEncoderExecuteCommands(swiftgenReceiver applemetal.MTL4RenderCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5794,7 +5869,12 @@ func (l *Library) MTL4RenderCommandEncoderExecuteCommands(swiftgenReceiver apple
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -5819,7 +5899,7 @@ func (l *Library) MTL4RenderCommandEncoderExecuteCommands(swiftgenReceiver apple
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -5844,7 +5924,7 @@ var planMTL4ComputeCommandEncoderExecuteCommands = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/executecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ComputeCommandEncoderExecuteCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTL4ComputeCommandEncoderExecuteCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5853,7 +5933,12 @@ func (l *Library) MTL4ComputeCommandEncoderExecuteCommands(swiftgenReceiver appl
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -5878,7 +5963,7 @@ func (l *Library) MTL4ComputeCommandEncoderExecuteCommands(swiftgenReceiver appl
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -5904,7 +5989,7 @@ var planMTL4ComputeCommandEncoderFill = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/fill%28buffer:range:value:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ComputeCommandEncoderFill(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 uintptr, arg1 [2]int, arg2 uint8) (resultErr error) {
+func (l *Library) MTL4ComputeCommandEncoderFill(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 applemetal.MTLBuffer, arg1 [2]int, arg2 uint8) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5913,7 +5998,12 @@ func (l *Library) MTL4ComputeCommandEncoderFill(swiftgenReceiver applemetal.MTL4
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -5938,7 +6028,7 @@ func (l *Library) MTL4ComputeCommandEncoderFill(swiftgenReceiver applemetal.MTL4
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 		swiftcall.Uint8(arg2),
 	}
@@ -5964,7 +6054,7 @@ var planMTL4ComputeCommandEncoderCopyCommands = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/copycommands%28sourcebuffer:sourcerange:destinationbuffer:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ComputeCommandEncoderCopyCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 uintptr, arg1 [2]int, arg2 uintptr, arg3 int) (resultErr error) {
+func (l *Library) MTL4ComputeCommandEncoderCopyCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int, arg2 applemetal.MTLIndirectCommandBuffer, arg3 int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5973,13 +6063,23 @@ func (l *Library) MTL4ComputeCommandEncoderCopyCommands(swiftgenReceiver appleme
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
 		return fmt.Errorf("invalid Swift range bounds")
 	}
-	if arg2 == 0 {
+	if arg2 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg2 := uintptr(arg2.GetID())
+	defer runtime.KeepAlive(arg2)
+	if objArg2 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -6001,9 +6101,9 @@ func (l *Library) MTL4ComputeCommandEncoderCopyCommands(swiftgenReceiver appleme
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
-		swiftcall.Int(arg2),
+		swiftcall.Int(objArg2),
 		swiftcall.Int(uintptr(arg3)),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -6028,7 +6128,7 @@ var planMTL4ComputeCommandEncoderResetCommands = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/resetcommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ComputeCommandEncoderResetCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTL4ComputeCommandEncoderResetCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6037,7 +6137,12 @@ func (l *Library) MTL4ComputeCommandEncoderResetCommands(swiftgenReceiver applem
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -6062,7 +6167,7 @@ func (l *Library) MTL4ComputeCommandEncoderResetCommands(swiftgenReceiver applem
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -6087,7 +6192,7 @@ var planMTL4ComputeCommandEncoderOptimizeCommands = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4computecommandencoder/optimizecommands%28buffer:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ComputeCommandEncoderOptimizeCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTL4ComputeCommandEncoderOptimizeCommands(swiftgenReceiver applemetal.MTL4ComputeCommandEncoder, arg0 applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6096,7 +6201,12 @@ func (l *Library) MTL4ComputeCommandEncoderOptimizeCommands(swiftgenReceiver app
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -6121,7 +6231,7 @@ func (l *Library) MTL4ComputeCommandEncoderOptimizeCommands(swiftgenReceiver app
 		return err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
@@ -6154,7 +6264,7 @@ var planMTL4CommandQueueCommit = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/commit%28_:options:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []uintptr, arg1 uintptr) (resultErr error) {
+func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []uintptr, arg1 applemetal.IMTL4CommitOptions) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6162,6 +6272,11 @@ func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4Command
 	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
 	}
 	if err := l.ready(); err != nil {
 		return err
@@ -6196,7 +6311,7 @@ func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4Command
 	}()
 	args := []swiftcall.Arg{
 		swiftcall.Int(array0.Word()),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg1),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -6435,7 +6550,7 @@ var planMTL4CommandBufferResolveCounterHeap = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandbuffer/resolvecounterheap%28_:range:buffer:fencetowait:fencetoupdate:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandBufferResolveCounterHeap(swiftgenReceiver applemetal.MTL4CommandBuffer, arg0 uintptr, arg1 [2]int, arg2 *MTL4BufferRange, arg3 uintptr, arg4 uintptr) (resultErr error) {
+func (l *Library) MTL4CommandBufferResolveCounterHeap(swiftgenReceiver applemetal.MTL4CommandBuffer, arg0 applemetal.MTL4CounterHeap, arg1 [2]int, arg2 *MTL4BufferRange, arg3 applemetal.MTLFence, arg4 applemetal.MTLFence) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6444,11 +6559,26 @@ func (l *Library) MTL4CommandBufferResolveCounterHeap(swiftgenReceiver applemeta
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
 		return fmt.Errorf("invalid Swift range bounds")
+	}
+	var objArg3 uintptr
+	if arg3 != nil {
+		objArg3 = uintptr(arg3.GetID())
+		defer runtime.KeepAlive(arg3)
+	}
+	var objArg4 uintptr
+	if arg4 != nil {
+		objArg4 = uintptr(arg4.GetID())
+		defer runtime.KeepAlive(arg4)
 	}
 	if err := l.ready(); err != nil {
 		return err
@@ -6474,11 +6604,11 @@ func (l *Library) MTL4CommandBufferResolveCounterHeap(swiftgenReceiver applemeta
 	}
 	defer vcopy2.Close()
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 		readDirectArg(vptr2, vcopy2.Type().Layout().Size, planMTL4CommandBufferResolveCounterHeap.Args[2]),
-		swiftcall.Int(arg3),
-		swiftcall.Int(arg4),
+		swiftcall.Int(objArg3),
+		swiftcall.Int(objArg4),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -6692,7 +6822,7 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-7dqdm for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4ComputePipelineDescriptor, arg1 applemetal.IMTL4PipelineStageDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6701,8 +6831,23 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
+	}
+	var objArg2 uintptr
+	if arg2 != nil {
+		objArg2 = uintptr(arg2.GetID())
+		defer runtime.KeepAlive(arg2)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -6723,9 +6868,9 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
-		swiftcall.Int(arg2),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
+		swiftcall.Int(objArg2),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -6766,7 +6911,7 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-19x for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4ComputePipelineDescriptor, arg1 applemetal.IMTL4PipelineStageDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6775,8 +6920,23 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
+	}
+	var objArg2 uintptr
+	if arg2 != nil {
+		objArg2 = uintptr(arg2.GetID())
+		defer runtime.KeepAlive(arg2)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -6800,7 +6960,7 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, arg2, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -6842,7 +7002,7 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-84kox for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.IMTL4RenderPipelineDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6851,8 +7011,23 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
+	}
+	var objArg2 uintptr
+	if arg2 != nil {
+		objArg2 = uintptr(arg2.GetID())
+		defer runtime.KeepAlive(arg2)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -6873,9 +7048,9 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
-		swiftcall.Int(arg2),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
+		swiftcall.Int(objArg2),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -6920,7 +7095,7 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-66wsk for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr, arg2 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.IMTL4RenderPipelineDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6929,8 +7104,23 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
+	}
+	var objArg2 uintptr
+	if arg2 != nil {
+		objArg2 = uintptr(arg2.GetID())
+		defer runtime.KeepAlive(arg2)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -6954,7 +7144,7 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, arg2, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7003,7 +7193,7 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline = 
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-2636j for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipeline(swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.MTLRenderPipelineState) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7012,10 +7202,20 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg1 == 0 {
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg1 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg1 := uintptr(arg1.GetID())
+	defer runtime.KeepAlive(arg1)
+	if objArg1 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7037,8 +7237,8 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -7090,7 +7290,7 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBor
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-7s2wp for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.MTLRenderPipelineState) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7099,10 +7299,20 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg1 == 0 {
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg1 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg1 := uintptr(arg1.GetID())
+	defer runtime.KeepAlive(arg1)
+	if objArg1 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7127,7 +7337,7 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject, fn, receiver, arg0, arg1, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject, fn, receiver, objArg0, objArg1, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7164,7 +7374,7 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions = swiftcall.
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-5o46e for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4BinaryFunctionDescriptor, arg1 applemetal.IMTL4CompilerTaskOptions) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7173,8 +7383,18 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(sw
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -7195,8 +7415,8 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(sw
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -7236,7 +7456,7 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcO
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-hkc4 for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr, arg1 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4BinaryFunctionDescriptor, arg1 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7245,8 +7465,18 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBor
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -7270,7 +7500,7 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBor
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, arg0, arg1, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7307,7 +7537,7 @@ var planMTL4CompilerMakeLibrary = swiftasync.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makelibrary%28descriptor:%29-6c46o for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4LibraryDescriptor) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7316,7 +7546,12 @@ func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, swiftgenReceiver 
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7341,7 +7576,7 @@ func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, swiftgenReceiver 
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeLibrary, fn, receiver, arg0, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeLibrary, fn, receiver, objArg0, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7374,7 +7609,7 @@ var planMTL4CompilerMakeDynamicLibraryLibrary = swiftasync.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makedynamiclibrary%28library:%29-7f4yz for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.MTLLibrary) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7383,7 +7618,12 @@ func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, swi
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7408,7 +7648,7 @@ func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, swi
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibraryLibrary, fn, receiver, arg0, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibraryLibrary, fn, receiver, objArg0, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7517,7 +7757,7 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptor = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-909v1 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4MachineLearningPipelineDescriptor) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7526,7 +7766,12 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftge
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7548,7 +7793,7 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftge
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -7587,7 +7832,7 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-36hxx for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4MachineLearningPipelineDescriptor) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7596,7 +7841,12 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowed
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return 0, swiftgo.ErrClosed
 	}
 	if err := l.ready(); err != nil {
@@ -7621,7 +7871,7 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowed
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject, fn, receiver, arg0, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject, fn, receiver, objArg0, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7658,7 +7908,7 @@ var planMTL4ArchiveMakeComputePipelineState = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4archive/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ArchiveMakeComputePipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4ArchiveMakeComputePipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 applemetal.IMTL4ComputePipelineDescriptor, arg1 applemetal.IMTL4PipelineStageDynamicLinkingDescriptor) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7667,8 +7917,18 @@ func (l *Library) MTL4ArchiveMakeComputePipelineState(swiftgenReceiver applemeta
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -7689,8 +7949,8 @@ func (l *Library) MTL4ArchiveMakeComputePipelineState(swiftgenReceiver applemeta
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -7737,7 +7997,7 @@ var planMTL4ArchiveMakeRenderPipelineState = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4archive/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4ArchiveMakeRenderPipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 uintptr, arg1 uintptr) (value uintptr, resultErr error) {
+func (l *Library) MTL4ArchiveMakeRenderPipelineState(swiftgenReceiver applemetal.MTL4Archive, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.IMTL4RenderPipelineDynamicLinkingDescriptor) (value uintptr, resultErr error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7746,8 +8006,18 @@ func (l *Library) MTL4ArchiveMakeRenderPipelineState(swiftgenReceiver applemetal
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
 		return 0, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	var objArg1 uintptr
+	if arg1 != nil {
+		objArg1 = uintptr(arg1.GetID())
+		defer runtime.KeepAlive(arg1)
 	}
 	if err := l.ready(); err != nil {
 		return 0, err
@@ -7768,8 +8038,8 @@ func (l *Library) MTL4ArchiveMakeRenderPipelineState(swiftgenReceiver applemetal
 		return 0, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
-		swiftcall.Int(arg1),
+		swiftcall.Int(objArg0),
+		swiftcall.Int(objArg1),
 	}
 	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
 	if err != nil {
@@ -7792,7 +8062,12 @@ var planMTL4RenderPassDescriptorSamplePositions = swiftcall.Plan{Symbol: "$sSo24
 //
 // See https://developer.apple.com/documentation/metal/mtl4renderpassdescriptor/samplepositions for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4RenderPassDescriptorSamplePositions(receiver uintptr) (value []MTLSamplePosition, resultErr error) {
+func (l *Library) MTL4RenderPassDescriptorSamplePositions(swiftgenReceiver applemetal.IMTL4RenderPassDescriptor) (value []MTLSamplePosition, resultErr error) {
+	if swiftgenReceiver == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return nil, swiftgo.ErrClosed
 	}
@@ -7849,7 +8124,12 @@ var planMTLLogicalToPhysicalColorAttachmentMapGetAt = swiftcall.Plan{
 
 // MTLLogicalToPhysicalColorAttachmentMapGetAt reads Swift MTLLogicalToPhysicalColorAttachmentMap.(_:). The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLLogicalToPhysicalColorAttachmentMapGetAt(receiver uintptr, arg0 int) (value int, resultErr error) {
+func (l *Library) MTLLogicalToPhysicalColorAttachmentMapGetAt(swiftgenReceiver applemetal.IMTLLogicalToPhysicalColorAttachmentMap, arg0 int) (value int, resultErr error) {
+	if swiftgenReceiver == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7881,7 +8161,12 @@ var planMTLLogicalToPhysicalColorAttachmentMapSetAt = swiftcall.Plan{
 
 // MTLLogicalToPhysicalColorAttachmentMapSetAt writes Swift MTLLogicalToPhysicalColorAttachmentMap.(_:). The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLLogicalToPhysicalColorAttachmentMapSetAt(receiver uintptr, arg0 int, arg1 int) (resultErr error) {
+func (l *Library) MTLLogicalToPhysicalColorAttachmentMapSetAt(swiftgenReceiver applemetal.IMTLLogicalToPhysicalColorAttachmentMap, arg0 int, arg1 int) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
@@ -7961,7 +8246,12 @@ var planMTL4MachineLearningPipelineDescriptorSetInputDimensions = swiftcall.Plan
 //
 // See https://developer.apple.com/documentation/metal/mtl4machinelearningpipelinedescriptor/setinputdimensions%28_:bufferindex:%29-8fnq7 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4MachineLearningPipelineDescriptorSetInputDimensions(receiver uintptr, arg0 []uintptr, arg1 int) (resultErr error) {
+func (l *Library) MTL4MachineLearningPipelineDescriptorSetInputDimensions(swiftgenReceiver applemetal.IMTL4MachineLearningPipelineDescriptor, arg0 []uintptr, arg1 int) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return swiftgo.ErrClosed
 	}
@@ -8078,7 +8368,7 @@ var planMTLResourceViewPoolCopyResourceViews = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlresourceviewpool/copyresourceviews%28sourcepool:sourcerange:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLResourceViewPoolCopyResourceViews(swiftgenReceiver applemetal.MTLResourceViewPool, arg0 uintptr, arg1 [2]int, arg2 int) (value MTLResourceID, resultErr error) {
+func (l *Library) MTLResourceViewPoolCopyResourceViews(swiftgenReceiver applemetal.MTLResourceViewPool, arg0 applemetal.MTLResourceViewPool, arg1 [2]int, arg2 int) (value MTLResourceID, resultErr error) {
 	if swiftgenReceiver == nil {
 		return MTLResourceID{}, swiftgo.ErrClosed
 	}
@@ -8087,7 +8377,12 @@ func (l *Library) MTLResourceViewPoolCopyResourceViews(swiftgenReceiver applemet
 	if receiver == 0 {
 		return MTLResourceID{}, swiftgo.ErrClosed
 	}
-	if arg0 == 0 {
+	if arg0 == nil {
+		return MTLResourceID{}, swiftgo.ErrClosed
+	}
+	objArg0 := uintptr(arg0.GetID())
+	defer runtime.KeepAlive(arg0)
+	if objArg0 == 0 {
 		return MTLResourceID{}, swiftgo.ErrClosed
 	}
 	if arg1[0] > arg1[1] {
@@ -8112,7 +8407,7 @@ func (l *Library) MTLResourceViewPoolCopyResourceViews(swiftgenReceiver applemet
 		return MTLResourceID{}, err
 	}
 	args := []swiftcall.Arg{
-		swiftcall.Int(arg0),
+		swiftcall.Int(objArg0),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
 		swiftcall.Int(uintptr(arg2)),
 	}
@@ -8132,7 +8427,12 @@ var planMTLTextureViewDescriptorLevelRange = swiftcall.Plan{Symbol: "$sSo24MTLTe
 //
 // See https://developer.apple.com/documentation/metal/mtltextureviewdescriptor/levelrange-55q8m for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLTextureViewDescriptorLevelRange(receiver uintptr) (value [2]int, resultErr error) {
+func (l *Library) MTLTextureViewDescriptorLevelRange(swiftgenReceiver applemetal.IMTLTextureViewDescriptor) (value [2]int, resultErr error) {
+	if swiftgenReceiver == nil {
+		return [2]int{}, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return [2]int{}, swiftgo.ErrClosed
 	}
@@ -8163,7 +8463,12 @@ var planMTLTextureViewDescriptorSliceRange = swiftcall.Plan{Symbol: "$sSo24MTLTe
 //
 // See https://developer.apple.com/documentation/metal/mtltextureviewdescriptor/slicerange-6nq6v for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLTextureViewDescriptorSliceRange(receiver uintptr) (value [2]int, resultErr error) {
+func (l *Library) MTLTextureViewDescriptorSliceRange(swiftgenReceiver applemetal.IMTLTextureViewDescriptor) (value [2]int, resultErr error) {
+	if swiftgenReceiver == nil {
+		return [2]int{}, swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
 	if receiver == 0 {
 		return [2]int{}, swiftgo.ErrClosed
 	}

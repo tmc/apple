@@ -57,7 +57,7 @@ func TestBlitFillOverlayLive(t *testing.T) {
 		}
 
 		const start, end, fill = 4, 28, 0xa5
-		err := lib.MTLBlitCommandEncoderFill(encoder, uintptr(buffer.GetID()), [2]int{start, end}, fill)
+		err := lib.MTLBlitCommandEncoderFill(encoder, buffer, [2]int{start, end}, fill)
 		encoder.EndEncoding()
 		if err != nil {
 			return fmt.Errorf("Swift Metal fill: %w", err)
@@ -101,6 +101,36 @@ func TestDeviceSampleTimestampsOverlayLive(t *testing.T) {
 		}
 		if cpu == 0 || gpu == 0 {
 			return fmt.Errorf("sampleTimestamps = (cpu=%d, gpu=%d), want non-zero", cpu, gpu)
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestRenderPassDescriptorSamplePositionsLive(t *testing.T) {
+	lib, err := swiftmetal.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer lib.Close()
+	if err := swiftruntime.WithAutoreleasePool(func() error {
+		desc := applemetal.NewMTLRenderPassDescriptor()
+		if desc.GetID() == 0 {
+			return fmt.Errorf("new render pass descriptor returned nil")
+		}
+		defer swiftobjc.Release(uintptr(desc.GetID()))
+
+		want := []swiftmetal.MTLSamplePosition{{X: 0.25, Y: 0.75}, {X: 0.75, Y: 0.25}}
+		if err := lib.MTLRenderPassDescriptorSetSamplePositions(desc, want); err != nil {
+			return fmt.Errorf("setSamplePositions: %w", err)
+		}
+		got, err := lib.MTLRenderPassDescriptorGetSamplePositions(desc)
+		if err != nil {
+			return fmt.Errorf("getSamplePositions: %w", err)
+		}
+		if len(got) != len(want) || got[0] != want[0] || got[1] != want[1] {
+			return fmt.Errorf("samplePositions = %v, want %v", got, want)
 		}
 		return nil
 	}); err != nil {
