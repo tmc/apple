@@ -555,7 +555,7 @@ var planMTLCommandBufferUseResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandbuffer/useresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLCommandBufferUseResidencySets(swiftgenReceiver applemetal.MTLCommandBuffer, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLCommandBufferUseResidencySets(swiftgenReceiver applemetal.MTLCommandBuffer, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -582,11 +582,23 @@ func (l *Library) MTLCommandBufferUseResidencySets(swiftgenReceiver applemetal.M
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -627,7 +639,7 @@ var planMTLAccelerationStructureCommandEncoderUseResources = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlaccelerationstructurecommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLAccelerationStructureCommandEncoderUseResources(swiftgenReceiver applemetal.MTLAccelerationStructureCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+func (l *Library) MTLAccelerationStructureCommandEncoderUseResources(swiftgenReceiver applemetal.MTLAccelerationStructureCommandEncoder, arg0 []applemetal.MTLResource, arg1 uint64) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -651,11 +663,23 @@ func (l *Library) MTLAccelerationStructureCommandEncoderUseResources(swiftgenRec
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -698,7 +722,7 @@ var planMTLAccelerationStructureCommandEncoderUseHeaps = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlaccelerationstructurecommandencoder/useheaps%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLAccelerationStructureCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLAccelerationStructureCommandEncoder, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLAccelerationStructureCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLAccelerationStructureCommandEncoder, arg0 []applemetal.MTLHeap) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -722,11 +746,23 @@ func (l *Library) MTLAccelerationStructureCommandEncoderUseHeaps(swiftgenReceive
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So7MTLHeap_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -761,7 +797,7 @@ var planMTLVisibleFunctionTableSetFunctions = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlvisiblefunctiontable/setfunctions%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLVisibleFunctionTableSetFunctions(swiftgenReceiver applemetal.MTLVisibleFunctionTable, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLVisibleFunctionTableSetFunctions(swiftgenReceiver applemetal.MTLVisibleFunctionTable, arg0 []applemetal.MTLFunctionHandle, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -791,11 +827,18 @@ func (l *Library) MTLVisibleFunctionTableSetFunctions(swiftgenReceiver applemeta
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So17MTLFunctionHandle_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -832,7 +875,7 @@ var planMTLIntersectionFunctionTableSetBuffers = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlintersectionfunctiontable/setbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLIntersectionFunctionTableSetBuffers(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLIntersectionFunctionTableSetBuffers(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -865,11 +908,18 @@ func (l *Library) MTLIntersectionFunctionTableSetBuffers(swiftgenReceiver applem
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -919,7 +969,7 @@ var planMTLIntersectionFunctionTableSetFunctions = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlintersectionfunctiontable/setfunctions%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLIntersectionFunctionTableSetFunctions(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLIntersectionFunctionTableSetFunctions(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []applemetal.MTLFunctionHandle, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -949,11 +999,18 @@ func (l *Library) MTLIntersectionFunctionTableSetFunctions(swiftgenReceiver appl
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So17MTLFunctionHandle_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -989,7 +1046,7 @@ var planMTLIntersectionFunctionTableSetVisibleFunctionTables = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlintersectionfunctiontable/setvisiblefunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLIntersectionFunctionTableSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLIntersectionFunctionTableSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLIntersectionFunctionTable, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1019,11 +1076,18 @@ func (l *Library) MTLIntersectionFunctionTableSetVisibleFunctionTables(swiftgenR
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1069,7 +1133,7 @@ var planMTLComputeCommandEncoderUseResources = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderUseResources(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderUseResources(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLResource, arg1 uint64) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1093,11 +1157,23 @@ func (l *Library) MTLComputeCommandEncoderUseResources(swiftgenReceiver applemet
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1146,7 +1222,7 @@ var planMTLComputeCommandEncoderUseHeaps = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/useheaps%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLHeap) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1170,11 +1246,23 @@ func (l *Library) MTLComputeCommandEncoderUseHeaps(swiftgenReceiver applemetal.M
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So7MTLHeap_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1218,7 +1306,7 @@ var planMTLComputeCommandEncoderSetBuffersOffsetsRange = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsRange(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsRange(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1251,11 +1339,18 @@ func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsRange(swiftgenReceive
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1315,7 +1410,7 @@ var planMTLComputeCommandEncoderSetBuffersOffsetsAttributeStrides = swiftcall.Pl
 // Introduced in macOS 14.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setbuffers%28_:offsets:attributestrides:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsAttributeStrides(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 []int, arg2 []int, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsAttributeStrides(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 []int, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1351,11 +1446,18 @@ func (l *Library) MTLComputeCommandEncoderSetBuffersOffsetsAttributeStrides(swif
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1421,7 +1523,7 @@ var planMTLComputeCommandEncoderSetTextures = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/settextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetTextures(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetTextures(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1451,11 +1553,18 @@ func (l *Library) MTLComputeCommandEncoderSetTextures(swiftgenReceiver applemeta
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1493,7 +1602,7 @@ var planMTLComputeCommandEncoderSetSamplerStatesRange = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetSamplerStatesRange(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetSamplerStatesRange(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1523,11 +1632,18 @@ func (l *Library) MTLComputeCommandEncoderSetSamplerStatesRange(swiftgenReceiver
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1569,7 +1685,7 @@ var planMTLComputeCommandEncoderSetSamplerStatesLodMinClamps = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setsamplerstates%28_:lodminclamps:lodmaxclamps:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1605,11 +1721,18 @@ func (l *Library) MTLComputeCommandEncoderSetSamplerStatesLodMinClamps(swiftgenR
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1676,7 +1799,7 @@ var planMTLComputeCommandEncoderMemoryBarrier = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/memorybarrier%28resources:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderMemoryBarrier(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderMemoryBarrier(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLResource) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1700,11 +1823,23 @@ func (l *Library) MTLComputeCommandEncoderMemoryBarrier(swiftgenReceiver appleme
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1741,7 +1876,7 @@ var planMTLComputeCommandEncoderSetVisibleFunctionTables = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setvisiblefunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1771,11 +1906,18 @@ func (l *Library) MTLComputeCommandEncoderSetVisibleFunctionTables(swiftgenRecei
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -1813,7 +1955,7 @@ var planMTLComputeCommandEncoderSetIntersectionFunctionTables = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/setintersectionfunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLComputeCommandEncoderSetIntersectionFunctionTables(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLComputeCommandEncoderSetIntersectionFunctionTables(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []applemetal.MTLIntersectionFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -1843,11 +1985,18 @@ func (l *Library) MTLComputeCommandEncoderSetIntersectionFunctionTables(swiftgen
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So28MTLIntersectionFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2220,7 +2369,7 @@ var planMTLResidencySetAddAllocations = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlresidencyset/addallocations%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLResidencySetAddAllocations(swiftgenReceiver applemetal.MTLResidencySet, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLResidencySetAddAllocations(swiftgenReceiver applemetal.MTLResidencySet, arg0 []applemetal.MTLAllocation) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2247,11 +2396,23 @@ func (l *Library) MTLResidencySetAddAllocations(swiftgenReceiver applemetal.MTLR
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So13MTLAllocation_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2286,7 +2447,7 @@ var planMTLResidencySetRemoveAllocations = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlresidencyset/removeallocations%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLResidencySetRemoveAllocations(swiftgenReceiver applemetal.MTLResidencySet, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLResidencySetRemoveAllocations(swiftgenReceiver applemetal.MTLResidencySet, arg0 []applemetal.MTLAllocation) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2313,11 +2474,23 @@ func (l *Library) MTLResidencySetRemoveAllocations(swiftgenReceiver applemetal.M
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So13MTLAllocation_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2352,7 +2525,7 @@ var planMTLCommandQueueAddResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandqueue/addresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLCommandQueueAddResidencySets(swiftgenReceiver applemetal.MTLCommandQueue, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLCommandQueueAddResidencySets(swiftgenReceiver applemetal.MTLCommandQueue, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2379,11 +2552,23 @@ func (l *Library) MTLCommandQueueAddResidencySets(swiftgenReceiver applemetal.MT
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2420,7 +2605,7 @@ var planMTLCommandQueueRemoveResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlcommandqueue/removeresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 15.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLCommandQueueRemoveResidencySets(swiftgenReceiver applemetal.MTLCommandQueue, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLCommandQueueRemoveResidencySets(swiftgenReceiver applemetal.MTLCommandQueue, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2447,11 +2632,23 @@ func (l *Library) MTLCommandQueueRemoveResidencySets(swiftgenReceiver applemetal
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2487,7 +2684,7 @@ var planMTLArgumentEncoderSetBuffers = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetBuffers(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetBuffers(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2520,11 +2717,18 @@ func (l *Library) MTLArgumentEncoderSetBuffers(swiftgenReceiver applemetal.MTLAr
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2574,7 +2778,7 @@ var planMTLArgumentEncoderSetTextures = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/settextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetTextures(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetTextures(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2604,11 +2808,18 @@ func (l *Library) MTLArgumentEncoderSetTextures(swiftgenReceiver applemetal.MTLA
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2644,7 +2855,7 @@ var planMTLArgumentEncoderSetSamplerStates = swiftcall.Plan{
 // Introduced in macOS 10.13.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetSamplerStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetSamplerStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2674,11 +2885,18 @@ func (l *Library) MTLArgumentEncoderSetSamplerStates(swiftgenReceiver applemetal
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2714,7 +2932,7 @@ var planMTLArgumentEncoderSetRenderPipelineStates = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setrenderpipelinestates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetRenderPipelineStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetRenderPipelineStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLRenderPipelineState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2744,11 +2962,18 @@ func (l *Library) MTLArgumentEncoderSetRenderPipelineStates(swiftgenReceiver app
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So22MTLRenderPipelineState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2784,7 +3009,7 @@ var planMTLArgumentEncoderSetIndirectCommandBuffers = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setindirectcommandbuffers%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetIndirectCommandBuffers(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetIndirectCommandBuffers(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLIndirectCommandBuffer, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2814,11 +3039,18 @@ func (l *Library) MTLArgumentEncoderSetIndirectCommandBuffers(swiftgenReceiver a
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So24MTLIndirectCommandBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2854,7 +3086,7 @@ var planMTLArgumentEncoderSetVisibleFunctionTables = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setvisiblefunctiontables%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetVisibleFunctionTables(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2884,11 +3116,18 @@ func (l *Library) MTLArgumentEncoderSetVisibleFunctionTables(swiftgenReceiver ap
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2924,7 +3163,7 @@ var planMTLArgumentEncoderSetIntersectionFunctionTables = swiftcall.Plan{
 // Introduced in macOS 11.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setintersectionfunctiontables%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLArgumentEncoderSetIntersectionFunctionTables(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetIntersectionFunctionTables(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLIntersectionFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -2954,11 +3193,18 @@ func (l *Library) MTLArgumentEncoderSetIntersectionFunctionTables(swiftgenReceiv
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So28MTLIntersectionFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -2986,7 +3232,7 @@ var planMTLArgumentEncoderSetDepthStencilStates = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtlargumentencoder/setdepthstencilstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTLArgumentEncoderSetDepthStencilStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLArgumentEncoderSetDepthStencilStates(swiftgenReceiver applemetal.MTLArgumentEncoder, arg0 []applemetal.MTLDepthStencilState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3019,11 +3265,18 @@ func (l *Library) MTLArgumentEncoderSetDepthStencilStates(swiftgenReceiver apple
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So20MTLDepthStencilState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3073,7 +3326,7 @@ var planMTLRenderCommandEncoderUseResources = swiftcall.Plan{
 // Deprecated: Call useResources(_:usage:stages:) instead.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderUseResources(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderUseResources(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLResource, arg1 uint64) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3097,11 +3350,23 @@ func (l *Library) MTLRenderCommandEncoderUseResources(swiftgenReceiver applemeta
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3152,7 +3417,7 @@ var planMTLRenderCommandEncoderUseHeaps = swiftcall.Plan{
 // Deprecated: Call useHeaps(_:stages:) instead.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useheaps%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderUseHeaps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLHeap) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3176,11 +3441,23 @@ func (l *Library) MTLRenderCommandEncoderUseHeaps(swiftgenReceiver applemetal.MT
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So7MTLHeap_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3220,7 +3497,7 @@ var planMTLRenderCommandEncoderSetVertexBuffersOffsetsRange = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3253,11 +3530,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsRange(swiftgenRe
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3356,7 +3640,7 @@ var planMTLRenderCommandEncoderSetVertexBuffersOffsetsAttributeStrides = swiftca
 // Introduced in macOS 14.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexbuffers%28_:offsets:attributestrides:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsAttributeStrides(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []int, arg2 []int, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsAttributeStrides(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 []int, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3392,11 +3676,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsAttributeStrides
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3464,7 +3755,7 @@ var planMTLRenderCommandEncoderSetVertexTextures = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertextextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3494,11 +3785,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexTextures(swiftgenReceiver appl
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3538,7 +3836,7 @@ var planMTLRenderCommandEncoderSetVertexSamplerStatesRange = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3568,11 +3866,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesRange(swiftgenRec
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3616,7 +3921,7 @@ var planMTLRenderCommandEncoderSetVertexSamplerStatesLodMinClamps = swiftcall.Pl
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexsamplerstates%28_:lodminclamps:lodmaxclamps:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3652,11 +3957,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexSamplerStatesLodMinClamps(swif
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3725,7 +4037,7 @@ var planMTLRenderCommandEncoderSetFragmentBuffers = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmentbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3758,11 +4070,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentBuffers(swiftgenReceiver app
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3816,7 +4135,7 @@ var planMTLRenderCommandEncoderSetFragmentTextures = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmenttextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3846,11 +4165,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentTextures(swiftgenReceiver ap
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3890,7 +4216,7 @@ var planMTLRenderCommandEncoderSetFragmentSamplerStatesRange = swiftcall.Plan{
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmentsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -3920,11 +4246,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesRange(swiftgenR
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -3968,7 +4301,7 @@ var planMTLRenderCommandEncoderSetFragmentSamplerStatesLodMinClamps = swiftcall.
 // Introduced in macOS 10.11.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmentsamplerstates%28_:lodminclamps:lodmaxclamps:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4004,11 +4337,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentSamplerStatesLodMinClamps(sw
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4077,7 +4417,7 @@ var planMTLRenderCommandEncoderSetObjectBuffers = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setobjectbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetObjectBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetObjectBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4110,11 +4450,18 @@ func (l *Library) MTLRenderCommandEncoderSetObjectBuffers(swiftgenReceiver apple
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4168,7 +4515,7 @@ var planMTLRenderCommandEncoderSetObjectTextures = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setobjecttextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetObjectTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetObjectTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4198,11 +4545,18 @@ func (l *Library) MTLRenderCommandEncoderSetObjectTextures(swiftgenReceiver appl
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4242,7 +4596,7 @@ var planMTLRenderCommandEncoderSetObjectSamplerStatesRange = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setobjectsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4272,11 +4626,18 @@ func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesRange(swiftgenRec
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4320,7 +4681,7 @@ var planMTLRenderCommandEncoderSetObjectSamplerStatesLodMinClamps = swiftcall.Pl
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setobjectsamplerstates%28_:lodminclamps:lodmaxclamps:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4356,11 +4717,18 @@ func (l *Library) MTLRenderCommandEncoderSetObjectSamplerStatesLodMinClamps(swif
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4429,7 +4797,7 @@ var planMTLRenderCommandEncoderSetMeshBuffers = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setmeshbuffers%28_:offsets:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetMeshBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []int, arg2 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetMeshBuffers(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLBuffer, arg1 []int, arg2 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4462,11 +4830,18 @@ func (l *Library) MTLRenderCommandEncoderSetMeshBuffers(swiftgenReceiver appleme
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So9MTLBuffer_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4520,7 +4895,7 @@ var planMTLRenderCommandEncoderSetMeshTextures = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setmeshtextures%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetMeshTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetMeshTextures(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLTexture, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4550,11 +4925,18 @@ func (l *Library) MTLRenderCommandEncoderSetMeshTextures(swiftgenReceiver applem
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So10MTLTexture_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4594,7 +4976,7 @@ var planMTLRenderCommandEncoderSetMeshSamplerStatesRange = swiftcall.Plan{
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setmeshsamplerstates%28_:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesRange(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4624,11 +5006,18 @@ func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesRange(swiftgenRecei
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4672,7 +5061,7 @@ var planMTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps = swiftcall.Plan
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setmeshsamplerstates%28_:lodminclamps:lodmaxclamps:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLSamplerState, arg1 []float32, arg2 []float32, arg3 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4708,11 +5097,18 @@ func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps(swiftg
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLSamplerState_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4781,7 +5177,7 @@ var planMTLRenderCommandEncoderMemoryBarrier = swiftcall.Plan{
 // Introduced in macOS 10.14.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/memorybarrier%28resources:after:before:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderMemoryBarrier(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 uint64, arg2 uint64) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderMemoryBarrier(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLResource, arg1 uint64, arg2 uint64) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -4805,11 +5201,23 @@ func (l *Library) MTLRenderCommandEncoderMemoryBarrier(swiftgenReceiver applemet
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -4981,7 +5389,7 @@ var planMTLRenderCommandEncoderSetVertexVisibleFunctionTables = swiftcall.Plan{
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexvisiblefunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5011,11 +5419,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexVisibleFunctionTables(swiftgen
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -5055,7 +5470,7 @@ var planMTLRenderCommandEncoderSetFragmentVisibleFunctionTables = swiftcall.Plan
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmentvisiblefunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5085,11 +5500,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentVisibleFunctionTables(swiftg
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -5129,7 +5551,7 @@ var planMTLRenderCommandEncoderSetTileVisibleFunctionTables = swiftcall.Plan{
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/settilevisiblefunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetTileVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetTileVisibleFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLVisibleFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5159,11 +5581,18 @@ func (l *Library) MTLRenderCommandEncoderSetTileVisibleFunctionTables(swiftgenRe
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So23MTLVisibleFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -5203,7 +5632,7 @@ var planMTLRenderCommandEncoderSetVertexIntersectionFunctionTables = swiftcall.P
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setvertexintersectionfunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetVertexIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetVertexIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLIntersectionFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5233,11 +5662,18 @@ func (l *Library) MTLRenderCommandEncoderSetVertexIntersectionFunctionTables(swi
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So28MTLIntersectionFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -5277,7 +5713,7 @@ var planMTLRenderCommandEncoderSetFragmentIntersectionFunctionTables = swiftcall
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setfragmentintersectionfunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetFragmentIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetFragmentIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLIntersectionFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5307,11 +5743,18 @@ func (l *Library) MTLRenderCommandEncoderSetFragmentIntersectionFunctionTables(s
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So28MTLIntersectionFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -5351,7 +5794,7 @@ var planMTLRenderCommandEncoderSetTileIntersectionFunctionTables = swiftcall.Pla
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/settileintersectionfunctiontables%28_:bufferrange:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
-func (l *Library) MTLRenderCommandEncoderSetTileIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 [2]int) (resultErr error) {
+func (l *Library) MTLRenderCommandEncoderSetTileIntersectionFunctionTables(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []applemetal.MTLIntersectionFunctionTable, arg1 [2]int) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -5381,11 +5824,18 @@ func (l *Library) MTLRenderCommandEncoderSetTileIntersectionFunctionTables(swift
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem != nil {
+			objSlice0[j] = uintptr(elem.GetID())
+		}
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So28MTLIntersectionFunctionTable_pSg")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildOptionalObjCObjects(arg0)
+	array0, err := builder0.BuildOptionalObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -6264,7 +6714,7 @@ var planMTL4CommandQueueCommit = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/commit%28_:options:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []uintptr, arg1 applemetal.IMTL4CommitOptions) (resultErr error) {
+func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []applemetal.MTL4CommandBuffer, arg1 applemetal.IMTL4CommitOptions) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6296,11 +6746,23 @@ func (l *Library) MTL4CommandQueueCommit(swiftgenReceiver applemetal.MTL4Command
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So17MTL4CommandBuffer_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -6336,7 +6798,7 @@ var planMTL4CommandQueueAddResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/addresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandQueueAddResidencySets(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTL4CommandQueueAddResidencySets(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6363,11 +6825,23 @@ func (l *Library) MTL4CommandQueueAddResidencySets(swiftgenReceiver applemetal.M
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -6404,7 +6878,7 @@ var planMTL4CommandQueueRemoveResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandqueue/removeresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandQueueRemoveResidencySets(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTL4CommandQueueRemoveResidencySets(swiftgenReceiver applemetal.MTL4CommandQueue, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6431,11 +6905,23 @@ func (l *Library) MTL4CommandQueueRemoveResidencySets(swiftgenReceiver applemeta
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -6470,7 +6956,7 @@ var planMTL4CommandBufferUseResidencySets = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/metal/mtl4commandbuffer/useresidencysets%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CommandBufferUseResidencySets(swiftgenReceiver applemetal.MTL4CommandBuffer, arg0 []uintptr) (resultErr error) {
+func (l *Library) MTL4CommandBufferUseResidencySets(swiftgenReceiver applemetal.MTL4CommandBuffer, arg0 []applemetal.MTLResidencySet) (resultErr error) {
 	if swiftgenReceiver == nil {
 		return swiftgo.ErrClosed
 	}
@@ -6497,11 +6983,23 @@ func (l *Library) MTL4CommandBufferUseResidencySets(swiftgenReceiver applemetal.
 	if err != nil {
 		return err
 	}
+	objSlice0 := make([]uintptr, len(arg0))
+	for j, elem := range arg0 {
+		if elem == nil {
+			return swiftgo.ErrClosed
+		}
+		id := uintptr(elem.GetID())
+		if id == 0 {
+			return swiftgo.ErrClosed
+		}
+		objSlice0[j] = id
+	}
+	defer runtime.KeepAlive(arg0)
 	builder0, err := l.lib.ArrayBuilder("So15MTLResidencySet_p")
 	if err != nil {
 		return err
 	}
-	array0, err := builder0.BuildObjCObjects(arg0)
+	array0, err := builder0.BuildObjCObjects(objSlice0)
 	if err != nil {
 		return err
 	}
@@ -6883,7 +7381,7 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 }
 
 // MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
-var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE24makeComputePipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo010MTLComputefG0_pSo0aefK0C_So0af12StageDynamicjK0CSgSo0abmN0CSgtYaKFTu",
 	Args:      4,
 	Result:    swiftasync.ResultWord,
@@ -6891,7 +7389,7 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+// MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync calls Swift method MTL4Compiler.makeComputePipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
 //
 // Creates a new compute pipeline state asynchronously.
 //
@@ -6911,7 +7409,7 @@ var planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCo
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makecomputepipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-19x for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4ComputePipelineDescriptor, arg1 applemetal.IMTL4PipelineStageDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4ComputePipelineDescriptor, arg1 applemetal.IMTL4PipelineStageDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6956,11 +7454,11 @@ func (l *Library) MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDe
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7063,7 +7561,7 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 }
 
 // MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:)
-var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE23makeRenderPipelineState10descriptor24dynamicLinkingDescriptor19compilerTaskOptionsSo09MTLRenderfG0_pSo0afK0C_So0aef7DynamicjK0CSgSo0abmN0CSgtYaKFTu",
 	Args:      4,
 	Result:    swiftasync.ResultWord,
@@ -7071,7 +7569,7 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
+// MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync calls Swift method MTL4Compiler.makeRenderPipelineState(descriptor:dynamicLinkingDescriptor:compilerTaskOptions:).
 //
 // Creates a new render pipeline state asynchronously.
 //
@@ -7095,7 +7593,7 @@ var planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCom
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestate%28descriptor:dynamiclinkingdescriptor:compilertaskoptions:%29-66wsk for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.IMTL4RenderPipelineDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.IMTL4RenderPipelineDynamicLinkingDescriptor, arg2 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7140,11 +7638,11 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDes
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptionsAsync, fn, receiver, objArg0, objArg1, objArg2, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7251,7 +7749,7 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 }
 
 // MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:)
-var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject = swiftasync.Plan{
+var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineAsync = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE39makeRenderPipelineStateBySpecialization10descriptor8pipelineSo09MTLRenderfG0_pSo0aF10DescriptorC_SoAG_ptYaKFTu",
 	Args:      3,
 	Result:    swiftasync.ResultWord,
@@ -7259,7 +7757,7 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBor
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:).
+// MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineAsync calls Swift method MTL4Compiler.makeRenderPipelineStateBySpecialization(descriptor:pipeline:).
 //
 // # Creates a new render pipeline state from another, previously unspecialized, pipeline state
 //
@@ -7290,7 +7788,7 @@ var planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBor
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makerenderpipelinestatebyspecialization%28descriptor:pipeline:%29-7s2wp for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.MTLRenderPipelineState) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineAsync(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4PipelineDescriptor, arg1 applemetal.MTLRenderPipelineState) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7333,11 +7831,11 @@ func (l *Library) MTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorP
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineAsync.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineBorrowedObjcObjectBorrowedObjcObject, fn, receiver, objArg0, objArg1, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeRenderPipelineStateBySpecializationDescriptorPipelineAsync, fn, receiver, objArg0, objArg1, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7429,7 +7927,7 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptions(sw
 }
 
 // MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:)
-var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject = swiftasync.Plan{
+var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsAsync = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE18makeBinaryFunction10descriptor19compilerTaskOptionsSo0aeF0_pSo0aeF10DescriptorC_So0abiJ0CSgtYaKFTu",
 	Args:      3,
 	Result:    swiftasync.ResultWord,
@@ -7437,7 +7935,7 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcO
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:).
+// MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsAsync calls Swift method MTL4Compiler.makeBinaryFunction(descriptor:compilerTaskOptions:).
 //
 // Creates a new binary visible or intersection function asynchronously.
 //
@@ -7456,7 +7954,7 @@ var planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcO
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makebinaryfunction%28descriptor:compilertaskoptions:%29-hkc4 for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4BinaryFunctionDescriptor, arg1 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsAsync(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4BinaryFunctionDescriptor, arg1 applemetal.IMTL4CompilerTaskOptions) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7496,11 +7994,11 @@ func (l *Library) MTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBor
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsAsync.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsBorrowedObjcObjectOptionalBorrowedObjcObject, fn, receiver, objArg0, objArg1, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeBinaryFunctionDescriptorCompilerTaskOptionsAsync, fn, receiver, objArg0, objArg1, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -7806,7 +8304,7 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(swiftge
 }
 
 // MTL4Compiler.makeMachineLearningPipelineState(descriptor:)
-var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject = swiftasync.Plan{
+var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorAsync = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE32makeMachineLearningPipelineState10descriptorSo0aefgH0_pSo0aefG10DescriptorC_tYaKFTu",
 	Args:      2,
 	Result:    swiftasync.ResultWord,
@@ -7814,7 +8312,7 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:).
+// MTL4CompilerMakeMachineLearningPipelineStateDescriptorAsync calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:).
 //
 // Creates a new machine learning pipeline state asynchronously.
 //
@@ -7832,7 +8330,7 @@ var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject
 //
 // See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-36hxx for the Swift documentation. The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4MachineLearningPipelineDescriptor) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorAsync(ctx context.Context, swiftgenReceiver applemetal.MTL4Compiler, arg0 applemetal.IMTL4MachineLearningPipelineDescriptor) (uintptr, error) {
 	if swiftgenReceiver == nil {
 		return 0, swiftgo.ErrClosed
 	}
@@ -7867,11 +8365,11 @@ func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowed
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeMachineLearningPipelineStateDescriptorAsync.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject, fn, receiver, objArg0, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeMachineLearningPipelineStateDescriptorAsync, fn, receiver, objArg0, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
