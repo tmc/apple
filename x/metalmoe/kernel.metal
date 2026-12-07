@@ -6,6 +6,7 @@ constant uint MUTATE_SKIP_SCALAR_GATE    = 1u << 0;
 constant uint MUTATE_WRONG_TOPK_ROUTING  = 1u << 1;
 constant uint MUTATE_ZERO_ROUTED_WEIGHTS = 1u << 2;
 constant uint MUTATE_SKIP_SHARED_EXPERT  = 1u << 3;
+constant uint MUTATE_CORRUPT_T4_DECODE   = 1u << 4;
 
 struct MoEParams {
     uint hidden_dim;        // H (multiple of 4)
@@ -659,6 +660,8 @@ constant uint QFLAG_TRELLIS_FUSED_UP_GATE = 1u << 3;
 constant uint BAR_XROT_READY = 16u * 39u; // after 33 slots (80 + 33*16 = 608 -> 624)
 // Per-slot rotation-done flags for quantized kernels (slot s at 640 + s*16):
 constant uint BAR_SLOT_ROT_BASE = 640u;
+// Per-output-block arrival counters for deterministic down-projection reduction:
+constant uint BAR_DOWN_ARR_BASE = 1216u;
 
 struct QuantMoEParams {
     uint hidden_dim;
@@ -980,8 +983,8 @@ inline uint trellis_biased_weights(uint hash_bytes) {
 inline uint trellis_state_pair_weights_v2(uint s0, uint s1) {
     uint h0 = trellis_hash_no_fold(s0);
     uint h1 = trellis_hash_no_fold(s1);
-    uint lo = (h0 & 0xFFFFu) | ((h1 & 0xFFFFu) << 16u);
-    uint hi = (h0 >> 16u) | (h1 & 0xFFFF0000u);
+    uint lo = insert_bits(h0, h1, 16u, 16u);
+    uint hi = insert_bits(h1, h0 >> 16u, 0u, 16u);
     return trellis_biased_weights(lo ^ hi);
 }
 
@@ -1479,7 +1482,384 @@ kernel void persistent_moe_u4_megakernel(
 }
 
 // ============================================================================
+// Phase 2 Mirai-S Fast Trellis Helpers (16-col window, 2 KiB TGM, 16 rows/SG)
+// ============================================================================
+
+inline uint trellis_store_permuted(uint col) {
+    return (col & ~3u) | ((col & 1u) << 1u) | ((col >> 1u) & 1u);
+}
+
+inline ushort2 trellis_lane_cell(uint lane) {
+    return ushort2(((lane & 16u) >> 2u) + ((lane >> 1u) & 3u), ((lane & 8u) >> 2u) + (lane & 1u));
+}
+
+inline uint2 trellis_load_t4(const device uint* words, uint word_idx, uint bit_off, uint mut_xor) {
+    uint r0 = words[word_idx];
+    uint r1 = words[word_idx + 1u];
+    uint w0 = (bit_off ? ((r0 >> 16u) | (r1 << 16u)) : r0) ^ mut_xor;
+    return uint2(w0, r1 >> bit_off);
+}
+
+inline uint2 trellis_decode_t4_half(uint2 raw, uint half_idx) {
+    if (half_idx == 0u) {
+        uint s7 = ((raw.x >> 28u) | (raw.y << 4u)) & 0xFFFFu;
+        uint s6 = ((raw.x >> 24u) | (raw.y << 8u)) & 0xFFFFu;
+        uint s5 = ((raw.x >> 20u) | (raw.y << 12u)) & 0xFFFFu;
+        uint s4 = (raw.x >> 16u) & 0xFFFFu;
+        return uint2(trellis_state_pair_weights_v2(s7, s6), trellis_state_pair_weights_v2(s5, s4));
+    }
+    uint s3 = (raw.x >> 12u) & 0xFFFFu;
+    uint s2 = (raw.x >> 8u) & 0xFFFFu;
+    uint s1 = (raw.x >> 4u) & 0xFFFFu;
+    uint s0 = raw.x & 0xFFFFu;
+    return uint2(trellis_state_pair_weights_v2(s3, s2), trellis_state_pair_weights_v2(s1, s0));
+}
+
+inline uint3 trellis_load_general(const device uint* words, uint word_idx, uint bit_off, uint t_bits) {
+    uint r0 = words[word_idx];
+    uint r1 = words[word_idx + 1u];
+    uint r2 = words[word_idx + 2u];
+    uint r3 = (t_bits >= 9u) ? words[word_idx + 3u] : 0u;
+    uint w0 = (r0 >> bit_off) | ((r1 << 1u) << (31u - bit_off));
+    uint w1 = (r1 >> bit_off) | ((r2 << 1u) << (31u - bit_off));
+    uint w2 = (r2 >> bit_off) | ((r3 << 1u) << (31u - bit_off));
+    return uint3(w0, w1, w2);
+}
+
+inline uint2 trellis_decode_t10_half(uint3 raw, uint half_idx) {
+    if (half_idx == 0u) {
+        uint s7 = (raw.z >> 6u) & 0xFFFFu;
+        uint s6 = ((raw.y >> 28u) | (raw.z << 4u)) & 0xFFFFu;
+        uint s5 = ((raw.y >> 18u) | (raw.z << 14u)) & 0xFFFFu;
+        uint s4 = (raw.y >> 8u) & 0xFFFFu;
+        return uint2(trellis_state_pair_weights_v2(s7, s6), trellis_state_pair_weights_v2(s5, s4));
+    }
+    uint s3 = ((raw.x >> 30u) | (raw.y << 2u)) & 0xFFFFu;
+    uint s2 = ((raw.x >> 20u) | (raw.y << 12u)) & 0xFFFFu;
+    uint s1 = (raw.x >> 10u) & 0xFFFFu;
+    uint s0 = raw.x & 0xFFFFu;
+    return uint2(trellis_state_pair_weights_v2(s3, s2), trellis_state_pair_weights_v2(s1, s0));
+}
+
+inline uint trellis_state_field(uint w0, uint w1, uint w2, uint first_bit) {
+    uint word = first_bit >> 5u;
+    uint bit = first_bit & 31u;
+    uint lo = (word == 0u) ? w0 : ((word == 1u) ? w1 : w2);
+    uint val = lo >> bit;
+    if (bit + 16u > 32u) {
+        uint hi = (word == 0u) ? w1 : w2;
+        val |= hi << (32u - bit);
+    }
+    return val & 0xFFFFu;
+}
+
+inline uint2 trellis_decode_general_half(uint3 raw, uint half_idx, uint T) {
+    if (half_idx == 0u) {
+        uint s7 = trellis_state_field(raw.x, raw.y, raw.z, 7u * T);
+        uint s6 = trellis_state_field(raw.x, raw.y, raw.z, 6u * T);
+        uint s5 = trellis_state_field(raw.x, raw.y, raw.z, 5u * T);
+        uint s4 = trellis_state_field(raw.x, raw.y, raw.z, 4u * T);
+        return uint2(trellis_state_pair_weights_v2(s7, s6), trellis_state_pair_weights_v2(s5, s4));
+    }
+    uint s3 = trellis_state_field(raw.x, raw.y, raw.z, 3u * T);
+    uint s2 = trellis_state_field(raw.x, raw.y, raw.z, 2u * T);
+    uint s1 = trellis_state_field(raw.x, raw.y, raw.z, 1u * T);
+    uint s0 = raw.x & 0xFFFFu;
+    return uint2(trellis_state_pair_weights_v2(s3, s2), trellis_state_pair_weights_v2(s1, s0));
+}
+
+// Fused accumulate of 8 biased weights shifted by +128 (exact BF16 via | 0x43004300u)
+// against 8 permuted half activations (cols 0,2,1,3 and 4,6,5,7).
+inline float trellis_fma8_shifted_f16(uint low, uint high, half4 x_lo, half4 x_hi, float acc) {
+    bfloat2 e0 = as_type<bfloat2>((low & 0x00FF00FFu) | 0x43004300u);
+    bfloat2 o0 = as_type<bfloat2>(((low >> 8u) & 0x00FF00FFu) | 0x43004300u);
+    acc = fma(float(e0.x), float(x_lo.x), acc);
+    acc = fma(float(e0.y), float(x_lo.y), acc);
+    acc = fma(float(o0.x), float(x_lo.z), acc);
+    acc = fma(float(o0.y), float(x_lo.w), acc);
+    bfloat2 e1 = as_type<bfloat2>((high & 0x00FF00FFu) | 0x43004300u);
+    bfloat2 o1 = as_type<bfloat2>(((high >> 8u) & 0x00FF00FFu) | 0x43004300u);
+    acc = fma(float(e1.x), float(x_hi.x), acc);
+    acc = fma(float(e1.y), float(x_hi.y), acc);
+    acc = fma(float(o1.x), float(x_hi.z), acc);
+    return fma(float(o1.y), float(x_hi.w), acc);
+}
+
+// Cooperative 4-SG Kronecker rotation (H_(dim/32) x H_32)(signs * in) -> permuted half out + sums[4]
+// using ONLY 512 floats (2 KiB) of threadgroup memory with XOR swizzle (zero bank conflicts).
+// Factors H_64 = H_4 x H_16 (4 passes) for dim == 2048, H_32 = H_2 x H_16 (2 passes) for dim == 1024,
+// and 1 pass (safe in-place) for dim <= 512.
+template <typename InPtr>
+inline void tg_kronecker_rotate_f16_2kib_4sg(
+    InPtr in,
+    const device int* signs,
+    device half* out,
+    device float* sums,
+    threadgroup float* tgm,
+    uint dim,
+    uint has_signs,
+    uint sg,
+    uint lane)
+{
+    const uint blocks = dim >> 5u;
+    if (has_signs == 0u) {
+        float sg_sum = 0.0f;
+        for (uint col = sg; col < 32u; col += 4u) {
+            uint col_perm = trellis_store_permuted(col);
+            for (uint b = lane; b < blocks; b += 32u) {
+                half hv = half(in[(b << 5u) + col]);
+                out[(b << 5u) + col_perm] = hv;
+                sg_sum += float(hv);
+            }
+        }
+        sg_sum = simd_sum(sg_sum);
+        if (lane == 0u) {
+            sums[sg] = sg_sum;
+        }
+        return;
+    }
+
+    const float inv_sqrt32 = 0.17677669529663687f;
+    const float inv_sqrt_blocks = rsqrt(float(blocks));
+    const uint sub = min(blocks, 16u);
+    const uint passes = blocks / sub; // 1 for dim <= 512, 2 for 1024, 4 for 2048
+    float sg_sum = 0.0f;
+
+    for (uint p = 0u; p < passes; p++) {
+        if (p > 0u) {
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+        }
+        for (uint b = sg; b < sub; b += 4u) {
+            uint i0 = (b << 5u) + lane;
+            float v = float(in[i0]) * float(signs[i0]);
+            if (passes == 2u) {
+                uint i1 = ((b + 16u) << 5u) + lane;
+                float v1 = float(in[i1]) * float(signs[i1]);
+                v = (p == 0u) ? (v + v1) : (v - v1);
+            } else if (passes == 4u) {
+                uint i1 = ((b + 16u) << 5u) + lane;
+                uint i2 = ((b + 32u) << 5u) + lane;
+                uint i3 = ((b + 48u) << 5u) + lane;
+                float v1 = float(in[i1]) * float(signs[i1]);
+                float v2 = float(in[i2]) * float(signs[i2]);
+                float v3 = float(in[i3]) * float(signs[i3]);
+                float a0 = v + v1;
+                float a1 = v - v1;
+                float b0 = v2 + v3;
+                float b1 = v2 - v3;
+                v = (p == 0u) ? (a0 + b0) : ((p == 1u) ? (a1 + b1) : ((p == 2u) ? (a0 - b0) : (a1 - b1)));
+            }
+            for (ushort stride = 1u; stride < 32u; stride <<= 1) {
+                float o = simd_shuffle_xor(v, stride);
+                v = ((lane & stride) != 0u) ? (o - v) : (v + o);
+            }
+            tgm[b * 32u + (lane ^ b)] = v * inv_sqrt32;
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+
+        for (uint col = sg; col < 32u; col += 4u) {
+            uint col_perm = trellis_store_permuted(col);
+            float v = (lane < sub) ? tgm[lane * 32u + (col ^ lane)] : 0.0f;
+            for (ushort stride = 1u; stride < sub; stride <<= 1) {
+                float o = simd_shuffle_xor(v, stride);
+                v = ((lane & stride) != 0u) ? (o - v) : (v + o);
+            }
+            half hv = half(v * inv_sqrt_blocks);
+            if (lane < sub) {
+                out[((p * sub + lane) << 5u) + col_perm] = hv;
+            }
+            sg_sum += simd_sum((lane < sub) ? float(hv) : 0.0f);
+        }
+    }
+    if (lane == 0u) {
+        sums[sg] = sg_sum;
+    }
+}
+
+// 16-row-per-SIMDgroup Trellis projection (4 K-lanes per output row, 2 rows per lane).
+// Writes 16 output floats to tgm_dst[0..15].
+inline void project_trellis_16rows(
+    const device uint4* x_pkts,
+    const device float* col_sums_ptr,
+    const device uchar* codes,
+    const device float* row_scales,
+    uint2 meta,
+    uint row_scale_base,
+    uint row0,
+    uint in_dim,
+    float cb_scale,
+    float4 cb_offsets,
+    uint mut,
+    threadgroup float* tgm_dst,
+    uint lane)
+{
+    const ushort2 cell = trellis_lane_cell(lane);
+    const uint T = meta.y;
+    const uint r_bytes = (16u + (in_dim / 2u - 1u) * T + 7u) >> 3u;
+    const uint col0_bytes = ((in_dim / 2u - uint(cell.y) * 8u - 8u) * T) >> 3u;
+    const uint byte0 = meta.x + (row0 + uint(cell.x)) * r_bytes + col0_bytes;
+    const uint byte1 = byte0 + 8u * r_bytes;
+    uint word0 = byte0 >> 2u;
+    uint word1 = byte1 >> 2u;
+    const uint bit_off = (byte0 & 3u) * 8u;
+    const device uint* words = reinterpret_cast<const device uint*>(codes);
+
+    float2 acc = float2(0.0f);
+    const uint groups = in_dim >> 6u;
+    const uint pkt_lane = uint(cell.y) * 2u;
+
+    if (T == 4u) {
+        const uint mut_xor = (mut & MUTATE_CORRUPT_T4_DECODE) ? 1u : 0u;
+        for (uint g = 0u; g < groups; g++, word0 -= 4u, word1 -= 4u) {
+            uint2 raw0 = trellis_load_t4(words, word0, bit_off, mut_xor);
+            uint2 raw1 = trellis_load_t4(words, word1, bit_off, mut_xor);
+            uint pkt_base = g * 8u + pkt_lane;
+            uint4 a0 = x_pkts[pkt_base];
+            uint2 w0 = trellis_decode_t4_half(raw0, 0u);
+            uint2 w1 = trellis_decode_t4_half(raw1, 0u);
+            acc.x = trellis_fma8_shifted_f16(w0.x, w0.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w1.x, w1.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.y);
+            uint4 a1 = x_pkts[pkt_base + 1u];
+            uint2 w2 = trellis_decode_t4_half(raw0, 1u);
+            uint2 w3 = trellis_decode_t4_half(raw1, 1u);
+            acc.x = trellis_fma8_shifted_f16(w2.x, w2.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w3.x, w3.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.y);
+        }
+    } else if (T == 10u) {
+        for (uint g = 0u; g < groups; g++, word0 -= 10u, word1 -= 10u) {
+            uint3 raw0 = trellis_load_general(words, word0, bit_off, 10u);
+            uint3 raw1 = trellis_load_general(words, word1, bit_off, 10u);
+            uint pkt_base = g * 8u + pkt_lane;
+            uint4 a0 = x_pkts[pkt_base];
+            uint2 w0 = trellis_decode_t10_half(raw0, 0u);
+            uint2 w1 = trellis_decode_t10_half(raw1, 0u);
+            acc.x = trellis_fma8_shifted_f16(w0.x, w0.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w1.x, w1.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.y);
+            uint4 a1 = x_pkts[pkt_base + 1u];
+            uint2 w2 = trellis_decode_t10_half(raw0, 1u);
+            uint2 w3 = trellis_decode_t10_half(raw1, 1u);
+            acc.x = trellis_fma8_shifted_f16(w2.x, w2.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w3.x, w3.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.y);
+        }
+    } else {
+        for (uint g = 0u; g < groups; g++, word0 -= T, word1 -= T) {
+            uint3 raw0 = trellis_load_general(words, word0, bit_off, T);
+            uint3 raw1 = trellis_load_general(words, word1, bit_off, T);
+            uint pkt_base = g * 8u + pkt_lane;
+            uint4 a0 = x_pkts[pkt_base];
+            uint2 w0 = trellis_decode_general_half(raw0, 0u, T);
+            uint2 w1 = trellis_decode_general_half(raw1, 0u, T);
+            acc.x = trellis_fma8_shifted_f16(w0.x, w0.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w1.x, w1.y, as_type<half4>(a0.xy), as_type<half4>(a0.zw), acc.y);
+            uint4 a1 = x_pkts[pkt_base + 1u];
+            uint2 w2 = trellis_decode_general_half(raw0, 1u, T);
+            uint2 w3 = trellis_decode_general_half(raw1, 1u, T);
+            acc.x = trellis_fma8_shifted_f16(w2.x, w2.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.x);
+            acc.y = trellis_fma8_shifted_f16(w3.x, w3.y, as_type<half4>(a1.xy), as_type<half4>(a1.zw), acc.y);
+        }
+    }
+
+    acc += simd_shuffle_xor(acc, 1u);
+    acc += simd_shuffle_xor(acc, 8u);
+    if (cell.y == 0u) {
+        float4 csums = *reinterpret_cast<const device float4*>(col_sums_ptr);
+        float4 bias = cb_offsets / cb_scale - 182.0f; // 54 (WEIGHT_BIAS) + 128 (BF16 offset)
+        float corr = dot(bias, csums);
+        float rs0 = row_scales[row_scale_base + row0 + uint(cell.x)] * cb_scale;
+        float rs1 = row_scales[row_scale_base + row0 + uint(cell.x) + 8u] * cb_scale;
+        tgm_dst[cell.x] = rs0 * (acc.x + corr);
+        tgm_dst[cell.x + 8u] = rs1 * (acc.y + corr);
+    }
+}
+
+// Parallel 32-lane SIMD router softmax + deterministic top-K (E <= 256).
+inline void simd_router_softmax_topk(
+    device float* router_logits,
+    device uint* topk_idx,
+    device float* topk_w,
+    uint E,
+    uint K,
+    uint normalize_topk,
+    uint mut,
+    uint lane)
+{
+    float vals[8];
+    float local_max = -FLT_MAX;
+    for (uint i = 0u; i < 8u; i++) {
+        uint e = lane + i * 32u;
+        if (e < E) {
+            float v = router_logits[e];
+            vals[i] = v;
+            local_max = max(local_max, v);
+        } else {
+            vals[i] = -2.0f;
+        }
+    }
+    float max_l = simd_max(local_max);
+    float local_sum = 0.0f;
+    for (uint i = 0u; i < 8u; i++) {
+        uint e = lane + i * 32u;
+        if (e < E) {
+            float p = exp(vals[i] - max_l);
+            vals[i] = p;
+            local_sum += p;
+        }
+    }
+    float inv_sum = 1.0f / simd_sum(local_sum);
+    for (uint i = 0u; i < 8u; i++) {
+        uint e = lane + i * 32u;
+        if (e < E) {
+            vals[i] *= inv_sum;
+        }
+    }
+
+    float sum_w = 0.0f;
+    for (uint slot = 0u; slot < K; slot++) {
+        float best_v = -1.0f;
+        uint best_e = 0xFFFFFFFFu;
+        for (uint i = 0u; i < 8u; i++) {
+            uint e = lane + i * 32u;
+            if (e < E && vals[i] > best_v) {
+                best_v = vals[i];
+                best_e = e;
+            }
+        }
+        float global_best = simd_max(best_v);
+        uint cand_e = (best_v == global_best) ? best_e : 0xFFFFFFFFu;
+        uint winner_e = simd_min(cand_e);
+        if (winner_e == best_e) {
+            for (uint i = 0u; i < 8u; i++) {
+                if (lane + i * 32u == winner_e) {
+                    vals[i] = -2.0f;
+                }
+            }
+        }
+        if (lane == 0u) {
+            uint chosen = (mut & MUTATE_WRONG_TOPK_ROUTING) ? ((winner_e + 1u) % E) : winner_e;
+            topk_idx[slot] = chosen;
+            topk_w[slot] = global_best;
+            sum_w += global_best;
+        }
+    }
+    if (lane == 0u) {
+        if (normalize_topk != 0u && sum_w > 0.0f) {
+            float inv_w = 1.0f / sum_w;
+            for (uint slot = 0u; slot < K; slot++) {
+                topk_w[slot] *= inv_w;
+            }
+        }
+        if (mut & MUTATE_ZERO_ROUTED_WEIGHTS) {
+            for (uint slot = 0u; slot < K; slot++) {
+                topk_w[slot] = 0.0f;
+            }
+        }
+    }
+}
+
+// ============================================================================
 // Persistent Mirai-S (QTIP Trellis + Kronecker Hadamard) MoE Megakernel
+// Phase 2: 2 KiB TGM, 16-col load_t4/t10 window, 16 rows/SG, single-wave
+//          down-projection with deterministic per-slot reduction.
 // ============================================================================
 
 kernel void persistent_moe_trellis_megakernel(
@@ -1517,9 +1897,8 @@ kernel void persistent_moe_trellis_megakernel(
     uint lane                                [[thread_index_in_simdgroup]],
     uint num_simds                           [[simdgroups_per_threadgroup]])
 {
-    // 4*512 = 2048 floats (8 KiB TGM): used as 4 KiB for 4-SG x rotation (Stage 1)
-    // and as 4 private 512-float slices for 1-SG in-place Kronecker rotation of h (Stage 1/2).
-    threadgroup float tgm[2048];
+    // 512 floats = 2 KiB TGM total (4x smaller than Phase 1's 8 KiB) for max Apple9 occupancy.
+    threadgroup float tgm[512];
 
     const uint H = params.hidden_dim;
     const uint E = params.num_experts;
@@ -1527,8 +1906,6 @@ kernel void persistent_moe_trellis_megakernel(
     const uint MI = params.moe_inter_dim;
     const uint SI = params.shared_inter_dim;
     const uint P = params.num_tgs;
-    const uint vec_w = params.group_size;
-    const uint restart_cols = params.restart_cols;
     const uint mut = params.mutation_flags;
     const uint has_x_signs = params.flags & QFLAG_HAS_X_SIGNS;
     const uint has_sd_signs = params.flags & QFLAG_HAS_SHARED_DOWN_SIGNS;
@@ -1541,16 +1918,29 @@ kernel void persistent_moe_trellis_megakernel(
     device uint* topk_idx            = (device uint*)(scratch + SCR_TOPK_IDX);
     device float* topk_w             = scratch + SCR_TOPK_W;
     device float* shared_scalar_gate = scratch + SCR_SCALAR_GATE;
-    device float* x_rot              = scratch + SCR_X_ROT;
-    device float* shared_h           = scratch + SCR_X_ROT + H;
-    device float* expert_h           = scratch + SCR_X_ROT + H + SI;
+    device half* x_rot               = (device half*)(scratch + SCR_X_ROT);
+    device half* shared_h            = (device half*)(scratch + SCR_X_ROT + H);
+    device half* expert_h            = (device half*)(scratch + SCR_X_ROT + H + SI);
+    const uint tail_off              = SCR_X_ROT + H + SI + K * MI;
+    device float* x_rot_sums         = scratch + tail_off;
+    device float* hidden_sums        = scratch + tail_off + 16u;
+    device float* down_accum         = scratch + tail_off + 16u + (K + 1u) * 16u;
+
+    const device uint4* x_rot_pkts   = reinterpret_cast<const device uint4*>(x_rot);
+    const uint shared_blocks         = SI >> 5u;
+    const uint routed_blocks_per_ex  = MI >> 5u;
+    const uint s_rows_per_ex         = fused_up_gate ? (2u * SI) : SI;
+    const uint e_rows_per_ex         = fused_up_gate ? (2u * MI) : MI;
 
     const uint route_tgs = min(max(1u, (E + num_simds - 1u) / num_simds), max(1u, P / 2u - 1u));
     const uint rot_tg = route_tgs;
-    const uint s_rows_per_ex = fused_up_gate ? (2u * SI) : SI;
-    const uint e_rows_per_ex = fused_up_gate ? (2u * MI) : MI;
+    const uint early_shared = (P >= route_tgs + 1u + shared_blocks) ? shared_blocks : 0u;
+    const uint shared_tg_start = P - early_shared;
 
-    // Stage 1: Concurrent router + Kronecker(x) + scalar gate + shared gate/up
+    // ------------------------------------------------------------------------
+    // Stage 1: Concurrent router + 2 KiB Kronecker(x) + scalar gate + early shared gate/up
+    //   Slot 0 = shared expert, slots 1..K = routed experts 0..K-1.
+    // ------------------------------------------------------------------------
     if (tg_id < route_tgs) {
         const uint route_simds = route_tgs * num_simds;
         const uint r_sid = tg_id * num_simds + simd_id;
@@ -1561,21 +1951,18 @@ kernel void persistent_moe_trellis_megakernel(
             }
         }
         threadgroup_barrier(mem_flags::mem_device);
-        if (tid == 0u) {
-            uint arrived = atomic_arrive_add(&barriers[BAR_ROUTER_DONE], 1u);
-            if (arrived == route_tgs) {
-                router_softmax_topk(router_logits, topk_idx, topk_w, E, K, params.normalize_topk, mut);
-                atomic_publish_store(&barriers[BAR_ROUTER_READY], 1u);
+        if (simd_id == 0u) {
+            bool is_last = false;
+            if (lane == 0u) {
+                is_last = atomic_arrive_add(&barriers[BAR_ROUTER_DONE], 1u) == route_tgs;
+            }
+            if (simd_broadcast_first(uint(is_last)) != 0u) {
+                simd_router_softmax_topk(router_logits, topk_idx, topk_w, E, K, params.normalize_topk, mut, lane);
+                simd_publish(&barriers[BAR_ROUTER_READY], 1u, lane);
             }
         }
     } else if (tg_id == rot_tg) {
-        if (has_x_signs != 0u) {
-            tg_kronecker_rotate_4sg(x, signs_x, x_rot, tgm, H, 1u, simd_id, lane);
-        } else {
-            for (uint i = tid; i < H; i += num_simds * 32u) {
-                x_rot[i] = x[i];
-            }
-        }
+        tg_kronecker_rotate_f16_2kib_4sg(x, signs_x, x_rot, x_rot_sums, tgm, H, has_x_signs, simd_id, lane);
         threadgroup_barrier(mem_flags::mem_device);
         if (tid == 0u) {
             atomic_publish_store(&barriers[BAR_XROT_READY], 1u);
@@ -1587,38 +1974,38 @@ kernel void persistent_moe_trellis_megakernel(
             }
             simd_publish(&barriers[BAR_SCALAR_READY], 1u, lane);
         }
-    } else {
+    } else if (early_shared > 0u && tg_id >= shared_tg_start) {
         simd_wait(&barriers[BAR_XROT_READY], 1u, lane);
-        uint total_shared_workers = (P - rot_tg - 1u) * num_simds;
-        uint worker_id = (tg_id - rot_tg - 1u) * num_simds + simd_id;
-        uint shared_chunks = SI >> 1;
-        uint done_count = 0u;
-        uint2 sgm = sg_meta[0];
-        uint2 sum = su_meta[0];
-        for (uint c = worker_id; c < shared_chunks; c += total_shared_workers) {
-            uint j0 = c << 1;
-            uint g_row0 = fused_up_gate ? (SI + j0) : j0;
-            float2 vals = simd_swiglu_trellis_2rows(
-                x_rot, sg_codes, sg_scales, sgm, su_codes, su_scales, sum,
-                0u, s_rows_per_ex, g_row0, j0, H, vec_w, restart_cols,
-                params.cb_up_scale, cb_up_off, lane);
-            if (lane == 0u) {
-                shared_h[j0] = vals.x;
-                shared_h[j0 + 1u] = vals.y;
-            }
-            done_count++;
+        uint h_block = (tg_id - shared_tg_start) << 5u;
+        bool is_gate = (simd_id >= 2u);
+        uint r0 = h_block + ((simd_id & 1u) << 4u);
+        uint mat_row0 = is_gate ? (fused_up_gate ? (SI + r0) : r0) : r0;
+        project_trellis_16rows(
+            x_rot_pkts, x_rot_sums,
+            is_gate ? sg_codes : su_codes,
+            is_gate ? sg_scales : su_scales,
+            is_gate ? sg_meta[0] : su_meta[0],
+            0u, mat_row0, H, params.cb_up_scale, cb_up_off, mut,
+            tgm + simd_id * 16u, lane);
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        if (simd_id == 0u) {
+            float u = tgm[lane];
+            float g = tgm[32u + lane];
+            shared_h[h_block + lane] = half((g / (1.0f + exp(-g))) * u);
         }
-        if (done_count > 0u) {
-            simdgroup_barrier(mem_flags::mem_device);
-            bool is_last = false;
-            if (lane == 0u) {
-                is_last = atomic_arrive_add(&barriers[BAR_SLOT_BASE + K * 16u], done_count) == shared_chunks;
-            }
-            if (simd_broadcast_first(uint(is_last)) != 0u) {
-                if (has_sd_signs != 0u) {
-                    simd_kronecker_rotate_inplace(shared_h, signs_sd, tgm + simd_id * 512u, SI, 1u, lane);
-                }
-                simd_publish(&barriers[BAR_SLOT_ROT_BASE + K * 16u], 1u, lane);
+        threadgroup_barrier(mem_flags::mem_device | mem_flags::mem_threadgroup);
+        if (tid == 0u) {
+            tgm[0] = as_type<float>(atomic_arrive_add(&barriers[BAR_SLOT_BASE], 1u));
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        bool last_shared = as_type<uint>(tgm[0]) == shared_blocks;
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        if (last_shared) {
+            tg_kronecker_rotate_f16_2kib_4sg(
+                shared_h, signs_sd, shared_h, hidden_sums, tgm, SI, has_sd_signs, simd_id, lane);
+            threadgroup_barrier(mem_flags::mem_device);
+            if (tid == 0u) {
+                atomic_publish_store(&barriers[BAR_SLOT_ROT_BASE], 1u);
             }
         }
     }
@@ -1626,89 +2013,164 @@ kernel void persistent_moe_trellis_megakernel(
     simd_wait(&barriers[BAR_ROUTER_READY], 1u, lane);
     simd_wait(&barriers[BAR_XROT_READY], 1u, lane);
 
-    // Stage 2: Work-stealing Routed Experts Trellis Gate+Up SwiGLU (2 rows/chunk, chunked step=4)
-    const uint chunks_per_slot = MI >> 1;
-    const uint up_step = ((chunks_per_slot & 3u) == 0u && chunks_per_slot >= 16u) ? 4u : 1u;
-    const uint total_up_chunks = K * chunks_per_slot;
-    for (;;) {
-        uint c0 = steal_simd_work(&barriers[BAR_UP_QUEUE], up_step, lane);
-        if (c0 >= total_up_chunks) {
-            break;
-        }
-        uint slot = c0 / chunks_per_slot;
-        uint ex = topk_idx[slot];
-        uint slot_base = c0 - slot * chunks_per_slot;
-        uint2 egm = eg_meta[ex];
-        uint2 eum = eu_meta[ex];
-        for (uint u = 0u; u < up_step; u++) {
-            uint j0 = (slot_base + u) << 1;
-            uint g_row0 = fused_up_gate ? (MI + j0) : j0;
-            float2 vals = simd_swiglu_trellis_2rows(
-                x_rot, eg_codes, eg_scales, egm, eu_codes, eu_scales, eum,
-                ex, e_rows_per_ex, g_row0, j0, H, vec_w, restart_cols,
-                params.cb_up_scale, cb_up_off, lane);
-            if (lane == 0u) {
-                uint h_off = slot * MI + j0;
-                expert_h[h_off] = vals.x;
-                expert_h[h_off + 1u] = vals.y;
+    // ------------------------------------------------------------------------
+    // Stage 2: Static-assigned Gate+Up SwiGLU (1 TG = 32 hidden dims = 4 SGs x 16 rows)
+    //   Last TG finishing a slot cooperatively rotates that slot's h in-place
+    //   using all 4 SGs + 2 KiB TGM, then publishes slot-ready.
+    // ------------------------------------------------------------------------
+    const uint rem_shared = (early_shared == 0u) ? shared_blocks : 0u;
+    const uint routed_up_blocks = K * routed_blocks_per_ex;
+    const uint stage2_blocks = rem_shared + routed_up_blocks;
+
+    for (uint b = tg_id; b < stage2_blocks; b += P) {
+        if (b < rem_shared) {
+            uint h_block = b << 5u;
+            bool is_gate = (simd_id >= 2u);
+            uint r0 = h_block + ((simd_id & 1u) << 4u);
+            uint mat_row0 = is_gate ? (fused_up_gate ? (SI + r0) : r0) : r0;
+            project_trellis_16rows(
+                x_rot_pkts, x_rot_sums,
+                is_gate ? sg_codes : su_codes,
+                is_gate ? sg_scales : su_scales,
+                is_gate ? sg_meta[0] : su_meta[0],
+                0u, mat_row0, H, params.cb_up_scale, cb_up_off, mut,
+                tgm + simd_id * 16u, lane);
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            if (simd_id == 0u) {
+                float u = tgm[lane];
+                float g = tgm[32u + lane];
+                shared_h[h_block + lane] = half((g / (1.0f + exp(-g))) * u);
             }
-        }
-        simdgroup_barrier(mem_flags::mem_device);
-        bool is_last = false;
-        if (lane == 0u) {
-            is_last = atomic_arrive_add(&barriers[BAR_SLOT_BASE + slot * 16u], up_step) == chunks_per_slot;
-        }
-        if (simd_broadcast_first(uint(is_last)) != 0u) {
-            if (has_ed_signs != 0u) {
-                simd_kronecker_rotate_inplace(expert_h + slot * MI, signs_ed, tgm + simd_id * 512u, MI, 1u, lane);
+            threadgroup_barrier(mem_flags::mem_device | mem_flags::mem_threadgroup);
+            if (tid == 0u) {
+                tgm[0] = as_type<float>(atomic_arrive_add(&barriers[BAR_SLOT_BASE], 1u));
             }
-            simd_publish(&barriers[BAR_SLOT_ROT_BASE + slot * 16u], 1u, lane);
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            bool last_shared = as_type<uint>(tgm[0]) == shared_blocks;
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            if (last_shared) {
+                tg_kronecker_rotate_f16_2kib_4sg(
+                    shared_h, signs_sd, shared_h, hidden_sums, tgm, SI, has_sd_signs, simd_id, lane);
+                threadgroup_barrier(mem_flags::mem_device);
+                if (tid == 0u) {
+                    atomic_publish_store(&barriers[BAR_SLOT_ROT_BASE], 1u);
+                }
+            }
+        } else {
+            uint rb = b - rem_shared;
+            uint rslot = rb / routed_blocks_per_ex; // 0..K-1
+            uint slot = rslot + 1u;                 // 1..K
+            uint h_block = (rb - rslot * routed_blocks_per_ex) << 5u;
+            uint ex = topk_idx[rslot];
+            bool is_gate = (simd_id >= 2u);
+            uint r0 = h_block + ((simd_id & 1u) << 4u);
+            uint mat_row0 = is_gate ? (fused_up_gate ? (MI + r0) : r0) : r0;
+            project_trellis_16rows(
+                x_rot_pkts, x_rot_sums,
+                is_gate ? eg_codes : eu_codes,
+                is_gate ? eg_scales : eu_scales,
+                is_gate ? eg_meta[ex] : eu_meta[ex],
+                ex * e_rows_per_ex, mat_row0, H, params.cb_up_scale, cb_up_off, mut,
+                tgm + simd_id * 16u, lane);
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            if (simd_id == 0u) {
+                float u = tgm[lane];
+                float g = tgm[32u + lane];
+                expert_h[rslot * MI + h_block + lane] = half((g / (1.0f + exp(-g))) * u);
+            }
+            threadgroup_barrier(mem_flags::mem_device | mem_flags::mem_threadgroup);
+            if (tid == 0u) {
+                tgm[0] = as_type<float>(atomic_arrive_add(&barriers[BAR_SLOT_BASE + slot * 16u], 1u));
+            }
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            bool last_slot = as_type<uint>(tgm[0]) == routed_blocks_per_ex;
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            if (last_slot) {
+                device half* slot_h = expert_h + rslot * MI;
+                tg_kronecker_rotate_f16_2kib_4sg(
+                    slot_h, signs_ed, slot_h, hidden_sums + slot * 4u, tgm, MI, has_ed_signs, simd_id, lane);
+                threadgroup_barrier(mem_flags::mem_device);
+                if (tid == 0u) {
+                    atomic_publish_store(&barriers[BAR_SLOT_ROT_BASE + slot * 16u], 1u);
+                }
+            }
         }
     }
 
-    // Stage 3: Work-stealing Fused Trellis Down-Projection + Weighted Sum + Shared Add (2 rows/chunk)
-    const uint total_down_chunks = H >> 1;
-    uint ready_mask = 0u;
+    // Ensure all 4 SGs are done with Stage 2 TGM before Stage 3 uses private 32-float SG slices.
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+
+    // ------------------------------------------------------------------------
+    // Stage 3: Single-wave Down-Projection (1 SG = 32 output rows of 1 slot)
+    //   TGs that finished Stage 2 earliest take slot 0 (shared) first.
+    //   Deterministic slot-order reduction by the last arriving slot per block.
+    // ------------------------------------------------------------------------
+    const uint active = K + 1u;
+    const uint model_blocks = H >> 5u;
+    const uint total_down = active * model_blocks;
+    const uint total_sgs = P * num_simds;
+    const uint down_worker = (tg_id + P - (stage2_blocks % P)) % P;
+    const uint sg_rank = down_worker * num_simds + simd_id;
+
+    uint ready_slot = 0xFFFFFFFFu;
     bool scalar_ready = false;
     float s_gate = 0.0f;
-    for (;;) {
-        uint dc = steal_simd_work(&barriers[BAR_DOWN_QUEUE], 1u, lane);
-        if (dc >= total_down_chunks) {
-            break;
+    threadgroup float* sg_out = tgm + simd_id * 32u;
+
+    for (uint d = sg_rank; d < total_down; d += total_sgs) {
+        uint slot = d / model_blocks;
+        uint block = (d - slot * model_blocks + slot * 7u) % model_blocks;
+        uint base = block << 5u;
+
+        if (slot != ready_slot) {
+            simd_wait(&barriers[BAR_SLOT_ROT_BASE + slot * 16u], 1u, lane);
+            ready_slot = slot;
         }
-        uint o0 = dc << 1;
-        if ((ready_mask & (1u << K)) == 0u) {
-            simd_wait(&barriers[BAR_SLOT_ROT_BASE + K * 16u], 1u, lane);
-            ready_mask |= (1u << K);
-        }
-        if (!scalar_ready) {
-            simd_wait(&barriers[BAR_SCALAR_READY], 1u, lane);
-            s_gate = shared_scalar_gate[0];
-            scalar_ready = true;
-        }
-        float2 shared_o = simd_dot_trellis_2rows(
-            shared_h, sd_codes, sd_scales, sd_meta[0], 0u, H, o0, SI, vec_w, restart_cols,
-            params.cb_dn_scale, cb_dn_off, lane);
-        float2 routed_o = float2(0.0f);
-        for (uint slot = 0u; slot < K; slot++) {
-            if ((ready_mask & (1u << slot)) == 0u) {
-                simd_wait(&barriers[BAR_SLOT_ROT_BASE + slot * 16u], 1u, lane);
-                ready_mask |= (1u << slot);
+
+        float score;
+        if (slot == 0u) {
+            if (!scalar_ready) {
+                simd_wait(&barriers[BAR_SCALAR_READY], 1u, lane);
+                s_gate = shared_scalar_gate[0];
+                scalar_ready = true;
             }
-            uint ex = topk_idx[slot];
-            float wk = topk_w[slot];
-            float2 d = simd_dot_trellis_2rows(
-                expert_h + slot * MI, ed_codes, ed_scales, ed_meta[ex], ex, H, o0, MI, vec_w, restart_cols,
-                params.cb_dn_scale, cb_dn_off, lane);
-            routed_o = fma(float2(wk), d, routed_o);
+            score = (mut & MUTATE_SKIP_SHARED_EXPERT) ? 0.0f : s_gate;
+            const device uint4* h_pkts = reinterpret_cast<const device uint4*>(shared_h);
+            uint2 sdm = sd_meta[0];
+            project_trellis_16rows(
+                h_pkts, hidden_sums, sd_codes, sd_scales, sdm, 0u, base, SI,
+                params.cb_dn_scale, cb_dn_off, mut, sg_out, lane);
+            project_trellis_16rows(
+                h_pkts, hidden_sums, sd_codes, sd_scales, sdm, 0u, base + 16u, SI,
+                params.cb_dn_scale, cb_dn_off, mut, sg_out + 16u, lane);
+        } else {
+            uint rslot = slot - 1u;
+            uint ex = topk_idx[rslot];
+            score = topk_w[rslot];
+            const device uint4* h_pkts = reinterpret_cast<const device uint4*>(expert_h + rslot * MI);
+            uint2 edm = ed_meta[ex];
+            project_trellis_16rows(
+                h_pkts, hidden_sums + slot * 4u, ed_codes, ed_scales, edm, ex * H, base, MI,
+                params.cb_dn_scale, cb_dn_off, mut, sg_out, lane);
+            project_trellis_16rows(
+                h_pkts, hidden_sums + slot * 4u, ed_codes, ed_scales, edm, ex * H, base + 16u, MI,
+                params.cb_dn_scale, cb_dn_off, mut, sg_out + 16u, lane);
         }
+
+        simdgroup_barrier(mem_flags::mem_threadgroup);
+        down_accum[slot * H + base + lane] = sg_out[lane] * score;
+        simdgroup_barrier(mem_flags::mem_device);
+
+        uint arrived = 0u;
         if (lane == 0u) {
-            if (mut & MUTATE_SKIP_SHARED_EXPERT) {
-                shared_o = float2(0.0f);
+            arrived = atomic_arrive_add(&barriers[BAR_DOWN_ARR_BASE + block * 16u], 1u);
+        }
+        if (simd_broadcast_first(arrived) == active) {
+            float sum = 0.0f;
+            for (uint s = 0u; s < active; s++) {
+                sum += down_accum[s * H + base + lane];
             }
-            float2 res = fma(float2(s_gate), shared_o, routed_o);
-            out[o0] = res.x;
-            out[o0 + 1u] = res.y;
+            out[base + lane] = sum;
         }
     }
 }

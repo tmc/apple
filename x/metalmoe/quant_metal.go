@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	quantBarrierStrideBytes = 4864 // >= (640 + 33*16)*4 bytes, 256B-aligned
+	quantBarrierStrideBytes = 9216 // >= (1216 + 64*16)*4 bytes, 256B-aligned
 
 	qflagHasXSigns          uint32 = 1 << 0
 	qflagHasSharedDownSigns uint32 = 1 << 1
@@ -464,7 +464,8 @@ func NewQuantEngine(cfg Config, qw *QuantWeights) (*QuantEngine, error) {
 	if qe.bufInput, err = allocZero("q_input", uint(cfg.HiddenDim)*4); err != nil {
 		return nil, err
 	}
-	scratchFloats := uint(336 + cfg.HiddenDim + cfg.SharedInterDim + cfg.TopK*cfg.MoEInterDim)
+	scratchFloats := uint(336 + cfg.HiddenDim + cfg.SharedInterDim + cfg.TopK*cfg.MoEInterDim +
+		16 + (cfg.TopK+1)*16 + (cfg.TopK+1)*cfg.HiddenDim)
 	if qe.bufScratch, err = allocZero("q_scratch", scratchFloats*4); err != nil {
 		return nil, err
 	}
@@ -476,6 +477,78 @@ func NewQuantEngine(cfg Config, qw *QuantWeights) (*QuantEngine, error) {
 		return nil, err
 	}
 	return qe, nil
+}
+
+// SetPersistentTGs overrides the persistent grid size P for tuning experiments.
+func (qe *QuantEngine) SetPersistentTGs(p int) {
+	if p > 0 {
+		qe.persistentTGs = p
+	}
+}
+
+// LastOutput returns a copy of the most recent GPU output buffer.
+func (qe *QuantEngine) LastOutput() []float32 {
+	out := make([]float32, qe.cfg.HiddenDim)
+	copy(out, unsafe.Slice((*float32)(qe.bufOutput.Contents()), qe.cfg.HiddenDim))
+	return out
+}
+
+// RunMultiLayerBatch executes sweeps sequential passes over engines[0..len-1]
+// in a single Metal command buffer so multi-layer active weight footprints
+// exceed the Apple9 SLC (DRAM-cold measurement).
+func RunMultiLayerBatch(engines []*QuantEngine, x []float32, mode Mode, sweeps int) (time.Duration, error) {
+	if len(engines) == 0 || sweeps <= 0 {
+		return 0, fmt.Errorf("metalmoe: invalid multi-layer batch (n=%d, sweeps=%d)", len(engines), sweeps)
+	}
+	for _, qe := range engines {
+		copy(unsafe.Slice((*float32)(qe.bufInput.Contents()), qe.cfg.HiddenDim), x)
+		clear(unsafe.Slice((*float32)(qe.bufOutput.Contents()), qe.cfg.HiddenDim))
+		if mode == ModePersistent {
+			if sweeps > qe.barrierCapIter {
+				nbytes := uint(sweeps) * quantBarrierStrideBytes
+				buf := qe.device.NewBufferWithLengthOptions(nbytes, metal.MTLResourceStorageModeShared)
+				if buf.GetID() == 0 {
+					return 0, fmt.Errorf("metalmoe: grow barriers (%d bytes) failed", nbytes)
+				}
+				qe.bufBarriers = buf
+				qe.barrierCapIter = sweeps
+			}
+			clear(unsafe.Slice((*byte)(qe.bufBarriers.Contents()), uint(sweeps)*quantBarrierStrideBytes))
+		}
+	}
+	cb := engines[0].queue.CommandBuffer()
+	if cb.GetID() == 0 {
+		return 0, fmt.Errorf("metalmoe: failed to create multi-layer command buffer")
+	}
+	enc := cb.ComputeCommandEncoder()
+	if enc.GetID() == 0 {
+		return 0, fmt.Errorf("metalmoe: failed to create multi-layer compute encoder")
+	}
+	for s := range sweeps {
+		for _, qe := range engines {
+			switch mode {
+			case ModePersistent:
+				qe.encodePersistent(enc, s, MutateNone)
+			case ModeBaseline:
+				qe.encodeBaseline(enc, MutateNone)
+			default:
+				enc.EndEncoding()
+				return 0, fmt.Errorf("metalmoe: unknown mode %v", mode)
+			}
+		}
+	}
+	enc.EndEncoding()
+	cb.Commit()
+	cb.WaitUntilCompleted()
+	if cb.Status() == metal.MTLCommandBufferStatusError {
+		return 0, fmt.Errorf("metalmoe: multi-layer command buffer failed (status=%d)", cb.Status())
+	}
+	gpuStart := float64(cb.GPUStartTime())
+	gpuEnd := float64(cb.GPUEndTime())
+	if gpuEnd > gpuStart && gpuStart > 0 {
+		return time.Duration((gpuEnd - gpuStart) * float64(time.Second)), nil
+	}
+	return 0, nil
 }
 
 // Run executes one quantized MoE layer forward pass.

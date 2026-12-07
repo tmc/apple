@@ -47,6 +47,7 @@ const (
 	MutateWrongTopKRouting   MutationFlags = 1 << 1
 	MutateZeroRoutedWeights  MutationFlags = 1 << 2
 	MutateSkipSharedExpert   MutationFlags = 1 << 3
+	MutateCorruptT4Decode    MutationFlags = 1 << 4
 )
 
 // RunStats records timing and device telemetry for a single Engine.Run or
