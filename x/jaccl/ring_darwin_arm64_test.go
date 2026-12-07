@@ -99,3 +99,35 @@ func TestRingStageMidChunkCancelAndPoison(t *testing.T) {
 	cancel()
 	<-peerErr
 }
+
+func TestTwoRankRingPairWiresOrdering(t *testing.T) {
+	l0a, r0a := &nativeLink{peer: 1}, &nativeLink{peer: 1}
+	l0b, r0b := &nativeLink{peer: 1}, &nativeLink{peer: 1}
+	l1a, r1a := &nativeLink{peer: 0}, &nativeLink{peer: 0}
+	l1b, r1b := &nativeLink{peer: 0}, &nativeLink{peer: 0}
+
+	b0 := &nativeBackend{
+		cfg:       Config{Rank: 0, Size: 2},
+		ring:      true,
+		ringLeft:  []*nativeLink{l0a, l0b},
+		ringRight: []*nativeLink{r0a, r0b},
+	}
+	b1 := &nativeBackend{
+		cfg:       Config{Rank: 1, Size: 2},
+		ring:      true,
+		ringLeft:  []*nativeLink{l1a, l1b},
+		ringRight: []*nativeLink{r1a, r1b},
+	}
+	w0 := b0.twoRankRingWires()
+	w1 := b1.twoRankRingWires()
+	want0 := []*nativeLink{r0a, r0b, l0a, l0b}
+	want1 := []*nativeLink{l1a, l1b, r1a, r1b}
+	if len(w0) != len(want0) || len(w1) != len(want1) {
+		t.Fatalf("pair wire counts = (%d, %d), want (%d, %d)", len(w0), len(w1), len(want0), len(want1))
+	}
+	for i := range want0 {
+		if w0[i] != want0[i] || w1[i] != want1[i] {
+			t.Fatalf("wire %d mismatch: got (%p, %p), want (%p, %p)", i, w0[i], w1[i], want0[i], want1[i])
+		}
+	}
+}

@@ -39,18 +39,24 @@ type nativeBackend struct {
 
 	// Cached peer-indexed slice and reusable scratch buffers for Ring and
 	// Size >= 3 mesh collectives (avoids per-op heap allocations).
-	meshPeers   []*nativeLink
-	meshWires   [][]*nativeLink // [wire][peer]; nil unless the mesh has 2+ wires
-	ringScratch []byte
-	meshScratch meshScratch
-	qos         wireQoSScratch // guarded by operationMu
-	wireQoS     WireQoSMode    // resolved from cfg.effectiveWireQoS in bindLinks
-	stripes     stripePool     // lazy persistent workers for multi-wire collectives
+	meshPeers       []*nativeLink
+	meshWires       [][]*nativeLink // [wire][peer]; nil unless the mesh has 2+ wires
+	meshPeerWires   []*nativeLink   // [wire] to peer 1-rank for 2-rank multi-wire mesh
+	ringPairWires   []*nativeLink   // paired bidirectional wires for 2-rank ring
+	ringScratch     []byte
+	meshScratch     meshScratch
+	qos             wireQoSScratch  // guarded by operationMu
+	wireQoS         WireQoSMode     // resolved from cfg.effectiveWireQoS in bindLinks
+	resolvedWireQoS wireQoSMode     // resolved internal mode with qosSyms initialized
+	stripes         stripePool      // lazy persistent workers for multi-wire collectives
+	copyWorker      asyncCopyWorker // lazy persistent worker for overlapping 2-rank AllGather copy
 
 	closed      chan struct{}
+	closedFlag  atomic.Bool
 	closeOnce   sync.Once
 	closeErr    error
 	aborted     chan struct{}
+	abortedFlag atomic.Bool
 	abortOnce   sync.Once
 	abortErr    atomic.Pointer[error]
 	onPeerAbort func(error)
@@ -77,6 +83,7 @@ func (b *nativeBackend) signalPeerAbort(err error) {
 	}
 	b.abortOnce.Do(func() {
 		b.abortErr.Store(&err)
+		b.abortedFlag.Store(true)
 		if b.aborted != nil {
 			close(b.aborted)
 		}
@@ -148,6 +155,7 @@ func (b *nativeBackend) beginClose() {
 		return
 	}
 	b.closeOnce.Do(func() {
+		b.closedFlag.Store(true)
 		close(b.closed)
 		b.closeErr = b.closeControl()
 	})
@@ -161,6 +169,7 @@ func (b *nativeBackend) close() error {
 	b.operationMu.Lock()
 	defer b.operationMu.Unlock()
 	b.stripes.close()
+	b.copyWorker.close()
 	var errs []error
 	errs = append(errs, b.closeErr)
 	// Teardown order: closeNativeLinks (QP -> MR -> CQ) -> mrCache.Close ->
@@ -214,6 +223,8 @@ func (b *nativeBackend) bindLinks() {
 		}
 		link.closed = b.closed
 		link.aborted = b.aborted
+		link.closedFlag = &b.closedFlag
+		link.abortedFlag = &b.abortedFlag
 		link.abortErr = b.peerAbortErr
 		link.opTimeout = opTimeout
 		if hasControl {
@@ -243,8 +254,51 @@ func (b *nativeBackend) bindLinks() {
 	}
 	b.meshPeers = peers
 	b.meshWires = b.stripeWires()
+	if b.cfg.Size == 2 && len(b.meshWires) > 1 {
+		peer := 1 - b.cfg.Rank
+		pw := make([]*nativeLink, len(b.meshWires))
+		for w := range b.meshWires {
+			pw[w] = b.meshWires[w][peer]
+		}
+		b.meshPeerWires = pw
+	}
+	b.ringPairWires = b.twoRankRingWires()
 	b.wireQoS = b.cfg.effectiveWireQoS()
+	loadQoSSyms()
+	b.resolvedWireQoS = wireQoSModeFromConfig(b.wireQoS)
 	b.stripes.qosMode = b.wireQoS
+}
+
+// twoRankRingWires returns the paired bidirectional links for a 2-rank ring
+// ordered identically on both ranks: rank 0's ringRight[w] pairs with rank 1's
+// ringLeft[w] (Direction +1 <-> -1), followed by rank 0's ringLeft[w] paired
+// with rank 1's ringRight[w].
+func (b *nativeBackend) twoRankRingWires() []*nativeLink {
+	if !b.ring || b.cfg.Size != 2 || len(b.ringLeft) == 0 || len(b.ringLeft) != len(b.ringRight) {
+		return nil
+	}
+	first, second := b.ringRight, b.ringLeft
+	if b.cfg.Rank == 1 {
+		first, second = b.ringLeft, b.ringRight
+	}
+	wires := make([]*nativeLink, 0, min(2*len(first), jacclMeshMaxWires))
+	for _, link := range first {
+		if link == nil {
+			return nil
+		}
+		if len(wires) < jacclMeshMaxWires {
+			wires = append(wires, link)
+		}
+	}
+	for _, link := range second {
+		if link == nil {
+			return nil
+		}
+		if len(wires) < jacclMeshMaxWires {
+			wires = append(wires, link)
+		}
+	}
+	return wires
 }
 
 // stripeWires returns the mesh wires indexed [wire][peer], or nil when the
@@ -305,33 +359,28 @@ func (b *nativeBackend) stripedAllReduce(ctx context.Context, dst, src []byte, d
 		// has yet to send.
 		inSrc = b.meshScratch.ensureOwn(src)
 	}
-	return b.stripedTwoRankAllReduce(ctx, dst, inSrc, dtype, op, elemSize)
+	return b.stripedTwoRankAllReduceLinks(ctx, b.meshPeerWires, dst, inSrc, dtype, op, elemSize)
 }
 
-type directSendPin struct {
+type directMRPin struct {
 	link   *nativeLink
 	addr   uintptr
 	length uintptr
-	src    []byte
+	buf    []byte
 }
 
-// stripedTwoRankAllReduce drives all 2-rank mesh wires concurrently from the
+// stripedTwoRankAllReduceLinks drives all 2-rank wires concurrently from the
 // caller's single locked UserInteractive OS thread via driveMultiWire, avoiding
 // per-op worker wakeup and channel synchronization overhead.
-func (b *nativeBackend) stripedTwoRankAllReduce(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp, elemSize int) error {
-	wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
-	defer wt.unlock(&b.qos)
+func (b *nativeBackend) stripedTwoRankAllReduceLinks(ctx context.Context, wireLinks []*nativeLink, dst, src []byte, dtype DType, op ReduceOp, elemSize int) error {
+	wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
 
 	rank := b.cfg.Rank
-	peer := 1 - rank
-	wires := len(b.meshWires)
-	if wires > jacclMeshMaxWires {
-		wires = jacclMeshMaxWires
-	}
+	wires := min(len(wireLinks), jacclMeshMaxWires)
 	var links [jacclMeshMaxWires]*nativeLink
 	var consumers [jacclMeshMaxWires]reduceChunkConsumer
 	var srcs [jacclMeshMaxWires][]byte
-	var pins [jacclMeshMaxWires]directSendPin
+	var pins [jacclMeshMaxWires]directMRPin
 	n := 0
 	pinCount := 0
 	for w := range wires {
@@ -339,7 +388,7 @@ func (b *nativeBackend) stripedTwoRankAllReduce(ctx context.Context, dst, src []
 		if lo >= hi {
 			continue
 		}
-		link := b.meshWires[w][peer]
+		link := wireLinks[w]
 		stripeSrc := src[lo:hi]
 		links[n] = link
 		consumers[n] = reduceChunkConsumer{
@@ -351,15 +400,228 @@ func (b *nativeBackend) stripedTwoRankAllReduce(ctx context.Context, dst, src []
 		}
 		srcs[n] = stripeSrc
 		if addr, length, ok := b.acquireDirectSend(link, stripeSrc); ok {
-			pins[pinCount] = directSendPin{link: link, addr: addr, length: length, src: stripeSrc}
+			pins[pinCount] = directMRPin{link: link, addr: addr, length: length, buf: stripeSrc}
 			pinCount++
 		}
 		n++
 	}
 	err := driveMultiWire(ctx, links[:n], consumers[:n], srcs[:n])
 	for i := pinCount - 1; i >= 0; i-- {
-		b.releaseDirectSend(pins[i].link, pins[i].addr, pins[i].length, pins[i].src)
+		b.releaseDirectSend(pins[i].link, pins[i].addr, pins[i].length, pins[i].buf)
 	}
+	wt.unlock(&b.qos)
+	return err
+}
+
+// asyncCopyWorker runs a single persistent goroutine to overlap a large local
+// slice copy with RDMA wire execution in 2-rank AllGather. It is started lazily
+// on first use and incurs zero allocations per steady-state copy. Callers must
+// serialize start, wait, and close (nativeBackend holds operationMu).
+type asyncCopyWorker struct {
+	started bool
+	closed  bool
+	inline  bool
+	work    chan struct{} // cap 1; signalled by start
+	done    chan struct{} // cap 1; signalled by worker on completion
+	stop    chan struct{} // closed by close
+	exited  chan struct{} // closed by worker on exit
+	dst     []byte
+	src     []byte
+}
+
+func (w *asyncCopyWorker) start(dst, src []byte) {
+	if w.closed {
+		copy(dst, src)
+		w.inline = true
+		return
+	}
+	if !w.started {
+		w.work = make(chan struct{}, 1)
+		w.done = make(chan struct{}, 1)
+		w.stop = make(chan struct{})
+		w.exited = make(chan struct{})
+		w.started = true
+		go w.loop()
+	}
+	w.dst = dst
+	w.src = src
+	w.work <- struct{}{}
+}
+
+func (w *asyncCopyWorker) wait() {
+	if w.inline {
+		w.inline = false
+		return
+	}
+	<-w.done
+}
+
+func (w *asyncCopyWorker) loop() {
+	defer close(w.exited)
+	for {
+		select {
+		case <-w.work:
+			copy(w.dst, w.src)
+			w.dst = nil
+			w.src = nil
+			w.done <- struct{}{}
+		case <-w.stop:
+			return
+		}
+	}
+}
+
+// close stops the persistent copy goroutine and waits for it to exit.
+// It is idempotent and safe to call even if start was never called.
+func (w *asyncCopyWorker) close() {
+	if w == nil || w.closed {
+		return
+	}
+	w.closed = true
+	if !w.started {
+		return
+	}
+	close(w.stop)
+	<-w.exited
+}
+
+// stripedTwoRankAllGatherLinks drives a 2-rank multi-wire all-gather from the
+// caller's single locked UserInteractive OS thread via driveMultiWire with
+// direct-MR send and receive on every wire. For large non-overlapping buffers
+// it overlaps the local own-slice copy with RDMA execution via copyWorker.
+func (b *nativeBackend) stripedTwoRankAllGatherLinks(ctx context.Context, wireLinks []*nativeLink, dst, src []byte) error {
+	wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
+
+	rank := b.cfg.Rank
+	peer := 1 - rank
+	elemLen := len(src)
+	wires := min(len(wireLinks), jacclMeshMaxWires)
+	allowDirect := !slicesOverlap(dst, src)
+	overlapCopy := allowDirect && elemLen >= effectiveMeshStripeMinBytes()
+	ownDst := dst[rank*elemLen : (rank+1)*elemLen]
+	if !overlapCopy {
+		copy(ownDst, src)
+	}
+	var links [jacclMeshMaxWires]*nativeLink
+	var consumers [jacclMeshMaxWires]copyConsumer
+	var srcs [jacclMeshMaxWires][]byte
+	var sendPins [jacclMeshMaxWires]directMRPin
+	var recvPins [jacclMeshMaxWires]directMRPin
+	n := 0
+	sendPinCount := 0
+	recvPinCount := 0
+	for w := range wires {
+		lo, hi := stripeRange(elemLen, 1, wires, w)
+		if lo >= hi {
+			continue
+		}
+		link := wireLinks[w]
+		stripeSrc := src[lo:hi]
+		stripeDst := dst[peer*elemLen+lo : peer*elemLen+hi]
+		links[n] = link
+		consumers[n] = copyConsumer{dst: stripeDst}
+		srcs[n] = stripeSrc
+		if allowDirect {
+			if addr, length, ok := b.acquireDirectSend(link, stripeSrc); ok {
+				sendPins[sendPinCount] = directMRPin{link: link, addr: addr, length: length, buf: stripeSrc}
+				sendPinCount++
+			}
+			if addr, length, ok := b.acquireDirectRecv(link, stripeDst); ok {
+				recvPins[recvPinCount] = directMRPin{link: link, addr: addr, length: length, buf: stripeDst}
+				recvPinCount++
+			}
+		}
+		n++
+	}
+	if overlapCopy {
+		b.copyWorker.start(ownDst, src)
+	}
+	err := driveMultiWire(ctx, links[:n], consumers[:n], srcs[:n])
+	if overlapCopy {
+		b.copyWorker.wait()
+	}
+	for i := recvPinCount - 1; i >= 0; i-- {
+		b.releaseDirectRecv(recvPins[i].link, recvPins[i].addr, recvPins[i].length, recvPins[i].buf)
+	}
+	for i := sendPinCount - 1; i >= 0; i-- {
+		b.releaseDirectSend(sendPins[i].link, sendPins[i].addr, sendPins[i].length, sendPins[i].buf)
+	}
+	wt.unlock(&b.qos)
+	return err
+}
+
+// stripedPointToPoint drives a multi-wire Send or Recv concurrently from the
+// caller's single locked UserInteractive OS thread via driveMultiWireMode with
+// direct-MR on every wire.
+func (b *nativeBackend) stripedPointToPoint(ctx context.Context, wireLinks []*nativeLink, src, dst []byte, sending, alignStripe bool) error {
+	wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
+
+	wires := min(len(wireLinks), jacclMeshMaxWires)
+	length := len(src)
+	if !sending {
+		length = len(dst)
+	}
+	var links [jacclMeshMaxWires]*nativeLink
+	var srcs [jacclMeshMaxWires][]byte
+	var pins [jacclMeshMaxWires]directMRPin
+	n := 0
+	pinCount := 0
+	if sending {
+		var consumers [jacclMeshMaxWires]discardConsumer
+		for w := range wires {
+			var lo, hi int
+			if alignStripe {
+				lo, hi = stripeRange(length, 1, wires, w)
+			} else {
+				lo, hi = pointToPointWireRange(length, w, wires)
+			}
+			if lo >= hi {
+				continue
+			}
+			link := wireLinks[w]
+			stripeSrc := src[lo:hi]
+			links[n] = link
+			srcs[n] = stripeSrc
+			if addr, l, ok := b.acquireDirectSend(link, stripeSrc); ok {
+				pins[pinCount] = directMRPin{link: link, addr: addr, length: l, buf: stripeSrc}
+				pinCount++
+			}
+			n++
+		}
+		err := driveMultiWireMode(ctx, links[:n], consumers[:n], srcs[:n], false, true)
+		for i := pinCount - 1; i >= 0; i-- {
+			b.releaseDirectSend(pins[i].link, pins[i].addr, pins[i].length, pins[i].buf)
+		}
+		wt.unlock(&b.qos)
+		return err
+	}
+	var consumers [jacclMeshMaxWires]copyConsumer
+	for w := range wires {
+		var lo, hi int
+		if alignStripe {
+			lo, hi = stripeRange(length, 1, wires, w)
+		} else {
+			lo, hi = pointToPointWireRange(length, w, wires)
+		}
+		if lo >= hi {
+			continue
+		}
+		link := wireLinks[w]
+		stripeDst := dst[lo:hi]
+		links[n] = link
+		consumers[n] = copyConsumer{dst: stripeDst}
+		srcs[n] = stripeDst
+		if addr, l, ok := b.acquireDirectRecv(link, stripeDst); ok {
+			pins[pinCount] = directMRPin{link: link, addr: addr, length: l, buf: stripeDst}
+			pinCount++
+		}
+		n++
+	}
+	err := driveMultiWireMode(ctx, links[:n], consumers[:n], srcs[:n], true, false)
+	for i := pinCount - 1; i >= 0; i-- {
+		b.releaseDirectRecv(pins[i].link, pins[i].addr, pins[i].length, pins[i].buf)
+	}
+	wt.unlock(&b.qos)
 	return err
 }
 
@@ -392,21 +654,14 @@ func (b *nativeBackend) pointToPoint(ctx context.Context, peer int, src, dst []b
 		ctx = context.Background()
 	}
 	b.operationMu.Lock()
-	defer b.operationMu.Unlock()
-	select {
-	case <-b.aborted:
-		return b.peerAbortErr()
-	case <-b.closed:
-		return ErrClosed
-	default:
-	}
-	if err := ctx.Err(); err != nil {
-		return preWireError{err}
-	}
-	b.bindLinks()
-	links := b.pointToPointLinks(peer, sending)
-	if len(links) == 0 {
-		return fmt.Errorf("point-to-point link for rank %d: %w", peer, ErrProtocol)
+	err := b.pointToPointLocked(ctx, peer, src, dst, sending)
+	b.operationMu.Unlock()
+	return err
+}
+
+func (b *nativeBackend) pointToPointLocked(ctx context.Context, peer int, src, dst []byte, sending bool) error {
+	if err := b.enterFastCollective(ctx); err != nil {
+		return err
 	}
 	length := len(src)
 	if !sending {
@@ -415,34 +670,47 @@ func (b *nativeBackend) pointToPoint(ctx context.Context, peer int, src, dst []b
 	if length == 0 {
 		return nil
 	}
+	if !b.ring && len(b.meshWires) > 1 && length >= effectiveMeshStripeMinBytes() {
+		wires := min(len(b.meshWires), jacclMeshMaxWires)
+		var wireLinks [jacclMeshMaxWires]*nativeLink
+		ok := true
+		for w := range wires {
+			if b.meshWires[w][peer] == nil {
+				ok = false
+				break
+			}
+			wireLinks[w] = b.meshWires[w][peer]
+		}
+		if ok {
+			return b.stripedPointToPoint(ctx, wireLinks[:wires], src, dst, sending, true)
+		}
+	}
+	links := b.pointToPointLinks(peer, sending)
+	if len(links) == 0 {
+		return fmt.Errorf("point-to-point link for rank %d: %w", peer, ErrProtocol)
+	}
 	if !b.ring || len(links) == 1 {
-		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
-		defer wt.unlock(&b.qos)
+		wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
+		var err error
 		if sending {
-			if addr, length, ok := b.acquireDirectSend(links[0], src); ok {
-				defer b.releaseDirectSend(links[0], addr, length, src)
+			if addr, l, ok := b.acquireDirectSend(links[0], src); ok {
+				err = wireSend(ctx, links[0], src)
+				b.releaseDirectSend(links[0], addr, l, src)
+			} else {
+				err = wireSend(ctx, links[0], src)
 			}
-			return wireSend(ctx, links[0], src)
-		}
-		if addr, length, ok := b.acquireDirectRecv(links[0], dst); ok {
-			defer b.releaseDirectRecv(links[0], addr, length, dst)
-		}
-		return wireRecv(ctx, links[0], dst)
-	}
-	for wire, link := range links {
-		start, end := pointToPointWireRange(length, wire, len(links))
-		if start == end {
-			continue
-		}
-		if sending {
-			if err := wireSend(ctx, link, src[start:end]); err != nil {
-				return fmt.Errorf("point-to-point wire %d: %w", wire, err)
+		} else {
+			if addr, l, ok := b.acquireDirectRecv(links[0], dst); ok {
+				err = wireRecv(ctx, links[0], dst)
+				b.releaseDirectRecv(links[0], addr, l, dst)
+			} else {
+				err = wireRecv(ctx, links[0], dst)
 			}
-		} else if err := wireRecv(ctx, link, dst[start:end]); err != nil {
-			return fmt.Errorf("point-to-point wire %d: %w", wire, err)
 		}
+		wt.unlock(&b.qos)
+		return err
 	}
-	return nil
+	return b.stripedPointToPoint(ctx, links, src, dst, sending, false)
 }
 
 func (b *nativeBackend) pointToPointLinks(peer int, sending bool) []*nativeLink {
@@ -598,12 +866,11 @@ func (b *nativeBackend) enterFastCollective(ctx context.Context) error {
 	if b == nil {
 		return ErrClosed
 	}
-	select {
-	case <-b.aborted:
+	if b.abortedFlag.Load() {
 		return b.peerAbortErr()
-	case <-b.closed:
+	}
+	if b.closedFlag.Load() {
 		return ErrClosed
-	default:
 	}
 	if err := ctx.Err(); err != nil {
 		return preWireError{err}
@@ -612,12 +879,89 @@ func (b *nativeBackend) enterFastCollective(ctx context.Context) error {
 	return nil
 }
 
+func (b *nativeBackend) twoRankAllGatherLink(ctx context.Context, link *nativeLink, dst, src []byte) error {
+	peer := 1 - b.cfg.Rank
+	if link == nil {
+		return fmt.Errorf("all gather link to rank %d: %w", peer, ErrProtocol)
+	}
+	elemLen := len(src)
+	ownDst := dst[b.cfg.Rank*elemLen : (b.cfg.Rank+1)*elemLen]
+	recvDst := dst[peer*elemLen : (peer+1)*elemLen]
+	allowDirect := !slicesOverlap(dst, src)
+	overlapCopy := allowDirect && elemLen >= effectiveMeshStripeMinBytes()
+	if !overlapCopy {
+		copy(ownDst, src)
+	}
+	wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
+	var sendAddr, sendLen, recvAddr, recvLen uintptr
+	var directSend, directRecv bool
+	if allowDirect {
+		sendAddr, sendLen, directSend = b.acquireDirectSend(link, src)
+		recvAddr, recvLen, directRecv = b.acquireDirectRecv(link, recvDst)
+	}
+	if overlapCopy {
+		b.copyWorker.start(ownDst, src)
+	}
+	err := wireExchangeInto(ctx, link, src, recvDst, 0)
+	if overlapCopy {
+		b.copyWorker.wait()
+	}
+	if directRecv {
+		b.releaseDirectRecv(link, recvAddr, recvLen, recvDst)
+	}
+	if directSend {
+		b.releaseDirectSend(link, sendAddr, sendLen, src)
+	}
+	wt.unlock(&b.qos)
+	return err
+}
+
+func (b *nativeBackend) twoRankAllReduceLink(ctx context.Context, link *nativeLink, dst, src []byte, dtype DType, op ReduceOp) error {
+	peer := 1 - b.cfg.Rank
+	if link == nil {
+		return fmt.Errorf("all reduce link to rank %d: %w", peer, ErrProtocol)
+	}
+	alias := slicesOverlap(dst, src)
+	inSrc := src
+	if alias && len(src) > nativeSlotBytes {
+		// Multi-chunk in-place reduce: copy src so consuming an earlier
+		// chunk cannot overwrite bytes not yet staged for sending.
+		inSrc = b.meshScratch.ensureOwn(src)
+		alias = false
+	}
+	consumer := reduceChunkConsumer{
+		dst:   dst,
+		src:   inSrc,
+		dtype: dtype,
+		op:    op,
+		rank:  b.cfg.Rank,
+		alias: alias,
+	}
+	wt := lockWireThreadResolved(&b.qos, b.resolvedWireQoS)
+	var sendAddr, sendLen uintptr
+	var directSend bool
+	if !alias {
+		sendAddr, sendLen, directSend = b.acquireDirectSend(link, inSrc)
+	}
+	err := driveWire(ctx, link, consumer, inSrc, 0)
+	if directSend {
+		b.releaseDirectSend(link, sendAddr, sendLen, inSrc)
+	}
+	wt.unlock(&b.qos)
+	return err
+}
+
 func (b *nativeBackend) allGather(ctx context.Context, dst, src []byte) error {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	b.operationMu.Lock()
-	defer b.operationMu.Unlock()
+	err := b.allGatherLocked(ctx, dst, src)
+	b.operationMu.Unlock()
+	return err
+}
+
+func (b *nativeBackend) allGatherLocked(ctx context.Context, dst, src []byte) error {
 	if err := b.enterFastCollective(ctx); err != nil {
 		return err
 	}
@@ -626,30 +970,23 @@ func (b *nativeBackend) allGather(ctx context.Context, dst, src []byte) error {
 		return nil
 	}
 	if b.ring {
+		if b.cfg.Size == 2 && len(b.ringPairWires) > 0 {
+			if len(b.ringPairWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
+				return b.stripedTwoRankAllGatherLinks(ctx, b.ringPairWires, dst, src)
+			}
+			return b.twoRankAllGatherLink(ctx, b.ringPairWires[0], dst, src)
+		}
 		return b.ringGather(ctx, dst, src)
+	}
+	if b.cfg.Size == 2 {
+		if len(b.meshPeerWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
+			return b.stripedTwoRankAllGatherLinks(ctx, b.meshPeerWires, dst, src)
+		}
+		return b.twoRankAllGatherLink(ctx, b.meshPeers[1-b.cfg.Rank], dst, src)
 	}
 	copy(dst[b.cfg.Rank*len(src):], src)
 	if len(b.meshWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
 		return meshStripedAllGather(ctx, b.cfg.Rank, b.cfg.Size, b.meshWires, dst, len(src), lockWireThreadFuncWithMode(b.wireQoS))
-	}
-	if b.cfg.Size == 2 {
-		peer := 1 - b.cfg.Rank
-		link := b.meshPeers[peer]
-		if link == nil {
-			return fmt.Errorf("all gather link to rank %d: %w", peer, ErrProtocol)
-		}
-		recvDst := dst[peer*len(src) : (peer+1)*len(src)]
-		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
-		defer wt.unlock(&b.qos)
-		if !slicesOverlap(dst, src) {
-			if addr, length, ok := b.acquireDirectSend(link, src); ok {
-				defer b.releaseDirectSend(link, addr, length, src)
-			}
-			if addr, length, ok := b.acquireDirectRecv(link, recvDst); ok {
-				defer b.releaseDirectRecv(link, addr, length, recvDst)
-			}
-		}
-		return wireExchangeInto(ctx, link, src, recvDst, 0)
 	}
 	return meshAllGatherWithScratch(ctx, b.cfg.Rank, b.cfg.Size, b.meshPeers, dst, len(src), &b.meshScratch)
 }
@@ -659,7 +996,12 @@ func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DT
 		ctx = context.Background()
 	}
 	b.operationMu.Lock()
-	defer b.operationMu.Unlock()
+	err := b.allReduceLocked(ctx, dst, src, dtype, op)
+	b.operationMu.Unlock()
+	return err
+}
+
+func (b *nativeBackend) allReduceLocked(ctx context.Context, dst, src []byte, dtype DType, op ReduceOp) error {
 	if err := b.enterFastCollective(ctx); err != nil {
 		return err
 	}
@@ -668,6 +1010,20 @@ func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DT
 		return nil
 	}
 	if b.ring {
+		if b.cfg.Size == 2 && len(b.ringPairWires) > 0 {
+			if len(b.ringPairWires) > 1 && len(src) >= effectiveMeshStripeMinBytes() {
+				elemSize, err := dtype.Size()
+				if err != nil {
+					return err
+				}
+				inSrc := src
+				if slicesOverlap(dst, src) {
+					inSrc = b.meshScratch.ensureOwn(src)
+				}
+				return b.stripedTwoRankAllReduceLinks(ctx, b.ringPairWires, dst, inSrc, dtype, op, elemSize)
+			}
+			return b.twoRankAllReduceLink(ctx, b.ringPairWires[0], dst, src, dtype, op)
+		}
 		need := b.cfg.Size * len(src)
 		if cap(b.ringScratch) < need {
 			b.ringScratch = make([]byte, need)
@@ -682,35 +1038,7 @@ func (b *nativeBackend) allReduce(ctx context.Context, dst, src []byte, dtype DT
 		return b.stripedAllReduce(ctx, dst, src, dtype, op)
 	}
 	if b.cfg.Size == 2 {
-		peer := 1 - b.cfg.Rank
-		link := b.meshPeers[peer]
-		if link == nil {
-			return fmt.Errorf("all reduce link to rank %d: %w", peer, ErrProtocol)
-		}
-		alias := slicesOverlap(dst, src)
-		inSrc := src
-		if alias && len(src) > nativeSlotBytes {
-			// Multi-chunk in-place reduce: copy src so consuming an earlier
-			// chunk cannot overwrite bytes not yet staged for sending.
-			inSrc = b.meshScratch.ensureOwn(src)
-			alias = false
-		}
-		consumer := reduceChunkConsumer{
-			dst:   dst,
-			src:   inSrc,
-			dtype: dtype,
-			op:    op,
-			rank:  b.cfg.Rank,
-			alias: alias,
-		}
-		wt := lockWireThreadWithMode(&b.qos, b.wireQoS)
-		defer wt.unlock(&b.qos)
-		if !alias {
-			if addr, length, ok := b.acquireDirectSend(link, inSrc); ok {
-				defer b.releaseDirectSend(link, addr, length, inSrc)
-			}
-		}
-		return driveWire(ctx, link, consumer, inSrc, 0)
+		return b.twoRankAllReduceLink(ctx, b.meshPeers[1-b.cfg.Rank], dst, src, dtype, op)
 	}
 	return meshAllReduceWithScratch(ctx, b.cfg.Rank, b.cfg.Size, b.meshPeers, dst, src, dtype, op, &b.meshScratch)
 }

@@ -66,6 +66,8 @@ type nativeLink struct {
 	poison         error
 	closed         <-chan struct{}
 	aborted        <-chan struct{}
+	closedFlag     *atomic.Bool
+	abortedFlag    *atomic.Bool
 	abortErr       func() error
 	queryPeerEpoch func(ctx context.Context) (uint32, error)
 	opTimeout      time.Duration
@@ -443,7 +445,13 @@ func (l *nativeLink) beginOp() (uint32, error) {
 	if l.poison != nil {
 		return 0, fmt.Errorf("link to rank %d: %w: %w", l.peer, ErrPoisoned, l.poison)
 	}
-	if l.aborted != nil {
+	if l.abortedFlag != nil {
+		if l.abortedFlag.Load() {
+			err := l.peerAbortErr()
+			l.failWire(err)
+			return 0, err
+		}
+	} else if l.aborted != nil {
 		select {
 		case <-l.aborted:
 			err := l.peerAbortErr()

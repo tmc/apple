@@ -54,9 +54,9 @@ func wireQoSPromotionCount() uint64 {
 // workgroup.SetThreadQoS: the reflection-based purego.RegisterFunc wrappers
 // allocate on every call, and the collective hot path must stay at 0 allocs/op.
 var qosSyms struct {
-	once                 sync.Once
-	self, setQoS, getQoS uintptr
-	mode                 wireQoSMode
+	once                          sync.Once
+	self, setQoS, getQoS, qosSelf uintptr
+	mode                          wireQoSMode
 }
 
 func loadQoSSyms() bool {
@@ -71,6 +71,9 @@ func loadQoSSyms() bool {
 		get, e3 := purego.Dlsym(lib, "pthread_get_qos_class_np")
 		if e1 == nil && e2 == nil && e3 == nil {
 			qosSyms.self, qosSyms.setQoS, qosSyms.getQoS = self, set, get
+		}
+		if qs, e4 := purego.Dlsym(lib, "qos_class_self"); e4 == nil {
+			qosSyms.qosSelf = qs
 		}
 	})
 	return qosSyms.setQoS != 0
@@ -136,15 +139,46 @@ func lockWireThreadWithMode(s *wireQoSScratch, mode WireQoSMode) wireThread {
 	return lockWireThreadInternal(s, wireQoSModeFromConfig(mode))
 }
 
+// lockWireThreadResolved is the fast entry point when the caller already
+// resolved mode and initialized qosSyms (e.g. in nativeBackend.bindLinks).
+func lockWireThreadResolved(s *wireQoSScratch, mode wireQoSMode) wireThread {
+	runtime.LockOSThread()
+	if mode == wireQoSNone || qosSyms.setQoS == 0 {
+		return wireThread{}
+	}
+	return lockWireThreadPromote(s, mode)
+}
+
 func lockWireThreadInternal(s *wireQoSScratch, mode wireQoSMode) wireThread {
 	runtime.LockOSThread()
 	if mode == wireQoSNone || !loadQoSSyms() {
 		return wireThread{}
 	}
+	return lockWireThreadPromote(s, mode)
+}
+
+func lockWireThreadPromote(s *wireQoSScratch, mode wireQoSMode) wireThread {
 	var tok uintptr
 	if mode == wireQoSSticky {
 		tok = currentThreadToken()
 		if tok != 0 && tok == s.stickyThread {
+			return wireThread{}
+		}
+		if qosSyms.qosSelf != 0 {
+			cls, _, _ := purego.SyscallN(qosSyms.qosSelf)
+			if workgroup.QoSClass(cls) == workgroup.UserInteractive {
+				// Do not cache stickyThread when we only observed UserInteractive:
+				// a caller scope such as workgroup.RunPinned may restore the thread's
+				// QoS on exit, after which subsequent collectives must promote it.
+				return wireThread{}
+			}
+			if s.call(qosSyms.setQoS, uintptr(workgroup.UserInteractive), 0, 0) != 0 {
+				return wireThread{}
+			}
+			wireQoSPromotions.Add(1)
+			if tok != 0 {
+				s.stickyThread = tok
+			}
 			return wireThread{}
 		}
 	}

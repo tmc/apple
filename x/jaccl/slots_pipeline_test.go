@@ -42,12 +42,12 @@ type strictUCTransport struct {
 	scratch      [2 * nativeSlotDepth]wireCompletion
 
 	// Test hooks for negative controls and spies.
-	noGrace      bool
-	injectStatus int32
-	injectAfter  int
-	dropSendAt   int // 1-based send index to start silently dropping on the wire (UC loss)
-	dropCount    int // number of consecutive sends to drop starting at dropSendAt (defaults to 1 when dropSendAt > 0)
-	sendCount    int
+	noGrace        bool
+	injectStatus   int32
+	injectAfter    int
+	dropSendAt     int // 1-based send index to start silently dropping on the wire (UC loss)
+	dropCount      int // number of consecutive sends to drop starting at dropSendAt (defaults to 1 when dropSendAt > 0)
+	sendCount      int
 	onSend         func(id uint64, data []byte)
 	closed         chan struct{}
 	aborted        <-chan struct{}
@@ -97,14 +97,18 @@ func newStrictUCTransportPair(rankA, rankB, slotSize int) (*strictUCTransport, *
 	return a, b
 }
 
-func (t *strictUCTransport) peerID() int     { return t.peer }
-func (t *strictUCTransport) slotBytes() int  { return t.slotSize }
-func (t *strictUCTransport) sendBuf() []byte                                 { return t.send }
-func (t *strictUCTransport) recvBuf() []byte                                 { return t.recv }
-func (t *strictUCTransport) hasDirectSend() bool                             { return false }
-func (t *strictUCTransport) hasDirectRecv() bool                             { return false }
-func (t *strictUCTransport) postDirectRecv(offset, length int, id uint64) error { return ErrUnsupported }
-func (t *strictUCTransport) postDirectSend(offset, length int, id uint64) error { return ErrUnsupported }
+func (t *strictUCTransport) peerID() int         { return t.peer }
+func (t *strictUCTransport) slotBytes() int      { return t.slotSize }
+func (t *strictUCTransport) sendBuf() []byte     { return t.send }
+func (t *strictUCTransport) recvBuf() []byte     { return t.recv }
+func (t *strictUCTransport) hasDirectSend() bool { return false }
+func (t *strictUCTransport) hasDirectRecv() bool { return false }
+func (t *strictUCTransport) postDirectRecv(offset, length int, id uint64) error {
+	return ErrUnsupported
+}
+func (t *strictUCTransport) postDirectSend(offset, length int, id uint64) error {
+	return ErrUnsupported
+}
 
 func (t *strictUCTransport) beginOp() (uint32, error) {
 	t.mu.Lock()
@@ -1702,4 +1706,561 @@ func TestDriveMultiWireCancelPoisonsAllWires(t *testing.T) {
 	if a0.poison == nil || a1.poison == nil {
 		t.Fatalf("expected both wires poisoned on failure, got a0=%v a1=%v", a0.poison, a1.poison)
 	}
+}
+
+func TestDriveMultiWirePointToPointAndAllGatherZeroAllocs(t *testing.T) {
+	const slotSize = 4096
+	for _, wires := range []int{2, 4} {
+		t.Run(fmt.Sprintf("wires=%d", wires), func(t *testing.T) {
+			sendWires := make([]*strictUCTransport, wires)
+			recvWires := make([]*strictUCTransport, wires)
+			for w := range wires {
+				a, b := newStrictUCTransportPair(0, 1, slotSize)
+				sendWires[w], recvWires[w] = a, b
+			}
+			const total = 16 * slotSize
+			src := make([]byte, total)
+			dst := make([]byte, total)
+			for i := range src {
+				src[i] = byte((i*31 + 7) & 0xff)
+			}
+			sendSrcs := make([][]byte, wires)
+			recvDsts := make([][]byte, wires)
+			sendConsumers := make([]discardConsumer, wires)
+			recvConsumers := make([]copyConsumer, wires)
+			for w := range wires {
+				lo, hi := stripeRange(total, 1, wires, w)
+				sendSrcs[w] = src[lo:hi]
+				recvDsts[w] = dst[lo:hi]
+				recvConsumers[w] = copyConsumer{dst: dst[lo:hi]}
+			}
+			errCh := make(chan error, 1)
+			go func() {
+				errCh <- driveMultiWireMode(context.Background(), recvWires, recvConsumers, recvDsts, true, false)
+			}()
+			if err := driveMultiWireMode(context.Background(), sendWires, sendConsumers, sendSrcs, false, true); err != nil {
+				<-errCh
+				t.Fatalf("driveMultiWireMode send: %v", err)
+			}
+			if err := <-errCh; err != nil {
+				t.Fatalf("driveMultiWireMode recv: %v", err)
+			}
+			if !bytes.Equal(dst, src) {
+				t.Fatalf("point-to-point multi-wire payload mismatch")
+			}
+
+			// Verify multi-wire AllGather exchange (copyConsumer).
+			agDst0 := make([]byte, total)
+			agDst1 := make([]byte, total)
+			src1 := make([]byte, total)
+			for i := range src1 {
+				src1[i] = byte((i*17 + 3) & 0xff)
+			}
+			c0 := make([]copyConsumer, wires)
+			c1 := make([]copyConsumer, wires)
+			s1 := make([][]byte, wires)
+			for w := range wires {
+				lo, hi := stripeRange(total, 1, wires, w)
+				s1[w] = src1[lo:hi]
+				c0[w] = copyConsumer{dst: agDst0[lo:hi]}
+				c1[w] = copyConsumer{dst: agDst1[lo:hi]}
+			}
+			go func() {
+				errCh <- driveMultiWire(context.Background(), recvWires, c1, s1)
+			}()
+			if err := driveMultiWire(context.Background(), sendWires, c0, sendSrcs); err != nil {
+				<-errCh
+				t.Fatalf("driveMultiWire allgather r0: %v", err)
+			}
+			if err := <-errCh; err != nil {
+				t.Fatalf("driveMultiWire allgather r1: %v", err)
+			}
+			if !bytes.Equal(agDst0, src1) || !bytes.Equal(agDst1, src) {
+				t.Fatalf("allgather multi-wire payload mismatch")
+			}
+			if raceEnabled {
+				return
+			}
+			var loopWires [jacclMeshMaxWires]*strictUCTransport
+			var loopConsumers [jacclMeshMaxWires]copyConsumer
+			var loopSrcs [jacclMeshMaxWires][]byte
+			for w := range wires {
+				lw, _ := newStrictUCTransportPair(0, 0, slotSize)
+				lw.remote = lw
+				loopWires[w] = lw
+				lo, hi := stripeRange(total, 1, wires, w)
+				loopSrcs[w] = src[lo:hi]
+				loopConsumers[w] = copyConsumer{dst: agDst0[lo:hi]}
+			}
+			if err := driveMultiWire(context.Background(), loopWires[:wires], loopConsumers[:wires], loopSrcs[:wires]); err != nil {
+				t.Fatalf("allgather loopback warmup: %v", err)
+			}
+			allocs := testing.AllocsPerRun(20, func() {
+				if err := driveMultiWire(context.Background(), loopWires[:wires], loopConsumers[:wires], loopSrcs[:wires]); err != nil {
+					t.Errorf("allgather loopback: %v", err)
+				}
+			})
+			if allocs != 0 {
+				t.Fatalf("driveMultiWire allgather allocs/op = %.2f, want 0", allocs)
+			}
+		})
+	}
+}
+
+func TestDriveMultiWireUCDropStallAndPeerAbort(t *testing.T) {
+	const slotSize = 4096
+	const total = 16 * slotSize // 8 chunks per wire on 2 wires
+	const opTimeout = 40 * time.Millisecond
+
+	t.Run("uc_drop_stalls_and_poisons_all_wires", func(t *testing.T) {
+		a0, b0 := newStrictUCTransportPair(0, 1, slotSize)
+		a1, b1 := newStrictUCTransportPair(0, 1, slotSize)
+		for _, tr := range []*strictUCTransport{a0, a1, b0, b1} {
+			tr.opTimeout = opTimeout
+		}
+		// Drop a mid-transfer UC packet on wire 1 from rank 0 -> rank 1.
+		a1.dropSendAt = 2
+		a1.dropCount = 1
+
+		src0 := make([]byte, total)
+		src1 := make([]byte, total)
+		dst0 := make([]byte, total)
+		dst1 := make([]byte, total)
+
+		r0Wires := []*strictUCTransport{a0, a1}
+		r1Wires := []*strictUCTransport{b0, b1}
+		s0 := [][]byte{src0[:total/2], src0[total/2:]}
+		s1 := [][]byte{src1[:total/2], src1[total/2:]}
+		c0 := []reduceChunkConsumer{
+			{dst: dst0[:total/2], src: s0[0], dtype: Float32, op: Sum, rank: 0},
+			{dst: dst0[total/2:], src: s0[1], dtype: Float32, op: Sum, rank: 0},
+		}
+		c1 := []reduceChunkConsumer{
+			{dst: dst1[:total/2], src: s1[0], dtype: Float32, op: Sum, rank: 1},
+			{dst: dst1[total/2:], src: s1[1], dtype: Float32, op: Sum, rank: 1},
+		}
+
+		err0Ch := make(chan error, 1)
+		err1Ch := make(chan error, 1)
+		go func() { err0Ch <- driveMultiWire(context.Background(), r0Wires, c0, s0) }()
+		go func() { err1Ch <- driveMultiWire(context.Background(), r1Wires, c1, s1) }()
+
+		select {
+		case <-err0Ch:
+		case <-time.After(2 * time.Second):
+			t.Fatal("rank 0 hung on 2-wire UC drop")
+		}
+		var err1 error
+		select {
+		case err1 = <-err1Ch:
+		case <-time.After(2 * time.Second):
+			t.Fatal("rank 1 hung on 2-wire UC drop")
+		}
+		if !errors.Is(err1, context.DeadlineExceeded) {
+			t.Fatalf("rank 1 err = %v, want context.DeadlineExceeded", err1)
+		}
+		if b0.poison == nil || b1.poison == nil {
+			t.Fatalf("expected both rank 1 wires poisoned after UC drop, got b0=%v b1=%v", b0.poison, b1.poison)
+		}
+		if nextErr := driveMultiWire(context.Background(), r1Wires, c1, s1); !errors.Is(nextErr, ErrPoisoned) {
+			t.Fatalf("post-drop driveMultiWire err = %v, want ErrPoisoned", nextErr)
+		}
+	})
+
+	t.Run("peer_abort_unblocks_and_poisons_all_wires", func(t *testing.T) {
+		_, b0 := newStrictUCTransportPair(0, 1, slotSize)
+		_, b1 := newStrictUCTransportPair(0, 1, slotSize)
+		aborted := make(chan struct{})
+		for _, tr := range []*strictUCTransport{b0, b1} {
+			tr.opTimeout = 5 * time.Second
+			tr.aborted = aborted
+		}
+		src := make([]byte, total)
+		dst := make([]byte, total)
+		wires := []*strictUCTransport{b0, b1}
+		srcs := [][]byte{src[:total/2], src[total/2:]}
+		consumers := []reduceChunkConsumer{
+			{dst: dst[:total/2], src: srcs[0], dtype: Float32, op: Sum, rank: 1},
+			{dst: dst[total/2:], src: srcs[1], dtype: Float32, op: Sum, rank: 1},
+		}
+		errCh := make(chan error, 1)
+		go func() { errCh <- driveMultiWire(context.Background(), wires, consumers, srcs) }()
+		time.Sleep(15 * time.Millisecond)
+		close(aborted)
+		select {
+		case err := <-errCh:
+			if !errors.Is(err, ErrPeerAborted) {
+				t.Fatalf("peer abort err = %v, want ErrPeerAborted", err)
+			}
+		case <-time.After(2 * time.Second):
+			t.Fatal("driveMultiWire hung after peer abort")
+		}
+		if b0.poison == nil || b1.poison == nil {
+			t.Fatalf("expected both wires poisoned after peer abort, got b0=%v b1=%v", b0.poison, b1.poison)
+		}
+	})
+}
+
+func TestStrictUCPipelineChunkSize(t *testing.T) {
+	tests := []struct {
+		name       string
+		slotStride int
+		totalBytes int
+		want       int
+	}{
+		{
+			name:       "512KiB_exact_splits_to_256KiB",
+			slotStride: nativeSlotBytes,
+			totalBytes: nativeSlotBytes,
+			want:       midBandChunkBytes,
+		},
+		{
+			name:       "below_512KiB_keeps_slot_stride",
+			slotStride: nativeSlotBytes,
+			totalBytes: nativeSlotBytes - 1,
+			want:       nativeSlotBytes,
+		},
+		{
+			name:       "4MiB_exact_splits_to_256KiB",
+			slotStride: nativeSlotBytes,
+			totalBytes: midBandMaxPayloadLen,
+			want:       midBandChunkBytes,
+		},
+		{
+			name:       "above_4MiB_keeps_slot_stride",
+			slotStride: nativeSlotBytes,
+			totalBytes: midBandMaxPayloadLen + 1,
+			want:       nativeSlotBytes,
+		},
+		{
+			name:       "small_slot_stride_unchanged",
+			slotStride: 4096,
+			totalBytes: 4096,
+			want:       4096,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := pipelineChunkSize(tc.slotStride, tc.totalBytes); got != tc.want {
+				t.Fatalf("pipelineChunkSize(%d, %d) = %d, want %d", tc.slotStride, tc.totalBytes, got, tc.want)
+			}
+		})
+	}
+}
+
+// oneChunkMockTransport is a synchronous, allocation-free wireTransport used
+// to verify single-chunk wireSend/wireRecv protocol invariants, direct-MR
+// routing, error poisoning, and 0 allocs/op.
+type oneChunkMockTransport struct {
+	peer       int
+	slotSize   int
+	epoch      uint32
+	poison     error
+	send       []byte
+	recv       []byte
+	directSend bool
+	directRecv bool
+
+	postRecvCalls       int
+	postSendCalls       int
+	postDirectRecvCalls int
+	postDirectSendCalls int
+	lastRecvLen         int
+	lastSendLen         int
+	lastRecvID          uint64
+	lastSendID          uint64
+
+	overrideRecvBytes int
+	failRecvStatus    int32
+	failSendStatus    int32
+
+	wrs [2]wireCompletion
+	nwr int
+}
+
+func newOneChunkMockTransport(peer, slotSize int, directSend, directRecv bool) *oneChunkMockTransport {
+	return &oneChunkMockTransport{
+		peer:       peer,
+		slotSize:   slotSize,
+		send:       make([]byte, slotSize),
+		recv:       make([]byte, slotSize),
+		directSend: directSend,
+		directRecv: directRecv,
+	}
+}
+
+func (m *oneChunkMockTransport) peerID() int     { return m.peer }
+func (m *oneChunkMockTransport) slotBytes() int  { return m.slotSize }
+func (m *oneChunkMockTransport) sendBuf() []byte { return m.send }
+func (m *oneChunkMockTransport) recvBuf() []byte { return m.recv }
+func (m *oneChunkMockTransport) hasDirectSend() bool {
+	return m.directSend
+}
+func (m *oneChunkMockTransport) hasDirectRecv() bool {
+	return m.directRecv
+}
+
+func (m *oneChunkMockTransport) beginOp() (uint32, error) {
+	if m.poison != nil {
+		return 0, fmt.Errorf("mock link to peer %d: %w: %w", m.peer, ErrPoisoned, m.poison)
+	}
+	m.epoch++
+	if m.epoch == 0 {
+		m.epoch = 1
+	}
+	m.nwr = 0
+	return m.epoch, nil
+}
+
+func (m *oneChunkMockTransport) failWire(err error) error {
+	if err != nil && m.poison == nil {
+		m.poison = err
+	}
+	return err
+}
+
+func (m *oneChunkMockTransport) enqueue(kind workKind, length int, id uint64) {
+	bytes := length
+	ok := true
+	var status int32
+	if kind == workRecv {
+		if m.overrideRecvBytes > 0 {
+			bytes = m.overrideRecvBytes
+		}
+		if m.failRecvStatus != 0 {
+			ok = false
+			status = m.failRecvStatus
+		}
+	} else if m.failSendStatus != 0 {
+		ok = false
+		status = m.failSendStatus
+	}
+	m.wrs[m.nwr] = wireCompletion{ID: id, Kind: kind, Bytes: bytes, Success: ok, Status: status}
+	m.nwr++
+}
+
+func (m *oneChunkMockTransport) postRecv(slot, length int, id uint64) error {
+	m.postRecvCalls++
+	m.lastRecvLen = length
+	m.lastRecvID = id
+	m.enqueue(workRecv, length, id)
+	return nil
+}
+
+func (m *oneChunkMockTransport) postSend(slot, length int, id uint64) error {
+	m.postSendCalls++
+	m.lastSendLen = length
+	m.lastSendID = id
+	m.enqueue(workSend, length, id)
+	return nil
+}
+
+func (m *oneChunkMockTransport) postDirectRecv(offset, length int, id uint64) error {
+	m.postDirectRecvCalls++
+	m.lastRecvLen = length
+	m.lastRecvID = id
+	m.enqueue(workRecv, length, id)
+	return nil
+}
+
+func (m *oneChunkMockTransport) postDirectSend(offset, length int, id uint64) error {
+	m.postDirectSendCalls++
+	m.lastSendLen = length
+	m.lastSendID = id
+	m.enqueue(workSend, length, id)
+	return nil
+}
+
+func (m *oneChunkMockTransport) poll(_ context.Context, maxCompletions int) ([]wireCompletion, error) {
+	n := min(maxCompletions, m.nwr)
+	out := m.wrs[:n]
+	if n < m.nwr {
+		m.wrs[0] = m.wrs[n]
+	}
+	m.nwr -= n
+	return out, nil
+}
+
+func TestStrictUCOneChunkWireSendRecvZeroAllocs(t *testing.T) {
+	t.Run("credit_ack_zeroed_single_chunk", func(t *testing.T) {
+		const slotSize = 8192
+		for _, size := range []int{1, 4096, slotSize} {
+			a, b := newStrictUCTransportPair(0, 1, slotSize)
+			for i := range b.send {
+				b.send[i] = 0xAA
+			}
+			var badAck atomic.Int64
+			b.onSend = func(_ uint64, data []byte) {
+				if len(data) != creditAckBytes || data[0] != 0 {
+					badAck.Add(1)
+				}
+			}
+			src := make([]byte, size)
+			dst := make([]byte, size)
+			for i := range src {
+				src[i] = byte(i*13 + 7)
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			errCh := make(chan error, 2)
+			go func() { errCh <- wireSend(ctx, a, src) }()
+			go func() { errCh <- wireRecv(ctx, b, dst) }()
+			for range 2 {
+				if err := <-errCh; err != nil {
+					cancel()
+					t.Fatalf("size=%d: %v", size, err)
+				}
+			}
+			cancel()
+			if !bytes.Equal(dst, src) {
+				t.Fatalf("size=%d: payload mismatch", size)
+			}
+			if a.drops.Load() != 0 || b.drops.Load() != 0 {
+				t.Fatalf("size=%d: drops a=%d b=%d, want 0", size, a.drops.Load(), b.drops.Load())
+			}
+			if got := badAck.Load(); got != 0 {
+				t.Fatalf("size=%d: observed %d non-zero or wrong-length credit acks", size, got)
+			}
+		}
+	})
+
+	t.Run("direct_mr_send_recv", func(t *testing.T) {
+		const slotSize = nativeSlotBytes
+		const n = 4096
+		ctx := context.Background()
+
+		// wireSend with directSend=true, directRecv=true: must use postDirectSend
+		// for payload and buffered postRecv(creditAckBytes) for credit ack.
+		sendMock := newOneChunkMockTransport(1, slotSize, true, true)
+		for i := range sendMock.send[:n] {
+			sendMock.send[i] = 0xCC
+		}
+		src := bytes.Repeat([]byte{0x42}, n)
+		if err := wireSend(ctx, sendMock, src); err != nil {
+			t.Fatalf("wireSend direct-MR: %v", err)
+		}
+		if sendMock.postDirectSendCalls != 1 || sendMock.postSendCalls != 0 {
+			t.Fatalf("wireSend send calls: direct=%d buffered=%d, want 1/0", sendMock.postDirectSendCalls, sendMock.postSendCalls)
+		}
+		if sendMock.postRecvCalls != 1 || sendMock.postDirectRecvCalls != 0 {
+			t.Fatalf("wireSend recv calls: buffered=%d direct=%d, want 1/0", sendMock.postRecvCalls, sendMock.postDirectRecvCalls)
+		}
+		if sendMock.lastSendLen != n || sendMock.lastRecvLen != creditAckBytes {
+			t.Fatalf("wireSend lengths: send=%d recv=%d, want %d/%d", sendMock.lastSendLen, sendMock.lastRecvLen, n, creditAckBytes)
+		}
+		if sendMock.send[0] != 0xCC {
+			t.Fatalf("wireSend direct-MR unexpectedly staged into sendBuf")
+		}
+		wantSendID, _ := workID{Epoch: 1, Peer: 1, Kind: workSend, Slot: 0, Generation: 0}.encode()
+		wantRecvID, _ := workID{Epoch: 1, Peer: 1, Kind: workRecv, Slot: 0, Generation: 0}.encode()
+		if sendMock.lastSendID != wantSendID || sendMock.lastRecvID != wantRecvID {
+			t.Fatalf("wireSend workIDs: send=%#x recv=%#x, want %#x/%#x", sendMock.lastSendID, sendMock.lastRecvID, wantSendID, wantRecvID)
+		}
+
+		// wireRecv with directSend=true, directRecv=true: must use postDirectRecv
+		// for payload, zero sendBuf[0], and use buffered postSend(creditAckBytes)
+		// for credit ack without calling consumeChunk.
+		recvMock := newOneChunkMockTransport(0, slotSize, true, true)
+		recvMock.send[0] = 0xAA
+		for i := range recvMock.recv[:n] {
+			recvMock.recv[i] = 0xEE
+		}
+		dst := bytes.Repeat([]byte{0x11}, n)
+		if err := wireRecv(ctx, recvMock, dst); err != nil {
+			t.Fatalf("wireRecv direct-MR: %v", err)
+		}
+		if recvMock.postDirectRecvCalls != 1 || recvMock.postRecvCalls != 0 {
+			t.Fatalf("wireRecv recv calls: direct=%d buffered=%d, want 1/0", recvMock.postDirectRecvCalls, recvMock.postRecvCalls)
+		}
+		if recvMock.postSendCalls != 1 || recvMock.postDirectSendCalls != 0 {
+			t.Fatalf("wireRecv send calls: buffered=%d direct=%d, want 1/0", recvMock.postSendCalls, recvMock.postDirectSendCalls)
+		}
+		if recvMock.lastRecvLen != n || recvMock.lastSendLen != creditAckBytes {
+			t.Fatalf("wireRecv lengths: recv=%d send=%d, want %d/%d", recvMock.lastRecvLen, recvMock.lastSendLen, n, creditAckBytes)
+		}
+		if recvMock.send[0] != 0 {
+			t.Fatalf("wireRecv credit ack byte = %#x, want 0", recvMock.send[0])
+		}
+		if dst[0] != 0x11 {
+			t.Fatalf("wireRecv direct-MR unexpectedly invoked consumeChunk")
+		}
+	})
+
+	t.Run("error_and_poisoning", func(t *testing.T) {
+		const slotSize = nativeSlotBytes
+		const n = 4096
+		ctx := context.Background()
+		buf := make([]byte, n)
+
+		// Wrong ack length on wireSend poisons the wire.
+		mSend := newOneChunkMockTransport(1, slotSize, false, false)
+		mSend.overrideRecvBytes = 4
+		if err := wireSend(ctx, mSend, buf); !errors.Is(err, ErrProtocol) {
+			t.Fatalf("wireSend bad ack len err = %v, want ErrProtocol", err)
+		}
+		if err := wireSend(ctx, mSend, buf); !errors.Is(err, ErrPoisoned) {
+			t.Fatalf("wireSend post-error err = %v, want ErrPoisoned", err)
+		}
+
+		// Wrong payload length on wireRecv poisons the wire.
+		mRecv := newOneChunkMockTransport(0, slotSize, false, false)
+		mRecv.overrideRecvBytes = n - 1
+		if err := wireRecv(ctx, mRecv, buf); !errors.Is(err, ErrProtocol) {
+			t.Fatalf("wireRecv bad recv len err = %v, want ErrProtocol", err)
+		}
+		if err := wireRecv(ctx, mRecv, buf); !errors.Is(err, ErrPoisoned) {
+			t.Fatalf("wireRecv post-error err = %v, want ErrPoisoned", err)
+		}
+
+		// Failed send completion on wireSend poisons the wire.
+		mFail := newOneChunkMockTransport(1, slotSize, false, false)
+		mFail.failSendStatus = 4
+		if err := wireSend(ctx, mFail, buf); !errors.Is(err, ErrProtocol) {
+			t.Fatalf("wireSend failed completion err = %v, want ErrProtocol", err)
+		}
+		if err := wireSend(ctx, mFail, buf); !errors.Is(err, ErrPoisoned) {
+			t.Fatalf("wireSend post-completion-error err = %v, want ErrPoisoned", err)
+		}
+	})
+
+	t.Run("zero_allocs", func(t *testing.T) {
+		if raceEnabled {
+			return
+		}
+		const n = 4096
+		ctx := context.Background()
+		src := make([]byte, n)
+		dst := make([]byte, n)
+
+		for _, tc := range []struct {
+			name   string
+			direct bool
+			isSend bool
+		}{
+			{name: "wireSend_buffered", direct: false, isSend: true},
+			{name: "wireRecv_buffered", direct: false, isSend: false},
+			{name: "wireSend_direct", direct: true, isSend: true},
+			{name: "wireRecv_direct", direct: true, isSend: false},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				m := newOneChunkMockTransport(1, nativeSlotBytes, tc.direct, tc.direct)
+				run := func() error {
+					if tc.isSend {
+						return wireSend(ctx, m, src)
+					}
+					return wireRecv(ctx, m, dst)
+				}
+				if err := run(); err != nil {
+					t.Fatalf("warmup: %v", err)
+				}
+				allocs := testing.AllocsPerRun(100, func() {
+					if err := run(); err != nil {
+						t.Fatal(err)
+					}
+				})
+				if allocs != 0 {
+					t.Fatalf("%s allocs/op = %.2f, want 0", tc.name, allocs)
+				}
+			})
+		}
+	})
 }

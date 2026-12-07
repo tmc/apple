@@ -3,9 +3,11 @@
 package jaccl
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"net"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -225,4 +227,129 @@ func TestNativeBackendBarrierArrivalSkewSucceeds(t *testing.T) {
 	if err := <-err1Ch; err != nil {
 		t.Fatalf("nativeBackend barrier arrival skew rank 1 err = %v, want nil", err)
 	}
+}
+
+func TestAsyncCopyWorkerCopyAndTeardown(t *testing.T) {
+	// Closing a worker that was never started must be safe and idempotent.
+	var unused asyncCopyWorker
+	unused.close()
+	unused.close()
+
+	before := runtime.NumGoroutine()
+
+	var w asyncCopyWorker
+	for _, size := range []int{0, 17, 4096, 1 << 20} {
+		src := make([]byte, size)
+		dst := make([]byte, size)
+		for i := range src {
+			src[i] = byte(i*31 + 13)
+		}
+		for round := range 3 {
+			for i := range src {
+				src[i] ^= byte(round + 1)
+			}
+			clear(dst)
+			w.start(dst, src)
+			w.wait()
+			if !bytes.Equal(dst, src) {
+				t.Fatalf("size=%d round=%d: dst != src", size, round)
+			}
+		}
+	}
+
+	w.close()
+	w.close() // idempotent
+
+	// Calling start/wait after close falls back to an inline copy without spawning.
+	afterSrc := []byte("fallback-after-close")
+	afterDst := make([]byte, len(afterSrc))
+	w.start(afterDst, afterSrc)
+	w.wait()
+	if !bytes.Equal(afterDst, afterSrc) {
+		t.Fatalf("post-close copy = %q, want %q", afterDst, afterSrc)
+	}
+
+	deadline := time.Now().Add(time.Second)
+	for runtime.NumGoroutine() > before && time.Now().Before(deadline) {
+		runtime.Gosched()
+		time.Sleep(time.Millisecond)
+	}
+	if got := runtime.NumGoroutine(); got > before {
+		t.Fatalf("goroutine leak after asyncCopyWorker.close: got %d, want <= %d", got, before)
+	}
+}
+
+func TestAsyncCopyWorkerZeroAllocs(t *testing.T) {
+	if raceEnabled {
+		t.Skip("race detector adds allocations in channel ops")
+	}
+
+	var w asyncCopyWorker
+	defer w.close()
+
+	const size = 256 << 10
+	src := make([]byte, size)
+	dst := make([]byte, size)
+	for i := range src {
+		src[i] = byte(i*17 + 3)
+	}
+
+	// Warm up lazy goroutine creation.
+	w.start(dst, src)
+	w.wait()
+	if !bytes.Equal(dst, src) {
+		t.Fatal("warmup copy mismatch")
+	}
+
+	allocs := testing.AllocsPerRun(200, func() {
+		w.start(dst, src)
+		w.wait()
+	})
+	if allocs != 0 {
+		t.Fatalf("asyncCopyWorker steady-state allocs/op = %v, want 0", allocs)
+	}
+}
+
+func TestNativeBackendOperationMuUnlockedOnErrors(t *testing.T) {
+	b := &nativeBackend{
+		cfg:    Config{Rank: 0, Size: 2},
+		links:  map[int]*nativeLink{},
+		closed: make(chan struct{}),
+	}
+	b.bindLinks()
+	defer b.close()
+
+	canceled, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	buf := make([]byte, 8)
+	dst := make([]byte, 16)
+
+	// Pre-wire error paths on allGather, allReduce, and pointToPoint must unlock operationMu.
+	if err := b.allGather(canceled, dst, buf); !errors.Is(err, context.Canceled) {
+		t.Fatalf("allGather canceled err = %v, want context.Canceled", err)
+	}
+	if err := b.allReduce(canceled, buf, buf, Float32, Sum); !errors.Is(err, context.Canceled) {
+		t.Fatalf("allReduce canceled err = %v, want context.Canceled", err)
+	}
+	if err := b.pointToPoint(canceled, 1, buf, nil, true); !errors.Is(err, context.Canceled) {
+		t.Fatalf("pointToPoint canceled err = %v, want context.Canceled", err)
+	}
+
+	// Missing link error paths must also unlock operationMu.
+	if err := b.allGather(context.Background(), dst, buf); !errors.Is(err, ErrProtocol) {
+		t.Fatalf("allGather missing link err = %v, want ErrProtocol", err)
+	}
+	if err := b.allReduce(context.Background(), buf, buf, Float32, Sum); !errors.Is(err, ErrProtocol) {
+		t.Fatalf("allReduce missing link err = %v, want ErrProtocol", err)
+	}
+	if err := b.pointToPoint(context.Background(), 1, buf, nil, true); !errors.Is(err, ErrProtocol) {
+		t.Fatalf("pointToPoint missing link err = %v, want ErrProtocol", err)
+	}
+
+	// Verify operationMu is unlocked (TryLock succeeds).
+	if !b.operationMu.TryLock() {
+		t.Fatal("operationMu remained locked after error returns")
+	}
+	b.operationMu.Unlock()
 }

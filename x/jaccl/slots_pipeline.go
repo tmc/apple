@@ -130,10 +130,10 @@ const (
 )
 
 // pipelineChunkSize selects the chunk size within the transport's registered
-// slot stride. For 512 KiB < totalBytes <= 4 MiB, 256 KiB chunks increase
+// slot stride. For 512 KiB <= totalBytes <= 4 MiB, 256 KiB chunks increase
 // pipeline overlap while reusing the same 512 KiB registered slots.
 func pipelineChunkSize(slotStride, totalBytes int) int {
-	if slotStride >= nativeSlotBytes && totalBytes > slotStride && totalBytes <= midBandMaxPayloadLen {
+	if slotStride >= nativeSlotBytes && totalBytes >= slotStride && totalBytes <= midBandMaxPayloadLen {
 		return midBandChunkBytes
 	}
 	return slotStride
@@ -193,6 +193,12 @@ func driveWire[T wireTransport, C chunkConsumer](ctx context.Context, t T, consu
 // driveOneChunk exchanges a single chunk (<= slotBytes): arm exact-length
 // receive, stage and post send, reap both completions, consume.
 func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, consume C, src []byte, base int) error {
+	return driveOneChunkMode(ctx, t, consume, src, base, false, false)
+}
+
+// driveOneChunkMode exchanges a single chunk (<= slotBytes) in bidirectional,
+// send-only (ackRecv), or recv-only (ackSend) mode.
+func driveOneChunkMode[T wireTransport, C chunkConsumer](ctx context.Context, t T, consume C, src []byte, base int, ackSend, ackRecv bool) error {
 	epoch, err := t.beginOp()
 	if err != nil {
 		return err
@@ -202,12 +208,20 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		return t.failWire(fmt.Errorf("work peer %d: %w", peer, ErrProtocol))
 	}
 	n := len(src)
+	recvLen := n
+	if ackRecv {
+		recvLen = creditAckBytes
+	}
+	sendLen := n
+	if ackSend {
+		sendLen = creditAckBytes
+	}
 	// Slot=0, Generation=0 are fixed on the single-chunk path.
 	idBase := uint64(epoch)<<32 | uint64(peer)<<20
 	recvID := idBase | uint64(workRecv)<<18
 	sendID := idBase | uint64(workSend)<<18
-	directRecv := t.hasDirectRecv()
-	directSend := t.hasDirectSend()
+	directRecv := !ackRecv && t.hasDirectRecv()
+	directSend := !ackSend && t.hasDirectSend()
 	sink := activeWireSpans
 	var sp wireSpanSample
 	var t0, t1 uint64
@@ -215,11 +229,11 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		t0 = sink.nowNS()
 	}
 	if directRecv {
-		if err := t.postDirectRecv(0, n, recvID); err != nil {
+		if err := t.postDirectRecv(0, recvLen, recvID); err != nil {
 			return t.failWire(fmt.Errorf("post direct recv chunk 0: %w", err))
 		}
 	} else {
-		if err := t.postRecv(0, n, recvID); err != nil {
+		if err := t.postRecv(0, recvLen, recvID); err != nil {
 			return t.failWire(fmt.Errorf("post recv chunk 0 slot 0: %w", err))
 		}
 	}
@@ -229,7 +243,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 		t0 = t1
 	}
 	if directSend {
-		if err := t.postDirectSend(0, n, sendID); err != nil {
+		if err := t.postDirectSend(0, sendLen, sendID); err != nil {
 			return t.failWire(fmt.Errorf("post direct send chunk 0: %w", err))
 		}
 		if sink != nil {
@@ -238,13 +252,17 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 			t0 = t1
 		}
 	} else {
-		copy(t.sendBuf()[:n], src)
+		if ackSend {
+			t.sendBuf()[0] = 0
+		} else {
+			copy(t.sendBuf()[:n], src)
+		}
 		if sink != nil {
 			t1 = sink.nowNS()
 			sp.stageCopyNS = t1 - t0
 			t0 = t1
 		}
-		if err := t.postSend(0, n, sendID); err != nil {
+		if err := t.postSend(0, sendLen, sendID); err != nil {
 			return t.failWire(fmt.Errorf("post send chunk 0 slot 0: %w", err))
 		}
 		if sink != nil {
@@ -255,7 +273,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 	}
 	seenSend := false
 	seenRecv := false
-	consumed := directRecv
+	consumed := directRecv || ackRecv
 	for !seenSend || !seenRecv {
 		need := 2
 		if seenSend || seenRecv {
@@ -286,8 +304,8 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 				if seenRecv || wr.Kind != workRecv {
 					return t.failWire(fmt.Errorf("unexpected recv completion id=%#x kind=%d: %w", wr.ID, wr.Kind, ErrProtocol))
 				}
-				if wr.Bytes != n {
-					return t.failWire(fmt.Errorf("rdma recv id=%#x delivered %d bytes, want %d: %w", wr.ID, wr.Bytes, n, ErrProtocol))
+				if wr.Bytes != recvLen {
+					return t.failWire(fmt.Errorf("rdma recv id=%#x delivered %d bytes, want %d: %w", wr.ID, wr.Bytes, recvLen, ErrProtocol))
 				}
 				seenRecv = true
 			default:
@@ -298,7 +316,7 @@ func driveOneChunk[T wireTransport, C chunkConsumer](ctx context.Context, t T, c
 			if sink != nil {
 				t0 = sink.nowNS()
 			}
-			if err := consume.consumeChunk(base, t.recvBuf()[:n]); err != nil {
+			if err := consume.consumeChunk(base, t.recvBuf()[:recvLen]); err != nil {
 				return t.failWire(fmt.Errorf("consume chunk 0 slot 0: %w", err))
 			}
 			if sink != nil {
@@ -578,12 +596,18 @@ func wireSend[T wireTransport](ctx context.Context, t T, src []byte) error {
 	if len(src) == 0 {
 		return nil
 	}
+	if len(src) <= t.slotBytes() {
+		return driveOneChunkMode(ctx, t, discardConsumer{}, src, 0, false, true)
+	}
 	return drivePipeline(ctx, t, discardConsumer{}, src, 0, false, true)
 }
 
 func wireRecv[T wireTransport](ctx context.Context, t T, dst []byte) error {
 	if len(dst) == 0 {
 		return nil
+	}
+	if len(dst) <= t.slotBytes() {
+		return driveOneChunkMode(ctx, t, copyConsumer{dst: dst}, dst, 0, true, false)
 	}
 	return drivePipeline(ctx, t, copyConsumer{dst: dst}, dst, 0, true, false)
 }
@@ -599,6 +623,10 @@ const (
 // every active wire before any sends are posted, and completions are polled in
 // one tight round-robin loop with zero heap allocations.
 func driveMultiWire[T multiWireTransport, C chunkConsumer](ctx context.Context, wires []T, consumers []C, srcs [][]byte) error {
+	return driveMultiWireMode(ctx, wires, consumers, srcs, false, false)
+}
+
+func driveMultiWireMode[T multiWireTransport, C chunkConsumer](ctx context.Context, wires []T, consumers []C, srcs [][]byte, ackSend, ackRecv bool) error {
 	if len(wires) == 0 {
 		return nil
 	}
@@ -627,6 +655,8 @@ func driveMultiWire[T multiWireTransport, C chunkConsumer](ctx context.Context, 
 			slotStride: slotStride,
 			chunkSize:  chunkSize,
 			chunks:     chunks,
+			ackSend:    ackSend,
+			ackRecv:    ackRecv,
 			credit:     nativeSendCredit,
 		}
 		active++

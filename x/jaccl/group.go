@@ -5,6 +5,15 @@ import (
 	"errors"
 	"fmt"
 	"sync"
+	"sync/atomic"
+)
+
+const (
+	// groupStateClosing and groupStatePoisoned occupy bits 62 and 61 of
+	// Group.state; the low 61 bits hold the active operation count.
+	groupStateClosing   int64 = 1 << 62
+	groupStatePoisoned  int64 = 1 << 61
+	groupStateCountMask int64 = groupStatePoisoned - 1
 )
 
 // Group is a live RDMA communicator.
@@ -12,13 +21,19 @@ type Group struct {
 	rank int
 	size int
 
-	mu         sync.Mutex
-	closing    bool
-	poison     error
-	closeDone  chan struct{}
-	closeErr   error
-	operations sync.WaitGroup
-	backend    groupBackend
+	// state packs the active operation count in the low 61 bits and
+	// groupStatePoisoned / groupStateClosing in bits 61..62.
+	state atomic.Int64
+
+	// backend is set at construction and never mutated afterward.
+	backend groupBackend
+
+	mu           sync.Mutex
+	closing      bool
+	poison       error
+	closeDone    chan struct{}
+	closeDrained chan struct{}
+	closeErr     error
 }
 
 type groupBackend interface {
@@ -94,13 +109,19 @@ func (g *Group) Close() error {
 	}
 	g.closing = true
 	g.closeDone = make(chan struct{})
+	drained := make(chan struct{})
+	g.closeDrained = drained
 	backend := g.backend
+	if g.state.Add(groupStateClosing)&groupStateCountMask == 0 {
+		close(drained)
+		g.closeDrained = nil
+	}
 	g.mu.Unlock()
 
 	if backend != nil {
 		backend.beginClose()
 	}
-	g.operations.Wait()
+	<-drained
 
 	var err error
 	if backend != nil {
@@ -146,9 +167,9 @@ func (g *Group) RegisterBuffer(buf []byte) error {
 		g.mu.Unlock()
 		return nil
 	}
-	g.operations.Add(1)
+	g.state.Add(1)
 	g.mu.Unlock()
-	defer g.operations.Done()
+	defer g.leaveOp()
 	return reg.registerBuffer(buf)
 }
 
@@ -167,9 +188,9 @@ func (g *Group) UnregisterBuffer(buf []byte) error {
 		g.mu.Unlock()
 		return nil
 	}
-	g.operations.Add(1)
+	g.state.Add(1)
 	g.mu.Unlock()
-	defer g.operations.Done()
+	defer g.leaveOp()
 	return reg.unregisterBuffer(buf)
 }
 
@@ -181,7 +202,16 @@ func (g *Group) Send(ctx context.Context, dst int, src []byte) error {
 	if dst < 0 || dst >= g.size || dst == g.rank {
 		return fmt.Errorf("send destination %d: %w", dst, ErrProtocol)
 	}
-	return g.call(ctx, "send", func(b groupBackend) error { return b.send(ctx, dst, src) })
+	ctx, backend, err := g.enterOp(ctx, "send")
+	if err != nil {
+		return err
+	}
+	err = backend.send(ctx, dst, src)
+	if err != nil {
+		err = g.finishOpErr("send", backend, err)
+	}
+	g.leaveOp()
+	return err
 }
 
 // Recv transfers bytes from src into dst.
@@ -192,12 +222,30 @@ func (g *Group) Recv(ctx context.Context, src int, dst []byte) error {
 	if src < 0 || src >= g.size || src == g.rank {
 		return fmt.Errorf("recv source %d: %w", src, ErrProtocol)
 	}
-	return g.call(ctx, "recv", func(b groupBackend) error { return b.recv(ctx, src, dst) })
+	ctx, backend, err := g.enterOp(ctx, "recv")
+	if err != nil {
+		return err
+	}
+	err = backend.recv(ctx, src, dst)
+	if err != nil {
+		err = g.finishOpErr("recv", backend, err)
+	}
+	g.leaveOp()
+	return err
 }
 
 // Barrier waits until every rank enters the barrier.
 func (g *Group) Barrier(ctx context.Context) error {
-	return g.call(ctx, "barrier", func(b groupBackend) error { return b.barrier(ctx) })
+	ctx, backend, err := g.enterOp(ctx, "barrier")
+	if err != nil {
+		return err
+	}
+	err = backend.barrier(ctx)
+	if err != nil {
+		err = g.finishOpErr("barrier", backend, err)
+	}
+	g.leaveOp()
+	return err
 }
 
 // AllGather gathers src from every rank into rank-major dst.
@@ -211,7 +259,16 @@ func (g *Group) AllGather(ctx context.Context, dst, src []byte) error {
 	if len(dst) != g.size*len(src) {
 		return fmt.Errorf("all gather destination length %d, want %d: %w", len(dst), g.size*len(src), ErrProtocol)
 	}
-	return g.call(ctx, "all gather", func(b groupBackend) error { return b.allGather(ctx, dst, src) })
+	ctx, backend, err := g.enterOp(ctx, "all gather")
+	if err != nil {
+		return err
+	}
+	err = backend.allGather(ctx, dst, src)
+	if err != nil {
+		err = g.finishOpErr("all gather", backend, err)
+	}
+	g.leaveOp()
+	return err
 }
 
 // AllReduce reduces src into dst.
@@ -232,7 +289,16 @@ func (g *Group) AllReduce(ctx context.Context, dst, src []byte, dtype DType, op 
 	if slicesOverlap(dst, src) && !sameSlice(dst, src) {
 		return fmt.Errorf("all reduce source and destination partially overlap: %w", ErrProtocol)
 	}
-	return g.call(ctx, "all reduce", func(b groupBackend) error { return b.allReduce(ctx, dst, src, dtype, op) })
+	ctx, backend, err := g.enterOp(ctx, "all reduce")
+	if err != nil {
+		return err
+	}
+	err = backend.allReduce(ctx, dst, src, dtype, op)
+	if err != nil {
+		err = g.finishOpErr("all reduce", backend, err)
+	}
+	g.leaveOp()
+	return err
 }
 
 // AllSum reduces src into dst using addition.
@@ -251,8 +317,8 @@ func (g *Group) AllMin(ctx context.Context, dst, src []byte, dtype DType) error 
 }
 
 // preWireError wraps an error that occurred before any work request or control
-// message was posted on the wire, so Group.call returns the underlying error
-// without poisoning the Group or closing the backend.
+// message was posted on the wire, so Group returns the underlying error
+// without poisoning itself or closing the backend.
 type preWireError struct {
 	err error
 }
@@ -272,40 +338,69 @@ func (g *Group) poisonFromPeer(err error) {
 	g.mu.Lock()
 	if !g.closing && g.poison == nil {
 		g.poison = err
+		g.state.Add(groupStatePoisoned)
 	}
 	g.mu.Unlock()
 }
 
-func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend) error) error {
+func opError(operation string, err error) error {
+	return fmt.Errorf("%s: %w", operation, err)
+}
+
+func (g *Group) enterOp(ctx context.Context, operation string) (context.Context, groupBackend, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	if err := ctx.Err(); err != nil {
-		return fmt.Errorf("%s: %w", operation, err)
+		return nil, nil, opError(operation, err)
 	}
 	if g == nil {
-		return fmt.Errorf("%s: %w", operation, ErrClosed)
+		return nil, nil, opError(operation, ErrClosed)
 	}
+	if g.state.Add(1)&(groupStateClosing|groupStatePoisoned) == 0 {
+		if b := g.backend; b != nil {
+			return ctx, b, nil
+		}
+	}
+	return nil, nil, g.enterOpSlow(operation)
+}
+
+func (g *Group) enterOpSlow(operation string) error {
+	g.leaveOp()
 	g.mu.Lock()
-	if g.closing {
-		g.mu.Unlock()
+	closing := g.closing
+	poison := g.poison
+	backend := g.backend
+	g.mu.Unlock()
+	if closing {
 		return fmt.Errorf("%s: %w", operation, ErrClosed)
 	}
-	if g.poison != nil {
-		err := g.poison
-		g.mu.Unlock()
-		return fmt.Errorf("%s: %w: %w", operation, ErrPoisoned, err)
+	if poison != nil {
+		return fmt.Errorf("%s: %w: %w", operation, ErrPoisoned, poison)
 	}
-	backend := g.backend
 	if backend == nil {
-		g.mu.Unlock()
 		return fmt.Errorf("%s: %w", operation, ErrUnsupported)
 	}
-	g.operations.Add(1)
+	return fmt.Errorf("%s: %w", operation, ErrClosed)
+}
+
+func (g *Group) leaveOp() {
+	if g.state.Add(-1)&(groupStateClosing|groupStateCountMask) == groupStateClosing {
+		g.signalDrained()
+	}
+}
+
+func (g *Group) signalDrained() {
+	g.mu.Lock()
+	if g.closeDrained != nil {
+		close(g.closeDrained)
+		g.closeDrained = nil
+	}
 	g.mu.Unlock()
-	defer g.operations.Done()
-	err := fn(backend)
-	if err == nil || errors.Is(err, ErrClosed) {
+}
+
+func (g *Group) finishOpErr(operation string, backend groupBackend, err error) error {
+	if errors.Is(err, ErrClosed) {
 		return err
 	}
 	var preWire preWireError
@@ -315,6 +410,7 @@ func (g *Group) call(ctx context.Context, operation string, fn func(groupBackend
 	g.mu.Lock()
 	if !g.closing && g.poison == nil {
 		g.poison = err
+		g.state.Add(groupStatePoisoned)
 	}
 	g.mu.Unlock()
 	if !errors.Is(err, ErrPeerAborted) {
