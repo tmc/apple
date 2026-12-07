@@ -380,6 +380,11 @@ func NewQuantEngine(cfg Config, qw *QuantWeights) (*QuantEngine, error) {
 		}
 
 	case QuantMiraiS:
+		// The trellis row kernels consume 64 input columns per step.
+		if cfg.HiddenDim%64 != 0 || cfg.MoEInterDim%64 != 0 || cfg.SharedInterDim%64 != 0 {
+			return nil, fmt.Errorf("metalmoe: trellis input widths H=%d MI=%d SI=%d must be multiples of 64",
+				cfg.HiddenDim, cfg.MoEInterDim, cfg.SharedInterDim)
+		}
 		if qe.pPersistent, err = compile("persistent_moe_trellis_megakernel"); err != nil {
 			return nil, err
 		}

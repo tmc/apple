@@ -625,3 +625,98 @@ func logABBASummary(
 	t.Logf("  Paired GPU speedup (baseline/persistent): median=%.3fx (IQR=%.3f, min=%.3fx, max=%.3fx)",
 		sR.median, sR.iqr, sR.min, sR.max)
 }
+
+// TestQuantTrellisUnpaddedBoundary packs every expert's trellis codes back
+// to back with no alignment padding, as Uzu's files do, and runs T=4 on
+// expert input widths that are and are not multiples of 64. The 16-column
+// kernel consumes 64 input columns per step, so an unaligned width must be
+// rejected rather than silently truncated.
+func TestQuantTrellisUnpaddedBoundary(t *testing.T) {
+	const quantTol = 1e-3
+	for _, tc := range []struct {
+		name       string
+		interDim   int
+		wantReject bool
+	}{
+		{"aligned-64", 64, false},
+		{"unaligned-32", 32, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			// The synthetic generator only builds 64-aligned widths, so build
+			// at 64 and shrink the expert banks to interDim.
+			cfg := SmallConfig()
+			qw, err := NewSyntheticQuantWeights(cfg, QuantMiraiS)
+			if err != nil {
+				t.Fatalf("NewSyntheticQuantWeights: %v", err)
+			}
+			mi := cfg.MoEInterDim
+			cfg.MoEInterDim = tc.interDim
+			cfg.SharedInterDim = tc.interDim
+			unpadded := func(orig *TrellisExpertBank) *TrellisExpertBank {
+				b := *orig
+				if b.Cols == cfg.HiddenDim {
+					b.Rows = b.Rows / mi * tc.interDim // gate/up rows scale with the width
+				} else {
+					b.Cols = tc.interDim
+					b.Signs = orig.Signs[:tc.interDim]
+				}
+				b.RowScales = orig.RowScales[:b.NumExperts*b.Rows]
+				f := quant.TrellisFormat{VectorWidth: b.VectorWidth, TransitionBits: 4}
+				rowBytes := f.RowBytes(b.Cols)
+				b.Meta = make([]TrellisExpertMeta, b.NumExperts)
+				b.Codes = make([]byte, b.NumExperts*b.Rows*rowBytes)
+				for i := range b.Codes {
+					b.Codes[i] = byte((i*29 + 11) & 0xFF)
+				}
+				for ex := range b.Meta {
+					b.Meta[ex] = TrellisExpertMeta{ByteOffset: uint32(ex * b.Rows * rowBytes), TransitionBits: 4}
+				}
+				return &b
+			}
+			qw.TrSharedGate = unpadded(qw.TrSharedGate)
+			qw.TrSharedUp = unpadded(qw.TrSharedUp)
+			qw.TrSharedDown = unpadded(qw.TrSharedDown)
+			qw.TrExpertGate = unpadded(qw.TrExpertGate)
+			qw.TrExpertUp = unpadded(qw.TrExpertUp)
+			qw.TrExpertDown = unpadded(qw.TrExpertDown)
+
+			qe, err := NewQuantEngine(cfg, qw)
+			if tc.wantReject {
+				if err == nil {
+					input := NewSyntheticInput(cfg.HiddenDim, cfg.Seed^0x5151)
+					ref, rerr := ForwardQuantCPU(cfg, qw, input)
+					if rerr != nil {
+						t.Fatal(rerr)
+					}
+					out, _, rerr := qe.Run(input, ModePersistent)
+					if rerr != nil {
+						t.Fatal(rerr)
+					}
+					d, _ := quant.MaxAbsErr(ref.Output, out)
+					t.Fatalf("NewQuantEngine accepted MoEInterDim=%d (persistent max_abs_err %.6f vs CPU)", tc.interDim, d)
+				}
+				t.Logf("rejected: %v", err)
+				return
+			}
+			if err != nil {
+				t.Fatalf("NewQuantEngine: %v", err)
+			}
+			input := NewSyntheticInput(cfg.HiddenDim, cfg.Seed^0x5151)
+			ref, err := ForwardQuantCPU(cfg, qw, input)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, mode := range []Mode{ModePersistent, ModeBaseline} {
+				out, _, err := qe.Run(input, mode)
+				if err != nil {
+					t.Fatal(err)
+				}
+				d, _ := quant.MaxAbsErr(ref.Output, out)
+				t.Logf("%v: max_abs_err %.6f", mode, d)
+				if d > quantTol {
+					t.Errorf("%v: max_abs_err %.6f > %g", mode, d, quantTol)
+				}
+			}
+		})
+	}
+}
