@@ -37,6 +37,9 @@ func IbvModifyQpAttr(qp RDMAQP, attr *IbvQPAttr, attrMask int) (int, error) {
 
 // IbvQueryPortAttr calls ibv_query_port with a typed port-attr pointer.
 func IbvQueryPortAttr(context RDMAContext, portNum uint8, attr *IbvPortAttr) (int, error) {
+	if context == 0 {
+		return 0, rdmaNilHandleError("ibv_query_port", "context")
+	}
 	if attr == nil {
 		return 0, rdmaNilPointerError("ibv_query_port", "port attr")
 	}

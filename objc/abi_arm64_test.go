@@ -7,8 +7,10 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 	"unsafe"
 
@@ -318,6 +320,9 @@ func TestVirtualMachineSelectorContracts(t *testing.T) {
 		t.Run(tc.selector, func(t *testing.T) {
 			method := objectivec.Class_getInstanceMethod(cls, objectivec.SEL(objc.Sel(tc.selector)))
 			if method == 0 {
+				if major := darwinMajorVersion(); major > 0 && major < 25 {
+					t.Skipf("method %q unavailable on Darwin %d (requires macOS 26+)", tc.selector, major)
+				}
 				t.Fatalf("method %q not found", tc.selector)
 			}
 
@@ -403,4 +408,17 @@ func TestPrivateObjectInputSelectorContracts(t *testing.T) {
 			}
 		})
 	}
+}
+
+func darwinMajorVersion() int {
+	rel, err := syscall.Sysctl("kern.osrelease")
+	if err != nil {
+		return 0
+	}
+	major, _, _ := strings.Cut(rel, ".")
+	n, err := strconv.Atoi(major)
+	if err != nil {
+		return 0
+	}
+	return n
 }
