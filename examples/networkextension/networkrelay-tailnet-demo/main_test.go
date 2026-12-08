@@ -1,14 +1,17 @@
 package main
 
 import (
+	"bytes"
+	"context"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/tmc/apple/networkextension"
 )
 
 // These tests build configurations in memory only. They never load, save,
-// or remove system preferences.
+// or remove system preferences: run gets a fake prefs.
 
 func TestApply(t *testing.T) {
 	identity := []byte("opaque pkcs12 bytes")
@@ -102,6 +105,65 @@ func TestCheck(t *testing.T) {
 			tt.edit(&c)
 			if err := c.check(); (err != nil) != tt.wantErr {
 				t.Errorf("check() = %v, want error %v", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+// fakePrefs records calls instead of touching system preferences.
+type fakePrefs struct {
+	m     networkextension.NERelayManager
+	calls []string
+}
+
+func (p *fakePrefs) manager() networkextension.NERelayManager { return p.m }
+func (p *fakePrefs) load(context.Context) error               { p.calls = append(p.calls, "load"); return nil }
+func (p *fakePrefs) save(context.Context) error               { p.calls = append(p.calls, "save"); return nil }
+func (p *fakePrefs) remove(context.Context) error             { p.calls = append(p.calls, "remove"); return nil }
+
+func TestRun(t *testing.T) {
+	c := config{
+		Description:  "Tailnet relay",
+		RelayURL:     "https://relay.relay-test.invalid",
+		MatchDomains: []string{"tail0000.relay-test.invalid"},
+	}
+	tests := []struct {
+		name      string
+		cmd       string
+		c         config
+		apply     bool
+		wantOpens int
+		wantCalls []string
+		wantOut   string
+		wantErr   bool
+	}{
+		{name: "save dry run", cmd: "save", c: c, wantOut: "dry run: would save"},
+		{name: "remove dry run", cmd: "remove", c: c, wantOut: "dry run: would remove"},
+		{name: "save dry run checks", cmd: "save", c: config{RelayURL: c.RelayURL}, wantErr: true},
+		{name: "save apply checks first", cmd: "save", c: config{RelayURL: c.RelayURL}, apply: true, wantErr: true},
+		{name: "load", cmd: "load", c: c, wantOpens: 1, wantCalls: []string{"load"}},
+		{name: "save apply", cmd: "save", c: c, apply: true, wantOpens: 1, wantCalls: []string{"load", "save"}, wantOut: "tail0000.relay-test.invalid"},
+		{name: "remove apply", cmd: "remove", c: c, apply: true, wantOpens: 1, wantCalls: []string{"load", "remove"}},
+		{name: "unknown", cmd: "show", c: c, wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			fake := &fakePrefs{m: networkextension.NewNERelayManager()}
+			opens := 0
+			open := func() prefs { opens++; return fake }
+			var out bytes.Buffer
+			err := run(context.Background(), &out, tt.cmd, tt.c, tt.apply, open)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("run = %v, want error %v", err, tt.wantErr)
+			}
+			if opens != tt.wantOpens {
+				t.Errorf("opened system preferences %d times, want %d", opens, tt.wantOpens)
+			}
+			if !reflect.DeepEqual(fake.calls, tt.wantCalls) {
+				t.Errorf("calls = %v, want %v", fake.calls, tt.wantCalls)
+			}
+			if !strings.Contains(out.String(), tt.wantOut) {
+				t.Errorf("output %q does not contain %q", out.String(), tt.wantOut)
 			}
 		})
 	}

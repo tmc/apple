@@ -15,13 +15,14 @@
 //
 // Usage:
 //
-//	networkrelay-tailnet-demo [flags] show|load|save|remove
+//	networkrelay-tailnet-demo [flags] load|save|remove
 //
-// The show command prints the configuration built from the flags and touches
-// nothing. The load command reads the saved configuration. The save and remove
-// commands change system networking preferences; they need a signed app with
-// the Network Extension relay entitlement. The PKCS#12 password is read from
-// the NR_P12_PASSWORD environment variable.
+// By default save and remove are dry runs: save checks the configuration
+// built from the flags and prints what it would write, remove prints what it
+// would remove, and neither touches system networking preferences. The -apply
+// flag makes them write; that needs a signed app with the Network Extension
+// relay entitlement. The load command reads the saved configuration. The
+// PKCS#12 password is read from the NR_P12_PASSWORD environment variable.
 package main
 
 import (
@@ -29,6 +30,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/url"
 	"os"
 	"runtime"
@@ -172,36 +174,79 @@ func describeError(err error) string {
 	return err.Error()
 }
 
-func run(ctx context.Context, cmd string, c config) error {
-	if cmd == "show" {
-		m := networkextension.NewNERelayManager()
-		c.apply(m)
-		fmt.Print(summarize(m))
-		return nil
-	}
+// prefs is the system relay configuration: NERelayManager's shared
+// manager in the program, a fake in tests.
+type prefs interface {
+	manager() networkextension.NERelayManager
+	load(context.Context) error
+	save(context.Context) error
+	remove(context.Context) error
+}
 
-	m := networkextension.GetNERelayManagerClass().SharedManager()
-	if err := wait(ctx, m.LoadFromPreferencesWithCompletionHandler); err != nil {
-		return fmt.Errorf("load: %s", describeError(err))
-	}
+type sharedPrefs struct {
+	m networkextension.NERelayManager
+}
+
+func newSharedPrefs() prefs {
+	return sharedPrefs{networkextension.GetNERelayManagerClass().SharedManager()}
+}
+
+func (p sharedPrefs) manager() networkextension.NERelayManager { return p.m }
+
+func (p sharedPrefs) load(ctx context.Context) error {
+	return wait(ctx, p.m.LoadFromPreferencesWithCompletionHandler)
+}
+
+func (p sharedPrefs) save(ctx context.Context) error {
+	return wait(ctx, p.m.SaveToPreferencesWithCompletionHandler)
+}
+
+func (p sharedPrefs) remove(ctx context.Context) error {
+	return wait(ctx, p.m.RemoveFromPreferencesWithCompletionHandler)
+}
+
+// run runs cmd. Unless apply is set, save and remove are dry runs that
+// never call open, so they cannot change system preferences.
+func run(ctx context.Context, w io.Writer, cmd string, c config, apply bool, open func() prefs) error {
 	switch cmd {
 	case "load":
-		fmt.Print(summarize(m))
 	case "save":
 		if err := c.check(); err != nil {
 			return err
 		}
-		c.apply(m)
-		if err := wait(ctx, m.SaveToPreferencesWithCompletionHandler); err != nil {
-			return fmt.Errorf("save: %s", describeError(err))
+		if !apply {
+			m := networkextension.NewNERelayManager()
+			c.apply(m)
+			fmt.Fprintf(w, "dry run: would save (use -apply to write):\n%v", summarize(m))
+			return nil
 		}
-		fmt.Print(summarize(m))
 	case "remove":
-		if err := wait(ctx, m.RemoveFromPreferencesWithCompletionHandler); err != nil {
-			return fmt.Errorf("remove: %s", describeError(err))
+		if !apply {
+			fmt.Fprintln(w, "dry run: would remove the saved relay configuration (use -apply to remove)")
+			return nil
 		}
 	default:
 		return fmt.Errorf("unknown command %q", cmd)
+	}
+
+	p := open()
+	if err := p.load(ctx); err != nil {
+		return fmt.Errorf("load: %s", describeError(err))
+	}
+	m := p.manager()
+	switch cmd {
+	case "load":
+		fmt.Fprint(w, summarize(m))
+	case "save":
+		c.apply(m)
+		if err := p.save(ctx); err != nil {
+			return fmt.Errorf("save: %s", describeError(err))
+		}
+		fmt.Fprint(w, summarize(m))
+	case "remove":
+		if err := p.remove(ctx); err != nil {
+			return fmt.Errorf("remove: %s", describeError(err))
+		}
 	}
 	return nil
 }
@@ -214,9 +259,10 @@ func main() {
 	flag.BoolVar(&c.HTTP3, "h3", false, "use HTTP/3 instead of HTTP/2 (networkrelay2tailscale serves HTTP/2 only)")
 	flag.StringVar(&domains, "domains", "", "comma-separated match `domains`, such as tail1234.ts.net")
 	flag.StringVar(&p12, "p12", "", "PKCS#12 client identity `file`")
+	apply := flag.Bool("apply", false, "let save and remove change system preferences (default is a dry run)")
 	timeout := flag.Duration("timeout", 30*time.Second, "how long to wait for NetworkExtension")
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "usage: networkrelay-tailnet-demo [flags] show|load|save|remove\n")
+		fmt.Fprintf(os.Stderr, "usage: networkrelay-tailnet-demo [flags] load|save|remove\n")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -239,7 +285,7 @@ func main() {
 
 	ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 	defer cancel()
-	if err := run(ctx, flag.Arg(0), c); err != nil {
+	if err := run(ctx, os.Stdout, flag.Arg(0), c, *apply, newSharedPrefs); err != nil {
 		fmt.Fprintln(os.Stderr, "networkrelay-tailnet-demo:", err)
 		os.Exit(1)
 	}
