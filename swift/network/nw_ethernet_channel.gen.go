@@ -11,6 +11,7 @@ import (
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -183,6 +184,90 @@ func (v *NWEthernetChannel) State() *NWEthernetChannelState {
 		return nil
 	}
 	return &NWEthernetChannelState{lib: v.lib, val: retVal}
+}
+
+// NWEthernetChannel.stateUpdateHandler set
+var planNWEthernetChannelSetStateUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network17NWEthernetChannelC18stateUpdateHandleryAC5StateOcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetStateUpdateHandler writes Swift property NWEthernetChannel.stateUpdateHandler.
+//
+// A handler that delivers channel state updates.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/network/nwethernetchannel/stateupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWEthernetChannel) SetStateUpdateHandler(newValue func(*NWEthernetChannelState)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWEthernetChannelSetStateUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network17NWEthernetChannelC5StateOMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWEthernetChannelState{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWEthernetChannel.etherType
@@ -552,6 +637,100 @@ func (v *NWEthernetChannel) Cancel() {
 	}
 	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, nil)
 	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWEthernetChannel.send(content:to:vlanTag:completion:)
+var planNWEthernetChannelSend = swiftcall.Plan{
+	Symbol: "$s7Network17NWEthernetChannelC4send7content2to7vlanTag10completiony10Foundation4DataV_AC15EthernetAddressVs6UInt16VyAA7NWErrorOSgctF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 2, Align: 2, Reg: 3, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// Send calls Swift method NWEthernetChannel.send(content:to:vlanTag:completion:).
+//
+// Sends a single Ethernet frame over a channel to a specific Ethernet address.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/network/nwethernetchannel/send%28content:to:vlantag:completion:%29 for the Swift documentation.
+//
+// completion receives a copy of the Swift argument that is destroyed when completion returns. Swift may call completion after this call returns.
+func (v *NWEthernetChannel) Send(content *Data, remoteAddress *NWEthernetChannelEthernetAddress, vlanTag uint16, completion func(*NWError)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWEthernetChannelSend)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	varg0, err := v.lib.valArgDirect(content.SwiftValue(), planNWEthernetChannelSend.Args[0])
+	if err != nil {
+		return
+	}
+	varg1, err := v.lib.valArgPtr(remoteAddress.SwiftValue())
+	if err != nil {
+		return
+	}
+	if completion == nil {
+		return
+	}
+	carg3Type0, err := v.lib.lib.TypeByAccessor("$s7Network7NWErrorOMa")
+	if err != nil {
+		return
+	}
+	carg3, err := swiftclosure.LendEscapingFrameFunc(func(carg3Frame *swiftclosure.Frame) error {
+		if carg3Frame.X[0] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg3Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg3Frame.X[0]))
+		var carg3Opt0 *NWError
+		carg3Tag0, err := carg3Type0.SinglePayloadTag(carg3Src0, 1)
+		if err != nil {
+			return err
+		}
+		if carg3Tag0 == 0 {
+			carg3Arg0, err := v.lib.lib.NewValue(carg3Type0, func(dst unsafe.Pointer) error { return carg3Type0.Copy(dst, carg3Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg3Arg0.Close()
+			carg3Opt0 = &NWError{lib: v.lib, val: carg3Arg0}
+		}
+		completion(carg3Opt0)
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg3)
+	args := []swiftcall.Arg{
+		varg0,
+		varg1,
+		swiftcall.Uint16(vlanTag),
+		{Lo: carg3.Function(), Hi: carg3.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	runtime.KeepAlive(content.val)
+	runtime.KeepAlive(remoteAddress.val)
 	if err != nil {
 		return
 	}

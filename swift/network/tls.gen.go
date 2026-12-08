@@ -164,18 +164,52 @@ var planTLSPeerAuthentication = swiftcall.Plan{
 //
 // See https://developer.apple.com/documentation/network/tls/peerauthentication%28_:%29 for the Swift documentation.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (v *TLS) PeerAuthentication(preference *TLSPeerAuthentication) (*TLS, error) {
+func (v *TLS) PeerAuthentication(preference TLSPeerAuthentication) (*TLS, error) {
 	if v == nil || v.val == nil {
 		return nil, swiftgo.ErrClosed
 	}
 	if !swiftgo.MacOSAtLeast(26, 0) {
 		return nil, swiftgo.ErrUnavailable
 	}
-	res, err := v.lib.lib.CallValueOn(v.val, false, planTLSPeerAuthentication, "$s7Network3TLSVMa", 0, swiftgo.ValPtr(preference.SwiftValue()))
+	bp, err := v.lib.bind(planTLSPeerAuthentication)
 	if err != nil {
 		return nil, err
 	}
-	return &TLS{lib: v.lib, val: res}, nil
+	enumArg0, err := v.lib.enumTagTLSPeerAuthentication(preference)
+	if err != nil {
+		return nil, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	enumType0, err := v.lib.lib.TypeByAccessor("$s7Network3TLSV18PeerAuthenticationOMa")
+	if err != nil {
+		return nil, err
+	}
+	enumValue0, err := swiftruntime.NewManagedValue(enumType0)
+	if err != nil {
+		return nil, err
+	}
+	if err := enumValue0.InjectEnumTag(enumArg0); err != nil {
+		enumValue0.Discard()
+		return nil, err
+	}
+	defer enumValue0.Destroy()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(enumValue0.Pointer())),
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network3TLSVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &TLS{lib: v.lib, val: retVal}, nil
 }
 
 // TLS.applicationProtocols(_:)

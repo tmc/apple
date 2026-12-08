@@ -11,6 +11,7 @@ import (
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 	"github.com/tmc/swiftgo/swiftstring"
 )
@@ -154,6 +155,176 @@ func (v *NWListener) DebugDescription() string {
 	return strOut
 }
 
+// NWListener.newConnectionHandler set
+var planNWListenerSetNewConnectionHandler = swiftcall.Plan{
+	Symbol: "$s7Network10NWListenerC20newConnectionHandleryAA12NWConnectionCcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetNewConnectionHandler writes Swift property NWListener.newConnectionHandler.
+//
+// A handler that receives inbound connections.
+//
+// Upon receiving a new connection, you should set update handlers on the connection and start it in order to accept it. If you want to reject the connection, cancel the connection.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwlistener/newconnectionhandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWListener) SetNewConnectionHandler(newValue func(*NWConnection)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWListenerSetNewConnectionHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionCMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Type0.Layout().Size > 8 {
+				return fmt.Errorf("swiftgen: NWConnection callback argument exceeds its witnessed registers")
+			}
+			carg0Src0 := unsafe.Pointer(new([1]uint64))
+			*(*uint64)(unsafe.Add(carg0Src0, 0)) = uint64(carg0Frame.X[0])
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWConnection{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWListener.newConnectionGroupHandler set
+var planNWListenerSetNewConnectionGroupHandler = swiftcall.Plan{
+	Symbol: "$s7Network10NWListenerC25newConnectionGroupHandleryAA012NWConnectionE0CcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetNewConnectionGroupHandler writes Swift property NWListener.newConnectionGroupHandler.
+//
+// Introduced in macOS 12.0.
+//
+// See https://developer.apple.com/documentation/network/nwlistener/newconnectiongrouphandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWListener) SetNewConnectionGroupHandler(newValue func(*NWConnectionGroup)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWListenerSetNewConnectionGroupHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network17NWConnectionGroupCMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Type0.Layout().Size > 8 {
+				return fmt.Errorf("swiftgen: NWConnectionGroup callback argument exceeds its witnessed registers")
+			}
+			carg0Src0 := unsafe.Pointer(new([1]uint64))
+			*(*uint64)(unsafe.Add(carg0Src0, 0)) = uint64(carg0Frame.X[0])
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWConnectionGroup{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
 // NWListener.state
 var planNWListenerState = swiftcall.Plan{Symbol: "$s7Network10NWListenerC5stateAC5StateOvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 
@@ -187,6 +358,90 @@ func (v *NWListener) State() *NWListenerState {
 		return nil
 	}
 	return &NWListenerState{lib: v.lib, val: retVal}
+}
+
+// NWListener.stateUpdateHandler set
+var planNWListenerSetStateUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network10NWListenerC18stateUpdateHandleryAC5StateOcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetStateUpdateHandler writes Swift property NWListener.stateUpdateHandler.
+//
+// A handler that receives listener state updates.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwlistener/stateupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWListener) SetStateUpdateHandler(newValue func(*NWListenerState)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWListenerSetStateUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network10NWListenerC5StateOMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWListenerState{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWListener.parameters
@@ -491,6 +746,90 @@ func (v *NWListener) Port() *NWEndpointPort {
 		return nil
 	}
 	return &NWEndpointPort{lib: v.lib, val: retVal}
+}
+
+// NWListener.serviceRegistrationUpdateHandler set
+var planNWListenerSetServiceRegistrationUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network10NWListenerC32serviceRegistrationUpdateHandleryAC07ServiceD6ChangeOcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetServiceRegistrationUpdateHandler writes Swift property NWListener.serviceRegistrationUpdateHandler.
+//
+// A handler that receives updates for the service endpoint being advertised.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwlistener/serviceregistrationupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWListener) SetServiceRegistrationUpdateHandler(newValue func(*NWListenerServiceRegistrationChange)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWListenerSetServiceRegistrationUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network10NWListenerC25ServiceRegistrationChangeOMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWListenerServiceRegistrationChange{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWListener.init(using:on:)

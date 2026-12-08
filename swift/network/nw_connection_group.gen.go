@@ -5,11 +5,13 @@
 package network
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -182,6 +184,387 @@ func (v *NWConnectionGroup) State() *NWConnectionGroupState {
 		return nil
 	}
 	return &NWConnectionGroupState{lib: v.lib, val: retVal}
+}
+
+// NWConnectionGroup.stateUpdateHandler set
+var planNWConnectionGroupSetStateUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network17NWConnectionGroupC18stateUpdateHandleryAC5StateOcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetStateUpdateHandler writes Swift property NWConnectionGroup.stateUpdateHandler.
+//
+// A handler that receives connection group state updates.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/network/nwconnectiongroup/stateupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWConnectionGroup) SetStateUpdateHandler(newValue func(*NWConnectionGroupState)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionGroupSetStateUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network17NWConnectionGroupC5StateOMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWConnectionGroupState{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWConnectionGroup.setReceiveHandler(maximumMessageSize:rejectOversizedMessages:handler:)
+var planNWConnectionGroupSetReceiveHandler = swiftcall.Plan{
+	Symbol: "$s7Network17NWConnectionGroupC17setReceiveHandler18maximumMessageSize23rejectOversizedMessages7handlerySi_SbyAC0H0C_10Foundation4DataVSgSbtcSgtF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// SetReceiveHandler calls Swift method NWConnectionGroup.setReceiveHandler(maximumMessageSize:rejectOversizedMessages:handler:).
+//
+// Sets a handler that receives inbound messages from members of the group.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/network/nwconnectiongroup/setreceivehandler%28maximummessagesize:rejectoversizedmessages:handler:%29 for the Swift documentation.
+//
+// handler receives a copy of the Swift argument that is destroyed when handler returns. Swift may call handler after this call returns.
+func (v *NWConnectionGroup) SetReceiveHandler(maximumMessageSize int, rejectOversizedMessages bool, handler func(*NWConnectionGroupMessage, *Data, bool)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionGroupSetReceiveHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	carg2Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if handler != nil {
+		carg2Type0, err := v.lib.lib.TypeByAccessor("$s7Network17NWConnectionGroupC7MessageCMa")
+		if err != nil {
+			return
+		}
+		carg2Type1, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+		if err != nil {
+			return
+		}
+		carg2RT, err := v.lib.lib.Runtime()
+		if err != nil {
+			return
+		}
+		carg2OptType1, err := carg2RT.OptionalType(carg2Type1)
+		if err != nil {
+			return
+		}
+		carg2, err := swiftclosure.LendEscapingFrameFunc(func(carg2Frame *swiftclosure.Frame) error {
+			if carg2Type0.Layout().Size > 8 {
+				return fmt.Errorf("swiftgen: NWConnectionGroupMessage callback argument exceeds its witnessed registers")
+			}
+			carg2Src0 := unsafe.Pointer(new([1]uint64))
+			*(*uint64)(unsafe.Add(carg2Src0, 0)) = uint64(carg2Frame.X[0])
+			carg2Arg0, err := v.lib.lib.NewValue(carg2Type0, func(dst unsafe.Pointer) error { return carg2Type0.Copy(dst, carg2Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg2Arg0.Close()
+			if carg2OptType1.Layout().Size > 16 {
+				return fmt.Errorf("swiftgen: Data callback argument exceeds its witnessed registers")
+			}
+			carg2Src1 := unsafe.Pointer(new([2]uint64))
+			*(*uint64)(unsafe.Add(carg2Src1, 0)) = uint64(carg2Frame.X[1])
+			*(*uint64)(unsafe.Add(carg2Src1, 8)) = uint64(carg2Frame.X[2])
+			var carg2Opt1 *Data
+			carg2Tag1, err := carg2Type1.SinglePayloadTag(carg2Src1, 1)
+			if err != nil {
+				return err
+			}
+			if carg2Tag1 == 0 {
+				carg2Arg1, err := v.lib.lib.NewValue(carg2Type1, func(dst unsafe.Pointer) error { return carg2Type1.Copy(dst, carg2Src1) })
+				if err != nil {
+					return err
+				}
+				defer carg2Arg1.Close()
+				carg2Opt1 = &Data{lib: v.lib, val: carg2Arg1}
+			}
+			carg2P2 := carg2Frame.X[3]&1 != 0
+			handler(&NWConnectionGroupMessage{lib: v.lib, val: carg2Arg0}, carg2Opt1, carg2P2)
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		lentClosures = append(lentClosures, carg2)
+		carg2Arg.Lo, carg2Arg.Hi = carg2.Function(), carg2.Context()
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(maximumMessageSize)),
+		swiftcall.Bool(rejectOversizedMessages),
+		carg2Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// SetReceiveHandlerDefault calls Swift method NWConnectionGroup.setReceiveHandler(maximumMessageSize:rejectOversizedMessages:handler:) with defaults.
+//
+// Sets a handler that receives inbound messages from members of the group.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/network/nwconnectiongroup/setreceivehandler%28maximummessagesize:rejectoversizedmessages:handler:%29 for the Swift documentation.
+//
+// handler receives a copy of the Swift argument that is destroyed when handler returns. Swift may call handler after this call returns.
+func (v *NWConnectionGroup) SetReceiveHandlerDefault(handler func(*NWConnectionGroupMessage, *Data, bool)) {
+	var _swiftDefault0 int64 = 9223372036854775807
+	var _swiftDefault1 bool = true
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionGroupSetReceiveHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	carg2Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if handler != nil {
+		carg2Type0, err := v.lib.lib.TypeByAccessor("$s7Network17NWConnectionGroupC7MessageCMa")
+		if err != nil {
+			return
+		}
+		carg2Type1, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+		if err != nil {
+			return
+		}
+		carg2RT, err := v.lib.lib.Runtime()
+		if err != nil {
+			return
+		}
+		carg2OptType1, err := carg2RT.OptionalType(carg2Type1)
+		if err != nil {
+			return
+		}
+		carg2, err := swiftclosure.LendEscapingFrameFunc(func(carg2Frame *swiftclosure.Frame) error {
+			if carg2Type0.Layout().Size > 8 {
+				return fmt.Errorf("swiftgen: NWConnectionGroupMessage callback argument exceeds its witnessed registers")
+			}
+			carg2Src0 := unsafe.Pointer(new([1]uint64))
+			*(*uint64)(unsafe.Add(carg2Src0, 0)) = uint64(carg2Frame.X[0])
+			carg2Arg0, err := v.lib.lib.NewValue(carg2Type0, func(dst unsafe.Pointer) error { return carg2Type0.Copy(dst, carg2Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg2Arg0.Close()
+			if carg2OptType1.Layout().Size > 16 {
+				return fmt.Errorf("swiftgen: Data callback argument exceeds its witnessed registers")
+			}
+			carg2Src1 := unsafe.Pointer(new([2]uint64))
+			*(*uint64)(unsafe.Add(carg2Src1, 0)) = uint64(carg2Frame.X[1])
+			*(*uint64)(unsafe.Add(carg2Src1, 8)) = uint64(carg2Frame.X[2])
+			var carg2Opt1 *Data
+			carg2Tag1, err := carg2Type1.SinglePayloadTag(carg2Src1, 1)
+			if err != nil {
+				return err
+			}
+			if carg2Tag1 == 0 {
+				carg2Arg1, err := v.lib.lib.NewValue(carg2Type1, func(dst unsafe.Pointer) error { return carg2Type1.Copy(dst, carg2Src1) })
+				if err != nil {
+					return err
+				}
+				defer carg2Arg1.Close()
+				carg2Opt1 = &Data{lib: v.lib, val: carg2Arg1}
+			}
+			carg2P2 := carg2Frame.X[3]&1 != 0
+			handler(&NWConnectionGroupMessage{lib: v.lib, val: carg2Arg0}, carg2Opt1, carg2P2)
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		lentClosures = append(lentClosures, carg2)
+		carg2Arg.Lo, carg2Arg.Hi = carg2.Function(), carg2.Context()
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(_swiftDefault0)),
+		swiftcall.Bool(_swiftDefault1),
+		carg2Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWConnectionGroup.newConnectionHandler set
+var planNWConnectionGroupSetNewConnectionHandler = swiftcall.Plan{
+	Symbol: "$s7Network17NWConnectionGroupC20newConnectionHandleryAA0B0CcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetNewConnectionHandler writes Swift property NWConnectionGroup.newConnectionHandler.
+//
+// Introduced in macOS 12.0.
+//
+// See https://developer.apple.com/documentation/network/nwconnectiongroup/newconnectionhandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWConnectionGroup) SetNewConnectionHandler(newValue func(*NWConnection)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionGroupSetNewConnectionHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionCMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Type0.Layout().Size > 8 {
+				return fmt.Errorf("swiftgen: NWConnection callback argument exceeds its witnessed registers")
+			}
+			carg0Src0 := unsafe.Pointer(new([1]uint64))
+			*(*uint64)(unsafe.Add(carg0Src0, 0)) = uint64(carg0Frame.X[0])
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWConnection{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWConnectionGroup.reinsert(connection:)

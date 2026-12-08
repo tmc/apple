@@ -937,6 +937,106 @@ func (l *Library) enumTagNWParametersServiceClass(e NWParametersServiceClass) (u
 	}
 }
 
+// NWPathLinkQualityType exposes static Swift Network.NWPath.LinkQuality members on a specific [Library].
+type NWPathLinkQualityType struct {
+	lib *Library
+}
+
+// NWPathLinkQuality returns the static namespace for Swift Network.NWPath.LinkQuality.
+func (l *Library) NWPathLinkQuality() NWPathLinkQualityType {
+	return NWPathLinkQualityType{lib: l}
+}
+
+// NWPathLinkQuality represents the Swift Network.NWPath.LinkQuality enum.
+//
+// # Represents the link quality measurement of the link layer network attachment
+//
+// Use this value to tune initial values for algorithms that can scale with the capabilities of the network. Do not use this value to gate connection attempts or to override adjustments that would be made based on actual network performance.
+//
+// # Enumeration Cases
+//
+//   - NWPath.LinkQuality.good
+//   - NWPath.LinkQuality.minimal
+//   - NWPath.LinkQuality.moderate
+//   - NWPath.LinkQuality.unknown
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum for the Swift documentation.
+type NWPathLinkQuality uint8
+
+const (
+	// NWPathLinkQualityUnknown represents the Swift unknown case.
+	//
+	// No link quality measurement is available
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/unknown for the Swift documentation.
+	NWPathLinkQualityUnknown NWPathLinkQuality = iota
+	// NWPathLinkQualityMinimal represents the Swift minimal case.
+	//
+	// Link quality is minimal
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/minimal for the Swift documentation.
+	NWPathLinkQualityMinimal
+	// NWPathLinkQualityModerate represents the Swift moderate case.
+	//
+	// Link quality is moderate
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/moderate for the Swift documentation.
+	NWPathLinkQualityModerate
+	// NWPathLinkQualityGood represents the Swift good case.
+	//
+	// Link quality is good
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/good for the Swift documentation.
+	NWPathLinkQualityGood
+)
+
+// String returns the Swift case name of e.
+func (e NWPathLinkQuality) String() string {
+	switch e {
+	case NWPathLinkQualityUnknown:
+		return "unknown"
+	case NWPathLinkQualityMinimal:
+		return "minimal"
+	case NWPathLinkQualityModerate:
+		return "moderate"
+	case NWPathLinkQualityGood:
+		return "good"
+	default:
+		return fmt.Sprintf("NWPathLinkQuality(%d)", uint8(e))
+	}
+}
+
+func (l *Library) enumTagNWPathLinkQuality(e NWPathLinkQuality) (uint32, error) {
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	switch e {
+	case NWPathLinkQualityUnknown:
+		return l.lib.EnumCaseTag("$s7Network6NWPathV11LinkQualityO7unknownyA2EmFWC")
+	case NWPathLinkQualityMinimal:
+		return l.lib.EnumCaseTag("$s7Network6NWPathV11LinkQualityO7minimalyA2EmFWC")
+	case NWPathLinkQualityModerate:
+		return l.lib.EnumCaseTag("$s7Network6NWPathV11LinkQualityO8moderateyA2EmFWC")
+	case NWPathLinkQualityGood:
+		return l.lib.EnumCaseTag("$s7Network6NWPathV11LinkQualityO4goodyA2EmFWC")
+	default:
+		return 0, fmt.Errorf("network: invalid NWPathLinkQuality value %d", uint8(e))
+	}
+}
+
 // NWPathStatusType exposes static Swift Network.NWPath.Status members on a specific [Library].
 type NWPathStatusType struct {
 	lib *Library
@@ -1954,6 +2054,227 @@ func (l *Library) enumTagNWProtocolWebSocketVersion(e NWProtocolWebSocketVersion
 	}
 }
 
+// QUICStreamDirectionalityType exposes static Swift Network.QUICStream.Directionality members on a specific [Library].
+type QUICStreamDirectionalityType struct {
+	lib *Library
+}
+
+// QUICStreamDirectionality returns the static namespace for Swift Network.QUICStream.Directionality.
+func (l *Library) QUICStreamDirectionality() QUICStreamDirectionalityType {
+	return QUICStreamDirectionalityType{lib: l}
+}
+
+// QUICStreamDirectionality represents the Swift Network.QUICStream.Directionality enum.
+//
+// # Enumeration Cases
+//
+//   - QUICStream.Directionality.bidirectional
+//   - QUICStream.Directionality.unidirectional
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/network/quicstream/directionality for the Swift documentation.
+type QUICStreamDirectionality uint8
+
+const (
+	// QUICStreamDirectionalityUnidirectional represents the Swift unidirectional case.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/quicstream/directionality/unidirectional for the Swift documentation.
+	QUICStreamDirectionalityUnidirectional QUICStreamDirectionality = iota
+	// QUICStreamDirectionalityBidirectional represents the Swift bidirectional case.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/quicstream/directionality/bidirectional for the Swift documentation.
+	QUICStreamDirectionalityBidirectional
+)
+
+// String returns the Swift case name of e.
+func (e QUICStreamDirectionality) String() string {
+	switch e {
+	case QUICStreamDirectionalityUnidirectional:
+		return "unidirectional"
+	case QUICStreamDirectionalityBidirectional:
+		return "bidirectional"
+	default:
+		return fmt.Sprintf("QUICStreamDirectionality(%d)", uint8(e))
+	}
+}
+
+func (l *Library) enumTagQUICStreamDirectionality(e QUICStreamDirectionality) (uint32, error) {
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	switch e {
+	case QUICStreamDirectionalityUnidirectional:
+		return l.lib.EnumCaseTag("$s7Network10QUICStreamV14DirectionalityO14unidirectionalyA2EmFWC")
+	case QUICStreamDirectionalityBidirectional:
+		return l.lib.EnumCaseTag("$s7Network10QUICStreamV14DirectionalityO13bidirectionalyA2EmFWC")
+	default:
+		return 0, fmt.Errorf("network: invalid QUICStreamDirectionality value %d", uint8(e))
+	}
+}
+
+// QUICStreamInitiatorType exposes static Swift Network.QUICStream.Initiator members on a specific [Library].
+type QUICStreamInitiatorType struct {
+	lib *Library
+}
+
+// QUICStreamInitiator returns the static namespace for Swift Network.QUICStream.Initiator.
+func (l *Library) QUICStreamInitiator() QUICStreamInitiatorType {
+	return QUICStreamInitiatorType{lib: l}
+}
+
+// QUICStreamInitiator represents the Swift Network.QUICStream.Initiator enum.
+//
+// # Enumeration Cases
+//
+//   - QUICStream.Initiator.client
+//   - QUICStream.Initiator.server
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/network/quicstream/initiator for the Swift documentation.
+type QUICStreamInitiator uint8
+
+const (
+	// QUICStreamInitiatorClient represents the Swift client case.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/quicstream/initiator/client for the Swift documentation.
+	QUICStreamInitiatorClient QUICStreamInitiator = iota
+	// QUICStreamInitiatorServer represents the Swift server case.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/quicstream/initiator/server for the Swift documentation.
+	QUICStreamInitiatorServer
+)
+
+// String returns the Swift case name of e.
+func (e QUICStreamInitiator) String() string {
+	switch e {
+	case QUICStreamInitiatorClient:
+		return "client"
+	case QUICStreamInitiatorServer:
+		return "server"
+	default:
+		return fmt.Sprintf("QUICStreamInitiator(%d)", uint8(e))
+	}
+}
+
+func (l *Library) enumTagQUICStreamInitiator(e QUICStreamInitiator) (uint32, error) {
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	switch e {
+	case QUICStreamInitiatorClient:
+		return l.lib.EnumCaseTag("$s7Network10QUICStreamV9InitiatorO6clientyA2EmFWC")
+	case QUICStreamInitiatorServer:
+		return l.lib.EnumCaseTag("$s7Network10QUICStreamV9InitiatorO6serveryA2EmFWC")
+	default:
+		return 0, fmt.Errorf("network: invalid QUICStreamInitiator value %d", uint8(e))
+	}
+}
+
+// TLSPeerAuthenticationType exposes static Swift Network.TLS.PeerAuthentication members on a specific [Library].
+type TLSPeerAuthenticationType struct {
+	lib *Library
+}
+
+// TLSPeerAuthentication returns the static namespace for Swift Network.TLS.PeerAuthentication.
+func (l *Library) TLSPeerAuthentication() TLSPeerAuthenticationType {
+	return TLSPeerAuthenticationType{lib: l}
+}
+
+// TLSPeerAuthentication represents the Swift Network.TLS.PeerAuthentication enum.
+//
+// PeerAuthentication specifies how to authenticate the peer end of the connection.
+//
+// For clients, the default is none. For servers, the default is required.
+//
+// # Enumeration Cases
+//
+//   - TLS.PeerAuthentication.none
+//   - TLS.PeerAuthentication.optional
+//   - TLS.PeerAuthentication.required
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/network/tls/peerauthentication for the Swift documentation.
+type TLSPeerAuthentication uint8
+
+const (
+	// TLSPeerAuthenticationNone represents the Swift none case.
+	//
+	// Do not authenticate the peer.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/tls/peerauthentication/none for the Swift documentation.
+	TLSPeerAuthenticationNone TLSPeerAuthentication = iota
+	// TLSPeerAuthenticationOptional represents the Swift optional case.
+	//
+	// Requests the peer certificate, but if none is provided, proceed with the connection.
+	//
+	// This is for servers. Clients will ignore this option.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/tls/peerauthentication/optional for the Swift documentation.
+	TLSPeerAuthenticationOptional
+	// TLSPeerAuthenticationRequired represents the Swift required case.
+	//
+	// Always authenticate the peer.
+	//
+	// Introduced in macOS 26.0.
+	//
+	// See https://developer.apple.com/documentation/network/tls/peerauthentication/required for the Swift documentation.
+	TLSPeerAuthenticationRequired
+)
+
+// String returns the Swift case name of e.
+func (e TLSPeerAuthentication) String() string {
+	switch e {
+	case TLSPeerAuthenticationNone:
+		return "none"
+	case TLSPeerAuthenticationOptional:
+		return "optional"
+	case TLSPeerAuthenticationRequired:
+		return "required"
+	default:
+		return fmt.Sprintf("TLSPeerAuthentication(%d)", uint8(e))
+	}
+}
+
+func (l *Library) enumTagTLSPeerAuthentication(e TLSPeerAuthentication) (uint32, error) {
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	switch e {
+	case TLSPeerAuthenticationNone:
+		return l.lib.EnumCaseTag("$s7Network3TLSV18PeerAuthenticationO4noneyA2EmFWC")
+	case TLSPeerAuthenticationOptional:
+		return l.lib.EnumCaseTag("$s7Network3TLSV18PeerAuthenticationO8optionalyA2EmFWC")
+	case TLSPeerAuthenticationRequired:
+		return l.lib.EnumCaseTag("$s7Network3TLSV18PeerAuthenticationO8requiredyA2EmFWC")
+	default:
+		return 0, fmt.Errorf("network: invalid TLSPeerAuthentication value %d", uint8(e))
+	}
+}
+
 // IPv6Address.Scope.init?(rawValue:)
 var planIPv6AddressScopeTypeNewRawValue = swiftcall.Plan{
 	Symbol: "$s7Network11IPv6AddressV5ScopeO8rawValueAESgs5UInt8V_tcfC", IndirectResult: true,
@@ -2299,6 +2620,47 @@ func (v NWParametersServiceClass) HashValue() (int, error) {
 		return 0, err
 	}
 	selfType, err := l.lib.TypeByAccessor("$s7Network12NWParametersC12ServiceClassOMa")
+	if err != nil {
+		return 0, err
+	}
+	self, err := swiftruntime.NewManagedValue(selfType)
+	if err != nil {
+		return 0, err
+	}
+	if err := self.InjectEnumTag(tag); err != nil {
+		self.Discard()
+		return 0, err
+	}
+	defer self.Destroy()
+	res, err := bp.Execute(uintptr(self.Pointer()), 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
+// NWPath.LinkQuality.hashValue
+var planNWPathLinkQualityHashValue = swiftcall.Plan{Symbol: "$s7Network6NWPathV11LinkQualityO9hashValueSivg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
+
+// HashValue reads Swift property NWPath.LinkQuality.hashValue.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v NWPathLinkQuality) HashValue() (int, error) {
+	l := Default()
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	tag, err := l.enumTagNWPathLinkQuality(v)
+	if err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planNWPathLinkQualityHashValue)
+	if err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	selfType, err := l.lib.TypeByAccessor("$s7Network6NWPathV11LinkQualityOMa")
 	if err != nil {
 		return 0, err
 	}
@@ -2789,6 +3151,129 @@ func (v NWProtocolWebSocketVersion) HashValue() (int, error) {
 		return 0, err
 	}
 	selfType, err := l.lib.TypeByAccessor("$s7Network19NWProtocolWebSocketC7VersionOMa")
+	if err != nil {
+		return 0, err
+	}
+	self, err := swiftruntime.NewManagedValue(selfType)
+	if err != nil {
+		return 0, err
+	}
+	if err := self.InjectEnumTag(tag); err != nil {
+		self.Discard()
+		return 0, err
+	}
+	defer self.Destroy()
+	res, err := bp.Execute(uintptr(self.Pointer()), 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
+// QUICStream.Directionality.hashValue
+var planQUICStreamDirectionalityHashValue = swiftcall.Plan{Symbol: "$s7Network10QUICStreamV14DirectionalityO9hashValueSivg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
+
+// HashValue reads Swift property QUICStream.Directionality.hashValue.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v QUICStreamDirectionality) HashValue() (int, error) {
+	l := Default()
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	tag, err := l.enumTagQUICStreamDirectionality(v)
+	if err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planQUICStreamDirectionalityHashValue)
+	if err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	selfType, err := l.lib.TypeByAccessor("$s7Network10QUICStreamV14DirectionalityOMa")
+	if err != nil {
+		return 0, err
+	}
+	self, err := swiftruntime.NewManagedValue(selfType)
+	if err != nil {
+		return 0, err
+	}
+	if err := self.InjectEnumTag(tag); err != nil {
+		self.Discard()
+		return 0, err
+	}
+	defer self.Destroy()
+	res, err := bp.Execute(uintptr(self.Pointer()), 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
+// QUICStream.Initiator.hashValue
+var planQUICStreamInitiatorHashValue = swiftcall.Plan{Symbol: "$s7Network10QUICStreamV9InitiatorO9hashValueSivg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
+
+// HashValue reads Swift property QUICStream.Initiator.hashValue.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v QUICStreamInitiator) HashValue() (int, error) {
+	l := Default()
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	tag, err := l.enumTagQUICStreamInitiator(v)
+	if err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planQUICStreamInitiatorHashValue)
+	if err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	selfType, err := l.lib.TypeByAccessor("$s7Network10QUICStreamV9InitiatorOMa")
+	if err != nil {
+		return 0, err
+	}
+	self, err := swiftruntime.NewManagedValue(selfType)
+	if err != nil {
+		return 0, err
+	}
+	if err := self.InjectEnumTag(tag); err != nil {
+		self.Discard()
+		return 0, err
+	}
+	defer self.Destroy()
+	res, err := bp.Execute(uintptr(self.Pointer()), 0, nil)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
+// TLS.PeerAuthentication.hashValue
+var planTLSPeerAuthenticationHashValue = swiftcall.Plan{Symbol: "$s7Network3TLSV18PeerAuthenticationO9hashValueSivg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
+
+// HashValue reads Swift property TLS.PeerAuthentication.hashValue.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v TLSPeerAuthentication) HashValue() (int, error) {
+	l := Default()
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	tag, err := l.enumTagTLSPeerAuthentication(v)
+	if err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planTLSPeerAuthenticationHashValue)
+	if err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	selfType, err := l.lib.TypeByAccessor("$s7Network3TLSV18PeerAuthenticationOMa")
 	if err != nil {
 		return 0, err
 	}

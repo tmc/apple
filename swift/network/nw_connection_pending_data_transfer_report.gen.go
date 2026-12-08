@@ -5,7 +5,13 @@
 package network
 
 import (
+	"fmt"
+	"runtime"
+	"unsafe"
+
 	"github.com/tmc/swiftgo"
+	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -84,4 +90,83 @@ func (v *NWConnectionPendingDataTransferReport) SwiftType() (swiftruntime.Type, 
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// NWConnection.PendingDataTransferReport.collect(queue:completion:)
+var planNWConnectionPendingDataTransferReportCollect = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC25PendingDataTransferReportC7collect5queue10completionySo012OS_dispatch_H0C_yAC0deF0VctFTj", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// Collect calls Swift method NWConnection.PendingDataTransferReport.collect(queue:completion:).
+//
+// Stops an outstanding data transfer report and delivers the result.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/pendingdatatransferreport/collect%28queue:completion:%29 for the Swift documentation.
+//
+// completion receives a copy of the Swift argument that is destroyed when completion returns. Swift may call completion after this call returns.
+func (v *NWConnectionPendingDataTransferReport) Collect(queue *DispatchQueue, completion func(*NWConnectionDataTransferReport)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionPendingDataTransferReportCollect)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	varg0, err := v.lib.valArgDirect(queue.SwiftValue(), planNWConnectionPendingDataTransferReportCollect.Args[0])
+	if err != nil {
+		return
+	}
+	if completion == nil {
+		return
+	}
+	carg1Type0, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionC18DataTransferReportVMa")
+	if err != nil {
+		return
+	}
+	carg1, err := swiftclosure.LendEscapingFrameFunc(func(carg1Frame *swiftclosure.Frame) error {
+		if carg1Frame.X[0] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg1Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg1Frame.X[0]))
+		carg1Arg0, err := v.lib.lib.NewValue(carg1Type0, func(dst unsafe.Pointer) error { return carg1Type0.Copy(dst, carg1Src0) })
+		if err != nil {
+			return err
+		}
+		defer carg1Arg0.Close()
+		completion(&NWConnectionDataTransferReport{lib: v.lib, val: carg1Arg0})
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg1)
+	args := []swiftcall.Arg{
+		varg0,
+		{Lo: carg1.Function(), Hi: carg1.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	runtime.KeepAlive(queue.val)
+	if err != nil {
+		return
+	}
 }

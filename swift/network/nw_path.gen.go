@@ -484,31 +484,6 @@ func (v *NWPath) UsesInterfaceType(typeArg NWInterfaceInterfaceType) bool {
 	return res.R1&1 != 0
 }
 
-// NWPath.linkQuality
-var planNWPathLinkQuality = swiftcall.Plan{Symbol: "$s7Network6NWPathV11linkQualityAC04LinkD0Ovg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
-
-// LinkQuality reads Swift property NWPath.linkQuality.
-//
-// # Represents the link quality measurement of the link layer network attachment
-//
-// Use this value to tune initial values for algorithms that can scale with the capabilities of the network. Do not use this value to gate connection attempts or to override adjustments that would be made based on actual network performance.
-//
-// See https://developer.apple.com/documentation/network/nwpath/linkquality-swift.property for the Swift documentation.
-// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (v *NWPath) LinkQuality() (*NWPathLinkQuality, error) {
-	if v == nil || v.val == nil {
-		return nil, swiftgo.ErrClosed
-	}
-	if !swiftgo.MacOSAtLeast(26, 0) {
-		return nil, swiftgo.ErrUnavailable
-	}
-	res, err := v.lib.lib.CallValueOn(v.val, false, planNWPathLinkQuality, "$s7Network6NWPathV11LinkQualityOMa", 0)
-	if err != nil {
-		return nil, err
-	}
-	return &NWPathLinkQuality{lib: v.lib, val: res}, nil
-}
-
 // Equal calls the corresponding Swift operator.
 func (v *NWPath) Equal(rhs *NWPath) (bool, error) {
 	if v == nil || v.val == nil {

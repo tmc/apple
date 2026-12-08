@@ -11,6 +11,7 @@ import (
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -213,6 +214,90 @@ func (v *NWConnection) State() *NWConnectionState {
 	return &NWConnectionState{lib: v.lib, val: retVal}
 }
 
+// NWConnection.stateUpdateHandler set
+var planNWConnectionSetStateUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC18stateUpdateHandleryAC5StateOcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetStateUpdateHandler writes Swift property NWConnection.stateUpdateHandler.
+//
+// A handler that receives connection state updates.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/stateupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWConnection) SetStateUpdateHandler(newValue func(*NWConnectionState)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionSetStateUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionC5StateOMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWConnectionState{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
 // NWConnection.maximumDatagramSize
 var planNWConnectionMaximumDatagramSize = swiftcall.Plan{Symbol: "$s7Network12NWConnectionC19maximumDatagramSizeSivg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
 
@@ -281,6 +366,224 @@ func (v *NWConnection) CurrentPath() *NWPath {
 		return nil
 	}
 	return &NWPath{lib: v.lib, val: retVal}
+}
+
+// NWConnection.pathUpdateHandler set
+var planNWConnectionSetPathUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC17pathUpdateHandleryAA6NWPathVcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetPathUpdateHandler writes Swift property NWConnection.pathUpdateHandler.
+//
+// A handler that receives network path updates.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/pathupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWConnection) SetPathUpdateHandler(newValue func(*NWPath)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionSetPathUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network6NWPathVMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWPath{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWConnection.viabilityUpdateHandler set
+var planNWConnectionSetViabilityUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC22viabilityUpdateHandlerySbcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetViabilityUpdateHandler writes Swift property NWConnection.viabilityUpdateHandler.
+//
+// A handler that receives updates when data can be sent and received.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/viabilityupdatehandler for the Swift documentation.
+func (v *NWConnection) SetViabilityUpdateHandler(newValue func(bool)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionSetViabilityUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		var err error
+		carg0, err = swiftclosure.LendEscapingIntArgFunc(func(word int) int { newValue(word&1 != 0); return 0 })
+		if err != nil {
+			return
+		}
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWConnection.betterPathUpdateHandler set
+var planNWConnectionSetBetterPathUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC23betterPathUpdateHandlerySbcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetBetterPathUpdateHandler writes Swift property NWConnection.betterPathUpdateHandler.
+//
+// A handler that receives updates when an alternative network path is preferred over the current path.
+//
+// Better path events are an indication that a more preferable network path is available. If you can migrate your work to a new connection, try establishing a new connection. Once that new connection is ready, cancel the original connection.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/betterpathupdatehandler for the Swift documentation.
+func (v *NWConnection) SetBetterPathUpdateHandler(newValue func(bool)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionSetBetterPathUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		var err error
+		carg0, err = swiftclosure.LendEscapingIntArgFunc(func(word int) int { newValue(word&1 != 0); return 0 })
+		if err != nil {
+			return
+		}
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWConnection.endpoint
@@ -750,6 +1053,304 @@ func (v *NWConnection) Restart() {
 	}
 }
 
+// NWConnection.receive(minimumIncompleteLength:maximumLength:completion:)
+var planNWConnectionReceive = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC7receive23minimumIncompleteLength07maximumF010completionySi_Siy10Foundation4DataVSg_AC14ContentContextCSgSbAA7NWErrorOSgtctF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// Receive calls Swift method NWConnection.receive(minimumIncompleteLength:maximumLength:completion:).
+//
+// Schedules a single receive completion handler, with a range indicating how many bytes the handler can receive at one time.
+//
+// # Swift parameters
+//
+//   - minimumIncompleteLength: The minimum length to receive from the connection, until the content is complete.
+//   - maximumLength: The maximum length to receive from the connection in a single completion.
+//   - completion: A receive completion is invoked exactly once for a call to receive. The completion indicates that the requested content has been received (in which case the content is delivered), or that an error has occurred. The completion delivers the received content, which may be nil if the message is complete or an error occurred, the message context, a flag indicating if the message is complete, and any associated error.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/receive%28minimumincompletelength:maximumlength:completion:%29 for the Swift documentation.
+//
+// completion receives a copy of the Swift argument that is destroyed when completion returns. Swift may call completion after this call returns.
+func (v *NWConnection) Receive(minimumIncompleteLength int, maximumLength int, completion func(*Data, *NWConnectionContentContext, bool, *NWError)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionReceive)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	if completion == nil {
+		return
+	}
+	carg2Type0, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+	if err != nil {
+		return
+	}
+	carg2Type1, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionC14ContentContextCMa")
+	if err != nil {
+		return
+	}
+	carg2Type3, err := v.lib.lib.TypeByAccessor("$s7Network7NWErrorOMa")
+	if err != nil {
+		return
+	}
+	carg2RT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	carg2OptType0, err := carg2RT.OptionalType(carg2Type0)
+	if err != nil {
+		return
+	}
+	carg2OptType1, err := carg2RT.OptionalType(carg2Type1)
+	if err != nil {
+		return
+	}
+	carg2, err := swiftclosure.LendEscapingFrameFunc(func(carg2Frame *swiftclosure.Frame) error {
+		if carg2OptType0.Layout().Size > 16 {
+			return fmt.Errorf("swiftgen: Data callback argument exceeds its witnessed registers")
+		}
+		carg2Src0 := unsafe.Pointer(new([2]uint64))
+		*(*uint64)(unsafe.Add(carg2Src0, 0)) = uint64(carg2Frame.X[0])
+		*(*uint64)(unsafe.Add(carg2Src0, 8)) = uint64(carg2Frame.X[1])
+		var carg2Opt0 *Data
+		carg2Tag0, err := carg2Type0.SinglePayloadTag(carg2Src0, 1)
+		if err != nil {
+			return err
+		}
+		if carg2Tag0 == 0 {
+			carg2Arg0, err := v.lib.lib.NewValue(carg2Type0, func(dst unsafe.Pointer) error { return carg2Type0.Copy(dst, carg2Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg2Arg0.Close()
+			carg2Opt0 = &Data{lib: v.lib, val: carg2Arg0}
+		}
+		if carg2OptType1.Layout().Size > 8 {
+			return fmt.Errorf("swiftgen: NWConnectionContentContext callback argument exceeds its witnessed registers")
+		}
+		carg2Src1 := unsafe.Pointer(new([1]uint64))
+		*(*uint64)(unsafe.Add(carg2Src1, 0)) = uint64(carg2Frame.X[2])
+		var carg2Opt1 *NWConnectionContentContext
+		carg2Tag1, err := carg2Type1.SinglePayloadTag(carg2Src1, 1)
+		if err != nil {
+			return err
+		}
+		if carg2Tag1 == 0 {
+			carg2Arg1, err := v.lib.lib.NewValue(carg2Type1, func(dst unsafe.Pointer) error { return carg2Type1.Copy(dst, carg2Src1) })
+			if err != nil {
+				return err
+			}
+			defer carg2Arg1.Close()
+			carg2Opt1 = &NWConnectionContentContext{lib: v.lib, val: carg2Arg1}
+		}
+		carg2P2 := carg2Frame.X[3]&1 != 0
+		if carg2Frame.X[4] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg2Src3 := *(*unsafe.Pointer)(unsafe.Pointer(&carg2Frame.X[4]))
+		var carg2Opt3 *NWError
+		carg2Tag3, err := carg2Type3.SinglePayloadTag(carg2Src3, 1)
+		if err != nil {
+			return err
+		}
+		if carg2Tag3 == 0 {
+			carg2Arg3, err := v.lib.lib.NewValue(carg2Type3, func(dst unsafe.Pointer) error { return carg2Type3.Copy(dst, carg2Src3) })
+			if err != nil {
+				return err
+			}
+			defer carg2Arg3.Close()
+			carg2Opt3 = &NWError{lib: v.lib, val: carg2Arg3}
+		}
+		completion(carg2Opt0, carg2Opt1, carg2P2, carg2Opt3)
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg2)
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(minimumIncompleteLength)),
+		swiftcall.Int(uintptr(maximumLength)),
+		{Lo: carg2.Function(), Hi: carg2.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
+// NWConnection.receiveMessage(completion:)
+var planNWConnectionReceiveMessage = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC14receiveMessage10completionyy10Foundation4DataVSg_AC14ContentContextCSgSbAA7NWErrorOSgtc_tF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// ReceiveMessage calls Swift method NWConnection.receiveMessage(completion:).
+//
+// Schedules a single receive completion handler for a complete message, as opposed to a range of bytes.
+//
+// Receiving messages allows you to deal with complete datagrams or application-layer messages without needing to reconstruct a stream.
+//
+// If you are using UDP, receiving a message will deliver a single datagram.
+//
+// If you request to receive a message on a protocol that is otherwise an unbounded bytestream, like TCP or TLS, note that this will not deliver any data until the stream is closed by the peer.
+//
+// In order to use messages on top of a bytestream protocol, add a protocol such as NWProtocolWebSocket or a custom NWProtocolFramer to your protocol stack.
+//
+// # Swift parameters
+//
+//   - completion: A receive completion is invoked exactly once for a call to receive. The completion indicates that the requested content has been received (in which case the content is delivered), or that an error has occurred. The completion delivers the received content, which may be nil if the message is complete or an error occurred, the message context, a flag indicating if the message is complete, and any associated error.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/receivemessage%28completion:%29 for the Swift documentation.
+//
+// completion receives a copy of the Swift argument that is destroyed when completion returns. Swift may call completion after this call returns.
+func (v *NWConnection) ReceiveMessage(completion func(*Data, *NWConnectionContentContext, bool, *NWError)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionReceiveMessage)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	if completion == nil {
+		return
+	}
+	carg0Type0, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+	if err != nil {
+		return
+	}
+	carg0Type1, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionC14ContentContextCMa")
+	if err != nil {
+		return
+	}
+	carg0Type3, err := v.lib.lib.TypeByAccessor("$s7Network7NWErrorOMa")
+	if err != nil {
+		return
+	}
+	carg0RT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	carg0OptType0, err := carg0RT.OptionalType(carg0Type0)
+	if err != nil {
+		return
+	}
+	carg0OptType1, err := carg0RT.OptionalType(carg0Type1)
+	if err != nil {
+		return
+	}
+	carg0, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+		if carg0OptType0.Layout().Size > 16 {
+			return fmt.Errorf("swiftgen: Data callback argument exceeds its witnessed registers")
+		}
+		carg0Src0 := unsafe.Pointer(new([2]uint64))
+		*(*uint64)(unsafe.Add(carg0Src0, 0)) = uint64(carg0Frame.X[0])
+		*(*uint64)(unsafe.Add(carg0Src0, 8)) = uint64(carg0Frame.X[1])
+		var carg0Opt0 *Data
+		carg0Tag0, err := carg0Type0.SinglePayloadTag(carg0Src0, 1)
+		if err != nil {
+			return err
+		}
+		if carg0Tag0 == 0 {
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			carg0Opt0 = &Data{lib: v.lib, val: carg0Arg0}
+		}
+		if carg0OptType1.Layout().Size > 8 {
+			return fmt.Errorf("swiftgen: NWConnectionContentContext callback argument exceeds its witnessed registers")
+		}
+		carg0Src1 := unsafe.Pointer(new([1]uint64))
+		*(*uint64)(unsafe.Add(carg0Src1, 0)) = uint64(carg0Frame.X[2])
+		var carg0Opt1 *NWConnectionContentContext
+		carg0Tag1, err := carg0Type1.SinglePayloadTag(carg0Src1, 1)
+		if err != nil {
+			return err
+		}
+		if carg0Tag1 == 0 {
+			carg0Arg1, err := v.lib.lib.NewValue(carg0Type1, func(dst unsafe.Pointer) error { return carg0Type1.Copy(dst, carg0Src1) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg1.Close()
+			carg0Opt1 = &NWConnectionContentContext{lib: v.lib, val: carg0Arg1}
+		}
+		carg0P2 := carg0Frame.X[3]&1 != 0
+		if carg0Frame.X[4] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg0Src3 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[4]))
+		var carg0Opt3 *NWError
+		carg0Tag3, err := carg0Type3.SinglePayloadTag(carg0Src3, 1)
+		if err != nil {
+			return err
+		}
+		if carg0Tag3 == 0 {
+			carg0Arg3, err := v.lib.lib.NewValue(carg0Type3, func(dst unsafe.Pointer) error { return carg0Type3.Copy(dst, carg0Src3) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg3.Close()
+			carg0Opt3 = &NWError{lib: v.lib, val: carg0Arg3}
+		}
+		completion(carg0Opt0, carg0Opt1, carg0P2, carg0Opt3)
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg0)
+	args := []swiftcall.Arg{
+		{Lo: carg0.Function(), Hi: carg0.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
+}
+
 // NWConnection.send(content:contentContext:isComplete:completion:)
 var planNWConnectionSend = swiftcall.Plan{
 	Symbol: "$s7Network12NWConnectionC4send7content0D7Context10isComplete10completionyxSg_AC07ContentE0CSbAC14SendCompletionOt10Foundation12DataProtocolRzlF", Self: swiftcall.SelfPointer,
@@ -848,6 +1449,141 @@ func (v *NWConnection) Send[Content DataProtocol](content SwiftOptional[Content]
 		return err
 	}
 	return nil
+}
+
+// NWConnection.batch(_:)
+var planNWConnectionBatch = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC5batchyyyyXEF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// Batch calls Swift method NWConnection.batch(_:).
+//
+// Defines a block in which calls to send and receive are processed as a batch to improve performance.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/batch%28_:%29 for the Swift documentation.
+func (v *NWConnection) Batch(block func()) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planNWConnectionBatch)
+	if err != nil {
+		return err
+	}
+	var lentLoans []*swiftclosure.Loan
+	if block == nil {
+		return fmt.Errorf("swiftgen: nil action callback")
+	}
+	carg0 := swiftclosure.LendOpaqueFunc(0, func([]byte) []byte { block(); return nil })
+	defer carg0.Return()
+	lentLoans = append(lentLoans, carg0)
+	args := []swiftcall.Arg{
+		{Lo: carg0.Function(), Hi: carg0.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return err
+	}
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return err
+	}
+	for _, ln := range lentLoans {
+		if lErr := ln.Err(); lErr != nil {
+			return lErr
+		}
+	}
+	return nil
+}
+
+// NWConnection.requestEstablishmentReport(queue:completion:)
+var planNWConnectionRequestEstablishmentReport = swiftcall.Plan{
+	Symbol: "$s7Network12NWConnectionC26requestEstablishmentReport5queue10completionySo012OS_dispatch_F0C_yAC0dE0VSgctF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// RequestEstablishmentReport calls Swift method NWConnection.requestEstablishmentReport(queue:completion:).
+//
+// Requests a copy of the connection’s establishment report once the connection is in the ready state.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/network/nwconnection/requestestablishmentreport%28queue:completion:%29 for the Swift documentation.
+//
+// completion receives a copy of the Swift argument that is destroyed when completion returns. Swift may call completion after this call returns.
+func (v *NWConnection) RequestEstablishmentReport(queue *DispatchQueue, completion func(*NWConnectionEstablishmentReport)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWConnectionRequestEstablishmentReport)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	varg0, err := v.lib.valArgDirect(queue.SwiftValue(), planNWConnectionRequestEstablishmentReport.Args[0])
+	if err != nil {
+		return
+	}
+	if completion == nil {
+		return
+	}
+	carg1Type0, err := v.lib.lib.TypeByAccessor("$s7Network12NWConnectionC19EstablishmentReportVMa")
+	if err != nil {
+		return
+	}
+	carg1, err := swiftclosure.LendEscapingFrameFunc(func(carg1Frame *swiftclosure.Frame) error {
+		if carg1Frame.X[0] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg1Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg1Frame.X[0]))
+		var carg1Opt0 *NWConnectionEstablishmentReport
+		carg1Tag0, err := carg1Type0.SinglePayloadTag(carg1Src0, 1)
+		if err != nil {
+			return err
+		}
+		if carg1Tag0 == 0 {
+			carg1Arg0, err := v.lib.lib.NewValue(carg1Type0, func(dst unsafe.Pointer) error { return carg1Type0.Copy(dst, carg1Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg1Arg0.Close()
+			carg1Opt0 = &NWConnectionEstablishmentReport{lib: v.lib, val: carg1Arg0}
+		}
+		completion(carg1Opt0)
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg1)
+	args := []swiftcall.Arg{
+		varg0,
+		{Lo: carg1.Function(), Hi: carg1.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	runtime.KeepAlive(queue.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWConnection.startDataTransferReport()

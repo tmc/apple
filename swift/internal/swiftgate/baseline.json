@@ -154,27 +154,27 @@
     },
     {
       "directory": "network",
-      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
+      "generatorRevision": "8b3eb075e2cf4f7fbafd800c94fe5770871c1e52",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
         {
           "module": "Network",
-          "target": "arm64e-apple-macos26.5",
+          "target": "arm64e-apple-macos27.2",
           "macosFilter": "26.0",
-          "interfaceSHA256": "49884bb84f706b58135928b60d5e9532995c4d657e522f67a48382041086358f",
-          "compiler": "Apple Swift version 6.3.2 effective-5.10 (swiftlang-6.3.2.1.2 clang-2100.0.123.2)"
+          "interfaceSHA256": "c08b0011e360b718ceee23a7f4377f454ef7e67ab69e979eb7fdc4b4e0174c22",
+          "compiler": "Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
         }
       ],
-      "population": 1007,
+      "population": 1034,
       "available": 1000,
       "counts": {
-        "generated": 601,
+        "generated": 594,
         "generated type": 166,
-        "skipped": 233,
-        "unavailable": 7
+        "skipped": 240,
+        "unavailable": 34
       },
-      "matchedOperations": 682
+      "matchedOperations": 676
     },
     {
       "directory": "observation",

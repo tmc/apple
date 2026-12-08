@@ -11,6 +11,7 @@ import (
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -195,6 +196,90 @@ func (v *NWPathMonitor) CurrentPath() *NWPath {
 		return nil
 	}
 	return &NWPath{lib: v.lib, val: retVal}
+}
+
+// NWPathMonitor.pathUpdateHandler set
+var planNWPathMonitorSetPathUpdateHandler = swiftcall.Plan{
+	Symbol: "$s7Network13NWPathMonitorC17pathUpdateHandleryAA0B0VcSgvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetPathUpdateHandler writes Swift property NWPathMonitor.pathUpdateHandler.
+//
+// A handler that receives network path updates.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/network/nwpathmonitor/pathupdatehandler for the Swift documentation.
+//
+// newValue receives a copy of the Swift argument that is destroyed when newValue returns. Swift may call newValue after this call returns.
+func (v *NWPathMonitor) SetPathUpdateHandler(newValue func(*NWPath)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWPathMonitorSetPathUpdateHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	var carg0 *swiftclosure.Escaping
+	carg0Arg := swiftcall.Arg{Kind: swiftcall.KindInt}
+	if newValue != nil {
+		carg0Type0, err := v.lib.lib.TypeByAccessor("$s7Network6NWPathVMa")
+		if err != nil {
+			return
+		}
+		carg0Val, err := swiftclosure.LendEscapingFrameFunc(func(carg0Frame *swiftclosure.Frame) error {
+			if carg0Frame.X[0] == 0 {
+				return fmt.Errorf("swiftgen: nil Swift callback argument")
+			}
+			carg0Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg0Frame.X[0]))
+			carg0Arg0, err := v.lib.lib.NewValue(carg0Type0, func(dst unsafe.Pointer) error { return carg0Type0.Copy(dst, carg0Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg0Arg0.Close()
+			newValue(&NWPath{lib: v.lib, val: carg0Arg0})
+			return nil
+		}, nil)
+		if err != nil {
+			return
+		}
+		carg0 = carg0Val
+		lentClosures = append(lentClosures, carg0)
+		carg0Arg.Lo, carg0Arg.Hi = carg0.Function(), carg0.Context()
+	}
+	args := []swiftcall.Arg{
+		carg0Arg,
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	closureRT, err := v.lib.lib.Runtime()
+	if err != nil {
+		return
+	}
+	args[0].Hi = carg0.RetainContext()
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	if err != nil {
+		closureRT.Release(args[0].Hi)
+	}
+	called = err == nil
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWPathMonitor.start(queue:)

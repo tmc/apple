@@ -11,6 +11,7 @@ import (
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftclosure"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -280,6 +281,93 @@ func (v *NWProtocolWebSocketMetadata) CloseCode() *NWProtocolWebSocketCloseCode 
 		return nil
 	}
 	return &NWProtocolWebSocketCloseCode{lib: v.lib, val: retVal}
+}
+
+// NWProtocolWebSocket.Metadata.setPongHandler(_:handler:)
+var planNWProtocolWebSocketMetadataSetPongHandler = swiftcall.Plan{
+	Symbol: "$s7Network19NWProtocolWebSocketC8MetadataC14setPongHandler_7handlerySo17OS_dispatch_queueC_yAA7NWErrorOSgctFTj", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// SetPongHandler calls Swift method NWProtocolWebSocket.Metadata.setPongHandler(_:handler:).
+//
+// Sets a handler on a Ping message to be invoked when the corresponding Pong message is received.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/network/nwprotocolwebsocket/metadata/setponghandler%28_:handler:%29 for the Swift documentation.
+//
+// handler receives a copy of the Swift argument that is destroyed when handler returns. Swift may call handler after this call returns.
+func (v *NWProtocolWebSocketMetadata) SetPongHandler(queue *DispatchQueue, handler func(*NWError)) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planNWProtocolWebSocketMetadataSetPongHandler)
+	if err != nil {
+		return
+	}
+	called := false
+	var lentClosures []*swiftclosure.Escaping
+	defer func() {
+		for _, c := range lentClosures {
+			if called {
+				c.Detach()
+			} else {
+				c.Close()
+			}
+		}
+	}()
+	varg0, err := v.lib.valArgDirect(queue.SwiftValue(), planNWProtocolWebSocketMetadataSetPongHandler.Args[0])
+	if err != nil {
+		return
+	}
+	if handler == nil {
+		return
+	}
+	carg1Type0, err := v.lib.lib.TypeByAccessor("$s7Network7NWErrorOMa")
+	if err != nil {
+		return
+	}
+	carg1, err := swiftclosure.LendEscapingFrameFunc(func(carg1Frame *swiftclosure.Frame) error {
+		if carg1Frame.X[0] == 0 {
+			return fmt.Errorf("swiftgen: nil Swift callback argument")
+		}
+		carg1Src0 := *(*unsafe.Pointer)(unsafe.Pointer(&carg1Frame.X[0]))
+		var carg1Opt0 *NWError
+		carg1Tag0, err := carg1Type0.SinglePayloadTag(carg1Src0, 1)
+		if err != nil {
+			return err
+		}
+		if carg1Tag0 == 0 {
+			carg1Arg0, err := v.lib.lib.NewValue(carg1Type0, func(dst unsafe.Pointer) error { return carg1Type0.Copy(dst, carg1Src0) })
+			if err != nil {
+				return err
+			}
+			defer carg1Arg0.Close()
+			carg1Opt0 = &NWError{lib: v.lib, val: carg1Arg0}
+		}
+		handler(carg1Opt0)
+		return nil
+	}, nil)
+	if err != nil {
+		return
+	}
+	lentClosures = append(lentClosures, carg1)
+	args := []swiftcall.Arg{
+		varg0,
+		{Lo: carg1.Function(), Hi: carg1.Context(), Kind: swiftcall.KindInt},
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return
+	}
+	called = true
+	_, err = bp.Execute(*(*uintptr)(selfPtr), 0, args)
+	runtime.KeepAlive(v.val)
+	runtime.KeepAlive(queue.val)
+	if err != nil {
+		return
+	}
 }
 
 // NWProtocolWebSocket.Metadata.selectedSubprotocol
