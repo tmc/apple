@@ -9,22 +9,16 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/swift/foundation"
 	"github.com/tmc/apple/swift/network"
 )
 
 func newTestDispatchQueue(t *testing.T, label string) *network.DispatchQueue {
 	t.Helper()
-	sym, err := purego.Dlsym(purego.RTLD_DEFAULT, "dispatch_queue_create")
-	if err != nil {
-		t.Fatalf("dlsym dispatch_queue_create: %v", err)
-	}
-	var create func(label string, attr uintptr) uintptr
-	purego.RegisterFunc(&create, sym)
-	raw := create(label, 0)
+	raw := uintptr(dispatch.QueueCreate(label).ID())
 	if raw == 0 {
-		t.Fatal("dispatch_queue_create returned nil")
+		t.Fatal("dispatch.QueueCreate returned nil")
 	}
 	lib := network.Default()
 	qType, err := lib.DispatchQueue().SwiftType()
