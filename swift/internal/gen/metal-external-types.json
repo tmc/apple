@@ -13,7 +13,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTL4BinaryFunction"
+    "goType": "MTL4BinaryFunction",
+    "constructor": "MTL4BinaryFunctionObjectFromID"
   },
   {
     "swiftName": "Metal.MTL4BinaryFunctionDescriptor",
@@ -123,7 +124,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTL4MachineLearningPipelineState"
+    "goType": "MTL4MachineLearningPipelineState",
+    "constructor": "MTL4MachineLearningPipelineStateObjectFromID"
   },
   {
     "swiftName": "Metal.MTL4PipelineDescriptor",
@@ -239,7 +241,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTLComputePipelineState"
+    "goType": "MTLComputePipelineState",
+    "constructor": "MTLComputePipelineStateObjectFromID"
   },
   {
     "swiftName": "Metal.MTLCounterSampleBuffer",
@@ -271,7 +274,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTLDynamicLibrary"
+    "goType": "MTLDynamicLibrary",
+    "constructor": "MTLDynamicLibraryObjectFromID"
   },
   {
     "swiftName": "Metal.MTLFence",
@@ -328,7 +332,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTLLibrary"
+    "goType": "MTLLibrary",
+    "constructor": "MTLLibraryObjectFromID"
   },
   {
     "swiftName": "Metal.MTLLogContainer",
@@ -379,7 +384,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTLRenderPipelineState"
+    "goType": "MTLRenderPipelineState",
+    "constructor": "MTLRenderPipelineStateObjectFromID"
   },
   {
     "swiftName": "Metal.MTLResidencySet",
@@ -419,7 +425,8 @@
     "kind": "objc_protocol",
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
-    "goType": "MTLTexture"
+    "goType": "MTLTexture",
+    "constructor": "MTLTextureObjectFromID"
   },
   {
     "swiftName": "Metal.MTLTextureViewDescriptor",
@@ -437,5 +444,37 @@
     "importPath": "github.com/tmc/apple/metal",
     "packageAlias": "applemetal",
     "goType": "MTLVisibleFunctionTable"
+  },
+  {
+    "swiftName": "Metal.MTLOrigin",
+    "mangledName": "So9MTLOrigina",
+    "kind": "frozen_struct",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLOrigin"
+  },
+  {
+    "swiftName": "Metal.MTLSamplePosition",
+    "mangledName": "So17MTLSamplePositiona",
+    "kind": "frozen_struct",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLSamplePosition"
+  },
+  {
+    "swiftName": "Metal.MTLScissorRect",
+    "mangledName": "So14MTLScissorRecta",
+    "kind": "frozen_struct",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLScissorRect"
+  },
+  {
+    "swiftName": "Metal.MTLSize",
+    "mangledName": "So7MTLSizea",
+    "kind": "frozen_struct",
+    "importPath": "github.com/tmc/apple/metal",
+    "packageAlias": "applemetal",
+    "goType": "MTLSize"
   }
 ]

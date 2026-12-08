@@ -121,7 +121,7 @@ func TestRenderPassDescriptorSamplePositionsLive(t *testing.T) {
 		}
 		defer swiftobjc.Release(uintptr(desc.GetID()))
 
-		want := []swiftmetal.MTLSamplePosition{{X: 0.25, Y: 0.75}, {X: 0.75, Y: 0.25}}
+		want := []applemetal.MTLSamplePosition{{X: 0.25, Y: 0.75}, {X: 0.75, Y: 0.25}}
 		if err := lib.MTLRenderPassDescriptorSetSamplePositions(desc, want); err != nil {
 			return fmt.Errorf("setSamplePositions: %w", err)
 		}

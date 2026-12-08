@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"unsafe"
 
+	applemetal "github.com/tmc/apple/metal"
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftarray"
 	"github.com/tmc/swiftgo/swiftcall"
@@ -139,18 +140,20 @@ var planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLabel = swiftcall.Plan
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLabel(screenSize MTLSize, label *string) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSizeLabel(screenSize, label)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLabel(screenSize MTLSize, label *string) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLabel(screenSize applemetal.MTLSize, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	var sarg1 swiftstring.String
 	if label != nil {
 		sarg1, err = swiftstring.FromUTF8(*label)
@@ -164,7 +167,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLabel(sc
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
 	}
 	selfMeta, err := t.lib.lib.TypeByMangledName("So33MTLRasterizationRateMapDescriptorC")
@@ -209,7 +212,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLabel(sc
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSizeLabel(screenSize MTLSize, label *string) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSizeLabel(screenSize applemetal.MTLSize, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSizeLabel(screenSize, label)
 }
 
@@ -229,19 +232,21 @@ func NewMTLRasterizationRateMapDescriptorScreenSizeLabel(screenSize MTLSize, lab
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSize(screenSize MTLSize) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSize(screenSize)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSize(screenSize MTLSize) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSize(screenSize applemetal.MTLSize) (*MTLRasterizationRateMapDescriptor, error) {
 	var _swiftDefault1 *string = nil
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	var sarg1 swiftstring.String
 	if _swiftDefault1 != nil {
 		sarg1, err = swiftstring.FromUTF8(*_swiftDefault1)
@@ -255,7 +260,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSize(screenS
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
 	}
 	selfMeta, err := t.lib.lib.TypeByMangledName("So33MTLRasterizationRateMapDescriptorC")
@@ -300,7 +305,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSize(screenS
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSize(screenSize MTLSize) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSize(screenSize applemetal.MTLSize) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSize(screenSize)
 }
 
@@ -328,18 +333,20 @@ var planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayerLabel = swiftcall
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layer:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayerLabel(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor, label *string) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSizeLayerLabel(screenSize, layer, label)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayerLabel(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayerLabel(screenSize applemetal.MTLSize, layer *MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayerLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	vcopy1, vptr1, err := t.lib.valClone(layer.SwiftValue())
 	if err != nil {
 		return nil, err
@@ -364,7 +371,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayerLab
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		readDirectArg(vptr1, vcopy1.Type().Layout().Size, planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayerLabel.Args[1]),
 		{Lo: uintptr(sarg2.CountAndFlags), Hi: sarg2.Object, Kind: swiftcall.KindInt},
 	}
@@ -411,7 +418,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayerLab
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layer:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSizeLayerLabel(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor, label *string) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSizeLayerLabel(screenSize applemetal.MTLSize, layer *MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSizeLayerLabel(screenSize, layer, label)
 }
 
@@ -432,19 +439,21 @@ func NewMTLRasterizationRateMapDescriptorScreenSizeLayerLabel(screenSize MTLSize
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layer:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayer(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSizeLayer(screenSize, layer)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayer(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayer(screenSize applemetal.MTLSize, layer *MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
 	var _swiftDefault2 *string = nil
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayerLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	vcopy1, vptr1, err := t.lib.valClone(layer.SwiftValue())
 	if err != nil {
 		return nil, err
@@ -469,7 +478,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayer(sc
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		readDirectArg(vptr1, vcopy1.Type().Layout().Size, planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayerLabel.Args[1]),
 		{Lo: uintptr(sarg2.CountAndFlags), Hi: sarg2.Object, Kind: swiftcall.KindInt},
 	}
@@ -516,7 +525,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayer(sc
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layer:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSizeLayer(screenSize MTLSize, layer *MTLRasterizationRateLayerDescriptor) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSizeLayer(screenSize applemetal.MTLSize, layer *MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSizeLayer(screenSize, layer)
 }
 
@@ -544,18 +553,20 @@ var planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayersLabel = swiftcal
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layers:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayersLabel(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor, label *string) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSizeLayersLabel(screenSize, layers, label)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayersLabel(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayersLabel(screenSize applemetal.MTLSize, layers []*MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayersLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	arrB1, err := t.lib.lib.ArrayBuilder("So35MTLRasterizationRateLayerDescriptorC")
 	if err != nil {
 		return nil, err
@@ -610,7 +621,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayersLa
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		swiftcall.Int(arrArg1.Word()),
 		{Lo: uintptr(sarg2.CountAndFlags), Hi: sarg2.Object, Kind: swiftcall.KindInt},
 	}
@@ -657,7 +668,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayersLa
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layers:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSizeLayersLabel(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor, label *string) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSizeLayersLabel(screenSize applemetal.MTLSize, layers []*MTLRasterizationRateLayerDescriptor, label *string) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSizeLayersLabel(screenSize, layers, label)
 }
 
@@ -678,19 +689,21 @@ func NewMTLRasterizationRateMapDescriptorScreenSizeLayersLabel(screenSize MTLSiz
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layers:label:%29 for the Swift documentation.
-func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayers(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor) *MTLRasterizationRateMapDescriptor {
-	swiftgenResult0, swiftgenErr := t.swiftgenCallNewScreenSizeLayers(screenSize, layers)
-	t.lib.recordError(swiftgenErr)
-	return swiftgenResult0
-}
-
-func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayers(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
+func (t MTLRasterizationRateMapDescriptorType) NewScreenSizeLayers(screenSize applemetal.MTLSize, layers []*MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
 	var _swiftDefault2 *string = nil
 	bp, err := t.lib.bind(planMTLRasterizationRateMapDescriptorTypeNewScreenSizeLayersLabel)
 	if err != nil {
 		return nil, err
 	}
 	called := false
+	if unsafe.Sizeof(screenSize) != 24 || unsafe.Alignof(screenSize) != 8 {
+		return nil, fmt.Errorf("swiftgen: external frozen struct applemetal.MTLSize layout mismatch: got size %d align %d, want size 24 align 8", unsafe.Sizeof(screenSize), unsafe.Alignof(screenSize))
+	}
+	extFrozen0 := *(*struct {
+		Lane0 int
+		Lane1 int
+		Lane2 int
+	})(unsafe.Pointer(&screenSize))
 	arrB1, err := t.lib.lib.ArrayBuilder("So35MTLRasterizationRateLayerDescriptorC")
 	if err != nil {
 		return nil, err
@@ -745,7 +758,7 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayers(s
 		}
 	}()
 	args := []swiftcall.Arg{
-		{Lo: uintptr(screenSize.Lane0), Hi: uintptr(screenSize.Lane1), W3: uintptr(screenSize.Lane2), Kind: swiftcall.KindInt},
+		{Lo: uintptr(extFrozen0.Lane0), Hi: uintptr(extFrozen0.Lane1), W3: uintptr(extFrozen0.Lane2), Kind: swiftcall.KindInt},
 		swiftcall.Int(arrArg1.Word()),
 		{Lo: uintptr(sarg2.CountAndFlags), Hi: sarg2.Object, Kind: swiftcall.KindInt},
 	}
@@ -792,6 +805,6 @@ func (t MTLRasterizationRateMapDescriptorType) swiftgenCallNewScreenSizeLayers(s
 // Introduced in macOS 10.15.4.
 //
 // See https://developer.apple.com/documentation/metal/mtlrasterizationratemapdescriptor/init%28screensize:layers:label:%29 for the Swift documentation.
-func NewMTLRasterizationRateMapDescriptorScreenSizeLayers(screenSize MTLSize, layers []*MTLRasterizationRateLayerDescriptor) *MTLRasterizationRateMapDescriptor {
+func NewMTLRasterizationRateMapDescriptorScreenSizeLayers(screenSize applemetal.MTLSize, layers []*MTLRasterizationRateLayerDescriptor) (*MTLRasterizationRateMapDescriptor, error) {
 	return Default().MTLRasterizationRateMapDescriptor().NewScreenSizeLayers(screenSize, layers)
 }

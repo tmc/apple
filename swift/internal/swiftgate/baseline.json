@@ -106,7 +106,7 @@
     },
     {
       "directory": "metal",
-      "generatorRevision": "8ceffe69f644f17a9634b40dc84b7e5dc72252d9",
+      "generatorRevision": "856629325e9621aa9339519b4ad0844bda3f49a0",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [

@@ -5,13 +5,14 @@ package metal_test
 import (
 	"fmt"
 
+	applemetal "github.com/tmc/apple/metal"
 	"github.com/tmc/apple/swift/metal"
 )
 
 func ExampleNewMTLRasterizationRateMapDescriptorScreenSize() {
-	desc := metal.NewMTLRasterizationRateMapDescriptorScreenSize(metal.MTLSize{Lane0: 32, Lane1: 24, Lane2: 1})
-	if desc == nil {
-		fmt.Println(metal.Default().Err())
+	desc, err := metal.NewMTLRasterizationRateMapDescriptorScreenSize(applemetal.MTLSize{Width: 32, Height: 24, Depth: 1})
+	if err != nil {
+		fmt.Println(err)
 		return
 	}
 	defer desc.Close()

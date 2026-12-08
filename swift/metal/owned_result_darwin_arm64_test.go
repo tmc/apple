@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ebitengine/purego/objc"
 	applemetal "github.com/tmc/apple/metal"
 	swiftmetal "github.com/tmc/apple/swift/metal"
 	"github.com/tmc/swiftgo/swiftobjc"
@@ -47,14 +46,13 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
-		libraryID, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, libraryDesc)
-		if libraryID != 0 {
-			defer swiftobjc.Release(libraryID)
+		library, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, libraryDesc)
+		if library != nil && library.GetID() != 0 {
+			defer swiftobjc.Release(uintptr(library.GetID()))
 		}
-		if err != nil || libraryID == 0 {
-			return fmt.Errorf("compile library returned object %d and error %v", libraryID, err)
+		if err != nil || library == nil || library.GetID() == 0 {
+			return fmt.Errorf("compile library returned object %v and error %v", library, err)
 		}
-		library := applemetal.MTLLibraryObjectFromID(objc.ID(libraryID))
 		if names := library.FunctionNames(); len(names) != 1 || names[0] != kernel {
 			return fmt.Errorf("library function names = %v, want [%s]", names, kernel)
 		}
@@ -66,23 +64,23 @@ func TestCompilerOwnedResultsLive(t *testing.T) {
 		pipelineDesc := applemetal.NewMTL4ComputePipelineDescriptor()
 		defer swiftobjc.Release(uintptr(pipelineDesc.GetID()))
 		pipelineDesc.SetComputeFunctionDescriptor(functionDesc)
-		pipelineID, err := lib.MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(compiler, pipelineDesc, nil, nil)
-		if pipelineID != 0 {
-			defer swiftobjc.Release(pipelineID)
+		pipeline, err := lib.MTL4CompilerMakeComputePipelineStateDescriptorDynamicLinkingDescriptorCompilerTaskOptions(compiler, pipelineDesc, nil, nil)
+		if pipeline != nil && pipeline.GetID() != 0 {
+			defer swiftobjc.Release(uintptr(pipeline.GetID()))
 		}
-		if err != nil || pipelineID == 0 {
-			return fmt.Errorf("compile pipeline returned object %d and error %v", pipelineID, err)
+		if err != nil || pipeline == nil || pipeline.GetID() == 0 {
+			return fmt.Errorf("compile pipeline returned object %v and error %v", pipeline, err)
 		}
-		if applemetal.MTLComputePipelineStateObjectFromID(objc.ID(pipelineID)).ThreadExecutionWidth() == 0 {
+		if pipeline.ThreadExecutionWidth() == 0 {
 			return fmt.Errorf("pipeline has zero execution width")
 		}
 
 		libraryDesc.SetSource("not valid metal source")
-		if got, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, libraryDesc); got != 0 || err == nil {
-			if got != 0 {
-				_ = swiftobjc.Release(got)
+		if got, err := lib.MTL4CompilerMakeLibrary(ctx, compiler, libraryDesc); (got != nil && got.GetID() != 0) || err == nil {
+			if got != nil && got.GetID() != 0 {
+				_ = swiftobjc.Release(uintptr(got.GetID()))
 			}
-			return fmt.Errorf("invalid source returned object %d and error %v", got, err)
+			return fmt.Errorf("invalid source returned object %v and error %v", got, err)
 		}
 		return nil
 	}); err != nil {
