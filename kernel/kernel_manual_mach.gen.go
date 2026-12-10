@@ -90,13 +90,35 @@ const (
 	MachMsgTypeMakeSendOnce = 21
 )
 
-// Options for Mach_msg (from <mach/message.h>, SDK build 25F70).
+// Options for Mach_msg (from <mach/message.h>, SDK build 25F70 / 26B118).
 const (
 	MachSendMsg     Mach_msg_option_t = 0x00000001
 	MachRcvMsg      Mach_msg_option_t = 0x00000002
+	MACH_RCV_LARGE  Mach_msg_option_t = 0x00000004
 	MachSendTimeout Mach_msg_option_t = 0x00000010
 	MachRcvTimeout  Mach_msg_option_t = 0x00000100
 )
+
+// Mach exception types, masks, and behaviors (from <mach/exception_types.h>, SDK build 26B118).
+const (
+	EXC_BAD_ACCESS           = 1
+	EXC_MASK_BAD_ACCESS      Exception_mask_t = 1 << EXC_BAD_ACCESS
+	EXCEPTION_DEFAULT        Exception_behavior_t = 1
+	EXCEPTION_STATE          Exception_behavior_t = 2
+	EXCEPTION_STATE_IDENTITY Exception_behavior_t = 3
+	// MACH_EXCEPTION_CODES requests 64-bit exception codes (C bit pattern 0x80000000).
+	MACH_EXCEPTION_CODES Exception_behavior_t = -1 << 31
+)
+
+// ARM64 thread state flavor and word count (from <mach/arm/thread_status.h>, SDK build 26B118).
+const (
+	ARM_THREAD_STATE64       Thread_state_flavor_t = 6
+	ARM_THREAD_STATE64_COUNT Mach_msg_type_number_t = 68
+)
+
+// NDR_record is the default Network Data Representation record for little-endian
+// IEEE/ASCII Mach MIG messages (from <mach/ndr.h>, SDK build 26B118).
+var NDR_record = NDR_record_t{0, 0, 0, 0, 1, 0, 0, 0}
 
 // MachMsgTimeoutNone waits indefinitely.
 const MachMsgTimeoutNone = 0

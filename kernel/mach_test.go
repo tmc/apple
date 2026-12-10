@@ -4,6 +4,8 @@ import (
 	"runtime"
 	"testing"
 	"unsafe"
+
+	"github.com/ebitengine/purego"
 )
 
 func TestAbsoluteTimeLayout(t *testing.T) {
@@ -135,4 +137,45 @@ func TestKeventMachPort(t *testing.T) {
 // the MACH_MSGH_BITS macro.
 func machMsgBits(remote, local uint32) uint32 {
 	return remote | local<<8
+}
+
+func TestMachExceptionConstants(t *testing.T) {
+	if EXC_MASK_BAD_ACCESS != 1<<1 {
+		t.Errorf("EXC_MASK_BAD_ACCESS = %#x, want 0x2", EXC_MASK_BAD_ACCESS)
+	}
+	if EXCEPTION_STATE_IDENTITY != 3 {
+		t.Errorf("EXCEPTION_STATE_IDENTITY = %d, want 3", EXCEPTION_STATE_IDENTITY)
+	}
+	codes := MACH_EXCEPTION_CODES
+	if uint32(codes) != 0x80000000 {
+		t.Errorf("uint32(MACH_EXCEPTION_CODES) = %#x, want 0x80000000", uint32(codes))
+	}
+	var behavior Exception_behavior_t = EXCEPTION_STATE_IDENTITY | MACH_EXCEPTION_CODES
+	if uint32(behavior) != 0x80000003 {
+		t.Errorf("EXCEPTION_STATE_IDENTITY|MACH_EXCEPTION_CODES = %#x, want 0x80000003", uint32(behavior))
+	}
+	if MACH_RCV_LARGE != 0x4 {
+		t.Errorf("MACH_RCV_LARGE = %#x, want 0x4", MACH_RCV_LARGE)
+	}
+	var rcvOpt Mach_msg_option_t = MachRcvMsg | MACH_RCV_LARGE
+	if rcvOpt != 0x6 {
+		t.Errorf("MachRcvMsg|MACH_RCV_LARGE = %#x, want 0x6", rcvOpt)
+	}
+	if ARM_THREAD_STATE64 != 6 {
+		t.Errorf("ARM_THREAD_STATE64 = %d, want 6", ARM_THREAD_STATE64)
+	}
+	if ARM_THREAD_STATE64_COUNT != 68 {
+		t.Errorf("ARM_THREAD_STATE64_COUNT = %d, want 68", ARM_THREAD_STATE64_COUNT)
+	}
+	wantNDR := NDR_record_t{0, 0, 0, 0, 1, 0, 0, 0}
+	if NDR_record != wantNDR {
+		t.Errorf("NDR_record = %v, want %v", NDR_record, wantNDR)
+	}
+	// Cross-check NDR_record against the live symbol exported by libSystem.
+	if sym, err := purego.Dlsym(purego.RTLD_DEFAULT, "NDR_record"); err == nil && sym != 0 {
+		got := *(*NDR_record_t)(unsafe.Pointer(sym))
+		if NDR_record != got {
+			t.Errorf("NDR_record = %v, live libSystem NDR_record = %v", NDR_record, got)
+		}
+	}
 }
