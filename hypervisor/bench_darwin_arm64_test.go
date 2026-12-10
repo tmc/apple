@@ -189,10 +189,8 @@ func BenchmarkGPRegs(b *testing.B) {
 		var regs [31]uint64
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			for r := hypervisor.HVRegX0; r <= hypervisor.HVRegX30; r++ {
-				if ret := hypervisor.HVVCPUGetReg(vcpu, r, &regs[r]); ret != hypervisor.HVSuccess {
-					b.Fatalf("HVVCPUGetReg(%v) = %v, want HVSuccess", r, ret)
-				}
+			if ret := hypervisor.SaveGPRegs(vcpu, &regs); ret != hypervisor.HVSuccess {
+				b.Fatalf("SaveGPRegs() = %v, want HVSuccess", ret)
 			}
 		}
 		b.StopTimer()
@@ -213,10 +211,8 @@ func BenchmarkGPRegs(b *testing.B) {
 		}
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			for r := hypervisor.HVRegX0; r <= hypervisor.HVRegX30; r++ {
-				if ret := hypervisor.HVVCPUSetReg(vcpu, r, regs[r]); ret != hypervisor.HVSuccess {
-					b.Fatalf("HVVCPUSetReg(%v) = %v, want HVSuccess", r, ret)
-				}
+			if ret := hypervisor.LoadGPRegs(vcpu, &regs); ret != hypervisor.HVSuccess {
+				b.Fatalf("LoadGPRegs() = %v, want HVSuccess", ret)
 			}
 		}
 		b.StopTimer()
@@ -232,25 +228,16 @@ func BenchmarkFPRegs(b *testing.B) {
 		vcpu, _, cleanup := setupBenchVCPU(b)
 		defer cleanup()
 
-		var fpcr, fpsr uint64
-		var qregs [32][16]byte
+		var state hypervisor.FPState
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			if ret := hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegFpcr, &fpcr); ret != hypervisor.HVSuccess {
-				b.Fatalf("HVVCPUGetReg(FPCR) = %v, want HVSuccess", ret)
-			}
-			if ret := hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegFpsr, &fpsr); ret != hypervisor.HVSuccess {
-				b.Fatalf("HVVCPUGetReg(FPSR) = %v, want HVSuccess", ret)
-			}
-			for q := hypervisor.HVSIMDFPRegQ0; q <= hypervisor.HVSIMDFPRegQ31; q++ {
-				if ret := hypervisor.HVVCPUGetSIMDFPReg(vcpu, q, &qregs[q]); ret != hypervisor.HVSuccess {
-					b.Fatalf("HVVCPUGetSIMDFPReg(%v) = %v, want HVSuccess", q, ret)
-				}
+			if ret := hypervisor.SaveFPRegs(vcpu, &state); ret != hypervisor.HVSuccess {
+				b.Fatalf("SaveFPRegs() = %v, want HVSuccess", ret)
 			}
 		}
 		b.StopTimer()
-		benchSinkU64 = fpcr ^ fpsr
-		benchSinkSIMD = qregs[31]
+		benchSinkU64 = uint64(state.FPCR) ^ uint64(state.FPSR)
+		benchSinkSIMD = state.Q[31]
 	})
 
 	b.Run("Load", func(b *testing.B) {
@@ -261,29 +248,17 @@ func BenchmarkFPRegs(b *testing.B) {
 		vcpu, _, cleanup := setupBenchVCPU(b)
 		defer cleanup()
 
-		var fpcr, fpsr uint64
-		if ret := hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegFpcr, &fpcr); ret != hypervisor.HVSuccess {
-			b.Fatalf("HVVCPUGetReg(FPCR) = %v, want HVSuccess", ret)
+		var state hypervisor.FPState
+		if ret := hypervisor.SaveFPRegs(vcpu, &state); ret != hypervisor.HVSuccess {
+			b.Fatalf("SaveFPRegs() = %v, want HVSuccess", ret)
 		}
-		if ret := hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegFpsr, &fpsr); ret != hypervisor.HVSuccess {
-			b.Fatalf("HVVCPUGetReg(FPSR) = %v, want HVSuccess", ret)
-		}
-		var qregs [32][16]byte
-		for q := range qregs {
-			qregs[q][0] = byte(q + 1)
+		for q := range state.Q {
+			state.Q[q][0] = byte(q + 1)
 		}
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegFpcr, fpcr); ret != hypervisor.HVSuccess {
-				b.Fatalf("HVVCPUSetReg(FPCR) = %v, want HVSuccess", ret)
-			}
-			if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegFpsr, fpsr); ret != hypervisor.HVSuccess {
-				b.Fatalf("HVVCPUSetReg(FPSR) = %v, want HVSuccess", ret)
-			}
-			for q := hypervisor.HVSIMDFPRegQ0; q <= hypervisor.HVSIMDFPRegQ31; q++ {
-				if ret := hypervisor.HVVCPUSetSIMDFPReg(vcpu, q, qregs[q]); ret != hypervisor.HVSuccess {
-					b.Fatalf("HVVCPUSetSIMDFPReg(%v) = %v, want HVSuccess", q, ret)
-				}
+			if ret := hypervisor.LoadFPRegs(vcpu, &state); ret != hypervisor.HVSuccess {
+				b.Fatalf("LoadFPRegs() = %v, want HVSuccess", ret)
 			}
 		}
 		b.StopTimer()

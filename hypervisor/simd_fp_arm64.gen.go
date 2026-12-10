@@ -37,16 +37,19 @@ func init() {
 	registerSymbol(&_hVVCPUSetSIMDFPRegSym, &_hVVCPUSetSIMDFPRegErr, frameworkHandle, "hv_vcpu_set_simd_fp_reg", "11.0")
 }
 
-// TryHVVCPUSetSIMDFPReg is like [HVVCPUSetSIMDFPReg] but returns an error
-// instead of panicking if hv_vcpu_set_simd_fp_reg is unavailable at run time.
+// HVVCPUSetSIMDFPReg sets the value of a vCPU SIMD&FP register.
+//
+// It returns [HVUnsupported] if hv_vcpu_set_simd_fp_reg is unavailable at run time.
 //
 // This binding uses an arm64 assembly trampoline because
 // hv_vcpu_set_simd_fp_reg takes hv_simd_fp_uchar16_t (a 128-bit SIMD vector)
 // by value in register Q0/V0 under arm64 AAPCS64, which purego.RegisterFunc
 // cannot express (purego only loads 64-bit floating-point registers).
-func TryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVReturn, error) {
+//
+// See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_simd_fp_reg(_:_:_:)
+func HVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) HVReturn {
 	if _hVVCPUSetSIMDFPRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_set_simd_fp_reg", "11.0", _hVVCPUSetSIMDFPRegErr)
+		return HVUnsupported
 	}
 	buf := hvSIMDFPCallPool.Get().(*hvSIMDFPCallBuf)
 	buf.value = value
@@ -57,19 +60,5 @@ func TryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVRetu
 	r1, _, _ := purego.SyscallN(hvSetSIMDFPRegTrampolineABI0, buf.args[:]...)
 	runtime.KeepAlive(buf)
 	hvSIMDFPCallPool.Put(buf)
-	return HVReturn(int32(r1)), nil
-}
-
-// HVVCPUSetSIMDFPReg sets the value of a vCPU SIMD&FP register.
-//
-// It panics if hv_vcpu_set_simd_fp_reg is unavailable at run time;
-// use [TryHVVCPUSetSIMDFPReg] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_simd_fp_reg(_:_:_:)
-func HVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) HVReturn {
-	result, callErr := TryHVVCPUSetSIMDFPReg(vcpu, reg, value)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
+	return HVReturn(int32(r1))
 }

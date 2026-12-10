@@ -68,120 +68,70 @@ func hvRegbankSyscall4(buf *[4]uintptr, fn, a1, a2, a3, a4 uintptr) uintptr {
 	return r1
 }
 
-// TrySaveGPRegs reads general-purpose registers X0..X30 of vcpu into regs
-// in a single cgo transition. It returns an error if hv_vcpu_get_reg is
+// SaveGPRegs reads general-purpose registers X0..X30 of vcpu into regs in a
+// single cgo transition. It returns [HVUnsupported] if hv_vcpu_get_reg is
 // unavailable at run time.
-func TrySaveGPRegs(vcpu HVVCPU, regs *[31]uint64) (HVReturn, error) {
+func SaveGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
 	if _regbankGetRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_get_reg", "11.0", _regbankGetRegErr)
+		return HVUnsupported
 	}
 	if regs == nil {
-		return HVBadArgument, nil
+		return HVBadArgument
 	}
 	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
 	r1 := hvRegbankSyscall3(buf, hvSaveGPRegsTrampolineABI0, _regbankGetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
 	runtime.KeepAlive(regs)
 	hvRegbankSyscallPool.Put(buf)
-	return HVReturn(int32(r1)), nil
+	return HVReturn(int32(r1))
 }
 
-// SaveGPRegs reads general-purpose registers X0..X30 of vcpu into regs in a
-// single cgo transition. It panics if hv_vcpu_get_reg is unavailable at run time;
-// use [TrySaveGPRegs] to get an error instead.
-func SaveGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
-	result, callErr := TrySaveGPRegs(vcpu, regs)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-// TryLoadGPRegs writes general-purpose registers X0..X30 of vcpu from regs
-// in a single cgo transition. It returns an error if hv_vcpu_set_reg is
+// LoadGPRegs writes general-purpose registers X0..X30 of vcpu from regs in a
+// single cgo transition. It returns [HVUnsupported] if hv_vcpu_set_reg is
 // unavailable at run time.
-func TryLoadGPRegs(vcpu HVVCPU, regs *[31]uint64) (HVReturn, error) {
+func LoadGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
 	if _regbankSetRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_set_reg", "11.0", _regbankSetRegErr)
+		return HVUnsupported
 	}
 	if regs == nil {
-		return HVBadArgument, nil
+		return HVBadArgument
 	}
 	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
 	r1 := hvRegbankSyscall3(buf, hvLoadGPRegsTrampolineABI0, _regbankSetRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(regs)))
 	runtime.KeepAlive(regs)
 	hvRegbankSyscallPool.Put(buf)
-	return HVReturn(int32(r1)), nil
+	return HVReturn(int32(r1))
 }
 
-// LoadGPRegs writes general-purpose registers X0..X30 of vcpu from regs in a
-// single cgo transition. It panics if hv_vcpu_set_reg is unavailable at run time;
-// use [TryLoadGPRegs] to get an error instead.
-func LoadGPRegs(vcpu HVVCPU, regs *[31]uint64) HVReturn {
-	result, callErr := TryLoadGPRegs(vcpu, regs)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-// TrySaveFPRegs reads FPSR, FPCR, and Q0..Q31 of vcpu into state in a single
-// cgo transition. It returns an error if hv_vcpu_get_reg or
+// SaveFPRegs reads FPSR, FPCR, and Q0..Q31 of vcpu into state in a single cgo
+// transition. It returns [HVUnsupported] if hv_vcpu_get_reg or
 // hv_vcpu_get_simd_fp_reg is unavailable at run time.
-func TrySaveFPRegs(vcpu HVVCPU, state *FPState) (HVReturn, error) {
-	if _regbankGetRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_get_reg", "11.0", _regbankGetRegErr)
-	}
-	if _regbankGetSIMDFPRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_get_simd_fp_reg", "11.0", _regbankGetSIMDFPRegErr)
+func SaveFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
+	if _regbankGetRegSym == 0 || _regbankGetSIMDFPRegSym == 0 {
+		return HVUnsupported
 	}
 	if state == nil {
-		return HVBadArgument, nil
+		return HVBadArgument
 	}
 	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
 	r1 := hvRegbankSyscall4(buf, hvSaveFPRegsTrampolineABI0, _regbankGetRegSym, _regbankGetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
 	runtime.KeepAlive(state)
 	hvRegbankSyscallPool.Put(buf)
-	return HVReturn(int32(r1)), nil
+	return HVReturn(int32(r1))
 }
 
-// SaveFPRegs reads FPSR, FPCR, and Q0..Q31 of vcpu into state in a single cgo
-// transition. It panics if hv_vcpu_get_reg or hv_vcpu_get_simd_fp_reg is
-// unavailable at run time; use [TrySaveFPRegs] to get an error instead.
-func SaveFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
-	result, callErr := TrySaveFPRegs(vcpu, state)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-// TryLoadFPRegs writes FPSR, FPCR, and Q0..Q31 of vcpu from state in a single
-// cgo transition. It returns an error if hv_vcpu_set_reg or
+// LoadFPRegs writes FPSR, FPCR, and Q0..Q31 of vcpu from state in a single cgo
+// transition. It returns [HVUnsupported] if hv_vcpu_set_reg or
 // hv_vcpu_set_simd_fp_reg is unavailable at run time.
-func TryLoadFPRegs(vcpu HVVCPU, state *FPState) (HVReturn, error) {
-	if _regbankSetRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_set_reg", "11.0", _regbankSetRegErr)
-	}
-	if _regbankSetSIMDFPRegSym == 0 {
-		return *new(HVReturn), symbolCallError("hv_vcpu_set_simd_fp_reg", "11.0", _regbankSetSIMDFPRegErr)
+func LoadFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
+	if _regbankSetRegSym == 0 || _regbankSetSIMDFPRegSym == 0 {
+		return HVUnsupported
 	}
 	if state == nil {
-		return HVBadArgument, nil
+		return HVBadArgument
 	}
 	buf := hvRegbankSyscallPool.Get().(*[4]uintptr)
 	r1 := hvRegbankSyscall4(buf, hvLoadFPRegsTrampolineABI0, _regbankSetRegSym, _regbankSetSIMDFPRegSym, uintptr(vcpu), uintptr(unsafe.Pointer(state)))
 	runtime.KeepAlive(state)
 	hvRegbankSyscallPool.Put(buf)
-	return HVReturn(int32(r1)), nil
-}
-
-// LoadFPRegs writes FPSR, FPCR, and Q0..Q31 of vcpu from state in a single cgo
-// transition. It panics if hv_vcpu_set_reg or hv_vcpu_set_simd_fp_reg is
-// unavailable at run time; use [TryLoadFPRegs] to get an error instead.
-func LoadFPRegs(vcpu HVVCPU, state *FPState) HVReturn {
-	result, callErr := TryLoadFPRegs(vcpu, state)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
+	return HVReturn(int32(r1))
 }

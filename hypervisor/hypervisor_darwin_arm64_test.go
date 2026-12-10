@@ -131,9 +131,6 @@ func TestMemoryAndAllocateFlagsTypes(t *testing.T) {
 
 func TestOSReleaseLoop(t *testing.T) {
 	// nil must be a safe no-op.
-	if err := hypervisor.TryOSRelease(nil); err != nil {
-		t.Fatalf("TryOSRelease(nil) = %v, want nil", err)
-	}
 	hypervisor.OSRelease(nil)
 
 	const iterations = 1000
@@ -411,7 +408,8 @@ func TestRegbankRoundTrip(t *testing.T) {
 			wantFP.Q[q][b] = byte(q*19 + b + 3)
 		}
 	}
-	wantFP.FPSR = 0x1f // IOC|DZC|OFC|UFC|IXC
+	wantFP.FPSR = 0x1f      // IOC|DZC|OFC|UFC|IXC
+	wantFP.FPCR = 1 << 22   // RMode = RP (round towards +infinity)
 	if ret := hypervisor.LoadFPRegs(vcpu, &wantFP); ret != hypervisor.HVSuccess {
 		t.Fatalf("LoadFPRegs() = %v, want HVSuccess", ret)
 	}
@@ -423,5 +421,178 @@ func TestRegbankRoundTrip(t *testing.T) {
 	}
 	if gotFP.FPSR != wantFP.FPSR {
 		t.Fatalf("FP FPSR = 0x%x, want 0x%x", gotFP.FPSR, wantFP.FPSR)
+	}
+	if gotFP.FPCR != wantFP.FPCR {
+		t.Fatalf("FP FPCR = 0x%x, want 0x%x", gotFP.FPCR, wantFP.FPCR)
+	}
+}
+
+func TestMacOS27Symbols(t *testing.T) {
+	// Verify libclang-discovered macOS 27.0 feature/sys reg constants exist with SDK values.
+	if hypervisor.HVFeatureRegIDAa64isar2El1 != 14 ||
+		hypervisor.HVFeatureRegIDAa64pfr2El1 != 15 ||
+		hypervisor.HVFeatureRegIDAa64mmfr3El1 != 16 ||
+		hypervisor.HVFeatureRegIDAa64mmfr4El1 != 17 {
+		t.Fatalf("unexpected macOS 27.0 HVFeatureReg values")
+	}
+	if hypervisor.HVSysRegIDAa64pfr2El1 != 0xc022 ||
+		hypervisor.HVSysRegIDAa64isar2El1 != 0xc032 ||
+		hypervisor.HVSysRegIDAa64mmfr3El1 != 0xc03b ||
+		hypervisor.HVSysRegIDAa64mmfr4El1 != 0xc03c {
+		t.Fatalf("unexpected macOS 27.0 HVSysReg values")
+	}
+
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	requireHypervisorVM(t)
+
+	var vcpu hypervisor.HVVCPU
+	var exit *hypervisor.HVVCPUExit
+	if ret := hypervisor.HVVCPUCreate(&vcpu, &exit, nil); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUCreate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVCPUDestroy(vcpu); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVCPUDestroy() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	if !hypervisor.SymbolAvailable("hv_vcpu_get_serror") {
+		t.Skipf("macOS 27.0 Hypervisor symbols unavailable on this host: %v", hypervisor.SymbolError("hv_vcpu_get_serror"))
+	}
+
+	var pending bool
+	if ret := hypervisor.HVVCPUGetSerror(vcpu, &pending); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUGetSerror() = %v, want HVSuccess", ret)
+	}
+	if ret := hypervisor.HVVCPUSetSerror(vcpu, false); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUSetSerror(false) = %v, want HVSuccess", ret)
+	}
+
+	var wfiTime uint64
+	if ret := hypervisor.HVVCPUGetWaitForInterruptTime(vcpu, &wfiTime); ret != hypervisor.HVSuccess && ret != hypervisor.HVUnsupported {
+		t.Fatalf("HVVCPUGetWaitForInterruptTime() = %v, want HVSuccess|HVUnsupported", ret)
+	}
+	if ret := hypervisor.HVVCPUInvalidateTlb(vcpu, hypervisor.HVTlbiOpVmalle1is, 0); ret != hypervisor.HVSuccess && ret != hypervisor.HVUnsupported {
+		t.Fatalf("HVVCPUInvalidateTlb(Vmalle1is) = %v, want HVSuccess|HVUnsupported", ret)
+	}
+}
+
+func TestHotPathZeroAllocs(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	requireHypervisorVM(t)
+
+	pageSize := uintptr(os.Getpagesize())
+	var uva unsafe.Pointer
+	if ret := hypervisor.HVVmAllocate(unsafe.Pointer(&uva), pageSize, hypervisor.HVAllocateDefault); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmAllocate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmDeallocate(uva, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmDeallocate() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	// Guest code: HVC #0 (0xd4000002).
+	mem := unsafe.Slice((*byte)(uva), pageSize)
+	binary.LittleEndian.PutUint32(mem[0:4], 0xd4000002)
+
+	const guestIPA hypervisor.HVIPA = 0x10000
+	if ret := hypervisor.HVVmMap(uva, guestIPA, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryExec); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmMap() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmUnmap(guestIPA, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmUnmap() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	var vcpu hypervisor.HVVCPU
+	var exit *hypervisor.HVVCPUExit
+	if ret := hypervisor.HVVCPUCreate(&vcpu, &exit, nil); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUCreate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVCPUDestroy(vcpu); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVCPUDestroy() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegCpsr, 0x3c5); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUSetReg(CPSR) = %v, want HVSuccess", ret)
+	}
+
+	var val uint64
+	var gp [31]uint64
+	var fp hypervisor.FPState
+	var q0 [16]byte
+
+	// Warm up sync.Pools before measuring.
+	_ = hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegX0, &val)
+	_ = hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegX0, 1)
+	_ = hypervisor.HVVCPUSetSIMDFPReg(vcpu, hypervisor.HVSIMDFPRegQ0, q0)
+	_ = hypervisor.SaveGPRegs(vcpu, &gp)
+	_ = hypervisor.LoadGPRegs(vcpu, &gp)
+	_ = hypervisor.SaveFPRegs(vcpu, &fp)
+	_ = hypervisor.LoadFPRegs(vcpu, &fp)
+	_ = hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegPC, guestIPA)
+	_ = hypervisor.HVVCPURun(vcpu)
+
+	checks := []struct {
+		name string
+		fn   func()
+	}{
+		{"HVVCPUGetReg", func() {
+			if ret := hypervisor.HVVCPUGetReg(vcpu, hypervisor.HVRegX0, &val); ret != hypervisor.HVSuccess {
+				t.Fatalf("HVVCPUGetReg = %v", ret)
+			}
+		}},
+		{"HVVCPUSetReg", func() {
+			if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegX0, 42); ret != hypervisor.HVSuccess {
+				t.Fatalf("HVVCPUSetReg = %v", ret)
+			}
+		}},
+		{"HVVCPUSetSIMDFPReg", func() {
+			if ret := hypervisor.HVVCPUSetSIMDFPReg(vcpu, hypervisor.HVSIMDFPRegQ0, q0); ret != hypervisor.HVSuccess {
+				t.Fatalf("HVVCPUSetSIMDFPReg = %v", ret)
+			}
+		}},
+		{"SaveGPRegs", func() {
+			if ret := hypervisor.SaveGPRegs(vcpu, &gp); ret != hypervisor.HVSuccess {
+				t.Fatalf("SaveGPRegs = %v", ret)
+			}
+		}},
+		{"LoadGPRegs", func() {
+			if ret := hypervisor.LoadGPRegs(vcpu, &gp); ret != hypervisor.HVSuccess {
+				t.Fatalf("LoadGPRegs = %v", ret)
+			}
+		}},
+		{"SaveFPRegs", func() {
+			if ret := hypervisor.SaveFPRegs(vcpu, &fp); ret != hypervisor.HVSuccess {
+				t.Fatalf("SaveFPRegs = %v", ret)
+			}
+		}},
+		{"LoadFPRegs", func() {
+			if ret := hypervisor.LoadFPRegs(vcpu, &fp); ret != hypervisor.HVSuccess {
+				t.Fatalf("LoadFPRegs = %v", ret)
+			}
+		}},
+		{"HVVCPURun", func() {
+			if ret := hypervisor.HVVCPUSetReg(vcpu, hypervisor.HVRegPC, guestIPA); ret != hypervisor.HVSuccess {
+				t.Fatalf("HVVCPUSetReg(PC) = %v", ret)
+			}
+			if ret := hypervisor.HVVCPURun(vcpu); ret != hypervisor.HVSuccess {
+				t.Fatalf("HVVCPURun = %v", ret)
+			}
+		}},
+	}
+	for _, tc := range checks {
+		allocs := testing.AllocsPerRun(50, tc.fn)
+		if allocs != 0 {
+			t.Errorf("%s: AllocsPerRun = %.1f, want 0", tc.name, allocs)
+		}
 	}
 }

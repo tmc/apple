@@ -101,8 +101,10 @@ const (
 	// HVDenied: The system didn’t allow the requested operation.
 	HVDenied HVReturn = -85377017
 	// HVError: The operation was unsuccessful.
-	HVError HVReturn = -85377023
-	HVFault HVReturn = -85377016
+	HVError             HVReturn = -85377023
+	HVExists            HVReturn = -85377016
+	HVFault             HVReturn = -85377016
+	HVIllegalGuestState HVReturn = -85377020
 	// HVNoDevice: The operation was unsuccessful because no VM or vCPU was available.
 	HVNoDevice HVReturn = -85377018
 	// HVNoResources: The operation was unsuccessful because the host had no resources available to complete the request.
@@ -123,8 +125,10 @@ func (e HVReturn) String() string {
 		return "HVDenied"
 	case HVError:
 		return "HVError"
-	case HVFault:
-		return "HVFault"
+	case HVExists:
+		return "HVExists"
+	case HVIllegalGuestState:
+		return "HVIllegalGuestState"
 	case HVNoDevice:
 		return "HVNoDevice"
 	case HVNoResources:
@@ -1801,16 +1805,20 @@ const (
 	HVFeatureRegIDAa64isar0El1 HVFeatureReg = 2
 	// HVFeatureRegIDAa64isar1El1: The value that identifies instruction set attribute register 1, EL1 (ISAR_EL1).
 	HVFeatureRegIDAa64isar1El1 HVFeatureReg = 3
+	HVFeatureRegIDAa64isar2El1 HVFeatureReg = 14
 	// HVFeatureRegIDAa64mmfr0El1: The value that identifies memory model feature register 0, EL1(MMFR0_EL1).
 	HVFeatureRegIDAa64mmfr0El1 HVFeatureReg = 4
 	// HVFeatureRegIDAa64mmfr1El1: The value that identifies memory model feature register 1, EL1 (MMFR1_EL1).
 	HVFeatureRegIDAa64mmfr1El1 HVFeatureReg = 5
 	// HVFeatureRegIDAa64mmfr2El1: The value that identifies memory model feature register 2, EL1 (MMFR2_EL1).
 	HVFeatureRegIDAa64mmfr2El1 HVFeatureReg = 6
+	HVFeatureRegIDAa64mmfr3El1 HVFeatureReg = 16
+	HVFeatureRegIDAa64mmfr4El1 HVFeatureReg = 17
 	// HVFeatureRegIDAa64pfr0El1: The value that identifies processor feature register 0, EL1 (PFR0_EL1).
 	HVFeatureRegIDAa64pfr0El1 HVFeatureReg = 7
 	// HVFeatureRegIDAa64pfr1El1: The value that identifies processor feature register 1, EL1 (PFR1_EL1).
 	HVFeatureRegIDAa64pfr1El1 HVFeatureReg = 8
+	HVFeatureRegIDAa64pfr2El1 HVFeatureReg = 15
 	// HVFeatureRegIDAa64smfr0El1: The value that describes Scalable Matrix Extension (SME) Feature ID Register 0.
 	HVFeatureRegIDAa64smfr0El1 HVFeatureReg = 12
 	// HVFeatureRegIDAa64zfr0El1: The value that describes Scalable Vector Extension instruction (SVE) Feature ID register 0.
@@ -1833,16 +1841,24 @@ func (e HVFeatureReg) String() string {
 		return "HVFeatureRegIDAa64isar0El1"
 	case HVFeatureRegIDAa64isar1El1:
 		return "HVFeatureRegIDAa64isar1El1"
+	case HVFeatureRegIDAa64isar2El1:
+		return "HVFeatureRegIDAa64isar2El1"
 	case HVFeatureRegIDAa64mmfr0El1:
 		return "HVFeatureRegIDAa64mmfr0El1"
 	case HVFeatureRegIDAa64mmfr1El1:
 		return "HVFeatureRegIDAa64mmfr1El1"
 	case HVFeatureRegIDAa64mmfr2El1:
 		return "HVFeatureRegIDAa64mmfr2El1"
+	case HVFeatureRegIDAa64mmfr3El1:
+		return "HVFeatureRegIDAa64mmfr3El1"
+	case HVFeatureRegIDAa64mmfr4El1:
+		return "HVFeatureRegIDAa64mmfr4El1"
 	case HVFeatureRegIDAa64pfr0El1:
 		return "HVFeatureRegIDAa64pfr0El1"
 	case HVFeatureRegIDAa64pfr1El1:
 		return "HVFeatureRegIDAa64pfr1El1"
+	case HVFeatureRegIDAa64pfr2El1:
+		return "HVFeatureRegIDAa64pfr2El1"
 	case HVFeatureRegIDAa64smfr0El1:
 		return "HVFeatureRegIDAa64smfr0El1"
 	case HVFeatureRegIDAa64zfr0El1:
@@ -7469,16 +7485,20 @@ const (
 	HVSysRegIDAa64isar0El1 HVSysReg = 0xc030
 	// HVSysRegIDAa64isar1El1: The value that describes the AArch64 Instruction Set Attribute Register 1.
 	HVSysRegIDAa64isar1El1 HVSysReg = 0xc031
+	HVSysRegIDAa64isar2El1 HVSysReg = 49202
 	// HVSysRegIDAa64mmfr0El1: The value that describes the AArch64 Memory Model Feature Register 0.
 	HVSysRegIDAa64mmfr0El1 HVSysReg = 0xc038
 	// HVSysRegIDAa64mmfr1El1: The value that describes the AArch64 Memory Model Feature Register 1.
 	HVSysRegIDAa64mmfr1El1 HVSysReg = 0xc039
 	// HVSysRegIDAa64mmfr2El1: The value that describes the AArch64 Memory Model Feature Register 2.
 	HVSysRegIDAa64mmfr2El1 HVSysReg = 0xc03a
+	HVSysRegIDAa64mmfr3El1 HVSysReg = 49211
+	HVSysRegIDAa64mmfr4El1 HVSysReg = 49212
 	// HVSysRegIDAa64pfr0El1: The value that describes the AArch64 Processor Feature Register 0.
 	HVSysRegIDAa64pfr0El1 HVSysReg = 0xc020
 	// HVSysRegIDAa64pfr1El1: The value that describes the AArch64 Processor Feature Register 1.
 	HVSysRegIDAa64pfr1El1  HVSysReg = 0xc021
+	HVSysRegIDAa64pfr2El1  HVSysReg = 49186
 	HVSysRegIDAa64smfr0El1 HVSysReg = 0xc025
 	HVSysRegIDAa64zfr0El1  HVSysReg = 0xc024
 	// HVSysRegMairEl1: The value that represents the system register MAIR_EL1.
@@ -7748,16 +7768,24 @@ func (e HVSysReg) String() string {
 		return "HVSysRegIDAa64isar0El1"
 	case HVSysRegIDAa64isar1El1:
 		return "HVSysRegIDAa64isar1El1"
+	case HVSysRegIDAa64isar2El1:
+		return "HVSysRegIDAa64isar2El1"
 	case HVSysRegIDAa64mmfr0El1:
 		return "HVSysRegIDAa64mmfr0El1"
 	case HVSysRegIDAa64mmfr1El1:
 		return "HVSysRegIDAa64mmfr1El1"
 	case HVSysRegIDAa64mmfr2El1:
 		return "HVSysRegIDAa64mmfr2El1"
+	case HVSysRegIDAa64mmfr3El1:
+		return "HVSysRegIDAa64mmfr3El1"
+	case HVSysRegIDAa64mmfr4El1:
+		return "HVSysRegIDAa64mmfr4El1"
 	case HVSysRegIDAa64pfr0El1:
 		return "HVSysRegIDAa64pfr0El1"
 	case HVSysRegIDAa64pfr1El1:
 		return "HVSysRegIDAa64pfr1El1"
+	case HVSysRegIDAa64pfr2El1:
+		return "HVSysRegIDAa64pfr2El1"
 	case HVSysRegIDAa64smfr0El1:
 		return "HVSysRegIDAa64smfr0El1"
 	case HVSysRegIDAa64zfr0El1:
