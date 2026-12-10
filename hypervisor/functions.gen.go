@@ -1633,32 +1633,6 @@ func HVVCPUSetReg(vcpu HVVCPU, reg HVReg, value uint64) HVReturn {
 	return result
 }
 
-var _hVVCPUSetSIMDFPReg func(vcpu HVVCPU, reg HVSIMDFPReg, value *[16]byte) HVReturn
-var _hVVCPUSetSIMDFPRegErr error
-
-// TryHVVCPUSetSIMDFPReg is like [HVVCPUSetSIMDFPReg] but returns an error
-// instead of panicking if hv_vcpu_set_simd_fp_reg is unavailable at run time.
-func TryHVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) (HVReturn, error) {
-	if _hVVCPUSetSIMDFPReg == nil {
-		return *new(HVReturn), symbolCallError("hv_vcpu_set_simd_fp_reg", "11.0", _hVVCPUSetSIMDFPRegErr)
-	}
-	return _hVVCPUSetSIMDFPReg(vcpu, reg, &value), nil
-}
-
-// HVVCPUSetSIMDFPReg sets the value of a vCPU SIMD&FP register.
-//
-// It panics if hv_vcpu_set_simd_fp_reg is unavailable at run time;
-// use [TryHVVCPUSetSIMDFPReg] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_set_simd_fp_reg(_:_:_:)
-func HVVCPUSetSIMDFPReg(vcpu HVVCPU, reg HVSIMDFPReg, value [16]byte) HVReturn {
-	result, callErr := TryHVVCPUSetSIMDFPReg(vcpu, reg, value)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _hVVCPUSetSMEPReg func(vcpu HVVCPU, reg HVSMEPReg, value *byte, length uintptr) HVReturn
 var _hVVCPUSetSMEPRegErr error
 
@@ -2501,7 +2475,6 @@ func init() {
 	registerFunc(&_hVVCPURun, &_hVVCPURunErr, frameworkHandle, "hv_vcpu_run", "11.0")
 	registerFunc(&_hVVCPUSetPendingInterrupt, &_hVVCPUSetPendingInterruptErr, frameworkHandle, "hv_vcpu_set_pending_interrupt", "11.0")
 	registerFunc(&_hVVCPUSetReg, &_hVVCPUSetRegErr, frameworkHandle, "hv_vcpu_set_reg", "11.0")
-	registerFunc(&_hVVCPUSetSIMDFPReg, &_hVVCPUSetSIMDFPRegErr, frameworkHandle, "hv_vcpu_set_simd_fp_reg", "11.0")
 	registerFunc(&_hVVCPUSetSMEPReg, &_hVVCPUSetSMEPRegErr, frameworkHandle, "hv_vcpu_set_sme_p_reg", "15.2")
 	registerFunc(&_hVVCPUSetSMEState, &_hVVCPUSetSMEStateErr, frameworkHandle, "hv_vcpu_set_sme_state", "15.2")
 	registerFunc(&_hVVCPUSetSMEZReg, &_hVVCPUSetSMEZRegErr, frameworkHandle, "hv_vcpu_set_sme_z_reg", "15.2")
