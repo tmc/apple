@@ -3,8 +3,10 @@
 package hypervisor_test
 
 import (
+	"errors"
 	"os"
 	"runtime"
+	"strings"
 	"testing"
 	"unsafe"
 
@@ -152,5 +154,95 @@ func TestOSReleaseLoop(t *testing.T) {
 			t.Fatal("HVGICConfigCreate() returned nil")
 		}
 		hypervisor.OSRelease(gicCfg)
+	}
+}
+
+func TestHVReturnErrors(t *testing.T) {
+	if err := hypervisor.HVSuccess.Err(); err != nil {
+		t.Fatalf("HVSuccess.Err() = %v, want nil", err)
+	}
+
+	cases := []struct {
+		code       hypervisor.HVReturn
+		wantSubstr string
+	}{
+		{hypervisor.HVError, "HVError"},
+		{hypervisor.HVBusy, "HVBusy"},
+		{hypervisor.HVBadArgument, "HVBadArgument"},
+		{hypervisor.HVIllegalGuestState, "HVIllegalGuestState"},
+		{hypervisor.HVNoResources, "HVNoResources"},
+		{hypervisor.HVNoDevice, "HVNoDevice"},
+		{hypervisor.HVDenied, "HVDenied"},
+		{hypervisor.HVUnsupported, "HVUnsupported"},
+	}
+	for _, tc := range cases {
+		err := tc.code.Err()
+		if err == nil {
+			t.Errorf("%v.Err() = nil, want non-nil", tc.code)
+			continue
+		}
+		if !errors.Is(err, tc.code) {
+			t.Errorf("errors.Is(%v, %v) = false, want true", err, tc.code)
+		}
+		if !strings.Contains(err.Error(), tc.wantSubstr) {
+			t.Errorf("Error() = %q, want substring %q", err.Error(), tc.wantSubstr)
+		}
+	}
+	if hypervisor.HVExists != hypervisor.HVReturn(-85377016) {
+		t.Fatalf("HVExists = %d, want -85377016", hypervisor.HVExists)
+	}
+}
+
+func TestStructLayouts(t *testing.T) {
+	// Verified against arm64 Hypervisor.framework SDK headers with clang.
+	var exc hypervisor.HVVCPUExitException
+	if got := unsafe.Sizeof(exc); got != 24 {
+		t.Errorf("sizeof(HVVCPUExitException) = %d, want 24", got)
+	}
+	if got := unsafe.Alignof(exc); got != 8 {
+		t.Errorf("alignof(HVVCPUExitException) = %d, want 8", got)
+	}
+	if got := unsafe.Offsetof(exc.Syndrome); got != 0 {
+		t.Errorf("offsetof(HVVCPUExitException.Syndrome) = %d, want 0", got)
+	}
+	if got := unsafe.Offsetof(exc.Virtual_address); got != 8 {
+		t.Errorf("offsetof(HVVCPUExitException.Virtual_address) = %d, want 8", got)
+	}
+	if got := unsafe.Offsetof(exc.Physical_address); got != 16 {
+		t.Errorf("offsetof(HVVCPUExitException.Physical_address) = %d, want 16", got)
+	}
+
+	var exit hypervisor.HVVCPUExit
+	if got := unsafe.Sizeof(exit); got != 32 {
+		t.Errorf("sizeof(HVVCPUExit) = %d, want 32", got)
+	}
+	if got := unsafe.Alignof(exit); got != 8 {
+		t.Errorf("alignof(HVVCPUExit) = %d, want 8", got)
+	}
+	if got := unsafe.Offsetof(exit.Reason); got != 0 {
+		t.Errorf("offsetof(HVVCPUExit.Reason) = %d, want 0", got)
+	}
+	if got := unsafe.Offsetof(exit.Exception); got != 8 {
+		t.Errorf("offsetof(HVVCPUExit.Exception) = %d, want 8", got)
+	}
+
+	var sme hypervisor.HVVCPUSMEState
+	if got := unsafe.Sizeof(sme); got != 2 {
+		t.Errorf("sizeof(HVVCPUSMEState) = %d, want 2", got)
+	}
+	if got := unsafe.Offsetof(sme.Streaming_sve_mode_enabled); got != 0 {
+		t.Errorf("offsetof(HVVCPUSMEState.Streaming_sve_mode_enabled) = %d, want 0", got)
+	}
+	if got := unsafe.Offsetof(sme.Za_storage_enabled); got != 1 {
+		t.Errorf("offsetof(HVVCPUSMEState.Za_storage_enabled) = %d, want 1", got)
+	}
+
+	var simd hypervisor.HVSIMDFPUchar16
+	if got := unsafe.Sizeof(simd); got != 16 {
+		t.Errorf("sizeof(HVSIMDFPUchar16) = %d, want 16", got)
+	}
+	var zt0 hypervisor.HVSMEZt0Uchar64
+	if got := unsafe.Sizeof(zt0); got != 64 {
+		t.Errorf("sizeof(HVSMEZt0Uchar64) = %d, want 64", got)
 	}
 }
