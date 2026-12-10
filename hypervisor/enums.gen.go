@@ -6,6 +6,91 @@ import (
 	"fmt"
 )
 
+type HVAllocateFlags uint64
+
+const (
+	HVAllocateDefault HVAllocateFlags = 0
+)
+
+func (e HVAllocateFlags) String() string {
+	switch e {
+	case HVAllocateDefault:
+		return "HVAllocateDefault"
+	default:
+		return fmt.Sprintf("HVAllocateFlags(%d)", e)
+	}
+}
+
+type HVIonFlags uint32
+
+const (
+	// HVIonAnySize: The value that represents a request for notifications of an I/O result of any size.
+	HVIonAnySize HVIonFlags = 4
+	// HVIonAnyValue: The value that represents a request for notifications of an I/O result that contains any value.
+	HVIonAnyValue HVIonFlags = 2
+	// HVIonExitFull: The value that represents a request for notifications if the I/O queue is full.
+	HVIonExitFull HVIonFlags = 8
+	// HVIonNone: The value that represents a request for no notifications.
+	HVIonNone HVIonFlags = 0
+)
+
+func (e HVIonFlags) String() string {
+	switch e {
+	case HVIonAnySize:
+		return "HVIonAnySize"
+	case HVIonAnyValue:
+		return "HVIonAnyValue"
+	case HVIonExitFull:
+		return "HVIonExitFull"
+	case HVIonNone:
+		return "HVIonNone"
+	default:
+		return fmt.Sprintf("HVIonFlags(%d)", e)
+	}
+}
+
+type HVMemoryFlags uint64
+
+const (
+	// HVMemoryExec: The value that represents the memory-execute permission.
+	HVMemoryExec         HVMemoryFlags = 4
+	HVMemoryMaxprot      HVMemoryFlags = 16
+	HVMemoryMaxprotExec  HVMemoryFlags = 128
+	HVMemoryMaxprotRead  HVMemoryFlags = 32
+	HVMemoryMaxprotUexec HVMemoryFlags = 256
+	HVMemoryMaxprotWrite HVMemoryFlags = 64
+	// HVMemoryRead: The value that represents the memory-read permission.
+	HVMemoryRead  HVMemoryFlags = 1
+	HVMemoryUexec HVMemoryFlags = 8
+	// HVMemoryWrite: The value that represents the memory-write permission.
+	HVMemoryWrite HVMemoryFlags = 2
+)
+
+func (e HVMemoryFlags) String() string {
+	switch e {
+	case HVMemoryExec:
+		return "HVMemoryExec"
+	case HVMemoryMaxprot:
+		return "HVMemoryMaxprot"
+	case HVMemoryMaxprotExec:
+		return "HVMemoryMaxprotExec"
+	case HVMemoryMaxprotRead:
+		return "HVMemoryMaxprotRead"
+	case HVMemoryMaxprotUexec:
+		return "HVMemoryMaxprotUexec"
+	case HVMemoryMaxprotWrite:
+		return "HVMemoryMaxprotWrite"
+	case HVMemoryRead:
+		return "HVMemoryRead"
+	case HVMemoryUexec:
+		return "HVMemoryUexec"
+	case HVMemoryWrite:
+		return "HVMemoryWrite"
+	default:
+		return fmt.Sprintf("HVMemoryFlags(%d)", e)
+	}
+}
+
 type HVReturn int32
 
 const (
@@ -53,21 +138,6 @@ func (e HVReturn) String() string {
 	}
 }
 
-type HVAllocate uint32
-
-const (
-	HVAllocateDefault HVAllocate = 0
-)
-
-func (e HVAllocate) String() string {
-	switch e {
-	case HVAllocateDefault:
-		return "HVAllocateDefault"
-	default:
-		return fmt.Sprintf("HVAllocate(%d)", e)
-	}
-}
-
 type HVCap uint
 
 const (
@@ -104,83 +174,13 @@ func (e HVDeadline) String() string {
 	}
 }
 
-type HVIon uint
-
-const (
-	// HVIonAnySize: The value that represents a request for notifications of an I/O result of any size.
-	HVIonAnySize HVIon = 4
-	// HVIonAnyValue: The value that represents a request for notifications of an I/O result that contains any value.
-	HVIonAnyValue HVIon = 2
-	// HVIonExitFull: The value that represents a request for notifications if the I/O queue is full.
-	HVIonExitFull HVIon = 8
-	// HVIonNone: The value that represents a request for no notifications.
-	HVIonNone HVIon = 0
-)
-
-func (e HVIon) String() string {
-	switch e {
-	case HVIonAnySize:
-		return "HVIonAnySize"
-	case HVIonAnyValue:
-		return "HVIonAnyValue"
-	case HVIonExitFull:
-		return "HVIonExitFull"
-	case HVIonNone:
-		return "HVIonNone"
-	default:
-		return fmt.Sprintf("HVIon(%d)", e)
-	}
-}
-
-type HVMemory uint32
-
-const (
-	// HVMemoryExec: The value that represents the memory-execute permission.
-	HVMemoryExec         HVMemory = 4
-	HVMemoryMaxprot      HVMemory = 16
-	HVMemoryMaxprotExec  HVMemory = 128
-	HVMemoryMaxprotRead  HVMemory = 32
-	HVMemoryMaxprotUexec HVMemory = 256
-	HVMemoryMaxprotWrite HVMemory = 64
-	// HVMemoryRead: The value that represents the memory-read permission.
-	HVMemoryRead  HVMemory = 1
-	HVMemoryUexec HVMemory = 8
-	// HVMemoryWrite: The value that represents the memory-write permission.
-	HVMemoryWrite HVMemory = 2
-)
-
-func (e HVMemory) String() string {
-	switch e {
-	case HVMemoryExec:
-		return "HVMemoryExec"
-	case HVMemoryMaxprot:
-		return "HVMemoryMaxprot"
-	case HVMemoryMaxprotExec:
-		return "HVMemoryMaxprotExec"
-	case HVMemoryMaxprotRead:
-		return "HVMemoryMaxprotRead"
-	case HVMemoryMaxprotUexec:
-		return "HVMemoryMaxprotUexec"
-	case HVMemoryMaxprotWrite:
-		return "HVMemoryMaxprotWrite"
-	case HVMemoryRead:
-		return "HVMemoryRead"
-	case HVMemoryUexec:
-		return "HVMemoryUexec"
-	case HVMemoryWrite:
-		return "HVMemoryWrite"
-	default:
-		return fmt.Sprintf("HVMemory(%d)", e)
-	}
-}
-
 type HVMsrIa32Tsc uint
 
 const (
 	// HVMsrIa32APmc0: The value that represents support for address performance-counter register 0.
 	HVMsrIa32APmc0 HVMsrIa32Tsc = 0x4c1
 	// HVMsrIa32APmc7: The value that represents support for address performance-counter register 7.
-	HVMsrIa32APmc7 HVMsrIa32Tsc = 1224
+	HVMsrIa32APmc7 HVMsrIa32Tsc = 1217
 	// HVMsrIa32ArchCapabilities: The value that represents the Model-Specific Register (MSR) that you use to enumerate processor capabilities.
 	HVMsrIa32ArchCapabilities HVMsrIa32Tsc = 0x10a
 	// HVMsrIa32Cstar: The value that represents the address of IA-32e Mode System Call Target Address.
@@ -224,11 +224,11 @@ const (
 	// HVMsrIa32Perfevntsel0: The value that represents the address of Performance Event Select Counter 0.
 	HVMsrIa32Perfevntsel0 HVMsrIa32Tsc = 0x186
 	// HVMsrIa32Perfevntsel7: The value that represents the address of Performance Event Select Counter 7.
-	HVMsrIa32Perfevntsel7 HVMsrIa32Tsc = 397
+	HVMsrIa32Perfevntsel7 HVMsrIa32Tsc = 390
 	// HVMsrIa32Pmc0: The value that represents the address of Performance Counter Register 0.
 	HVMsrIa32Pmc0 HVMsrIa32Tsc = 0xc1
 	// HVMsrIa32Pmc7: The value that represents the address of Performance Counter Register 7.
-	HVMsrIa32Pmc7 HVMsrIa32Tsc = 200
+	HVMsrIa32Pmc7 HVMsrIa32Tsc = 193
 	// HVMsrIa32PredCmd: The value that represents the address of the Prediction Command Register.
 	HVMsrIa32PredCmd HVMsrIa32Tsc = 0x49
 	// HVMsrIa32SpecCtrl: The value that represents the address of Speculation Control Register.
@@ -252,13 +252,13 @@ const (
 	// HVMsrLastbranch0ToIP: The value that represents the address of the Last Branch Record 0 to Instruction Pointer (IP) register.
 	HVMsrLastbranch0ToIP HVMsrIa32Tsc = 0x6c0
 	// HVMsrLastbranch31FromIP: The value that represents the address of the Last Branch Record 31 from Instruction Pointer (IP) register.
-	HVMsrLastbranch31FromIP HVMsrIa32Tsc = 1695
+	HVMsrLastbranch31FromIP HVMsrIa32Tsc = 1664
 	// HVMsrLastbranch31ToIP: The value that represents the address of the Last Branch Record 31 to Instruction Pointer (IP) register.
-	HVMsrLastbranch31ToIP HVMsrIa32Tsc = 1759
+	HVMsrLastbranch31ToIP HVMsrIa32Tsc = 1728
 	// HVMsrLastbranchInfo0: The value that represents the address of the Last Branch Record 0 additional information register.
 	HVMsrLastbranchInfo0 HVMsrIa32Tsc = 0xdc0
 	// HVMsrLastbranchInfo31: The value that represents the address of the Last Branch Record 31 additional information register.
-	HVMsrLastbranchInfo31 HVMsrIa32Tsc = 3551
+	HVMsrLastbranchInfo31 HVMsrIa32Tsc = 3520
 	// HVMsrLastbranchTos: The value that represents the address of the Last Branch Record Top of Stack (TOS) Register.
 	HVMsrLastbranchTos HVMsrIa32Tsc = 0x1c9
 	// HVMsrLastintFromIP: The value that represents the address of the Last Interrupt from Instruction Pointer (IP) Register.
@@ -275,8 +275,6 @@ func (e HVMsrIa32Tsc) String() string {
 	switch e {
 	case HVMsrIa32APmc0:
 		return "HVMsrIa32APmc0"
-	case HVMsrIa32APmc7:
-		return "HVMsrIa32APmc7"
 	case HVMsrIa32ArchCapabilities:
 		return "HVMsrIa32ArchCapabilities"
 	case HVMsrIa32Cstar:
@@ -319,12 +317,8 @@ func (e HVMsrIa32Tsc) String() string {
 		return "HVMsrIa32PerfGlobalStatusSet"
 	case HVMsrIa32Perfevntsel0:
 		return "HVMsrIa32Perfevntsel0"
-	case HVMsrIa32Perfevntsel7:
-		return "HVMsrIa32Perfevntsel7"
 	case HVMsrIa32Pmc0:
 		return "HVMsrIa32Pmc0"
-	case HVMsrIa32Pmc7:
-		return "HVMsrIa32Pmc7"
 	case HVMsrIa32PredCmd:
 		return "HVMsrIa32PredCmd"
 	case HVMsrIa32SpecCtrl:
@@ -347,14 +341,8 @@ func (e HVMsrIa32Tsc) String() string {
 		return "HVMsrLastbranch0FromIP"
 	case HVMsrLastbranch0ToIP:
 		return "HVMsrLastbranch0ToIP"
-	case HVMsrLastbranch31FromIP:
-		return "HVMsrLastbranch31FromIP"
-	case HVMsrLastbranch31ToIP:
-		return "HVMsrLastbranch31ToIP"
 	case HVMsrLastbranchInfo0:
 		return "HVMsrLastbranchInfo0"
-	case HVMsrLastbranchInfo31:
-		return "HVMsrLastbranchInfo31"
 	case HVMsrLastbranchTos:
 		return "HVMsrLastbranchTos"
 	case HVMsrLastintFromIP:

@@ -15,7 +15,7 @@
 // # Platforms
 //
 //   - [Apple Silicon]: Create and run virtual machines on Apple silicon. ([HVReturn])
-//   - [Intel-based Mac]: Create and run virtual machines on Intel-based Mac computers. ([HVReturn])
+//   - [Intel-based Mac]: Create and run virtual machines on Intel-based Mac computers. ([HVIonFlags], [HVReturn])
 //
 // # Entitlements
 //

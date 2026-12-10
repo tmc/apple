@@ -6,9 +6,6 @@ import (
 	"unsafe"
 )
 
-// See: https://developer.apple.com/documentation/Hypervisor/hv_allocate_flags_t
-type HVAllocateFlags = uint64
-
 // HVCapability is the type of system capabilities.
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_capability_t
@@ -39,20 +36,10 @@ type HVGICState = unsafe.Pointer
 // See: https://developer.apple.com/documentation/Hypervisor/hv_gpaddr_t
 type HVGpaddr = uint64
 
-// HVIonFlags is the bitfield that you use to set the options flags for the I/O notifier.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_ion_flags_t
-type HVIonFlags = uint32
-
 // HVIPA is the type of an intermediate physical address, which is a guest physical address space of the VM.
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_ipa_t
 type HVIPA = uint64
-
-// HVMemoryFlags is the permissions for guest physical memory regions.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_memory_flags_t
-type HVMemoryFlags = uint64
 
 // HVMsrFlags is the type representing the native Model-Specific Register (MSR) permissions.
 //

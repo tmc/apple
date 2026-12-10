@@ -230,7 +230,7 @@ func DestroyVM() error {
 // MapMemory maps host memory into guest physical memory.
 func MapMemory(addr unsafe.Pointer, ipa uint64, size uintptr, flags uint64) error {
 	return call("hv_vm_map", func() hypervisor.HVReturn {
-		return hypervisor.HVVmMap(addr, ipa, size, flags)
+		return hypervisor.HVVmMap(addr, ipa, size, hypervisor.HVMemoryFlags(flags))
 	})
 }
 
@@ -245,7 +245,7 @@ func UnmapMemory(ipa uint64, size uintptr) error {
 func AllocateMemory(size uintptr, flags uint64) (unsafe.Pointer, error) {
 	var addr unsafe.Pointer
 	err := call("hv_vm_allocate", func() hypervisor.HVReturn {
-		return hypervisor.HVVmAllocate(unsafe.Pointer(&addr), size, flags)
+		return hypervisor.HVVmAllocate(unsafe.Pointer(&addr), size, hypervisor.HVAllocateFlags(flags))
 	})
 	return addr, err
 }
@@ -260,7 +260,7 @@ func DeallocateMemory(addr unsafe.Pointer, size uintptr) error {
 // ProtectMemory changes guest physical memory permissions.
 func ProtectMemory(ipa uint64, size uintptr, flags uint64) error {
 	return call("hv_vm_protect", func() hypervisor.HVReturn {
-		return hypervisor.HVVmProtect(ipa, size, flags)
+		return hypervisor.HVVmProtect(ipa, size, hypervisor.HVMemoryFlags(flags))
 	})
 }
 

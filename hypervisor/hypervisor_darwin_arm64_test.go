@@ -3,8 +3,10 @@
 package hypervisor_test
 
 import (
+	"os"
 	"runtime"
 	"testing"
+	"unsafe"
 
 	"github.com/tmc/apple/hypervisor"
 )
@@ -81,5 +83,44 @@ func TestHVVCPUConfigGetCCSIDR(t *testing.T) {
 	}
 	if !nonZero {
 		t.Fatalf("HVVCPUConfigGetCcsidrEl1SysRegValues(Data) wrote all zeroes: %v", values)
+	}
+}
+
+func TestMemoryAndAllocateFlagsTypes(t *testing.T) {
+	// Compile-time verification: constants have the named flag types and require no casts.
+	var memFlags hypervisor.HVMemoryFlags = hypervisor.HVMemoryRead | hypervisor.HVMemoryWrite | hypervisor.HVMemoryExec
+	var allocFlags hypervisor.HVAllocateFlags = hypervisor.HVAllocateDefault
+	if unsafe.Sizeof(memFlags) != 8 {
+		t.Fatalf("sizeof(HVMemoryFlags) = %d, want 8", unsafe.Sizeof(memFlags))
+	}
+	if unsafe.Sizeof(allocFlags) != 8 {
+		t.Fatalf("sizeof(HVAllocateFlags) = %d, want 8", unsafe.Sizeof(allocFlags))
+	}
+
+	requireHypervisorVM(t)
+
+	pageSize := uintptr(os.Getpagesize())
+	var uva unsafe.Pointer
+	if ret := hypervisor.HVVmAllocate(unsafe.Pointer(&uva), pageSize, hypervisor.HVAllocateDefault); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmAllocate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmDeallocate(uva, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmDeallocate() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	const ipa hypervisor.HVIPA = 0x10000
+	if ret := hypervisor.HVVmMap(uva, ipa, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryWrite); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmMap() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmUnmap(ipa, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmUnmap() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	if ret := hypervisor.HVVmProtect(ipa, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryExec); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmProtect() = %v, want HVSuccess", ret)
 	}
 }
