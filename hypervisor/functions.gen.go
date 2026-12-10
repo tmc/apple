@@ -1087,12 +1087,12 @@ func HVVCPUConfigCreate() unsafe.Pointer {
 	return result
 }
 
-var _hVVCPUConfigGetCcsidrEl1SysRegValues func(config unsafe.Pointer, cache_type HVCacheType, values uint64) HVReturn
+var _hVVCPUConfigGetCcsidrEl1SysRegValues func(config unsafe.Pointer, cache_type HVCacheType, values *uint64) HVReturn
 var _hVVCPUConfigGetCcsidrEl1SysRegValuesErr error
 
 // TryHVVCPUConfigGetCcsidrEl1SysRegValues is like [HVVCPUConfigGetCcsidrEl1SysRegValues] but returns an error
 // instead of panicking if hv_vcpu_config_get_ccsidr_el1_sys_reg_values is unavailable at run time.
-func TryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values uint64) (HVReturn, error) {
+func TryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values *uint64) (HVReturn, error) {
 	if _hVVCPUConfigGetCcsidrEl1SysRegValues == nil {
 		return *new(HVReturn), symbolCallError("hv_vcpu_config_get_ccsidr_el1_sys_reg_values", "11.0", _hVVCPUConfigGetCcsidrEl1SysRegValuesErr)
 	}
@@ -1105,7 +1105,7 @@ func TryHVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type H
 // use [TryHVVCPUConfigGetCcsidrEl1SysRegValues] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_config_get_ccsidr_el1_sys_reg_values(_:_:_:)
-func HVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values uint64) HVReturn {
+func HVVCPUConfigGetCcsidrEl1SysRegValues(config unsafe.Pointer, cache_type HVCacheType, values *uint64) HVReturn {
 	result, callErr := TryHVVCPUConfigGetCcsidrEl1SysRegValues(config, cache_type, values)
 	if callErr != nil {
 		panic(callErr)

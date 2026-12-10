@@ -60,3 +60,26 @@ func TestHVVCPUSIMDFPRegRoundTrip(t *testing.T) {
 		}
 	}
 }
+
+func TestHVVCPUConfigGetCCSIDR(t *testing.T) {
+	cfg := hypervisor.HVVCPUConfigCreate()
+	if cfg == nil {
+		t.Fatal("HVVCPUConfigCreate() returned nil")
+	}
+
+	var values [8]uint64
+	ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values[0])
+	if ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUConfigGetCcsidrEl1SysRegValues(Data) = %v, want HVSuccess", ret)
+	}
+	nonZero := false
+	for _, v := range values {
+		if v != 0 {
+			nonZero = true
+			break
+		}
+	}
+	if !nonZero {
+		t.Fatalf("HVVCPUConfigGetCcsidrEl1SysRegValues(Data) wrote all zeroes: %v", values)
+	}
+}
