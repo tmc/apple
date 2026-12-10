@@ -3,6 +3,7 @@
 package hypervisor_test
 
 import (
+	"encoding/binary"
 	"errors"
 	"os"
 	"runtime"
@@ -244,5 +245,131 @@ func TestStructLayouts(t *testing.T) {
 	var zt0 hypervisor.HVSMEZt0Uchar64
 	if got := unsafe.Sizeof(zt0); got != 64 {
 		t.Errorf("sizeof(HVSMEZt0Uchar64) = %d, want 64", got)
+	}
+}
+
+func TestSmokeVMExecution(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	// Exercise VM config queries and OSRelease.
+	vmCfg := hypervisor.HVVmConfigCreate()
+	if vmCfg == nil {
+		t.Fatal("HVVmConfigCreate() returned nil")
+	}
+	var maxIPA, defaultIPA uint32
+	if ret := hypervisor.HVVmConfigGetMaxIPASize(&maxIPA); ret != hypervisor.HVSuccess {
+		hypervisor.OSRelease(vmCfg)
+		t.Fatalf("HVVmConfigGetMaxIPASize() = %v, want HVSuccess", ret)
+	}
+	if ret := hypervisor.HVVmConfigGetDefaultIPASize(&defaultIPA); ret != hypervisor.HVSuccess {
+		hypervisor.OSRelease(vmCfg)
+		t.Fatalf("HVVmConfigGetDefaultIPASize() = %v, want HVSuccess", ret)
+	}
+	if defaultIPA == 0 || defaultIPA > maxIPA {
+		hypervisor.OSRelease(vmCfg)
+		t.Fatalf("unexpected IPA sizes: default=%d max=%d", defaultIPA, maxIPA)
+	}
+	hypervisor.OSRelease(vmCfg)
+
+	requireHypervisorVM(t)
+
+	pageSize := uintptr(os.Getpagesize())
+	var uva unsafe.Pointer
+	if ret := hypervisor.HVVmAllocate(unsafe.Pointer(&uva), pageSize, hypervisor.HVAllocateDefault); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmAllocate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmDeallocate(uva, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmDeallocate() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	// Guest code:
+	//   ADD X0, X1, X2  (0x8b020020)
+	//   HVC #0          (0xd4000002)
+	mem := unsafe.Slice((*byte)(uva), pageSize)
+	binary.LittleEndian.PutUint32(mem[0:4], 0x8b020020)
+	binary.LittleEndian.PutUint32(mem[4:8], 0xd4000002)
+
+	const guestIPA hypervisor.HVIPA = 0x10000
+	if ret := hypervisor.HVVmMap(uva, guestIPA, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryExec); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVmMap() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVmUnmap(guestIPA, pageSize); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVmUnmap() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	var vcpu hypervisor.HVVCPU
+	var exit *hypervisor.HVVCPUExit
+	if ret := hypervisor.HVVCPUCreate(&vcpu, &exit, nil); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUCreate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVCPUDestroy(vcpu); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVCPUDestroy() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	const (
+		cpsrEL1hDAIF = 0x3c5 // EL1h with D, A, I, F masked
+		wantX1       = 0x1000
+		wantX2       = 0x234
+		wantX0       = wantX1 + wantX2
+		wantX3       = 0xdeadbeefcafebabe
+	)
+	for _, r := range []struct {
+		reg hypervisor.HVReg
+		val uint64
+	}{
+		{hypervisor.HVRegPC, guestIPA},
+		{hypervisor.HVRegCpsr, cpsrEL1hDAIF},
+		{hypervisor.HVRegX1, wantX1},
+		{hypervisor.HVRegX2, wantX2},
+		{hypervisor.HVRegX3, wantX3},
+	} {
+		if ret := hypervisor.HVVCPUSetReg(vcpu, r.reg, r.val); ret != hypervisor.HVSuccess {
+			t.Fatalf("HVVCPUSetReg(%v) = %v, want HVSuccess", r.reg, ret)
+		}
+	}
+
+	if ret := hypervisor.HVVCPURun(vcpu); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPURun() = %v, want HVSuccess", ret)
+	}
+	if exit == nil {
+		t.Fatal("exit pointer is nil after HVVCPURun")
+	}
+	if exit.Reason != hypervisor.HVExitReasonException {
+		t.Fatalf("exit.Reason = %v, want HVExitReasonException", exit.Reason)
+	}
+	const ecHVC64 = 0x16
+	if ec := (exit.Exception.Syndrome >> 26) & 0x3f; ec != ecHVC64 {
+		t.Fatalf("ESR EC = 0x%x (syndrome=0x%x), want 0x%x (HVC64)", ec, exit.Exception.Syndrome, ecHVC64)
+	}
+
+	for _, want := range []struct {
+		reg hypervisor.HVReg
+		val uint64
+	}{
+		{hypervisor.HVRegX0, wantX0},
+		{hypervisor.HVRegX1, wantX1},
+		{hypervisor.HVRegX2, wantX2},
+		{hypervisor.HVRegX3, wantX3},
+		{hypervisor.HVRegPC, guestIPA + 8},
+	} {
+		var got uint64
+		if ret := hypervisor.HVVCPUGetReg(vcpu, want.reg, &got); ret != hypervisor.HVSuccess {
+			t.Fatalf("HVVCPUGetReg(%v) = %v, want HVSuccess", want.reg, ret)
+		}
+		if got != want.val {
+			t.Errorf("%v = 0x%x, want 0x%x", want.reg, got, want.val)
+		}
+	}
+
+	var execTime uint64
+	if ret := hypervisor.HVVCPUGetExecTime(vcpu, &execTime); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUGetExecTime() = %v, want HVSuccess", ret)
 	}
 }
