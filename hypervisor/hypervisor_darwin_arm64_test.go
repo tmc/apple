@@ -373,3 +373,55 @@ func TestSmokeVMExecution(t *testing.T) {
 		t.Fatalf("HVVCPUGetExecTime() = %v, want HVSuccess", ret)
 	}
 }
+
+func TestRegbankRoundTrip(t *testing.T) {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	requireHypervisorVM(t)
+
+	var vcpu hypervisor.HVVCPU
+	var exit *hypervisor.HVVCPUExit
+	if ret := hypervisor.HVVCPUCreate(&vcpu, &exit, nil); ret != hypervisor.HVSuccess {
+		t.Fatalf("HVVCPUCreate() = %v, want HVSuccess", ret)
+	}
+	defer func() {
+		if ret := hypervisor.HVVCPUDestroy(vcpu); ret != hypervisor.HVSuccess {
+			t.Errorf("HVVCPUDestroy() = %v, want HVSuccess", ret)
+		}
+	}()
+
+	var wantGP, gotGP [31]uint64
+	for i := range wantGP {
+		wantGP[i] = 0x1100_0000_0000_0000 | uint64(i+1)*0x0101_0101
+	}
+	if ret := hypervisor.LoadGPRegs(vcpu, &wantGP); ret != hypervisor.HVSuccess {
+		t.Fatalf("LoadGPRegs() = %v, want HVSuccess", ret)
+	}
+	if ret := hypervisor.SaveGPRegs(vcpu, &gotGP); ret != hypervisor.HVSuccess {
+		t.Fatalf("SaveGPRegs() = %v, want HVSuccess", ret)
+	}
+	if gotGP != wantGP {
+		t.Fatalf("GP regbank mismatch:\n  got  = %x\n  want = %x", gotGP, wantGP)
+	}
+
+	var wantFP, gotFP hypervisor.FPState
+	for q := range wantFP.Q {
+		for b := range wantFP.Q[q] {
+			wantFP.Q[q][b] = byte(q*19 + b + 3)
+		}
+	}
+	wantFP.FPSR = 0x1f // IOC|DZC|OFC|UFC|IXC
+	if ret := hypervisor.LoadFPRegs(vcpu, &wantFP); ret != hypervisor.HVSuccess {
+		t.Fatalf("LoadFPRegs() = %v, want HVSuccess", ret)
+	}
+	if ret := hypervisor.SaveFPRegs(vcpu, &gotFP); ret != hypervisor.HVSuccess {
+		t.Fatalf("SaveFPRegs() = %v, want HVSuccess", ret)
+	}
+	if gotFP.Q != wantFP.Q {
+		t.Fatalf("FP Q regbank mismatch")
+	}
+	if gotFP.FPSR != wantFP.FPSR {
+		t.Fatalf("FP FPSR = 0x%x, want 0x%x", gotFP.FPSR, wantFP.FPSR)
+	}
+}

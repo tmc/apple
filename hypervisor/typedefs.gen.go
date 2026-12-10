@@ -69,10 +69,10 @@ type HVUvaddr = unsafe.Pointer
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_config_t
 type HVVCPUConfig = unsafe.Pointer
 
-// HVVCPUOptions is options for creating a new vCPU instance.
+// HVVCPU is an opaque value that represents a vCPU instance.
 //
-// See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_options_t
-type HVVCPUOptions = uint64
+// See: https://developer.apple.com/documentation/Hypervisor/hv_vcpu_t
+type HVVCPU = uint64
 
 // HVVcpuid is the type that describes a vCPU ID.
 //
@@ -83,11 +83,6 @@ type HVVcpuid = uint32
 //
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_config_t
 type HVVmConfig = unsafe.Pointer
-
-// HVVmOptions is options you use when creating a virtual machine.
-//
-// See: https://developer.apple.com/documentation/Hypervisor/hv_vm_options_t
-type HVVmOptions = uint64
 
 // HVVmxMsrInfo is the type that describes Move to Status Register (MSR) information fields.
 //

@@ -1,5 +1,7 @@
 //go:build darwin && arm64
 
+// Code generated from Apple documentation for Hypervisor. DO NOT EDIT.
+
 #include "textflag.h"
 
 // hvSetSIMDFPRegTrampoline calls hv_vcpu_set_simd_fp_reg(vcpu, reg, value)
@@ -26,3 +28,4 @@ TEXT hvSetSIMDFPRegTrampoline(SB), NOSPLIT|NOFRAME, $0
 	MOVD R2, R1
 	VLD1 (R3), [V0.B16]
 	JMP  (R9)
+

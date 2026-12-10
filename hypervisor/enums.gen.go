@@ -138,6 +138,67 @@ func (e HVReturn) String() string {
 	}
 }
 
+type HVVCPUOptions uint64
+
+const (
+	// HVVCPUAccelRdpmc: Instructs the kernel, when set, to handle RDPMC VM exits directly rather than passing them to user space.
+	HVVCPUAccelRdpmc HVVCPUOptions = 1
+	// HVVCPUDefault: The default vCPU creation behavior.
+	HVVCPUDefault HVVCPUOptions = 0
+	// HVVCPUTscRelative: The value that represents the relative offset the system should add to the hypervisor TSC clock.
+	HVVCPUTscRelative HVVCPUOptions = 2
+)
+
+func (e HVVCPUOptions) String() string {
+	switch e {
+	case HVVCPUAccelRdpmc:
+		return "HVVCPUAccelRdpmc"
+	case HVVCPUDefault:
+		return "HVVCPUDefault"
+	case HVVCPUTscRelative:
+		return "HVVCPUTscRelative"
+	default:
+		return fmt.Sprintf("HVVCPUOptions(%d)", e)
+	}
+}
+
+type HVVmOptions uint64
+
+const (
+	HVVmAccelAPIC HVVmOptions = 1024
+	// HVVmDefault: The default VM creation behavior.
+	HVVmDefault            HVVmOptions = 0
+	HVVmMitigationAEnable  HVVmOptions = 2
+	HVVmMitigationBEnable  HVVmOptions = 4
+	HVVmMitigationCEnable  HVVmOptions = 8
+	HVVmMitigationDEnable  HVVmOptions = 16
+	HVVmMitigationEEnable  HVVmOptions = 64
+	HVVmSpecifyMitigations HVVmOptions = 1
+)
+
+func (e HVVmOptions) String() string {
+	switch e {
+	case HVVmAccelAPIC:
+		return "HVVmAccelAPIC"
+	case HVVmDefault:
+		return "HVVmDefault"
+	case HVVmMitigationAEnable:
+		return "HVVmMitigationAEnable"
+	case HVVmMitigationBEnable:
+		return "HVVmMitigationBEnable"
+	case HVVmMitigationCEnable:
+		return "HVVmMitigationCEnable"
+	case HVVmMitigationDEnable:
+		return "HVVmMitigationDEnable"
+	case HVVmMitigationEEnable:
+		return "HVVmMitigationEEnable"
+	case HVVmSpecifyMitigations:
+		return "HVVmSpecifyMitigations"
+	default:
+		return fmt.Sprintf("HVVmOptions(%d)", e)
+	}
+}
+
 type HVCap uint
 
 const (
@@ -403,67 +464,6 @@ func (e HVShadowVmcs) String() string {
 		return "HVShadowVmcsWrite"
 	default:
 		return fmt.Sprintf("HVShadowVmcs(%d)", e)
-	}
-}
-
-type HVVCPU uint
-
-const (
-	// HVVCPUAccelRdpmc: Instructs the kernel, when set, to handle RDPMC VM exits directly rather than passing them to user space.
-	HVVCPUAccelRdpmc HVVCPU = 1
-	// HVVCPUDefault: The default vCPU creation behavior.
-	HVVCPUDefault HVVCPU = 0
-	// HVVCPUTscRelative: The value that represents the relative offset the system should add to the hypervisor TSC clock.
-	HVVCPUTscRelative HVVCPU = 2
-)
-
-func (e HVVCPU) String() string {
-	switch e {
-	case HVVCPUAccelRdpmc:
-		return "HVVCPUAccelRdpmc"
-	case HVVCPUDefault:
-		return "HVVCPUDefault"
-	case HVVCPUTscRelative:
-		return "HVVCPUTscRelative"
-	default:
-		return fmt.Sprintf("HVVCPU(%d)", e)
-	}
-}
-
-type HVVm uint
-
-const (
-	HVVmAccelAPIC HVVm = 1024
-	// HVVmDefault: The default VM creation behavior.
-	HVVmDefault            HVVm = 0
-	HVVmMitigationAEnable  HVVm = 2
-	HVVmMitigationBEnable  HVVm = 4
-	HVVmMitigationCEnable  HVVm = 8
-	HVVmMitigationDEnable  HVVm = 16
-	HVVmMitigationEEnable  HVVm = 64
-	HVVmSpecifyMitigations HVVm = 1
-)
-
-func (e HVVm) String() string {
-	switch e {
-	case HVVmAccelAPIC:
-		return "HVVmAccelAPIC"
-	case HVVmDefault:
-		return "HVVmDefault"
-	case HVVmMitigationAEnable:
-		return "HVVmMitigationAEnable"
-	case HVVmMitigationBEnable:
-		return "HVVmMitigationBEnable"
-	case HVVmMitigationCEnable:
-		return "HVVmMitigationCEnable"
-	case HVVmMitigationDEnable:
-		return "HVVmMitigationDEnable"
-	case HVVmMitigationEEnable:
-		return "HVVmMitigationEEnable"
-	case HVVmSpecifyMitigations:
-		return "HVVmSpecifyMitigations"
-	default:
-		return fmt.Sprintf("HVVm(%d)", e)
 	}
 }
 
@@ -7839,6 +7839,50 @@ func (e HVSysReg) String() string {
 	}
 }
 
+// HVTlbiOp: // A TLB invalidation operation.
+
+type HVTlbiOp uint16
+
+const (
+	HVTlbiOpAside1is  HVTlbiOp = 26
+	HVTlbiOpRvaae1is  HVTlbiOp = 19
+	HVTlbiOpRvaale1is HVTlbiOp = 23
+	HVTlbiOpRvae1is   HVTlbiOp = 17
+	HVTlbiOpRvale1is  HVTlbiOp = 21
+	HVTlbiOpVaae1is   HVTlbiOp = 27
+	HVTlbiOpVaale1is  HVTlbiOp = 31
+	HVTlbiOpVae1is    HVTlbiOp = 25
+	HVTlbiOpVale1is   HVTlbiOp = 29
+	HVTlbiOpVmalle1is HVTlbiOp = 24
+)
+
+func (e HVTlbiOp) String() string {
+	switch e {
+	case HVTlbiOpAside1is:
+		return "HVTlbiOpAside1is"
+	case HVTlbiOpRvaae1is:
+		return "HVTlbiOpRvaae1is"
+	case HVTlbiOpRvaale1is:
+		return "HVTlbiOpRvaale1is"
+	case HVTlbiOpRvae1is:
+		return "HVTlbiOpRvae1is"
+	case HVTlbiOpRvale1is:
+		return "HVTlbiOpRvale1is"
+	case HVTlbiOpVaae1is:
+		return "HVTlbiOpVaae1is"
+	case HVTlbiOpVaale1is:
+		return "HVTlbiOpVaale1is"
+	case HVTlbiOpVae1is:
+		return "HVTlbiOpVae1is"
+	case HVTlbiOpVale1is:
+		return "HVTlbiOpVale1is"
+	case HVTlbiOpVmalle1is:
+		return "HVTlbiOpVmalle1is"
+	default:
+		return fmt.Sprintf("HVTlbiOp(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/Hypervisor/hv_vm_exitinfo_t
 type HVVmExitinfo uint32
 
@@ -8241,6 +8285,9 @@ type Hv_sme_z_reg_t = HVSMEZReg
 
 // Hv_sys_reg_t is a C-name alias for HVSysReg.
 type Hv_sys_reg_t = HVSysReg
+
+// Hv_tlbi_op_t is a C-name alias for HVTlbiOp.
+type Hv_tlbi_op_t = HVTlbiOp
 
 // Hv_vm_exitinfo_t is a C-name alias for HVVmExitinfo.
 type Hv_vm_exitinfo_t = HVVmExitinfo

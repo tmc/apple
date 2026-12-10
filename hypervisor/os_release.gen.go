@@ -1,4 +1,4 @@
-//go:build darwin
+// Code generated from Apple documentation for Hypervisor. DO NOT EDIT.
 
 package hypervisor
 
@@ -33,8 +33,8 @@ func initOSRelease() {
 //
 // It returns an error instead of panicking if os_release is unavailable at run time.
 //
-// This binding is hand-written because os_release is exported by
-// /usr/lib/libSystem.B.dylib rather than Hypervisor.framework.
+// os_release is exported by /usr/lib/libSystem.B.dylib rather than
+// Hypervisor.framework.
 func TryOSRelease(object unsafe.Pointer) error {
 	if object == nil {
 		return nil

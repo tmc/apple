@@ -1,5 +1,7 @@
 //go:build !darwin || !arm64
 
+// Code generated from Apple documentation for Hypervisor. DO NOT EDIT.
+
 package hypervisor
 
 // TryHVVCPUSetSIMDFPReg is like [HVVCPUSetSIMDFPReg] but returns an error

@@ -28,13 +28,13 @@ func assertPanicsWithError(t *testing.T, fn func(), wantSubstr string) {
 
 func TestMissingSymbolTryAndPanicParity(t *testing.T) {
 	t.Run("generated_hv_vm_create", func(t *testing.T) {
-		origFn := _hVVmCreate
+		origSym := _hVVmCreateSymbol
 		origErr := _hVVmCreateErr
 		t.Cleanup(func() {
-			_hVVmCreate = origFn
+			_hVVmCreateSymbol = origSym
 			_hVVmCreateErr = origErr
 		})
-		_hVVmCreate = nil
+		_hVVmCreateSymbol = 0
 		_hVVmCreateErr = nil
 
 		_, err := TryHVVmCreate(nil)

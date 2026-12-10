@@ -1,3 +1,5 @@
+// Code generated from Apple documentation for Hypervisor. DO NOT EDIT.
+
 package hypervisor
 
 // Additional arm64 hv_return_t codes from <arm64/hv/hv_kern_types.h> that are
