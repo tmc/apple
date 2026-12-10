@@ -68,6 +68,7 @@ func TestHVVCPUConfigGetCCSIDR(t *testing.T) {
 	if cfg == nil {
 		t.Fatal("HVVCPUConfigCreate() returned nil")
 	}
+	defer hypervisor.OSRelease(cfg)
 
 	var values [8]uint64
 	ret := hypervisor.HVVCPUConfigGetCcsidrEl1SysRegValues(cfg, hypervisor.HVCacheTypeData, &values[0])
@@ -122,5 +123,34 @@ func TestMemoryAndAllocateFlagsTypes(t *testing.T) {
 
 	if ret := hypervisor.HVVmProtect(ipa, pageSize, hypervisor.HVMemoryRead|hypervisor.HVMemoryExec); ret != hypervisor.HVSuccess {
 		t.Fatalf("HVVmProtect() = %v, want HVSuccess", ret)
+	}
+}
+
+func TestOSReleaseLoop(t *testing.T) {
+	// nil must be a safe no-op.
+	if err := hypervisor.TryOSRelease(nil); err != nil {
+		t.Fatalf("TryOSRelease(nil) = %v, want nil", err)
+	}
+	hypervisor.OSRelease(nil)
+
+	const iterations = 1000
+	for range iterations {
+		vmCfg := hypervisor.HVVmConfigCreate()
+		if vmCfg == nil {
+			t.Fatal("HVVmConfigCreate() returned nil")
+		}
+		hypervisor.OSRelease(vmCfg)
+
+		vcpuCfg := hypervisor.HVVCPUConfigCreate()
+		if vcpuCfg == nil {
+			t.Fatal("HVVCPUConfigCreate() returned nil")
+		}
+		hypervisor.OSRelease(vcpuCfg)
+
+		gicCfg := hypervisor.HVGICConfigCreate()
+		if gicCfg == nil {
+			t.Fatal("HVGICConfigCreate() returned nil")
+		}
+		hypervisor.OSRelease(gicCfg)
 	}
 }
