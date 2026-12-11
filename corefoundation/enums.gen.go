@@ -2187,23 +2187,23 @@ func (e KCFNotification) String() string {
 	}
 }
 
-type KCFPropertyListReadCorruptError int
+type KCFPropertyList int
 
 const (
-	// KCFPropertyListReadCorruptErrorValue: Signifies an error parsing a property list.
-	KCFPropertyListReadCorruptErrorValue KCFPropertyListReadCorruptError = 3840
+	// KCFPropertyListReadCorruptError: Signifies an error parsing a property list.
+	KCFPropertyListReadCorruptError KCFPropertyList = 3840
 	// KCFPropertyListReadStreamError: Signifies a stream error reading a property list.
-	KCFPropertyListReadStreamError KCFPropertyListReadCorruptError = 3842
+	KCFPropertyListReadStreamError KCFPropertyList = 3842
 	// KCFPropertyListReadUnknownVersionError: Signifies the version number in the property list is unknown.
-	KCFPropertyListReadUnknownVersionError KCFPropertyListReadCorruptError = 3841
+	KCFPropertyListReadUnknownVersionError KCFPropertyList = 3841
 	// KCFPropertyListWriteStreamError: Signifies a stream error writing a property list.
-	KCFPropertyListWriteStreamError KCFPropertyListReadCorruptError = 3851
+	KCFPropertyListWriteStreamError KCFPropertyList = 3851
 )
 
-func (e KCFPropertyListReadCorruptError) String() string {
+func (e KCFPropertyList) String() string {
 	switch e {
-	case KCFPropertyListReadCorruptErrorValue:
-		return "KCFPropertyListReadCorruptErrorValue"
+	case KCFPropertyListReadCorruptError:
+		return "KCFPropertyListReadCorruptError"
 	case KCFPropertyListReadStreamError:
 		return "KCFPropertyListReadStreamError"
 	case KCFPropertyListReadUnknownVersionError:
@@ -2211,35 +2211,35 @@ func (e KCFPropertyListReadCorruptError) String() string {
 	case KCFPropertyListWriteStreamError:
 		return "KCFPropertyListWriteStreamError"
 	default:
-		return fmt.Sprintf("KCFPropertyListReadCorruptError(%d)", e)
+		return fmt.Sprintf("KCFPropertyList(%d)", e)
 	}
 }
 
-type KCFSocketAutomaticallyReenableReadCallBack uint
+type KCFSocket uint
 
 const (
 	// KCFSocketAutomaticallyReenableAcceptCallBack: # Discussion
-	KCFSocketAutomaticallyReenableAcceptCallBack KCFSocketAutomaticallyReenableReadCallBack = 2
+	KCFSocketAutomaticallyReenableAcceptCallBack KCFSocket = 2
 	// KCFSocketAutomaticallyReenableDataCallBack: # Discussion
-	KCFSocketAutomaticallyReenableDataCallBack KCFSocketAutomaticallyReenableReadCallBack = 3
-	// KCFSocketAutomaticallyReenableReadCallBackValue: # Discussion
-	KCFSocketAutomaticallyReenableReadCallBackValue KCFSocketAutomaticallyReenableReadCallBack = 1
+	KCFSocketAutomaticallyReenableDataCallBack KCFSocket = 3
+	// KCFSocketAutomaticallyReenableReadCallBack: # Discussion
+	KCFSocketAutomaticallyReenableReadCallBack KCFSocket = 1
 	// KCFSocketAutomaticallyReenableWriteCallBack: # Discussion
-	KCFSocketAutomaticallyReenableWriteCallBack KCFSocketAutomaticallyReenableReadCallBack = 8
+	KCFSocketAutomaticallyReenableWriteCallBack KCFSocket = 8
 	// KCFSocketCloseOnInvalidate: When enabled using CFSocketSetSocketFlags(_:_:), the native socket associated with a CFSocket object is closed when the CFSocket object is invalidated.
-	KCFSocketCloseOnInvalidate KCFSocketAutomaticallyReenableReadCallBack = 128
+	KCFSocketCloseOnInvalidate KCFSocket = 128
 	// KCFSocketLeaveErrors: # Discussion
-	KCFSocketLeaveErrors KCFSocketAutomaticallyReenableReadCallBack = 64
+	KCFSocketLeaveErrors KCFSocket = 64
 )
 
-func (e KCFSocketAutomaticallyReenableReadCallBack) String() string {
+func (e KCFSocket) String() string {
 	switch e {
 	case KCFSocketAutomaticallyReenableAcceptCallBack:
 		return "KCFSocketAutomaticallyReenableAcceptCallBack"
 	case KCFSocketAutomaticallyReenableDataCallBack:
 		return "KCFSocketAutomaticallyReenableDataCallBack"
-	case KCFSocketAutomaticallyReenableReadCallBackValue:
-		return "KCFSocketAutomaticallyReenableReadCallBackValue"
+	case KCFSocketAutomaticallyReenableReadCallBack:
+		return "KCFSocketAutomaticallyReenableReadCallBack"
 	case KCFSocketAutomaticallyReenableWriteCallBack:
 		return "KCFSocketAutomaticallyReenableWriteCallBack"
 	case KCFSocketCloseOnInvalidate:
@@ -2247,7 +2247,7 @@ func (e KCFSocketAutomaticallyReenableReadCallBack) String() string {
 	case KCFSocketLeaveErrors:
 		return "KCFSocketLeaveErrors"
 	default:
-		return fmt.Sprintf("KCFSocketAutomaticallyReenableReadCallBack(%d)", e)
+		return fmt.Sprintf("KCFSocket(%d)", e)
 	}
 }
 
@@ -2291,68 +2291,68 @@ func (e KCFStringTokenizer) String() string {
 	}
 }
 
-type KCFUserNotificationDefaultResponse uint
+type KCFUserNotificationDefaultResponseConstants uint
 
 const (
 	// KCFUserNotificationAlternateResponse: The alternate button was pressed.
-	KCFUserNotificationAlternateResponse KCFUserNotificationDefaultResponse = 1
+	KCFUserNotificationAlternateResponse KCFUserNotificationDefaultResponseConstants = 1
 	// KCFUserNotificationCancelResponse: No button was pressed and the notification timed out.
-	KCFUserNotificationCancelResponse KCFUserNotificationDefaultResponse = 3
-	// KCFUserNotificationDefaultResponseValue: The default button was pressed.
-	KCFUserNotificationDefaultResponseValue KCFUserNotificationDefaultResponse = 0
+	KCFUserNotificationCancelResponse KCFUserNotificationDefaultResponseConstants = 3
+	// KCFUserNotificationDefaultResponse: The default button was pressed.
+	KCFUserNotificationDefaultResponse KCFUserNotificationDefaultResponseConstants = 0
 	// KCFUserNotificationOtherResponse: The third button was pressed.
-	KCFUserNotificationOtherResponse KCFUserNotificationDefaultResponse = 2
+	KCFUserNotificationOtherResponse KCFUserNotificationDefaultResponseConstants = 2
 )
 
-func (e KCFUserNotificationDefaultResponse) String() string {
+func (e KCFUserNotificationDefaultResponseConstants) String() string {
 	switch e {
 	case KCFUserNotificationAlternateResponse:
 		return "KCFUserNotificationAlternateResponse"
 	case KCFUserNotificationCancelResponse:
 		return "KCFUserNotificationCancelResponse"
-	case KCFUserNotificationDefaultResponseValue:
-		return "KCFUserNotificationDefaultResponseValue"
+	case KCFUserNotificationDefaultResponse:
+		return "KCFUserNotificationDefaultResponse"
 	case KCFUserNotificationOtherResponse:
 		return "KCFUserNotificationOtherResponse"
 	default:
-		return fmt.Sprintf("KCFUserNotificationDefaultResponse(%d)", e)
+		return fmt.Sprintf("KCFUserNotificationDefaultResponseConstants(%d)", e)
 	}
 }
 
-type KCFUserNotificationNoDefaultButtonFlag uint
+type KCFUserNotificationNoDefaultButtonFlagConstants uint
 
 const (
-	// KCFUserNotificationNoDefaultButtonFlagValue: Displays the dialog without the default, alternate, or other buttons.
-	KCFUserNotificationNoDefaultButtonFlagValue KCFUserNotificationNoDefaultButtonFlag = 32
+	// KCFUserNotificationNoDefaultButtonFlag: Displays the dialog without the default, alternate, or other buttons.
+	KCFUserNotificationNoDefaultButtonFlag KCFUserNotificationNoDefaultButtonFlagConstants = 32
 	// KCFUserNotificationUseRadioButtonsFlag: Creates a group of radio buttons instead of checkboxes for the elements in the kCFUserNotificationCheckBoxTitlesKey array in the user notification’s description dictionary.
-	KCFUserNotificationUseRadioButtonsFlag KCFUserNotificationNoDefaultButtonFlag = 64
+	KCFUserNotificationUseRadioButtonsFlag KCFUserNotificationNoDefaultButtonFlagConstants = 64
 )
 
-func (e KCFUserNotificationNoDefaultButtonFlag) String() string {
+func (e KCFUserNotificationNoDefaultButtonFlagConstants) String() string {
 	switch e {
-	case KCFUserNotificationNoDefaultButtonFlagValue:
-		return "KCFUserNotificationNoDefaultButtonFlagValue"
+	case KCFUserNotificationNoDefaultButtonFlag:
+		return "KCFUserNotificationNoDefaultButtonFlag"
 	case KCFUserNotificationUseRadioButtonsFlag:
 		return "KCFUserNotificationUseRadioButtonsFlag"
 	default:
-		return fmt.Sprintf("KCFUserNotificationNoDefaultButtonFlag(%d)", e)
+		return fmt.Sprintf("KCFUserNotificationNoDefaultButtonFlagConstants(%d)", e)
 	}
 }
 
-type KCFUserNotificationStopAlertLevel uint
+type KCFUserNotificationStopAlertLevelConstants uint
 
 const (
 	// KCFUserNotificationCautionAlertLevel: The notification is somewhat serious.
-	KCFUserNotificationCautionAlertLevel KCFUserNotificationStopAlertLevel = 2
+	KCFUserNotificationCautionAlertLevel KCFUserNotificationStopAlertLevelConstants = 2
 	// KCFUserNotificationNoteAlertLevel: The notification is not very serious.
-	KCFUserNotificationNoteAlertLevel KCFUserNotificationStopAlertLevel = 1
+	KCFUserNotificationNoteAlertLevel KCFUserNotificationStopAlertLevelConstants = 1
 	// KCFUserNotificationPlainAlertLevel: The notification is not serious.
-	KCFUserNotificationPlainAlertLevel KCFUserNotificationStopAlertLevel = 3
-	// KCFUserNotificationStopAlertLevelValue: The notification is very serious.
-	KCFUserNotificationStopAlertLevelValue KCFUserNotificationStopAlertLevel = 0
+	KCFUserNotificationPlainAlertLevel KCFUserNotificationStopAlertLevelConstants = 3
+	// KCFUserNotificationStopAlertLevel: The notification is very serious.
+	KCFUserNotificationStopAlertLevel KCFUserNotificationStopAlertLevelConstants = 0
 )
 
-func (e KCFUserNotificationStopAlertLevel) String() string {
+func (e KCFUserNotificationStopAlertLevelConstants) String() string {
 	switch e {
 	case KCFUserNotificationCautionAlertLevel:
 		return "KCFUserNotificationCautionAlertLevel"
@@ -2360,9 +2360,9 @@ func (e KCFUserNotificationStopAlertLevel) String() string {
 		return "KCFUserNotificationNoteAlertLevel"
 	case KCFUserNotificationPlainAlertLevel:
 		return "KCFUserNotificationPlainAlertLevel"
-	case KCFUserNotificationStopAlertLevelValue:
-		return "KCFUserNotificationStopAlertLevelValue"
+	case KCFUserNotificationStopAlertLevel:
+		return "KCFUserNotificationStopAlertLevel"
 	default:
-		return fmt.Sprintf("KCFUserNotificationStopAlertLevel(%d)", e)
+		return fmt.Sprintf("KCFUserNotificationStopAlertLevelConstants(%d)", e)
 	}
 }

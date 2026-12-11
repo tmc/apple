@@ -250,104 +250,104 @@ func (e HVDeadline) String() string {
 	}
 }
 
-type HVMsrIa32Tsc uint
+type HVMsrIa32TscConstants uint
 
 const (
 	// HVMsrIa32APmc0: The value that represents support for address performance-counter register 0.
-	HVMsrIa32APmc0 HVMsrIa32Tsc = 0x4c1
+	HVMsrIa32APmc0 HVMsrIa32TscConstants = 0x4c1
 	// HVMsrIa32APmc7: The value that represents support for address performance-counter register 7.
-	HVMsrIa32APmc7 HVMsrIa32Tsc = 1217
+	HVMsrIa32APmc7 HVMsrIa32TscConstants = 1217
 	// HVMsrIa32ArchCapabilities: The value that represents the Model-Specific Register (MSR) that you use to enumerate processor capabilities.
-	HVMsrIa32ArchCapabilities HVMsrIa32Tsc = 0x10a
+	HVMsrIa32ArchCapabilities HVMsrIa32TscConstants = 0x10a
 	// HVMsrIa32Cstar: The value that represents the address of IA-32e Mode System Call Target Address.
-	HVMsrIa32Cstar HVMsrIa32Tsc = 0xc0000083
+	HVMsrIa32Cstar HVMsrIa32TscConstants = 0xc0000083
 	// HVMsrIa32Debugctl: The value that represents the address of the Debug Control Register.
-	HVMsrIa32Debugctl HVMsrIa32Tsc = 0x1d9
+	HVMsrIa32Debugctl HVMsrIa32TscConstants = 0x1d9
 	// HVMsrIa32Efer: The value that represents the address of the Entended Feature Enable Register (EFER).
-	HVMsrIa32Efer HVMsrIa32Tsc = 0xc0000080
+	HVMsrIa32Efer HVMsrIa32TscConstants = 0xc0000080
 	// HVMsrIa32FixedCtr0: The value that represents the address of Fixed-Function Performance Counter Register 0.
-	HVMsrIa32FixedCtr0 HVMsrIa32Tsc = 0x309
+	HVMsrIa32FixedCtr0 HVMsrIa32TscConstants = 0x309
 	// HVMsrIa32FixedCtr1: The value that represents the address of Fixed-Function Performance Counter Register 1.
-	HVMsrIa32FixedCtr1 HVMsrIa32Tsc = 0x30a
+	HVMsrIa32FixedCtr1 HVMsrIa32TscConstants = 0x30a
 	// HVMsrIa32FixedCtr2: The value that represents the address of Fixed-Function Performance Counter Register 2.
-	HVMsrIa32FixedCtr2 HVMsrIa32Tsc = 0x30b
+	HVMsrIa32FixedCtr2 HVMsrIa32TscConstants = 0x30b
 	// HVMsrIa32FixedCtr3: The value that represents the address of Fixed-Function Performance Counter Register 3.
-	HVMsrIa32FixedCtr3 HVMsrIa32Tsc = 0x30c
+	HVMsrIa32FixedCtr3 HVMsrIa32TscConstants = 0x30c
 	// HVMsrIa32FixedCtrCtrl: The value that represents the address of the Fixed-Function Counter Control Register.
-	HVMsrIa32FixedCtrCtrl HVMsrIa32Tsc = 0x38d
+	HVMsrIa32FixedCtrCtrl HVMsrIa32TscConstants = 0x38d
 	// HVMsrIa32FlushCmd: The value that represents the address of the Flush Command Register.
-	HVMsrIa32FlushCmd HVMsrIa32Tsc = 0x10b
+	HVMsrIa32FlushCmd HVMsrIa32TscConstants = 0x10b
 	// HVMsrIa32Fmask: The value that represents the address of the System Call Flag Mask (FMASK) Register.
-	HVMsrIa32Fmask HVMsrIa32Tsc = 0xc0000084
+	HVMsrIa32Fmask HVMsrIa32TscConstants = 0xc0000084
 	// HVMsrIa32FsBase: The value that represents the address of the map for the base address of the FS segment register.
-	HVMsrIa32FsBase HVMsrIa32Tsc = 0xc0000100
+	HVMsrIa32FsBase HVMsrIa32TscConstants = 0xc0000100
 	// HVMsrIa32GsBase: The value that represents the address of the map for the base address of the GS segment register.
-	HVMsrIa32GsBase HVMsrIa32Tsc = 0xc0000101
+	HVMsrIa32GsBase HVMsrIa32TscConstants = 0xc0000101
 	// HVMsrIa32KernelGsBase: The value that represents the address swap target for the base address of the GS segment register.
-	HVMsrIa32KernelGsBase HVMsrIa32Tsc = 0xc0000102
+	HVMsrIa32KernelGsBase HVMsrIa32TscConstants = 0xc0000102
 	// HVMsrIa32Lstar: The value that represents the address of the IA-32e Mode System Call Target Address.
-	HVMsrIa32Lstar HVMsrIa32Tsc = 0xc0000082
+	HVMsrIa32Lstar HVMsrIa32TscConstants = 0xc0000082
 	// HVMsrIa32PerfGlobalCtrl: The value that represents the address of the Global Performance Counter Control Register.
-	HVMsrIa32PerfGlobalCtrl HVMsrIa32Tsc = 0x38f
+	HVMsrIa32PerfGlobalCtrl HVMsrIa32TscConstants = 0x38f
 	// HVMsrIa32PerfGlobalInuse: The value that represents the address of the register that indicates whether the core performance monitor interface is in use.
-	HVMsrIa32PerfGlobalInuse HVMsrIa32Tsc = 0x392
+	HVMsrIa32PerfGlobalInuse HVMsrIa32TscConstants = 0x392
 	// HVMsrIa32PerfGlobalStatus: The value that represents the address of the Global Performance Status Register.
-	HVMsrIa32PerfGlobalStatus HVMsrIa32Tsc = 0x38e
+	HVMsrIa32PerfGlobalStatus HVMsrIa32TscConstants = 0x38e
 	// HVMsrIa32PerfGlobalStatusReset: The value that represents the address of the Global Performance Counter Overflow Reset Control Register.
-	HVMsrIa32PerfGlobalStatusReset HVMsrIa32Tsc = 0x390
+	HVMsrIa32PerfGlobalStatusReset HVMsrIa32TscConstants = 0x390
 	// HVMsrIa32PerfGlobalStatusSet: The value that represents the address of the Global Performance Counter Overflow Set Control Register.
-	HVMsrIa32PerfGlobalStatusSet HVMsrIa32Tsc = 0x391
+	HVMsrIa32PerfGlobalStatusSet HVMsrIa32TscConstants = 0x391
 	// HVMsrIa32Perfevntsel0: The value that represents the address of Performance Event Select Counter 0.
-	HVMsrIa32Perfevntsel0 HVMsrIa32Tsc = 0x186
+	HVMsrIa32Perfevntsel0 HVMsrIa32TscConstants = 0x186
 	// HVMsrIa32Perfevntsel7: The value that represents the address of Performance Event Select Counter 7.
-	HVMsrIa32Perfevntsel7 HVMsrIa32Tsc = 390
+	HVMsrIa32Perfevntsel7 HVMsrIa32TscConstants = 390
 	// HVMsrIa32Pmc0: The value that represents the address of Performance Counter Register 0.
-	HVMsrIa32Pmc0 HVMsrIa32Tsc = 0xc1
+	HVMsrIa32Pmc0 HVMsrIa32TscConstants = 0xc1
 	// HVMsrIa32Pmc7: The value that represents the address of Performance Counter Register 7.
-	HVMsrIa32Pmc7 HVMsrIa32Tsc = 193
+	HVMsrIa32Pmc7 HVMsrIa32TscConstants = 193
 	// HVMsrIa32PredCmd: The value that represents the address of the Prediction Command Register.
-	HVMsrIa32PredCmd HVMsrIa32Tsc = 0x49
+	HVMsrIa32PredCmd HVMsrIa32TscConstants = 0x49
 	// HVMsrIa32SpecCtrl: The value that represents the address of Speculation Control Register.
-	HVMsrIa32SpecCtrl HVMsrIa32Tsc = 0x48
+	HVMsrIa32SpecCtrl HVMsrIa32TscConstants = 0x48
 	// HVMsrIa32Star: The value that represents the address of the System Call Target Address Register.
-	HVMsrIa32Star HVMsrIa32Tsc = 0xc0000081
+	HVMsrIa32Star HVMsrIa32TscConstants = 0xc0000081
 	// HVMsrIa32SysenterCs: The value that represents the address of the CS Register target for Current Privilege Level (CPL) 0 code.
-	HVMsrIa32SysenterCs HVMsrIa32Tsc = 0x174
+	HVMsrIa32SysenterCs HVMsrIa32TscConstants = 0x174
 	// HVMsrIa32SysenterEip: The value that represents the address of the Extended Instruction Pointer (EIP) Register target for Current Privilege Level (CPL) 0 code.
-	HVMsrIa32SysenterEip HVMsrIa32Tsc = 0x176
+	HVMsrIa32SysenterEip HVMsrIa32TscConstants = 0x176
 	// HVMsrIa32SysenterEsp: The value that represents the address of the Extended Stack Pointer (ESP) Register target for Current Privilege Level (CPL) 0 code.
-	HVMsrIa32SysenterEsp HVMsrIa32Tsc = 0x175
-	// HVMsrIa32TscValue: The value that represents the address of the Time-Stamp Counter Register.
-	HVMsrIa32TscValue HVMsrIa32Tsc = 0x10
+	HVMsrIa32SysenterEsp HVMsrIa32TscConstants = 0x175
+	// HVMsrIa32Tsc: The value that represents the address of the Time-Stamp Counter Register.
+	HVMsrIa32Tsc HVMsrIa32TscConstants = 0x10
 	// HVMsrIa32TscAux: The value that represents the address of the Auxiliary Time-Stamp Counter Register.
-	HVMsrIa32TscAux HVMsrIa32Tsc = 0xc0000103
+	HVMsrIa32TscAux HVMsrIa32TscConstants = 0xc0000103
 	// HVMsrIa32Xss: The value that represents the address of the Extended Supervisors State Mask (XSS) Register.
-	HVMsrIa32Xss HVMsrIa32Tsc = 0xda0
+	HVMsrIa32Xss HVMsrIa32TscConstants = 0xda0
 	// HVMsrLastbranch0FromIP: The value that represents the address of the Last Branch Record 0 from Instruction Pointer (IP) register.
-	HVMsrLastbranch0FromIP HVMsrIa32Tsc = 0x680
+	HVMsrLastbranch0FromIP HVMsrIa32TscConstants = 0x680
 	// HVMsrLastbranch0ToIP: The value that represents the address of the Last Branch Record 0 to Instruction Pointer (IP) register.
-	HVMsrLastbranch0ToIP HVMsrIa32Tsc = 0x6c0
+	HVMsrLastbranch0ToIP HVMsrIa32TscConstants = 0x6c0
 	// HVMsrLastbranch31FromIP: The value that represents the address of the Last Branch Record 31 from Instruction Pointer (IP) register.
-	HVMsrLastbranch31FromIP HVMsrIa32Tsc = 1664
+	HVMsrLastbranch31FromIP HVMsrIa32TscConstants = 1664
 	// HVMsrLastbranch31ToIP: The value that represents the address of the Last Branch Record 31 to Instruction Pointer (IP) register.
-	HVMsrLastbranch31ToIP HVMsrIa32Tsc = 1728
+	HVMsrLastbranch31ToIP HVMsrIa32TscConstants = 1728
 	// HVMsrLastbranchInfo0: The value that represents the address of the Last Branch Record 0 additional information register.
-	HVMsrLastbranchInfo0 HVMsrIa32Tsc = 0xdc0
+	HVMsrLastbranchInfo0 HVMsrIa32TscConstants = 0xdc0
 	// HVMsrLastbranchInfo31: The value that represents the address of the Last Branch Record 31 additional information register.
-	HVMsrLastbranchInfo31 HVMsrIa32Tsc = 3520
+	HVMsrLastbranchInfo31 HVMsrIa32TscConstants = 3520
 	// HVMsrLastbranchTos: The value that represents the address of the Last Branch Record Top of Stack (TOS) Register.
-	HVMsrLastbranchTos HVMsrIa32Tsc = 0x1c9
+	HVMsrLastbranchTos HVMsrIa32TscConstants = 0x1c9
 	// HVMsrLastintFromIP: The value that represents the address of the Last Interrupt from Instruction Pointer (IP) Register.
-	HVMsrLastintFromIP HVMsrIa32Tsc = 0x1dd
+	HVMsrLastintFromIP HVMsrIa32TscConstants = 0x1dd
 	// HVMsrLastintToIP: The value that represents the address of the Last Interrupt to Instruction Pointer (IP) Register.
-	HVMsrLastintToIP HVMsrIa32Tsc = 0x1de
+	HVMsrLastintToIP HVMsrIa32TscConstants = 0x1de
 	// HVMsrLbrSelect: The value that represents the address of the Last Branch Record Filtering Select Register.
-	HVMsrLbrSelect HVMsrIa32Tsc = 0x1c8
+	HVMsrLbrSelect HVMsrIa32TscConstants = 0x1c8
 	// HVMsrPerfMetrics: The value that represents the address of the Performance Metrics Register.
-	HVMsrPerfMetrics HVMsrIa32Tsc = 0x329
+	HVMsrPerfMetrics HVMsrIa32TscConstants = 0x329
 )
 
-func (e HVMsrIa32Tsc) String() string {
+func (e HVMsrIa32TscConstants) String() string {
 	switch e {
 	case HVMsrIa32APmc0:
 		return "HVMsrIa32APmc0"
@@ -407,8 +407,8 @@ func (e HVMsrIa32Tsc) String() string {
 		return "HVMsrIa32SysenterEip"
 	case HVMsrIa32SysenterEsp:
 		return "HVMsrIa32SysenterEsp"
-	case HVMsrIa32TscValue:
-		return "HVMsrIa32TscValue"
+	case HVMsrIa32Tsc:
+		return "HVMsrIa32Tsc"
 	case HVMsrIa32TscAux:
 		return "HVMsrIa32TscAux"
 	case HVMsrIa32Xss:
@@ -430,30 +430,30 @@ func (e HVMsrIa32Tsc) String() string {
 	case HVMsrPerfMetrics:
 		return "HVMsrPerfMetrics"
 	default:
-		return fmt.Sprintf("HVMsrIa32Tsc(%d)", e)
+		return fmt.Sprintf("HVMsrIa32TscConstants(%d)", e)
 	}
 }
 
-type HVVmDefault uint
+type HVVmDefaultConstants uint
 
 const (
-	HVVmAccelAPIC HVVmDefault = 1024
-	// HVVmDefaultValue: The default VM creation behavior.
-	HVVmDefaultValue       HVVmDefault = 0
-	HVVmMitigationAEnable  HVVmDefault = 2
-	HVVmMitigationBEnable  HVVmDefault = 4
-	HVVmMitigationCEnable  HVVmDefault = 8
-	HVVmMitigationDEnable  HVVmDefault = 16
-	HVVmMitigationEEnable  HVVmDefault = 64
-	HVVmSpecifyMitigations HVVmDefault = 1
+	HVVmAccelAPIC HVVmDefaultConstants = 1024
+	// HVVmDefault: The default VM creation behavior.
+	HVVmDefault            HVVmDefaultConstants = 0
+	HVVmMitigationAEnable  HVVmDefaultConstants = 2
+	HVVmMitigationBEnable  HVVmDefaultConstants = 4
+	HVVmMitigationCEnable  HVVmDefaultConstants = 8
+	HVVmMitigationDEnable  HVVmDefaultConstants = 16
+	HVVmMitigationEEnable  HVVmDefaultConstants = 64
+	HVVmSpecifyMitigations HVVmDefaultConstants = 1
 )
 
-func (e HVVmDefault) String() string {
+func (e HVVmDefaultConstants) String() string {
 	switch e {
 	case HVVmAccelAPIC:
 		return "HVVmAccelAPIC"
-	case HVVmDefaultValue:
-		return "HVVmDefaultValue"
+	case HVVmDefault:
+		return "HVVmDefault"
 	case HVVmMitigationAEnable:
 		return "HVVmMitigationAEnable"
 	case HVVmMitigationBEnable:
@@ -467,11 +467,25 @@ func (e HVVmDefault) String() string {
 	case HVVmSpecifyMitigations:
 		return "HVVmSpecifyMitigations"
 	default:
-		return fmt.Sprintf("HVVmDefault(%d)", e)
+		return fmt.Sprintf("HVVmDefaultConstants(%d)", e)
 	}
 }
 
-const HVVmSpaceDefault uint = 0
+type HVVmSpaceDefaultConstants uint
+
+const (
+	// HVVmSpaceDefault: The value that represents the default VM address space.
+	HVVmSpaceDefault HVVmSpaceDefaultConstants = 0
+)
+
+func (e HVVmSpaceDefaultConstants) String() string {
+	switch e {
+	case HVVmSpaceDefault:
+		return "HVVmSpaceDefault"
+	default:
+		return fmt.Sprintf("HVVmSpaceDefaultConstants(%d)", e)
+	}
+}
 
 type HVVmx uint
 
@@ -596,173 +610,173 @@ func (e KhvIon) String() string {
 	}
 }
 
-type PinBasedIntr uint
+type PinBasedIntrConstants uint
 
 const (
 	// CPUBased2APICRegVirt: This value controls whether the logical processor virtualizes certain advanced programmable interrupt controller (APIC) accesses.
-	CPUBased2APICRegVirt PinBasedIntr = 256
+	CPUBased2APICRegVirt PinBasedIntrConstants = 256
 	// CPUBased2DescTable: The value that controls whether executions of descriptor table instructions cause VM exits.
-	CPUBased2DescTable PinBasedIntr = 4
+	CPUBased2DescTable PinBasedIntrConstants = 4
 	// CPUBased2EnclsExitMap: The value that controls whether executions of Enclave Instruction Leaf Functions (ENCLS) cause examination of the ENCLS-exiting bitmap to determine whether the instruction causes a VM exit.
-	CPUBased2EnclsExitMap PinBasedIntr = 32768
+	CPUBased2EnclsExitMap PinBasedIntrConstants = 32768
 	// CPUBased2EnclvExitMap: The value that controls whether executions of an enclave VMM function instruction (ENCLV) checks the ENCLV-exiting bitmap to determine whether the instruction causes a VM exit.
-	CPUBased2EnclvExitMap PinBasedIntr = 268435456
+	CPUBased2EnclvExitMap PinBasedIntrConstants = 268435456
 	// CPUBased2Ept: The value that controls enabling extended page tables (EPT).
-	CPUBased2Ept PinBasedIntr = 2
+	CPUBased2Ept PinBasedIntrConstants = 2
 	// CPUBased2EptModeBasedExec: The value that controls whether to base extended page table (EPT) execute permissions on whether access to a linear address is supervisor or user mode.
-	CPUBased2EptModeBasedExec PinBasedIntr = 4194304
+	CPUBased2EptModeBasedExec PinBasedIntrConstants = 4194304
 	// CPUBased2EptSubpageWrite: The value that controls whether extended page table (EPT) write permissions specify granularity of 128 bytes.
-	CPUBased2EptSubpageWrite PinBasedIntr = 8388608
+	CPUBased2EptSubpageWrite PinBasedIntrConstants = 8388608
 	// CPUBased2EptVe: The value that controls whether extended page table (EPT) violations cause virtualization exceptions instead of VM exits.
-	CPUBased2EptVe PinBasedIntr = 262144
+	CPUBased2EptVe PinBasedIntrConstants = 262144
 	// CPUBased2Invpcid: The value that controls whether any execution of the Invalidate Process-Context Identifier instruction (INVPCID) causes an invalid opcode exception.
-	CPUBased2Invpcid PinBasedIntr = 4096
+	CPUBased2Invpcid PinBasedIntrConstants = 4096
 	// CPUBased2PauseLoop: The value that controls whether a series of executions of the PAUSE instruction can cause a VM exit.
-	CPUBased2PauseLoop PinBasedIntr = 1024
+	CPUBased2PauseLoop PinBasedIntrConstants = 1024
 	// CPUBased2Pml: The value that controls whether an access to a guest-physical address that sets an extended page table (EPT) dirty bit also adds an entry to the page-modification log.
-	CPUBased2Pml PinBasedIntr = 131072
+	CPUBased2Pml PinBasedIntrConstants = 131072
 	// CPUBased2PtConcealVmx: The value that controls whether the processor trace facility suppresses information that the processor was in VMX non-root operation.
-	CPUBased2PtConcealVmx PinBasedIntr = 524288
+	CPUBased2PtConcealVmx PinBasedIntrConstants = 524288
 	// CPUBased2PtGuestPhysical: The value that controls whether to treat all output addresses used by Intel Processor Trace as guest-physical addresses and translated using the extended page table.
-	CPUBased2PtGuestPhysical PinBasedIntr = 16777216
+	CPUBased2PtGuestPhysical PinBasedIntrConstants = 16777216
 	// CPUBased2Rdrand: The value that controls whether executions of the hardware random number generator instruction (RDRAND) cause VM exits.
-	CPUBased2Rdrand PinBasedIntr = 2048
+	CPUBased2Rdrand PinBasedIntrConstants = 2048
 	// CPUBased2Rdseed: The value that controls whether executions of random number generator instructions (RDSEED) cause VM exits.
-	CPUBased2Rdseed PinBasedIntr = 65536
+	CPUBased2Rdseed PinBasedIntrConstants = 65536
 	// CPUBased2Rdtscp: The value that controls whether any execution of read timestamp-counter and processor ID instruction (RDTSCP) causes an invalid-opcode exception.
-	CPUBased2Rdtscp PinBasedIntr = 8
+	CPUBased2Rdtscp PinBasedIntrConstants = 8
 	// CPUBased2TscScaling: The value that controls whether the execution of various read time stamp counters and read model-specific registers that read from the IA32 timestamp counter model specific register return a value modified by the TSC multiplier field.
-	CPUBased2TscScaling PinBasedIntr = 33554432
+	CPUBased2TscScaling PinBasedIntrConstants = 33554432
 	// CPUBased2Unrestricted: The value that controls whether guest software may run in unpaged protected mode or in real address mode.
-	CPUBased2Unrestricted PinBasedIntr = 128
+	CPUBased2Unrestricted PinBasedIntrConstants = 128
 	// CPUBased2UserWaitPause: The value that controls whether any execution of TPAUSE, UMONITOR, or UMWAIT instrucitons generate an illegal opcode exception.
-	CPUBased2UserWaitPause PinBasedIntr = 67108864
+	CPUBased2UserWaitPause PinBasedIntrConstants = 67108864
 	// CPUBased2VirtIntrDelivery: The value that enables evaluation and delivery of pending virtual interrupts and emulation of writes to the APIC registers that control interrupt prioritization.
-	CPUBased2VirtIntrDelivery PinBasedIntr = 512
+	CPUBased2VirtIntrDelivery PinBasedIntrConstants = 512
 	// CPUBased2VirtualAPIC: The value that controls whether the logical processor provides special treatment for access to the Advanced Programmable Interrupt Controller (APIC).
-	CPUBased2VirtualAPIC PinBasedIntr = 1
+	CPUBased2VirtualAPIC PinBasedIntrConstants = 1
 	// CPUBased2VmcsShadow: The value that controls whether execution of VMREAD and VMWRITE in VMX non-root operation may access a shadow VMCS instead of causing a VM exit.
-	CPUBased2VmcsShadow PinBasedIntr = 16384
+	CPUBased2VmcsShadow PinBasedIntrConstants = 16384
 	// CPUBased2Vmfunc: The value that enables use of the “Invoke VM function” (VMFUNC) instruction in VMX non-root operation.
-	CPUBased2Vmfunc PinBasedIntr = 8192
+	CPUBased2Vmfunc PinBasedIntrConstants = 8192
 	// CPUBased2Vpid: The value that controls the association of cached translations of linear addresses with a virtual processor identifier (VPID).
-	CPUBased2Vpid PinBasedIntr = 32
+	CPUBased2Vpid PinBasedIntrConstants = 32
 	// CPUBased2Wbinvd: The value that controls whether executions of the Invalidate Cache with Writeback instruction (WBINVD) cause VM exits.
-	CPUBased2Wbinvd PinBasedIntr = 64
+	CPUBased2Wbinvd PinBasedIntrConstants = 64
 	// CPUBased2X2apic: The value that controls the logical processor’s treatment of reading/writing of Model Specific Registers to APIC MSRs.
-	CPUBased2X2apic PinBasedIntr = 16
+	CPUBased2X2apic PinBasedIntrConstants = 16
 	// CPUBased2XsavesXrstors: The value that controls whether any execution of save or restore state instructions (XSAVES or XRSTORS) causes an invalid opcode exception.
-	CPUBased2XsavesXrstors PinBasedIntr = 1048576
+	CPUBased2XsavesXrstors PinBasedIntrConstants = 1048576
 	// CPUBasedCr3Load: The value that controls whether executions of MOV to Control Register 3 (CR3) cause VM exits.
-	CPUBasedCr3Load PinBasedIntr = 32768
+	CPUBasedCr3Load PinBasedIntrConstants = 32768
 	// CPUBasedCr3Store: The value that controls whether executions of MOV from Control Register 3 (CR3) cause VM exits.
-	CPUBasedCr3Store PinBasedIntr = 65536
+	CPUBasedCr3Store PinBasedIntrConstants = 65536
 	// CPUBasedCr8Load: The value that controls whether executions of MOV to Control Register 8 (CR8) cause VM exits.
-	CPUBasedCr8Load PinBasedIntr = 524288
+	CPUBasedCr8Load PinBasedIntrConstants = 524288
 	// CPUBasedCr8Store: The value that controls whether executions of MOV from Control Register 8 (CR8) cause VM exits.
-	CPUBasedCr8Store PinBasedIntr = 1048576
+	CPUBasedCr8Store PinBasedIntrConstants = 1048576
 	// CPUBasedHlt: The value that controls whether the execution of HALT instructions cause VM exits.
-	CPUBasedHlt PinBasedIntr = 128
+	CPUBasedHlt PinBasedIntrConstants = 128
 	// CPUBasedIOBitmaps: The value that controls whether to use I/O bitmaps to restrict executions of I/O instructions.
-	CPUBasedIOBitmaps PinBasedIntr = 33554432
+	CPUBasedIOBitmaps PinBasedIntrConstants = 33554432
 	// CPUBasedInvlpg: The value that controls whether the execution of invalid page instructions (INVLPG) cause VM exits.
-	CPUBasedInvlpg PinBasedIntr = 512
+	CPUBasedInvlpg PinBasedIntrConstants = 512
 	// CPUBasedIrqWnd: The value that controls whether a VM exits at the beginning of any instruction where there’s no blocking of interrupts and the interrupt flag is 1.
-	CPUBasedIrqWnd PinBasedIntr = 4
+	CPUBasedIrqWnd PinBasedIntrConstants = 4
 	// CPUBasedMonitor: The value that controls whether executions of the Set Up Monitor Address instruction (MONITOR) cause VM exits.
-	CPUBasedMonitor PinBasedIntr = 536870912
+	CPUBasedMonitor PinBasedIntrConstants = 536870912
 	// CPUBasedMovDr: The value that controls whether executions of MOV to or from Debug Registers (DR) cause VM exits.
-	CPUBasedMovDr PinBasedIntr = 8388608
+	CPUBasedMovDr PinBasedIntrConstants = 8388608
 	// CPUBasedMsrBitmaps: The value that controls use of whether Model Specific Register (MSR) bitmaps to control execution of the read-from and write-to MSR instructions.
-	CPUBasedMsrBitmaps PinBasedIntr = 268435456
+	CPUBasedMsrBitmaps PinBasedIntrConstants = 268435456
 	// CPUBasedMtf: The value that controls enabling the monitor trap flag debugging feature.
-	CPUBasedMtf PinBasedIntr = 134217728
+	CPUBasedMtf PinBasedIntrConstants = 134217728
 	// CPUBasedMwait: The value that controls whether the execution of Monitor Wait instructions (MWAIT) cause VM exits.
-	CPUBasedMwait PinBasedIntr = 1024
+	CPUBasedMwait PinBasedIntrConstants = 1024
 	// CPUBasedPause: The value that controls whether executions of spin-wait loop (PAUSE) instruction causes VM exits.
-	CPUBasedPause PinBasedIntr = 1073741824
+	CPUBasedPause PinBasedIntrConstants = 1073741824
 	// CPUBasedRdpmc: The value that controls whether the execution of Read Performance Monitoring Counters instructions (RDPMC) cause VM exits.
-	CPUBasedRdpmc PinBasedIntr = 2048
+	CPUBasedRdpmc PinBasedIntrConstants = 2048
 	// CPUBasedRdtsc: The value that controls whether the execution of Read Timestamp-Counter instructions (RDTSC) cause VM exits.
-	CPUBasedRdtsc PinBasedIntr = 4096
+	CPUBasedRdtsc PinBasedIntrConstants = 4096
 	// CPUBasedSecondaryCtls: The value that conntrols use of the secondary processor-based VM-execution controls.
-	CPUBasedSecondaryCtls PinBasedIntr = 2147483648
+	CPUBasedSecondaryCtls PinBasedIntrConstants = 2147483648
 	// CPUBasedTprShadow: The value that controls enabling Task Priority Register (TPR) virtualization and other APIC-virtualization features.
-	CPUBasedTprShadow PinBasedIntr = 2097152
+	CPUBasedTprShadow PinBasedIntrConstants = 2097152
 	// CPUBasedTscOffset: The value that controls whether reading the timestamp-counter MSRs changes depending on the value of the timestamp-counter offset field.
-	CPUBasedTscOffset PinBasedIntr = 8
+	CPUBasedTscOffset PinBasedIntrConstants = 8
 	// CPUBasedUncondIO: The value that controls whether executions of various I/O instructions cause VM exits.
-	CPUBasedUncondIO PinBasedIntr = 16777216
+	CPUBasedUncondIO PinBasedIntrConstants = 16777216
 	// CPUBasedVirtualNmiWnd: The value that controls if a VM exit occurs at the beginning of any instruction if there’s no virtual-NMI blocking.
-	CPUBasedVirtualNmiWnd PinBasedIntr = 4194304
-	// PinBasedIntrValue: The value that controls whether external interrupts cause VM exits.
-	PinBasedIntrValue PinBasedIntr = 1
+	CPUBasedVirtualNmiWnd PinBasedIntrConstants = 4194304
+	// PinBasedIntr: The value that controls whether external interrupts cause VM exits.
+	PinBasedIntr PinBasedIntrConstants = 1
 	// PinBasedNmi: The value that controls whether external non-maskable interrupts cause VM exits.
-	PinBasedNmi PinBasedIntr = 8
+	PinBasedNmi PinBasedIntrConstants = 8
 	// PinBasedPostedIntr: The value that controls whether the processor gives special treatment to interrupts with posted-interrupt notification vectors.
-	PinBasedPostedIntr PinBasedIntr = 128
+	PinBasedPostedIntr PinBasedIntrConstants = 128
 	// PinBasedPreemptionTimer: The value that controls whether the VMX-preemption timer counts down in VMX non-root operation.
-	PinBasedPreemptionTimer PinBasedIntr = 64
+	PinBasedPreemptionTimer PinBasedIntrConstants = 64
 	// PinBasedVirtualNmi: The value that controls blocking of non-maskable interrupts.
-	PinBasedVirtualNmi PinBasedIntr = 32
+	PinBasedVirtualNmi PinBasedIntrConstants = 32
 	// VmentryDeactivateDualMonitor: The value that controls whether the treatment of SMIs and system-management mode (SMM) is in effect after the VM entry.
-	VmentryDeactivateDualMonitor PinBasedIntr = 2048
+	VmentryDeactivateDualMonitor PinBasedIntrConstants = 2048
 	// VmentryGuestIa32e: The value that controls whether the logical processor is in IA-32e mode after VM entry.
-	VmentryGuestIa32e PinBasedIntr = 512
+	VmentryGuestIa32e PinBasedIntrConstants = 512
 	// VmentryLoadCetState: The value that controls whether to load CET-related model specific registers and SPP on VM exit.
-	VmentryLoadCetState PinBasedIntr = 1048576
+	VmentryLoadCetState PinBasedIntrConstants = 1048576
 	// VmentryLoadDbgControls: The value that controls whetherto load Debug Register 7 and the IA32_DEBUGCTL model specific register (MSR) on VM entry.
-	VmentryLoadDbgControls PinBasedIntr = 4
+	VmentryLoadDbgControls PinBasedIntrConstants = 4
 	// VmentryLoadEfer: The value that determines whether to load the IA32_EFER model specific register on VM entry.
-	VmentryLoadEfer PinBasedIntr = 32768
+	VmentryLoadEfer PinBasedIntrConstants = 32768
 	// VmentryLoadIa32Bndcfgs: The value that controls whether to load the IA32_BNDCFGS model specific register on VM entry.
-	VmentryLoadIa32Bndcfgs PinBasedIntr = 65536
+	VmentryLoadIa32Bndcfgs PinBasedIntrConstants = 65536
 	// VmentryLoadIa32Pat: The value that controls whether to load the IA32_PAT model specific register on VM entry.
-	VmentryLoadIa32Pat PinBasedIntr = 16384
+	VmentryLoadIa32Pat PinBasedIntrConstants = 16384
 	// VmentryLoadIa32PerfGlobalCtrl: The value that controls whether to load the IA32_PERF_GLOBAL_CTRL model specific register on VM entry.
-	VmentryLoadIa32PerfGlobalCtrl PinBasedIntr = 8192
+	VmentryLoadIa32PerfGlobalCtrl PinBasedIntrConstants = 8192
 	// VmentryLoadIa32RtitCtl: The value that controls whether to clear the IA32_RTIT_CTL model specific register (MSR) on VM exit.
-	VmentryLoadIa32RtitCtl PinBasedIntr = 262144
-	VmentryLoadPkrs        PinBasedIntr = 4194304
+	VmentryLoadIa32RtitCtl PinBasedIntrConstants = 262144
+	VmentryLoadPkrs        PinBasedIntrConstants = 4194304
 	// VmentryPtConcealVmx: The value that controls whether the Intel Processor Trace produces a paging information packet (PIP) on a VM entry or a VMCS packet on a VM entry that returns from system-management mode.
-	VmentryPtConcealVmx PinBasedIntr = 131072
+	VmentryPtConcealVmx PinBasedIntrConstants = 131072
 	// VmentrySmm: The value that controls whether the logical processor is in system-management mode (SMM) after VM entry.
-	VmentrySmm PinBasedIntr = 1024
+	VmentrySmm PinBasedIntrConstants = 1024
 	// VmexitAckIntr: The value that controls whether the logical processor sends an acknowledgement to the interrupt controller when the VM exits.
-	VmexitAckIntr PinBasedIntr = 32768
+	VmexitAckIntr PinBasedIntrConstants = 32768
 	// VmexitClearIa32Bndcfgs: The value that controls whether to clear the IA32_BNDCFGS model specific register on VM exit.
-	VmexitClearIa32Bndcfgs PinBasedIntr = 8388608
+	VmexitClearIa32Bndcfgs PinBasedIntrConstants = 8388608
 	// VmexitClearIa32RtitCtl: The value that controls whether to clear the IA32_RTIT_CTL model specific register (MSR) on VM exit.
-	VmexitClearIa32RtitCtl PinBasedIntr = 33554432
+	VmexitClearIa32RtitCtl PinBasedIntrConstants = 33554432
 	// VmexitHostIa32e: This value controls, on processors that support Intel 64 architecture, whether a logical processor is in 64-bit mode after the next VM exit.
-	VmexitHostIa32e PinBasedIntr = 512
+	VmexitHostIa32e PinBasedIntrConstants = 512
 	// VmexitLoadCetState: The value that controls whether to load CET-related MSRs and SPP on VM exit.
-	VmexitLoadCetState PinBasedIntr = 268435456
+	VmexitLoadCetState PinBasedIntrConstants = 268435456
 	// VmexitLoadEfer: The value that controls whether to load the IA32_EFER MSR on VM exit.
-	VmexitLoadEfer PinBasedIntr = 2097152
+	VmexitLoadEfer PinBasedIntrConstants = 2097152
 	// VmexitLoadIa32Pat: The value that controls whether to load the IA32_EFER mode specific register on VM exit.
-	VmexitLoadIa32Pat PinBasedIntr = 524288
+	VmexitLoadIa32Pat PinBasedIntrConstants = 524288
 	// VmexitLoadIa32PerfGlobalCtrl: The value that controls whether to load the IA32_PERF_GLOBAL_CTRL model specific register on VM exit.
-	VmexitLoadIa32PerfGlobalCtrl PinBasedIntr = 4096
-	VmexitLoadPkrs               PinBasedIntr = 536870912
+	VmexitLoadIa32PerfGlobalCtrl PinBasedIntrConstants = 4096
+	VmexitLoadPkrs               PinBasedIntrConstants = 536870912
 	// VmexitPtConcealVmx: The value that controls whether the Intel Processor Trace produces a paging information packet on VM exit or a VMCS packet on SMM VM exit.
-	VmexitPtConcealVmx PinBasedIntr = 16777216
+	VmexitPtConcealVmx PinBasedIntrConstants = 16777216
 	// VmexitSaveDbgControls: Thievalue that controls whether to save debug register 7 DR7 and the IA32 debug control DEBUGCTL MSR on VM exit.
-	VmexitSaveDbgControls PinBasedIntr = 4
+	VmexitSaveDbgControls PinBasedIntrConstants = 4
 	// VmexitSaveEfer: The value that controls whether to save the IA32_EFER MSR on VM exit.
-	VmexitSaveEfer PinBasedIntr = 1048576
+	VmexitSaveEfer PinBasedIntrConstants = 1048576
 	// VmexitSaveIa32Pat: The value that controls whether to save the IA32_EFER model specific register on VM exit.
-	VmexitSaveIa32Pat PinBasedIntr = 262144
+	VmexitSaveIa32Pat PinBasedIntrConstants = 262144
 	// VmexitSaveVmxTimer: The value that controls whether to save the value of the VMX-preemption timer on VM exit.
-	VmexitSaveVmxTimer      PinBasedIntr = 4194304
-	VmxEptVpidAdvVmexitInfo PinBasedIntr = 4194304
+	VmexitSaveVmxTimer      PinBasedIntrConstants = 4194304
+	VmxEptVpidAdvVmexitInfo PinBasedIntrConstants = 4194304
 	// VmxEptVpidSupportAd: The value that controls if extended page tables (EPT) support accessed and dirty flags.
-	VmxEptVpidSupportAd PinBasedIntr = 2097152
+	VmxEptVpidSupportAd PinBasedIntrConstants = 2097152
 	// VmxEptVpidSupportExonly: The value that controls whether extended page tables (EPT) support execute-only translations.
-	VmxEptVpidSupportExonly PinBasedIntr = 1
+	VmxEptVpidSupportExonly PinBasedIntrConstants = 1
 )
 
-func (e PinBasedIntr) String() string {
+func (e PinBasedIntrConstants) String() string {
 	switch e {
 	case CPUBased2APICRegVirt:
 		return "CPUBased2APICRegVirt"
@@ -829,7 +843,7 @@ func (e PinBasedIntr) String() string {
 	case CPUBasedTprShadow:
 		return "CPUBasedTprShadow"
 	default:
-		return fmt.Sprintf("PinBasedIntr(%d)", e)
+		return fmt.Sprintf("PinBasedIntrConstants(%d)", e)
 	}
 }
 

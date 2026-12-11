@@ -2050,15 +2050,15 @@ func (e KAudioCodecBitRateControlMode) String() string {
 	}
 }
 
-type KAudioCodecBitRateFormat uint32
+type KAudioCodecBitRateFormatConstants uint32
 
 const (
-	KAudioCodecBitRateFormat_ABR KAudioCodecBitRateFormat = 1
-	KAudioCodecBitRateFormat_CBR KAudioCodecBitRateFormat = 0
-	KAudioCodecBitRateFormat_VBR KAudioCodecBitRateFormat = 2
+	KAudioCodecBitRateFormat_ABR KAudioCodecBitRateFormatConstants = 1
+	KAudioCodecBitRateFormat_CBR KAudioCodecBitRateFormatConstants = 0
+	KAudioCodecBitRateFormat_VBR KAudioCodecBitRateFormatConstants = 2
 )
 
-func (e KAudioCodecBitRateFormat) String() string {
+func (e KAudioCodecBitRateFormatConstants) String() string {
 	switch e {
 	case KAudioCodecBitRateFormat_ABR:
 		return "KAudioCodecBitRateFormat_ABR"
@@ -2067,7 +2067,7 @@ func (e KAudioCodecBitRateFormat) String() string {
 	case KAudioCodecBitRateFormat_VBR:
 		return "KAudioCodecBitRateFormat_VBR"
 	default:
-		return fmt.Sprintf("KAudioCodecBitRateFormat(%d)", e)
+		return fmt.Sprintf("KAudioCodecBitRateFormatConstants(%d)", e)
 	}
 }
 
@@ -2197,29 +2197,29 @@ func (e KAudioCodecDynamicRangeControlConfiguration) String() string {
 	}
 }
 
-type KAudioCodecGetPropertyInfoSelect uint32
+type KAudioCodecGetPropertyInfoSelectConstants uint32
 
 const (
-	KAudioCodecAppendInputBufferListSelect   KAudioCodecGetPropertyInfoSelect = 0x9
-	KAudioCodecAppendInputDataSelect         KAudioCodecGetPropertyInfoSelect = 0x6
-	KAudioCodecGetPropertyInfoSelectValue    KAudioCodecGetPropertyInfoSelect = 0x1
-	KAudioCodecGetPropertySelect             KAudioCodecGetPropertyInfoSelect = 0x2
-	KAudioCodecInitializeSelect              KAudioCodecGetPropertyInfoSelect = 0x4
-	KAudioCodecProduceOutputBufferListSelect KAudioCodecGetPropertyInfoSelect = 0xa
-	KAudioCodecProduceOutputDataSelect       KAudioCodecGetPropertyInfoSelect = 0x7
-	KAudioCodecResetSelect                   KAudioCodecGetPropertyInfoSelect = 0x8
-	KAudioCodecSetPropertySelect             KAudioCodecGetPropertyInfoSelect = 0x3
-	KAudioCodecUninitializeSelect            KAudioCodecGetPropertyInfoSelect = 0x5
+	KAudioCodecAppendInputBufferListSelect   KAudioCodecGetPropertyInfoSelectConstants = 0x9
+	KAudioCodecAppendInputDataSelect         KAudioCodecGetPropertyInfoSelectConstants = 0x6
+	KAudioCodecGetPropertyInfoSelect         KAudioCodecGetPropertyInfoSelectConstants = 0x1
+	KAudioCodecGetPropertySelect             KAudioCodecGetPropertyInfoSelectConstants = 0x2
+	KAudioCodecInitializeSelect              KAudioCodecGetPropertyInfoSelectConstants = 0x4
+	KAudioCodecProduceOutputBufferListSelect KAudioCodecGetPropertyInfoSelectConstants = 0xa
+	KAudioCodecProduceOutputDataSelect       KAudioCodecGetPropertyInfoSelectConstants = 0x7
+	KAudioCodecResetSelect                   KAudioCodecGetPropertyInfoSelectConstants = 0x8
+	KAudioCodecSetPropertySelect             KAudioCodecGetPropertyInfoSelectConstants = 0x3
+	KAudioCodecUninitializeSelect            KAudioCodecGetPropertyInfoSelectConstants = 0x5
 )
 
-func (e KAudioCodecGetPropertyInfoSelect) String() string {
+func (e KAudioCodecGetPropertyInfoSelectConstants) String() string {
 	switch e {
 	case KAudioCodecAppendInputBufferListSelect:
 		return "KAudioCodecAppendInputBufferListSelect"
 	case KAudioCodecAppendInputDataSelect:
 		return "KAudioCodecAppendInputDataSelect"
-	case KAudioCodecGetPropertyInfoSelectValue:
-		return "KAudioCodecGetPropertyInfoSelectValue"
+	case KAudioCodecGetPropertyInfoSelect:
+		return "KAudioCodecGetPropertyInfoSelect"
 	case KAudioCodecGetPropertySelect:
 		return "KAudioCodecGetPropertySelect"
 	case KAudioCodecInitializeSelect:
@@ -2235,25 +2235,25 @@ func (e KAudioCodecGetPropertyInfoSelect) String() string {
 	case KAudioCodecUninitializeSelect:
 		return "KAudioCodecUninitializeSelect"
 	default:
-		return fmt.Sprintf("KAudioCodecGetPropertyInfoSelect(%d)", e)
+		return fmt.Sprintf("KAudioCodecGetPropertyInfoSelectConstants(%d)", e)
 	}
 }
 
-type KAudioCodecNoError int32
+type KAudioCodecNoErrorConstants int32
 
 const (
-	KAudioCodecBadDataError              KAudioCodecNoError = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'a' // 'bada'
-	KAudioCodecBadPropertySizeError      KAudioCodecNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
-	KAudioCodecIllegalOperationError     KAudioCodecNoError = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
-	KAudioCodecNoErrorValue              KAudioCodecNoError = 0
-	KAudioCodecNotEnoughBufferSpaceError KAudioCodecNoError = '!'<<24 | 'b'<<16 | 'u'<<8 | 'f' // '!buf'
-	KAudioCodecStateError                KAudioCodecNoError = '!'<<24 | 's'<<16 | 't'<<8 | 't' // '!stt'
-	KAudioCodecUnknownPropertyError      KAudioCodecNoError = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
-	KAudioCodecUnspecifiedError          KAudioCodecNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
-	KAudioCodecUnsupportedFormatError    KAudioCodecNoError = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
+	KAudioCodecBadDataError              KAudioCodecNoErrorConstants = 'b'<<24 | 'a'<<16 | 'd'<<8 | 'a' // 'bada'
+	KAudioCodecBadPropertySizeError      KAudioCodecNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioCodecIllegalOperationError     KAudioCodecNoErrorConstants = 'n'<<24 | 'o'<<16 | 'p'<<8 | 'e' // 'nope'
+	KAudioCodecNoError                   KAudioCodecNoErrorConstants = 0
+	KAudioCodecNotEnoughBufferSpaceError KAudioCodecNoErrorConstants = '!'<<24 | 'b'<<16 | 'u'<<8 | 'f' // '!buf'
+	KAudioCodecStateError                KAudioCodecNoErrorConstants = '!'<<24 | 's'<<16 | 't'<<8 | 't' // '!stt'
+	KAudioCodecUnknownPropertyError      KAudioCodecNoErrorConstants = 'w'<<24 | 'h'<<16 | 'o'<<8 | '?' // 'who?'
+	KAudioCodecUnspecifiedError          KAudioCodecNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KAudioCodecUnsupportedFormatError    KAudioCodecNoErrorConstants = '!'<<24 | 'd'<<16 | 'a'<<8 | 't' // '!dat'
 )
 
-func (e KAudioCodecNoError) String() string {
+func (e KAudioCodecNoErrorConstants) String() string {
 	switch e {
 	case KAudioCodecBadDataError:
 		return "KAudioCodecBadDataError"
@@ -2261,8 +2261,8 @@ func (e KAudioCodecNoError) String() string {
 		return "KAudioCodecBadPropertySizeError"
 	case KAudioCodecIllegalOperationError:
 		return "KAudioCodecIllegalOperationError"
-	case KAudioCodecNoErrorValue:
-		return "KAudioCodecNoErrorValue"
+	case KAudioCodecNoError:
+		return "KAudioCodecNoError"
 	case KAudioCodecNotEnoughBufferSpaceError:
 		return "KAudioCodecNotEnoughBufferSpaceError"
 	case KAudioCodecStateError:
@@ -2274,19 +2274,19 @@ func (e KAudioCodecNoError) String() string {
 	case KAudioCodecUnsupportedFormatError:
 		return "KAudioCodecUnsupportedFormatError"
 	default:
-		return fmt.Sprintf("KAudioCodecNoError(%d)", e)
+		return fmt.Sprintf("KAudioCodecNoErrorConstants(%d)", e)
 	}
 }
 
-type KAudioCodecOutputPrecedence uint32
+type KAudioCodecOutputPrecedenceConstants uint32
 
 const (
-	KAudioCodecOutputPrecedenceBitRate    KAudioCodecOutputPrecedence = 1
-	KAudioCodecOutputPrecedenceNone       KAudioCodecOutputPrecedence = 0
-	KAudioCodecOutputPrecedenceSampleRate KAudioCodecOutputPrecedence = 2
+	KAudioCodecOutputPrecedenceBitRate    KAudioCodecOutputPrecedenceConstants = 1
+	KAudioCodecOutputPrecedenceNone       KAudioCodecOutputPrecedenceConstants = 0
+	KAudioCodecOutputPrecedenceSampleRate KAudioCodecOutputPrecedenceConstants = 2
 )
 
-func (e KAudioCodecOutputPrecedence) String() string {
+func (e KAudioCodecOutputPrecedenceConstants) String() string {
 	switch e {
 	case KAudioCodecOutputPrecedenceBitRate:
 		return "KAudioCodecOutputPrecedenceBitRate"
@@ -2295,7 +2295,7 @@ func (e KAudioCodecOutputPrecedence) String() string {
 	case KAudioCodecOutputPrecedenceSampleRate:
 		return "KAudioCodecOutputPrecedenceSampleRate"
 	default:
-		return fmt.Sprintf("KAudioCodecOutputPrecedence(%d)", e)
+		return fmt.Sprintf("KAudioCodecOutputPrecedenceConstants(%d)", e)
 	}
 }
 
@@ -2350,52 +2350,52 @@ func (e KAudioCodecProduceOutputPacket) String() string {
 	}
 }
 
-type KAudioCodecPropertyInputBufferSize uint32
+type KAudioCodecPropertyInputBufferSizeConstants uint32
 
 const (
-	KAudioCodecPropertyASPFrequency                     KAudioCodecPropertyInputBufferSize = 'a'<<24 | 's'<<16 | 'p'<<8 | 'f' // 'aspf'
-	KAudioCodecPropertyAdjustCompressionProfile         KAudioCodecPropertyInputBufferSize = '^'<<24 | 'p'<<16 | 'r'<<8 | 'o' // '^pro'
-	KAudioCodecPropertyAdjustLocalQuality               KAudioCodecPropertyInputBufferSize = '^'<<24 | 'q'<<16 | 'a'<<8 | 'l' // '^qal'
-	KAudioCodecPropertyAdjustTargetLevel                KAudioCodecPropertyInputBufferSize = '^'<<24 | 'p'<<16 | 't'<<8 | 'l' // '^ptl'
-	KAudioCodecPropertyAdjustTargetLevelConstant        KAudioCodecPropertyInputBufferSize = '^'<<24 | 't'<<16 | 'l'<<8 | 'c' // '^tlc'
-	KAudioCodecPropertyApplicableBitRateRange           KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 't'<<8 | 'a' // 'brta'
-	KAudioCodecPropertyApplicableInputSampleRates       KAudioCodecPropertyInputBufferSize = 'i'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'isra'
-	KAudioCodecPropertyApplicableOutputSampleRates      KAudioCodecPropertyInputBufferSize = 'o'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'osra'
-	KAudioCodecPropertyBitRateControlMode               KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
-	KAudioCodecPropertyBitRateForVBR                    KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'b' // 'vbrb'
-	KAudioCodecPropertyContentSource                    KAudioCodecPropertyInputBufferSize = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
-	KAudioCodecPropertyCurrentInputChannelLayout        KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
-	KAudioCodecPropertyCurrentInputFormat               KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ifmt'
-	KAudioCodecPropertyCurrentInputSampleRate           KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'cisr'
-	KAudioCodecPropertyCurrentOutputChannelLayout       KAudioCodecPropertyInputBufferSize = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
-	KAudioCodecPropertyCurrentOutputFormat              KAudioCodecPropertyInputBufferSize = 'o'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ofmt'
-	KAudioCodecPropertyCurrentOutputSampleRate          KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'cosr'
-	KAudioCodecPropertyCurrentTargetBitRate             KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
-	KAudioCodecPropertyDelayMode                        KAudioCodecPropertyInputBufferSize = 'd'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'dmod'
-	KAudioCodecPropertyDynamicRangeControlConfiguration KAudioCodecPropertyInputBufferSize = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'cdrc'
-	KAudioCodecPropertyDynamicRangeControlMode          KAudioCodecPropertyInputBufferSize = 'm'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'mdrc'
-	KAudioCodecPropertyEmploysDependentPackets          KAudioCodecPropertyInputBufferSize = 'd'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'dpk?'
-	KAudioCodecPropertyFormatList                       KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'l' // 'acfl'
-	KAudioCodecPropertyHasVariablePacketByteSizes       KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'vpk?'
-	KAudioCodecPropertyInputBufferSizeValue             KAudioCodecPropertyInputBufferSize = 't'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'tbuf'
-	KAudioCodecPropertyIsInitialized                    KAudioCodecPropertyInputBufferSize = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
-	KAudioCodecPropertyMagicCookie                      KAudioCodecPropertyInputBufferSize = 'k'<<24 | 'u'<<16 | 'k'<<8 | 'i' // 'kuki'
-	KAudioCodecPropertyMaximumPacketByteSize            KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'b' // 'pakb'
-	KAudioCodecPropertyPacketFrameSize                  KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'f' // 'pakf'
-	KAudioCodecPropertyPacketSizeLimitForVBR            KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'l' // 'pakl'
-	KAudioCodecPropertyPaddedZeros                      KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
-	KAudioCodecPropertyPrimeInfo                        KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
-	KAudioCodecPropertyPrimeMethod                      KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
-	KAudioCodecPropertyProgramTargetLevel               KAudioCodecPropertyInputBufferSize = 'p'<<24 | 'p'<<16 | 't'<<8 | 'l' // 'pptl'
-	KAudioCodecPropertyProgramTargetLevelConstant       KAudioCodecPropertyInputBufferSize = 'p'<<24 | 't'<<16 | 'l'<<8 | 'c' // 'ptlc'
-	KAudioCodecPropertyQualitySetting                   KAudioCodecPropertyInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
-	KAudioCodecPropertyRecommendedBitRateRange          KAudioCodecPropertyInputBufferSize = 'b'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'brtr'
-	KAudioCodecPropertySettings                         KAudioCodecPropertyInputBufferSize = 'a'<<24 | 'c'<<16 | 's'<<8 | ' ' // 'acs '
-	KAudioCodecPropertySoundQualityForVBR               KAudioCodecPropertyInputBufferSize = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'q' // 'vbrq'
-	KAudioCodecPropertyUsedInputBufferSize              KAudioCodecPropertyInputBufferSize = 'u'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'ubuf'
+	KAudioCodecPropertyASPFrequency                     KAudioCodecPropertyInputBufferSizeConstants = 'a'<<24 | 's'<<16 | 'p'<<8 | 'f' // 'aspf'
+	KAudioCodecPropertyAdjustCompressionProfile         KAudioCodecPropertyInputBufferSizeConstants = '^'<<24 | 'p'<<16 | 'r'<<8 | 'o' // '^pro'
+	KAudioCodecPropertyAdjustLocalQuality               KAudioCodecPropertyInputBufferSizeConstants = '^'<<24 | 'q'<<16 | 'a'<<8 | 'l' // '^qal'
+	KAudioCodecPropertyAdjustTargetLevel                KAudioCodecPropertyInputBufferSizeConstants = '^'<<24 | 'p'<<16 | 't'<<8 | 'l' // '^ptl'
+	KAudioCodecPropertyAdjustTargetLevelConstant        KAudioCodecPropertyInputBufferSizeConstants = '^'<<24 | 't'<<16 | 'l'<<8 | 'c' // '^tlc'
+	KAudioCodecPropertyApplicableBitRateRange           KAudioCodecPropertyInputBufferSizeConstants = 'b'<<24 | 'r'<<16 | 't'<<8 | 'a' // 'brta'
+	KAudioCodecPropertyApplicableInputSampleRates       KAudioCodecPropertyInputBufferSizeConstants = 'i'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'isra'
+	KAudioCodecPropertyApplicableOutputSampleRates      KAudioCodecPropertyInputBufferSizeConstants = 'o'<<24 | 's'<<16 | 'r'<<8 | 'a' // 'osra'
+	KAudioCodecPropertyBitRateControlMode               KAudioCodecPropertyInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
+	KAudioCodecPropertyBitRateForVBR                    KAudioCodecPropertyInputBufferSizeConstants = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'b' // 'vbrb'
+	KAudioCodecPropertyContentSource                    KAudioCodecPropertyInputBufferSizeConstants = 'c'<<24 | 's'<<16 | 'r'<<8 | 'c' // 'csrc'
+	KAudioCodecPropertyCurrentInputChannelLayout        KAudioCodecPropertyInputBufferSizeConstants = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	KAudioCodecPropertyCurrentInputFormat               KAudioCodecPropertyInputBufferSizeConstants = 'i'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ifmt'
+	KAudioCodecPropertyCurrentInputSampleRate           KAudioCodecPropertyInputBufferSizeConstants = 'c'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'cisr'
+	KAudioCodecPropertyCurrentOutputChannelLayout       KAudioCodecPropertyInputBufferSizeConstants = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	KAudioCodecPropertyCurrentOutputFormat              KAudioCodecPropertyInputBufferSizeConstants = 'o'<<24 | 'f'<<16 | 'm'<<8 | 't' // 'ofmt'
+	KAudioCodecPropertyCurrentOutputSampleRate          KAudioCodecPropertyInputBufferSizeConstants = 'c'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'cosr'
+	KAudioCodecPropertyCurrentTargetBitRate             KAudioCodecPropertyInputBufferSizeConstants = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	KAudioCodecPropertyDelayMode                        KAudioCodecPropertyInputBufferSizeConstants = 'd'<<24 | 'm'<<16 | 'o'<<8 | 'd' // 'dmod'
+	KAudioCodecPropertyDynamicRangeControlConfiguration KAudioCodecPropertyInputBufferSizeConstants = 'c'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'cdrc'
+	KAudioCodecPropertyDynamicRangeControlMode          KAudioCodecPropertyInputBufferSizeConstants = 'm'<<24 | 'd'<<16 | 'r'<<8 | 'c' // 'mdrc'
+	KAudioCodecPropertyEmploysDependentPackets          KAudioCodecPropertyInputBufferSizeConstants = 'd'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'dpk?'
+	KAudioCodecPropertyFormatList                       KAudioCodecPropertyInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'l' // 'acfl'
+	KAudioCodecPropertyHasVariablePacketByteSizes       KAudioCodecPropertyInputBufferSizeConstants = 'v'<<24 | 'p'<<16 | 'k'<<8 | '?' // 'vpk?'
+	KAudioCodecPropertyInputBufferSize                  KAudioCodecPropertyInputBufferSizeConstants = 't'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'tbuf'
+	KAudioCodecPropertyIsInitialized                    KAudioCodecPropertyInputBufferSizeConstants = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
+	KAudioCodecPropertyMagicCookie                      KAudioCodecPropertyInputBufferSizeConstants = 'k'<<24 | 'u'<<16 | 'k'<<8 | 'i' // 'kuki'
+	KAudioCodecPropertyMaximumPacketByteSize            KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'b' // 'pakb'
+	KAudioCodecPropertyPacketFrameSize                  KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'f' // 'pakf'
+	KAudioCodecPropertyPacketSizeLimitForVBR            KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'l' // 'pakl'
+	KAudioCodecPropertyPaddedZeros                      KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
+	KAudioCodecPropertyPrimeInfo                        KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
+	KAudioCodecPropertyPrimeMethod                      KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
+	KAudioCodecPropertyProgramTargetLevel               KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 'p'<<16 | 't'<<8 | 'l' // 'pptl'
+	KAudioCodecPropertyProgramTargetLevelConstant       KAudioCodecPropertyInputBufferSizeConstants = 'p'<<24 | 't'<<16 | 'l'<<8 | 'c' // 'ptlc'
+	KAudioCodecPropertyQualitySetting                   KAudioCodecPropertyInputBufferSizeConstants = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
+	KAudioCodecPropertyRecommendedBitRateRange          KAudioCodecPropertyInputBufferSizeConstants = 'b'<<24 | 'r'<<16 | 't'<<8 | 'r' // 'brtr'
+	KAudioCodecPropertySettings                         KAudioCodecPropertyInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 's'<<8 | ' ' // 'acs '
+	KAudioCodecPropertySoundQualityForVBR               KAudioCodecPropertyInputBufferSizeConstants = 'v'<<24 | 'b'<<16 | 'r'<<8 | 'q' // 'vbrq'
+	KAudioCodecPropertyUsedInputBufferSize              KAudioCodecPropertyInputBufferSizeConstants = 'u'<<24 | 'b'<<16 | 'u'<<8 | 'f' // 'ubuf'
 )
 
-func (e KAudioCodecPropertyInputBufferSize) String() string {
+func (e KAudioCodecPropertyInputBufferSizeConstants) String() string {
 	switch e {
 	case KAudioCodecPropertyASPFrequency:
 		return "KAudioCodecPropertyASPFrequency"
@@ -2445,8 +2445,8 @@ func (e KAudioCodecPropertyInputBufferSize) String() string {
 		return "KAudioCodecPropertyFormatList"
 	case KAudioCodecPropertyHasVariablePacketByteSizes:
 		return "KAudioCodecPropertyHasVariablePacketByteSizes"
-	case KAudioCodecPropertyInputBufferSizeValue:
-		return "KAudioCodecPropertyInputBufferSizeValue"
+	case KAudioCodecPropertyInputBufferSize:
+		return "KAudioCodecPropertyInputBufferSize"
 	case KAudioCodecPropertyIsInitialized:
 		return "KAudioCodecPropertyIsInitialized"
 	case KAudioCodecPropertyMagicCookie:
@@ -2478,56 +2478,69 @@ func (e KAudioCodecPropertyInputBufferSize) String() string {
 	case KAudioCodecPropertyUsedInputBufferSize:
 		return "KAudioCodecPropertyUsedInputBufferSize"
 	default:
-		return fmt.Sprintf("KAudioCodecPropertyInputBufferSize(%d)", e)
+		return fmt.Sprintf("KAudioCodecPropertyInputBufferSizeConstants(%d)", e)
 	}
 }
 
-const KAudioCodecPropertyMinimumDelayMode uint32 = 'm'<<24 | 'd'<<16 | 'e'<<8 | 'l' // 'mdel'
-
-type KAudioCodecPropertyNameCFString uint32
+type KAudioCodecPropertyMinimumDelayModeConstants uint32
 
 const (
-	KAudioCodecPropertyFormatCFString       KAudioCodecPropertyNameCFString = 'l'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'lfor'
-	KAudioCodecPropertyManufacturerCFString KAudioCodecPropertyNameCFString = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
-	KAudioCodecPropertyNameCFStringValue    KAudioCodecPropertyNameCFString = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+	KAudioCodecPropertyMinimumDelayMode KAudioCodecPropertyMinimumDelayModeConstants = 'm'<<24 | 'd'<<16 | 'e'<<8 | 'l' // 'mdel'
 )
 
-func (e KAudioCodecPropertyNameCFString) String() string {
+func (e KAudioCodecPropertyMinimumDelayModeConstants) String() string {
+	switch e {
+	case KAudioCodecPropertyMinimumDelayMode:
+		return "KAudioCodecPropertyMinimumDelayMode"
+	default:
+		return fmt.Sprintf("KAudioCodecPropertyMinimumDelayModeConstants(%d)", e)
+	}
+}
+
+type KAudioCodecPropertyNameCFStringConstants uint32
+
+const (
+	KAudioCodecPropertyFormatCFString       KAudioCodecPropertyNameCFStringConstants = 'l'<<24 | 'f'<<16 | 'o'<<8 | 'r' // 'lfor'
+	KAudioCodecPropertyManufacturerCFString KAudioCodecPropertyNameCFStringConstants = 'l'<<24 | 'm'<<16 | 'a'<<8 | 'k' // 'lmak'
+	KAudioCodecPropertyNameCFString         KAudioCodecPropertyNameCFStringConstants = 'l'<<24 | 'n'<<16 | 'a'<<8 | 'm' // 'lnam'
+)
+
+func (e KAudioCodecPropertyNameCFStringConstants) String() string {
 	switch e {
 	case KAudioCodecPropertyFormatCFString:
 		return "KAudioCodecPropertyFormatCFString"
 	case KAudioCodecPropertyManufacturerCFString:
 		return "KAudioCodecPropertyManufacturerCFString"
-	case KAudioCodecPropertyNameCFStringValue:
-		return "KAudioCodecPropertyNameCFStringValue"
+	case KAudioCodecPropertyNameCFString:
+		return "KAudioCodecPropertyNameCFString"
 	default:
-		return fmt.Sprintf("KAudioCodecPropertyNameCFString(%d)", e)
+		return fmt.Sprintf("KAudioCodecPropertyNameCFStringConstants(%d)", e)
 	}
 }
 
-type KAudioCodecPropertyRequiresPacketDescription uint32
+type KAudioCodecPropertyRequiresPacketDescriptionConstants uint32
 
 const (
-	KAudioCodecBitRateFormatValue                     KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
-	KAudioCodecDoesSampleRateConversion               KAudioCodecPropertyRequiresPacketDescription = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
-	KAudioCodecExtendFrequencies                      KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'c'<<16 | 'e'<<8 | 'f' // 'acef'
-	KAudioCodecInputFormatsForOutputFormat            KAudioCodecPropertyRequiresPacketDescription = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
-	KAudioCodecOutputFormatsForInputFormat            KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
-	KAudioCodecOutputPrecedenceValue                  KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'p'<<16 | 'p'<<8 | 'r' // 'oppr'
-	KAudioCodecPropertyAvailableBitRates              KAudioCodecPropertyRequiresPacketDescription = 'b'<<24 | 'r'<<16 | 't'<<8 | '#' // 'brt#'
-	KAudioCodecPropertyAvailableInputChannelLayouts   KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
-	KAudioCodecPropertyAvailableOutputChannelLayouts  KAudioCodecPropertyRequiresPacketDescription = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
-	KAudioCodecPropertyInputChannelLayout             KAudioCodecPropertyRequiresPacketDescription = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
-	KAudioCodecPropertyOutputChannelLayout            KAudioCodecPropertyRequiresPacketDescription = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
-	KAudioCodecPropertyRequiresPacketDescriptionValue KAudioCodecPropertyRequiresPacketDescription = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'd' // 'pakd'
-	KAudioCodecPropertyZeroFramesPadded               KAudioCodecPropertyRequiresPacketDescription = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
-	KAudioCodecUseRecommendedSampleRate               KAudioCodecPropertyRequiresPacketDescription = 'u'<<24 | 'r'<<16 | 's'<<8 | 'r' // 'ursr'
+	KAudioCodecBitRateFormat                         KAudioCodecPropertyRequiresPacketDescriptionConstants = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'f' // 'acbf'
+	KAudioCodecDoesSampleRateConversion              KAudioCodecPropertyRequiresPacketDescriptionConstants = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
+	KAudioCodecExtendFrequencies                     KAudioCodecPropertyRequiresPacketDescriptionConstants = 'a'<<24 | 'c'<<16 | 'e'<<8 | 'f' // 'acef'
+	KAudioCodecInputFormatsForOutputFormat           KAudioCodecPropertyRequiresPacketDescriptionConstants = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
+	KAudioCodecOutputFormatsForInputFormat           KAudioCodecPropertyRequiresPacketDescriptionConstants = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
+	KAudioCodecOutputPrecedence                      KAudioCodecPropertyRequiresPacketDescriptionConstants = 'o'<<24 | 'p'<<16 | 'p'<<8 | 'r' // 'oppr'
+	KAudioCodecPropertyAvailableBitRates             KAudioCodecPropertyRequiresPacketDescriptionConstants = 'b'<<24 | 'r'<<16 | 't'<<8 | '#' // 'brt#'
+	KAudioCodecPropertyAvailableInputChannelLayouts  KAudioCodecPropertyRequiresPacketDescriptionConstants = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
+	KAudioCodecPropertyAvailableOutputChannelLayouts KAudioCodecPropertyRequiresPacketDescriptionConstants = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
+	KAudioCodecPropertyInputChannelLayout            KAudioCodecPropertyRequiresPacketDescriptionConstants = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	KAudioCodecPropertyOutputChannelLayout           KAudioCodecPropertyRequiresPacketDescriptionConstants = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	KAudioCodecPropertyRequiresPacketDescription     KAudioCodecPropertyRequiresPacketDescriptionConstants = 'p'<<24 | 'a'<<16 | 'k'<<8 | 'd' // 'pakd'
+	KAudioCodecPropertyZeroFramesPadded              KAudioCodecPropertyRequiresPacketDescriptionConstants = 'p'<<24 | 'a'<<16 | 'd'<<8 | '0' // 'pad0'
+	KAudioCodecUseRecommendedSampleRate              KAudioCodecPropertyRequiresPacketDescriptionConstants = 'u'<<24 | 'r'<<16 | 's'<<8 | 'r' // 'ursr'
 )
 
-func (e KAudioCodecPropertyRequiresPacketDescription) String() string {
+func (e KAudioCodecPropertyRequiresPacketDescriptionConstants) String() string {
 	switch e {
-	case KAudioCodecBitRateFormatValue:
-		return "KAudioCodecBitRateFormatValue"
+	case KAudioCodecBitRateFormat:
+		return "KAudioCodecBitRateFormat"
 	case KAudioCodecDoesSampleRateConversion:
 		return "KAudioCodecDoesSampleRateConversion"
 	case KAudioCodecExtendFrequencies:
@@ -2536,8 +2549,8 @@ func (e KAudioCodecPropertyRequiresPacketDescription) String() string {
 		return "KAudioCodecInputFormatsForOutputFormat"
 	case KAudioCodecOutputFormatsForInputFormat:
 		return "KAudioCodecOutputFormatsForInputFormat"
-	case KAudioCodecOutputPrecedenceValue:
-		return "KAudioCodecOutputPrecedenceValue"
+	case KAudioCodecOutputPrecedence:
+		return "KAudioCodecOutputPrecedence"
 	case KAudioCodecPropertyAvailableBitRates:
 		return "KAudioCodecPropertyAvailableBitRates"
 	case KAudioCodecPropertyAvailableInputChannelLayouts:
@@ -2548,37 +2561,37 @@ func (e KAudioCodecPropertyRequiresPacketDescription) String() string {
 		return "KAudioCodecPropertyInputChannelLayout"
 	case KAudioCodecPropertyOutputChannelLayout:
 		return "KAudioCodecPropertyOutputChannelLayout"
-	case KAudioCodecPropertyRequiresPacketDescriptionValue:
-		return "KAudioCodecPropertyRequiresPacketDescriptionValue"
+	case KAudioCodecPropertyRequiresPacketDescription:
+		return "KAudioCodecPropertyRequiresPacketDescription"
 	case KAudioCodecPropertyZeroFramesPadded:
 		return "KAudioCodecPropertyZeroFramesPadded"
 	case KAudioCodecUseRecommendedSampleRate:
 		return "KAudioCodecUseRecommendedSampleRate"
 	default:
-		return fmt.Sprintf("KAudioCodecPropertyRequiresPacketDescription(%d)", e)
+		return fmt.Sprintf("KAudioCodecPropertyRequiresPacketDescriptionConstants(%d)", e)
 	}
 }
 
-type KAudioCodecPropertySupportedInputFormats uint32
+type KAudioCodecPropertySupportedInputFormatsConstants uint32
 
 const (
-	KAudioCodecPropertyAvailableBitRateRange            KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'b'<<16 | 'r'<<8 | 't' // 'abrt'
-	KAudioCodecPropertyAvailableInputChannelLayoutTags  KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
-	KAudioCodecPropertyAvailableInputSampleRates        KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'aisr'
-	KAudioCodecPropertyAvailableNumberChannels          KAudioCodecPropertySupportedInputFormats = 'c'<<24 | 'm'<<16 | 'n'<<8 | 'c' // 'cmnc'
-	KAudioCodecPropertyAvailableOutputChannelLayoutTags KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
-	KAudioCodecPropertyAvailableOutputSampleRates       KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'aosr'
-	KAudioCodecPropertyDoesSampleRateConversion         KAudioCodecPropertySupportedInputFormats = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
-	KAudioCodecPropertyFormatInfo                       KAudioCodecPropertySupportedInputFormats = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'i' // 'acfi'
-	KAudioCodecPropertyInputFormatsForOutputFormat      KAudioCodecPropertySupportedInputFormats = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
-	KAudioCodecPropertyMinimumNumberInputPackets        KAudioCodecPropertySupportedInputFormats = 'm'<<24 | 'n'<<16 | 'i'<<8 | 'p' // 'mnip'
-	KAudioCodecPropertyMinimumNumberOutputPackets       KAudioCodecPropertySupportedInputFormats = 'm'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'mnop'
-	KAudioCodecPropertyOutputFormatsForInputFormat      KAudioCodecPropertySupportedInputFormats = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
-	KAudioCodecPropertySupportedInputFormatsValue       KAudioCodecPropertySupportedInputFormats = 'i'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ifm#'
-	KAudioCodecPropertySupportedOutputFormats           KAudioCodecPropertySupportedInputFormats = 'o'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ofm#'
+	KAudioCodecPropertyAvailableBitRateRange            KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'b'<<16 | 'r'<<8 | 't' // 'abrt'
+	KAudioCodecPropertyAvailableInputChannelLayoutTags  KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'i'<<16 | 'c'<<8 | 'l' // 'aicl'
+	KAudioCodecPropertyAvailableInputSampleRates        KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'i'<<16 | 's'<<8 | 'r' // 'aisr'
+	KAudioCodecPropertyAvailableNumberChannels          KAudioCodecPropertySupportedInputFormatsConstants = 'c'<<24 | 'm'<<16 | 'n'<<8 | 'c' // 'cmnc'
+	KAudioCodecPropertyAvailableOutputChannelLayoutTags KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'o'<<16 | 'c'<<8 | 'l' // 'aocl'
+	KAudioCodecPropertyAvailableOutputSampleRates       KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'o'<<16 | 's'<<8 | 'r' // 'aosr'
+	KAudioCodecPropertyDoesSampleRateConversion         KAudioCodecPropertySupportedInputFormatsConstants = 'l'<<24 | 'm'<<16 | 'r'<<8 | 'c' // 'lmrc'
+	KAudioCodecPropertyFormatInfo                       KAudioCodecPropertySupportedInputFormatsConstants = 'a'<<24 | 'c'<<16 | 'f'<<8 | 'i' // 'acfi'
+	KAudioCodecPropertyInputFormatsForOutputFormat      KAudioCodecPropertySupportedInputFormatsConstants = 'i'<<24 | 'f'<<16 | '4'<<8 | 'o' // 'if4o'
+	KAudioCodecPropertyMinimumNumberInputPackets        KAudioCodecPropertySupportedInputFormatsConstants = 'm'<<24 | 'n'<<16 | 'i'<<8 | 'p' // 'mnip'
+	KAudioCodecPropertyMinimumNumberOutputPackets       KAudioCodecPropertySupportedInputFormatsConstants = 'm'<<24 | 'n'<<16 | 'o'<<8 | 'p' // 'mnop'
+	KAudioCodecPropertyOutputFormatsForInputFormat      KAudioCodecPropertySupportedInputFormatsConstants = 'o'<<24 | 'f'<<16 | '4'<<8 | 'i' // 'of4i'
+	KAudioCodecPropertySupportedInputFormats            KAudioCodecPropertySupportedInputFormatsConstants = 'i'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ifm#'
+	KAudioCodecPropertySupportedOutputFormats           KAudioCodecPropertySupportedInputFormatsConstants = 'o'<<24 | 'f'<<16 | 'm'<<8 | '#' // 'ofm#'
 )
 
-func (e KAudioCodecPropertySupportedInputFormats) String() string {
+func (e KAudioCodecPropertySupportedInputFormatsConstants) String() string {
 	switch e {
 	case KAudioCodecPropertyAvailableBitRateRange:
 		return "KAudioCodecPropertyAvailableBitRateRange"
@@ -2604,12 +2617,12 @@ func (e KAudioCodecPropertySupportedInputFormats) String() string {
 		return "KAudioCodecPropertyMinimumNumberOutputPackets"
 	case KAudioCodecPropertyOutputFormatsForInputFormat:
 		return "KAudioCodecPropertyOutputFormatsForInputFormat"
-	case KAudioCodecPropertySupportedInputFormatsValue:
-		return "KAudioCodecPropertySupportedInputFormatsValue"
+	case KAudioCodecPropertySupportedInputFormats:
+		return "KAudioCodecPropertySupportedInputFormats"
 	case KAudioCodecPropertySupportedOutputFormats:
 		return "KAudioCodecPropertySupportedOutputFormats"
 	default:
-		return fmt.Sprintf("KAudioCodecPropertySupportedInputFormats(%d)", e)
+		return fmt.Sprintf("KAudioCodecPropertySupportedInputFormatsConstants(%d)", e)
 	}
 }
 
@@ -2688,96 +2701,96 @@ func (e KAudioConverterProperty) String() string {
 	}
 }
 
-type KAudioConverterPropertyMaximumInputBufferSize uint32
+type KAudioConverterPropertyMaximumInputBufferSizeConstants uint32
 
 const (
-	// KAudioConverterPropertyMaximumInputBufferSizeValue: Deprecated.
-	KAudioConverterPropertyMaximumInputBufferSizeValue KAudioConverterPropertyMaximumInputBufferSize = 'x'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'xibs'
+	// KAudioConverterPropertyMaximumInputBufferSize: Deprecated.
+	KAudioConverterPropertyMaximumInputBufferSize KAudioConverterPropertyMaximumInputBufferSizeConstants = 'x'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'xibs'
 	// KAudioConverterSampleRateConverterAlgorithm: A value that indicates the sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterAlgorithm KAudioConverterPropertyMaximumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'i' // 'srci'
+	KAudioConverterSampleRateConverterAlgorithm KAudioConverterPropertyMaximumInputBufferSizeConstants = 's'<<24 | 'r'<<16 | 'c'<<8 | 'i' // 'srci'
 )
 
-func (e KAudioConverterPropertyMaximumInputBufferSize) String() string {
+func (e KAudioConverterPropertyMaximumInputBufferSizeConstants) String() string {
 	switch e {
-	case KAudioConverterPropertyMaximumInputBufferSizeValue:
-		return "KAudioConverterPropertyMaximumInputBufferSizeValue"
+	case KAudioConverterPropertyMaximumInputBufferSize:
+		return "KAudioConverterPropertyMaximumInputBufferSize"
 	case KAudioConverterSampleRateConverterAlgorithm:
 		return "KAudioConverterSampleRateConverterAlgorithm"
 	default:
-		return fmt.Sprintf("KAudioConverterPropertyMaximumInputBufferSize(%d)", e)
+		return fmt.Sprintf("KAudioConverterPropertyMaximumInputBufferSizeConstants(%d)", e)
 	}
 }
 
-type KAudioConverterPropertyMinimumInputBufferSize uint32
+type KAudioConverterPropertyMinimumInputBufferSizeConstants uint32
 
 const (
 	// KAudioConverterApplicableEncodeBitRates: An array of [AudioValueRange] structures that describes applicable bit rates based on current settings.
-	KAudioConverterApplicableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
+	KAudioConverterApplicableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'aebr'
 	// KAudioConverterApplicableEncodeSampleRates: An array of [AudioValueRange] structures that describes applicable sample rates based on current settings.
-	KAudioConverterApplicableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
+	KAudioConverterApplicableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'aesr'
 	// KAudioConverterAvailableEncodeBitRates: An array of [AudioValueRange] structures that describes the available bit rates based on the input format.
-	KAudioConverterAvailableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSize = 'v'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'vebr'
+	KAudioConverterAvailableEncodeBitRates KAudioConverterPropertyMinimumInputBufferSizeConstants = 'v'<<24 | 'e'<<16 | 'b'<<8 | 'r' // 'vebr'
 	// KAudioConverterAvailableEncodeChannelLayoutTags: An array of [AudioChannelLayoutTag] values for the format and number of channels specified in the encoder’s input format.
-	KAudioConverterAvailableEncodeChannelLayoutTags KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
+	KAudioConverterAvailableEncodeChannelLayoutTags KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'e'<<16 | 'c'<<8 | 'l' // 'aecl'
 	// KAudioConverterAvailableEncodeSampleRates: An array of [AudioValueRange] structures that describes the available sample rates based on the input format.
-	KAudioConverterAvailableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSize = 'v'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'vesr'
+	KAudioConverterAvailableEncodeSampleRates KAudioConverterPropertyMinimumInputBufferSizeConstants = 'v'<<24 | 'e'<<16 | 's'<<8 | 'r' // 'vesr'
 	// KAudioConverterChannelMap: An array of [SInt32] values that specify an input-to-output channel mapping.
-	KAudioConverterChannelMap KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
+	KAudioConverterChannelMap KAudioConverterPropertyMinimumInputBufferSizeConstants = 'c'<<24 | 'h'<<16 | 'm'<<8 | 'p' // 'chmp'
 	// KAudioConverterCodecQuality: The rendering quality of a codec.
-	KAudioConverterCodecQuality KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'd'<<16 | 'q'<<8 | 'u' // 'cdqu'
+	KAudioConverterCodecQuality KAudioConverterPropertyMinimumInputBufferSizeConstants = 'c'<<24 | 'd'<<16 | 'q'<<8 | 'u' // 'cdqu'
 	// KAudioConverterCompressionMagicCookie: A `void*` value that points to memory set up by the caller.
-	KAudioConverterCompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'cmgc'
+	KAudioConverterCompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSizeConstants = 'c'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'cmgc'
 	// KAudioConverterCurrentInputStreamDescription: The current, completely specified input [AudioStreamBasicDescription] structure.
-	KAudioConverterCurrentInputStreamDescription KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'd' // 'acid'
+	KAudioConverterCurrentInputStreamDescription KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'i'<<8 | 'd' // 'acid'
 	// KAudioConverterCurrentOutputStreamDescription: The current, completely specified output [AudioStreamBasicDescription] structure.
-	KAudioConverterCurrentOutputStreamDescription KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'd' // 'acod'
+	KAudioConverterCurrentOutputStreamDescription KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'o'<<8 | 'd' // 'acod'
 	// KAudioConverterDecompressionMagicCookie: A `void*` value that points to memory set up by the caller.
-	KAudioConverterDecompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSize = 'd'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'dmgc'
+	KAudioConverterDecompressionMagicCookie KAudioConverterPropertyMinimumInputBufferSizeConstants = 'd'<<24 | 'm'<<16 | 'g'<<8 | 'c' // 'dmgc'
 	// KAudioConverterEncodeAdjustableSampleRate: A [Float64] value that specifies an output sample rate.
-	KAudioConverterEncodeAdjustableSampleRate KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'j'<<16 | 's'<<8 | 'r' // 'ajsr'
+	KAudioConverterEncodeAdjustableSampleRate KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'j'<<16 | 's'<<8 | 'r' // 'ajsr'
 	// KAudioConverterEncodeBitRate: A [UInt32] value containing the number of bits per second to aim for when encoding data.
-	KAudioConverterEncodeBitRate KAudioConverterPropertyMinimumInputBufferSize = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
+	KAudioConverterEncodeBitRate KAudioConverterPropertyMinimumInputBufferSizeConstants = 'b'<<24 | 'r'<<16 | 'a'<<8 | 't' // 'brat'
 	// KAudioConverterInputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s input channel layout.
-	KAudioConverterInputChannelLayout KAudioConverterPropertyMinimumInputBufferSize = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
+	KAudioConverterInputChannelLayout KAudioConverterPropertyMinimumInputBufferSizeConstants = 'i'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'icl '
 	// KAudioConverterOutputChannelLayout: An [AudioChannelLayout] structure that specifies an audio converter’s output channel layout.
-	KAudioConverterOutputChannelLayout KAudioConverterPropertyMinimumInputBufferSize = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
+	KAudioConverterOutputChannelLayout KAudioConverterPropertyMinimumInputBufferSizeConstants = 'o'<<24 | 'c'<<16 | 'l'<<8 | ' ' // 'ocl '
 	// KAudioConverterPrimeInfo: An AudioConverterPrimeInfo structure.
-	KAudioConverterPrimeInfo KAudioConverterPropertyMinimumInputBufferSize = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
+	KAudioConverterPrimeInfo KAudioConverterPropertyMinimumInputBufferSizeConstants = 'p'<<24 | 'r'<<16 | 'i'<<8 | 'm' // 'prim'
 	// KAudioConverterPrimeMethod: The priming method, usually for sample-rate conversion.
-	KAudioConverterPrimeMethod KAudioConverterPropertyMinimumInputBufferSize = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
+	KAudioConverterPrimeMethod KAudioConverterPropertyMinimumInputBufferSizeConstants = 'p'<<24 | 'r'<<16 | 'm'<<8 | 'm' // 'prmm'
 	// KAudioConverterPropertyBitDepthHint: A [UInt32] value that designates the source bit depth to preserve.
-	KAudioConverterPropertyBitDepthHint KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'd' // 'acbd'
+	KAudioConverterPropertyBitDepthHint KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'b'<<8 | 'd' // 'acbd'
 	// KAudioConverterPropertyCalculateInputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the output data.
-	KAudioConverterPropertyCalculateInputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'cibs'
+	KAudioConverterPropertyCalculateInputBufferSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'c'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'cibs'
 	// KAudioConverterPropertyCalculateOutputBufferSize: A [UInt32] value that on input holds a size, in bytes, that is desired for the input data.
-	KAudioConverterPropertyCalculateOutputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'c'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'cobs'
-	KAudioConverterPropertyChannelMixMap             KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
+	KAudioConverterPropertyCalculateOutputBufferSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'c'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'cobs'
+	KAudioConverterPropertyChannelMixMap             KAudioConverterPropertyMinimumInputBufferSizeConstants = 'm'<<24 | 'm'<<16 | 'a'<<8 | 'p' // 'mmap'
 	// KAudioConverterPropertyFormatList: An array of [AudioFormatListItem] structures that describes the set of data formats produced by the encoder end of an audio converter.
-	KAudioConverterPropertyFormatList KAudioConverterPropertyMinimumInputBufferSize = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
+	KAudioConverterPropertyFormatList KAudioConverterPropertyMinimumInputBufferSizeConstants = 'f'<<24 | 'l'<<16 | 's'<<8 | 't' // 'flst'
 	// KAudioConverterPropertyInputCodecParameters: The value of this property varies from format to format and is considered private to the format.
-	KAudioConverterPropertyInputCodecParameters KAudioConverterPropertyMinimumInputBufferSize = 'i'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'icdp'
+	KAudioConverterPropertyInputCodecParameters KAudioConverterPropertyMinimumInputBufferSizeConstants = 'i'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'icdp'
 	// KAudioConverterPropertyMaximumInputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the input format.
-	KAudioConverterPropertyMaximumInputPacketSize KAudioConverterPropertyMinimumInputBufferSize = 'x'<<24 | 'i'<<16 | 'p'<<8 | 's' // 'xips'
+	KAudioConverterPropertyMaximumInputPacketSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'x'<<24 | 'i'<<16 | 'p'<<8 | 's' // 'xips'
 	// KAudioConverterPropertyMaximumOutputPacketSize: A [UInt32] value that indicates the size, in bytes, of the largest single packet of data in the output format.
-	KAudioConverterPropertyMaximumOutputPacketSize KAudioConverterPropertyMinimumInputBufferSize = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
-	// KAudioConverterPropertyMinimumInputBufferSizeValue: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of input data that can be supplied via the audio converter input callback or as the input to the AudioConverterConvertBuffer(_:_:_:_:_:) function.
-	KAudioConverterPropertyMinimumInputBufferSizeValue KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'mibs'
+	KAudioConverterPropertyMaximumOutputPacketSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'x'<<24 | 'o'<<16 | 'p'<<8 | 's' // 'xops'
+	// KAudioConverterPropertyMinimumInputBufferSize: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of input data that can be supplied via the audio converter input callback or as the input to the AudioConverterConvertBuffer(_:_:_:_:_:) function.
+	KAudioConverterPropertyMinimumInputBufferSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'm'<<24 | 'i'<<16 | 'b'<<8 | 's' // 'mibs'
 	// KAudioConverterPropertyMinimumOutputBufferSize: A [UInt32] value that indicates the size, in bytes, of the smallest buffer of output data that can be supplied to AudioConverterFillComplexBuffer or as the output to AudioConverterConvertBuffer
-	KAudioConverterPropertyMinimumOutputBufferSize KAudioConverterPropertyMinimumInputBufferSize = 'm'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'mobs'
+	KAudioConverterPropertyMinimumOutputBufferSize KAudioConverterPropertyMinimumInputBufferSizeConstants = 'm'<<24 | 'o'<<16 | 'b'<<8 | 's' // 'mobs'
 	// KAudioConverterPropertyOutputCodecParameters: The value of this property varies from format to format and is considered private to the format.
-	KAudioConverterPropertyOutputCodecParameters KAudioConverterPropertyMinimumInputBufferSize = 'o'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'ocdp'
-	KAudioConverterPropertyPerformDownmix        KAudioConverterPropertyMinimumInputBufferSize = 'd'<<24 | 'm'<<16 | 'i'<<8 | 'x' // 'dmix'
+	KAudioConverterPropertyOutputCodecParameters KAudioConverterPropertyMinimumInputBufferSizeConstants = 'o'<<24 | 'c'<<16 | 'd'<<8 | 'p' // 'ocdp'
+	KAudioConverterPropertyPerformDownmix        KAudioConverterPropertyMinimumInputBufferSizeConstants = 'd'<<24 | 'm'<<16 | 'i'<<8 | 'x' // 'dmix'
 	// KAudioConverterPropertySettings: An array (of type [CFArray]) of property settings for converters.
-	KAudioConverterPropertySettings KAudioConverterPropertyMinimumInputBufferSize = 'a'<<24 | 'c'<<16 | 'p'<<8 | 's' // 'acps'
-	// KAudioConverterSampleRateConverterComplexityValue: The sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterComplexityValue KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'a' // 'srca'
+	KAudioConverterPropertySettings KAudioConverterPropertyMinimumInputBufferSizeConstants = 'a'<<24 | 'c'<<16 | 'p'<<8 | 's' // 'acps'
+	// KAudioConverterSampleRateConverterComplexity: The sample rate conversion algorithm.
+	KAudioConverterSampleRateConverterComplexity KAudioConverterPropertyMinimumInputBufferSizeConstants = 's'<<24 | 'r'<<16 | 'c'<<8 | 'a' // 'srca'
 	// KAudioConverterSampleRateConverterInitialPhase: A [Float64] value equal to `0.0`.
-	KAudioConverterSampleRateConverterInitialPhase KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'p' // 'srcp'
+	KAudioConverterSampleRateConverterInitialPhase KAudioConverterPropertyMinimumInputBufferSizeConstants = 's'<<24 | 'r'<<16 | 'c'<<8 | 'p' // 'srcp'
 	// KAudioConverterSampleRateConverterQuality: The rendering quality of the sample rate converter.
-	KAudioConverterSampleRateConverterQuality KAudioConverterPropertyMinimumInputBufferSize = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
+	KAudioConverterSampleRateConverterQuality KAudioConverterPropertyMinimumInputBufferSizeConstants = 's'<<24 | 'r'<<16 | 'c'<<8 | 'q' // 'srcq'
 )
 
-func (e KAudioConverterPropertyMinimumInputBufferSize) String() string {
+func (e KAudioConverterPropertyMinimumInputBufferSizeConstants) String() string {
 	switch e {
 	case KAudioConverterApplicableEncodeBitRates:
 		return "KAudioConverterApplicableEncodeBitRates"
@@ -2829,8 +2842,8 @@ func (e KAudioConverterPropertyMinimumInputBufferSize) String() string {
 		return "KAudioConverterPropertyMaximumInputPacketSize"
 	case KAudioConverterPropertyMaximumOutputPacketSize:
 		return "KAudioConverterPropertyMaximumOutputPacketSize"
-	case KAudioConverterPropertyMinimumInputBufferSizeValue:
-		return "KAudioConverterPropertyMinimumInputBufferSizeValue"
+	case KAudioConverterPropertyMinimumInputBufferSize:
+		return "KAudioConverterPropertyMinimumInputBufferSize"
 	case KAudioConverterPropertyMinimumOutputBufferSize:
 		return "KAudioConverterPropertyMinimumOutputBufferSize"
 	case KAudioConverterPropertyOutputCodecParameters:
@@ -2839,14 +2852,14 @@ func (e KAudioConverterPropertyMinimumInputBufferSize) String() string {
 		return "KAudioConverterPropertyPerformDownmix"
 	case KAudioConverterPropertySettings:
 		return "KAudioConverterPropertySettings"
-	case KAudioConverterSampleRateConverterComplexityValue:
-		return "KAudioConverterSampleRateConverterComplexityValue"
+	case KAudioConverterSampleRateConverterComplexity:
+		return "KAudioConverterSampleRateConverterComplexity"
 	case KAudioConverterSampleRateConverterInitialPhase:
 		return "KAudioConverterSampleRateConverterInitialPhase"
 	case KAudioConverterSampleRateConverterQuality:
 		return "KAudioConverterSampleRateConverterQuality"
 	default:
-		return fmt.Sprintf("KAudioConverterPropertyMinimumInputBufferSize(%d)", e)
+		return fmt.Sprintf("KAudioConverterPropertyMinimumInputBufferSizeConstants(%d)", e)
 	}
 }
 
@@ -2882,19 +2895,19 @@ func (e KAudioConverterQuality) String() string {
 	}
 }
 
-type KAudioConverterSampleRateConverterComplexity uint32
+type KAudioConverterSampleRateConverterComplexityConstants uint32
 
 const (
 	// KAudioConverterSampleRateConverterComplexity_Linear: Specifies linear interpolation for sample rate conversion.
-	KAudioConverterSampleRateConverterComplexity_Linear KAudioConverterSampleRateConverterComplexity = 'l'<<24 | 'i'<<16 | 'n'<<8 | 'e' // 'line'
+	KAudioConverterSampleRateConverterComplexity_Linear KAudioConverterSampleRateConverterComplexityConstants = 'l'<<24 | 'i'<<16 | 'n'<<8 | 'e' // 'line'
 	// KAudioConverterSampleRateConverterComplexity_Mastering: Specifies a mastering-quality sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterComplexity_Mastering    KAudioConverterSampleRateConverterComplexity = 'b'<<24 | 'a'<<16 | 't'<<8 | 's' // 'bats'
-	KAudioConverterSampleRateConverterComplexity_MinimumPhase KAudioConverterSampleRateConverterComplexity = 'm'<<24 | 'i'<<16 | 'n'<<8 | 'p' // 'minp'
+	KAudioConverterSampleRateConverterComplexity_Mastering    KAudioConverterSampleRateConverterComplexityConstants = 'b'<<24 | 'a'<<16 | 't'<<8 | 's' // 'bats'
+	KAudioConverterSampleRateConverterComplexity_MinimumPhase KAudioConverterSampleRateConverterComplexityConstants = 'm'<<24 | 'i'<<16 | 'n'<<8 | 'p' // 'minp'
 	// KAudioConverterSampleRateConverterComplexity_Normal: Specifies the normal-complexity sample rate conversion algorithm.
-	KAudioConverterSampleRateConverterComplexity_Normal KAudioConverterSampleRateConverterComplexity = 'n'<<24 | 'o'<<16 | 'r'<<8 | 'm' // 'norm'
+	KAudioConverterSampleRateConverterComplexity_Normal KAudioConverterSampleRateConverterComplexityConstants = 'n'<<24 | 'o'<<16 | 'r'<<8 | 'm' // 'norm'
 )
 
-func (e KAudioConverterSampleRateConverterComplexity) String() string {
+func (e KAudioConverterSampleRateConverterComplexityConstants) String() string {
 	switch e {
 	case KAudioConverterSampleRateConverterComplexity_Linear:
 		return "KAudioConverterSampleRateConverterComplexity_Linear"
@@ -2905,77 +2918,77 @@ func (e KAudioConverterSampleRateConverterComplexity) String() string {
 	case KAudioConverterSampleRateConverterComplexity_Normal:
 		return "KAudioConverterSampleRateConverterComplexity_Normal"
 	default:
-		return fmt.Sprintf("KAudioConverterSampleRateConverterComplexity(%d)", e)
+		return fmt.Sprintf("KAudioConverterSampleRateConverterComplexityConstants(%d)", e)
 	}
 }
 
-type KAudioDecoderComponentType uint32
+type KAudioDecoderComponentTypeConstants uint32
 
 const (
-	// KAudioDecoderComponentTypeValue: A codec that translates data in some other format into linear PCM.
-	KAudioDecoderComponentTypeValue KAudioDecoderComponentType = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'c' // 'adec'
+	// KAudioDecoderComponentType: A codec that translates data in some other format into linear PCM.
+	KAudioDecoderComponentType KAudioDecoderComponentTypeConstants = 'a'<<24 | 'd'<<16 | 'e'<<8 | 'c' // 'adec'
 	// KAudioEncoderComponentType: A codec that translates linear PCM data into some other format
-	KAudioEncoderComponentType    KAudioDecoderComponentType = 'a'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'aenc'
-	KAudioUnityCodecComponentType KAudioDecoderComponentType = 'a'<<24 | 'c'<<16 | 'd'<<8 | 'c' // 'acdc'
+	KAudioEncoderComponentType    KAudioDecoderComponentTypeConstants = 'a'<<24 | 'e'<<16 | 'n'<<8 | 'c' // 'aenc'
+	KAudioUnityCodecComponentType KAudioDecoderComponentTypeConstants = 'a'<<24 | 'c'<<16 | 'd'<<8 | 'c' // 'acdc'
 )
 
-func (e KAudioDecoderComponentType) String() string {
+func (e KAudioDecoderComponentTypeConstants) String() string {
 	switch e {
-	case KAudioDecoderComponentTypeValue:
-		return "KAudioDecoderComponentTypeValue"
+	case KAudioDecoderComponentType:
+		return "KAudioDecoderComponentType"
 	case KAudioEncoderComponentType:
 		return "KAudioEncoderComponentType"
 	case KAudioUnityCodecComponentType:
 		return "KAudioUnityCodecComponentType"
 	default:
-		return fmt.Sprintf("KAudioDecoderComponentType(%d)", e)
+		return fmt.Sprintf("KAudioDecoderComponentTypeConstants(%d)", e)
 	}
 }
 
-type KAudioFileAIFFType uint32
+type KAudioFileAIFFTypeConstants uint32
 
 const (
 	// KAudioFile3GP2Type: A 3GPP2 file, suitable for video content on CDMA mobile phones.
-	KAudioFile3GP2Type KAudioFileAIFFType = '3'<<24 | 'g'<<16 | 'p'<<8 | '2' // '3gp2'
+	KAudioFile3GP2Type KAudioFileAIFFTypeConstants = '3'<<24 | 'g'<<16 | 'p'<<8 | '2' // '3gp2'
 	// KAudioFile3GPType: A 3GPP file, suitable for video content on GSM mobile phones.
-	KAudioFile3GPType KAudioFileAIFFType = '3'<<24 | 'g'<<16 | 'p'<<8 | 'p' // '3gpp'
+	KAudioFile3GPType KAudioFileAIFFTypeConstants = '3'<<24 | 'g'<<16 | 'p'<<8 | 'p' // '3gpp'
 	// KAudioFileAAC_ADTSType: An Advanced Audio Coding (AAC) Audio Data Transport Stream (ADTS) file.
-	KAudioFileAAC_ADTSType KAudioFileAIFFType = 'a'<<24 | 'd'<<16 | 't'<<8 | 's' // 'adts'
+	KAudioFileAAC_ADTSType KAudioFileAIFFTypeConstants = 'a'<<24 | 'd'<<16 | 't'<<8 | 's' // 'adts'
 	// KAudioFileAC3Type: An AC-3 file.
-	KAudioFileAC3Type KAudioFileAIFFType = 'a'<<24 | 'c'<<16 | '-'<<8 | '3' // 'ac-3'
+	KAudioFileAC3Type KAudioFileAIFFTypeConstants = 'a'<<24 | 'c'<<16 | '-'<<8 | '3' // 'ac-3'
 	// KAudioFileAIFCType: An Audio Interchange File Format Compressed (AIFF-C) file.
-	KAudioFileAIFCType KAudioFileAIFFType = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'C' // 'AIFC'
-	// KAudioFileAIFFTypeValue: An Audio Interchange File Format (AIFF) file.
-	KAudioFileAIFFTypeValue KAudioFileAIFFType = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'AIFF'
+	KAudioFileAIFCType KAudioFileAIFFTypeConstants = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'C' // 'AIFC'
+	// KAudioFileAIFFType: An Audio Interchange File Format (AIFF) file.
+	KAudioFileAIFFType KAudioFileAIFFTypeConstants = 'A'<<24 | 'I'<<16 | 'F'<<8 | 'F' // 'AIFF'
 	// KAudioFileAMRType: An AMR (Adaptive Multi-Rate) file suitable for compressed speech.
-	KAudioFileAMRType  KAudioFileAIFFType = 'a'<<24 | 'm'<<16 | 'r'<<8 | 'f' // 'amrf'
-	KAudioFileBW64Type KAudioFileAIFFType = 'B'<<24 | 'W'<<16 | '6'<<8 | '4' // 'BW64'
+	KAudioFileAMRType  KAudioFileAIFFTypeConstants = 'a'<<24 | 'm'<<16 | 'r'<<8 | 'f' // 'amrf'
+	KAudioFileBW64Type KAudioFileAIFFTypeConstants = 'B'<<24 | 'W'<<16 | '6'<<8 | '4' // 'BW64'
 	// KAudioFileCAFType: A Core Audio File Format file.
-	KAudioFileCAFType        KAudioFileAIFFType = 'c'<<24 | 'a'<<16 | 'f'<<8 | 'f' // 'caff'
-	KAudioFileFLACType       KAudioFileAIFFType = 'f'<<24 | 'l'<<16 | 'a'<<8 | 'c' // 'flac'
-	KAudioFileLATMInLOASType KAudioFileAIFFType = 'l'<<24 | 'o'<<16 | 'a'<<8 | 's' // 'loas'
+	KAudioFileCAFType        KAudioFileAIFFTypeConstants = 'c'<<24 | 'a'<<16 | 'f'<<8 | 'f' // 'caff'
+	KAudioFileFLACType       KAudioFileAIFFTypeConstants = 'f'<<24 | 'l'<<16 | 'a'<<8 | 'c' // 'flac'
+	KAudioFileLATMInLOASType KAudioFileAIFFTypeConstants = 'l'<<24 | 'o'<<16 | 'a'<<8 | 's' // 'loas'
 	// KAudioFileM4AType: An M4A file.
-	KAudioFileM4AType KAudioFileAIFFType = 'm'<<24 | '4'<<16 | 'a'<<8 | 'f' // 'm4af'
-	KAudioFileM4BType KAudioFileAIFFType = 'm'<<24 | '4'<<16 | 'b'<<8 | 'f' // 'm4bf'
+	KAudioFileM4AType KAudioFileAIFFTypeConstants = 'm'<<24 | '4'<<16 | 'a'<<8 | 'f' // 'm4af'
+	KAudioFileM4BType KAudioFileAIFFTypeConstants = 'm'<<24 | '4'<<16 | 'b'<<8 | 'f' // 'm4bf'
 	// KAudioFileMP1Type: An MPEG Audio Layer 1 (`XCUIElementTypeMp1`) file.
-	KAudioFileMP1Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '1' // 'MPG1'
+	KAudioFileMP1Type KAudioFileAIFFTypeConstants = 'M'<<24 | 'P'<<16 | 'G'<<8 | '1' // 'MPG1'
 	// KAudioFileMP2Type: An MPEG Audio Layer 2 (`XCUIElementTypeMp2`) file.
-	KAudioFileMP2Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '2' // 'MPG2'
+	KAudioFileMP2Type KAudioFileAIFFTypeConstants = 'M'<<24 | 'P'<<16 | 'G'<<8 | '2' // 'MPG2'
 	// KAudioFileMP3Type: An MPEG Audio Layer 3 (`XCUIElementTypeMp3`) file.
-	KAudioFileMP3Type KAudioFileAIFFType = 'M'<<24 | 'P'<<16 | 'G'<<8 | '3' // 'MPG3'
+	KAudioFileMP3Type KAudioFileAIFFTypeConstants = 'M'<<24 | 'P'<<16 | 'G'<<8 | '3' // 'MPG3'
 	// KAudioFileMPEG4Type: An MPEG 4 file.
-	KAudioFileMPEG4Type KAudioFileAIFFType = 'm'<<24 | 'p'<<16 | '4'<<8 | 'f' // 'mp4f'
+	KAudioFileMPEG4Type KAudioFileAIFFTypeConstants = 'm'<<24 | 'p'<<16 | '4'<<8 | 'f' // 'mp4f'
 	// KAudioFileNextType: A NeXT or Sun Microsystems file.
-	KAudioFileNextType KAudioFileAIFFType = 'N'<<24 | 'e'<<16 | 'X'<<8 | 'T' // 'NeXT'
-	KAudioFileRF64Type KAudioFileAIFFType = 'R'<<24 | 'F'<<16 | '6'<<8 | '4' // 'RF64'
+	KAudioFileNextType KAudioFileAIFFTypeConstants = 'N'<<24 | 'e'<<16 | 'X'<<8 | 'T' // 'NeXT'
+	KAudioFileRF64Type KAudioFileAIFFTypeConstants = 'R'<<24 | 'F'<<16 | '6'<<8 | '4' // 'RF64'
 	// KAudioFileSoundDesigner2Type: A Sound Designer II file.
-	KAudioFileSoundDesigner2Type KAudioFileAIFFType = 'S'<<24 | 'd'<<16 | '2'<<8 | 'f' // 'Sd2f'
+	KAudioFileSoundDesigner2Type KAudioFileAIFFTypeConstants = 'S'<<24 | 'd'<<16 | '2'<<8 | 'f' // 'Sd2f'
 	// KAudioFileWAVEType: A Microsoft WAVE file.
-	KAudioFileWAVEType   KAudioFileAIFFType = 'W'<<24 | 'A'<<16 | 'V'<<8 | 'E' // 'WAVE'
-	KAudioFileWave64Type KAudioFileAIFFType = 'W'<<24 | '6'<<16 | '4'<<8 | 'f' // 'W64f'
+	KAudioFileWAVEType   KAudioFileAIFFTypeConstants = 'W'<<24 | 'A'<<16 | 'V'<<8 | 'E' // 'WAVE'
+	KAudioFileWave64Type KAudioFileAIFFTypeConstants = 'W'<<24 | '6'<<16 | '4'<<8 | 'f' // 'W64f'
 )
 
-func (e KAudioFileAIFFType) String() string {
+func (e KAudioFileAIFFTypeConstants) String() string {
 	switch e {
 	case KAudioFile3GP2Type:
 		return "KAudioFile3GP2Type"
@@ -2987,8 +3000,8 @@ func (e KAudioFileAIFFType) String() string {
 		return "KAudioFileAC3Type"
 	case KAudioFileAIFCType:
 		return "KAudioFileAIFCType"
-	case KAudioFileAIFFTypeValue:
-		return "KAudioFileAIFFTypeValue"
+	case KAudioFileAIFFType:
+		return "KAudioFileAIFFType"
 	case KAudioFileAMRType:
 		return "KAudioFileAMRType"
 	case KAudioFileBW64Type:
@@ -3022,7 +3035,7 @@ func (e KAudioFileAIFFType) String() string {
 	case KAudioFileWave64Type:
 		return "KAudioFileWave64Type"
 	default:
-		return fmt.Sprintf("KAudioFileAIFFType(%d)", e)
+		return fmt.Sprintf("KAudioFileAIFFTypeConstants(%d)", e)
 	}
 }
 
@@ -3068,49 +3081,49 @@ func (e KAudioFileComponent) String() string {
 	}
 }
 
-type KAudioFileCreateSelect uint32
+type KAudioFileCreateSelectConstants uint32
 
 const (
-	KAudioFileCloseSelect                   KAudioFileCreateSelect = 0x6
-	KAudioFileCountUserDataSelect           KAudioFileCreateSelect = 0x14
-	KAudioFileCreateSelectValue             KAudioFileCreateSelect = 0x1
-	KAudioFileCreateURLSelect               KAudioFileCreateSelect = 0x19
-	KAudioFileDataIsThisFormatSelect        KAudioFileCreateSelect = 0x11
-	KAudioFileExtensionIsThisFormatSelect   KAudioFileCreateSelect = 0xf
-	KAudioFileFileDataIsThisFormatSelect    KAudioFileCreateSelect = 0x1b
-	KAudioFileFileIsThisFormatSelect        KAudioFileCreateSelect = 0x10
-	KAudioFileGetGlobalInfoSelect           KAudioFileCreateSelect = 0x13
-	KAudioFileGetGlobalInfoSizeSelect       KAudioFileCreateSelect = 0x12
-	KAudioFileGetPropertyInfoSelect         KAudioFileCreateSelect = 0xc
-	KAudioFileGetPropertySelect             KAudioFileCreateSelect = 0xd
-	KAudioFileGetUserDataAtOffsetSelect     KAudioFileCreateSelect = 0x1e
-	KAudioFileGetUserDataSelect             KAudioFileCreateSelect = 0x16
-	KAudioFileGetUserDataSize64Select       KAudioFileCreateSelect = 0x1d
-	KAudioFileGetUserDataSizeSelect         KAudioFileCreateSelect = 0x15
-	KAudioFileInitializeSelect              KAudioFileCreateSelect = 0x3
-	KAudioFileInitializeWithCallbacksSelect KAudioFileCreateSelect = 0x5
-	KAudioFileOpenSelect                    KAudioFileCreateSelect = 0x2
-	KAudioFileOpenURLSelect                 KAudioFileCreateSelect = 0x1a
-	KAudioFileOpenWithCallbacksSelect       KAudioFileCreateSelect = 0x4
-	KAudioFileOptimizeSelect                KAudioFileCreateSelect = 0x7
-	KAudioFileReadBytesSelect               KAudioFileCreateSelect = 0x8
-	KAudioFileReadPacketDataSelect          KAudioFileCreateSelect = 0x1c
-	KAudioFileReadPacketsSelect             KAudioFileCreateSelect = 0xa
-	KAudioFileRemoveUserDataSelect          KAudioFileCreateSelect = 0x18
-	KAudioFileSetPropertySelect             KAudioFileCreateSelect = 0xe
-	KAudioFileSetUserDataSelect             KAudioFileCreateSelect = 0x17
-	KAudioFileWriteBytesSelect              KAudioFileCreateSelect = 0x9
-	KAudioFileWritePacketsSelect            KAudioFileCreateSelect = 0xb
+	KAudioFileCloseSelect                   KAudioFileCreateSelectConstants = 0x6
+	KAudioFileCountUserDataSelect           KAudioFileCreateSelectConstants = 0x14
+	KAudioFileCreateSelect                  KAudioFileCreateSelectConstants = 0x1
+	KAudioFileCreateURLSelect               KAudioFileCreateSelectConstants = 0x19
+	KAudioFileDataIsThisFormatSelect        KAudioFileCreateSelectConstants = 0x11
+	KAudioFileExtensionIsThisFormatSelect   KAudioFileCreateSelectConstants = 0xf
+	KAudioFileFileDataIsThisFormatSelect    KAudioFileCreateSelectConstants = 0x1b
+	KAudioFileFileIsThisFormatSelect        KAudioFileCreateSelectConstants = 0x10
+	KAudioFileGetGlobalInfoSelect           KAudioFileCreateSelectConstants = 0x13
+	KAudioFileGetGlobalInfoSizeSelect       KAudioFileCreateSelectConstants = 0x12
+	KAudioFileGetPropertyInfoSelect         KAudioFileCreateSelectConstants = 0xc
+	KAudioFileGetPropertySelect             KAudioFileCreateSelectConstants = 0xd
+	KAudioFileGetUserDataAtOffsetSelect     KAudioFileCreateSelectConstants = 0x1e
+	KAudioFileGetUserDataSelect             KAudioFileCreateSelectConstants = 0x16
+	KAudioFileGetUserDataSize64Select       KAudioFileCreateSelectConstants = 0x1d
+	KAudioFileGetUserDataSizeSelect         KAudioFileCreateSelectConstants = 0x15
+	KAudioFileInitializeSelect              KAudioFileCreateSelectConstants = 0x3
+	KAudioFileInitializeWithCallbacksSelect KAudioFileCreateSelectConstants = 0x5
+	KAudioFileOpenSelect                    KAudioFileCreateSelectConstants = 0x2
+	KAudioFileOpenURLSelect                 KAudioFileCreateSelectConstants = 0x1a
+	KAudioFileOpenWithCallbacksSelect       KAudioFileCreateSelectConstants = 0x4
+	KAudioFileOptimizeSelect                KAudioFileCreateSelectConstants = 0x7
+	KAudioFileReadBytesSelect               KAudioFileCreateSelectConstants = 0x8
+	KAudioFileReadPacketDataSelect          KAudioFileCreateSelectConstants = 0x1c
+	KAudioFileReadPacketsSelect             KAudioFileCreateSelectConstants = 0xa
+	KAudioFileRemoveUserDataSelect          KAudioFileCreateSelectConstants = 0x18
+	KAudioFileSetPropertySelect             KAudioFileCreateSelectConstants = 0xe
+	KAudioFileSetUserDataSelect             KAudioFileCreateSelectConstants = 0x17
+	KAudioFileWriteBytesSelect              KAudioFileCreateSelectConstants = 0x9
+	KAudioFileWritePacketsSelect            KAudioFileCreateSelectConstants = 0xb
 )
 
-func (e KAudioFileCreateSelect) String() string {
+func (e KAudioFileCreateSelectConstants) String() string {
 	switch e {
 	case KAudioFileCloseSelect:
 		return "KAudioFileCloseSelect"
 	case KAudioFileCountUserDataSelect:
 		return "KAudioFileCountUserDataSelect"
-	case KAudioFileCreateSelectValue:
-		return "KAudioFileCreateSelectValue"
+	case KAudioFileCreateSelect:
+		return "KAudioFileCreateSelect"
 	case KAudioFileCreateURLSelect:
 		return "KAudioFileCreateURLSelect"
 	case KAudioFileDataIsThisFormatSelect:
@@ -3166,7 +3179,7 @@ func (e KAudioFileCreateSelect) String() string {
 	case KAudioFileWritePacketsSelect:
 		return "KAudioFileWritePacketsSelect"
 	default:
-		return fmt.Sprintf("KAudioFileCreateSelect(%d)", e)
+		return fmt.Sprintf("KAudioFileCreateSelectConstants(%d)", e)
 	}
 }
 
@@ -3591,45 +3604,45 @@ func (e KAudioFileStreamProperty) String() string {
 	}
 }
 
-type KAudioFileUnspecifiedError int32
+type KAudioFileUnspecifiedErrorConstants int32
 
 const (
 	// KAudioFileBadPropertySizeError: The size of the property data was not correct.
-	KAudioFileBadPropertySizeError KAudioFileUnspecifiedError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioFileBadPropertySizeError KAudioFileUnspecifiedErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
 	// KAudioFileDoesNotAllow64BitDataSizeError: The file offset was too large for the file type.
-	KAudioFileDoesNotAllow64BitDataSizeError KAudioFileUnspecifiedError = 'o'<<24 | 'f'<<16 | 'f'<<8 | '?' // 'off?'
+	KAudioFileDoesNotAllow64BitDataSizeError KAudioFileUnspecifiedErrorConstants = 'o'<<24 | 'f'<<16 | 'f'<<8 | '?' // 'off?'
 	// KAudioFileEndOfFileError: End of file.
-	KAudioFileEndOfFileError KAudioFileUnspecifiedError = -39
+	KAudioFileEndOfFileError KAudioFileUnspecifiedErrorConstants = -39
 	// KAudioFileFileNotFoundError: File not found.
-	KAudioFileFileNotFoundError KAudioFileUnspecifiedError = -43
+	KAudioFileFileNotFoundError KAudioFileUnspecifiedErrorConstants = -43
 	// KAudioFileInvalidChunkError: Either the chunk does not exist in the file or it is not supported by the file.
-	KAudioFileInvalidChunkError KAudioFileUnspecifiedError = 'c'<<24 | 'h'<<16 | 'k'<<8 | '?' // 'chk?'
+	KAudioFileInvalidChunkError KAudioFileUnspecifiedErrorConstants = 'c'<<24 | 'h'<<16 | 'k'<<8 | '?' // 'chk?'
 	// KAudioFileInvalidFileError: The file is malformed, or otherwise not a valid instance of an audio file of its type.
-	KAudioFileInvalidFileError             KAudioFileUnspecifiedError = 'd'<<24 | 't'<<16 | 'a'<<8 | '?' // 'dta?'
-	KAudioFileInvalidPacketDependencyError KAudioFileUnspecifiedError = 'd'<<24 | 'e'<<16 | 'p'<<8 | '?' // 'dep?'
+	KAudioFileInvalidFileError             KAudioFileUnspecifiedErrorConstants = 'd'<<24 | 't'<<16 | 'a'<<8 | '?' // 'dta?'
+	KAudioFileInvalidPacketDependencyError KAudioFileUnspecifiedErrorConstants = 'd'<<24 | 'e'<<16 | 'p'<<8 | '?' // 'dep?'
 	// KAudioFileInvalidPacketOffsetError: A packet offset was past the end of the file, or not at the end of the file when a VBR format was written,  or a corrupt packet size was read when the packet table was built.
-	KAudioFileInvalidPacketOffsetError KAudioFileUnspecifiedError = 'p'<<24 | 'c'<<16 | 'k'<<8 | '?' // 'pck?'
+	KAudioFileInvalidPacketOffsetError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 'c'<<16 | 'k'<<8 | '?' // 'pck?'
 	// KAudioFileNotOpenError: The file is closed.
-	KAudioFileNotOpenError KAudioFileUnspecifiedError = -38
+	KAudioFileNotOpenError KAudioFileUnspecifiedErrorConstants = -38
 	// KAudioFileNotOptimizedError: The chunks following the audio data chunk are preventing the extension of the audio data chunk.
-	KAudioFileNotOptimizedError KAudioFileUnspecifiedError = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
+	KAudioFileNotOptimizedError KAudioFileUnspecifiedErrorConstants = 'o'<<24 | 'p'<<16 | 't'<<8 | 'm' // 'optm'
 	// KAudioFileOperationNotSupportedError: The operation cannot be performed.
-	KAudioFileOperationNotSupportedError KAudioFileUnspecifiedError = 0x6f703f3f
+	KAudioFileOperationNotSupportedError KAudioFileUnspecifiedErrorConstants = 0x6f703f3f
 	// KAudioFilePermissionsError: The operation violated the file permissions.
-	KAudioFilePermissionsError KAudioFileUnspecifiedError = 'p'<<24 | 'r'<<16 | 'm'<<8 | '?' // 'prm?'
+	KAudioFilePermissionsError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 'r'<<16 | 'm'<<8 | '?' // 'prm?'
 	// KAudioFilePositionError: Invalid file position.
-	KAudioFilePositionError KAudioFileUnspecifiedError = -40
-	// KAudioFileUnspecifiedErrorValue: An unspecified error has occurred.
-	KAudioFileUnspecifiedErrorValue KAudioFileUnspecifiedError = 'w'<<24 | 'h'<<16 | 't'<<8 | '?' // 'wht?'
+	KAudioFilePositionError KAudioFileUnspecifiedErrorConstants = -40
+	// KAudioFileUnspecifiedError: An unspecified error has occurred.
+	KAudioFileUnspecifiedError KAudioFileUnspecifiedErrorConstants = 'w'<<24 | 'h'<<16 | 't'<<8 | '?' // 'wht?'
 	// KAudioFileUnsupportedDataFormatError: The data format is not supported by this file type.
-	KAudioFileUnsupportedDataFormatError KAudioFileUnspecifiedError = 'f'<<24 | 'm'<<16 | 't'<<8 | '?' // 'fmt?'
+	KAudioFileUnsupportedDataFormatError KAudioFileUnspecifiedErrorConstants = 'f'<<24 | 'm'<<16 | 't'<<8 | '?' // 'fmt?'
 	// KAudioFileUnsupportedFileTypeError: The file type is not supported.
-	KAudioFileUnsupportedFileTypeError KAudioFileUnspecifiedError = 't'<<24 | 'y'<<16 | 'p'<<8 | '?' // 'typ?'
+	KAudioFileUnsupportedFileTypeError KAudioFileUnspecifiedErrorConstants = 't'<<24 | 'y'<<16 | 'p'<<8 | '?' // 'typ?'
 	// KAudioFileUnsupportedPropertyError: The property is not supported.
-	KAudioFileUnsupportedPropertyError KAudioFileUnspecifiedError = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
+	KAudioFileUnsupportedPropertyError KAudioFileUnspecifiedErrorConstants = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
 )
 
-func (e KAudioFileUnspecifiedError) String() string {
+func (e KAudioFileUnspecifiedErrorConstants) String() string {
 	switch e {
 	case KAudioFileBadPropertySizeError:
 		return "KAudioFileBadPropertySizeError"
@@ -3657,8 +3670,8 @@ func (e KAudioFileUnspecifiedError) String() string {
 		return "KAudioFilePermissionsError"
 	case KAudioFilePositionError:
 		return "KAudioFilePositionError"
-	case KAudioFileUnspecifiedErrorValue:
-		return "KAudioFileUnspecifiedErrorValue"
+	case KAudioFileUnspecifiedError:
+		return "KAudioFileUnspecifiedError"
 	case KAudioFileUnsupportedDataFormatError:
 		return "KAudioFileUnsupportedDataFormatError"
 	case KAudioFileUnsupportedFileTypeError:
@@ -3666,7 +3679,7 @@ func (e KAudioFileUnspecifiedError) String() string {
 	case KAudioFileUnsupportedPropertyError:
 		return "KAudioFileUnsupportedPropertyError"
 	default:
-		return fmt.Sprintf("KAudioFileUnspecifiedError(%d)", e)
+		return fmt.Sprintf("KAudioFileUnspecifiedErrorConstants(%d)", e)
 	}
 }
 
@@ -4282,34 +4295,34 @@ func (e KAudioSessionMode) String() string {
 	}
 }
 
-type KAudioSessionNoError uint32
+type KAudioSessionNoErrorConstants uint32
 
 const (
 	// KAudioServicesNoHardwareError: The audio operation failed because the device has no audio input available.
-	KAudioServicesNoHardwareError KAudioSessionNoError = 'n'<<24 | 'o'<<16 | 'h'<<8 | 'w' // 'nohw'
+	KAudioServicesNoHardwareError KAudioSessionNoErrorConstants = 'n'<<24 | 'o'<<16 | 'h'<<8 | 'w' // 'nohw'
 	// KAudioSessionAlreadyInitialized: The [AudioSessionInitialize] function was called more than once during the lifetime of your application.
-	KAudioSessionAlreadyInitialized KAudioSessionNoError = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
+	KAudioSessionAlreadyInitialized KAudioSessionNoErrorConstants = 'i'<<24 | 'n'<<16 | 'i'<<8 | 't' // 'init'
 	// KAudioSessionBadPropertySizeError: The size of the audio session property data was not correct.
-	KAudioSessionBadPropertySizeError KAudioSessionNoError = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
+	KAudioSessionBadPropertySizeError KAudioSessionNoErrorConstants = '!'<<24 | 's'<<16 | 'i'<<8 | 'z' // '!siz'
 	// KAudioSessionIncompatibleCategory: The specified audio session category cannot be used for the attempted audio operation.
-	KAudioSessionIncompatibleCategory KAudioSessionNoError = '!'<<24 | 'c'<<16 | 'a'<<8 | 't' // '!cat'
+	KAudioSessionIncompatibleCategory KAudioSessionNoErrorConstants = '!'<<24 | 'c'<<16 | 'a'<<8 | 't' // '!cat'
 	// KAudioSessionInitializationError: There was an error during audio session initialization.
-	KAudioSessionInitializationError KAudioSessionNoError = 'i'<<24 | 'n'<<16 | 'i'<<8 | '?' // 'ini?'
+	KAudioSessionInitializationError KAudioSessionNoErrorConstants = 'i'<<24 | 'n'<<16 | 'i'<<8 | '?' // 'ini?'
 	// KAudioSessionNoCategorySet: The audio operation failed because it requires the audio session to have an explicitly-set category, but none was set.
-	KAudioSessionNoCategorySet KAudioSessionNoError = '?'<<24 | 'c'<<16 | 'a'<<8 | 't' // '?cat'
-	// KAudioSessionNoErrorValue: No error has occurred.
-	KAudioSessionNoErrorValue KAudioSessionNoError = 0
+	KAudioSessionNoCategorySet KAudioSessionNoErrorConstants = '?'<<24 | 'c'<<16 | 'a'<<8 | 't' // '?cat'
+	// KAudioSessionNoError: No error has occurred.
+	KAudioSessionNoError KAudioSessionNoErrorConstants = 0
 	// KAudioSessionNotActiveError: The audio operation failed because your application’s audio session was not active.
-	KAudioSessionNotActiveError KAudioSessionNoError = '!'<<24 | 'a'<<16 | 'c'<<8 | 't' // '!act'
+	KAudioSessionNotActiveError KAudioSessionNoErrorConstants = '!'<<24 | 'a'<<16 | 'c'<<8 | 't' // '!act'
 	// KAudioSessionNotInitialized: An Audio Session function was called without first initializing the session.
-	KAudioSessionNotInitialized KAudioSessionNoError = '!'<<24 | 'i'<<16 | 'n'<<8 | 'i' // '!ini'
+	KAudioSessionNotInitialized KAudioSessionNoErrorConstants = '!'<<24 | 'i'<<16 | 'n'<<8 | 'i' // '!ini'
 	// KAudioSessionUnspecifiedError: An unspecified audio session error has occurred.
-	KAudioSessionUnspecifiedError KAudioSessionNoError = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
+	KAudioSessionUnspecifiedError KAudioSessionNoErrorConstants = 'w'<<24 | 'h'<<16 | 'a'<<8 | 't' // 'what'
 	// KAudioSessionUnsupportedPropertyError: The audio session property is not supported.
-	KAudioSessionUnsupportedPropertyError KAudioSessionNoError = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
+	KAudioSessionUnsupportedPropertyError KAudioSessionNoErrorConstants = 'p'<<24 | 't'<<16 | 'y'<<8 | '?' // 'pty?'
 )
 
-func (e KAudioSessionNoError) String() string {
+func (e KAudioSessionNoErrorConstants) String() string {
 	switch e {
 	case KAudioServicesNoHardwareError:
 		return "KAudioServicesNoHardwareError"
@@ -4323,8 +4336,8 @@ func (e KAudioSessionNoError) String() string {
 		return "KAudioSessionInitializationError"
 	case KAudioSessionNoCategorySet:
 		return "KAudioSessionNoCategorySet"
-	case KAudioSessionNoErrorValue:
-		return "KAudioSessionNoErrorValue"
+	case KAudioSessionNoError:
+		return "KAudioSessionNoError"
 	case KAudioSessionNotActiveError:
 		return "KAudioSessionNotActiveError"
 	case KAudioSessionNotInitialized:
@@ -4334,7 +4347,7 @@ func (e KAudioSessionNoError) String() string {
 	case KAudioSessionUnsupportedPropertyError:
 		return "KAudioSessionUnsupportedPropertyError"
 	default:
-		return fmt.Sprintf("KAudioSessionNoError(%d)", e)
+		return fmt.Sprintf("KAudioSessionNoErrorConstants(%d)", e)
 	}
 }
 
@@ -4665,19 +4678,19 @@ func (e KAudioUnitCarbonView) String() string {
 	}
 }
 
-type KAudioUnitCarbonViewComponentType uint
+type KAudioUnitCarbonViewComponentTypeConstants uint
 
 const (
-	KAUCarbonViewSubType_Generic           KAudioUnitCarbonViewComponentType = 0
-	KAudioUnitCarbonViewComponentTypeValue KAudioUnitCarbonViewComponentType = 0
+	KAUCarbonViewSubType_Generic      KAudioUnitCarbonViewComponentTypeConstants = 0
+	KAudioUnitCarbonViewComponentType KAudioUnitCarbonViewComponentTypeConstants = 0
 )
 
-func (e KAudioUnitCarbonViewComponentType) String() string {
+func (e KAudioUnitCarbonViewComponentTypeConstants) String() string {
 	switch e {
 	case KAUCarbonViewSubType_Generic:
 		return "KAUCarbonViewSubType_Generic"
 	default:
-		return fmt.Sprintf("KAudioUnitCarbonViewComponentType(%d)", e)
+		return fmt.Sprintf("KAudioUnitCarbonViewComponentTypeConstants(%d)", e)
 	}
 }
 
@@ -4741,6 +4754,30 @@ func (e KAudioUnitOfflineProperty) String() string {
 		return "KAudioUnitOfflineProperty_StartOffset"
 	default:
 		return fmt.Sprintf("KAudioUnitOfflineProperty(%d)", e)
+	}
+}
+
+type KAudioUnitParameterFlag uint32
+
+const (
+	KAudioUnitParameterFlag_Global KAudioUnitParameterFlag = 1
+	KAudioUnitParameterFlag_Group  KAudioUnitParameterFlag = 8
+	KAudioUnitParameterFlag_Input  KAudioUnitParameterFlag = 2
+	KAudioUnitParameterFlag_Output KAudioUnitParameterFlag = 4
+)
+
+func (e KAudioUnitParameterFlag) String() string {
+	switch e {
+	case KAudioUnitParameterFlag_Global:
+		return "KAudioUnitParameterFlag_Global"
+	case KAudioUnitParameterFlag_Group:
+		return "KAudioUnitParameterFlag_Group"
+	case KAudioUnitParameterFlag_Input:
+		return "KAudioUnitParameterFlag_Input"
+	case KAudioUnitParameterFlag_Output:
+		return "KAudioUnitParameterFlag_Output"
+	default:
+		return fmt.Sprintf("KAudioUnitParameterFlag(%d)", e)
 	}
 }
 
@@ -5983,7 +6020,21 @@ func (e KNewTimePitchParam) String() string {
 	}
 }
 
-const KNumberOfResponseFrequencies uint32 = 1024
+type KNumberOfResponseFrequenciesConstants uint32
+
+const (
+	// KNumberOfResponseFrequencies: The maximum number of frequency response bin structures for the `AudioUnitProperty_FrequencyResponse` property.
+	KNumberOfResponseFrequencies KNumberOfResponseFrequenciesConstants = 1024
+)
+
+func (e KNumberOfResponseFrequenciesConstants) String() string {
+	switch e {
+	case KNumberOfResponseFrequencies:
+		return "KNumberOfResponseFrequencies"
+	default:
+		return fmt.Sprintf("KNumberOfResponseFrequenciesConstants(%d)", e)
+	}
+}
 
 type KOfflinePreflight uint32
 
@@ -6860,30 +6911,6 @@ func (e KaudiounitmanufacturerApple) String() string {
 		return "KAudioUnitManufacturer_Apple"
 	default:
 		return fmt.Sprintf("KaudiounitmanufacturerApple(%d)", e)
-	}
-}
-
-type KaudiounitparameterflagGlobal uint32
-
-const (
-	KAudioUnitParameterFlag_Global KaudiounitparameterflagGlobal = 1
-	KAudioUnitParameterFlag_Group  KaudiounitparameterflagGlobal = 8
-	KAudioUnitParameterFlag_Input  KaudiounitparameterflagGlobal = 2
-	KAudioUnitParameterFlag_Output KaudiounitparameterflagGlobal = 4
-)
-
-func (e KaudiounitparameterflagGlobal) String() string {
-	switch e {
-	case KAudioUnitParameterFlag_Global:
-		return "KAudioUnitParameterFlag_Global"
-	case KAudioUnitParameterFlag_Group:
-		return "KAudioUnitParameterFlag_Group"
-	case KAudioUnitParameterFlag_Input:
-		return "KAudioUnitParameterFlag_Input"
-	case KAudioUnitParameterFlag_Output:
-		return "KAudioUnitParameterFlag_Output"
-	default:
-		return fmt.Sprintf("KaudiounitparameterflagGlobal(%d)", e)
 	}
 }
 
