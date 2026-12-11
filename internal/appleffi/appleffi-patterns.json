@@ -1,0 +1,6 @@
+{
+  "maxIntArgs": 8,
+  "patterns": [
+    {"name": "IntOnly", "minInts": 0, "maxInts": -1, "numFloats": 0}
+  ]
+}
